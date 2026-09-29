@@ -100,6 +100,20 @@ const members = roster.members.map((m) => {
 const geared = members.filter((m) => m.level >= cfg.gearMinLevel);
 console.log(`${members.length} members, fetching gear for ${geared.length}...`);
 
+// Spec = the talent tree with the most points in the active talent group
+function slimSpec(res) {
+  const groups = res?.specialization_groups || [];
+  const group = groups.find((g) => g.is_active) || groups[0];
+  const trees = (group?.specializations || []).map((t) => ({
+    name: t.specialization_name,
+    points: t.spent_points || 0,
+  }));
+  if (!trees.some((t) => t.points > 0)) return null;
+  const top = trees.reduce((a, b) => (b.points > a.points ? b : a));
+  return { name: top.name, points: trees.map((t) => t.points).join('/') };
+}
+
+let loggedSpec = false;
 await pool(geared, async (m) => {
   try {
     const eq = await api(`/profile/wow/character/${cfg.realm}/${m.slug}/equipment`);
@@ -107,6 +121,17 @@ await pool(geared, async (m) => {
   } catch (err) {
     console.warn(`Skipped ${m.name}: ${err.message}`);
     m.gear = null;
+  }
+  try {
+    const sp = await api(`/profile/wow/character/${cfg.realm}/${m.slug}/specializations`);
+    if (sp && !loggedSpec) {
+      loggedSpec = true;
+      console.log('Spec sample:', JSON.stringify(sp).slice(0, 1500));
+    }
+    m.spec = slimSpec(sp);
+  } catch (err) {
+    console.warn(`No spec for ${m.name}: ${err.message}`);
+    m.spec = null;
   }
 });
 
