@@ -56,14 +56,15 @@ function filtered() {
     if (!inView(m)) return false;
     if (state.classId && String(m.classId) !== state.classId) return false;
     if (q && !m.name.toLowerCase().includes(q)) return false;
+    // When sorting by missing enchants, only show the ones that have something to fix
+    if (state.sort === 'enchants' && !m._stats?.missing) return false;
     return true;
   });
 
-  const s = (m) => m._stats || { missing: -1 };
+  const s = (m) => m._stats || { missing: 0 };
   const sorters = {
     name: (a, b) => a.name.localeCompare(b.name),
     enchants: (a, b) => s(b).missing - s(a).missing || a.name.localeCompare(b.name),
-    rank: (a, b) => a.rank - b.rank || a.name.localeCompare(b.name),
   };
   return list.sort(sorters[state.sort]);
 }
@@ -121,9 +122,11 @@ function renderRow(m) {
   let middle, right = '';
   if (st) {
     middle = `<div class="strip">${renderStrip(st)}</div>`;
-    right = `<div class="stats">
-      <span class="${st.missing ? 'bad' : ''}"><b>${st.missing}</b> missing enchants</span>
-    </div>`;
+    if (st.missing) {
+      right = `<div class="stats">
+        <span class="bad"><b>${st.missing}</b> missing ${st.missing === 1 ? 'enchant' : 'enchants'}</span>
+      </div>`;
+    }
   } else {
     middle = '<span class="level-only">No gear data. The character may not have logged in recently.</span>';
   }
@@ -145,7 +148,9 @@ function render() {
   $('#count').textContent = `${list.length} ${list.length === 1 ? 'character' : 'characters'}`;
   $('#roster').innerHTML = list.length
     ? list.map(renderRow).join('')
-    : '<li class="empty"><strong>No characters match.</strong>Try another class or clear the search.</li>';
+    : state.sort === 'enchants'
+      ? '<li class="empty"><strong>No missing enchants.</strong>Everyone here is fully enchanted.</li>'
+      : '<li class="empty"><strong>No characters match.</strong>Try another class or clear the search.</li>';
 }
 
 function renderEmpty() {
