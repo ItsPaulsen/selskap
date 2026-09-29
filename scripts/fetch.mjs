@@ -118,6 +118,12 @@ await pool(geared, async (m) => {
     m.gear = null;
   }
   try {
+    const profile = await api(`/profile/wow/character/${cfg.realm}/${m.slug}`);
+    m.ilvl = profile?.equipped_item_level ?? null;
+  } catch (err) {
+    m.ilvl = null;
+  }
+  try {
     // Character renders (avatar, inset, full body) for the detail view
     const media = await api(`/profile/wow/character/${cfg.realm}/${m.slug}/character-media`);
     const assets = Object.fromEntries((media?.assets || []).map((a) => [a.key, a.value]));
