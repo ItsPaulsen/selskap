@@ -95,8 +95,10 @@ function renderComposition() {
     .join('');
 }
 
+// Armor on one line; rings through ranged/relic as a second group that
+// drops to its own line when the row is too narrow
 function renderStrip(st) {
-  return SLOTS.map((slot) => {
+  const cell = (slot) => {
     if (!slot) return '<span class="gap"></span>';
     const [key, label] = slot;
     const item = st.bySlot[key];
@@ -104,7 +106,11 @@ function renderStrip(st) {
     const warn = needsEnchant(item);
     // Wowhead's script turns links to wowhead.com into hover tooltips
     return `<a class="icon q-${item.quality}${warn ? ' no-ench' : ''}"${iconStyle(item)} href="${WOWHEAD_URL(item.id)}"${whData(item, st)} target="_blank" rel="noopener" aria-label="${esc(`${label}: ${item.name}`)}"></a>`;
-  }).join('');
+  };
+  const split = SLOTS.indexOf(null);
+  const armor = SLOTS.slice(0, split).map(cell).join('');
+  const rest = SLOTS.slice(split + 1).map(cell).join('');
+  return `<span class="grp">${armor}</span><span class="grp">${rest}</span>`;
 }
 
 // Armory layout: left and right columns around the character, weapons below
