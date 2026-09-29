@@ -53,7 +53,12 @@ body {
   box-sizing: content-box;
   max-width: 1024px;
   margin-inline: auto;
+  /* Arrow over text, not the text cursor: this is a dashboard, not a document. Text can
+     still be selected; fields keep the text cursor and links and buttons the pointer */
+  cursor: default;
 }
+input, textarea { cursor: text; }
+a[href] { cursor: pointer; }
 
 /* Backdrop art: full width, pinned to the bottom of the screen behind the content,
    dimmed and faded up into the page background */
@@ -559,7 +564,8 @@ button, input, select { font: inherit; color: inherit; }
   .officer-btn:hover { opacity: 0.4; }
 }
 .officer-btn__icon { width: 16px; height: 16px; }
-.officer-btn[hidden] { display: none; }
+.officer-btn__icon--logout, .is-unlocked .officer-btn__icon--lock { display: none; }
+.is-unlocked .officer-btn__icon--logout { display: block; }
 /* 16px padding for the field and buttons; the heading sits 8px further in (24 from the
    edges) with 24 down to the field */
 .officer-dialog {
@@ -573,7 +579,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 .officer-dialog::backdrop { background: rgb(0 0 0 / 0.6); }
 .officer-dialog h2 { margin: 8px 8px 8px; font-size: 16px; line-height: 20px; font-weight: 500; }
-.officer-dialog p { margin: 0 8px 24px; color: var(--muted); font-size: 16px; line-height: 20px; }
+.officer-dialog p { margin: 0 8px 24px; color: var(--muted); font-size: 14px; line-height: 18px; }
 .officer-dialog input {
   width: 100%;
   height: 40px;
@@ -588,6 +594,16 @@ button, input, select { font: inherit; color: inherit; }
 /* The masking dots are the browser's own glyph, so size can only be steered via the
    font (about 4px at this size); the gap between them is exact */
 .officer-dialog input[type="password"] { letter-spacing: 2px; }
+/* Eye toggle inside the field, placed like the search field's buttons (4px inset) */
+.officer-field { position: relative; }
+.officer-dialog .officer-field input { padding-right: 44px; }
+.officer-reveal { position: absolute; top: 4px; right: 4px; }
+/* Hover shows only the surface; the icon keeps its muted ink */
+@media (hover: hover) and (pointer: fine) {
+  .officer-reveal:hover { color: var(--muted); }
+}
+/* Edge adds its own reveal button to password fields; ours replaces it */
+.officer-field input::-ms-reveal { display: none; }
 .officer-dialog .officer-error { margin: 8px 8px 0; color: var(--warn); font-size: 14px; line-height: 18px; }
 /* Two equal buttons */
 .officer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
@@ -602,50 +618,162 @@ button, input, select { font: inherit; color: inherit; }
   font-weight: 500;
   cursor: pointer;
 }
-.officer-actions button[value="ok"] { background: var(--active); }
+/* Both buttons share one surface; leaving officer mode is marked by red text alone */
+.officer-actions button.is-danger { color: var(--warn); }
 @media (hover: hover) and (pointer: fine) {
   .officer-actions button:hover { background: var(--field-hover); }
-  .officer-actions button[value="ok"]:hover { filter: brightness(1.1); background: var(--active); }
 }
-/* Row bits: stale login in the warning red, ilvl change green up / red down */
-.who .sub .is-stale { color: var(--warn); }
+/* Row bit: ilvl change green up / red down */
 .who .sub .is-up { color: var(--q-uncommon); }
 .who .sub .is-down { color: var(--warn); }
-/* Summary card: four stat tiles and the top gainers */
-.officer-card { padding-bottom: 24px; }
-.officer-card__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-.officer-card__head h2 { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; }
-.officer-lock {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 12px 0 10px;
+/* Summary card: stat tiles that open their lists */
+.officer-card { padding-bottom: 24px; margin-bottom: 16px; }
+/* 16px down to the roster card (the margins collapse, so both sides need it) */
+.officer-card:not([hidden]) + .card { margin-top: 16px; }
+.officer-card__title { margin: 0 0 16px; font-size: 16px; line-height: 20px; font-weight: 500; }
+/* One row of equal tiles, however many there are */
+.stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 16px;
   background: var(--field);
   color: var(--bone);
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 500;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
   transition: background 150ms var(--ease);
 }
-.officer-lock__icon { width: 16px; height: 16px; color: var(--muted); }
+.stat:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
-  .officer-lock:hover { background: var(--field-hover); }
+  .stat:hover { background: var(--field-hover); }
 }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.stat { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 16px; background: var(--field); }
-.stat__label { color: var(--muted); font-size: 13px; line-height: 16px; }
+.stat__label { font-size: 13px; line-height: 16px; }
 .stat__value { font-size: 24px; line-height: 28px; font-weight: 500; font-variant-numeric: tabular-nums; }
+/* A 0 steps back; a count that needs attention is red */
+.stat__value.is-zero { color: var(--muted); }
 .stat__value.is-stale { color: var(--warn); }
-.stat__of { color: var(--muted); font-size: 14px; font-weight: 400; }
-.stat__delta { margin-left: 8px; font-size: 14px; }
-.stat__delta.is-up, .top-progress .is-up { color: var(--q-uncommon); }
-.stat__delta.is-down { color: var(--warn); }
-.top-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; font-size: 14px; line-height: 18px; }
-.top-progress b { font-weight: 500; }
+
+/* Sheet (design system): edge-anchored native <dialog>, same focus trap, Esc and
+   inert backdrop as the password dialog. Slides in fully opaque (only the backdrop
+   fades) on open; close is instant */
+.sheet {
+  inset: 0 0 0 auto;
+  width: min(92vw, 400px);
+  max-width: none;
+  height: auto;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--bone);
+  box-shadow: 0 18px 48px 0 rgb(0 0 0 / 0.45);
+  transform: translateX(256px);
+}
+.sheet[open] { transform: translateX(0); transition: transform 0.2s ease-out; }
+@starting-style { .sheet[open] { transform: translateX(256px); } }
+.sheet::backdrop { background: rgb(0 0 0 / 0.6); opacity: 0; }
+.sheet[open]::backdrop { opacity: 1; transition: opacity 0.2s ease-out; }
+@starting-style { .sheet[open]::backdrop { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .sheet[open], .sheet[open]::backdrop { transition: none; }
+}
+.sheet__inner { display: flex; flex-direction: column; height: 100%; }
+.sheet__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.sheet__title { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; }
+.sheet__count { margin-left: 8px; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.sheet__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  margin: -10px -8px -10px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bone);
+  cursor: pointer;
+  transition: background 150ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sheet__close:hover { background: rgba(255, 255, 255, 0.06); }
+}
+.sheet__close:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.sheet__close-icon { width: 20px; height: 20px; }
+/* The body is the scroll-area root and the viewport inside it scrolls, so the bar
+   has a parent that doesn't scroll under it; min-height: 0 lets both shrink */
+.sheet__body { position: relative; display: flex; flex: 1; min-height: 0; }
+/* 12px, so the rows' own 12px padding lines their content up with the title at 24;
+   the bar sits in this gutter, so showing it never reflows the list */
+.sheet__scroll { flex: 1; min-height: 0; padding: 12px; }
+.sheet__scroll:focus-visible { outline: none; }
+/* The list's rule, lined up with the rows' content */
+.sheet__desc { margin: 8px 12px 12px; color: var(--muted); font-size: 14px; line-height: 18px; }
+
+/* Scroll area (design system): the platform bar is hidden, ours is drawn by app.js */
+.scroll-area__viewport { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.scroll-area__viewport::-webkit-scrollbar { display: none; }
+.scroll-area__bar {
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  bottom: 6px;
+  right: 2px;
+  width: 10px;
+  opacity: 0;
+  transition: opacity 150ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .scroll-area:hover > .scroll-area__bar { opacity: 1; }
+}
+.scroll-area.is-scrolling > .scroll-area__bar, .scroll-area.is-dragging > .scroll-area__bar { opacity: 1; }
+.scroll-area[data-scrollable="false"] > .scroll-area__bar { opacity: 0; pointer-events: none; }
+/* The transparent border insets a 6px pill inside the 10px grab target */
+.scroll-area__thumb {
+  position: absolute;
+  inset-inline: 0;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  background-clip: content-box;
+}
+@media (hover: hover) and (pointer: fine) {
+  .scroll-area__thumb:hover { background: rgba(255, 255, 255, 0.3); background-clip: content-box; }
+}
+.scroll-area.is-dragging .scroll-area__thumb { background: rgba(255, 255, 255, 0.4); background-clip: content-box; }
+
+/* Sheet rows: spec icon, name over a detail line, the tile's number on the right */
+.sheet-list { margin: 0; padding: 0; list-style: none; }
+.sheet-row {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 12px;
+}
+/* Name and value only (Inaktive) */
+.sheet-row--compact { grid-template-columns: 1fr auto; min-height: 40px; }
+/* The name carries the row; the time beside it is regular weight */
+.sheet-row--compact .sheet-row__value { font-weight: 400; }
+/* Nothing to list: one line where the rows would be, lined up with their content */
+.sheet-empty { padding: 10px 12px; color: var(--muted); font-size: 14px; line-height: 18px; }
+.sheet-row__value { font-size: 14px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sheet-row__value .is-stale, .sheet-row .is-down { color: var(--warn); }
 
 /* Open view: items gained lately */
 .officer-new { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 0 20px; }
@@ -654,15 +782,16 @@ button, input, select { font: inherit; color: inherit; }
 
 @media (max-width: 639px) {
   .top h1 { font-size: 38px; }
-  .stats { grid-template-columns: 1fr 1fr; }
-  .officer-card { padding-bottom: 16px; }
+  .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
   .controls input { font-size: 16px; }
   .meta { font-size: 12px; line-height: 16px; min-height: 16px; }
   /* The sort menu shrinks to a 40px icon button next to the search */
   .menu__trigger:has(.menu__compact) { width: 40px; min-width: 0 !important; padding: 0; justify-content: center; }
   .menu__trigger:has(.menu__compact) > :not(.menu__compact) { display: none; }
   .menu__compact { display: block; }
-  .card { padding: 16px 16px 8px; margin: 16px 0; }
+  /* 16px padding, so a 24px radius keeps the corners concentric with the content */
+  .card { padding: 16px 16px 8px; margin: 16px 0; border-radius: 24px; }
+  .officer-card { padding-bottom: 16px; }
   .controls { margin: 0 -16px; padding: 0 16px 16px; }
   .roster > li { margin: 0 -16px; padding: 0 16px; }
   .row__chevron { display: block; }

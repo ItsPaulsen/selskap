@@ -66,9 +66,9 @@ function needsEnchant(item) {
 function stats(m) {
   if (!m.gear) return null;
   const bySlot = Object.fromEntries(m.gear.map((g) => [g.slot, g]));
-  const missing = REAL_SLOTS.filter(([s]) => needsEnchant(bySlot[s])).length;
+  const missingSlots = REAL_SLOTS.filter(([s]) => needsEnchant(bySlot[s])).map(([, label]) => label);
   const pieces = m.gear.map((g) => g.id).join(':');
-  return { bySlot, missing, pieces };
+  return { bySlot, missing: missingSlots.length, missingSlots, pieces };
 }
 
 function inView(m) {
@@ -130,9 +130,6 @@ function filtered() {
     name: byName,
     ilvl: (a, b) => (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
     enchants: (a, b) => s(b).missing - s(a).missing || byName(a, b),
-    // Officer sorts (only offered once unlocked)
-    login: (a, b) => (off(b).lastLogin || 0) - (off(a).lastLogin || 0) || byName(a, b),
-    progress: (a, b) => (off(b).ilvl30 ?? -99) - (off(a).ilvl30 ?? -99) || byName(a, b),
   };
   return list.sort(sorters[state.sort]);
 }
@@ -196,6 +193,9 @@ function renderDetail(m, st) {
   </div>${officerNewItems(m)}</div>`;
 }
 
+// Spec icon, falling back to the class icon when the spec is unknown
+const specIcon = (m) => SPEC_ICONS[m.classId]?.[m.spec?.name] || `classicon_${(CLASSES[m.classId]?.name || 'unknown').toLowerCase()}`;
+
 function renderRow(m) {
   // Searching for an item: highlight it in the strip and dim the rest
   const hits = itemHits(m);
@@ -206,12 +206,10 @@ function renderRow(m) {
   // The spec icon says the spec (name and talent points on hover); item level below the name
   const sub = `<span class="sub">${[m.ilvl && `<b>${m.ilvl}</b> ilvl`, ...officerBits(m)].filter(Boolean).join(' · ')}</span>`;
   const specTitle = m.spec ? `${m.spec.name.replace(' Combat', '')}: ${m.spec.trees}` : cls.name;
-  // Spec icon, falling back to the class icon when the spec is unknown
-  const specIcon = SPEC_ICONS[m.classId]?.[m.spec?.name] || `classicon_${cls.name.toLowerCase()}`;
 
   return `<li>
     <div class="row" data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}">
-      <span class="spec-icon" title="${esc(specTitle)}" style="background-image:url('${ICON_URL(specIcon)}')"></span>
+      <span class="spec-icon" title="${esc(specTitle)}" style="background-image:url('${ICON_URL(specIcon(m))}')"></span>
       <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span>${sub}</span>
       <div class="strip-wrap" aria-hidden="true"><div class="strip${hits ? ' is-searching' : ''}">${renderStrip(st, hits)}</div></div>
       ${logsLink(m)}
@@ -239,6 +237,82 @@ function renderEmpty() {
     Run the “Fetch roster” workflow in the repo’s Actions tab. The page fills in once it has finished.
   </li>`;
   $('.controls').hidden = true;
+}
+
+// Lock page scroll while a modal (the password dialog, the sheet) is open, padding by
+// the scrollbar's width (0 with overlay scrollbars) so the layout stays put
+function lockScroll(dialog) {
+  const root = document.documentElement;
+  const bar = innerWidth - root.clientWidth;
+  root.style.paddingRight = bar ? `${bar}px` : '';
+  // Positioned-to-the-viewport things (the lock button) need the same offset
+  root.style.setProperty('--scrollbar-comp', `${bar}px`);
+  root.classList.add('is-locked');
+  dialog.addEventListener('close', () => {
+    root.classList.remove('is-locked');
+    root.style.paddingRight = '';
+    root.style.removeProperty('--scrollbar-comp');
+  }, { once: true });
+}
+
+// Scroll area (design system): native scrolling with the platform bar hidden and a
+// thin thumb of our own, shown on hover and while scrolling, so it reads the same on
+// every OS (no overlay bar that hides on macOS, no fixed gutter on Windows)
+function scrollArea(area) {
+  const MIN_THUMB = 24; // keep it grabbable on long lists
+  const SLACK = 8; // sub-pixel overflow on content that fits shouldn't show a bar
+  const viewport = area.querySelector('.scroll-area__viewport');
+  const bar = area.querySelector('.scroll-area__bar');
+  const thumb = area.querySelector('.scroll-area__thumb');
+  let hideTimer;
+  const update = () => {
+    const { scrollHeight, clientHeight, scrollTop } = viewport;
+    const overflow = scrollHeight - clientHeight;
+    area.dataset.scrollable = String(overflow > SLACK);
+    if (overflow <= SLACK) return;
+    const track = bar.clientHeight;
+    const height = Math.max(MIN_THUMB, (clientHeight / scrollHeight) * track);
+    thumb.style.height = `${height}px`;
+    thumb.style.top = `${(scrollTop / overflow) * (track - height)}px`;
+  };
+  viewport.addEventListener('scroll', () => {
+    update();
+    area.classList.add('is-scrolling');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => area.classList.remove('is-scrolling'), 700);
+  }, { passive: true });
+  // The list is refilled on every open: watch the viewport and its content
+  const ro = new ResizeObserver(update);
+  ro.observe(viewport);
+  [...viewport.children].forEach((child) => ro.observe(child));
+  // Drag: pointer movement maps to scrollTop by the track-to-content ratio
+  thumb.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    const startY = e.clientY;
+    const startScroll = viewport.scrollTop;
+    const overflow = viewport.scrollHeight - viewport.clientHeight;
+    const range = bar.clientHeight - thumb.offsetHeight;
+    if (range <= 0) return;
+    area.classList.add('is-dragging');
+    thumb.setPointerCapture(e.pointerId);
+    const move = (ev) => { viewport.scrollTop = startScroll + ((ev.clientY - startY) / range) * overflow; };
+    const up = () => {
+      area.classList.remove('is-dragging');
+      thumb.removeEventListener('pointermove', move);
+      thumb.removeEventListener('pointerup', up);
+      thumb.removeEventListener('pointercancel', up);
+    };
+    thumb.addEventListener('pointermove', move);
+    thumb.addEventListener('pointerup', up);
+    thumb.addEventListener('pointercancel', up);
+  });
+  // A click on the track pages toward it, like a native bar
+  bar.addEventListener('pointerdown', (e) => {
+    if (e.target === thumb) return;
+    const dir = e.clientY < thumb.getBoundingClientRect().top ? -1 : 1;
+    viewport.scrollBy({ top: dir * viewport.clientHeight * 0.9, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  });
+  update();
 }
 
 // Accordion slide, same timing as the design system's --motion-default
@@ -270,6 +344,19 @@ async function expand(slug) {
   await slide(row.nextElementSibling, 'open');
 }
 
+// Opening/closing only touches the two affected rows, never the whole list,
+// and both slides run at the same time
+let animating = false;
+async function toggle(slug) {
+  if (animating) return;
+  animating = true;
+  const prev = state.open;
+  state.open = prev === slug ? null : slug;
+  // No re-render, so the clicked row keeps focus on its own (a focus() here scrolled/jumped)
+  await Promise.all([collapse(prev), state.open && expand(state.open)]);
+  animating = false;
+}
+
 async function slide(el, dir) {
   if (!el || reduceMotion.matches) return;
   const full = el.offsetHeight;
@@ -292,10 +379,12 @@ async function slide(el, dir) {
 // Tabler outline icons (24px grid, 2px stroke), as in the design system
 const TABLER = {
   chevron: '<path d="M6 9l6 6l6 -6"/>',
-  lock: '<path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/>',
   externalLink: '<path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/>',
   sortAscending: '<path d="M4 6l7 0"/><path d="M4 12l7 0"/><path d="M4 18l9 0"/><path d="M15 9l3 -3l3 3"/><path d="M18 6l0 12"/>',
   check: '<path d="M5 12l5 5l10 -10"/>',
+  x: '<path d="M18 6l-12 12"/><path d="M6 6l12 12"/>',
+  eye: '<path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/>',
+  eyeOff: '<path d="M10.585 10.587a2 2 0 0 0 2.829 2.828"/><path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87"/><path d="M3 3l18 18"/>',
 };
 const tabler = (name, cls) =>
   `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TABLER[name]}</svg>`;
@@ -489,31 +578,18 @@ function bind() {
   $('[data-search-submit]').addEventListener('click', () => search.blur());
   search.addEventListener('keydown', (e) => { if (e.key === 'Enter') search.blur(); });
   $('[data-search-clear]').addEventListener('click', () => { search.value = ''; setSearch(''); search.focus(); });
-  // Opening/closing only touches the two affected rows, never the whole list,
-  // and both slides run at the same time
-  let animating = false;
-  const toggle = async (row) => {
-    if (animating) return;
-    animating = true;
-    const slug = row.dataset.slug;
-    const prev = state.open;
-    state.open = prev === slug ? null : slug;
-    // No re-render, so the clicked row keeps focus on its own (a focus() here scrolled/jumped)
-    await Promise.all([collapse(prev), state.open && expand(state.open)]);
-    animating = false;
-  };
   $('#roster').addEventListener('click', (e) => {
     // Gear links in the open view go to Wowhead instead of closing the row
     if (e.target.closest('a')) return;
     const row = e.target.closest('.row[data-slug]');
-    if (row) toggle(row);
+    if (row) toggle(row.dataset.slug);
   });
   $('#roster').addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const row = e.target.closest('.row[data-slug]');
     if (!row || e.target !== row) return;
     e.preventDefault();
-    toggle(row);
+    toggle(row.dataset.slug);
   });
 }
 
@@ -569,9 +645,8 @@ async function init() {
   render();
 }
 
-// Rebuilt when officer mode turns on or off, since it adds two sorts
+// The same for everyone; officer insights live in the summary card, not here
 function sortMenu() {
-  if (!officer && ['login', 'progress'].includes(state.sort)) state.sort = 'ilvl';
   menu($('#sort-menu'), {
     label: 'Sorter etter',
     value: state.sort,
@@ -580,7 +655,6 @@ function sortMenu() {
       { value: 'ilvl', label: 'Item level' },
       { value: 'enchants', label: 'Mangler enchant' },
       { value: 'name', label: 'Navn (A–Å)' },
-      ...(officer ? [{ value: 'login', label: 'Sist innlogget' }, { value: 'progress', label: 'Mest progresjon' }] : []),
     ],
     // The enchant sort hides fully enchanted characters, so recount the chips
     onChange: (v) => { state.sort = v; drawChips(); render(); },
@@ -591,7 +665,8 @@ function sortMenu() {
 // Last login and gear progress live in data/officer.enc.json, encrypted by the fetch
 // script with OFFICER_PASSWORD (see scripts/officer.mjs). The password is asked for
 // here and the file is decrypted in the browser; it's remembered for this tab only.
-let officer = null; // { slug: { lastLogin, ilvl7, ilvl30, newItems, since } }
+let officer = null; // { slug: { lastLogin, ilvlExact, ilvl7, ilvl30, upgrades7, upgrades30, newItems, since } }
+let officerDays = { 7: 0, 30: 0 }; // how many days of history each window really reaches
 const off = (m) => officer?.[m.slug] || {};
 const STALE_DAYS = 14;
 
@@ -604,7 +679,8 @@ async function decryptOfficer(password) {
     base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
   );
   const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, key, unb64(box.data));
-  return JSON.parse(new TextDecoder().decode(plain)).stats;
+  // { stats, days7, days30 }
+  return JSON.parse(new TextDecoder().decode(plain));
 }
 
 // "i dag", "i går", "3 d", "2 uker", "3 mnd"
@@ -617,15 +693,12 @@ function since(ts) {
   return `${Math.floor(d / 30)} mnd`;
 }
 
-// Extra bits on the row's ilvl line: last login, and 30-day ilvl change when there is one
+// Extra bit on the row's ilvl line: the 30-day ilvl change when there is one (last
+// login lives in the officer card's lists)
 function officerBits(m) {
   if (!officer) return [];
   const o = off(m);
   const bits = [];
-  if (o.lastLogin) {
-    const stale = Date.now() - o.lastLogin > STALE_DAYS * 864e5;
-    bits.push(`<span class="${stale ? 'is-stale' : ''}" title="Sist innlogget ${new Date(o.lastLogin).toLocaleString('nb-NO')}">${since(o.lastLogin)}</span>`);
-  }
   if (o.ilvl30) bits.push(`<span class="${o.ilvl30 > 0 ? 'is-up' : 'is-down'}" title="Endring i item level siden ${o.since}">${o.ilvl30 > 0 ? '+' : ''}${o.ilvl30}</span>`);
   return bits;
 }
@@ -635,42 +708,153 @@ function renderOfficerSummary() {
   const box = $('#officer-summary');
   box.hidden = !officer;
   if (!officer) return;
-  const team = data.members.filter(inView);
-  const ago = (days) => Date.now() - days * 864e5;
-  const count = (fn) => team.filter((m) => fn(off(m))).length;
-  const today = count((o) => o.lastLogin > ago(1));
-  const week = count((o) => o.lastLogin > ago(7));
-  const stale = count((o) => o.lastLogin && o.lastLogin < ago(STALE_DAYS));
-  const ilvls = team.map((m) => m.ilvl).filter(Boolean);
-  const avg = ilvls.length ? Math.round(ilvls.reduce((a, b) => a + b, 0) / ilvls.length) : null;
-  const deltas = team.map((m) => off(m).ilvl30).filter((d) => d != null);
-  const avgDelta = deltas.length ? Math.round((deltas.reduce((a, b) => a + b, 0) / deltas.length) * 10) / 10 : 0;
-  const top = team.filter((m) => off(m).ilvl30 > 0).sort((a, b) => off(b).ilvl30 - off(a).ilvl30).slice(0, 3);
-
-  const tile = (label, value, extra = '', cls = '') =>
-    `<div class="stat"><span class="stat__label">${label}</span><span class="stat__value ${cls}">${value}${extra}</span></div>`;
-  const of = `<span class="stat__of"> / ${team.length}</span>`;
-  const delta = avgDelta ? `<span class="stat__delta ${avgDelta > 0 ? 'is-up' : 'is-down'}">${avgDelta > 0 ? '+' : ''}${avgDelta}</span>` : '';
+  // Each tile is the number of characters in its list, and opens that list (an empty
+  // one says so)
+  const tile = (key, cls = '') => {
+    const n = officerList(key).length;
+    return `<button class="stat" type="button" data-list="${key}">
+      <span class="stat__label">${OFFICER_LISTS[key].title}</span><span class="stat__value ${n ? cls : 'is-zero'}">${n}</span>
+    </button>`;
+  };
   box.innerHTML = `
-    <div class="officer-card__head">
-      <h2>Offisersoversikt</h2>
-      <button class="officer-lock" type="button" data-officer-lock>${tabler('lock', 'officer-lock__icon')}Lås</button>
-    </div>
+    <h2 class="officer-card__title">Offisersoversikt</h2>
     <div class="stats">
-      ${tile('Aktive i dag', today, of)}
-      ${tile('Aktive siste 7 d', week, of)}
-      ${tile(`Inaktive ${STALE_DAYS}+ d`, stale, '', stale ? 'is-stale' : '')}
-      ${tile('Snitt item level', avg ?? '–', delta)}
-    </div>
-    ${top.length ? `<div class="top-progress"><span class="stat__label">Mest progresjon (30 d)</span>${top.map((m) =>
-      `<span class="top-progress__item"><span style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span> <b class="is-up">+${off(m).ilvl30}</b></span>`).join('')}</div>` : ''}`;
+      ${tile('behind', 'is-stale')}
+      ${tile('weak', 'is-stale')}
+      ${tile('enchants', 'is-stale')}
+      ${tile('stale', 'is-stale')}
+    </div>`;
+}
+
+// ── Officer lists (the sheet) ──────────────────────────────────────────────
+const ago = (days) => Date.now() - days * 864e5;
+const newestLogin = (a, b) => (off(b).lastLogin || 0) - (off(a).lastLogin || 0);
+const loginValue = (m) => {
+  const o = off(m);
+  const stale = o.lastLogin < ago(STALE_DAYS);
+  return `<span class="${stale ? 'is-stale' : ''}" title="Sist innlogget ${new Date(o.lastLogin).toLocaleString('nb-NO')}">${since(o.lastLogin)}</span>`;
+};
+const exact = (n) => n.toFixed(2);
+
+// Which raiders each tile counts, in what order the sheet lists them, and what each
+// row shows under the name (sub) and on the right (value)
+const isStale = (o) => o.lastLogin && o.lastLogin < ago(STALE_DAYS);
+// "Well below" the team, in item levels (config.json, so it can be tuned without code)
+const behindBy = () => config.behindIlvl ?? 3;
+// Median exact item level of the active raiders: a few very geared players don't pull
+// it up the way they would an average
+function teamMedian() {
+  const v = data.members.filter((m) => inView(m) && !isStale(off(m)) && off(m).ilvlExact != null).map((m) => off(m).ilvlExact).sort((a, b) => a - b);
+  if (!v.length) return null;
+  const mid = Math.floor(v.length / 2);
+  return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
+}
+const gap = (m, median) => off(m).ilvlExact - median;
+// "Well below" the character's own average, for a single slot (config.json)
+const weakBy = () => config.weakSlotIlvl ?? 10;
+// Equipped items far below the character's own exact average, weakest first
+const weakSlots = (m) => {
+  const avg = off(m).ilvlExact;
+  if (avg == null || !m._stats) return [];
+  return REAL_SLOTS.map(([slot, label]) => ({ label, item: m._stats.bySlot[slot] }))
+    .filter(({ item }) => item?.ilvl != null && item.ilvl <= avg - weakBy())
+    .sort((a, b) => a.item.ilvl - b.item.ilvl);
+};
+// While history is younger than the window, say how much there is
+const days = (n) => `${n} ${n === 1 ? 'dag' : 'dager'}`;
+const young = (n) => (officerDays[n] < n ? ` Bygger på ${days(officerDays[n])} med historikk så langt.` : '');
+
+const OFFICER_LISTS = {
+  // Not progressing and behind the team (upgrades = slots that got a new item with a
+  // higher item level, see scripts/officer.mjs): bad luck is fine when you're already geared,
+  // not when you're far behind (the inactive are listed on their own)
+  behind: {
+    title: 'Henger etter',
+    desc: (median) => `Ingen oppgraderinger de siste 7 dagene og minst ${behindBy()} item level under medianen${median != null ? ` (${exact(median)})` : ''}. Inaktive spillere er ikke med.${young(7)}`,
+    pick: (o, median) => median != null && o.upgrades7 === 0 && !isStale(o) && o.ilvlExact != null && o.ilvlExact <= median - behindBy(),
+    // Furthest behind first
+    sort: (a, b, median) => gap(a, median) - gap(b, median) || byName(a, b),
+    sub: (m) => [`<b>${exact(off(m).ilvlExact)}</b> ilvl`, off(m).lastLogin && `sist innlogget ${since(off(m).lastLogin)}`].filter(Boolean).join(' · '),
+    value: (m, median) => `<span class="is-down">${exact(gap(m, median)).replace('-', '−')}</span>`,
+  },
+  // Longest gone first
+  // Where someone lags: slots far below their own average
+  weak: {
+    title: 'Svake slots',
+    desc: () => `Items minst ${weakBy()} item level under karakterens eget snitt. Inaktive spillere er ikke med.`,
+    pick: (o, _median, m) => !isStale(o) && weakSlots(m).length > 0,
+    // Most weak slots first, then the weakest item
+    sort: (a, b) => weakSlots(b).length - weakSlots(a).length || weakSlots(a)[0].item.ilvl - weakSlots(b)[0].item.ilvl || byName(a, b),
+    sub: (m) => weakSlots(m).map(({ label, item }) => `${label} <b>${item.ilvl}</b>`).join(' · '),
+    value: (m) => `<span class="is-down">${weakSlots(m).length}</span>`,
+  },
+  enchants: {
+    title: 'Mangler enchant',
+    desc: () => 'Slots som kan enchantes, men ikke er det. Inaktive spillere er ikke med.',
+    pick: (o, _median, m) => !isStale(o) && m._stats?.missing > 0,
+    sort: (a, b) => b._stats.missing - a._stats.missing || byName(a, b),
+    sub: (m) => m._stats.missingSlots.join(' · '),
+    value: (m) => `<span class="is-down">${m._stats.missing}</span>`,
+  },
+  // Just the names (in class colour) and how long they've been gone
+  stale: { title: 'Inaktive', empty: 'Ingen inaktive.', desc: () => `Ikke logget inn på ${STALE_DAYS} dager eller mer.`, pick: isStale, sort: (a, b) => newestLogin(b, a), compact: true, value: loginValue },
+};
+const officerList = (key) => {
+  const list = OFFICER_LISTS[key];
+  const median = teamMedian();
+  return data.members.filter((m) => inView(m) && list.pick(off(m), median, m)).sort((a, b) => list.sort(a, b, median));
+};
+
+function openOfficerSheet(key) {
+  const sheet = $('#officer-sheet');
+  const list = OFFICER_LISTS[key];
+  const members = officerList(key);
+  const median = teamMedian();
+  sheet.querySelector('.sheet__title').innerHTML = `${list.title}<span class="sheet__count">${members.length}</span>`;
+  // What the list means, when that isn't obvious from the title
+  const desc = sheet.querySelector('.sheet__desc');
+  desc.hidden = !list.desc;
+  desc.textContent = list.desc?.(median) || '';
+  // Info only: the rows aren't links or buttons
+  sheet.querySelector('.sheet-list').innerHTML = members.length ? members.map((m) => `<li class="sheet-row${list.compact ? ' sheet-row--compact' : ''}">
+    ${list.compact ? '' : `<span class="spec-icon" style="background-image:url('${ICON_URL(specIcon(m))}')"></span>`}
+    <span class="who"><span class="name" style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span>${list.compact ? '' : `<span class="sub">${list.sub(m)}</span>`}</span>
+    <span class="sheet-row__value">${list.value(m, median)}</span>
+  </li>`).join('') : list.empty ? `<li class="sheet-empty">${list.empty}</li>` : '';
+  const viewport = sheet.querySelector('.sheet__scroll');
+  viewport.scrollTop = 0;
+  lockScroll(sheet);
+  sheet.showModal();
+  // As in the design system: park focus on the scrolling viewport, so no button shows a
+  // stray ring on open and the arrow keys scroll the list
+  viewport.tabIndex = -1;
+  viewport.focus({ preventScroll: true });
+}
+
+function officerSheetInit() {
+  const sheet = $('#officer-sheet');
+  sheet.querySelector('[data-sheet-close]').innerHTML = tabler('x', 'sheet__close-icon');
+  $('#officer-summary').addEventListener('click', (e) => {
+    const opener = e.target.closest('[data-list]');
+    if (opener) openOfficerSheet(opener.dataset.list);
+  });
+  sheet.addEventListener('click', (e) => {
+    if (e.target.closest('[data-sheet-close]')) return sheet.close();
+    // Backdrop click: the target is the <dialog> itself, outside its box
+    if (e.target === sheet) {
+      const r = sheet.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) sheet.close();
+    }
+  });
+  scrollArea(sheet.querySelector('[data-scroll-area]'));
 }
 
 // In the open view: items gained in the last 30 days
 function officerNewItems(m) {
-  const items = officer && off(m).newItems;
+  // Upgrades first, then the rest of what's new
+  const items = officer && off(m).newItems?.toSorted((a, b) => (b.upgrade ? 1 : 0) - (a.upgrade ? 1 : 0));
   if (!items?.length) return '';
-  const link = (g) => `<a class="icon q-${g.quality}"${iconStyle(g)} href="${WOWHEAD_URL(g.id)}" target="_blank" rel="noopener" aria-label="${esc(g.name)}"></a>`;
+  const link = (g) => `<a class="icon q-${g.quality}"${iconStyle(g)} href="${WOWHEAD_URL(g.id)}" target="_blank" rel="noopener" aria-label="${esc(g.name)}${g.upgrade ? ' (oppgradering)' : ''}"></a>`;
   return `<div class="officer-new"><span class="officer-new__label">Nytt siden ${esc(off(m).since)}</span>${items.map(link).join('')}</div>`;
 }
 
@@ -680,66 +864,104 @@ function officerInit() {
   const form = dialog.querySelector('form');
   const input = dialog.querySelector('input');
   const error = dialog.querySelector('.officer-error');
-  const setMode = (stats) => {
-    officer = stats;
-    document.body.classList.toggle('is-officer', Boolean(stats));
-    // The corner lock is only the way in; once unlocked, "Lås" lives in the summary card
-    btn.hidden = Boolean(stats);
-    sortMenu();
+  const reveal = dialog.querySelector('[data-reveal]');
+  // Eye toggle: show what's typed, or hide it again
+  const setReveal = (on) => {
+    input.type = on ? 'text' : 'password';
+    reveal.setAttribute('aria-pressed', String(on));
+    reveal.setAttribute('aria-label', on ? 'Skjul passord' : 'Vis passord');
+    reveal.innerHTML = tabler(on ? 'eyeOff' : 'eye', 'officer-reveal__icon');
+  };
+  setReveal(false);
+  // Keep focus (and the caret) in the field while toggling
+  reveal.addEventListener('pointerdown', (e) => e.preventDefault());
+  reveal.addEventListener('click', () => {
+    setReveal(input.type === 'password');
+    input.focus();
+  });
+  const setMode = (payload) => {
+    officer = payload?.stats || null;
+    officerDays = { 7: payload?.days7 ?? 0, 30: payload?.days30 ?? 0 };
+    document.body.classList.toggle('is-officer', Boolean(payload));
+    // The corner button turns from lock (log in) to logout; CSS swaps the icon
+    document.documentElement.classList.toggle('is-unlocked', Boolean(payload));
+    btn.setAttribute('aria-label', payload ? 'Logg ut av offisersvisning' : 'Offisersvisning');
     renderOfficerSummary();
     render();
   };
-  const remember = (pw) => { try { pw ? sessionStorage.setItem('officer-pw', pw) : sessionStorage.removeItem('officer-pw'); } catch { /* storage blocked */ } };
-
-  btn.innerHTML = tabler('lock', 'officer-btn__icon');
-  // Lock page scroll while the dialog is open, padding by the scrollbar's width (0 with
-  // overlay scrollbars) so the layout stays put
-  const root = document.documentElement;
-  const lock = () => {
-    const bar = innerWidth - root.clientWidth;
-    root.style.paddingRight = bar ? `${bar}px` : '';
-    // Positioned-to-the-viewport things (the lock button) need the same offset
-    root.style.setProperty('--scrollbar-comp', `${bar}px`);
-    root.classList.add('is-locked');
+  // The password and the decrypted officer data, for this tab only: a reload then shows officer
+  // mode straight away instead of after the (deliberately slow) key derivation
+  const remember = (pw, payload) => {
+    try {
+      if (pw) {
+        sessionStorage.setItem('officer-pw', pw);
+        sessionStorage.setItem('officer-data', JSON.stringify(payload));
+      } else {
+        sessionStorage.removeItem('officer-pw');
+        sessionStorage.removeItem('officer-data');
+      }
+    } catch { /* storage blocked */ }
   };
-  dialog.addEventListener('close', () => {
-    root.classList.remove('is-locked');
-    root.style.paddingRight = '';
-    root.style.removeProperty('--scrollbar-comp');
-  });
 
-  $('#officer-summary').addEventListener('click', (e) => {
-    if (!e.target.closest('[data-officer-lock]')) return;
+  officerSheetInit();
+  // Logging out asks first
+  const logout = $('#officer-logout');
+  logout.querySelector('[data-cancel]').addEventListener('click', () => logout.close());
+  logout.querySelector('form').addEventListener('submit', () => {
+    // method="dialog" closes it; focus goes back to the corner button, now the lock
     remember(null);
     setMode(null);
-    btn.focus();
   });
   btn.addEventListener('click', () => {
+    if (officer) {
+      lockScroll(logout);
+      logout.showModal();
+      return;
+    }
     error.hidden = true;
     input.value = '';
-    lock();
+    setReveal(false);
+    lockScroll(dialog);
     dialog.showModal();
   });
+  // Avbryt is a plain button, not a submit: Enter submits with the form's first submit
+  // button, so a submit-type Avbryt would swallow Enter
+  dialog.querySelector('[data-cancel]').addEventListener('click', () => dialog.close());
   form.addEventListener('submit', async (e) => {
-    if (e.submitter?.value === 'cancel') return; // native close
     e.preventDefault();
     try {
-      const stats = await decryptOfficer(input.value);
-      remember(input.value);
+      const payload = await decryptOfficer(input.value);
+      remember(input.value, payload);
       dialog.close();
       // The dialog hands focus back to the button, which would show its ring after Enter
       btn.blur();
-      setMode(stats);
+      setMode(payload);
     } catch {
       error.hidden = false;
       input.select();
     }
   });
 
-  // Same tab, already unlocked: stay unlocked across reloads
+  // Same tab, already unlocked: stay unlocked across reloads. Show the cached data before
+  // the first render, then decrypt the current file to pick up a newer fetch
   let saved = null;
-  try { saved = sessionStorage.getItem('officer-pw'); } catch { /* storage blocked */ }
-  if (saved) decryptOfficer(saved).then(setMode).catch(() => remember(null));
+  let cached = null;
+  try {
+    saved = sessionStorage.getItem('officer-pw');
+    cached = JSON.parse(sessionStorage.getItem('officer-data'));
+  } catch { /* storage blocked or bad JSON */ }
+  if (!saved) return;
+  if (cached) setMode(cached);
+  decryptOfficer(saved)
+    .then((payload) => {
+      remember(saved, payload);
+      if (JSON.stringify(payload) !== JSON.stringify(cached)) setMode(payload);
+    })
+    // Password changed since (or the file is gone): back to locked
+    .catch(() => {
+      remember(null);
+      setMode(null);
+    });
 }
 
 init();

@@ -73,6 +73,8 @@ function slimItem(it) {
     enchant: permanent ? (permanent.display_string || 'Enchanted').replace(/^Enchanted:\s*/, '') : null,
     enchantId: permanent?.enchantment_id || null,
     set: it.set?.display_string || null,
+    // A two-hander fills the off hand too, which counts toward average item level
+    ...(it.inventory_type?.type === 'TWOHWEAPON' && { twoHand: true }),
   };
 }
 
@@ -177,23 +179,39 @@ try {
   // First run (or unreadable file): nothing to compare against or reuse icons from
 }
 
-// Item icons. Reuse the ones from the last run so we only look up new items.
-const icons = new Map();
-for (const m of previous?.members || []) for (const g of m.gear || []) if (g.icon) icons.set(g.id, g.icon);
+// Item icons and item levels (static item data). Reuse the ones from the last run so we
+// only look up new items.
+const known = new Map();
+for (const m of previous?.members || []) {
+  for (const g of m.gear || []) if (g.icon && g.ilvl != null) known.set(g.id, { icon: g.icon, ilvl: g.ilvl });
+}
 const allItems = members.flatMap((m) => m.gear || []);
-const missingIcons = [...new Set(allItems.map((g) => g.id))].filter((id) => !icons.has(id));
-console.log(`Looking up ${missingIcons.length} new item icons...`);
-await pool(missingIcons, async (id) => {
+const missing = [...new Set(allItems.map((g) => g.id))].filter((id) => !known.has(id));
+console.log(`Looking up ${missing.length} new items...`);
+await pool(missing, async (id) => {
+  const info = { icon: null, ilvl: null };
   try {
     const media = await api(`/data/wow/media/item/${id}`, STATIC_NS);
     const url = media?.assets?.find((a) => a.key === 'icon')?.value;
     // Keep just the file name, e.g. "inv_helmet_03"
-    if (url) icons.set(id, url.split('/').pop().replace(/\.jpg$/, ''));
+    if (url) info.icon = url.split('/').pop().replace(/\.jpg$/, '');
   } catch (err) {
     console.warn(`No icon for item ${id}: ${err.message}`);
   }
+  try {
+    // Item level, for counting gear upgrades in the officer stats
+    info.ilvl = (await api(`/data/wow/item/${id}`, STATIC_NS))?.level ?? null;
+  } catch (err) {
+    console.warn(`No item level for item ${id}: ${err.message}`);
+  }
+  known.set(id, info);
 });
-for (const g of allItems) g.icon = icons.get(g.id) || null;
+for (const g of allItems) {
+  g.icon = known.get(g.id)?.icon || null;
+  g.ilvl = known.get(g.id)?.ilvl ?? null;
+}
+const withIlvl = allItems.filter((g) => g.ilvl != null).length;
+console.log(`Item levels known for ${withIlvl} of ${allItems.length} equipped items.`);
 
 members.sort((a, b) => a.name.localeCompare(b.name));
 

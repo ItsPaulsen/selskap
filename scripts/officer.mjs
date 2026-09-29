@@ -63,6 +63,52 @@ async function writeBox(file, password, value, previous) {
   return true;
 }
 
+// Gear upgrades: slots that now hold an item they didn't, with a higher item level
+// than what was there. Rings and trinkets go in either of their two slots, so each
+// pair is compared as a group; shirt and tabard don't count.
+const SKIP_SLOTS = new Set(['SHIRT', 'TABARD']);
+const slotGroup = (slot) => slot.replace(/_[12]$/, '');
+function groupGear(gear) {
+  const groups = {};
+  for (const [slot, [id, ilvl]] of Object.entries(gear)) {
+    if (SKIP_SLOTS.has(slot)) continue;
+    (groups[slotGroup(slot)] ||= []).push({ id, ilvl });
+  }
+  return groups;
+}
+// now/then: { slot: [id, ilvl] }. Returns the ids of the items that are upgrades.
+function upgrades(now, then) {
+  const before = groupGear(then);
+  const ids = [];
+  for (const [group, items] of Object.entries(groupGear(now))) {
+    const old = before[group] || [];
+    const oldIds = new Set(old.map((g) => g.id));
+    const nowIds = new Set(items.map((g) => g.id));
+    // New items against the ones they replaced, weakest with weakest; an empty
+    // slot counts as item level 0
+    const added = items.filter((g) => !oldIds.has(g.id)).sort((a, b) => (a.ilvl ?? 0) - (b.ilvl ?? 0));
+    const replaced = old.filter((g) => !nowIds.has(g.id)).sort((a, b) => (a.ilvl ?? 0) - (b.ilvl ?? 0));
+    added.forEach((g, i) => {
+      const was = replaced[i]?.ilvl ?? 0;
+      if (g.ilvl != null && g.ilvl > was) ids.push(g.id);
+    });
+  }
+  return ids;
+}
+
+// Average item level to two decimals (Blizzard's equipped_item_level is rounded): every
+// slot but shirt and tabard, an empty one counting 0, and a two-hander counted in the
+// off hand as well. Null when an item's level is unknown.
+const ILVL_SLOTS = 17;
+function exactIlvl(gear) {
+  const worn = gear.filter((g) => !SKIP_SLOTS.has(g.slot));
+  if (worn.some((g) => g.ilvl == null)) return null;
+  let sum = worn.reduce((n, g) => n + g.ilvl, 0);
+  const main = worn.find((g) => g.slot === 'MAIN_HAND');
+  if (main?.twoHand && !worn.some((g) => g.slot === 'OFF_HAND')) sum += main.ilvl;
+  return Math.round((sum / ILVL_SLOTS) * 100) / 100;
+}
+
 const day = (d) => d.toISOString().slice(0, 10);
 const daysAgo = (n) => day(new Date(Date.now() - n * 864e5));
 
@@ -76,12 +122,16 @@ export async function updateOfficerData(members, logins, dataDir) {
   const historyFile = new URL('history.enc.json', dataDir);
   const officerFile = new URL('officer.enc.json', dataDir);
 
-  // History: { days: { 'YYYY-MM-DD': { slug: { ilvl, items: [ids] } } } }, one per day
+  // History: { days: { 'YYYY-MM-DD': { slug: { ilvl, gear: { slot: [id, ilvl] } } } } }, one
+  // per day (older snapshots have items: [ids] instead of gear, from before item levels)
   const oldHistory = await readBox(historyFile, password);
   const history = structuredClone(oldHistory || { days: {} });
   const today = day(new Date());
   history.days[today] = Object.fromEntries(
-    members.filter((m) => m.gear).map((m) => [m.slug, { ilvl: m.ilvl ?? null, items: m.gear.map((g) => g.id) }])
+    members.filter((m) => m.gear).map((m) => [m.slug, {
+      ilvl: m.ilvl ?? null,
+      gear: Object.fromEntries(m.gear.map((g) => [g.slot, [g.id, g.ilvl ?? null]])),
+    }])
   );
   const cutoff = daysAgo(HISTORY_DAYS);
   for (const d of Object.keys(history.days)) if (d < cutoff) delete history.days[d];
@@ -91,25 +141,39 @@ export async function updateOfficerData(members, logins, dataDir) {
   const since = (n) => dates.find((d) => d >= daysAgo(n));
   const items = new Map(members.flatMap((m) => m.gear || []).map((g) => [g.id, g]));
 
+  // How many days back each window really reaches (less than asked while history is young)
+  const covered = (n) => (since(n) ? Math.round((Date.parse(today) - Date.parse(since(n))) / 864e5) : 0);
+
   const stats = {};
+  let offByOne = 0;
   for (const m of members) {
     if (!m.gear) continue;
-    const row = { lastLogin: logins[m.slug] ?? null };
+    const now = Object.fromEntries(m.gear.map((g) => [g.slot, [g.id, g.ilvl ?? null]]));
+    const row = { lastLogin: logins[m.slug] ?? null, ilvlExact: exactIlvl(m.gear) };
+    if (row.ilvlExact != null && m.ilvl != null && Math.abs(row.ilvlExact - m.ilvl) > 1) offByOne++;
     for (const n of [7, 30]) {
       const then = history.days[since(n)]?.[m.slug];
       row[`ilvl${n}`] = then && m.ilvl != null && then.ilvl != null ? m.ilvl - then.ilvl : null;
+      // Slots upgraded since that snapshot (null without item levels to compare)
+      row[`upgrades${n}`] = then?.gear ? upgrades(now, then.gear).length : null;
     }
-    // Items worn now that weren't in the 30-day-old snapshot
+    // Items worn now that weren't in the 30-day-old snapshot, and which of them are upgrades
     const then30 = history.days[since(30)]?.[m.slug];
-    row.newItems = then30
-      ? m.gear.filter((g) => !then30.items.includes(g.id)).map((g) => ({ id: g.id, name: items.get(g.id)?.name, quality: g.quality, icon: g.icon }))
+    const thenIds = then30 && (then30.gear ? Object.values(then30.gear).map(([id]) => id) : then30.items);
+    const upgraded = new Set(then30?.gear ? upgrades(now, then30.gear) : []);
+    row.newItems = thenIds
+      ? m.gear.filter((g) => !thenIds.includes(g.id) && !SKIP_SLOTS.has(g.slot)).map((g) => ({
+        id: g.id, name: items.get(g.id)?.name, quality: g.quality, icon: g.icon, ilvl: g.ilvl ?? null, upgrade: upgraded.has(g.id),
+      }))
       : [];
     row.since = since(30) || today;
     stats[m.slug] = row;
   }
+  // A sanity check on the exact average against Blizzard's rounded one
+  if (offByOne) console.log(`Exact item level differs from Blizzard's by more than 1 for ${offByOne} character(s).`);
 
   const oldOfficer = await readBox(officerFile, password);
   const wroteHistory = await writeBox(historyFile, password, history, oldHistory);
-  const wroteOfficer = await writeBox(officerFile, password, { stats }, oldOfficer);
+  const wroteOfficer = await writeBox(officerFile, password, { stats, days7: covered(7), days30: covered(30) }, oldOfficer);
   console.log(`Officer data: history ${wroteHistory ? 'updated' : 'unchanged'}, stats ${wroteOfficer ? 'updated' : 'unchanged'} (${dates.length} day(s) of history).`);
 }

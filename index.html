@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <!-- Unlocked earlier in this tab: hide the lock button from the first paint (app.js takes over) -->
+  <script>try { if (sessionStorage.getItem('officer-pw')) document.documentElement.classList.add('is-unlocked'); } catch { /* storage blocked */ }</script>
 </head>
 <body>
   <!-- Slow drifting fog over the backdrop art, faded with it (three texture layers) -->
@@ -44,20 +46,53 @@
   </section>
 
   <footer class="foot">
-    <button class="officer-btn" id="officer-btn" type="button" aria-label="Offisersvisning"></button>
+    <!-- Lock to get in, logout once in; both icons are here so the right one shows from
+         the first paint (the head script sets is-unlocked). Tabler lock / logout -->
+    <button class="officer-btn" id="officer-btn" type="button" aria-label="Offisersvisning">
+      <svg class="officer-btn__icon officer-btn__icon--lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg>
+      <svg class="officer-btn__icon officer-btn__icon--logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2"/><path d="M9 12h12l-3 -3"/><path d="M18 15l3 -3"/></svg>
+    </button>
   </footer>
 
   <dialog class="officer-dialog" id="officer-dialog" aria-labelledby="officer-title">
     <form method="dialog">
       <h2 id="officer-title">Offisers</h2>
       <p>Skriv inn passordet.</p>
-      <input type="password" name="password" autocomplete="current-password" aria-label="Passord" required>
+      <div class="officer-field">
+        <input type="password" name="password" autocomplete="current-password" aria-label="Passord" required>
+        <button class="search__btn officer-reveal" type="button" aria-label="Vis passord" aria-pressed="false" data-reveal></button>
+      </div>
       <p class="officer-error" hidden>Feil passord.</p>
       <div class="officer-actions">
-        <button type="submit" value="cancel" formnovalidate>Avbryt</button>
-        <button type="submit" value="ok">Lås opp</button>
+        <button type="button" data-cancel>Avbryt</button>
+        <button type="submit">Lås opp</button>
       </div>
     </form>
+  </dialog>
+
+  <dialog class="officer-dialog" id="officer-logout" aria-labelledby="officer-logout-title">
+    <form method="dialog">
+      <h2 id="officer-logout-title">Logg ut?</h2>
+      <p>Oversikten skjules igjen.</p>
+      <div class="officer-actions">
+        <button type="button" data-cancel>Avbryt</button>
+        <button class="is-danger" type="submit">Logg ut</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Officer summary lists: a tile opens the characters behind its number (design system Sheet) -->
+  <dialog class="sheet" id="officer-sheet" aria-labelledby="officer-sheet-title">
+    <div class="sheet__inner">
+      <header class="sheet__header">
+        <h2 class="sheet__title" id="officer-sheet-title"></h2>
+        <button class="sheet__close" type="button" aria-label="Lukk" data-sheet-close></button>
+      </header>
+      <div class="sheet__body scroll-area" data-scroll-area>
+        <div class="scroll-area__viewport sheet__scroll"><p class="sheet__desc" hidden></p><ul class="sheet-list"></ul></div>
+        <div class="scroll-area__bar" aria-hidden="true"><div class="scroll-area__thumb"></div></div>
+      </div>
+    </div>
   </dialog>
 
   <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false, hide: { sellprice: true, droppedby: true, dropchance: true } };</script>
