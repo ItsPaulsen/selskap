@@ -3,6 +3,7 @@
 // Run: CLIENT_ID=xxx CLIENT_SECRET=yyy node scripts/fetch.mjs
 
 import fs from 'node:fs/promises';
+import { updateOfficerData } from './officer.mjs';
 
 const root = new URL('../', import.meta.url);
 const cfg = JSON.parse(await fs.readFile(new URL('config.json', root), 'utf8'));
@@ -125,6 +126,7 @@ function druidRole(spec) {
   return { bear, cat, name: bear > cat ? 'Guardian' : 'Feral' };
 }
 
+const logins = {};
 await pool(geared, async (m) => {
   try {
     const eq = await api(`/profile/wow/character/${cfg.realm}/${m.slug}/equipment`);
@@ -136,6 +138,8 @@ await pool(geared, async (m) => {
   try {
     const profile = await api(`/profile/wow/character/${cfg.realm}/${m.slug}`);
     m.ilvl = profile?.equipped_item_level ?? null;
+    // Officer-only, so kept out of the public roster (see officer.mjs)
+    if (profile?.last_login_timestamp) logins[m.slug] = profile.last_login_timestamp;
   } catch {
     m.ilvl = null;
   }
@@ -193,8 +197,11 @@ for (const g of allItems) g.icon = icons.get(g.id) || null;
 
 members.sort((a, b) => a.name.localeCompare(b.name));
 
-// Only write if something changed, so we don't commit (and redeploy) every hour
+// Encrypted officer stats (last login, gear over time); runs every time, since logins
+// change even when the public roster doesn't
+await updateOfficerData(members, logins, new URL('data/', root));
 
+// Only write if something changed, so we don't commit (and redeploy) every hour
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 if (previous && same(previous.members, members) && same(previous.rankNames, cfg.rankNames || {})) {
   console.log('No changes since last run.');

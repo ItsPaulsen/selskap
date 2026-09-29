@@ -40,6 +40,23 @@
   <ul id="roster" class="roster"></ul>
   </section>
 
+  <footer class="foot">
+    <button class="officer-btn" id="officer-btn" type="button">Offiser</button>
+  </footer>
+
+  <dialog class="officer-dialog" id="officer-dialog" aria-labelledby="officer-title">
+    <form method="dialog">
+      <h2 id="officer-title">Offisersvisning</h2>
+      <p>Sist innlogget og progresjon. Skriv inn passordet.</p>
+      <input type="password" name="password" autocomplete="current-password" aria-label="Passord" required>
+      <p class="officer-error" hidden>Feil passord.</p>
+      <div class="officer-actions">
+        <button type="submit" value="cancel" formnovalidate>Avbryt</button>
+        <button type="submit" value="ok">Lås opp</button>
+      </div>
+    </form>
+  </dialog>
+
   <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false, hide: { sellprice: true, droppedby: true, dropchance: true } };</script>
   <script src="https://wow.zamimg.com/js/tooltips.js"></script>
   <script src="app.js"></script>

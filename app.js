@@ -130,6 +130,9 @@ function filtered() {
     name: byName,
     ilvl: (a, b) => (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
     enchants: (a, b) => s(b).missing - s(a).missing || byName(a, b),
+    // Officer sorts (only offered once unlocked)
+    login: (a, b) => (off(b).lastLogin || 0) - (off(a).lastLogin || 0) || byName(a, b),
+    progress: (a, b) => (off(b).ilvl30 ?? -99) - (off(a).ilvl30 ?? -99) || byName(a, b),
   };
   return list.sort(sorters[state.sort]);
 }
@@ -190,7 +193,7 @@ function renderDetail(m, st) {
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
     <div class="doll-figure">${figure}</div>
     <div class="doll-col right">${col(PAPERDOLL.right)}</div>
-  </div></div>`;
+  </div>${officerNewItems(m)}</div>`;
 }
 
 function renderRow(m) {
@@ -201,7 +204,7 @@ function renderRow(m) {
   const open = state.open === m.slug;
   // Class is left out: the name color and spec icon already say it (still searchable)
   // The spec icon says the spec (name and talent points on hover); item level below the name
-  const sub = m.ilvl ? `<span class="sub"><b>${m.ilvl}</b> ilvl</span>` : '';
+  const sub = `<span class="sub">${[m.ilvl && `<b>${m.ilvl}</b> ilvl`, ...officerBits(m)].filter(Boolean).join(' · ')}</span>`;
   const specTitle = m.spec ? `${m.spec.name.replace(' Combat', '')}: ${m.spec.trees}` : cls.name;
   // Spec icon, falling back to the class icon when the spec is unknown
   const specIcon = SPEC_ICONS[m.classId]?.[m.spec?.name] || `classicon_${cls.name.toLowerCase()}`;
@@ -560,6 +563,14 @@ async function init() {
 
   const classIds = [...new Set(data.members.map((m) => m.classId))].sort((a, b) => CLASSES[a]?.name.localeCompare(CLASSES[b]?.name));
   classChips(classIds);
+  sortMenu();
+  officerInit();
+  render();
+}
+
+// Rebuilt when officer mode turns on or off, since it adds two sorts
+function sortMenu() {
+  if (!officer && ['login', 'progress'].includes(state.sort)) state.sort = 'ilvl';
   menu($('#sort-menu'), {
     label: 'Sorter etter',
     value: state.sort,
@@ -568,12 +579,103 @@ async function init() {
       { value: 'ilvl', label: 'Item level' },
       { value: 'enchants', label: 'Mangler enchant' },
       { value: 'name', label: 'Navn (A–Å)' },
+      ...(officer ? [{ value: 'login', label: 'Sist innlogget' }, { value: 'progress', label: 'Mest progresjon' }] : []),
     ],
     // The enchant sort hides fully enchanted characters, so recount the chips
     onChange: (v) => { state.sort = v; drawChips(); render(); },
   });
+}
 
-  render();
+// ── Officer mode ───────────────────────────────────────────────────────────
+// Last login and gear progress live in data/officer.enc.json, encrypted by the fetch
+// script with OFFICER_PASSWORD (see scripts/officer.mjs). The password is asked for
+// here and the file is decrypted in the browser; it's remembered for this tab only.
+let officer = null; // { slug: { lastLogin, ilvl7, ilvl30, newItems, since } }
+const off = (m) => officer?.[m.slug] || {};
+const STALE_DAYS = 14;
+
+async function decryptOfficer(password) {
+  const box = await (await fetch('data/officer.enc.json', { cache: 'no-store' })).json();
+  const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: unb64(box.salt), iterations: box.iterations, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+  );
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, key, unb64(box.data));
+  return JSON.parse(new TextDecoder().decode(plain)).stats;
+}
+
+// "i dag", "i går", "3 d", "2 uker", "3 mnd"
+function since(ts) {
+  const d = Math.floor((Date.now() - ts) / 864e5);
+  if (d <= 0) return 'i dag';
+  if (d === 1) return 'i går';
+  if (d < 14) return `${d} d`;
+  if (d < 60) return `${Math.floor(d / 7)} uker`;
+  return `${Math.floor(d / 30)} mnd`;
+}
+
+// Extra bits on the row's ilvl line: last login, and 30-day ilvl change when there is one
+function officerBits(m) {
+  if (!officer) return [];
+  const o = off(m);
+  const bits = [];
+  if (o.lastLogin) {
+    const stale = Date.now() - o.lastLogin > STALE_DAYS * 864e5;
+    bits.push(`<span class="${stale ? 'is-stale' : ''}" title="Sist innlogget ${new Date(o.lastLogin).toLocaleString('nb-NO')}">${since(o.lastLogin)}</span>`);
+  }
+  if (o.ilvl30) bits.push(`<span class="${o.ilvl30 > 0 ? 'is-up' : 'is-down'}" title="Endring i item level siden ${o.since}">${o.ilvl30 > 0 ? '+' : ''}${o.ilvl30}</span>`);
+  return bits;
+}
+
+// In the open view: items gained in the last 30 days
+function officerNewItems(m) {
+  const items = officer && off(m).newItems;
+  if (!items?.length) return '';
+  const link = (g) => `<a class="icon q-${g.quality}"${iconStyle(g)} href="${WOWHEAD_URL(g.id)}" target="_blank" rel="noopener" aria-label="${esc(g.name)}"></a>`;
+  return `<div class="officer-new"><span class="officer-new__label">Nytt siden ${esc(off(m).since)}</span>${items.map(link).join('')}</div>`;
+}
+
+function officerInit() {
+  const btn = $('#officer-btn');
+  const dialog = $('#officer-dialog');
+  const form = dialog.querySelector('form');
+  const input = dialog.querySelector('input');
+  const error = dialog.querySelector('.officer-error');
+  const setMode = (stats) => {
+    officer = stats;
+    document.body.classList.toggle('is-officer', Boolean(stats));
+    btn.textContent = stats ? 'Lås offisersvisning' : 'Offiser';
+    sortMenu();
+    render();
+  };
+  const remember = (pw) => { try { pw ? sessionStorage.setItem('officer-pw', pw) : sessionStorage.removeItem('officer-pw'); } catch { /* storage blocked */ } };
+
+  btn.addEventListener('click', () => {
+    if (officer) { remember(null); setMode(null); return; }
+    error.hidden = true;
+    input.value = '';
+    dialog.showModal();
+  });
+  form.addEventListener('submit', async (e) => {
+    if (e.submitter?.value === 'cancel') return; // native close
+    e.preventDefault();
+    try {
+      const stats = await decryptOfficer(input.value);
+      remember(input.value);
+      dialog.close();
+      setMode(stats);
+    } catch {
+      error.hidden = false;
+      input.select();
+    }
+  });
+
+  // Same tab, already unlocked: stay unlocked across reloads
+  let saved = null;
+  try { saved = sessionStorage.getItem('officer-pw'); } catch { /* storage blocked */ }
+  if (saved) decryptOfficer(saved).then(setMode).catch(() => remember(null));
 }
 
 init();
