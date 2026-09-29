@@ -22,8 +22,14 @@ const SLOTS = [
 const ICON_URL = (icon) => `https://wow.zamimg.com/images/wow/icons/large/${icon}.jpg`;
 const iconStyle = (item) => (item.icon ? ` style="background-image:url('${ICON_URL(esc(item.icon))}')"` : '');
 const WOWHEAD_URL = (id) => `https://www.wowhead.com/classic/item=${id}`;
-// Tells Wowhead's tooltip which enchant the item has
-const whData = (item) => (item.enchantId ? ` data-wowhead="ench=${item.enchantId}"` : '');
+// Tells Wowhead's tooltip the item's enchant and, for set items, which pieces
+// the character wears so the tooltip shows e.g. (5/8) and the active bonuses
+function whData(item, st) {
+  const params = [];
+  if (item.enchantId) params.push(`ench=${item.enchantId}`);
+  if (item.set) params.push(`pcs=${st.pieces}`);
+  return params.length ? ` data-wowhead="${params.join('&amp;')}"` : '';
+}
 const REAL_SLOTS = SLOTS.filter(Boolean);
 // Ranks 0 (GM), 1 (officer) and 2 (raider) count as the raid team
 const RAIDER_MAX_RANK = 2;
@@ -46,7 +52,8 @@ function stats(m) {
   if (!m.gear) return null;
   const bySlot = Object.fromEntries(m.gear.map((g) => [g.slot, g]));
   const missing = REAL_SLOTS.filter(([s]) => needsEnchant(bySlot[s])).length;
-  return { bySlot, missing };
+  const pieces = m.gear.map((g) => g.id).join(':');
+  return { bySlot, missing, pieces };
 }
 
 function inView(m) {
@@ -96,7 +103,7 @@ function renderStrip(st) {
     if (!item) return `<i class="icon" title="${label}: empty"></i>`;
     const warn = needsEnchant(item);
     // Wowhead's script turns links to wowhead.com into hover tooltips
-    return `<a class="icon q-${item.quality}${warn ? ' no-ench' : ''}"${iconStyle(item)} href="${WOWHEAD_URL(item.id)}"${whData(item)} target="_blank" rel="noopener" aria-label="${esc(`${label}: ${item.name}`)}"></a>`;
+    return `<a class="icon q-${item.quality}${warn ? ' no-ench' : ''}"${iconStyle(item)} href="${WOWHEAD_URL(item.id)}"${whData(item, st)} target="_blank" rel="noopener" aria-label="${esc(`${label}: ${item.name}`)}"></a>`;
   }).join('');
 }
 
@@ -113,7 +120,7 @@ function renderSlot(st, key) {
   const ench = item.enchant
     ? `<span class="ench">${esc(item.enchant)}</span>`
     : needsEnchant(item) ? '<span class="ench missing">No enchant</span>' : '';
-  const link = `href="${WOWHEAD_URL(item.id)}"${whData(item)} target="_blank" rel="noopener"`;
+  const link = `href="${WOWHEAD_URL(item.id)}"${whData(item, st)} target="_blank" rel="noopener"`;
   return `<div class="slot">
     <a class="icon q-${item.quality}"${iconStyle(item)} ${link} aria-label="${esc(item.name)}"></a>
     <span class="slot-text"><a class="t-${item.quality}" ${link}>${esc(item.name)}</a>${ench}</span>
