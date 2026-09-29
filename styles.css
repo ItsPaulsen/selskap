@@ -122,7 +122,6 @@ button, input, select { font: inherit; color: inherit; }
 }
 /* The open character shows its gear below, so hide the row's icon strip */
 .row[aria-expanded="true"] .strip { display: none; }
-.row.no-gear { cursor: default; }
 
 .spec-icon { width: 36px; height: 36px; border-radius: 4px; border: 1px solid var(--line); background: var(--q-empty) center / cover no-repeat; }
 
@@ -169,7 +168,6 @@ button, input, select { font: inherit; color: inherit; }
 .t-LEGENDARY { color: var(--q-legendary); }
 
 
-.level-only { color: var(--muted); font-size: 14px; text-align: right; }
 
 /* Expanded detail */
 /* Expanded detail: armory-style paperdoll */
@@ -212,8 +210,7 @@ button, input, select { font: inherit; color: inherit; }
 
 @media (max-width: 720px) {
   .row { grid-template-columns: 36px 1fr; row-gap: 10px; }
-  .row .strip, .row .level-only { grid-column: 2 / -1; grid-row: 2; }
-  .row .level-only { text-align: left; }
+  .row .strip { grid-column: 2 / -1; grid-row: 2; }
   /* Full row width and tighter spacing so ten 28px armor icons fit on a 360px phone */
   .row .strip { grid-column: 1 / -1; }
   .strip { justify-content: flex-start; column-gap: 12px; }

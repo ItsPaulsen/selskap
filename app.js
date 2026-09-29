@@ -72,6 +72,8 @@ function stats(m) {
 
 function inView(m) {
   if (m.level < (data.gearMinLevel || 60)) return false;
+  // Blizzard has no gear for characters that haven't logged in for a long time; skip them
+  if (!m.gear) return false;
   return state.view !== 'raiders' || m.rank <= RAIDER_MAX_RANK;
 }
 
@@ -177,18 +179,13 @@ function renderRow(m) {
   // Spec icon, falling back to the class icon when the spec is unknown
   const specIcon = SPEC_ICONS[m.classId]?.[m.spec?.name] || `classicon_${cls.name.toLowerCase()}`;
 
-  const middle = st
-    ? `<div class="strip">${renderStrip(st)}</div>`
-    : '<span class="level-only">No gear data. The character may not have logged in recently.</span>';
-
-  const canOpen = Boolean(st);
   return `<li>
-    <div class="row${canOpen ? '' : ' no-gear'}" ${canOpen ? `data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}"` : ''}>
+    <div class="row" data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}">
       <span class="spec-icon" style="background-image:url('${ICON_URL(specIcon)}')"></span>
       <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span><span class="sub">${sub}</span></span>
-      ${middle}
+      <div class="strip">${renderStrip(st)}</div>
     </div>
-    ${open && st ? renderDetail(m, st) : ''}
+    ${open ? renderDetail(m, st) : ''}
   </li>`;
 }
 
