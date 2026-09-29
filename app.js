@@ -43,10 +43,6 @@ function stats(m) {
   return { bySlot, missing };
 }
 
-function rankName(rank) {
-  return data.rankNames?.[rank] ?? `Rank ${rank}`;
-}
-
 function inView(m) {
   if (m.level < (data.gearMinLevel || 60)) return false;
   return state.view !== 'raiders' || m.rank <= RAIDER_MAX_RANK;
@@ -99,16 +95,14 @@ function renderStrip(st) {
 function renderDetail(m, st) {
   const rows = REAL_SLOTS.map(([key, label]) => {
     const item = st.bySlot[key];
-    if (!item) return `<tr><td>${label}</td><td class="ench">Empty</td><td></td><td></td></tr>`;
+    if (!item) return `<tr><td>${label}</td><td class="ench">Empty</td><td></td></tr>`;
     const ench = item.enchant
       ? `<span class="ench">${esc(item.enchant)}</span>`
       : needsEnchant(item) ? '<span class="ench missing">No enchant</span>' : '';
-    const runes = item.runes?.length ? `<span class="runes">${esc(item.runes.join(', '))}</span>` : '';
     return `<tr>
       <td>${label}</td>
       <td><a class="t-${item.quality}" href="https://www.wowhead.com/classic/item=${item.id}" target="_blank" rel="noopener">${esc(item.name)}</a></td>
       <td>${ench}</td>
-      <td>${runes}</td>
     </tr>`;
   }).join('');
   return `<div class="detail"><div class="detail-wrap"><table>${rows}</table></div></div>`;
@@ -118,7 +112,9 @@ function renderRow(m) {
   const cls = CLASSES[m.classId] || { name: 'Unknown', color: '#666' };
   const st = m._stats;
   const open = state.open.has(m.slug);
-  const sub = `${cls.name}, ${esc(rankName(m.rank))}`;
+  const sub = m.spec
+    ? `<span title="${esc(m.spec.trees)}">${esc(m.spec.name)} ${cls.name}</span>`
+    : cls.name;
 
   let middle, right = '';
   if (st) {
@@ -197,7 +193,7 @@ async function init() {
   document.title = `${data.guild.name} roster`;
   $('#guild-name').textContent = data.guild.name;
   const updated = new Date(data.updatedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  $('#guild-meta').textContent = `${data.guild.realm}, ${data.guild.faction}. Updated ${updated}.`;
+  $('#guild-meta').textContent = `Updated ${updated}.`;
 
   const classIds = [...new Set(data.members.map((m) => m.classId))].sort((a, b) => CLASSES[a]?.name.localeCompare(CLASSES[b]?.name));
   $('#class-filter').insertAdjacentHTML('beforeend', classIds.map((id) => `<option value="${id}">${CLASSES[id]?.name}</option>`).join(''));

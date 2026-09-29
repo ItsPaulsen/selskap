@@ -173,7 +173,6 @@ button, input, select { font: inherit; color: inherit; }
 .detail td:first-child { color: var(--muted); width: 90px; }
 .detail .ench { color: var(--muted); }
 .detail .ench.missing { color: var(--warn); }
-.detail .runes { color: var(--gold); }
 .detail a { color: inherit; text-decoration: none; }
 .detail a:hover { text-decoration: underline; }
 .detail-wrap { overflow-x: auto; }

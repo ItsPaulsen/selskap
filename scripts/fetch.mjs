@@ -109,11 +109,10 @@ function slimSpec(res) {
     points: t.spent_points || 0,
   }));
   if (!trees.some((t) => t.points > 0)) return null;
-  const top = trees.reduce((a, b) => (b.points > a.points ? b : a));
-  return { name: top.name, points: trees.map((t) => t.points).join('/') };
+  trees.sort((a, b) => b.points - a.points);
+  return { name: trees[0].name, trees: trees.map((t) => `${t.name} ${t.points}`).join(', ') };
 }
 
-let loggedSpec = false;
 await pool(geared, async (m) => {
   try {
     const eq = await api(`/profile/wow/character/${cfg.realm}/${m.slug}/equipment`);
@@ -124,10 +123,6 @@ await pool(geared, async (m) => {
   }
   try {
     const sp = await api(`/profile/wow/character/${cfg.realm}/${m.slug}/specializations`);
-    if (sp && !loggedSpec) {
-      loggedSpec = true;
-      console.log('Spec sample:', JSON.stringify(sp).slice(0, 1500));
-    }
     m.spec = slimSpec(sp);
   } catch (err) {
     console.warn(`No spec for ${m.name}: ${err.message}`);
