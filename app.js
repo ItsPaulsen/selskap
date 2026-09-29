@@ -113,7 +113,7 @@ function renderRow(m) {
   const st = m._stats;
   const open = state.open.has(m.slug);
   const sub = m.spec
-    ? `<span title="${esc(m.spec.trees)}">${esc(m.spec.name)} ${cls.name}</span>`
+    ? `${cls.name} · <span title="${esc(m.spec.trees)}">${esc(m.spec.name.replace(' Combat', ''))}</span>`
     : cls.name;
 
   let middle, right = '';
