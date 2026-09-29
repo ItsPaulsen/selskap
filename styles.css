@@ -165,8 +165,6 @@ button, input, select { font: inherit; color: inherit; }
 .stats .bad b { color: var(--warn); }
 
 .level-only { color: var(--muted); font-size: 14px; }
-.level-bar { height: 6px; background: var(--panel); border-radius: 3px; overflow: hidden; max-width: 320px; }
-.level-bar span { display: block; height: 100%; background: var(--gold); }
 
 /* Expanded detail */
 .detail { padding: 4px 0 18px 20px; }

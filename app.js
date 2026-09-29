@@ -19,9 +19,11 @@ const SLOTS = [
   ['MAIN_HAND', 'Main hand'], ['OFF_HAND', 'Off hand'], ['RANGED', 'Ranged'],
 ];
 const REAL_SLOTS = SLOTS.filter(Boolean);
+// Ranks 0 (GM), 1 (officer) and 2 (raider) count as the raid team
+const RAIDER_MAX_RANK = 2;
 const ENCHANTABLE = new Set(['HEAD', 'SHOULDER', 'BACK', 'CHEST', 'WRIST', 'HANDS', 'LEGS', 'FEET', 'MAIN_HAND', 'OFF_HAND']);
 
-const state = { view: 'max', search: '', classId: '', sort: 'name', open: new Set() };
+const state = { view: 'raiders', search: '', classId: '', sort: 'name', open: new Set() };
 let data = null;
 
 const $ = (sel) => document.querySelector(sel);
@@ -37,40 +39,39 @@ function needsEnchant(item) {
 function stats(m) {
   if (!m.gear) return null;
   const bySlot = Object.fromEntries(m.gear.map((g) => [g.slot, g]));
-  const epics = REAL_SLOTS.filter(([s]) => ['EPIC', 'LEGENDARY'].includes(bySlot[s]?.quality)).length;
   const missing = REAL_SLOTS.filter(([s]) => needsEnchant(bySlot[s])).length;
-  return { bySlot, epics, missing, total: REAL_SLOTS.length };
+  return { bySlot, missing };
 }
 
 function rankName(rank) {
   return data.rankNames?.[rank] ?? `Rank ${rank}`;
 }
 
+function inView(m) {
+  if (m.level < (data.gearMinLevel || 60)) return false;
+  return state.view !== 'raiders' || m.rank <= RAIDER_MAX_RANK;
+}
+
 function filtered() {
-  const max = data.gearMinLevel || 60;
   const q = state.search.trim().toLowerCase();
   let list = data.members.filter((m) => {
-    if (state.view === 'max' && m.level < max) return false;
-    if (state.view === 'leveling' && m.level >= max) return false;
+    if (!inView(m)) return false;
     if (state.classId && String(m.classId) !== state.classId) return false;
     if (q && !m.name.toLowerCase().includes(q)) return false;
     return true;
   });
 
-  const s = (m) => m._stats || { epics: -1, missing: -1 };
+  const s = (m) => m._stats || { missing: -1 };
   const sorters = {
     name: (a, b) => a.name.localeCompare(b.name),
-    epics: (a, b) => s(b).epics - s(a).epics || a.name.localeCompare(b.name),
     enchants: (a, b) => s(b).missing - s(a).missing || a.name.localeCompare(b.name),
-    level: (a, b) => b.level - a.level || a.name.localeCompare(b.name),
     rank: (a, b) => a.rank - b.rank || a.name.localeCompare(b.name),
   };
   return list.sort(sorters[state.sort]);
 }
 
 function renderComposition() {
-  const max = data.gearMinLevel || 60;
-  const maxed = data.members.filter((m) => m.level >= max);
+  const maxed = data.members.filter(inView);
   const counts = {};
   maxed.forEach((m) => (counts[m.classId] = (counts[m.classId] || 0) + 1));
   const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
@@ -117,20 +118,16 @@ function renderRow(m) {
   const cls = CLASSES[m.classId] || { name: 'Unknown', color: '#666' };
   const st = m._stats;
   const open = state.open.has(m.slug);
-  const sub = `${m.level < (data.gearMinLevel || 60) ? `Level ${m.level} ` : ''}${cls.name}, ${esc(rankName(m.rank))}`;
+  const sub = `${cls.name}, ${esc(rankName(m.rank))}`;
 
   let middle, right = '';
   if (st) {
     middle = `<div class="strip">${renderStrip(st)}</div>`;
     right = `<div class="stats">
-      <span><b>${st.epics}</b>/${st.total} epic</span>
       <span class="${st.missing ? 'bad' : ''}"><b>${st.missing}</b> missing enchants</span>
     </div>`;
-  } else if (m.level >= (data.gearMinLevel || 60)) {
-    middle = '<span class="level-only">No gear data. The character may not have logged in recently.</span>';
   } else {
-    const pct = Math.round((m.level / (data.gearMinLevel || 60)) * 100);
-    middle = `<div class="level-bar" title="Level ${m.level}"><span style="width:${pct}%"></span></div>`;
+    middle = '<span class="level-only">No gear data. The character may not have logged in recently.</span>';
   }
 
   const canOpen = Boolean(st);
@@ -167,6 +164,7 @@ function bind() {
     btn.addEventListener('click', () => {
       state.view = btn.dataset.view;
       document.querySelectorAll('.segmented button').forEach((b) => b.setAttribute('aria-pressed', b === btn));
+      renderComposition();
       render();
     })
   );
