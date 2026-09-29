@@ -123,7 +123,7 @@ function renderSlot(st, key) {
   const link = `href="${WOWHEAD_URL(item.id)}"${whData(item, st)} target="_blank" rel="noopener"`;
   return `<div class="slot">
     <a class="icon q-${item.quality}"${iconStyle(item)} ${link} aria-label="${esc(item.name)}"></a>
-    <span class="slot-text"><a class="t-${item.quality}" ${link}>${esc(item.name)}</a>${ench}</span>
+    <span class="slot-text"><span class="t-${item.quality}">${esc(item.name)}</span>${ench}</span>
   </div>`;
 }
 
