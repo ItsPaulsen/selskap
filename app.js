@@ -28,7 +28,7 @@ const REAL_SLOTS = SLOTS.filter(Boolean);
 const RAIDER_MAX_RANK = 2;
 const ENCHANTABLE = new Set(['HEAD', 'SHOULDER', 'BACK', 'CHEST', 'WRIST', 'HANDS', 'LEGS', 'FEET', 'MAIN_HAND', 'OFF_HAND']);
 
-const state = { view: 'raiders', search: '', classId: '', sort: 'name', open: new Set() };
+const state = { view: 'raiders', search: '', classId: '', sort: 'name', open: null };
 let data = null;
 
 const $ = (sel) => document.querySelector(sel);
@@ -117,7 +117,7 @@ function renderDetail(m, st) {
 function renderRow(m) {
   const cls = CLASSES[m.classId] || { name: 'Unknown', color: '#666' };
   const st = m._stats;
-  const open = state.open.has(m.slug);
+  const open = state.open === m.slug;
   const sub = m.spec
     ? `${cls.name} · <span title="${esc(m.spec.trees)}">${esc(m.spec.name.replace(' Combat', ''))}</span>`
     : cls.name;
@@ -170,7 +170,8 @@ function bind() {
   $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
   const toggle = (row) => {
     const slug = row.dataset.slug;
-    state.open.has(slug) ? state.open.delete(slug) : state.open.add(slug);
+    // Only one character open at a time
+    state.open = state.open === slug ? null : slug;
     render();
     $(`.row[data-slug="${CSS.escape(slug)}"]`)?.focus();
   };
