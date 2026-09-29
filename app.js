@@ -152,7 +152,7 @@ function renderSlot(st, key) {
 function logsLink(m, cls = 'logs-link') {
   if (!config.warcraftlogs || !config.region || !config.realm) return '';
   const url = `${config.warcraftlogs}/character/${config.region}/${config.realm}/${encodeURIComponent(m.name.toLowerCase())}`;
-  return `<a class="${cls}" href="${url}" target="_blank" rel="noopener">Warcraft Logs${tabler('externalLink', 'logs-link__icon')}</a>`;
+  return `<a class="${cls}" href="${url}" target="_blank" rel="noopener" aria-label="Warcraft Logs (opens in a new tab)">Logs${tabler('externalLink', 'logs-link__icon')}</a>`;
 }
 
 function renderDetail(m, st) {

@@ -79,7 +79,7 @@ button, input, select { font: inherit; color: inherit; }
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 24px;
   padding: 22px;
   margin: 24px 0;
 }
@@ -289,7 +289,7 @@ button, input, select { font: inherit; color: inherit; }
   white-space: nowrap;
   transition: background 150ms var(--ease), opacity 150ms var(--ease), visibility 150ms;
 }
-.logs-link__icon { width: 18px; height: 18px; color: var(--muted); }
+.logs-link__icon { width: 16px; height: 16px; color: var(--muted); }
 @media (hover: hover) and (pointer: fine) {
   .logs-link:hover { background: var(--field-hover); }
 }
@@ -460,6 +460,7 @@ button, input, select { font: inherit; color: inherit; }
 
 @media (max-width: 639px) {
   .top h1 { font-size: 38px; }
+  .meta { font-size: 12px; line-height: 16px; }
   /* The sort menu shrinks to a 40px icon button next to the search */
   .menu__trigger:has(.menu__compact) { width: 40px; min-width: 0 !important; padding: 0; justify-content: center; }
   .menu__trigger:has(.menu__compact) > :not(.menu__compact) { display: none; }
