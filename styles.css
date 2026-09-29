@@ -121,6 +121,8 @@ button, input, select { font: inherit; color: inherit; }
   cursor: pointer;
 }
 .row:hover { background: rgba(255, 255, 255, 0.02); }
+.row.no-gear { cursor: default; }
+.row.no-gear:hover { background: none; }
 
 .stripe { align-self: stretch; border-radius: 2px; }
 
@@ -128,8 +130,8 @@ button, input, select { font: inherit; color: inherit; }
 .who .sub { color: var(--muted); font-size: 13px; }
 
 /* The gear strip: one icon per slot, bordered by item quality */
-.strip { display: flex; gap: 3px; flex-wrap: wrap; }
-.strip i, .detail .item i {
+.strip { display: flex; gap: 3px; flex-wrap: wrap; justify-content: flex-end; }
+.strip .icon, .detail .item i {
   width: 28px;
   height: 28px;
   border: 1px solid var(--q-empty);
@@ -138,7 +140,7 @@ button, input, select { font: inherit; color: inherit; }
   position: relative;
   flex: none;
 }
-.strip i.no-ench::after {
+.strip .icon.no-ench::after {
   content: '';
   position: absolute;
   left: 4px; right: 4px; bottom: -6px;
@@ -163,7 +165,7 @@ button, input, select { font: inherit; color: inherit; }
 .t-LEGENDARY { color: var(--q-legendary); }
 
 
-.level-only { color: var(--muted); font-size: 14px; }
+.level-only { color: var(--muted); font-size: 14px; text-align: right; }
 
 /* Expanded detail */
 .detail { padding: 4px 0 18px 20px; }
@@ -171,7 +173,7 @@ button, input, select { font: inherit; color: inherit; }
 .detail td { padding: 5px 12px 5px 0; vertical-align: middle; }
 .detail .item { display: inline-flex; align-items: center; gap: 8px; }
 .detail .item i { width: 22px; height: 22px; border-radius: 3px; }
-.detail td:first-child { color: var(--muted); width: 90px; }
+.detail td:first-child { padding-right: 24px; }
 .detail .ench { color: var(--muted); }
 .detail .ench.missing { color: var(--warn); }
 .detail a { color: inherit; text-decoration: none; }
@@ -184,12 +186,12 @@ button, input, select { font: inherit; color: inherit; }
 @media (max-width: 720px) {
   .row { grid-template-columns: 4px 1fr; row-gap: 10px; }
   .row .strip, .row .level-only { grid-column: 2 / -1; grid-row: 2; }
+  .row .level-only { text-align: left; }
   /* Icons shrink so all 19 slots fit on one line */
   .strip { gap: 2px; flex-wrap: nowrap; }
-  .strip i { flex: 1 1 0; min-width: 0; max-width: 24px; width: auto; height: auto; aspect-ratio: 1; border-radius: 3px; }
+  .strip .icon { flex: 1 1 0; min-width: 0; max-width: 24px; width: auto; height: auto; aspect-ratio: 1; border-radius: 3px; }
   .strip .gap { width: 4px; flex: none; }
   .detail { padding-left: 12px; }
-  .detail td:nth-child(4) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

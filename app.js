@@ -20,6 +20,7 @@ const SLOTS = [
 ];
 const ICON_URL = (icon) => `https://render.worldofwarcraft.com/classic-eu/icons/56/${icon}.jpg`;
 const iconStyle = (item) => (item.icon ? ` style="background-image:url('${ICON_URL(esc(item.icon))}')"` : '');
+const WOWHEAD_URL = (id) => `https://www.wowhead.com/classic/item=${id}`;
 const REAL_SLOTS = SLOTS.filter(Boolean);
 // Ranks 0 (GM), 1 (officer) and 2 (raider) count as the raid team
 const RAIDER_MAX_RANK = 2;
@@ -88,23 +89,23 @@ function renderStrip(st) {
     if (!slot) return '<span class="gap"></span>';
     const [key, label] = slot;
     const item = st.bySlot[key];
-    if (!item) return `<i title="${label}: empty"></i>`;
+    if (!item) return `<i class="icon" title="${label}: empty"></i>`;
     const warn = needsEnchant(item);
-    const title = `${label}: ${item.name}${warn ? ' (no enchant)' : ''}`;
-    return `<i class="q-${item.quality}${warn ? ' no-ench' : ''}"${iconStyle(item)} title="${esc(title)}"></i>`;
+    // Wowhead's script turns links to wowhead.com into hover tooltips
+    return `<a class="icon q-${item.quality}${warn ? ' no-ench' : ''}"${iconStyle(item)} href="${WOWHEAD_URL(item.id)}" target="_blank" rel="noopener" aria-label="${esc(`${label}: ${item.name}`)}"></a>`;
   }).join('');
 }
 
 function renderDetail(m, st) {
-  const rows = REAL_SLOTS.map(([key, label]) => {
+  // No slot labels: the icon says it all. Empty slots are left out.
+  const rows = REAL_SLOTS.map(([key]) => {
     const item = st.bySlot[key];
-    if (!item) return `<tr><td>${label}</td><td class="ench">Empty</td><td></td></tr>`;
+    if (!item) return '';
     const ench = item.enchant
       ? `<span class="ench">${esc(item.enchant)}</span>`
       : needsEnchant(item) ? '<span class="ench missing">No enchant</span>' : '';
     return `<tr>
-      <td>${label}</td>
-      <td><a class="item t-${item.quality}" href="https://www.wowhead.com/classic/item=${item.id}" target="_blank" rel="noopener"><i class="q-${item.quality}"${iconStyle(item)}></i>${esc(item.name)}</a></td>
+      <td><a class="item t-${item.quality}" href="${WOWHEAD_URL(item.id)}" target="_blank" rel="noopener"><i class="q-${item.quality}"${iconStyle(item)}></i>${esc(item.name)}</a></td>
       <td>${ench}</td>
     </tr>`;
   }).join('');
@@ -125,11 +126,11 @@ function renderRow(m) {
 
   const canOpen = Boolean(st);
   return `<li>
-    <button class="row" type="button" data-slug="${esc(m.slug)}" ${canOpen ? `aria-expanded="${open}"` : 'disabled'}>
+    <div class="row${canOpen ? '' : ' no-gear'}" ${canOpen ? `data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}"` : ''}>
       <span class="stripe" style="background:${cls.color}"></span>
       <span class="who"><span class="name">${esc(m.name)}</span><span class="sub">${sub}</span></span>
       ${middle}
-    </button>
+    </div>
     ${open && st ? renderDetail(m, st) : ''}
   </li>`;
 }
@@ -165,12 +166,24 @@ function bind() {
   $('#search').addEventListener('input', (e) => { state.search = e.target.value; render(); });
   $('#class-filter').addEventListener('change', (e) => { state.classId = e.target.value; render(); });
   $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
-  $('#roster').addEventListener('click', (e) => {
-    const row = e.target.closest('.row');
-    if (!row || row.disabled) return;
+  const toggle = (row) => {
     const slug = row.dataset.slug;
     state.open.has(slug) ? state.open.delete(slug) : state.open.add(slug);
     render();
+    $(`.row[data-slug="${CSS.escape(slug)}"]`)?.focus();
+  };
+  $('#roster').addEventListener('click', (e) => {
+    // Icon links open Wowhead instead of expanding the row
+    if (e.target.closest('a')) return;
+    const row = e.target.closest('.row[data-slug]');
+    if (row) toggle(row);
+  });
+  $('#roster').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const row = e.target.closest('.row[data-slug]');
+    if (!row || e.target !== row) return;
+    e.preventDefault();
+    toggle(row);
   });
 }
 
