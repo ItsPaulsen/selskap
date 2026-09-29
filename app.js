@@ -75,11 +75,15 @@ function inView(m) {
 }
 
 function filtered() {
-  const q = state.search.trim().toLowerCase();
+  // Every word must match the name, class or spec, so "elemental sham" works
+  const terms = state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
   let list = data.members.filter((m) => {
     if (!inView(m)) return false;
     if (state.classId && String(m.classId) !== state.classId) return false;
-    if (q && !m.name.toLowerCase().includes(q)) return false;
+    if (terms.length) {
+      const haystack = `${m.name} ${CLASSES[m.classId]?.name || ''} ${m.spec?.name || ''}`.toLowerCase();
+      if (!terms.every((t) => haystack.includes(t))) return false;
+    }
     // When sorting by missing enchants, only show the ones that have something to fix
     if (state.sort === 'enchants' && !m._stats?.missing) return false;
     return true;
