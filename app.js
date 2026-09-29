@@ -110,13 +110,11 @@ function filtered() {
 function renderStrip(st) {
   const cell = (slot) => {
     if (!slot) return '<span class="gap"></span>';
-    const [key, label] = slot;
-    const item = st.bySlot[key];
-    if (!item) return `<i class="icon" title="${label}: empty"></i>`;
+    // A plain picture of the gear: no links or tooltips here, the open view has those
+    const item = st.bySlot[slot[0]];
+    if (!item) return '<i class="icon is-empty"></i>';
     const warn = needsEnchant(item);
-    // Wowhead's script turns links to wowhead.com into hover tooltips.
-    // Out of the tab order so Tab moves row to row; the open view's icons stay tabbable.
-    return `<a class="icon q-${item.quality}${warn ? ' no-ench' : ''}"${iconStyle(item)} href="${WOWHEAD_URL(item.id)}"${whData(item, st)} target="_blank" rel="noopener" tabindex="-1" aria-label="${esc(`${label}: ${item.name}`)}"></a>`;
+    return `<i class="icon q-${item.quality}${warn ? ' no-ench' : ''}"${iconStyle(item)}></i>`;
   };
   const split = SLOTS.indexOf(null);
   const armor = SLOTS.slice(0, split).map(cell).join('');
@@ -172,7 +170,7 @@ function renderRow(m) {
     <div class="row" data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}">
       <span class="spec-icon" title="${esc(specTitle)}" style="background-image:url('${ICON_URL(specIcon)}')"></span>
       <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span>${sub}</span>
-      <div class="strip-wrap"><div class="strip">${renderStrip(st)}</div></div>
+      <div class="strip-wrap" aria-hidden="true"><div class="strip">${renderStrip(st)}</div></div>
       ${tabler('chevron', 'row__chevron')}
     </div>
     ${open ? renderDetail(m, st) : ''}
@@ -444,11 +442,8 @@ function bind() {
     animating = false;
   };
   $('#roster').addEventListener('click', (e) => {
-    // Gear links in a closed row stay links only for the Wowhead hover tooltip:
-    // a click opens the character instead. Links in the open view go to Wowhead.
-    const link = e.target.closest('a');
-    if (link && !link.closest('.strip')) return;
-    if (link) e.preventDefault();
+    // Gear links in the open view go to Wowhead instead of closing the row
+    if (e.target.closest('a')) return;
     const row = e.target.closest('.row[data-slug]');
     if (row) toggle(row);
   });

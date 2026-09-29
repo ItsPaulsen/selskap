@@ -298,8 +298,8 @@ button, input, select { font: inherit; color: inherit; }
   position: relative;
   flex: none;
 }
-/* Empty slot in a closed row (a plain <i>, filled slots are links): chip surface with a 12% white border */
-.strip i.icon { background: var(--field); border-color: var(--hairline); }
+/* Empty slot in a closed row: chip surface with a hairline border */
+.strip .icon.is-empty { background: var(--field); border-color: var(--hairline); }
 /* One line of 28px icons needs exactly 564px. Below that (fractions included) it goes to two lines,
    and the icons drop to 24px. */
 .strip-wrap { container-type: inline-size; min-width: 0; }
