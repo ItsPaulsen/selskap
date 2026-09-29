@@ -19,7 +19,18 @@
 
   <section class="card roster-card">
   <div class="controls" role="group" aria-label="Filters">
-    <span class="search"><input id="search" type="search" placeholder="Search name, class or spec" aria-label="Search name, class or spec" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span>
+    <span class="search">
+      <input id="search" type="search" placeholder="Search name, class or spec" aria-label="Search name, class or spec" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <span class="search__go">
+        <button class="search__btn" type="button" aria-label="Clear search" data-search-clear>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>
+        </button>
+        <span class="search__sep" aria-hidden="true"></span>
+        <button class="search__btn" type="button" aria-label="Search" data-search-submit>
+          <svg class="icon-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.222" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg>
+        </button>
+      </span>
+    </span>
     <div class="menu" id="sort-menu"></div>
     <div class="chips" id="class-chips" role="group" aria-label="Filter by class"></div>
   </div>

@@ -4,9 +4,13 @@
   --surface: #17181c;
   --panel: #1b1c21;
   --line: #2c2d33;
-  --field: #26272c;  /* search and dropdowns */
+  --field: #2a2b30;  /* search, dropdown, chips, empty gear slots */
+  --field-hover: #313238;  /* hover and active on fields, chips and menu items */
+  --active: #55565c;  /* selected chip */
+  --hairline: rgba(255, 255, 255, 0.12);  /* empty gear slots, search button divider */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);  /* design system's --motion-default easing, 150ms */
   --bone: #ebedf0;
-  --muted: #8f939b;
+  --muted: #999da5;
   --gold: #d9a441;
   --warn: #f04848;
 
@@ -103,35 +107,69 @@ button, input, select { font: inherit; color: inherit; }
 .search::before {
   content: '';
   position: absolute;
+  z-index: 1;
+  transition: opacity 150ms var(--ease);
   left: 12px;
   top: 50%;
   translate: 0 -50%;
   width: 20px;
   height: 20px;
   background: var(--muted);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0'/%3E%3Cpath d='M21 21l-6 -6'/%3E%3C/svg%3E") center / 20px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.222' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0'/%3E%3Cpath d='M21 21l-6 -6'/%3E%3C/svg%3E") center / 18px no-repeat;
   pointer-events: none;
 }
-.controls .search input { padding-left: 40px; }
-/* Placeholder in our secondary ink, same as the search icon (Firefox dims it by default) */
-.controls input::placeholder { color: var(--muted); opacity: 1; }
-/* Native search clear (X) as the Tabler x icon, like the design system's input:
-   20px glyph in a 32px target, muted until hovered (WebKit/Blink; Esc clears elsewhere) */
-.controls input::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  appearance: none;
+.controls .search input { padding-left: 40px; transition: padding 150ms var(--ease), background 150ms; }
+
+/* Like the design system's shop search: once there's text, the magnifier fades out
+   where it stands while the text slides left over it, and a clear + search pair
+   arrives at the other end (the search button is the same glyph, now pressable). */
+.controls .search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.search:has(input:not(:placeholder-shown))::before { opacity: 0; }
+/* Room for the buttons on the right: 4 + 32 + 4 + 1 (divider) + 4 + 32 + 8 */
+.controls .search input:not(:placeholder-shown) { padding-left: 12px; padding-right: 85px; }
+.search__go {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  gap: 4px;
+  transition: opacity 150ms var(--ease), translate 150ms var(--ease);
+}
+.search:has(input:placeholder-shown) .search__go { opacity: 0; translate: 8px 0; }
+/* Nothing to press, or tab to, while it's hidden */
+.search:has(input:placeholder-shown) .search__btn { visibility: hidden; }
+.search__btn {
+  display: grid;
+  place-items: center;
   width: 32px;
   height: 32px;
-  margin-inline-end: -4px;
-  background: var(--muted);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6l-12 12'/%3E%3Cpath d='M6 6l12 12'/%3E%3C/svg%3E") center / 20px no-repeat;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
   cursor: pointer;
 }
+.search__btn svg { width: 20px; height: 20px; }
+/* The magnifier is drawn at 18px inside its 20px box; the stroke is raised
+   (2 x 20/18) so the line reads as thick as the 20px icons beside it */
+.search__btn svg.icon-18 { padding: 1px; }
+/* Hairline between clear and search, same 12% white as the empty gear slots */
+.search__sep { align-self: center; width: 1px; height: 20px; background: var(--hairline); }
+.search__btn:focus-visible { outline-offset: -2px; }
 @media (hover: hover) and (pointer: fine) {
-  .controls input::-webkit-search-cancel-button:hover { background: var(--bone); }
+  .search__btn:hover { background: rgba(255, 255, 255, 0.06); color: var(--bone); }
 }
+@media (prefers-reduced-motion: reduce) {
+  .search::before, .controls .search input, .search__go { transition: none; }
+}
+/* Placeholder in our secondary ink, same as the search icon (Firefox dims it by default) */
+.controls input::placeholder { color: var(--muted); opacity: 1; }
 /* No focus ring on the search and dropdowns; a slightly lighter field shows focus instead */
-.controls input:focus-visible, .menu__trigger:focus-visible, .menu__trigger[aria-expanded="true"] { outline: none; background: #2e2f35; }
+.controls input:focus-visible, .menu__trigger:focus-visible, .menu__trigger[aria-expanded="true"] { outline: none; background: var(--field-hover); }
+@media (hover: hover) and (pointer: fine) {
+  .controls input:hover, .menu__trigger:hover, .chip:not([aria-pressed="true"]):hover { background: var(--field-hover); }
+}
 
 /* Dropdown menus (design system pattern) */
 .menu { flex: none; }
@@ -142,7 +180,8 @@ button, input, select { font: inherit; color: inherit; }
   color: var(--bone);
   cursor: pointer;
 }
-.menu__chevron { flex: none; width: 20px; height: 20px; margin-left: auto; padding-left: 4px; box-sizing: content-box; color: var(--muted); }
+/* No padding: the flip rotates around the icon's own center, so it doesn't shift */
+.menu__chevron { flex: none; width: 20px; height: 20px; margin-left: auto; color: var(--muted); }
 .menu__trigger[aria-expanded="true"] .menu__chevron { rotate: 180deg; }
 .menu__compact { display: none; flex: none; width: 20px; height: 20px; color: var(--bone); }
 .menu__value { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -189,7 +228,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 /* One highlight that follows focus: the selected option on open, then the pointer
    (hover moves focus) or the arrow keys */
-.menu__item:focus { outline: none; background: var(--field); }
+.menu__item:focus { outline: none; background: var(--field-hover); }
 .menu__check { width: 18px; height: 18px; margin-left: auto; padding-left: 12px; box-sizing: content-box; color: var(--bone); visibility: hidden; }
 .menu__item[aria-selected="true"] .menu__check { visibility: visible; }
 
@@ -224,9 +263,14 @@ button, input, select { font: inherit; color: inherit; }
   user-select: none;
   -webkit-user-select: none;
 }
+/* Open/closed hint at the far right, phones only (the gear strip is hidden there);
+   flips instantly like the dropdown chevrons */
+.row__chevron { display: none; width: 20px; height: 20px; color: var(--muted); }
+.row[aria-expanded="true"] .row__chevron { rotate: 180deg; }
+
 /* The open character shows its gear below, so fade the row's icon strip out
    (same timing as the slide; visibility keeps hidden icons from being hovered) */
-.strip-wrap { transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1), visibility 150ms; }
+.strip-wrap { transition: opacity 150ms var(--ease), visibility 150ms; }
 .row[aria-expanded="true"] .strip-wrap { opacity: 0; visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .strip-wrap { transition: none; } }
 
@@ -240,8 +284,8 @@ button, input, select { font: inherit; color: inherit; }
 /* The gear strip: one icon per slot, bordered by item quality. One line when it fits;
    otherwise armor on top and rings through ranged/relic below (see the container query).
    Space between the two groups matches the trinket-to-weapon gap (.gap + two icon gaps). */
-.strip { display: flex; flex-wrap: nowrap; justify-content: flex-end; gap: 12px 14px; }
-.strip .grp { display: flex; gap: 3px; }
+.strip { display: flex; flex-wrap: nowrap; justify-content: flex-end; gap: 12px 16px; }
+.strip .grp { display: flex; gap: 4px; }
 .strip .icon, .doll .icon {
   width: 28px;
   height: 28px;
@@ -251,10 +295,12 @@ button, input, select { font: inherit; color: inherit; }
   position: relative;
   flex: none;
 }
-/* One line of 28px icons needs exactly 546px. Below that (fractions included) it goes to two lines,
+/* Empty slot in a closed row (a plain <i>, filled slots are links): chip surface with a 12% white border */
+.strip i.icon { background: var(--field); border-color: var(--hairline); }
+/* One line of 28px icons needs exactly 564px. Below that (fractions included) it goes to two lines,
    and the icons drop to 24px. */
 .strip-wrap { container-type: inline-size; min-width: 0; }
-@container (width < 546px) {
+@container (width < 564px) {
   .strip .icon { width: 24px; height: 24px; }
   /* No missing-enchant marks when wrapped; they crowd the two lines */
   .strip .icon.no-ench::after { display: none; }
@@ -311,7 +357,7 @@ button, input, select { font: inherit; color: inherit; }
 .doll-col.right .slot { flex-direction: row-reverse; text-align: right; }
 .slot.is-empty .icon { opacity: 0.5; }
 .slot-text > span:first-child { font-weight: 500; }
-.detail .ench { color: #1eff00; font-size: 12px; line-height: 14px; opacity: 0.85; }
+.detail .ench { color: var(--q-uncommon); font-size: 12px; line-height: 14px; opacity: 0.85; }
 .detail .ench.missing { color: var(--warn); opacity: 1; }
 .detail a { text-decoration: none; }
 
@@ -340,6 +386,10 @@ button, input, select { font: inherit; color: inherit; }
   flex-basis: 100%;
   display: flex;
   gap: 8px;
+  /* Room for the focus ring, which the scroll container would otherwise clip;
+     the negative margin keeps the row where it was */
+  padding: 4px;
+  margin: -4px;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -368,11 +418,11 @@ button, input, select { font: inherit; color: inherit; }
   color: var(--muted);
   font-weight: 500;
   cursor: pointer;
-  transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background 150ms var(--ease), color 150ms var(--ease);
 }
 .chip__icon { width: 20px; height: 20px; border-radius: 50%; background: var(--q-empty) center / 108% no-repeat; }
 /* Active chip uses the old tab's active surface with primary ink */
-.chip[aria-pressed="true"] { background: #55565c; color: var(--bone); }
+.chip[aria-pressed="true"] { background: var(--active); color: var(--bone); }
 
 @media (max-width: 639px) {
   /* The sort menu shrinks to a 40px icon button next to the search */
@@ -382,7 +432,8 @@ button, input, select { font: inherit; color: inherit; }
   .card { padding: 16px; margin: 16px 0; }
   .controls { margin: 0 -16px; padding: 0 16px 16px; }
   .roster > li { margin: 0 -16px; padding: 0 16px; }
-  .row { grid-template-columns: 36px 1fr; row-gap: 10px; min-height: 56px; padding: 8px 0; }
+  .row__chevron { display: block; }
+  .row { grid-template-columns: 36px 1fr 20px; row-gap: 10px; min-height: 56px; padding: 8px 0; }
   /* No gear strip on phones: tap the character to see the gear */
   .row .strip-wrap { display: none; }
   .doll { grid-template-columns: 1fr; }

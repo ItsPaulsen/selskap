@@ -173,6 +173,7 @@ function renderRow(m) {
       <span class="spec-icon" title="${esc(specTitle)}" style="background-image:url('${ICON_URL(specIcon)}')"></span>
       <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span>${sub}</span>
       <div class="strip-wrap"><div class="strip">${renderStrip(st)}</div></div>
+      ${tabler('chevron', 'row__chevron')}
     </div>
     ${open ? renderDetail(m, st) : ''}
   </li>`;
@@ -422,7 +423,13 @@ function dragScroll(el) {
 }
 
 function bind() {
-  $('#search').addEventListener('input', (e) => { state.search = e.target.value; drawChips(); render(); });
+  const search = $('#search');
+  const setSearch = (v) => { state.search = v; drawChips(); render(); };
+  search.addEventListener('input', (e) => setSearch(e.target.value));
+  // The list filters as you type, so "Search" (and Enter) just closes the phone keyboard
+  $('[data-search-submit]').addEventListener('click', () => search.blur());
+  search.addEventListener('keydown', (e) => { if (e.key === 'Enter') search.blur(); });
+  $('[data-search-clear]').addEventListener('click', () => { search.value = ''; setSearch(''); search.focus(); });
   // Opening/closing only touches the two affected rows, never the whole list,
   // and both slides run at the same time
   let animating = false;
@@ -437,8 +444,11 @@ function bind() {
     animating = false;
   };
   $('#roster').addEventListener('click', (e) => {
-    // Icon links open Wowhead instead of expanding the row
-    if (e.target.closest('a')) return;
+    // Gear links in a closed row stay links only for the Wowhead hover tooltip:
+    // a click opens the character instead. Links in the open view go to Wowhead.
+    const link = e.target.closest('a');
+    if (link && !link.closest('.strip')) return;
+    if (link) e.preventDefault();
     const row = e.target.closest('.row[data-slug]');
     if (row) toggle(row);
   });
