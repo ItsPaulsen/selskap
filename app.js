@@ -167,11 +167,11 @@ function renderRow(m) {
   const cls = CLASSES[m.classId] || { name: 'Unknown', color: '#666' };
   const st = m._stats;
   const open = state.open === m.slug;
-  const spec = m.spec
-    ? ` · <span title="${esc(m.spec.trees)}">${esc(m.spec.name.replace(' Combat', ''))}</span>`
-    : '';
-  const ilvl = m.ilvl ? ` · <b>${m.ilvl}</b> ilvl` : '';
-  const sub = `${cls.name}${spec}${ilvl}`;
+  // Class is left out: the name color and spec icon already say it (still searchable)
+  const sub = [
+    m.spec && `<span title="${esc(m.spec.trees)}">${esc(m.spec.name.replace(' Combat', ''))}</span>`,
+    m.ilvl && `<b>${m.ilvl}</b> ilvl`,
+  ].filter(Boolean).join(' · ');
   // Spec icon, falling back to the class icon when the spec is unknown
   const specIcon = SPEC_ICONS[m.classId]?.[m.spec?.name] || `classicon_${cls.name.toLowerCase()}`;
 
