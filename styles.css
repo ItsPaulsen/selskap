@@ -226,6 +226,10 @@ button, input, select { font: inherit; color: inherit; }
   .doll { row-gap: 8px; }
   .doll-col, .doll .weapons { gap: 8px; }
   .doll-col.right .slot { flex-direction: row; text-align: left; }
+  /* Unwrap the columns so all three weapons can move to the end of the list */
+  .doll-col { display: contents; }
+  .doll .weapons { order: 1; }
+  .doll-col.right .weapons { margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
