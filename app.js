@@ -20,7 +20,8 @@ const SPEC_ICONS = {
   7: { Elemental: 'spell_nature_lightning', Enhancement: 'spell_nature_lightningshield', Restoration: 'spell_nature_magicimmunity' },
   8: { Arcane: 'spell_holy_magicalsentry', Fire: 'spell_fire_firebolt02', Frost: 'spell_frost_frostbolt02' },
   9: { Affliction: 'spell_shadow_deathcoil', Demonology: 'spell_shadow_metamorphosis', Destruction: 'spell_shadow_rainoffire' },
-  11: { Balance: 'spell_nature_starfall', 'Feral Combat': 'ability_racial_bearform', Restoration: 'spell_nature_healingtouch' },
+  // Feral and Guardian are split from the Feral Combat tree by talents in the fetch script
+  11: { Balance: 'spell_nature_starfall', Feral: 'ability_druid_catform', 'Feral Combat': 'ability_druid_catform', Guardian: 'ability_racial_bearform', Restoration: 'spell_nature_healingtouch' },
 };
 
 // Slot order in the gear strip. null = small visual gap between groups.
