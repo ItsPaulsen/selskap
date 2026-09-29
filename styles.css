@@ -131,7 +131,8 @@ button, input, select { font: inherit; color: inherit; }
 
 /* The gear strip: one icon per slot, bordered by item quality.
    Two groups (armor | rings to ranged) that wrap onto two lines when needed. */
-.strip { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px 8px; }
+/* Space between the two groups matches the trinket-to-weapon gap (.gap + two icon gaps) */
+.strip { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px 14px; }
 .strip .grp { display: flex; gap: 3px; }
 .strip .icon, .doll .icon {
   width: 28px;
@@ -215,7 +216,7 @@ button, input, select { font: inherit; color: inherit; }
   .row .level-only { text-align: left; }
   /* Full row width and tighter spacing so ten 28px armor icons fit on a 360px phone */
   .row .strip { grid-column: 1 / -1; }
-  .strip { justify-content: flex-start; }
+  .strip { justify-content: flex-start; column-gap: 12px; }
   .strip .grp { gap: 2px; }
   .detail { padding-left: 12px; }
   .doll { grid-template-columns: 1fr; }
