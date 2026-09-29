@@ -16,28 +16,14 @@
     <p id="guild-meta" class="meta"></p>
   </header>
 
-  <section class="card composition" aria-label="Class composition">
-    <div id="comp-bar" class="comp-bar"></div>
-    <ul id="comp-legend" class="comp-legend"></ul>
-  </section>
 
   <section class="card roster-card">
   <div class="controls" role="group" aria-label="Filters">
-    <div class="segmented" role="group" aria-label="Show">
-      <button type="button" data-view="raiders" aria-pressed="true">Raiders</button>
-      <button type="button" data-view="max" aria-pressed="false">Max level</button>
-    </div>
-    <input id="search" type="search" placeholder="Search name, class or spec" aria-label="Search name, class or spec">
-    <select id="class-filter" aria-label="Class">
-      <option value="">All classes</option>
-    </select>
-    <select id="sort" aria-label="Sort by">
-      <option value="name">Name</option>
-      <option value="enchants">Missing enchants</option>
-    </select>
+    <span class="search"><input id="search" type="search" placeholder="Search name, class or spec" aria-label="Search name, class or spec" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></span>
+    <div class="menu" id="sort-menu"></div>
+    <div class="chips" id="class-chips" role="group" aria-label="Filter by class"></div>
   </div>
 
-  <p id="count" class="count"></p>
   <ul id="roster" class="roster"></ul>
   </section>
 

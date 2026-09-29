@@ -4,6 +4,7 @@
   --surface: #17181c;
   --panel: #1b1c21;
   --line: #2c2d33;
+  --field: #26272c;  /* search and dropdowns */
   --bone: #ebedf0;
   --muted: #8f939b;
   --gold: #d9a441;
@@ -29,13 +30,19 @@ body {
   background: var(--stone);
   color: var(--bone);
   font: 400 15px/1.45 var(--sans);
-  max-width: 1200px;
+  /* Content column caps at Tailwind's lg (1024px); the side padding sits outside it */
+  box-sizing: content-box;
+  max-width: 1024px;
   margin-inline: auto;
 }
 
 button, input, select { font: inherit; color: inherit; }
 
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* Rows sit in clipped list items (content-visibility), so ring the whole item,
+   edge to edge in the card, drawn inside it */
+.row:focus-visible { outline: none; }
+.roster > li:has(> .row:focus-visible) { outline: 2px solid var(--gold); outline-offset: -2px; }
 
 /* Header */
 .top h1 {
@@ -50,39 +57,9 @@ button, input, select { font: inherit; color: inherit; }
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 22px;
   margin: 24px 0;
-}
-
-/* Composition */
-.comp-bar {
-  display: flex;
-  height: 10px;
-  border-radius: 5px;
-  overflow: hidden;
-  background: var(--panel);
-}
-.comp-bar span { display: block; height: 100%; }
-.comp-legend {
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 18px;
-}
-.comp-legend b { font-weight: 600; margin-left: 4px; color: var(--bone); }
-.dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  margin-right: 6px;
-  vertical-align: 1px;
 }
 
 /* Controls */
@@ -96,25 +73,110 @@ button, input, select { font: inherit; color: inherit; }
   padding: 0 22px 18px;
   border-bottom: 1px solid var(--line);
 }
-.segmented { display: inline-flex; background: var(--panel); border-radius: 8px; padding: 3px; }
-.segmented button {
-  border: 0;
-  background: none;
-  padding: 6px 12px;
-  border-radius: 6px;
+.controls input, .menu__trigger {
+  background: var(--field);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  height: 40px;
+  padding: 0 12px;
+}
+.controls input { width: 100%; min-width: 0; caret-color: #ffc23d; /* brighter than --gold so the thin caret reads */ }
+/* Search field with the Tabler search icon (20px) inside on the left */
+.search { position: relative; display: flex; flex: 1 1 180px; min-width: 0; }
+.search::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 20px;
+  height: 20px;
+  background: var(--muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0'/%3E%3Cpath d='M21 21l-6 -6'/%3E%3C/svg%3E") center / 20px no-repeat;
+  pointer-events: none;
+}
+.controls .search input { padding-left: 40px; }
+/* Placeholder in our secondary ink, same as the search icon (Firefox dims it by default) */
+.controls input::placeholder { color: var(--muted); opacity: 1; }
+/* Native search clear (X) as the Tabler x icon, like the design system's input:
+   20px glyph in a 32px target, muted until hovered (WebKit/Blink; Esc clears elsewhere) */
+.controls input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  margin-inline-end: -4px;
+  background: var(--muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6l-12 12'/%3E%3Cpath d='M6 6l12 12'/%3E%3C/svg%3E") center / 20px no-repeat;
   cursor: pointer;
-  color: var(--muted);
 }
-.segmented button[aria-pressed="true"] { background: var(--stone); color: var(--bone); }
-.controls input, .controls select {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 7px 10px;
+@media (hover: hover) and (pointer: fine) {
+  .controls input::-webkit-search-cancel-button:hover { background: var(--bone); }
 }
-.controls input { flex: 1 1 180px; min-width: 0; }
+/* No focus ring on the search and dropdowns; a slightly lighter field shows focus instead */
+.controls input:focus-visible, .menu__trigger:focus-visible, .menu__trigger[aria-expanded="true"] { outline: none; background: #2e2f35; }
 
-.count { color: var(--muted); font-size: 14px; line-height: 18px; margin: 16px 0 8px; }
+/* Dropdown menus (design system pattern) */
+.menu { flex: none; }
+.menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--bone);
+  cursor: pointer;
+}
+.menu__chevron { flex: none; width: 20px; height: 20px; margin-left: auto; padding-left: 4px; box-sizing: content-box; color: var(--muted); }
+.menu__trigger[aria-expanded="true"] .menu__chevron { rotate: 180deg; }
+.menu__compact { display: none; flex: none; width: 20px; height: 20px; color: var(--bone); }
+.menu__value { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu__icon { flex: none; width: 20px; height: 20px; color: var(--muted); }
+.menu__list {
+  /* Popovers default to centered; place it ourselves under the trigger */
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 4px;
+  min-width: 220px;
+  background: var(--panel);
+  color: var(--bone);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+}
+/* Open-only fade + 4px rise, like the design system's popover; close is instant */
+.menu__list:popover-open {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+}
+@starting-style {
+  .menu__list:popover-open { opacity: 0; transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) { .menu__list:popover-open { transition: none; } }
+.menu__item {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--bone);
+  font: inherit;
+  font-size: 14px;
+  line-height: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+/* One highlight that follows focus: the selected option on open, then the pointer
+   (hover moves focus) or the arrow keys */
+.menu__item:focus { outline: none; background: var(--field); }
+.menu__check { width: 18px; height: 18px; margin-left: auto; padding-left: 12px; box-sizing: content-box; color: var(--bone); visibility: hidden; }
+.menu__item[aria-selected="true"] .menu__check { visibility: visible; }
+
 
 /* Roster list */
 .roster { list-style: none; margin: 0; padding: 0; }
@@ -254,10 +316,58 @@ button, input, select { font: inherit; color: inherit; }
 .avatar { width: 84px; height: 84px; border-radius: 50%; opacity: 0.9; }
 
 .empty { padding: 48px 0; color: var(--muted); max-width: 52ch; }
-.empty strong { color: var(--bone); display: block; font-size: 17px; margin-bottom: 4px; }
+/* In the list, the row rule (padding 0 22px) would otherwise win and put it on the divider */
+.roster > li.empty { padding-top: 24px; padding-bottom: 0; } /* the card padding covers the bottom */
+.empty strong { color: var(--bone); display: block; font-size: 17px; font-weight: 500; margin-bottom: 4px; }
+
+/* Class chips (prototype): a full-width row under the search, scrolls sideways */
+.chips {
+  flex-basis: 100%;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chips[hidden] { display: none; }
+/* Edge fades, switched on by JS only on the side that has more to scroll */
+.chips {
+  --fade-l: 0px;
+  --fade-r: 0px;
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+}
+.chips.is-scrollable { cursor: grab; }
+.chips.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.chips.is-dragging .chip { cursor: grabbing; }
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  /* Icon inset 6px = (32 - 20) / 2, so it sits evenly in the round end */
+  padding: 0 12px 0 6px;
+  font-size: 14px;
+  line-height: 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--muted);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.chip__icon { width: 20px; height: 20px; border-radius: 50%; background: var(--q-empty) center / 108% no-repeat; }
+/* Active chip uses the old tab's active surface with primary ink */
+.chip[aria-pressed="true"] { background: #55565c; color: var(--bone); }
 
 @media (max-width: 639px) {
-  .card { padding: 16px; border-radius: 12px; margin: 16px 0; }
+  /* The sort menu shrinks to a 40px icon button next to the search */
+  .menu__trigger:has(.menu__compact) { width: 40px; min-width: 0 !important; padding: 0; justify-content: center; }
+  .menu__trigger:has(.menu__compact) > :not(.menu__compact) { display: none; }
+  .menu__compact { display: block; }
+  .card { padding: 16px; margin: 16px 0; }
   .controls { margin: 0 -16px; padding: 0 16px 16px; }
   .roster > li { margin: 0 -16px; padding: 0 16px; }
   .row { grid-template-columns: 36px 1fr; row-gap: 10px; min-height: 56px; padding: 8px 0; }

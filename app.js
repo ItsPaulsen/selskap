@@ -49,7 +49,7 @@ const REAL_SLOTS = SLOTS.filter(Boolean);
 const RAIDER_MAX_RANK = 2;
 const ENCHANTABLE = new Set(['HEAD', 'SHOULDER', 'BACK', 'CHEST', 'WRIST', 'HANDS', 'LEGS', 'FEET', 'MAIN_HAND', 'OFF_HAND']);
 
-const state = { view: 'raiders', search: '', classId: '', sort: 'name', open: null };
+const state = { search: '', classId: '', sort: 'ilvl', open: null };
 let data = null;
 
 const $ = (sel) => document.querySelector(sel);
@@ -74,45 +74,35 @@ function inView(m) {
   if (m.level < (data.gearMinLevel || 60)) return false;
   // Blizzard has no gear for characters that haven't logged in for a long time; skip them
   if (!m.gear) return false;
-  return state.view !== 'raiders' || m.rank <= RAIDER_MAX_RANK;
+  // Only the raid team for now (the Raiders / Max level tabs were removed)
+  return m.rank <= RAIDER_MAX_RANK;
+}
+
+// Everything except the class filter: the view, the search and the enchant sort.
+// The class chips count with this, so their numbers follow the search.
+function matches(m) {
+  if (!inView(m)) return false;
+  // Every word must match the name, class or spec, so "elemental sham" works
+  const terms = state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (terms.length) {
+    const haystack = `${m.name} ${CLASSES[m.classId]?.name || ''} ${m.spec?.name || ''}`.toLowerCase();
+    if (!terms.every((t) => haystack.includes(t))) return false;
+  }
+  // When sorting by missing enchants, only show the ones that have something to fix
+  if (state.sort === 'enchants' && !m._stats?.missing) return false;
+  return true;
 }
 
 function filtered() {
-  // Every word must match the name, class or spec, so "elemental sham" works
-  const terms = state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  let list = data.members.filter((m) => {
-    if (!inView(m)) return false;
-    if (state.classId && String(m.classId) !== state.classId) return false;
-    if (terms.length) {
-      const haystack = `${m.name} ${CLASSES[m.classId]?.name || ''} ${m.spec?.name || ''}`.toLowerCase();
-      if (!terms.every((t) => haystack.includes(t))) return false;
-    }
-    // When sorting by missing enchants, only show the ones that have something to fix
-    if (state.sort === 'enchants' && !m._stats?.missing) return false;
-    return true;
-  });
+  let list = data.members.filter((m) => matches(m) && (!state.classId || String(m.classId) === state.classId));
 
   const s = (m) => m._stats || { missing: 0 };
   const sorters = {
     name: (a, b) => a.name.localeCompare(b.name),
+    ilvl: (a, b) => (b.ilvl || 0) - (a.ilvl || 0) || a.name.localeCompare(b.name),
     enchants: (a, b) => s(b).missing - s(a).missing || a.name.localeCompare(b.name),
   };
   return list.sort(sorters[state.sort]);
-}
-
-function renderComposition() {
-  const maxed = data.members.filter(inView);
-  const counts = {};
-  maxed.forEach((m) => (counts[m.classId] = (counts[m.classId] || 0) + 1));
-  // Alphabetical, so the order stays the same when switching views
-  const entries = Object.entries(counts).sort((a, b) => CLASSES[a[0]]?.name.localeCompare(CLASSES[b[0]]?.name));
-
-  $('#comp-bar').innerHTML = entries
-    .map(([id, n]) => `<span style="width:${(n / maxed.length) * 100}%;background:${CLASSES[id]?.color || '#666'}" title="${CLASSES[id]?.name}: ${n}"></span>`)
-    .join('');
-  $('#comp-legend').innerHTML = entries
-    .map(([id, n]) => `<li><span class="dot" style="background:${CLASSES[id]?.color}"></span>${CLASSES[id]?.name}<b>${n}</b></li>`)
-    .join('');
 }
 
 // Armor on one line; rings through ranged/relic as a second group that
@@ -124,8 +114,9 @@ function renderStrip(st) {
     const item = st.bySlot[key];
     if (!item) return `<i class="icon" title="${label}: empty"></i>`;
     const warn = needsEnchant(item);
-    // Wowhead's script turns links to wowhead.com into hover tooltips
-    return `<a class="icon q-${item.quality}${warn ? ' no-ench' : ''}"${iconStyle(item)} href="${WOWHEAD_URL(item.id)}"${whData(item, st)} target="_blank" rel="noopener" aria-label="${esc(`${label}: ${item.name}`)}"></a>`;
+    // Wowhead's script turns links to wowhead.com into hover tooltips.
+    // Out of the tab order so Tab moves row to row; the open view's icons stay tabbable.
+    return `<a class="icon q-${item.quality}${warn ? ' no-ench' : ''}"${iconStyle(item)} href="${WOWHEAD_URL(item.id)}"${whData(item, st)} target="_blank" rel="noopener" tabindex="-1" aria-label="${esc(`${label}: ${item.name}`)}"></a>`;
   };
   const split = SLOTS.indexOf(null);
   const armor = SLOTS.slice(0, split).map(cell).join('');
@@ -189,12 +180,11 @@ function renderRow(m) {
 
 function render() {
   const list = filtered();
-  $('#count').textContent = `${list.length} ${list.length === 1 ? 'character' : 'characters'}`;
   $('#roster').innerHTML = list.length
     ? list.map(renderRow).join('')
     : state.sort === 'enchants'
       ? '<li class="empty"><strong>No missing enchants.</strong>Everyone here is fully enchanted.</li>'
-      : '<li class="empty"><strong>No characters match.</strong>Try another class or clear the search.</li>';
+      : '<li class="empty"><strong>No characters match 😕</strong></li>';
 }
 
 function renderEmpty() {
@@ -203,7 +193,6 @@ function renderEmpty() {
     Run the “Fetch roster” workflow in the repo’s Actions tab. The page fills in once it has finished.
   </li>`;
   $('.controls').hidden = true;
-  $('.composition').hidden = true;
 }
 
 // Accordion slide, same timing as the design system's --motion-default
@@ -254,18 +243,186 @@ async function slide(el, dir) {
   el.style.overflow = '';
 }
 
+// Tabler outline icons (24px grid, 2px stroke), as in the design system
+const TABLER = {
+  chevron: '<path d="M6 9l6 6l6 -6"/>',
+  sortAscending: '<path d="M4 6l7 0"/><path d="M4 12l7 0"/><path d="M4 18l9 0"/><path d="M15 9l3 -3l3 3"/><path d="M18 6l0 12"/>',
+  check: '<path d="M5 12l5 5l10 -10"/>',
+};
+const tabler = (name, cls = 'menu__icon') =>
+  `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TABLER[name]}</svg>`;
+
+// Dropdown menu (design system pattern): a field-styled trigger opens a floating
+// list with an icon per option and a check on the selected one. Native popover
+// handles show/hide, outside click and Esc; this adds placement and the keyboard.
+let menuCount = 0;
+// compactIcon: a Tabler icon the trigger shrinks to on small screens (CSS decides when)
+function menu(root, { label, value, options, onChange, compactIcon }) {
+  const id = `menu-${++menuCount}`;
+  root.innerHTML = `
+    <button class="menu__trigger" type="button" popovertarget="${id}" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}" aria-label="${esc(label)}"></button>
+    <div class="menu__list" id="${id}" popover role="listbox" aria-label="${esc(label)}">
+      ${options.map((o) => `<button class="menu__item" type="button" role="option" tabindex="-1" data-value="${esc(o.value)}">${o.icon || ''}<span>${esc(o.label)}</span>${tabler('check', 'menu__check')}</button>`).join('')}
+    </div>`;
+  const trigger = root.querySelector('.menu__trigger');
+  const list = root.querySelector('.menu__list');
+  const items = [...list.querySelectorAll('.menu__item')];
+
+  const select = (v) => {
+    value = v;
+    const o = options.find((x) => x.value === v) || options[0];
+    trigger.innerHTML = `${compactIcon ? tabler(compactIcon, 'menu__compact') : ''}${o.icon || ''}<span class="menu__value">${esc(o.label)}</span>${tabler('chevron', 'menu__chevron')}`;
+    items.forEach((it) => it.setAttribute('aria-selected', String(it.dataset.value === v)));
+  };
+  // Fix the trigger to its widest option so it doesn't resize (and shift the
+  // controls) when the choice changes. Re-measured once the web font has loaded.
+  const fitWidth = () => {
+    trigger.style.minWidth = '';
+    const current = value; // select() updates value, so restore the real choice after measuring
+    let widest = 0;
+    for (const o of options) { select(o.value); widest = Math.max(widest, trigger.offsetWidth); }
+    select(current);
+    trigger.style.minWidth = `${Math.ceil(widest)}px`;
+  };
+  select(value);
+  fitWidth();
+  document.fonts?.ready.then(fitWidth);
+
+  const place = () => {
+    const r = trigger.getBoundingClientRect();
+    list.style.minWidth = `${r.width}px`;
+    // Measure at the left edge first, so the viewport can't squeeze (and wrap) it
+    list.style.left = '0px';
+    list.style.top = '0px';
+    const w = list.offsetWidth;
+    const h = list.offsetHeight;
+    // Flip up when there's no room below, and align to the trigger's right edge
+    // when there's no room to the right
+    const below = r.bottom + 4;
+    const top = below + h > innerHeight - 8 && r.top - h - 4 > 0 ? r.top - h - 4 : below;
+    const vw = document.documentElement.clientWidth; // excludes the scrollbar, unlike innerWidth
+    const start = r.left + w > vw - 8 ? r.right - w : r.left;
+    const left = Math.max(8, Math.min(start, vw - w - 8));
+    list.style.top = `${Math.round(top)}px`;
+    list.style.left = `${Math.round(left)}px`;
+  };
+  const close = () => list.matches(':popover-open') && list.hidePopover();
+
+  // popovertarget makes the trigger the native invoker: a click toggles it, and a
+  // click on the trigger doesn't count as an outside click (so it closes, not reopens)
+  trigger.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); list.showPopover(); }
+  });
+  list.addEventListener('toggle', (e) => {
+    const open = e.newState === 'open';
+    trigger.setAttribute('aria-expanded', String(open));
+    if (open) {
+      place();
+      (items.find((it) => it.dataset.value === value) || items[0]).focus();
+      addEventListener('scroll', close, { passive: true, once: true });
+      addEventListener('resize', close, { once: true });
+    } else if (!document.activeElement || document.activeElement === document.body || list.contains(document.activeElement)) {
+      trigger.focus();
+    }
+  });
+  list.addEventListener('click', (e) => {
+    const it = e.target.closest('.menu__item');
+    if (!it) return;
+    close();
+    if (it.dataset.value !== value) { select(it.dataset.value); onChange(value); }
+  });
+  list.addEventListener('pointermove', (e) => {
+    const it = e.target.closest('.menu__item');
+    if (it && it !== document.activeElement) it.focus({ preventScroll: true });
+  });
+  list.addEventListener('keydown', (e) => {
+    const i = items.indexOf(document.activeElement);
+    const go = (n) => { e.preventDefault(); items[(n + items.length) % items.length].focus(); };
+    if (e.key === 'ArrowDown') go(i + 1);
+    else if (e.key === 'ArrowUp') go(i - 1);
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(items.length - 1);
+    else if (e.key === 'Tab') close();
+  });
+}
+
+// Prototype: class filter as a scrollable row of chips (icon + count) under the search
+let drawChips = () => {};
+function classChips(classIds) {
+  // Chips for every class on the raid team; counts are live (they follow the search)
+  const raiders = data.members.filter(inView);
+  const chips = [
+    { value: '', icon: 'inv_bannerpvp_01', label: 'All classes' },
+    ...classIds.filter((id) => raiders.some((m) => m.classId === id)).map((id) => ({
+      value: String(id), icon: `classicon_${CLASSES[id].name.toLowerCase()}`, label: CLASSES[id].name,
+    })),
+  ];
+  const root = $('#class-chips');
+  const draw = () => {
+    const hits = data.members.filter(matches);
+    // Nothing matches the search at all: hide the whole row
+    root.hidden = !hits.length;
+    root.innerHTML = chips.map((c) => {
+      const n = c.value ? hits.filter((m) => String(m.classId) === c.value).length : hits.length;
+      // Classes with no hits drop out, except the selected one (so you can see what's filtering)
+      if (!n && c.value && c.value !== state.classId) return '';
+      return `
+      <button class="chip" type="button" data-value="${c.value}" aria-pressed="${state.classId === c.value}" aria-label="${esc(c.label)}: ${n}" title="${esc(c.label)}">
+        <span class="chip__icon" style="background-image:url('${ICON_URL(c.icon)}')"></span>${n}
+      </button>`;
+    }).join('');
+  };
+  drawChips = draw;
+  draw();
+  root.addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    state.classId = chip.dataset.value;
+    draw();
+    render();
+  });
+  dragScroll(root);
+}
+
+// Sideways scrolling for a row: touch and trackpads scroll natively; this adds
+// click-and-drag for mice, plus edge fades that show there's more to scroll.
+function dragScroll(el) {
+  const fade = () => {
+    const max = el.scrollWidth - el.clientWidth;
+    el.style.setProperty('--fade-l', el.scrollLeft > 1 ? '32px' : '0px');
+    el.style.setProperty('--fade-r', el.scrollLeft < max - 1 ? '32px' : '0px');
+    el.classList.toggle('is-scrollable', max > 0);
+  };
+  el.addEventListener('scroll', fade, { passive: true });
+  addEventListener('resize', fade);
+  fade();
+
+  let start = null;
+  let dragged = false;
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || el.scrollWidth <= el.clientWidth) return;
+    start = { x: e.clientX, left: el.scrollLeft };
+    dragged = false;
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    // A few pixels of slack so a normal click never turns into a drag
+    if (!dragged && Math.abs(dx) < 5) return;
+    if (!dragged) { dragged = true; el.setPointerCapture(e.pointerId); el.classList.add('is-dragging'); }
+    el.scrollLeft = start.left - dx;
+  });
+  const end = () => { start = null; el.classList.remove('is-dragging'); };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+  // Letting go after a drag shouldn't also select the chip under the pointer
+  el.addEventListener('click', (e) => {
+    if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
+  }, true);
+}
+
 function bind() {
-  document.querySelectorAll('.segmented button').forEach((btn) =>
-    btn.addEventListener('click', () => {
-      state.view = btn.dataset.view;
-      document.querySelectorAll('.segmented button').forEach((b) => b.setAttribute('aria-pressed', b === btn));
-      renderComposition();
-      render();
-    })
-  );
-  $('#search').addEventListener('input', (e) => { state.search = e.target.value; render(); });
-  $('#class-filter').addEventListener('change', (e) => { state.classId = e.target.value; render(); });
-  $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
+  $('#search').addEventListener('input', (e) => { state.search = e.target.value; drawChips(); render(); });
   // Opening/closing only touches the two affected rows, never the whole list,
   // and both slides run at the same time
   let animating = false;
@@ -327,9 +484,20 @@ async function init() {
   $('#guild-meta').textContent = `Updated ${updated}.`;
 
   const classIds = [...new Set(data.members.map((m) => m.classId))].sort((a, b) => CLASSES[a]?.name.localeCompare(CLASSES[b]?.name));
-  $('#class-filter').insertAdjacentHTML('beforeend', classIds.map((id) => `<option value="${id}">${CLASSES[id]?.name}</option>`).join(''));
+  classChips(classIds);
+  menu($('#sort-menu'), {
+    label: 'Sort by',
+    value: state.sort,
+    compactIcon: 'sortAscending',
+    options: [
+      { value: 'ilvl', label: 'Item level' },
+      { value: 'enchants', label: 'Missing enchants' },
+      { value: 'name', label: 'Name' },
+    ],
+    // The enchant sort hides fully enchanted characters, so recount the chips
+    onChange: (v) => { state.sort = v; drawChips(); render(); },
+  });
 
-  renderComposition();
   render();
 }
 
