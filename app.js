@@ -10,6 +10,19 @@ const CLASSES = {
   11: { name: 'Druid', color: '#FF7C0A' },
 };
 
+// Classic talent tree icons, by class id and tree name as the API returns it
+const SPEC_ICONS = {
+  1: { Arms: 'ability_warrior_savageblow', Fury: 'ability_warrior_innerrage', Protection: 'ability_warrior_defensivestance' },
+  2: { Holy: 'spell_holy_holybolt', Protection: 'spell_holy_devotionaura', Retribution: 'spell_holy_auraoflight' },
+  3: { 'Beast Mastery': 'ability_hunter_beasttaming', Marksmanship: 'ability_marksmanship', Survival: 'ability_hunter_swiftstrike' },
+  4: { Assassination: 'ability_rogue_eviscerate', Combat: 'ability_backstab', Subtlety: 'ability_stealth' },
+  5: { Discipline: 'spell_holy_wordfortitude', Holy: 'spell_holy_guardianspirit', Shadow: 'spell_shadow_shadowwordpain' },
+  7: { Elemental: 'spell_nature_lightning', Enhancement: 'spell_nature_lightningshield', Restoration: 'spell_nature_magicimmunity' },
+  8: { Arcane: 'spell_holy_magicalsentry', Fire: 'spell_fire_firebolt02', Frost: 'spell_frost_frostbolt02' },
+  9: { Affliction: 'spell_shadow_deathcoil', Demonology: 'spell_shadow_metamorphosis', Destruction: 'spell_shadow_rainoffire' },
+  11: { Balance: 'spell_nature_starfall', 'Feral Combat': 'ability_racial_bearform', Restoration: 'spell_nature_healingtouch' },
+};
+
 // Slot order in the gear strip. null = small visual gap between groups.
 const SLOTS = [
   ['HEAD', 'Head'], ['NECK', 'Neck'], ['SHOULDER', 'Shoulders'], ['BACK', 'Back'],
@@ -150,9 +163,13 @@ function renderRow(m) {
   const cls = CLASSES[m.classId] || { name: 'Unknown', color: '#666' };
   const st = m._stats;
   const open = state.open === m.slug;
-  const sub = m.spec
-    ? `${cls.name} · <span title="${esc(m.spec.trees)}">${esc(m.spec.name.replace(' Combat', ''))}</span>`
-    : cls.name;
+  const spec = m.spec
+    ? ` · <span title="${esc(m.spec.trees)}">${esc(m.spec.name.replace(' Combat', ''))}</span>`
+    : '';
+  const ilvl = m.ilvl ? ` · <b>${m.ilvl}</b> ilvl` : '';
+  const sub = `${cls.name}${spec}${ilvl}`;
+  // Spec icon, falling back to the class icon when the spec is unknown
+  const specIcon = SPEC_ICONS[m.classId]?.[m.spec?.name] || `classicon_${cls.name.toLowerCase()}`;
 
   const middle = st
     ? `<div class="strip">${renderStrip(st)}</div>`
@@ -161,8 +178,8 @@ function renderRow(m) {
   const canOpen = Boolean(st);
   return `<li>
     <div class="row${canOpen ? '' : ' no-gear'}" ${canOpen ? `data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}"` : ''}>
-      <span class="stripe" style="background:${cls.color}"></span>
-      <span class="who"><span class="name">${esc(m.name)}</span><span class="sub">${sub}</span></span>
+      <span class="spec-icon" style="background-image:url('${ICON_URL(specIcon)}')"></span>
+      <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span><span class="sub">${sub}</span></span>
       ${middle}
     </div>
     ${open && st ? renderDetail(m, st) : ''}

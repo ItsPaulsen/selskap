@@ -111,8 +111,8 @@ button, input, select { font: inherit; color: inherit; }
 .row {
   width: 100%;
   display: grid;
-  grid-template-columns: 4px minmax(150px, 220px) 1fr;
-  gap: 16px;
+  grid-template-columns: 36px minmax(150px, 220px) 1fr;
+  gap: 12px;
   align-items: center;
   padding: 10px 8px 10px 0;
   background: none;
@@ -124,10 +124,11 @@ button, input, select { font: inherit; color: inherit; }
 .row[aria-expanded="true"] .strip { display: none; }
 .row.no-gear { cursor: default; }
 
-.stripe { align-self: stretch; border-radius: 2px; }
+.spec-icon { width: 36px; height: 36px; border-radius: 4px; border: 1px solid var(--line); background: var(--q-empty) center / cover no-repeat; }
 
 .who .name { font: 600 19px/1.1 var(--cond); display: block; }
 .who .sub { color: var(--muted); font-size: 13px; }
+.who .sub b { color: var(--bone); font-weight: 600; }
 
 /* The gear strip: one icon per slot, bordered by item quality.
    Two groups (armor | rings to ranged) that wrap onto two lines when needed. */
@@ -212,7 +213,7 @@ button, input, select { font: inherit; color: inherit; }
 .empty strong { color: var(--bone); display: block; font-size: 17px; margin-bottom: 4px; }
 
 @media (max-width: 720px) {
-  .row { grid-template-columns: 4px 1fr; row-gap: 10px; }
+  .row { grid-template-columns: 36px 1fr; row-gap: 10px; }
   .row .strip, .row .level-only { grid-column: 2 / -1; grid-row: 2; }
   .row .level-only { text-align: left; }
   /* Full row width and tighter spacing so ten 28px armor icons fit on a 360px phone */
