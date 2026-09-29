@@ -9,7 +9,10 @@ for (const name of ['fezeles', 'amatonk']) {
   for (const path of ['/appearance', '']) {
     const url = `https://eu.api.blizzard.com/profile/wow/character/living-flame/${name}${path}?namespace=profile-classic1x-eu&locale=en_GB`;
     const res = await fetch(url, { headers: { Authorization: `Bearer ${tok}` } });
-    const body = await res.text();
-    console.log(`\n=== ${name}${path || ' (profile)'}: ${res.status}\n${body.replace(/"_links":\{[^}]*\}\},?/g, '').slice(0, 2500)}`);
+    if (!path) continue;
+    const j = await res.json();
+    const rest = Object.fromEntries(Object.entries(j).filter(([k]) => !['_links', 'character', 'items', 'guild_crest', 'playable_race', 'playable_class', 'faction'].includes(k)));
+    console.log(`=== ${name}: keys ${Object.keys(j).join(',')}`);
+    console.log(JSON.stringify(rest).slice(0, 3000));
   }
 }
