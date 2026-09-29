@@ -18,7 +18,8 @@ const SLOTS = [
   ['FINGER_1', 'Ring 1'], ['FINGER_2', 'Ring 2'], ['TRINKET_1', 'Trinket 1'], ['TRINKET_2', 'Trinket 2'], null,
   ['MAIN_HAND', 'Main hand'], ['OFF_HAND', 'Off hand'], ['RANGED', 'Ranged'],
 ];
-const ICON_URL = (icon) => `https://render.worldofwarcraft.com/classic-eu/icons/56/${icon}.jpg`;
+// Wowhead's icon CDN has every icon; Blizzard's is missing some of the newer SoD ones
+const ICON_URL = (icon) => `https://wow.zamimg.com/images/wow/icons/large/${icon}.jpg`;
 const iconStyle = (item) => (item.icon ? ` style="background-image:url('${ICON_URL(esc(item.icon))}')"` : '');
 const WOWHEAD_URL = (id) => `https://www.wowhead.com/classic/item=${id}`;
 // Tells Wowhead's tooltip which enchant the item has
@@ -76,7 +77,8 @@ function renderComposition() {
   const maxed = data.members.filter(inView);
   const counts = {};
   maxed.forEach((m) => (counts[m.classId] = (counts[m.classId] || 0) + 1));
-  const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  // Alphabetical, so the order stays the same when switching views
+  const entries = Object.entries(counts).sort((a, b) => CLASSES[a[0]]?.name.localeCompare(CLASSES[b[0]]?.name));
 
   $('#comp-bar').innerHTML = entries
     .map(([id, n]) => `<span style="width:${(n / maxed.length) * 100}%;background:${CLASSES[id]?.color || '#666'}" title="${CLASSES[id]?.name}: ${n}"></span>`)
@@ -98,20 +100,37 @@ function renderStrip(st) {
   }).join('');
 }
 
+// Armory layout: left and right columns around the character, weapons below
+const PAPERDOLL = {
+  left: ['HEAD', 'NECK', 'SHOULDER', 'BACK', 'CHEST', 'WRIST'],
+  right: ['HANDS', 'WAIST', 'LEGS', 'FEET', 'FINGER_1', 'FINGER_2', 'TRINKET_1', 'TRINKET_2'],
+  bottom: ['MAIN_HAND', 'OFF_HAND', 'RANGED'],
+};
+
+function renderSlot(st, key) {
+  const item = st.bySlot[key];
+  if (!item) return '<div class="slot empty"><i class="icon"></i></div>';
+  const ench = item.enchant
+    ? `<span class="ench">${esc(item.enchant)}</span>`
+    : needsEnchant(item) ? '<span class="ench missing">No enchant</span>' : '';
+  const link = `href="${WOWHEAD_URL(item.id)}"${whData(item)} target="_blank" rel="noopener"`;
+  return `<div class="slot">
+    <a class="icon q-${item.quality}"${iconStyle(item)} ${link} aria-label="${esc(item.name)}"></a>
+    <span class="slot-text"><a class="t-${item.quality}" ${link}>${esc(item.name)}</a>${ench}</span>
+  </div>`;
+}
+
 function renderDetail(m, st) {
-  // No slot labels: the icon says it all. Empty slots are left out.
-  const rows = REAL_SLOTS.map(([key]) => {
-    const item = st.bySlot[key];
-    if (!item) return '';
-    const ench = item.enchant
-      ? `<span class="ench">${esc(item.enchant)}</span>`
-      : needsEnchant(item) ? '<span class="ench missing">No enchant</span>' : '';
-    return `<tr>
-      <td><a class="item t-${item.quality}" href="${WOWHEAD_URL(item.id)}"${whData(item)} target="_blank" rel="noopener"><i class="q-${item.quality}"${iconStyle(item)}></i>${esc(item.name)}</a></td>
-      <td>${ench}</td>
-    </tr>`;
-  }).join('');
-  return `<div class="detail"><div class="detail-wrap"><table>${rows}</table></div></div>`;
+  const col = (keys) => keys.map((k) => renderSlot(st, k)).join('');
+  const figure = m.render
+    ? `<div class="render" style="background-image:url('${esc(m.render)}')"></div>`
+    : m.avatar ? `<img class="avatar" src="${esc(m.avatar)}" alt="" loading="lazy">` : '';
+  return `<div class="detail"><div class="doll">
+    <div class="doll-col left">${col(PAPERDOLL.left)}</div>
+    <div class="doll-figure">${figure}</div>
+    <div class="doll-col right">${col(PAPERDOLL.right)}</div>
+    <div class="doll-bottom">${col(PAPERDOLL.bottom)}</div>
+  </div></div>`;
 }
 
 function renderRow(m) {
