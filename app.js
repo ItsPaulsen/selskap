@@ -51,6 +51,7 @@ const ENCHANTABLE = new Set(['HEAD', 'SHOULDER', 'BACK', 'CHEST', 'WRIST', 'HAND
 
 const state = { search: '', classId: '', sort: 'ilvl', open: null };
 let data = null;
+let config = {};
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -93,14 +94,17 @@ function matches(m) {
   return true;
 }
 
+// Norwegian alphabet order, so Æ, Ø and Å come after Z ("Navn (A–Å)")
+const byName = (a, b) => a.name.localeCompare(b.name, 'nb');
+
 function filtered() {
   let list = data.members.filter((m) => matches(m) && (!state.classId || String(m.classId) === state.classId));
 
   const s = (m) => m._stats || { missing: 0 };
   const sorters = {
-    name: (a, b) => a.name.localeCompare(b.name),
-    ilvl: (a, b) => (b.ilvl || 0) - (a.ilvl || 0) || a.name.localeCompare(b.name),
-    enchants: (a, b) => s(b).missing - s(a).missing || a.name.localeCompare(b.name),
+    name: byName,
+    ilvl: (a, b) => (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
+    enchants: (a, b) => s(b).missing - s(a).missing || byName(a, b),
   };
   return list.sort(sorters[state.sort]);
 }
@@ -143,12 +147,21 @@ function renderSlot(st, key) {
   </div>`;
 }
 
+// Warcraft Logs character page. The host is in config.json (sod. for Living Flame),
+// so switching to WoW Forever is a config change.
+function logsLink(m, cls = 'logs-link') {
+  if (!config.warcraftlogs || !config.region || !config.realm) return '';
+  const url = `${config.warcraftlogs}/character/${config.region}/${config.realm}/${encodeURIComponent(m.name.toLowerCase())}`;
+  return `<a class="${cls}" href="${url}" target="_blank" rel="noopener">Warcraft Logs${tabler('externalLink', 'logs-link__icon')}</a>`;
+}
+
 function renderDetail(m, st) {
   const col = (keys) => keys.map((k) => renderSlot(st, k)).join('');
   const figure = m.render
     ? `<div class="render" style="background-image:url('${esc(m.render)}')"></div>`
     : m.avatar ? `<img class="avatar" src="${esc(m.avatar)}" alt="" loading="lazy">` : '';
-  return `<div class="detail"><div class="doll">
+  // On phones the row has no room for it, so the link leads the open view instead
+  return `<div class="detail">${logsLink(m, 'logs-link logs-link--detail')}<div class="doll">
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
     <div class="doll-figure">${figure}</div>
     <div class="doll-col right">${col(PAPERDOLL.right)}</div>
@@ -171,6 +184,7 @@ function renderRow(m) {
       <span class="spec-icon" title="${esc(specTitle)}" style="background-image:url('${ICON_URL(specIcon)}')"></span>
       <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span>${sub}</span>
       <div class="strip-wrap" aria-hidden="true"><div class="strip">${renderStrip(st)}</div></div>
+      ${logsLink(m, 'logs-link logs-link--row')}
       ${tabler('chevron', 'row__chevron')}
     </div>
     ${open ? renderDetail(m, st) : ''}
@@ -183,7 +197,7 @@ function render() {
     ? list.map(renderRow).join('')
     : state.sort === 'enchants'
       ? '<li class="empty"><strong>No missing enchants.</strong>Everyone here is fully enchanted.</li>'
-      : '<li class="empty"><strong>No characters match 😕</strong></li>';
+      : '<li class="empty"><strong>Ingen treff 😕</strong></li>';
 }
 
 function renderEmpty() {
@@ -245,6 +259,7 @@ async function slide(el, dir) {
 // Tabler outline icons (24px grid, 2px stroke), as in the design system
 const TABLER = {
   chevron: '<path d="M6 9l6 6l6 -6"/>',
+  externalLink: '<path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/>',
   sortAscending: '<path d="M4 6l7 0"/><path d="M4 12l7 0"/><path d="M4 18l9 0"/><path d="M15 9l3 -3l3 3"/><path d="M18 6l0 12"/>',
   check: '<path d="M5 12l5 5l10 -10"/>',
 };
@@ -422,7 +437,13 @@ function dragScroll(el) {
 
 function bind() {
   const search = $('#search');
-  const setSearch = (v) => { state.search = v; drawChips(); render(); };
+  const setSearch = (v) => {
+    state.search = v;
+    // A class filter with no hits for this search would leave an empty list: fall back to All
+    if (state.classId && !data.members.some((m) => matches(m) && String(m.classId) === state.classId)) state.classId = '';
+    drawChips();
+    render();
+  };
   search.addEventListener('input', (e) => setSearch(e.target.value));
   // The list filters as you type, so "Search" (and Enter) just closes the phone keyboard
   $('[data-search-submit]').addEventListener('click', () => search.blur());
@@ -472,8 +493,13 @@ async function init() {
   cleanTooltips();
   bind();
   try {
-    const res = await fetch('data/roster.json', { cache: 'no-store' });
+    const [res, cfg] = await Promise.all([
+      fetch('data/roster.json', { cache: 'no-store' }),
+      // Public site settings (realm, region, Warcraft Logs host); no secrets in it
+      fetch('config.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({})),
+    ]);
     data = await res.json();
+    config = cfg;
   } catch {
     $('#roster').innerHTML = '<li class="empty"><strong>Could not load roster data.</strong>Check that data/roster.json exists in the repo.</li>';
     return;
@@ -483,21 +509,24 @@ async function init() {
 
   data.members.forEach((m) => (m._stats = stats(m)));
 
-  document.title = `${data.guild.name} roster`;
+  document.title = `${data.guild.name} – medlemmer`;
   $('#guild-name').textContent = data.guild.name;
-  const updated = new Date(data.updatedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  $('#guild-meta').textContent = `Updated ${updated}.`;
+  // Norwegian: "Oppdatert 29. sep. kl. 12:31"
+  const at = new Date(data.updatedAt);
+  const day = at.toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
+  const time = at.toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' });
+  $('#guild-meta').textContent = `Oppdatert ${day} kl. ${time}`;
 
   const classIds = [...new Set(data.members.map((m) => m.classId))].sort((a, b) => CLASSES[a]?.name.localeCompare(CLASSES[b]?.name));
   classChips(classIds);
   menu($('#sort-menu'), {
-    label: 'Sort by',
+    label: 'Sorter etter',
     value: state.sort,
     compactIcon: 'sortAscending',
     options: [
       { value: 'ilvl', label: 'Item level' },
-      { value: 'enchants', label: 'Missing enchants' },
-      { value: 'name', label: 'Name' },
+      { value: 'enchants', label: 'Mangler enchant' },
+      { value: 'name', label: 'Navn (A–Å)' },
     ],
     // The enchant sort hides fully enchanted characters, so recount the chips
     onChange: (v) => { state.sort = v; drawChips(); render(); },

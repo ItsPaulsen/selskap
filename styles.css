@@ -68,11 +68,12 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Header */
 .top h1 {
-  font: 700 clamp(36px, 6vw, 60px)/1 var(--sans);
+  /* Fixed sizes per breakpoint (48, then 38 below 640) rather than fluid */
+  font: 500 48px/1 var(--sans);
   margin: 0;
   letter-spacing: -0.01em;
 }
-.meta { color: var(--muted); margin: 8px 0 0; }
+.meta { color: var(--muted); font-size: 14px; line-height: 18px; margin: 8px 0 0; }
 
 /* Boxed sections */
 .card {
@@ -101,8 +102,11 @@ button, input, select { font: inherit; color: inherit; }
   border-radius: 999px;
   height: 40px;
   padding: 0 16px;
+  font-size: 14px;
+  line-height: 18px;
 }
-.controls input { width: 100%; min-width: 0; caret-color: #ffc23d; /* brighter than --gold so the thin caret reads */ }
+/* 16px on every screen (below 16 iOS Safari zooms in when the field is tapped) */
+.controls input { font-size: 16px; line-height: 20px; width: 100%; min-width: 0; caret-color: #ffc23d; /* brighter than --gold so the thin caret reads */ }
 /* Search field with the Tabler search icon (20px) inside on the left */
 .search { position: relative; display: flex; flex: 1 1 180px; min-width: 0; }
 .search::before {
@@ -187,7 +191,7 @@ button, input, select { font: inherit; color: inherit; }
 .menu__chevron { flex: none; width: 20px; height: 20px; margin-left: auto; color: var(--muted); }
 .menu__trigger[aria-expanded="true"] .menu__chevron { rotate: 180deg; }
 .menu__compact { display: none; flex: none; width: 20px; height: 20px; color: var(--bone); }
-.menu__value { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu__value { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .menu__list {
   /* Popovers default to centered; place it ourselves under the trigger */
   position: fixed;
@@ -266,6 +270,33 @@ button, input, select { font: inherit; color: inherit; }
   user-select: none;
   -webkit-user-select: none;
 }
+/* Warcraft Logs link: takes the gear strip's place in the row once it's open
+   (both share the third grid cell; the strip fades out, the link fades in) */
+.row .strip-wrap, .logs-link--row { grid-column: 3; grid-row: 1; }
+.logs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 14px;
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--bone);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 150ms var(--ease), opacity 150ms var(--ease), visibility 150ms;
+}
+.logs-link__icon { width: 18px; height: 18px; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) {
+  .logs-link:hover { background: var(--field-hover); }
+}
+.logs-link--row { justify-self: end; opacity: 0; visibility: hidden; }
+.row[aria-expanded="true"] .logs-link--row { opacity: 1; visibility: visible; }
+.logs-link--detail { display: none; }
+
 /* Open/closed hint at the far right, phones only (the gear strip is hidden there);
    flips instantly like the dropdown chevrons */
 .row__chevron { display: none; width: 20px; height: 20px; color: var(--muted); }
@@ -275,7 +306,7 @@ button, input, select { font: inherit; color: inherit; }
    (same timing as the slide; visibility keeps hidden icons from being hovered) */
 .strip-wrap { transition: opacity 150ms var(--ease), visibility 150ms; }
 .row[aria-expanded="true"] .strip-wrap { opacity: 0; visibility: hidden; }
-@media (prefers-reduced-motion: reduce) { .strip-wrap { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .strip-wrap, .logs-link { transition: none; } }
 
 /* Zoomed 108% to hide the frame baked into WoW icons, so the rounded corners look clean */
 .spec-icon { width: 36px; height: 36px; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
@@ -428,6 +459,7 @@ button, input, select { font: inherit; color: inherit; }
 .chip[aria-pressed="true"] { background: var(--active); color: var(--bone); }
 
 @media (max-width: 639px) {
+  .top h1 { font-size: 38px; }
   /* The sort menu shrinks to a 40px icon button next to the search */
   .menu__trigger:has(.menu__compact) { width: 40px; min-width: 0 !important; padding: 0; justify-content: center; }
   .menu__trigger:has(.menu__compact) > :not(.menu__compact) { display: none; }
@@ -436,6 +468,8 @@ button, input, select { font: inherit; color: inherit; }
   .controls { margin: 0 -16px; padding: 0 16px 16px; }
   .roster > li { margin: 0 -16px; padding: 0 16px; }
   .row__chevron { display: block; }
+  .logs-link--row { display: none; }
+  .logs-link--detail { display: inline-flex; margin: 8px 0 4px; }
   .row { grid-template-columns: 36px 1fr 20px; row-gap: 10px; min-height: 56px; padding: 8px 0; }
   /* No gear strip on phones: tap the character to see the gear */
   .row .strip-wrap { display: none; }
