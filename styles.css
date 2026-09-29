@@ -213,8 +213,10 @@ button, input, select { font: inherit; color: inherit; }
   .row { grid-template-columns: 4px 1fr; row-gap: 10px; }
   .row .strip, .row .level-only { grid-column: 2 / -1; grid-row: 2; }
   .row .level-only { text-align: left; }
+  /* Full row width and tighter spacing so ten 28px armor icons fit on a 360px phone */
+  .row .strip { grid-column: 1 / -1; }
   .strip { justify-content: flex-start; }
-  .strip .icon { width: 24px; height: 24px; border-radius: 3px; }
+  .strip .grp { gap: 2px; }
   .detail { padding-left: 12px; }
   .doll { grid-template-columns: 1fr; }
   .doll-figure { display: none; }
