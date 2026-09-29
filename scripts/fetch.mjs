@@ -74,6 +74,7 @@ function slimItem(it) {
     itemClass: it.item_class?.id,
     subclass: it.item_subclass?.name,
     enchant: permanent ? (permanent.display_string || 'Enchanted').replace(/^Enchanted:\s*/, '') : null,
+    enchantId: permanent?.enchantment_id || null,
     runes: temporary,
     set: it.set?.display_string || null,
   };

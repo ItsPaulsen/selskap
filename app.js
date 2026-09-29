@@ -21,6 +21,8 @@ const SLOTS = [
 const ICON_URL = (icon) => `https://render.worldofwarcraft.com/classic-eu/icons/56/${icon}.jpg`;
 const iconStyle = (item) => (item.icon ? ` style="background-image:url('${ICON_URL(esc(item.icon))}')"` : '');
 const WOWHEAD_URL = (id) => `https://www.wowhead.com/classic/item=${id}`;
+// Tells Wowhead's tooltip which enchant the item has
+const whData = (item) => (item.enchantId ? ` data-wowhead="ench=${item.enchantId}"` : '');
 const REAL_SLOTS = SLOTS.filter(Boolean);
 // Ranks 0 (GM), 1 (officer) and 2 (raider) count as the raid team
 const RAIDER_MAX_RANK = 2;
@@ -92,7 +94,7 @@ function renderStrip(st) {
     if (!item) return `<i class="icon" title="${label}: empty"></i>`;
     const warn = needsEnchant(item);
     // Wowhead's script turns links to wowhead.com into hover tooltips
-    return `<a class="icon q-${item.quality}${warn ? ' no-ench' : ''}"${iconStyle(item)} href="${WOWHEAD_URL(item.id)}" target="_blank" rel="noopener" aria-label="${esc(`${label}: ${item.name}`)}"></a>`;
+    return `<a class="icon q-${item.quality}${warn ? ' no-ench' : ''}"${iconStyle(item)} href="${WOWHEAD_URL(item.id)}"${whData(item)} target="_blank" rel="noopener" aria-label="${esc(`${label}: ${item.name}`)}"></a>`;
   }).join('');
 }
 
@@ -105,7 +107,7 @@ function renderDetail(m, st) {
       ? `<span class="ench">${esc(item.enchant)}</span>`
       : needsEnchant(item) ? '<span class="ench missing">No enchant</span>' : '';
     return `<tr>
-      <td><a class="item t-${item.quality}" href="${WOWHEAD_URL(item.id)}" target="_blank" rel="noopener"><i class="q-${item.quality}"${iconStyle(item)}></i>${esc(item.name)}</a></td>
+      <td><a class="item t-${item.quality}" href="${WOWHEAD_URL(item.id)}"${whData(item)} target="_blank" rel="noopener"><i class="q-${item.quality}"${iconStyle(item)}></i>${esc(item.name)}</a></td>
       <td>${ench}</td>
     </tr>`;
   }).join('');
