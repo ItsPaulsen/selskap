@@ -64,7 +64,8 @@ function slimItem(it) {
   const permanent = (it.enchantments || []).find((e) => e.enchantment_slot?.type === 'PERMANENT');
   const temporary = (it.enchantments || [])
     .filter((e) => e.enchantment_slot?.type === 'TEMPORARY')
-    .map((e) => e.display_string);
+    .map((e) => e.display_string)
+    .filter(Boolean);
   return {
     slot: it.slot?.type,
     id: it.item?.id,
@@ -72,7 +73,7 @@ function slimItem(it) {
     quality: it.quality?.type,
     itemClass: it.item_class?.id,
     subclass: it.item_subclass?.name,
-    enchant: permanent ? permanent.display_string.replace(/^Enchanted:\s*/, '') : null,
+    enchant: permanent ? (permanent.display_string || 'Enchanted').replace(/^Enchanted:\s*/, '') : null,
     runes: temporary,
     set: it.set?.display_string || null,
   };
