@@ -118,7 +118,7 @@ button, input, select { font: inherit; color: inherit; }
   margin: 0;
   letter-spacing: -0.01em;
 }
-.meta { color: var(--muted); font-size: 14px; line-height: 18px; margin: 8px 0 0; }
+.meta { color: var(--muted); font-size: 14px; line-height: 18px; margin: 8px 0 0; min-height: 18px; } /* holds its line before the date loads, so the card doesn't shift */
 
 /* Boxed sections */
 .card {
@@ -522,7 +522,7 @@ button, input, select { font: inherit; color: inherit; }
 @media (max-width: 639px) {
   .top h1 { font-size: 38px; }
   .controls input { font-size: 16px; }
-  .meta { font-size: 12px; line-height: 16px; }
+  .meta { font-size: 12px; line-height: 16px; min-height: 16px; }
   /* The sort menu shrinks to a 40px icon button next to the search */
   .menu__trigger:has(.menu__compact) { width: 40px; min-width: 0 !important; padding: 0; justify-content: center; }
   .menu__trigger:has(.menu__compact) > :not(.menu__compact) { display: none; }
