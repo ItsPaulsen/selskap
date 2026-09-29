@@ -498,6 +498,11 @@ function cleanTooltips() {
 
 async function init() {
   cleanTooltips();
+  // CSS animations keep their clock running in a background tab; pause the fog there
+  const fog = $('.fog');
+  const syncFog = () => fog?.classList.toggle('is-paused', document.hidden);
+  document.addEventListener('visibilitychange', syncFog);
+  syncFog();
   bind();
   try {
     const [res, cfg] = await Promise.all([
