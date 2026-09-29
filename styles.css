@@ -1,10 +1,12 @@
 :root {
-  --stone: #1e222b;
-  --panel: #262b36;
-  --line: #363d4b;
-  --bone: #ece6d8;
-  --muted: #979eab;
-  --gold: #d9ae4f;
+  /* Neutral near-black palette (after azortharion.com) */
+  --stone: #121316;
+  --surface: #17181c;
+  --panel: #1b1c21;
+  --line: #26272c;
+  --bone: #ebedf0;
+  --muted: #8f939b;
+  --gold: #d9a441;
   --warn: #f04848;
 
   /* WoW item quality colors */
@@ -14,7 +16,7 @@
   --q-rare: #0070dd;
   --q-epic: #a335ee;
   --q-legendary: #ff8000;
-  --q-empty: #2f3542;
+  --q-empty: #24262c;
 
   --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
@@ -44,8 +46,16 @@ button, input, select { font: inherit; color: inherit; }
 }
 .meta { color: var(--muted); margin: 8px 0 0; }
 
+/* Boxed sections */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  margin: 24px 0;
+}
+
 /* Composition */
-.composition { margin: 28px 0 24px; }
 .comp-bar {
   display: flex;
   height: 10px;
@@ -81,8 +91,9 @@ button, input, select { font: inherit; color: inherit; }
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
+  /* Full-width divider under the controls, edge to edge in the card */
+  margin: 0 -22px;
+  padding: 0 22px 18px;
   border-bottom: 1px solid var(--line);
 }
 .segmented { display: inline-flex; background: var(--panel); border-radius: 8px; padding: 3px; }
@@ -108,6 +119,7 @@ button, input, select { font: inherit; color: inherit; }
 /* Roster list */
 .roster { list-style: none; margin: 0; padding: 0; }
 .roster > li { border-bottom: 1px solid var(--line); }
+.roster > li:last-child { border-bottom: 0; }
 
 .row {
   width: 100%;
@@ -126,8 +138,8 @@ button, input, select { font: inherit; color: inherit; }
 /* The open character shows its gear below, so hide the row's icon strip */
 .row[aria-expanded="true"] .strip { display: none; }
 
-/* Zoomed 108% to hide the frame baked into WoW icons, so our own border and radius look clean */
-.spec-icon { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--q-empty) center / 108% no-repeat; }
+/* Zoomed 108% to hide the frame baked into WoW icons, so the rounded corners look clean */
+.spec-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--q-empty) center / 108% no-repeat; }
 
 .who .name { font: 500 16px/1.25 var(--sans); display: block; }
 .who .sub { display: block; color: var(--muted); font-size: 14px; line-height: 18px; }
@@ -153,7 +165,7 @@ button, input, select { font: inherit; color: inherit; }
    and the icons drop to 24px. */
 .strip-wrap { container-type: inline-size; min-width: 0; }
 @container (width < 546px) {
-  .strip .icon { width: 24px; height: 24px; border-radius: 3px; }
+  .strip .icon { width: 24px; height: 24px; }
   /* No missing-enchant marks when wrapped; they crowd the two lines */
   .strip .icon.no-ench::after { display: none; }
   /* Force two lines: at 24px everything would fit on one line again */
@@ -199,7 +211,8 @@ button, input, select { font: inherit; color: inherit; }
 /* Weapons sit at the bottom of each column with a little extra space above */
 .doll .weapons { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 .slot { display: flex; align-items: center; gap: 10px; min-height: 48px; }
-.doll .icon { width: 48px; height: 48px; border-radius: 6px; }
+/* Zoomed 108% to hide the frame baked into WoW icons; the quality border is ours */
+.doll .icon { width: 48px; height: 48px; border-radius: 8px; background-size: 108%; }
 /* Names and enchants run over the render, but wrap before passing the middle
    of the view (half its width minus the icon and gap) */
 .slot-text { display: flex; flex-direction: column; flex: none; max-width: calc(50cqw - 66px); gap: 2px; line-height: 18px; cursor: default; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
@@ -228,6 +241,8 @@ button, input, select { font: inherit; color: inherit; }
 .empty strong { color: var(--bone); display: block; font-size: 17px; margin-bottom: 4px; }
 
 @media (max-width: 639px) {
+  .card { padding: 16px; border-radius: 12px; margin: 16px 0; }
+  .controls { margin: 0 -16px; padding: 0 16px 16px; }
   .row { grid-template-columns: 36px 1fr; row-gap: 10px; min-height: 56px; padding: 8px 8px 8px 0; }
   /* No gear strip on phones: tap the character to see the gear */
   .row .strip-wrap { display: none; }
@@ -236,7 +251,7 @@ button, input, select { font: inherit; color: inherit; }
   .slot-text { flex: 1 1 auto; min-width: 0; max-width: none; }
   .doll-figure { display: none; }
   /* 8px between icons: rows are exactly icon height, text tightened to fit two lines in 32px */
-  .doll .icon { width: 32px; height: 32px; border-radius: 4px; }
+  .doll .icon { width: 32px; height: 32px; }
   .slot { min-height: 32px; }
   .doll { row-gap: 8px; }
   .doll-col, .doll .weapons { gap: 8px; }

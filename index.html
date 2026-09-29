@@ -16,12 +16,13 @@
     <p id="guild-meta" class="meta"></p>
   </header>
 
-  <section class="composition" aria-label="Class composition">
+  <section class="card composition" aria-label="Class composition">
     <div id="comp-bar" class="comp-bar"></div>
     <ul id="comp-legend" class="comp-legend"></ul>
   </section>
 
-  <section class="controls" aria-label="Filters">
+  <section class="card roster-card">
+  <div class="controls" role="group" aria-label="Filters">
     <div class="segmented" role="group" aria-label="Show">
       <button type="button" data-view="raiders" aria-pressed="true">Raiders</button>
       <button type="button" data-view="max" aria-pressed="false">Max level</button>
@@ -34,10 +35,11 @@
       <option value="name">Name</option>
       <option value="enchants">Missing enchants</option>
     </select>
-  </section>
+  </div>
 
   <p id="count" class="count"></p>
   <ul id="roster" class="roster"></ul>
+  </section>
 
   <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false, hide: { sellprice: true, droppedby: true, dropchance: true } };</script>
   <script src="https://wow.zamimg.com/js/tooltips.js"></script>
