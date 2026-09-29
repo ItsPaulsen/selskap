@@ -206,6 +206,54 @@ function renderEmpty() {
   $('.composition').hidden = true;
 }
 
+// Accordion slide, same timing as the design system's --motion-default
+const MOTION = { duration: 150, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' };
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const rowFor = (slug) => $(`.row[data-slug="${CSS.escape(slug)}"]`);
+
+async function collapse(slug) {
+  const row = slug && rowFor(slug);
+  if (!row) return;
+  row.setAttribute('aria-expanded', 'false');
+  const detail = row.nextElementSibling;
+  await slide(detail, 'close');
+  detail?.remove();
+}
+
+async function expand(slug) {
+  const row = rowFor(slug);
+  const m = data.members.find((x) => x.slug === slug);
+  if (!row || !m) return;
+  // Decode the full-body render first so it doesn't stutter mid-slide (give up after 400ms)
+  if (m.render) {
+    const img = new Image();
+    img.src = m.render;
+    await Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 400))]);
+  }
+  row.setAttribute('aria-expanded', 'true');
+  row.insertAdjacentHTML('afterend', renderDetail(m, m._stats));
+  await slide(row.nextElementSibling, 'open');
+}
+
+async function slide(el, dir) {
+  if (!el || reduceMotion.matches) return;
+  const full = el.offsetHeight;
+  const h = `${full}px`;
+  // Content stays fully visible until the panel is down to 40% of its height,
+  // and only fades in that last stretch
+  const mid = { height: `${Math.round(full * 0.4)}px`, opacity: 1 };
+  const frames = dir === 'open'
+    ? [{ height: '0px', opacity: 0 }, { ...mid, offset: 0.4 }, { height: h, opacity: 1 }]
+    : [{ height: h, opacity: 1 }, { ...mid, offset: 0.6 }, { height: '0px', opacity: 0 }];
+  el.style.overflow = 'hidden';
+  // A closing panel stays at 0 until the list re-renders, so it can't flash back open
+  const fill = dir === 'close' ? 'forwards' : 'none';
+  const anim = el.animate(frames, { ...MOTION, fill });
+  // Don't rely on .finished alone (it can stall in background tabs); cap the wait
+  await Promise.race([anim.finished.catch(() => {}), new Promise((r) => setTimeout(r, MOTION.duration + 50))]);
+  el.style.overflow = '';
+}
+
 function bind() {
   document.querySelectorAll('.segmented button').forEach((btn) =>
     btn.addEventListener('click', () => {
@@ -218,12 +266,18 @@ function bind() {
   $('#search').addEventListener('input', (e) => { state.search = e.target.value; render(); });
   $('#class-filter').addEventListener('change', (e) => { state.classId = e.target.value; render(); });
   $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
-  const toggle = (row) => {
+  // Opening/closing only touches the two affected rows, never the whole list,
+  // and both slides run at the same time
+  let animating = false;
+  const toggle = async (row) => {
+    if (animating) return;
+    animating = true;
     const slug = row.dataset.slug;
-    // Only one character open at a time
-    state.open = state.open === slug ? null : slug;
-    render();
-    $(`.row[data-slug="${CSS.escape(slug)}"]`)?.focus();
+    const prev = state.open;
+    state.open = prev === slug ? null : slug;
+    // No re-render, so the clicked row keeps focus on its own (a focus() here scrolled/jumped)
+    await Promise.all([collapse(prev), state.open && expand(state.open)]);
+    animating = false;
   };
   $('#roster').addEventListener('click', (e) => {
     // Icon links open Wowhead instead of expanding the row

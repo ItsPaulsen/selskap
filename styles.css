@@ -3,7 +3,7 @@
   --stone: #121316;
   --surface: #17181c;
   --panel: #1b1c21;
-  --line: #26272c;
+  --line: #2c2d33;
   --bone: #ebedf0;
   --muted: #8f939b;
   --gold: #d9a441;
@@ -118,7 +118,15 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Roster list */
 .roster { list-style: none; margin: 0; padding: 0; }
-.roster > li { border-bottom: 1px solid var(--line); }
+/* Row dividers run edge to edge in the card, content keeps the card's padding.
+   Off-screen rows skip layout, which keeps the open/close slide smooth. */
+.roster > li {
+  border-bottom: 1px solid var(--line);
+  margin: 0 -22px;
+  padding: 0 22px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
 .roster > li:last-child { border-bottom: 0; }
 
 .row {
@@ -127,16 +135,22 @@ button, input, select { font: inherit; color: inherit; }
   grid-template-columns: 36px minmax(150px, 220px) 1fr;
   gap: 8px;
   align-items: center;
-  padding: 10px 8px 10px 0;
+  padding: 10px 0;
   /* Same height whether the gear strip is one line or two */
   min-height: 72px;
   background: none;
   border: 0;
   text-align: left;
   cursor: pointer;
+  /* Rapid clicks shouldn't select the name or item level */
+  user-select: none;
+  -webkit-user-select: none;
 }
-/* The open character shows its gear below, so hide the row's icon strip */
-.row[aria-expanded="true"] .strip { display: none; }
+/* The open character shows its gear below, so fade the row's icon strip out
+   (same timing as the slide; visibility keeps hidden icons from being hovered) */
+.strip-wrap { transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1), visibility 150ms; }
+.row[aria-expanded="true"] .strip-wrap { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .strip-wrap { transition: none; } }
 
 /* Zoomed 108% to hide the frame baked into WoW icons, so the rounded corners look clean */
 .spec-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--q-empty) center / 108% no-repeat; }
@@ -191,16 +205,18 @@ button, input, select { font: inherit; color: inherit; }
 .t-POOR { color: var(--q-poor); }
 .t-COMMON { color: var(--q-common); }
 .t-UNCOMMON { color: var(--q-uncommon); }
-.t-RARE { color: #3d9bff; }
-.t-EPIC { color: #c07bf5; }
+.t-RARE { color: var(--q-rare); }
+.t-EPIC { color: var(--q-epic); }
 .t-LEGENDARY { color: var(--q-legendary); }
 
 
 
 /* Expanded detail */
 /* Expanded detail: armory-style paperdoll */
-.detail { padding: 8px 0 24px; }
+/* Padding lives on the inner .doll so the slide can take .detail all the way to 0 */
+.detail { padding: 0; }
 .doll {
+  padding: 8px 0 24px;
   container-type: inline-size;
   display: grid;
   grid-template-columns: 1fr minmax(160px, 260px) 1fr;
@@ -212,7 +228,7 @@ button, input, select { font: inherit; color: inherit; }
 .doll .weapons { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 .slot { display: flex; align-items: center; gap: 10px; min-height: 48px; }
 /* Zoomed 108% to hide the frame baked into WoW icons; the quality border is ours */
-.doll .icon { width: 48px; height: 48px; border-radius: 8px; background-size: 108%; }
+.doll .icon { width: 48px; height: 48px; border-radius: 8px; border-width: 1.5px; background-size: 108%; }
 /* Names and enchants run over the render, but wrap before passing the middle
    of the view (half its width minus the icon and gap) */
 .slot-text { display: flex; flex-direction: column; flex: none; max-width: calc(50cqw - 66px); gap: 2px; line-height: 18px; cursor: default; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
@@ -243,7 +259,8 @@ button, input, select { font: inherit; color: inherit; }
 @media (max-width: 639px) {
   .card { padding: 16px; border-radius: 12px; margin: 16px 0; }
   .controls { margin: 0 -16px; padding: 0 16px 16px; }
-  .row { grid-template-columns: 36px 1fr; row-gap: 10px; min-height: 56px; padding: 8px 8px 8px 0; }
+  .roster > li { margin: 0 -16px; padding: 0 16px; }
+  .row { grid-template-columns: 36px 1fr; row-gap: 10px; min-height: 56px; padding: 8px 0; }
   /* No gear strip on phones: tap the character to see the gear */
   .row .strip-wrap { display: none; }
   .doll { grid-template-columns: 1fr; }
