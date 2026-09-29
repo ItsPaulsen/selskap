@@ -129,8 +129,9 @@ button, input, select { font: inherit; color: inherit; }
 .who .name { font: 600 19px/1.1 var(--cond); display: block; }
 .who .sub { color: var(--muted); font-size: 13px; }
 
-/* The gear strip: one icon per slot, bordered by item quality */
-.strip { display: flex; gap: 3px; flex-wrap: wrap; justify-content: flex-end; }
+/* The gear strip: one icon per slot, bordered by item quality.
+   Always one line: icons shrink below 28px when the row is narrow (tablets, phones). */
+.strip { display: flex; gap: 3px; flex-wrap: nowrap; justify-content: flex-end; min-width: 0; }
 .strip .icon, .doll .icon {
   width: 28px;
   height: 28px;
@@ -140,6 +141,8 @@ button, input, select { font: inherit; color: inherit; }
   position: relative;
   flex: none;
 }
+.strip .icon { flex: 0 1 28px; min-width: 0; width: auto; height: auto; aspect-ratio: 1; }
+.strip .gap { flex: none; }
 .strip .icon.no-ench::after {
   content: '';
   position: absolute;
@@ -211,10 +214,9 @@ button, input, select { font: inherit; color: inherit; }
   .row { grid-template-columns: 4px 1fr; row-gap: 10px; }
   .row .strip, .row .level-only { grid-column: 2 / -1; grid-row: 2; }
   .row .level-only { text-align: left; }
-  /* Icons shrink so all 19 slots fit on one line */
-  .strip { gap: 2px; flex-wrap: nowrap; }
-  .strip .icon { flex: 1 1 0; min-width: 0; max-width: 24px; width: auto; height: auto; aspect-ratio: 1; border-radius: 3px; }
-  .strip .gap { width: 4px; flex: none; }
+  .strip { gap: 2px; }
+  .strip .icon { border-radius: 3px; }
+  .strip .gap { width: 4px; }
   .detail { padding-left: 12px; }
   .doll { grid-template-columns: 1fr; }
   .doll-figure { display: none; }
