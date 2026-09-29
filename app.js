@@ -149,10 +149,10 @@ function renderSlot(st, key) {
 
 // Warcraft Logs character page. The host is in config.json (sod. for Living Flame),
 // so switching to WoW Forever is a config change.
-function logsLink(m, cls = 'logs-link') {
+function logsLink(m) {
   if (!config.warcraftlogs || !config.region || !config.realm) return '';
   const url = `${config.warcraftlogs}/character/${config.region}/${config.realm}/${encodeURIComponent(m.name.toLowerCase())}`;
-  return `<a class="${cls}" href="${url}" target="_blank" rel="noopener" aria-label="Warcraft Logs (opens in a new tab)">Logs${tabler('externalLink', 'logs-link__icon')}</a>`;
+  return `<a class="logs-link logs-link--row" href="${url}" target="_blank" rel="noopener" aria-label="Warcraft Logs (opens in a new tab)">Logs${tabler('externalLink', 'logs-link__icon')}</a>`;
 }
 
 function renderDetail(m, st) {
@@ -160,8 +160,7 @@ function renderDetail(m, st) {
   const figure = m.render
     ? `<div class="render" style="background-image:url('${esc(m.render)}')"></div>`
     : m.avatar ? `<img class="avatar" src="${esc(m.avatar)}" alt="" loading="lazy">` : '';
-  // On phones the row has no room for it, so the link leads the open view instead
-  return `<div class="detail">${logsLink(m, 'logs-link logs-link--detail')}<div class="doll">
+  return `<div class="detail"><div class="doll">
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
     <div class="doll-figure">${figure}</div>
     <div class="doll-col right">${col(PAPERDOLL.right)}</div>
@@ -184,7 +183,7 @@ function renderRow(m) {
       <span class="spec-icon" title="${esc(specTitle)}" style="background-image:url('${ICON_URL(specIcon)}')"></span>
       <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span>${sub}</span>
       <div class="strip-wrap" aria-hidden="true"><div class="strip">${renderStrip(st)}</div></div>
-      ${logsLink(m, 'logs-link logs-link--row')}
+      ${logsLink(m)}
       ${tabler('chevron', 'row__chevron')}
     </div>
     ${open ? renderDetail(m, st) : ''}
@@ -193,6 +192,8 @@ function renderRow(m) {
 
 function render() {
   const list = filtered();
+  // The red missing-enchant marks under the gear only show when sorting by them
+  $('#roster').classList.toggle('show-enchants', state.sort === 'enchants');
   $('#roster').innerHTML = list.length
     ? list.map(renderRow).join('')
     : state.sort === 'enchants'
@@ -437,6 +438,12 @@ function dragScroll(el) {
 
 function bind() {
   const search = $('#search');
+  // Short placeholder on phones (the aria-label keeps the full text); same 640px breakpoint as the CSS
+  const phone = matchMedia('(max-width: 639px)');
+  const fullPlaceholder = search.placeholder;
+  const setPlaceholder = () => { search.placeholder = phone.matches ? 'Søk' : fullPlaceholder; };
+  phone.addEventListener('change', setPlaceholder);
+  setPlaceholder();
   const setSearch = (v) => {
     state.search = v;
     // A class filter with no hits for this search would leave an empty list: fall back to All

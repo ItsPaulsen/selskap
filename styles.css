@@ -28,6 +28,9 @@
 
 * { box-sizing: border-box; }
 
+/* The layout is built down to 340px; narrower screens scroll sideways rather than squeeze */
+html { min-width: 340px; }
+
 body {
   margin: 0;
   padding: 32px clamp(16px, 4vw, 48px) 64px;
@@ -67,6 +70,7 @@ button, input, select { font: inherit; color: inherit; }
 .roster > li:has(> .row:focus-visible) { outline: 2px solid var(--gold); outline-offset: -2px; }
 
 /* Header */
+.top { text-align: center; }
 .top h1 {
   /* Fixed sizes per breakpoint (48, then 38 below 640) rather than fluid */
   font: 500 48px/1 var(--sans);
@@ -79,8 +83,10 @@ button, input, select { font: inherit; color: inherit; }
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 22px;
+  border-radius: 32px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2), 0 0 12px 0 rgb(0 0 0 / 0.14);
+  /* Tight bottom: the last row's own padding already gives it room */
+  padding: 24px 24px 8px;
   margin: 24px 0;
 }
 
@@ -91,8 +97,8 @@ button, input, select { font: inherit; color: inherit; }
   gap: 10px;
   align-items: center;
   /* Full-width divider under the controls, edge to edge in the card */
-  margin: 0 -22px;
-  padding: 0 22px 18px;
+  margin: 0 -24px;
+  padding: 0 24px 18px;
   border-bottom: 1px solid var(--line);
 }
 /* Pill-shaped, with 16px ends so text and icons clear the curve */
@@ -105,8 +111,8 @@ button, input, select { font: inherit; color: inherit; }
   font-size: 14px;
   line-height: 18px;
 }
-/* 16px on every screen (below 16 iOS Safari zooms in when the field is tapped) */
-.controls input { font-size: 16px; line-height: 20px; width: 100%; min-width: 0; caret-color: #ffc23d; /* brighter than --gold so the thin caret reads */ }
+/* 15px from 640 up; 16px on phones, where anything smaller makes iOS Safari zoom in on tap */
+.controls input { font-size: 15px; line-height: 20px; width: 100%; min-width: 0; caret-color: #ffc23d; /* brighter than --gold so the thin caret reads */ }
 /* Search field with the Tabler search icon (20px) inside on the left */
 .search { position: relative; display: flex; flex: 1 1 180px; min-width: 0; }
 .search::before {
@@ -190,7 +196,12 @@ button, input, select { font: inherit; color: inherit; }
 /* No padding: the flip rotates around the icon's own center, so it doesn't shift */
 .menu__chevron { flex: none; width: 20px; height: 20px; margin-left: auto; color: var(--muted); }
 .menu__trigger[aria-expanded="true"] .menu__chevron { rotate: 180deg; }
-.menu__compact { display: none; flex: none; width: 20px; height: 20px; color: var(--bone); }
+/* Secondary like the search field's glyphs; primary while hovered or open */
+.menu__compact { display: none; flex: none; width: 20px; height: 20px; color: var(--muted); transition: color 150ms var(--ease); }
+.menu__trigger[aria-expanded="true"] .menu__compact { color: var(--bone); }
+@media (hover: hover) and (pointer: fine) {
+  .menu__trigger:hover .menu__compact { color: var(--bone); }
+}
 .menu__value { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .menu__list {
   /* Popovers default to centered; place it ourselves under the trigger */
@@ -246,8 +257,8 @@ button, input, select { font: inherit; color: inherit; }
    Off-screen rows skip layout, which keeps the open/close slide smooth. */
 .roster > li {
   border-bottom: 1px solid var(--line);
-  margin: 0 -22px;
-  padding: 0 22px;
+  margin: 0 -24px;
+  padding: 0 24px;
   content-visibility: auto;
   contain-intrinsic-size: auto 72px;
 }
@@ -295,7 +306,6 @@ button, input, select { font: inherit; color: inherit; }
 }
 .logs-link--row { justify-self: end; opacity: 0; visibility: hidden; }
 .row[aria-expanded="true"] .logs-link--row { opacity: 1; visibility: visible; }
-.logs-link--detail { display: none; }
 
 /* Open/closed hint at the far right, phones only (the gear strip is hidden there);
    flips instantly like the dropdown chevrons */
@@ -341,6 +351,8 @@ button, input, select { font: inherit; color: inherit; }
   /* Force two lines: at 24px everything would fit on one line again */
   .strip { flex-direction: column; align-items: flex-end; row-gap: 4px; }
 }
+/* Only while sorting by missing enchants (render() sets .show-enchants on the list) */
+.roster:not(.show-enchants) .strip .icon.no-ench::after { display: none; }
 .strip .icon.no-ench::after {
   content: '';
   position: absolute;
@@ -385,13 +397,17 @@ button, input, select { font: inherit; color: inherit; }
 .slot { display: flex; align-items: center; gap: 10px; min-height: 48px; }
 /* Zoomed 108% to hide the frame baked into WoW icons; the quality border is ours */
 .doll .icon { width: 48px; height: 48px; border-radius: 8px; border-width: 1.5px; background-size: 108%; }
-/* Names and enchants run over the render, but wrap before passing the middle
-   of the view (half its width minus the icon and gap) */
-.slot-text { display: flex; flex-direction: column; flex: none; max-width: calc(50cqw - 66px); gap: 2px; line-height: 18px; cursor: default; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
+/* Names and enchants run over the render, but wrap 16px before the middle of the
+   view: half its width minus 48 icon, 10 gap and 16 air (32px between the columns),
+   and never wider than 320px */
+.slot-text { display: flex; flex-direction: column; flex: none; max-width: min(calc(50cqw - 74px), 320px); gap: 2px; font-size: 13px; line-height: 16px; cursor: default;
+  /* Stacked shadows make a soft dark halo, so names stay readable over the render */
+  text-shadow: 0 0 2px rgb(0 0 0 / 0.9), 0 0 4px rgb(0 0 0 / 0.8), 0 1px 3px rgb(0 0 0 / 0.9); }
 .doll-col.right .slot { flex-direction: row-reverse; text-align: right; }
 .slot.is-empty .icon { opacity: 0.5; }
 .slot-text > span:first-child { font-weight: 500; }
-.detail .ench { color: var(--q-uncommon); font-size: 12px; line-height: 14px; opacity: 0.85; }
+/* 13/16 name + 2 + 11/14 enchant = 32px, exactly the phone icon's height */
+.detail .ench { color: var(--q-uncommon); font-size: 11px; line-height: 14px; opacity: 0.85; }
 .detail .ench.missing { color: var(--warn); opacity: 1; }
 .detail a { text-decoration: none; }
 
@@ -405,13 +421,17 @@ button, input, select { font: inherit; color: inherit; }
   left: -60%; right: -60%;
   background: no-repeat 50% 70% / auto 200%;
   pointer-events: none;
+  /* The render spans past the middle column (-60% to +60%); fade it towards both sides
+     so the parts behind the gear names (weapons, shoulders) dim and the body stays full */
+  mask-image: linear-gradient(to right, transparent 4%, rgb(0 0 0 / 0.35) 22%, #000 40%, #000 60%, rgb(0 0 0 / 0.35) 78%, transparent 96%);
 }
 .doll-col { position: relative; z-index: 1; }
 .avatar { width: 84px; height: 84px; border-radius: 50%; opacity: 0.9; }
 
 .empty { padding: 48px 0; color: var(--muted); max-width: 52ch; }
-/* In the list, the row rule (padding 0 22px) would otherwise win and put it on the divider */
-.roster > li.empty { padding-top: 24px; padding-bottom: 0; } /* the card padding covers the bottom */
+/* In the list, the row rule (padding 0 24px) would otherwise win and put it on the divider.
+   Bottom 16 + the card's 8 = the same 24 as above. */
+.roster > li.empty { padding-top: 24px; padding-bottom: 16px; }
 .empty strong { color: var(--bone); display: block; font-size: 17px; font-weight: 500; margin-bottom: 4px; }
 
 /* Class chips: a full-width row under the search that scrolls sideways.
@@ -460,17 +480,18 @@ button, input, select { font: inherit; color: inherit; }
 
 @media (max-width: 639px) {
   .top h1 { font-size: 38px; }
+  .controls input { font-size: 16px; }
   .meta { font-size: 12px; line-height: 16px; }
   /* The sort menu shrinks to a 40px icon button next to the search */
   .menu__trigger:has(.menu__compact) { width: 40px; min-width: 0 !important; padding: 0; justify-content: center; }
   .menu__trigger:has(.menu__compact) > :not(.menu__compact) { display: none; }
   .menu__compact { display: block; }
-  .card { padding: 16px; margin: 16px 0; }
+  .card { padding: 16px 16px 8px; margin: 16px 0; }
   .controls { margin: 0 -16px; padding: 0 16px 16px; }
   .roster > li { margin: 0 -16px; padding: 0 16px; }
   .row__chevron { display: block; }
+  /* No Logs button on phones */
   .logs-link--row { display: none; }
-  .logs-link--detail { display: inline-flex; margin: 8px 0 4px; }
   .row { grid-template-columns: 36px 1fr 20px; row-gap: 10px; min-height: 56px; padding: 8px 0; }
   /* No gear strip on phones: tap the character to see the gear */
   .row .strip-wrap { display: none; }
