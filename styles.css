@@ -755,7 +755,7 @@ button, input, select { font: inherit; color: inherit; }
 .sheet__body { position: relative; display: flex; flex: 1; min-height: 0; }
 /* 12px, so the rows' own 12px padding lines their content up with the title at 24;
    the bar sits in this gutter, so showing it never reflows the list */
-.sheet__scroll { flex: 1; min-height: 0; padding: 12px; }
+.sheet__scroll { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 12px; }
 .sheet__scroll:focus-visible { outline: none; }
 
 /* Popover (design system): a floating panel in the top layer, placed by app.js.
@@ -813,7 +813,10 @@ button, input, select { font: inherit; color: inherit; }
 .scroll-area.is-dragging .scroll-area__thumb { background: rgba(255, 255, 255, 0.4); background-clip: content-box; }
 
 /* Sheet rows: spec icon, name over a detail line, the tile's number on the right */
-.sheet-list { margin: 0; padding: 0; list-style: none; }
+.sheet-list { flex: none; margin: 0; padding: 0; list-style: none; }
+/* An empty list fills the sheet and centres its message, a little above the middle
+   (optical centre: dead centre looks like it's sinking under the header) */
+.sheet-list:has(> .sheet-empty) { display: flex; flex: 1; align-items: center; justify-content: center; padding-bottom: 10vh; }
 .sheet-row {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -850,7 +853,7 @@ button, input, select { font: inherit; color: inherit; }
 .sheet-item .icon { width: 24px; height: 24px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
 .sheet-item__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Nothing to list: a small cheer where the rows would be, centred in the sheet */
-.sheet-empty { padding: 48px 12px; color: var(--muted); font-size: 16px; line-height: 20px; text-align: center; }
+.sheet-empty { padding: 0 12px; color: var(--muted); font-size: 16px; line-height: 20px; text-align: center; }
 .sheet-empty__emoji { display: block; margin-bottom: 8px; font-size: 32px; line-height: 40px; }
 .sheet-empty strong { display: block; margin-bottom: 4px; color: var(--bone); font-size: 18px; line-height: 24px; font-weight: 500; }
 .sheet-row__value { font-size: 14px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
