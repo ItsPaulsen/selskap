@@ -133,13 +133,12 @@ function renderStrip(st) {
   return `<span class="grp">${armor}</span><span class="grp">${rest}</span>`;
 }
 
-// Armory layout: two columns around the character, weapons at the bottom of
-// each (hands under wrist, ranged/relic under trinkets)
+// Armory layout: two columns around the character, all weapons under the wrist.
+// Empty weapon slots (no off hand, no relic) are left out.
 const PAPERDOLL = {
   left: ['HEAD', 'NECK', 'SHOULDER', 'BACK', 'CHEST', 'WRIST'],
-  leftWeapons: ['MAIN_HAND', 'OFF_HAND'],
+  weapons: ['MAIN_HAND', 'OFF_HAND', 'RANGED'],
   right: ['HANDS', 'WAIST', 'LEGS', 'FEET', 'FINGER_1', 'FINGER_2', 'TRINKET_1', 'TRINKET_2'],
-  rightWeapons: ['RANGED'],
 };
 
 function renderSlot(st, key) {
@@ -161,9 +160,9 @@ function renderDetail(m, st) {
     ? `<div class="render" style="background-image:url('${esc(m.render)}')"></div>`
     : m.avatar ? `<img class="avatar" src="${esc(m.avatar)}" alt="" loading="lazy">` : '';
   return `<div class="detail"><div class="doll">
-    <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.leftWeapons)}</div></div>
+    <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
     <div class="doll-figure">${figure}</div>
-    <div class="doll-col right">${col(PAPERDOLL.right)}<div class="weapons">${col(PAPERDOLL.rightWeapons)}</div></div>
+    <div class="doll-col right">${col(PAPERDOLL.right)}</div>
   </div></div>`;
 }
 
@@ -172,18 +171,17 @@ function renderRow(m) {
   const st = m._stats;
   const open = state.open === m.slug;
   // Class is left out: the name color and spec icon already say it (still searchable)
-  const sub = [
-    m.spec && `<span title="${esc(m.spec.trees)}">${esc(m.spec.name.replace(' Combat', ''))}</span>`,
-    m.ilvl && `<b>${m.ilvl}</b> ilvl`,
-  ].filter(Boolean).join(' · ');
+  // The spec icon says the spec (name and talent points on hover); item level below the name
+  const sub = m.ilvl ? `<span class="sub"><b>${m.ilvl}</b> ilvl</span>` : '';
+  const specTitle = m.spec ? `${m.spec.name.replace(' Combat', '')}: ${m.spec.trees}` : cls.name;
   // Spec icon, falling back to the class icon when the spec is unknown
   const specIcon = SPEC_ICONS[m.classId]?.[m.spec?.name] || `classicon_${cls.name.toLowerCase()}`;
 
   return `<li>
     <div class="row" data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}">
-      <span class="spec-icon" style="background-image:url('${ICON_URL(specIcon)}')"></span>
-      <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span><span class="sub">${sub}</span></span>
-      <div class="strip">${renderStrip(st)}</div>
+      <span class="spec-icon" title="${esc(specTitle)}" style="background-image:url('${ICON_URL(specIcon)}')"></span>
+      <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span>${sub}</span>
+      <div class="strip-wrap"><div class="strip">${renderStrip(st)}</div></div>
     </div>
     ${open ? renderDetail(m, st) : ''}
   </li>`;
@@ -242,7 +240,20 @@ function bind() {
   });
 }
 
+// Wowhead has no setting for these tooltip lines, so strip them when a tooltip is drawn
+const TOOLTIP_JUNK = [/<br>Durability \d+ \/ \d+/g, /Requires Level (<!--rlvl-->)?\d+<br>/g];
+function cleanTooltips() {
+  new MutationObserver(() => {
+    document.querySelectorAll('.wowhead-tooltip td').forEach((td) => {
+      const html = td.innerHTML;
+      const cleaned = TOOLTIP_JUNK.reduce((h, re) => h.replace(re, ''), html);
+      if (cleaned !== html) td.innerHTML = cleaned;
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+}
+
 async function init() {
+  cleanTooltips();
   bind();
   try {
     const res = await fetch('data/roster.json', { cache: 'no-store' });

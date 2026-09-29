@@ -16,8 +16,7 @@
   --q-legendary: #ff8000;
   --q-empty: #2f3542;
 
-  --sans: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --cond: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -38,7 +37,8 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Header */
 .top h1 {
-  font: 700 clamp(40px, 7vw, 72px)/0.95 var(--cond);
+  font: 700 clamp(36px, 6vw, 60px)/1 var(--sans);
+  letter-spacing: -0.03em;
   margin: 0;
   letter-spacing: -0.01em;
 }
@@ -111,10 +111,12 @@ button, input, select { font: inherit; color: inherit; }
 .row {
   width: 100%;
   display: grid;
-  grid-template-columns: 36px minmax(150px, 220px) 1fr;
-  gap: 12px;
+  grid-template-columns: 40px minmax(150px, 220px) 1fr;
+  gap: 8px;
   align-items: center;
   padding: 10px 8px 10px 0;
+  /* Same height whether the gear strip is one line or two */
+  min-height: 72px;
   background: none;
   border: 0;
   text-align: left;
@@ -123,16 +125,18 @@ button, input, select { font: inherit; color: inherit; }
 /* The open character shows its gear below, so hide the row's icon strip */
 .row[aria-expanded="true"] .strip { display: none; }
 
-.spec-icon { width: 36px; height: 36px; border-radius: 4px; border: 1px solid var(--line); background: var(--q-empty) center / cover no-repeat; }
+.spec-icon { width: 40px; height: 40px; border-radius: 5px; border: 1px solid var(--line); background: var(--q-empty) center / cover no-repeat; }
 
-.who .name { font: 600 19px/1.1 var(--cond); display: block; }
-.who .sub { color: var(--muted); font-size: 13px; }
+.who .name { font: 600 16px/1.25 var(--sans); display: block; }
+.who .sub { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
 .who .sub b { color: var(--bone); font-weight: 600; }
 
 /* The gear strip: one icon per slot, bordered by item quality.
    Two groups (armor | rings to ranged) that wrap onto two lines when needed. */
 /* Space between the two groups matches the trinket-to-weapon gap (.gap + two icon gaps) */
-.strip { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px 14px; }
+/* One line when it fits; otherwise armor on top and rings through ranged/relic below.
+   Space between the two groups matches the trinket-to-weapon gap (.gap + two icon gaps). */
+.strip { display: flex; flex-wrap: nowrap; justify-content: flex-end; gap: 12px 14px; }
 .strip .grp { display: flex; gap: 3px; }
 .strip .icon, .doll .icon {
   width: 28px;
@@ -142,6 +146,16 @@ button, input, select { font: inherit; color: inherit; }
   background: var(--q-empty) center / cover no-repeat;
   position: relative;
   flex: none;
+}
+/* One line of 28px icons needs exactly 546px. Below that (fractions included) it goes to two lines,
+   and the icons drop to 24px. */
+.strip-wrap { container-type: inline-size; min-width: 0; }
+@container (width < 546px) {
+  .strip .icon { width: 24px; height: 24px; border-radius: 3px; }
+  /* No missing-enchant marks when wrapped; they crowd the two lines */
+  .strip .icon.no-ench::after { display: none; }
+  /* Force two lines: at 24px everything would fit on one line again */
+  .strip { flex-direction: column; align-items: flex-end; row-gap: 4px; }
 }
 .strip .icon.no-ench::after {
   content: '';
@@ -209,12 +223,9 @@ button, input, select { font: inherit; color: inherit; }
 .empty strong { color: var(--bone); display: block; font-size: 17px; margin-bottom: 4px; }
 
 @media (max-width: 720px) {
-  .row { grid-template-columns: 36px 1fr; row-gap: 10px; }
-  .row .strip { grid-column: 2 / -1; grid-row: 2; }
-  /* Full row width and tighter spacing so ten 28px armor icons fit on a 360px phone */
-  .row .strip { grid-column: 1 / -1; }
-  .strip { justify-content: flex-start; column-gap: 12px; }
-  .strip .grp { gap: 2px; }
+  .row { grid-template-columns: 40px 1fr; row-gap: 10px; min-height: 56px; padding: 8px 8px 8px 0; }
+  /* No gear strip on phones: tap the character to see the gear */
+  .row .strip-wrap { display: none; }
   .doll { grid-template-columns: 1fr; }
   /* Single column on phones: nothing to run behind, so let long names wrap */
   .slot-text { white-space: normal; flex: 1 1 auto; min-width: 0; }
@@ -229,7 +240,6 @@ button, input, select { font: inherit; color: inherit; }
   /* Unwrap the columns so all three weapons can move to the end of the list */
   .doll-col { display: contents; }
   .doll .weapons { order: 1; }
-  .doll-col.right .weapons { margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
