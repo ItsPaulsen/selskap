@@ -94,12 +94,13 @@ button, input, select { font: inherit; color: inherit; }
   padding: 0 22px 18px;
   border-bottom: 1px solid var(--line);
 }
+/* Pill-shaped, with 16px ends so text and icons clear the curve */
 .controls input, .menu__trigger {
   background: var(--field);
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: 999px;
   height: 40px;
-  padding: 0 12px;
+  padding: 0 16px;
 }
 .controls input { width: 100%; min-width: 0; caret-color: #ffc23d; /* brighter than --gold so the thin caret reads */ }
 /* Search field with the Tabler search icon (20px) inside on the left */
@@ -118,6 +119,7 @@ button, input, select { font: inherit; color: inherit; }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.222' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0'/%3E%3Cpath d='M21 21l-6 -6'/%3E%3C/svg%3E") center / 18px no-repeat;
   pointer-events: none;
 }
+/* 40 = 12 to the icon + 20 icon + 8 gap to the placeholder */
 .controls .search input { padding-left: 40px; transition: padding 150ms var(--ease), background 150ms; }
 
 /* Like the design system's shop search: once there's text, the magnifier fades out
@@ -125,12 +127,13 @@ button, input, select { font: inherit; color: inherit; }
    arrives at the other end (the search button is the same glyph, now pressable). */
 .controls .search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .search:has(input:not(:placeholder-shown))::before { opacity: 0; }
-/* Room for the buttons on the right: 4 + 32 + 4 + 1 (divider) + 4 + 32 + 8 */
-.controls .search input:not(:placeholder-shown) { padding-left: 12px; padding-right: 85px; }
+/* Room for the buttons on the right: 6 + 32 + 4 + 1 (divider) + 4 + 32 + 8 */
+.controls .search input:not(:placeholder-shown) { padding-left: 16px; padding-right: 87px; }
 .search__go {
   position: absolute;
   top: 4px;
-  right: 4px;
+  /* 6 + the 32px button's 6px inset = the 20px icon box sits 12px from the edge, mirroring the left */
+  right: 6px;
   display: flex;
   gap: 4px;
   transition: opacity 150ms var(--ease), translate 150ms var(--ease);
@@ -145,7 +148,7 @@ button, input, select { font: inherit; color: inherit; }
   height: 32px;
   padding: 0;
   border: 0;
-  border-radius: 9px;
+  border-radius: 999px;
   background: none;
   color: var(--muted);
   cursor: pointer;
@@ -275,7 +278,7 @@ button, input, select { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) { .strip-wrap { transition: none; } }
 
 /* Zoomed 108% to hide the frame baked into WoW icons, so the rounded corners look clean */
-.spec-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--q-empty) center / 108% no-repeat; }
+.spec-icon { width: 36px; height: 36px; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
 
 .who .name { font: 500 15px/20px var(--sans); display: block; }
 .who .sub { display: block; color: var(--muted); font-size: 12px; line-height: 16px; }
