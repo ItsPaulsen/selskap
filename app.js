@@ -131,11 +131,13 @@ function renderStrip(st) {
   return `<span class="grp">${armor}</span><span class="grp">${rest}</span>`;
 }
 
-// Armory layout: left and right columns around the character, weapons below
+// Armory layout: two columns around the character, weapons at the bottom of
+// each (hands under wrist, ranged/relic under trinkets)
 const PAPERDOLL = {
   left: ['HEAD', 'NECK', 'SHOULDER', 'BACK', 'CHEST', 'WRIST'],
+  leftWeapons: ['MAIN_HAND', 'OFF_HAND'],
   right: ['HANDS', 'WAIST', 'LEGS', 'FEET', 'FINGER_1', 'FINGER_2', 'TRINKET_1', 'TRINKET_2'],
-  bottom: ['MAIN_HAND', 'OFF_HAND', 'RANGED'],
+  rightWeapons: ['RANGED'],
 };
 
 function renderSlot(st, key) {
@@ -157,10 +159,9 @@ function renderDetail(m, st) {
     ? `<div class="render" style="background-image:url('${esc(m.render)}')"></div>`
     : m.avatar ? `<img class="avatar" src="${esc(m.avatar)}" alt="" loading="lazy">` : '';
   return `<div class="detail"><div class="doll">
-    <div class="doll-col left">${col(PAPERDOLL.left)}</div>
+    <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.leftWeapons)}</div></div>
     <div class="doll-figure">${figure}</div>
-    <div class="doll-col right">${col(PAPERDOLL.right)}</div>
-    <div class="doll-bottom">${col(PAPERDOLL.bottom)}</div>
+    <div class="doll-col right">${col(PAPERDOLL.right)}<div class="weapons">${col(PAPERDOLL.rightWeapons)}</div></div>
   </div></div>`;
 }
 
