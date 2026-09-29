@@ -119,17 +119,9 @@ function renderRow(m) {
     ? `${cls.name} · <span title="${esc(m.spec.trees)}">${esc(m.spec.name.replace(' Combat', ''))}</span>`
     : cls.name;
 
-  let middle, right = '';
-  if (st) {
-    middle = `<div class="strip">${renderStrip(st)}</div>`;
-    if (st.missing) {
-      right = `<div class="stats">
-        <span class="bad"><b>${st.missing}</b> missing ${st.missing === 1 ? 'enchant' : 'enchants'}</span>
-      </div>`;
-    }
-  } else {
-    middle = '<span class="level-only">No gear data. The character may not have logged in recently.</span>';
-  }
+  const middle = st
+    ? `<div class="strip">${renderStrip(st)}</div>`
+    : '<span class="level-only">No gear data. The character may not have logged in recently.</span>';
 
   const canOpen = Boolean(st);
   return `<li>
@@ -137,7 +129,6 @@ function renderRow(m) {
       <span class="stripe" style="background:${cls.color}"></span>
       <span class="who"><span class="name">${esc(m.name)}</span><span class="sub">${sub}</span></span>
       ${middle}
-      ${right}
     </button>
     ${open && st ? renderDetail(m, st) : ''}
   </li>`;

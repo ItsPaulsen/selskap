@@ -111,7 +111,7 @@ button, input, select { font: inherit; color: inherit; }
 .row {
   width: 100%;
   display: grid;
-  grid-template-columns: 4px minmax(150px, 220px) 1fr auto;
+  grid-template-columns: 4px minmax(150px, 220px) 1fr;
   gap: 16px;
   align-items: center;
   padding: 10px 8px 10px 0;
@@ -162,9 +162,6 @@ button, input, select { font: inherit; color: inherit; }
 .t-EPIC { color: #c07bf5; }
 .t-LEGENDARY { color: var(--q-legendary); }
 
-.stats { display: flex; gap: 18px; font-size: 14px; color: var(--muted); white-space: nowrap; }
-.stats b { color: var(--bone); font-weight: 600; }
-.stats .bad b { color: var(--warn); }
 
 .level-only { color: var(--muted); font-size: 14px; }
 
@@ -185,13 +182,12 @@ button, input, select { font: inherit; color: inherit; }
 .empty strong { color: var(--bone); display: block; font-size: 17px; margin-bottom: 4px; }
 
 @media (max-width: 720px) {
-  .row { grid-template-columns: 4px 1fr auto; row-gap: 10px; }
+  .row { grid-template-columns: 4px 1fr; row-gap: 10px; }
   .row .strip, .row .level-only { grid-column: 2 / -1; grid-row: 2; }
   /* Icons shrink so all 19 slots fit on one line */
   .strip { gap: 2px; flex-wrap: nowrap; }
   .strip i { flex: 1 1 0; min-width: 0; max-width: 24px; width: auto; height: auto; aspect-ratio: 1; border-radius: 3px; }
   .strip .gap { width: 4px; flex: none; }
-  .stats { flex-direction: column; gap: 0; font-size: 13px; text-align: right; }
   .detail { padding-left: 12px; }
   .detail td:nth-child(4) { display: none; }
 }
