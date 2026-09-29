@@ -15,7 +15,7 @@ if (!CLIENT_ID || !CLIENT_SECRET) {
 }
 
 const HOST = `https://${cfg.region}.api.blizzard.com`;
-const QS = `namespace=${cfg.namespace}&locale=${cfg.locale}`;
+const STATIC_NS = cfg.namespace.replace(/^profile-/, 'static-');
 const CONCURRENCY = 8;
 
 async function getToken() {
@@ -33,13 +33,13 @@ async function getToken() {
 
 const token = await getToken();
 
-async function api(path, attempt = 1) {
-  const res = await fetch(`${HOST}${path}?${QS}`, {
+async function api(path, namespace = cfg.namespace, attempt = 1) {
+  const res = await fetch(`${HOST}${path}?namespace=${namespace}&locale=${cfg.locale}`, {
     headers: { Authorization: `Bearer ${token}` },
   });
   if (res.status === 429 && attempt <= 5) {
     await new Promise((r) => setTimeout(r, 1000 * attempt));
-    return api(path, attempt + 1);
+    return api(path, namespace, attempt + 1);
   }
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`${path} failed with status ${res.status}`);
@@ -130,13 +130,32 @@ await pool(geared, async (m) => {
   }
 });
 
-members.sort((a, b) => a.name.localeCompare(b.name));
-
-// Only write if something changed, so we don't commit (and redeploy) every hour
 let previous = null;
 try {
   previous = JSON.parse(await fs.readFile(outFile, 'utf8'));
 } catch {}
+
+// Item icons. Reuse the ones from the last run so we only look up new items.
+const icons = new Map();
+for (const m of previous?.members || []) for (const g of m.gear || []) if (g.icon) icons.set(g.id, g.icon);
+const allItems = members.flatMap((m) => m.gear || []);
+const missingIcons = [...new Set(allItems.map((g) => g.id))].filter((id) => !icons.has(id));
+console.log(`Looking up ${missingIcons.length} new item icons...`);
+await pool(missingIcons, async (id) => {
+  try {
+    const media = await api(`/data/wow/media/item/${id}`, STATIC_NS);
+    const url = media?.assets?.find((a) => a.key === 'icon')?.value;
+    // Keep just the file name, e.g. "inv_helmet_03"
+    if (url) icons.set(id, url.split('/').pop().replace(/\.jpg$/, ''));
+  } catch (err) {
+    console.warn(`No icon for item ${id}: ${err.message}`);
+  }
+});
+for (const g of allItems) g.icon = icons.get(g.id) || null;
+
+members.sort((a, b) => a.name.localeCompare(b.name));
+
+// Only write if something changed, so we don't commit (and redeploy) every hour
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 if (previous && same(previous.members, members) && same(previous.rankNames, cfg.rankNames || {})) {
