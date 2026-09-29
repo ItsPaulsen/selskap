@@ -249,11 +249,11 @@ const TABLER = {
   sortAscending: '<path d="M4 6l7 0"/><path d="M4 12l7 0"/><path d="M4 18l9 0"/><path d="M15 9l3 -3l3 3"/><path d="M18 6l0 12"/>',
   check: '<path d="M5 12l5 5l10 -10"/>',
 };
-const tabler = (name, cls = 'menu__icon') =>
+const tabler = (name, cls) =>
   `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TABLER[name]}</svg>`;
 
 // Dropdown menu (design system pattern): a field-styled trigger opens a floating
-// list with an icon per option and a check on the selected one. Native popover
+// list with a check on the selected option. Native popover
 // handles show/hide, outside click and Esc; this adds placement and the keyboard.
 let menuCount = 0;
 // compactIcon: a Tabler icon the trigger shrinks to on small screens (CSS decides when)
@@ -262,7 +262,7 @@ function menu(root, { label, value, options, onChange, compactIcon }) {
   root.innerHTML = `
     <button class="menu__trigger" type="button" popovertarget="${id}" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}" aria-label="${esc(label)}"></button>
     <div class="menu__list" id="${id}" popover role="listbox" aria-label="${esc(label)}">
-      ${options.map((o) => `<button class="menu__item" type="button" role="option" tabindex="-1" data-value="${esc(o.value)}">${o.icon || ''}<span>${esc(o.label)}</span>${tabler('check', 'menu__check')}</button>`).join('')}
+      ${options.map((o) => `<button class="menu__item" type="button" role="option" tabindex="-1" data-value="${esc(o.value)}"><span>${esc(o.label)}</span>${tabler('check', 'menu__check')}</button>`).join('')}
     </div>`;
   const trigger = root.querySelector('.menu__trigger');
   const list = root.querySelector('.menu__list');
@@ -271,7 +271,7 @@ function menu(root, { label, value, options, onChange, compactIcon }) {
   const select = (v) => {
     value = v;
     const o = options.find((x) => x.value === v) || options[0];
-    trigger.innerHTML = `${compactIcon ? tabler(compactIcon, 'menu__compact') : ''}${o.icon || ''}<span class="menu__value">${esc(o.label)}</span>${tabler('chevron', 'menu__chevron')}`;
+    trigger.innerHTML = `${compactIcon ? tabler(compactIcon, 'menu__compact') : ''}<span class="menu__value">${esc(o.label)}</span>${tabler('chevron', 'menu__chevron')}`;
     items.forEach((it) => it.setAttribute('aria-selected', String(it.dataset.value === v)));
   };
   // Fix the trigger to its widest option so it doesn't resize (and shift the
@@ -346,7 +346,7 @@ function menu(root, { label, value, options, onChange, compactIcon }) {
   });
 }
 
-// Prototype: class filter as a scrollable row of chips (icon + count) under the search
+// Class filter: a scrollable row of chips (icon + live count) under the search
 let drawChips = () => {};
 function classChips(classIds) {
   // Chips for every class on the raid team; counts are live (they follow the search)

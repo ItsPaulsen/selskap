@@ -136,7 +136,7 @@ await pool(geared, async (m) => {
   try {
     const profile = await api(`/profile/wow/character/${cfg.realm}/${m.slug}`);
     m.ilvl = profile?.equipped_item_level ?? null;
-  } catch (err) {
+  } catch {
     m.ilvl = null;
   }
   try {
@@ -146,7 +146,7 @@ await pool(geared, async (m) => {
     // Blizzard only has a full-body render for some Classic characters; everyone has an avatar
     m.render = assets['main-raw'] || null;
     m.avatar = assets.avatar || null;
-  } catch (err) {
+  } catch {
     m.render = null;
     m.avatar = null;
   }
@@ -169,7 +169,9 @@ await pool(geared, async (m) => {
 let previous = null;
 try {
   previous = JSON.parse(await fs.readFile(outFile, 'utf8'));
-} catch {}
+} catch {
+  // First run (or unreadable file): nothing to compare against or reuse icons from
+}
 
 // Item icons. Reuse the ones from the last run so we only look up new items.
 const icons = new Map();

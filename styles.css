@@ -47,7 +47,6 @@ button, input, select { font: inherit; color: inherit; }
 /* Header */
 .top h1 {
   font: 700 clamp(36px, 6vw, 60px)/1 var(--sans);
-  letter-spacing: -0.03em;
   margin: 0;
   letter-spacing: -0.01em;
 }
@@ -129,7 +128,6 @@ button, input, select { font: inherit; color: inherit; }
 .menu__trigger[aria-expanded="true"] .menu__chevron { rotate: 180deg; }
 .menu__compact { display: none; flex: none; width: 20px; height: 20px; color: var(--bone); }
 .menu__value { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.menu__icon { flex: none; width: 20px; height: 20px; color: var(--muted); }
 .menu__list {
   /* Popovers default to centered; place it ourselves under the trigger */
   position: fixed;
@@ -221,10 +219,8 @@ button, input, select { font: inherit; color: inherit; }
 .who .sub { display: block; color: var(--muted); font-size: 14px; line-height: 18px; }
 .who .sub b { color: var(--bone); font-weight: 600; }
 
-/* The gear strip: one icon per slot, bordered by item quality.
-   Two groups (armor | rings to ranged) that wrap onto two lines when needed. */
-/* Space between the two groups matches the trinket-to-weapon gap (.gap + two icon gaps) */
-/* One line when it fits; otherwise armor on top and rings through ranged/relic below.
+/* The gear strip: one icon per slot, bordered by item quality. One line when it fits;
+   otherwise armor on top and rings through ranged/relic below (see the container query).
    Space between the two groups matches the trinket-to-weapon gap (.gap + two icon gaps). */
 .strip { display: flex; flex-wrap: nowrap; justify-content: flex-end; gap: 12px 14px; }
 .strip .grp { display: flex; gap: 3px; }
@@ -320,7 +316,8 @@ button, input, select { font: inherit; color: inherit; }
 .roster > li.empty { padding-top: 24px; padding-bottom: 0; } /* the card padding covers the bottom */
 .empty strong { color: var(--bone); display: block; font-size: 17px; font-weight: 500; margin-bottom: 4px; }
 
-/* Class chips (prototype): a full-width row under the search, scrolls sideways */
+/* Class chips: a full-width row under the search that scrolls sideways.
+   Edge fades are switched on by JS only on the side that has more to scroll. */
 .chips {
   flex-basis: 100%;
   display: flex;
@@ -328,15 +325,12 @@ button, input, select { font: inherit; color: inherit; }
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-}
-.chips::-webkit-scrollbar { display: none; }
-.chips[hidden] { display: none; }
-/* Edge fades, switched on by JS only on the side that has more to scroll */
-.chips {
   --fade-l: 0px;
   --fade-r: 0px;
   mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
 }
+.chips::-webkit-scrollbar { display: none; }
+.chips[hidden] { display: none; }
 .chips.is-scrollable { cursor: grab; }
 .chips.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 .chips.is-dragging .chip { cursor: grabbing; }
