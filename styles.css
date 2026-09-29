@@ -120,11 +120,9 @@ button, input, select { font: inherit; color: inherit; }
   text-align: left;
   cursor: pointer;
 }
-.row:hover { background: rgba(255, 255, 255, 0.02); }
 /* The open character shows its gear below, so hide the row's icon strip */
 .row[aria-expanded="true"] .strip { display: none; }
 .row.no-gear { cursor: default; }
-.row.no-gear:hover { background: none; }
 
 .stripe { align-self: stretch; border-radius: 2px; }
 
