@@ -128,7 +128,7 @@ button, input, select { font: inherit; color: inherit; }
   box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2), 0 0 12px 0 rgb(0 0 0 / 0.14);
   /* Tight bottom: the last row's own padding already gives it room */
   padding: 24px 24px 8px;
-  margin: 24px 0;
+  margin: 32px 0 24px;
 }
 
 /* Controls */
