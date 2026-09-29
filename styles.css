@@ -160,8 +160,8 @@ button, input, select { font: inherit; color: inherit; }
 .t-POOR { color: var(--q-poor); }
 .t-COMMON { color: var(--q-common); }
 .t-UNCOMMON { color: var(--q-uncommon); }
-.t-RARE { color: #3d9bff; }
-.t-EPIC { color: #c07bf5; }
+.t-RARE { color: var(--q-rare); }
+.t-EPIC { color: var(--q-epic); }
 .t-LEGENDARY { color: var(--q-legendary); }
 
 
