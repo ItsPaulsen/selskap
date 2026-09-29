@@ -105,8 +105,24 @@ function slimSpec(res) {
     points: t.spent_points || 0,
   }));
   if (!trees.some((t) => t.points > 0)) return null;
+  // Talent ranks by name, used to tell bear and cat druids apart below
+  const ranks = {};
+  for (const t of group.specializations) {
+    for (const tal of t.talents || []) ranks[tal.spell_tooltip?.spell?.name] = tal.talent_rank || 0;
+  }
   trees.sort((a, b) => b.points - a.points);
-  return { name: trees[0].name, trees: trees.map((t) => `${t.name} ${t.points}`).join(', ') };
+  return { name: trees[0].name, trees: trees.map((t) => `${t.name} ${t.points}`).join(', '), ranks };
+}
+
+// Bear and cat share the Feral Combat tree in Classic. Talents only worth
+// taking in one form decide which it is; ties stay Feral.
+const BEAR_TALENTS = ['Feral Instinct', 'Thick Hide'];
+const CAT_TALENTS = ['Blood Frenzy', 'Improved Shred'];
+function druidRole(spec) {
+  const sum = (names) => names.reduce((n, name) => n + (spec.ranks[name] || 0), 0);
+  const bear = sum(BEAR_TALENTS);
+  const cat = sum(CAT_TALENTS);
+  return { bear, cat, name: bear > cat ? 'Guardian' : 'Feral' };
 }
 
 await pool(geared, async (m) => {
@@ -136,7 +152,14 @@ await pool(geared, async (m) => {
   }
   try {
     const sp = await api(`/profile/wow/character/${cfg.realm}/${m.slug}/specializations`);
-    m.spec = slimSpec(sp);
+    const spec = slimSpec(sp);
+    if (spec && m.classId === 11 && spec.name === 'Feral Combat') {
+      const role = druidRole(spec);
+      console.log(`Druid ${m.name}: bear ${role.bear}, cat ${role.cat} -> ${role.name}`);
+      spec.name = role.name;
+    }
+    if (spec) delete spec.ranks;
+    m.spec = spec;
   } catch (err) {
     console.warn(`No spec for ${m.name}: ${err.message}`);
     m.spec = null;
