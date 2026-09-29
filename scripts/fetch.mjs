@@ -114,6 +114,7 @@ function slimSpec(res) {
   return { name: trees[0].name, trees: trees.map((t) => `${t.name} ${t.points}`).join(', ') };
 }
 
+let loggedMedia = false;
 await pool(geared, async (m) => {
   try {
     const eq = await api(`/profile/wow/character/${cfg.realm}/${m.slug}/equipment`);
@@ -121,6 +122,15 @@ await pool(geared, async (m) => {
   } catch (err) {
     console.warn(`Skipped ${m.name}: ${err.message}`);
     m.gear = null;
+  }
+  try {
+    // Character renders (avatar, inset, full body) for the detail view
+    const media = await api(`/profile/wow/character/${cfg.realm}/${m.slug}/character-media`);
+    const assets = Object.fromEntries((media?.assets || []).map((a) => [a.key, a.value]));
+    if (!loggedMedia && media) { loggedMedia = true; console.log('Media sample:', JSON.stringify(assets)); }
+    m.render = assets['main-raw'] || assets.main || null;
+  } catch (err) {
+    m.render = null;
   }
   try {
     const sp = await api(`/profile/wow/character/${cfg.realm}/${m.slug}/specializations`);
