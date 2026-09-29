@@ -292,6 +292,7 @@ async function slide(el, dir) {
 // Tabler outline icons (24px grid, 2px stroke), as in the design system
 const TABLER = {
   chevron: '<path d="M6 9l6 6l6 -6"/>',
+  lock: '<path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/>',
   externalLink: '<path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/>',
   sortAscending: '<path d="M4 6l7 0"/><path d="M4 12l7 0"/><path d="M4 18l9 0"/><path d="M15 9l3 -3l3 3"/><path d="M18 6l0 12"/>',
   check: '<path d="M5 12l5 5l10 -10"/>',
@@ -629,6 +630,42 @@ function officerBits(m) {
   return bits;
 }
 
+// Summary card above the roster: activity and gear progress for the raid team
+function renderOfficerSummary() {
+  const box = $('#officer-summary');
+  box.hidden = !officer;
+  if (!officer) return;
+  const team = data.members.filter(inView);
+  const ago = (days) => Date.now() - days * 864e5;
+  const count = (fn) => team.filter((m) => fn(off(m))).length;
+  const today = count((o) => o.lastLogin > ago(1));
+  const week = count((o) => o.lastLogin > ago(7));
+  const stale = count((o) => o.lastLogin && o.lastLogin < ago(STALE_DAYS));
+  const ilvls = team.map((m) => m.ilvl).filter(Boolean);
+  const avg = ilvls.length ? Math.round(ilvls.reduce((a, b) => a + b, 0) / ilvls.length) : null;
+  const deltas = team.map((m) => off(m).ilvl30).filter((d) => d != null);
+  const avgDelta = deltas.length ? Math.round((deltas.reduce((a, b) => a + b, 0) / deltas.length) * 10) / 10 : 0;
+  const top = team.filter((m) => off(m).ilvl30 > 0).sort((a, b) => off(b).ilvl30 - off(a).ilvl30).slice(0, 3);
+
+  const tile = (label, value, extra = '', cls = '') =>
+    `<div class="stat"><span class="stat__label">${label}</span><span class="stat__value ${cls}">${value}${extra}</span></div>`;
+  const of = `<span class="stat__of"> / ${team.length}</span>`;
+  const delta = avgDelta ? `<span class="stat__delta ${avgDelta > 0 ? 'is-up' : 'is-down'}">${avgDelta > 0 ? '+' : ''}${avgDelta}</span>` : '';
+  box.innerHTML = `
+    <div class="officer-card__head">
+      <h2>Offisersoversikt</h2>
+      <button class="officer-lock" type="button" data-officer-lock>${tabler('lock', 'officer-lock__icon')}Lås</button>
+    </div>
+    <div class="stats">
+      ${tile('Aktive i dag', today, of)}
+      ${tile('Aktive siste 7 d', week, of)}
+      ${tile(`Inaktive ${STALE_DAYS}+ d`, stale, '', stale ? 'is-stale' : '')}
+      ${tile('Snitt item level', avg ?? '–', delta)}
+    </div>
+    ${top.length ? `<div class="top-progress"><span class="stat__label">Mest progresjon (30 d)</span>${top.map((m) =>
+      `<span class="top-progress__item"><span style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span> <b class="is-up">+${off(m).ilvl30}</b></span>`).join('')}</div>` : ''}`;
+}
+
 // In the open view: items gained in the last 30 days
 function officerNewItems(m) {
   const items = officer && off(m).newItems;
@@ -646,16 +683,41 @@ function officerInit() {
   const setMode = (stats) => {
     officer = stats;
     document.body.classList.toggle('is-officer', Boolean(stats));
-    btn.textContent = stats ? 'Lås offisersvisning' : 'Offiser';
+    // The corner lock is only the way in; once unlocked, "Lås" lives in the summary card
+    btn.hidden = Boolean(stats);
     sortMenu();
+    renderOfficerSummary();
     render();
   };
   const remember = (pw) => { try { pw ? sessionStorage.setItem('officer-pw', pw) : sessionStorage.removeItem('officer-pw'); } catch { /* storage blocked */ } };
 
+  btn.innerHTML = tabler('lock', 'officer-btn__icon');
+  // Lock page scroll while the dialog is open, padding by the scrollbar's width (0 with
+  // overlay scrollbars) so the layout stays put
+  const root = document.documentElement;
+  const lock = () => {
+    const bar = innerWidth - root.clientWidth;
+    root.style.paddingRight = bar ? `${bar}px` : '';
+    // Positioned-to-the-viewport things (the lock button) need the same offset
+    root.style.setProperty('--scrollbar-comp', `${bar}px`);
+    root.classList.add('is-locked');
+  };
+  dialog.addEventListener('close', () => {
+    root.classList.remove('is-locked');
+    root.style.paddingRight = '';
+    root.style.removeProperty('--scrollbar-comp');
+  });
+
+  $('#officer-summary').addEventListener('click', (e) => {
+    if (!e.target.closest('[data-officer-lock]')) return;
+    remember(null);
+    setMode(null);
+    btn.focus();
+  });
   btn.addEventListener('click', () => {
-    if (officer) { remember(null); setMode(null); return; }
     error.hidden = true;
     input.value = '';
+    lock();
     dialog.showModal();
   });
   form.addEventListener('submit', async (e) => {
@@ -665,6 +727,8 @@ function officerInit() {
       const stats = await decryptOfficer(input.value);
       remember(input.value);
       dialog.close();
+      // The dialog hands focus back to the button, which would show its ring after Enter
+      btn.blur();
       setMode(stats);
     } catch {
       error.hidden = false;

@@ -7,6 +7,7 @@
   --field: #2a2b30;  /* search, dropdown, chips, empty gear slots */
   --field-hover: #313238;  /* hover and active on fields, chips and menu items */
   --active: #55565c;  /* selected chip */
+  --caret: #ffc23d;  /* text caret: brighter than --gold so the thin line reads */
   --hairline: rgba(255, 255, 255, 0.12);  /* empty gear slots, search button divider */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);  /* design system's --motion-default easing, 150ms */
   /* Backdrop band (art, fog, veil): how tall it is and how it fades out upward.
@@ -31,6 +32,13 @@
 }
 
 * { box-sizing: border-box; }
+
+/* Page locked behind the password dialog; app.js pads the right edge by the scrollbar's
+   width while it's locked, so the layout doesn't jump sideways */
+html.is-locked { overflow: hidden; }
+/* No double-tap zoom on phones (quick taps on rows and chips kept zooming in);
+   pinch-to-zoom still works */
+html { touch-action: manipulation; }
 
 /* The layout is built down to 340px; narrower screens scroll sideways rather than squeeze */
 html { min-width: 340px; }
@@ -153,7 +161,7 @@ button, input, select { font: inherit; color: inherit; }
   line-height: 18px;
 }
 /* 15px from 640 up; 16px on phones, where anything smaller makes iOS Safari zoom in on tap */
-.controls input { font-size: 15px; line-height: 20px; width: 100%; min-width: 0; caret-color: #ffc23d; /* brighter than --gold so the thin caret reads */ }
+.controls input { font-size: 15px; line-height: 20px; width: 100%; min-width: 0; caret-color: var(--caret); }
 /* Search field with the Tabler search icon (20px) inside on the left */
 .search { position: relative; display: flex; flex: 1 1 180px; min-width: 0; }
 .search::before {
@@ -523,33 +531,49 @@ button, input, select { font: inherit; color: inherit; }
 .chip[aria-pressed="true"] { background: var(--active); color: var(--bone); }
 
 /* ── Officer mode ──────────────────────────────────────────────────────── */
-.foot { display: flex; justify-content: center; margin-top: 8px; }
+/* Top-right corner of the page (scrolls away with the heading), out of the layout */
+.foot {
+  position: absolute;
+  top: 8px;
+  /* Plus the scrollbar width while the page is locked, so it doesn't shift either */
+  right: calc(8px + var(--scrollbar-comp, 0px));
+  z-index: 10;
+}
 .officer-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
   height: 32px;
-  padding: 0 14px;
+  padding: 0;
   border: 0;
   border-radius: 999px;
   background: none;
-  color: var(--muted);
-  font-size: 13px;
+  color: #fff;
+  /* White at 24%, barely there until you go looking for it */
+  opacity: 0.24;
   cursor: pointer;
-  transition: background 150ms var(--ease), color 150ms var(--ease);
+  transition: opacity 150ms var(--ease);
 }
+.officer-btn:active, .officer-btn:focus-visible { opacity: 0.4; }
 @media (hover: hover) and (pointer: fine) {
-  .officer-btn:hover { background: var(--field); color: var(--bone); }
+  .officer-btn:hover { opacity: 0.4; }
 }
+.officer-btn__icon { width: 16px; height: 16px; }
+.officer-btn[hidden] { display: none; }
+/* 16px padding for the field and buttons; the heading sits 8px further in (24 from the
+   edges) with 24 down to the field */
 .officer-dialog {
-  width: min(360px, calc(100vw - 32px));
-  padding: 24px;
+  width: min(260px, calc(100vw - 32px));
+  padding: 16px;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: 32px;
   background: var(--surface);
   color: var(--bone);
-  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.7);
+  box-shadow: 0 18px 48px 0 rgb(0 0 0 / 0.45);
 }
 .officer-dialog::backdrop { background: rgb(0 0 0 / 0.6); }
-.officer-dialog h2 { margin: 0 0 4px; font-size: 18px; line-height: 24px; font-weight: 500; }
-.officer-dialog p { margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 18px; }
+.officer-dialog h2 { margin: 8px 8px 8px; font-size: 16px; line-height: 20px; font-weight: 500; }
+.officer-dialog p { margin: 0 8px 24px; color: var(--muted); font-size: 16px; line-height: 20px; }
 .officer-dialog input {
   width: 100%;
   height: 40px;
@@ -558,13 +582,17 @@ button, input, select { font: inherit; color: inherit; }
   border-radius: 999px;
   background: var(--field);
   font-size: 16px;
-  caret-color: #ffc23d;
+  caret-color: var(--caret);
 }
 .officer-dialog input:focus-visible { outline: none; background: var(--field-hover); }
-.officer-dialog .officer-error { margin: 8px 0 0; color: var(--warn); }
-.officer-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+/* The masking dots are the browser's own glyph, so size can only be steered via the
+   font (about 4px at this size); the gap between them is exact */
+.officer-dialog input[type="password"] { letter-spacing: 2px; }
+.officer-dialog .officer-error { margin: 8px 8px 0; color: var(--warn); font-size: 14px; line-height: 18px; }
+/* Two equal buttons */
+.officer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
 .officer-actions button {
-  height: 36px;
+  height: 40px;
   padding: 0 16px;
   border: 0;
   border-radius: 999px;
@@ -583,6 +611,42 @@ button, input, select { font: inherit; color: inherit; }
 .who .sub .is-stale { color: var(--warn); }
 .who .sub .is-up { color: var(--q-uncommon); }
 .who .sub .is-down { color: var(--warn); }
+/* Summary card: four stat tiles and the top gainers */
+.officer-card { padding-bottom: 24px; }
+.officer-card__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.officer-card__head h2 { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; }
+.officer-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--bone);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 150ms var(--ease);
+}
+.officer-lock__icon { width: 16px; height: 16px; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) {
+  .officer-lock:hover { background: var(--field-hover); }
+}
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.stat { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 16px; background: var(--field); }
+.stat__label { color: var(--muted); font-size: 13px; line-height: 16px; }
+.stat__value { font-size: 24px; line-height: 28px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.stat__value.is-stale { color: var(--warn); }
+.stat__of { color: var(--muted); font-size: 14px; font-weight: 400; }
+.stat__delta { margin-left: 8px; font-size: 14px; }
+.stat__delta.is-up, .top-progress .is-up { color: var(--q-uncommon); }
+.stat__delta.is-down { color: var(--warn); }
+.top-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; font-size: 14px; line-height: 18px; }
+.top-progress b { font-weight: 500; }
+
 /* Open view: items gained lately */
 .officer-new { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 0 20px; }
 .officer-new__label { margin-right: 6px; color: var(--muted); font-size: 13px; line-height: 16px; }
@@ -590,6 +654,8 @@ button, input, select { font: inherit; color: inherit; }
 
 @media (max-width: 639px) {
   .top h1 { font-size: 38px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .officer-card { padding-bottom: 16px; }
   .controls input { font-size: 16px; }
   .meta { font-size: 12px; line-height: 16px; min-height: 16px; }
   /* The sort menu shrinks to a 40px icon button next to the search */

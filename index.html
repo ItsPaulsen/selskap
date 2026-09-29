@@ -19,10 +19,13 @@
   </header>
 
 
+  <!-- Officer summary, only shown once officer mode is unlocked -->
+  <section class="card officer-card" id="officer-summary" aria-label="Offisersoversikt" hidden></section>
+
   <section class="card roster-card">
   <div class="controls" role="group" aria-label="Filters">
     <span class="search">
-      <input id="search" type="search" placeholder="Søk etter navn, klasse, spec eller item" aria-label="Søk etter navn, klasse, spec eller item" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <input id="search" type="search" placeholder="Søk etter navn, spec eller item" aria-label="Søk etter navn, spec eller item" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
       <span class="search__go">
         <button class="search__btn" type="button" aria-label="Tøm søk" data-search-clear>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>
@@ -41,13 +44,13 @@
   </section>
 
   <footer class="foot">
-    <button class="officer-btn" id="officer-btn" type="button">Offiser</button>
+    <button class="officer-btn" id="officer-btn" type="button" aria-label="Offisersvisning"></button>
   </footer>
 
   <dialog class="officer-dialog" id="officer-dialog" aria-labelledby="officer-title">
     <form method="dialog">
-      <h2 id="officer-title">Offisersvisning</h2>
-      <p>Sist innlogget og progresjon. Skriv inn passordet.</p>
+      <h2 id="officer-title">Offisers</h2>
+      <p>Skriv inn passordet.</p>
       <input type="password" name="password" autocomplete="current-password" aria-label="Passord" required>
       <p class="officer-error" hidden>Feil passord.</p>
       <div class="officer-actions">
