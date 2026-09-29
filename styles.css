@@ -127,31 +127,33 @@ button, input, select { font: inherit; color: inherit; }
 .who .name { font: 600 19px/1.1 var(--cond); display: block; }
 .who .sub { color: var(--muted); font-size: 13px; }
 
-/* The gear strip: one square per slot, colored by item quality */
+/* The gear strip: one icon per slot, bordered by item quality */
 .strip { display: flex; gap: 3px; flex-wrap: wrap; }
-.strip i {
-  width: 14px;
-  height: 22px;
-  border-radius: 2px;
-  background: var(--q-empty);
+.strip i, .detail .item i {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--q-empty);
+  border-radius: 4px;
+  background: var(--q-empty) center / cover no-repeat;
   position: relative;
+  flex: none;
 }
 .strip i.no-ench::after {
   content: '';
   position: absolute;
-  left: 3px; right: 3px; bottom: -6px;
+  left: 4px; right: 4px; bottom: -6px;
   height: 2px;
   border-radius: 1px;
   background: var(--warn);
 }
-.strip .gap { width: 6px; }
+.strip .gap { width: 8px; }
 
-.q-POOR { background: var(--q-poor) !important; }
-.q-COMMON { background: var(--q-common) !important; }
-.q-UNCOMMON { background: var(--q-uncommon) !important; }
-.q-RARE { background: var(--q-rare) !important; }
-.q-EPIC { background: var(--q-epic) !important; }
-.q-LEGENDARY { background: var(--q-legendary) !important; }
+.q-POOR { border-color: var(--q-poor) !important; }
+.q-COMMON { border-color: var(--q-common) !important; }
+.q-UNCOMMON { border-color: var(--q-uncommon) !important; }
+.q-RARE { border-color: var(--q-rare) !important; }
+.q-EPIC { border-color: var(--q-epic) !important; }
+.q-LEGENDARY { border-color: var(--q-legendary) !important; }
 
 .t-POOR { color: var(--q-poor); }
 .t-COMMON { color: var(--q-common); }
@@ -169,7 +171,9 @@ button, input, select { font: inherit; color: inherit; }
 /* Expanded detail */
 .detail { padding: 4px 0 18px 20px; }
 .detail table { border-collapse: collapse; width: 100%; font-size: 14px; }
-.detail td { padding: 5px 12px 5px 0; vertical-align: top; }
+.detail td { padding: 5px 12px 5px 0; vertical-align: middle; }
+.detail .item { display: inline-flex; align-items: center; gap: 8px; }
+.detail .item i { width: 22px; height: 22px; border-radius: 3px; }
 .detail td:first-child { color: var(--muted); width: 90px; }
 .detail .ench { color: var(--muted); }
 .detail .ench.missing { color: var(--warn); }
@@ -183,7 +187,10 @@ button, input, select { font: inherit; color: inherit; }
 @media (max-width: 720px) {
   .row { grid-template-columns: 4px 1fr auto; row-gap: 10px; }
   .row .strip, .row .level-only { grid-column: 2 / -1; grid-row: 2; }
-  .strip i { width: 12px; height: 18px; }
+  /* Icons shrink so all 19 slots fit on one line */
+  .strip { gap: 2px; flex-wrap: nowrap; }
+  .strip i { flex: 1 1 0; min-width: 0; max-width: 24px; width: auto; height: auto; aspect-ratio: 1; border-radius: 3px; }
+  .strip .gap { width: 4px; flex: none; }
   .stats { flex-direction: column; gap: 0; font-size: 13px; text-align: right; }
   .detail { padding-left: 12px; }
   .detail td:nth-child(4) { display: none; }

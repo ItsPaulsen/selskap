@@ -18,6 +18,8 @@ const SLOTS = [
   ['FINGER_1', 'Ring 1'], ['FINGER_2', 'Ring 2'], ['TRINKET_1', 'Trinket 1'], ['TRINKET_2', 'Trinket 2'], null,
   ['MAIN_HAND', 'Main hand'], ['OFF_HAND', 'Off hand'], ['RANGED', 'Ranged'],
 ];
+const ICON_URL = (icon) => `https://render.worldofwarcraft.com/classic-eu/icons/56/${icon}.jpg`;
+const iconStyle = (item) => (item.icon ? ` style="background-image:url('${ICON_URL(esc(item.icon))}')"` : '');
 const REAL_SLOTS = SLOTS.filter(Boolean);
 // Ranks 0 (GM), 1 (officer) and 2 (raider) count as the raid team
 const RAIDER_MAX_RANK = 2;
@@ -88,7 +90,7 @@ function renderStrip(st) {
     if (!item) return `<i title="${label}: empty"></i>`;
     const warn = needsEnchant(item);
     const title = `${label}: ${item.name}${warn ? ' (no enchant)' : ''}`;
-    return `<i class="q-${item.quality}${warn ? ' no-ench' : ''}" title="${esc(title)}"></i>`;
+    return `<i class="q-${item.quality}${warn ? ' no-ench' : ''}"${iconStyle(item)} title="${esc(title)}"></i>`;
   }).join('');
 }
 
@@ -101,7 +103,7 @@ function renderDetail(m, st) {
       : needsEnchant(item) ? '<span class="ench missing">No enchant</span>' : '';
     return `<tr>
       <td>${label}</td>
-      <td><a class="t-${item.quality}" href="https://www.wowhead.com/classic/item=${item.id}" target="_blank" rel="noopener">${esc(item.name)}</a></td>
+      <td><a class="item t-${item.quality}" href="https://www.wowhead.com/classic/item=${item.id}" target="_blank" rel="noopener"><i class="q-${item.quality}"${iconStyle(item)}></i>${esc(item.name)}</a></td>
       <td>${ench}</td>
     </tr>`;
   }).join('');
