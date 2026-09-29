@@ -394,6 +394,9 @@ button, input, select { font: inherit; color: inherit; }
 }
 /* Only while sorting by missing enchants (render() sets .show-enchants on the list) */
 .roster:not(.show-enchants) .strip .icon.no-ench::after { display: none; }
+/* Item search: the matching gear stays lit, the rest of the strip dims */
+.strip .icon { transition: opacity 150ms var(--ease); }
+.strip.is-searching .icon:not(.is-hit) { opacity: 0.2; }
 .strip .icon.no-ench::after {
   content: '';
   position: absolute;

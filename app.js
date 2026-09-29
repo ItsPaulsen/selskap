@@ -83,10 +83,11 @@ function inView(m) {
 // The class chips count with this, so their numbers follow the search.
 function matches(m) {
   if (!inView(m)) return false;
-  // Every word must match the name, class or spec, so "elemental sham" works
-  const terms = state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  // Every word must match the name, class, spec or an equipped item, so
+  // "elemental sham" and "rogue dragonstalker" both work
+  const terms = searchTerms();
   if (terms.length) {
-    const haystack = `${m.name} ${CLASSES[m.classId]?.name || ''} ${m.spec?.name || ''}`.toLowerCase();
+    const haystack = (m._haystack ??= [m.name, CLASSES[m.classId]?.name, m.spec?.name, ...(m.gear || []).map((g) => g.name)].join(' ').toLowerCase());
     if (!terms.every((t) => haystack.includes(t))) return false;
   }
   // When sorting by missing enchants, only show the ones that have something to fix
@@ -96,6 +97,30 @@ function matches(m) {
 
 // Norwegian alphabet order, so Æ, Ø and Å come after Z ("Navn (A–Å)")
 const byName = (a, b) => a.name.localeCompare(b.name, 'nb');
+
+const searchTerms = () => state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+
+// Item search highlighting. Decided once per search: the words that match some
+// item on anyone are "item words" (so a name-only search like "fezeles" dims nothing).
+// While there are any, every row dims its strip and lights only its matching items;
+// a character who's listed because of their name but has none stays fully dimmed.
+let itemWords = [];
+const updateItemWords = () => {
+  itemWords = searchTerms().filter((t) => data.members.some((m) => m.gear?.some((g) => g.name.toLowerCase().includes(t))));
+};
+
+// Matching items for one character: all item words in one item (e.g. "dragonstalker
+// helm"), or, if no single item has them all, any of them. Class and spec words are
+// skipped, so "rogue duskwraith" highlights by "duskwraith".
+function itemHits(m) {
+  if (!itemWords.length) return null;
+  const own = [CLASSES[m.classId]?.name, m.spec?.name].join(' ').toLowerCase();
+  const words = itemWords.filter((t) => !own.includes(t));
+  const names = (m.gear || []).map((g) => [g, g.name.toLowerCase()]);
+  const all = names.filter(([, n]) => words.every((w) => n.includes(w)));
+  const hits = words.length && all.length ? all : names.filter(([, n]) => words.some((w) => n.includes(w)));
+  return new Set(hits.map(([g]) => g));
+}
 
 function filtered() {
   let list = data.members.filter((m) => matches(m) && (!state.classId || String(m.classId) === state.classId));
@@ -111,14 +136,15 @@ function filtered() {
 
 // Armor on one line; rings through ranged/relic as a second group that
 // drops to its own line when the row is too narrow
-function renderStrip(st) {
+function renderStrip(st, hits) {
   const cell = (slot) => {
     if (!slot) return '<span class="gap"></span>';
     // A plain picture of the gear: no links or tooltips here, the open view has those
     const item = st.bySlot[slot[0]];
     if (!item) return '<i class="icon is-empty"></i>';
     const warn = needsEnchant(item);
-    return `<i class="icon q-${item.quality}${warn ? ' no-ench' : ''}"${iconStyle(item)}></i>`;
+    const hit = hits?.has(item) ? ' is-hit' : '';
+    return `<i class="icon q-${item.quality}${warn ? ' no-ench' : ''}${hit}"${iconStyle(item)}></i>`;
   };
   const split = SLOTS.indexOf(null);
   const armor = SLOTS.slice(0, split).map(cell).join('');
@@ -168,6 +194,8 @@ function renderDetail(m, st) {
 }
 
 function renderRow(m) {
+  // Searching for an item: highlight it in the strip and dim the rest
+  const hits = itemHits(m);
   const cls = CLASSES[m.classId] || { name: 'Unknown', color: '#666' };
   const st = m._stats;
   const open = state.open === m.slug;
@@ -182,7 +210,7 @@ function renderRow(m) {
     <div class="row" data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}">
       <span class="spec-icon" title="${esc(specTitle)}" style="background-image:url('${ICON_URL(specIcon)}')"></span>
       <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span>${sub}</span>
-      <div class="strip-wrap" aria-hidden="true"><div class="strip">${renderStrip(st)}</div></div>
+      <div class="strip-wrap" aria-hidden="true"><div class="strip${hits ? ' is-searching' : ''}">${renderStrip(st, hits)}</div></div>
       ${logsLink(m)}
       ${tabler('chevron', 'row__chevron')}
     </div>
@@ -191,6 +219,7 @@ function renderRow(m) {
 }
 
 function render() {
+  updateItemWords();
   const list = filtered();
   // The red missing-enchant marks under the gear only show when sorting by them
   $('#roster').classList.toggle('show-enchants', state.sort === 'enchants');
