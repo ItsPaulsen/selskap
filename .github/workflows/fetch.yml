@@ -1,0 +1,32 @@
+name: Fetch roster
+
+on:
+  schedule:
+    - cron: '17 * * * *'   # every hour, at 17 minutes past
+  workflow_dispatch:        # lets you run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch roster and gear
+        run: node scripts/fetch.mjs
+        env:
+          CLIENT_ID: ${{ secrets.BNET_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.BNET_CLIENT_SECRET }}
+
+      - name: Commit updated data
+        run: |
+          git config user.name "roster-bot"
+          git config user.email "roster-bot@users.noreply.github.com"
+          git add data/roster.json
+          git diff --staged --quiet || (git commit -m "Update roster data" && git push)

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guild roster</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1 id="guild-name">Guild roster</h1>
+    <p id="guild-meta" class="meta"></p>
+  </header>
+
+  <section class="composition" aria-label="Class composition">
+    <div id="comp-bar" class="comp-bar"></div>
+    <ul id="comp-legend" class="comp-legend"></ul>
+  </section>
+
+  <section class="controls" aria-label="Filters">
+    <div class="segmented" role="group" aria-label="Show">
+      <button type="button" data-view="max" aria-pressed="true">Max level</button>
+      <button type="button" data-view="leveling" aria-pressed="false">Leveling</button>
+      <button type="button" data-view="all" aria-pressed="false">Everyone</button>
+    </div>
+    <input id="search" type="search" placeholder="Find a character" aria-label="Find a character">
+    <select id="class-filter" aria-label="Class">
+      <option value="">All classes</option>
+    </select>
+    <select id="sort" aria-label="Sort by">
+      <option value="name">Name</option>
+      <option value="epics">Most epics</option>
+      <option value="enchants">Missing enchants</option>
+      <option value="level">Level</option>
+      <option value="rank">Rank</option>
+    </select>
+  </section>
+
+  <p id="count" class="count"></p>
+  <ul id="roster" class="roster"></ul>
+
+  <script src="app.js"></script>
+</body>
+</html>
