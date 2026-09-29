@@ -186,7 +186,7 @@ button, input, select { font: inherit; color: inherit; }
 .slot.is-empty .icon { opacity: 0.5; }
 .detail .ench { color: #1eff00; font-size: 12px; opacity: 0.85; }
 .detail .ench.missing { color: var(--warn); opacity: 1; }
-.detail a { color: inherit; text-decoration: none; }
+.detail a { text-decoration: none; }
 .detail .slot-text a:hover { text-decoration: underline; }
 
 /* Blizzard renders are 1600x1200 with the character small in the middle, so zoom in on it */
