@@ -22,7 +22,7 @@
 
 
   <!-- Officer summary, only shown once officer mode is unlocked -->
-  <section class="card officer-card" id="officer-summary" aria-label="Offisersoversikt" hidden></section>
+  <section class="stats" id="officer-summary" aria-label="Offisersoversikt" hidden></section>
 
   <section class="card roster-card">
   <div class="controls" role="group" aria-label="Filters">
@@ -86,10 +86,16 @@
     <div class="sheet__inner">
       <header class="sheet__header">
         <h2 class="sheet__title" id="officer-sheet-title"></h2>
-        <button class="sheet__close" type="button" aria-label="Lukk" data-sheet-close></button>
+        <div class="sheet__actions">
+          <button class="sheet__close" type="button" aria-label="Om listen" popovertarget="sheet-info" data-sheet-info></button>
+          <button class="sheet__close" type="button" aria-label="Lukk" data-sheet-close></button>
+        </div>
       </header>
+      <!-- What the list means (design system Popover); inside the sheet so the modal
+           doesn't make it inert -->
+      <div class="popover popover--panel" id="sheet-info" popover></div>
       <div class="sheet__body scroll-area" data-scroll-area>
-        <div class="scroll-area__viewport sheet__scroll"><p class="sheet__desc" hidden></p><ul class="sheet-list"></ul></div>
+        <div class="scroll-area__viewport sheet__scroll"><ul class="sheet-list"></ul></div>
         <div class="scroll-area__bar" aria-hidden="true"><div class="scroll-area__thumb"></div></div>
       </div>
     </div>
@@ -97,6 +103,7 @@
 
   <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false, hide: { sellprice: true, droppedby: true, dropchance: true } };</script>
   <script src="https://wow.zamimg.com/js/tooltips.js"></script>
-  <script src="app.js"></script>
+  <!-- A module: it imports the officer tile rules it shares with the fetch -->
+  <script type="module" src="app.js"></script>
 </body>
 </html>

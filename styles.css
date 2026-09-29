@@ -9,6 +9,7 @@
   --active: #55565c;  /* selected chip */
   --caret: #ffc23d;  /* text caret: brighter than --gold so the thin line reads */
   --hairline: rgba(255, 255, 255, 0.12);  /* empty gear slots, search button divider */
+  --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2), 0 0 12px 0 rgb(0 0 0 / 0.14);  /* cards and popovers */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);  /* design system's --motion-default easing, 150ms */
   /* Backdrop band (art, fog, veil): how tall it is and how it fades out upward.
      An eased curve rather than a straight line, so the top has no visible edge. */
@@ -17,7 +18,11 @@
   --bone: #ebedf0;
   --muted: #999da5;
   --gold: #d9a441;
-  --warn: #f04848;
+  /* Bad and good, as a pair: text colours, and the tinted pill surfaces behind them */
+  --warn: #ea7871;
+  --warn-bg: #3c1e20;
+  --good: #74d88f;
+  --good-bg: #1c3125;
 
   /* WoW item quality colors */
   --q-poor: #9d9d9d;
@@ -112,7 +117,9 @@ body::after {
 @keyframes fog-pulse-2 { 0%, 100% { opacity: 0.75; } 25% { opacity: 0.3; } 50% { opacity: 0.15; } 80% { opacity: 0.45; } }
 @keyframes fog-pulse-3 { 0%, 100% { opacity: 1; } 27% { opacity: 0.3; } 52% { opacity: 0.9; } 68% { opacity: 0.45; } }
 /* Paused while the tab is hidden, so it carries on where it was instead of jumping ahead */
-.fog.is-paused i { animation-play-state: paused; }
+/* Also while a dialog or sheet is open: the fog is dimmed behind the backdrop anyway,
+   and repainting it every frame made the sheet's slides stutter */
+.fog.is-paused i, .is-locked .fog i { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .fog i { animation: none; } }
 
 button, input, select { font: inherit; color: inherit; }
@@ -138,7 +145,7 @@ button, input, select { font: inherit; color: inherit; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 32px;
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2), 0 0 12px 0 rgb(0 0 0 / 0.14);
+  box-shadow: var(--shadow-card);
   /* Tight bottom: the last row's own padding already gives it room */
   padding: 24px 24px 8px;
   margin: 32px 0 24px;
@@ -489,7 +496,7 @@ button, input, select { font: inherit; color: inherit; }
 /* In the list, the row rule (padding 0 24px) would otherwise win and put it on the divider.
    Bottom 16 + the card's 8 = the same 24 as above. */
 .roster > li.empty { padding-top: 24px; padding-bottom: 16px; }
-.empty strong { color: var(--bone); display: block; font-size: 17px; font-weight: 500; margin-bottom: 4px; }
+.empty strong { color: var(--bone); display: block; font-size: 18px; line-height: 24px; font-weight: 500; margin-bottom: 4px; }
 
 /* Class chips: a full-width row under the search that scrolls sideways.
    Edge fades are switched on by JS only on the side that has more to scroll. */
@@ -624,23 +631,28 @@ button, input, select { font: inherit; color: inherit; }
   .officer-actions button:hover { background: var(--field-hover); }
 }
 /* Row bit: ilvl change green up / red down */
-.who .sub .is-up { color: var(--q-uncommon); }
+.who .sub .is-up { color: var(--good); }
 .who .sub .is-down { color: var(--warn); }
-/* Summary card: stat tiles that open their lists */
-.officer-card { padding-bottom: 24px; margin-bottom: 16px; }
-/* 16px down to the roster card (the margins collapse, so both sides need it) */
-.officer-card:not([hidden]) + .card { margin-top: 16px; }
-.officer-card__title { margin: 0 0 16px; font-size: 16px; line-height: 20px; font-weight: 500; }
-/* One row of equal tiles, however many there are */
-.stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+/* Officer tiles: one row of equal tiles above the roster, however many there are, each
+   a card of its own that opens its list */
+.stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; margin: 32px 0 24px; }
+.stats[hidden] { display: none; }
+/* Down to the roster card: 1.5x the tile gap, so the tiles read as their own group
+   (the margins collapse, so both sides need it; 16 below 640, see there) */
+.stats:not([hidden]) + .card { margin-top: 24px; }
 .stat {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px;
-  border: 0;
-  border-radius: 16px;
-  background: var(--field);
+  /* The label on top; the number below it, with the trend on the right */
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "label label" "value trend";
+  align-items: center;
+  gap: 16px 8px;
+  padding: 20px;
+  /* The card look: same surface, line and shadow as the roster card */
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
   color: var(--bone);
   font: inherit;
   text-align: left;
@@ -649,13 +661,31 @@ button, input, select { font: inherit; color: inherit; }
 }
 .stat:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
-  .stat:hover { background: var(--field-hover); }
+  .stat:hover { background: var(--panel); }
 }
-.stat__label { font-size: 13px; line-height: 16px; }
-.stat__value { font-size: 24px; line-height: 28px; font-weight: 500; font-variant-numeric: tabular-nums; }
-/* A 0 steps back; a count that needs attention is red */
-.stat__value.is-zero { color: var(--muted); }
-.stat__value.is-stale { color: var(--warn); }
+.stat__label { grid-area: label; color: var(--muted); font-size: 14px; line-height: 18px; }
+.stat__value { grid-area: value; font-size: 24px; line-height: 28px; font-weight: 500; font-variant-numeric: tabular-nums; }
+/* Change since a week ago: a pill tinted by whether it's better or worse, the arrow
+   saying which way */
+.stat__trend {
+  grid-area: trend;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.stat__trend-icon { width: 14px; height: 14px; }
+.stat__trend.is-better { background: var(--good-bg); color: var(--good); }
+.stat__trend.is-worse { background: var(--warn-bg); color: var(--warn); }
 
 /* Sheet (design system): edge-anchored native <dialog>, same focus trap, Esc and
    inert backdrop as the password dialog. Slides in fully opaque (only the backdrop
@@ -693,6 +723,9 @@ button, input, select { font: inherit; color: inherit; }
 }
 .sheet__title { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; }
 .sheet__count { margin-left: 8px; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+/* Info and close, side by side at the header's end */
+.sheet__actions { display: flex; margin: -10px -8px -10px 0; }
+.sheet__close[hidden] { display: none; }
 .sheet__close {
   display: inline-flex;
   align-items: center;
@@ -700,18 +733,21 @@ button, input, select { font: inherit; color: inherit; }
   flex-shrink: 0;
   width: 40px;
   height: 40px;
-  margin: -10px -8px -10px 0;
   padding: 0;
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--bone);
+  /* Secondary ink: two icons beside the title, which carries the header */
+  color: var(--muted);
   cursor: pointer;
   transition: background 150ms var(--ease);
 }
 @media (hover: hover) and (pointer: fine) {
   .sheet__close:hover { background: rgba(255, 255, 255, 0.06); }
 }
+/* The info button stays lit while its popover is open, in primary ink, like the
+   dropdown trigger's icon */
+.sheet__close[aria-expanded="true"] { background: rgba(255, 255, 255, 0.06); color: var(--bone); }
 .sheet__close:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 .sheet__close-icon { width: 20px; height: 20px; }
 /* The body is the scroll-area root and the viewport inside it scrolls, so the bar
@@ -721,8 +757,28 @@ button, input, select { font: inherit; color: inherit; }
    the bar sits in this gutter, so showing it never reflows the list */
 .sheet__scroll { flex: 1; min-height: 0; padding: 12px; }
 .sheet__scroll:focus-visible { outline: none; }
-/* The list's rule, lined up with the rows' content */
-.sheet__desc { margin: 8px 12px 12px; color: var(--muted); font-size: 14px; line-height: 18px; }
+
+/* Popover (design system): a floating panel in the top layer, placed by app.js.
+   Open-only fade + rise; close is instant */
+.popover {
+  position: fixed;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--bone);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  transform: translateY(-4px);
+}
+.popover:popover-open { opacity: 1; transform: translateY(0); transition: opacity 0.15s ease-out, transform 0.15s ease-out; }
+@starting-style { .popover:popover-open { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .popover:popover-open { transition: none; } }
+/* Roomier, for prose; primary ink, since the text is the whole content */
+.popover--panel { padding: 16px; font-size: 14px; line-height: 18px; }
 
 /* Scroll area (design system): the platform bar is hidden, ours is drawn by app.js */
 .scroll-area__viewport { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
@@ -760,20 +816,44 @@ button, input, select { font: inherit; color: inherit; }
 .sheet-list { margin: 0; padding: 0; list-style: none; }
 .sheet-row {
   display: grid;
-  grid-template-columns: 36px 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 12px;
-  min-height: 56px;
+  min-height: 40px;
   padding: 10px 12px;
 }
-/* Name and value only (Inaktive) */
-.sheet-row--compact { grid-template-columns: 1fr auto; min-height: 40px; }
-/* The name carries the row; the time beside it is regular weight */
-.sheet-row--compact .sheet-row__value { font-weight: 400; }
-/* Nothing to list: one line where the rows would be, lined up with their content */
-.sheet-empty { padding: 10px 12px; color: var(--muted); font-size: 14px; line-height: 18px; }
+/* The name carries the row; a plain time beside it is regular weight (Inaktive) */
+.sheet-row--quiet .sheet-row__value { font-weight: 400; }
+/* A row that opens to details: hover surface and a chevron, like the dropdowns */
+.sheet-row--button {
+  grid-template-columns: 1fr auto 20px;
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--bone);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sheet-row--button:hover { background: var(--field); }
+}
+.sheet-row--button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.sheet-row__chevron { width: 20px; height: 20px; color: var(--muted); }
+.sheet-row--button[aria-expanded="true"] .sheet-row__chevron { rotate: 180deg; }
+/* The details: one item per line, icon and name in its quality colour */
+.sheet-detail { padding: 0; }
+.sheet-detail__list { margin: 0; padding: 4px 12px 12px; list-style: none; }
+.sheet-item { display: grid; grid-template-columns: 24px 1fr; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; line-height: 16px; }
+.sheet-item .icon { width: 24px; height: 24px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
+.sheet-item__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Nothing to list: a small cheer where the rows would be, centred in the sheet */
+.sheet-empty { padding: 48px 12px; color: var(--muted); font-size: 16px; line-height: 20px; text-align: center; }
+.sheet-empty__emoji { display: block; margin-bottom: 8px; font-size: 32px; line-height: 40px; }
+.sheet-empty strong { display: block; margin-bottom: 4px; color: var(--bone); font-size: 18px; line-height: 24px; font-weight: 500; }
 .sheet-row__value { font-size: 14px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.sheet-row__value .is-stale, .sheet-row .is-down { color: var(--warn); }
 
 /* Open view: items gained lately */
 .officer-new { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 0 20px; }
@@ -782,7 +862,6 @@ button, input, select { font: inherit; color: inherit; }
 
 @media (max-width: 639px) {
   .top h1 { font-size: 38px; }
-  .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
   .controls input { font-size: 16px; }
   .meta { font-size: 12px; line-height: 16px; min-height: 16px; }
   /* The sort menu shrinks to a 40px icon button next to the search */
@@ -791,7 +870,12 @@ button, input, select { font: inherit; color: inherit; }
   .menu__compact { display: block; }
   /* 16px padding, so a 24px radius keeps the corners concentric with the content */
   .card { padding: 16px 16px 8px; margin: 16px 0; border-radius: 24px; }
-  .officer-card { padding-bottom: 16px; }
+  /* Two per row on phones; an odd last tile takes the whole row */
+  .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
+  .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .stats:not([hidden]) + .card { margin-top: 16px; }
+  /* One step below the roster card's 24, as 24 is below its 32 on desktop */
+  .stat { padding: 16px; border-radius: 16px; }
   .controls { margin: 0 -16px; padding: 0 16px 16px; }
   .roster > li { margin: 0 -16px; padding: 0 16px; }
   .row__chevron { display: block; }

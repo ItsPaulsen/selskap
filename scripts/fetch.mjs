@@ -217,7 +217,7 @@ members.sort((a, b) => a.name.localeCompare(b.name));
 
 // Encrypted officer stats (last login, gear over time); runs every time, since logins
 // change even when the public roster doesn't
-await updateOfficerData(members, logins, new URL('data/', root));
+await updateOfficerData(members, logins, new URL('data/', root), cfg);
 
 // Only write if something changed, so we don't commit (and redeploy) every hour
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);

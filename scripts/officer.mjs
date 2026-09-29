@@ -11,6 +11,7 @@
 
 import fs from 'node:fs/promises';
 import { webcrypto as crypto } from 'node:crypto';
+import { officerCounts } from '../officer-rules.mjs';
 
 const HISTORY_DAYS = 45;
 const ITERATIONS = 250000;
@@ -112,8 +113,9 @@ function exactIlvl(gear) {
 const day = (d) => d.toISOString().slice(0, 10);
 const daysAgo = (n) => day(new Date(Date.now() - n * 864e5));
 
-// members: the public roster; logins: { slug: last_login_timestamp } from the profiles
-export async function updateOfficerData(members, logins, dataDir) {
+// members: the public roster; logins: { slug: last_login_timestamp } from the profiles;
+// config: config.json (the tile thresholds)
+export async function updateOfficerData(members, logins, dataDir, config) {
   const password = process.env.OFFICER_PASSWORD;
   if (!password) {
     console.log('OFFICER_PASSWORD not set, skipping officer data.');
@@ -135,6 +137,8 @@ export async function updateOfficerData(members, logins, dataDir) {
   );
   const cutoff = daysAgo(HISTORY_DAYS);
   for (const d of Object.keys(history.days)) if (d < cutoff) delete history.days[d];
+  history.counts ||= {};
+  for (const d of Object.keys(history.counts)) if (d < cutoff) delete history.counts[d];
 
   // The oldest snapshot on or after a date (so "7 days" still works while history is young)
   const dates = Object.keys(history.days).sort();
@@ -169,11 +173,15 @@ export async function updateOfficerData(members, logins, dataDir) {
     row.since = since(30) || today;
     stats[m.slug] = row;
   }
+  // Today's tile counts, same rules as the page (officer-rules.mjs), kept per day so the
+  // tiles can show how they've moved (the trend since a week ago)
+  history.counts[today] = officerCounts(members, (m) => stats[m.slug] || {}, config);
+
   // A sanity check on the exact average against Blizzard's rounded one
   if (offByOne) console.log(`Exact item level differs from Blizzard's by more than 1 for ${offByOne} character(s).`);
 
   const oldOfficer = await readBox(officerFile, password);
   const wroteHistory = await writeBox(historyFile, password, history, oldHistory);
-  const wroteOfficer = await writeBox(officerFile, password, { stats, days7: covered(7), days30: covered(30) }, oldOfficer);
+  const wroteOfficer = await writeBox(officerFile, password, { stats, days7: covered(7), counts: history.counts }, oldOfficer);
   console.log(`Officer data: history ${wroteHistory ? 'updated' : 'unchanged'}, stats ${wroteOfficer ? 'updated' : 'unchanged'} (${dates.length} day(s) of history).`);
 }
