@@ -173,7 +173,7 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Expanded detail */
 /* Expanded detail: armory-style paperdoll */
-.detail { padding: 8px 0 24px 20px; }
+.detail { padding: 8px 0 24px; }
 .doll {
   display: grid;
   grid-template-columns: 1fr minmax(160px, 260px) 1fr;
@@ -220,7 +220,6 @@ button, input, select { font: inherit; color: inherit; }
   .row .strip { grid-column: 1 / -1; }
   .strip { justify-content: flex-start; column-gap: 12px; }
   .strip .grp { gap: 2px; }
-  .detail { padding-left: 12px; }
   .doll { grid-template-columns: 1fr; }
   /* Single column on phones: nothing to run behind, so let long names wrap */
   .slot-text { white-space: normal; flex: 1 1 auto; min-width: 0; }
