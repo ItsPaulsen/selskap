@@ -109,7 +109,7 @@ const PAPERDOLL = {
 
 function renderSlot(st, key) {
   const item = st.bySlot[key];
-  if (!item) return '<div class="slot empty"><i class="icon"></i></div>';
+  if (!item) return '<div class="slot is-empty"><i class="icon"></i></div>';
   const ench = item.enchant
     ? `<span class="ench">${esc(item.enchant)}</span>`
     : needsEnchant(item) ? '<span class="ench missing">No enchant</span>' : '';

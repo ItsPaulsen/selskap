@@ -183,7 +183,7 @@ button, input, select { font: inherit; color: inherit; }
 .slot-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
 .doll-col.right .slot { flex-direction: row-reverse; text-align: right; }
 .doll-bottom .slot:first-child { flex-direction: row-reverse; text-align: right; }
-.slot.empty .icon { opacity: 0.5; }
+.slot.is-empty .icon { opacity: 0.5; }
 .detail .ench { color: #1eff00; font-size: 12px; opacity: 0.85; }
 .detail .ench.missing { color: var(--warn); opacity: 1; }
 .detail a { color: inherit; text-decoration: none; }
