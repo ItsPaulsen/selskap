@@ -215,8 +215,8 @@ button, input, select { font: inherit; color: inherit; }
 /* Zoomed 108% to hide the frame baked into WoW icons, so the rounded corners look clean */
 .spec-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--q-empty) center / 108% no-repeat; }
 
-.who .name { font: 500 16px/1.25 var(--sans); display: block; }
-.who .sub { display: block; color: var(--muted); font-size: 14px; line-height: 18px; }
+.who .name { font: 500 15px/20px var(--sans); display: block; }
+.who .sub { display: block; color: var(--muted); font-size: 12px; line-height: 16px; }
 .who .sub b { color: var(--bone); font-weight: 600; }
 
 /* The gear strip: one icon per slot, bordered by item quality. One line when it fits;
