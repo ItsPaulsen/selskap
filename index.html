@@ -22,13 +22,21 @@
   </header>
 
 
-  <!-- Officer summary, only shown once officer mode is unlocked -->
-  <section class="stats" id="officer-summary" aria-label="Offisersoversikt" hidden></section>
+  <!-- Officer summary, only shown once officer mode is unlocked. The skeleton tiles show
+       from the first paint when the login is remembered (is-unlocked), so the list doesn't
+       jump down when the real ones arrive -->
+  <section class="stats" id="officer-summary" aria-label="Offisersoversikt" hidden>
+    <div class="stat stat--skeleton" aria-hidden="true"><span class="stat__label"><span class="skeleton sk-label"></span></span><span class="stat__value"><span class="skeleton sk-value"></span></span></div>
+    <div class="stat stat--skeleton" aria-hidden="true"><span class="stat__label"><span class="skeleton sk-label"></span></span><span class="stat__value"><span class="skeleton sk-value"></span></span></div>
+    <div class="stat stat--skeleton" aria-hidden="true"><span class="stat__label"><span class="skeleton sk-label"></span></span><span class="stat__value"><span class="skeleton sk-value"></span></span></div>
+  </section>
 
   <section class="card roster-card">
   <div class="controls" role="group" aria-label="Filters">
     <span class="search">
       <input id="search" type="search" placeholder="Søk etter navn, spec eller item" aria-label="Søk etter navn, spec eller item" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <!-- The short phone placeholder from the first paint (app.js keeps it in sync on resize) -->
+      <script>if (matchMedia('(max-width: 639px)').matches) document.getElementById('search').placeholder = 'Søk';</script>
       <span class="search__go">
         <button class="search__btn" type="button" aria-label="Tøm søk" data-search-clear>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>
@@ -39,11 +47,23 @@
         </button>
       </span>
     </span>
-    <div class="menu" id="sort-menu"></div>
-    <div class="chips" id="class-chips" role="group" aria-label="Filter by class"></div>
+    <!-- Skeletons (design system) until app.js fills these in; same sizes as the real thing -->
+    <div class="menu" id="sort-menu"><span class="skeleton sk-menu" aria-hidden="true"></span></div>
+    <div class="chips" id="class-chips" role="group" aria-label="Filter by class"><span class="skeleton sk-chip" aria-hidden="true"></span><span class="skeleton sk-chip" aria-hidden="true"></span><span class="skeleton sk-chip" aria-hidden="true"></span><span class="skeleton sk-chip" aria-hidden="true"></span><span class="skeleton sk-chip" aria-hidden="true"></span><span class="skeleton sk-chip" aria-hidden="true"></span><span class="skeleton sk-chip" aria-hidden="true"></span><span class="skeleton sk-chip" aria-hidden="true"></span><span class="skeleton sk-chip" aria-hidden="true"></span></div>
   </div>
 
-  <ul id="roster" class="roster"></ul>
+  <p class="sr-only" role="status" id="roster-status">Laster medlemmer…</p>
+  <ul id="roster" class="roster" aria-busy="true">
+    <!-- Skeleton rows: the card has its full shape from the first paint -->
+      <li class="skeleton-row"><div class="row"><span class="spec-icon skeleton"></span><span class="who"><span class="skeleton sk-name"></span><span class="skeleton sk-sub"></span></span><div class="strip-wrap"><div class="strip"><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><span class="gap"></span><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span></div></div></div></li>
+      <li class="skeleton-row"><div class="row"><span class="spec-icon skeleton"></span><span class="who"><span class="skeleton sk-name"></span><span class="skeleton sk-sub"></span></span><div class="strip-wrap"><div class="strip"><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><span class="gap"></span><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span></div></div></div></li>
+      <li class="skeleton-row"><div class="row"><span class="spec-icon skeleton"></span><span class="who"><span class="skeleton sk-name"></span><span class="skeleton sk-sub"></span></span><div class="strip-wrap"><div class="strip"><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><span class="gap"></span><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span></div></div></div></li>
+      <li class="skeleton-row"><div class="row"><span class="spec-icon skeleton"></span><span class="who"><span class="skeleton sk-name"></span><span class="skeleton sk-sub"></span></span><div class="strip-wrap"><div class="strip"><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><span class="gap"></span><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span></div></div></div></li>
+      <li class="skeleton-row"><div class="row"><span class="spec-icon skeleton"></span><span class="who"><span class="skeleton sk-name"></span><span class="skeleton sk-sub"></span></span><div class="strip-wrap"><div class="strip"><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><span class="gap"></span><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span></div></div></div></li>
+      <li class="skeleton-row"><div class="row"><span class="spec-icon skeleton"></span><span class="who"><span class="skeleton sk-name"></span><span class="skeleton sk-sub"></span></span><div class="strip-wrap"><div class="strip"><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><span class="gap"></span><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span></div></div></div></li>
+      <li class="skeleton-row"><div class="row"><span class="spec-icon skeleton"></span><span class="who"><span class="skeleton sk-name"></span><span class="skeleton sk-sub"></span></span><div class="strip-wrap"><div class="strip"><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><span class="gap"></span><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span></div></div></div></li>
+      <li class="skeleton-row"><div class="row"><span class="spec-icon skeleton"></span><span class="who"><span class="skeleton sk-name"></span><span class="skeleton sk-sub"></span></span><div class="strip-wrap"><div class="strip"><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><span class="gap"></span><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span></div></div></div></li>
+  </ul>
   </section>
 
   <footer class="foot">

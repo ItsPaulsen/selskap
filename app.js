@@ -211,6 +211,9 @@ function renderRow(m) {
 function render() {
   updateItemWords();
   const list = filtered();
+  // The first render replaces the skeleton rows
+  $('#roster').removeAttribute('aria-busy');
+  $('#roster-status')?.remove();
   // The red missing-enchant marks under the gear only show when sorting by them
   $('#roster').classList.toggle('show-enchants', state.sort === 'enchants');
   $('#roster').innerHTML = list.length
@@ -563,7 +566,8 @@ function bind() {
   const search = $('#search');
   // Short placeholder on phones (the aria-label keeps the full text); same 640px breakpoint as the CSS
   const phone = matchMedia('(max-width: 639px)');
-  const fullPlaceholder = search.placeholder;
+  // The full text is the aria-label (index.html may already have shortened the placeholder)
+  const fullPlaceholder = search.getAttribute('aria-label');
   const setPlaceholder = () => { search.placeholder = phone.matches ? 'Søk' : fullPlaceholder; };
   phone.addEventListener('change', setPlaceholder);
   setPlaceholder();

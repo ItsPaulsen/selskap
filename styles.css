@@ -130,6 +130,27 @@ button, input, select { font: inherit; color: inherit; }
 .row:focus-visible { outline: none; }
 .roster > li:has(> .row:focus-visible) { outline: 2px solid var(--gold); outline-offset: -2px; }
 
+/* Skeleton (design system): placeholders sized like the content they stand in for, with
+   a calm opacity pulse rather than a sweeping shimmer; static with reduced motion */
+.skeleton { display: block; background: var(--field); border-radius: 6px; animation: skeleton-pulse 1.5s ease-in-out infinite; }
+@keyframes skeleton-pulse { 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+/* Roster rows: name and item level lines in their 20px and 16px line boxes */
+.skeleton-row .row { cursor: default; }
+.sk-name { width: 96px; height: 12px; margin: 4px 0; border-radius: 999px; }
+.sk-sub { width: 56px; height: 10px; margin: 3px 0; border-radius: 999px; }
+.strip .icon.skeleton { border-color: transparent; background: var(--field); }
+/* Controls: the sort trigger (a 40px icon button on phones) and the class chips */
+.sk-menu { width: 173px; height: 40px; border-radius: 999px; }
+.sk-chip { flex: none; width: 58px; height: 32px; border-radius: 999px; }
+/* Officer tiles: shown while a remembered login loads */
+.is-unlocked .stats[hidden] { display: grid; }
+.stat--skeleton { cursor: default; }
+.sk-label { width: 96px; height: 10px; margin: 4px 0; border-radius: 999px; }
+.sk-value { width: 32px; height: 20px; margin: 4px 0; }
+/* Read by screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* Header */
 .top { text-align: center; }
 .top h1 {
@@ -329,7 +350,7 @@ button, input, select { font: inherit; color: inherit; }
 .roster > li { transition: background 150ms var(--ease); }
 .roster > li:has(> .row[aria-expanded="true"]) { background: var(--panel); }
 @media (hover: hover) and (pointer: fine) {
-  .roster > li:has(> .row:hover) { background: var(--panel); }
+  .roster > li:not(.skeleton-row):has(> .row:hover) { background: var(--panel); }
 }
 
 .row {
@@ -646,7 +667,7 @@ button, input, select { font: inherit; color: inherit; }
 .stats[hidden] { display: none; }
 /* Down to the roster card: 1.5x the tile gap, so the tiles read as their own group
    (the margins collapse, so both sides need it; 16 below 640, see there) */
-.stats:not([hidden]) + .card { margin-top: 24px; }
+.stats:not([hidden]) + .card, .is-unlocked .stats[hidden] + .card { margin-top: 24px; }
 .stat {
   /* The label on top; the number below it, with the trend on the right */
   display: grid;
@@ -668,7 +689,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 .stat:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
-  .stat:hover { background: var(--panel); }
+  .stat:not(.stat--skeleton):hover { background: var(--panel); }
 }
 .stat__label { grid-area: label; color: var(--muted); font-size: 14px; line-height: 18px; }
 .stat__value { grid-area: value; font-size: 24px; line-height: 28px; font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -878,12 +899,13 @@ button, input, select { font: inherit; color: inherit; }
   .menu__trigger:has(.menu__compact) { width: 40px; min-width: 0 !important; padding: 0; justify-content: center; }
   .menu__trigger:has(.menu__compact) > :not(.menu__compact) { display: none; }
   .menu__compact { display: block; }
+  .sk-menu { width: 40px; }
   /* 16px padding, so a 24px radius keeps the corners concentric with the content */
   .card { padding: 16px 16px 8px; margin: 16px 0; border-radius: 24px; }
   /* Two per row on phones; an odd last tile takes the whole row */
   .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
   .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .stats:not([hidden]) + .card { margin-top: 16px; }
+  .stats:not([hidden]) + .card, .is-unlocked .stats[hidden] + .card { margin-top: 16px; }
   /* One step below the roster card's 24, as 24 is below its 32 on desktop */
   .stat { padding: 16px; border-radius: 16px; }
   .controls { margin: 0 -16px; padding: 0 16px 16px; }
