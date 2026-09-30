@@ -223,6 +223,9 @@ function renderRow(m) {
 function render() {
   updateItemWords();
   const list = filtered();
+  // An open character stays open while it's in the results; filtered out, it closes for
+  // good (rather than coming back open when the search or class filter is cleared)
+  if (state.open && !list.some((m) => m.slug === state.open)) state.open = null;
   doneLoading();
   // The red missing-enchant marks under the gear only show when sorting by them
   $('#roster').classList.toggle('show-enchants', state.sort === 'enchants');
