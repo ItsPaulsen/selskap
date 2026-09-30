@@ -436,9 +436,6 @@ const TABLER = {
   check: '<path d="M5 12l5 5l10 -10"/>',
   x: '<path d="M18 6l-12 12"/><path d="M6 6l12 12"/>',
   info: '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/>',
-  trendingUp: '<path d="M3 17l6 -6l4 4l8 -8"/><path d="M14 7l7 0l0 7"/>',
-  trendingDown: '<path d="M3 7l6 6l4 -4l8 8"/><path d="M21 10l0 7l-7 0"/>',
-  minus: '<path d="M5 12l14 0"/>',
   eye: '<path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/>',
   eyeOff: '<path d="M10.585 10.587a2 2 0 0 0 2.829 2.828"/><path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87"/><path d="M3 3l18 18"/>',
 };
@@ -818,23 +815,89 @@ function officerBits(m) {
   return bits;
 }
 
+const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
+
 // The change in a tile's count since a week ago, from the daily counts the fetch keeps
-// (the oldest within the last 7 days; while history is younger, whatever there is)
-function trendBadge(key, now) {
-  const today = new Date().toISOString().slice(0, 10);
-  const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+// (the oldest within the last 7 days; while history is younger, whatever there is).
+// Null without history. Fewer is better on every tile, so down is better.
+function weekChange(key, now) {
+  const today = isoDay(Date.now());
+  const weekAgo = isoDay(Date.now() - 7 * 864e5);
   const from = Object.keys(officerSeries).sort().find((d) => d >= weekAgo && d < today);
   const then = from && officerSeries[from][key];
-  if (then == null) {
-    return `<span class="stat__trend" title="Ingen historikk ennå">${tabler('minus', 'stat__trend-icon')}</span>`;
-  }
+  if (then == null) return null;
   const d = now - then;
-  const icon = d > 0 ? 'trendingUp' : d < 0 ? 'trendingDown' : 'minus';
-  // Fewer is better on every tile, so down is green and up is red; the arrow and colour
-  // say which way, so no sign
-  const cls = d > 0 ? ' is-worse' : d < 0 ? ' is-better' : '';
-  const label = new Date(from).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
-  return `<span class="stat__trend${cls}" title="${d > 0 ? 'Opp' : d < 0 ? 'Ned' : 'Uendret'} siden ${label}">${tabler(icon, 'stat__trend-icon')}${Math.abs(d)}</span>`;
+  return { d, from, weekAgo, cls: d > 0 ? 'is-worse' : d < 0 ? 'is-better' : 'is-same' };
+}
+
+// Under the number: the change, signed and green down or red up (no change is a plain 0),
+// then what it's against
+function trendLine(key, now) {
+  const c = weekChange(key, now);
+  if (!c) return '<span class="stat__trend">Ingen historikk ennå</span>';
+  const against = c.from === c.weekAgo ? 'siste 7 dager' : `siden ${new Date(c.from).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' })}`;
+  // A real minus sign, as wide as the plus
+  const change = c.d > 0 ? `+${c.d}` : c.d < 0 ? `−${-c.d}` : '0';
+  return `<span class="stat__trend"><span class="stat__change ${c.cls}">${change}</span> ${against}</span>`;
+}
+
+// Monotone cubic through the points (d3's curveMonotoneX, which Recharts' "monotone" is):
+// smooth, but never above or below the points on either side, so no made-up peaks or dips
+function monotonePath(pts) {
+  const n = pts.length;
+  const slope = (i) => (pts[i + 1][1] - pts[i][1]) / (pts[i + 1][0] - pts[i][0]);
+  const t = pts.map((_, i) => {
+    if (i === 0 || i === n - 1) return null;
+    const h0 = pts[i][0] - pts[i - 1][0], h1 = pts[i + 1][0] - pts[i][0];
+    const s0 = slope(i - 1), s1 = slope(i);
+    const p = (s0 * h1 + s1 * h0) / (h0 + h1);
+    return (Math.sign(s0) + Math.sign(s1)) * Math.min(Math.abs(s0), Math.abs(s1), 0.5 * Math.abs(p)) || 0;
+  });
+  // The ends: the slope that makes the curve's bend there match its neighbour's
+  t[0] = n > 2 ? (3 * slope(0) - t[1]) / 2 : slope(0);
+  t[n - 1] = n > 2 ? (3 * slope(n - 2) - t[n - 2]) / 2 : slope(n - 2);
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < n - 1; i++) {
+    const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], dx = (x1 - x0) / 3;
+    d += `C${x0 + dx},${y0 + t[i] * dx},${x1 - dx},${y1 - t[i + 1] * dx},${x1},${y1}`;
+  }
+  return d;
+}
+
+// Along the tile's bottom: the same week as the change above it, from the day it's against
+// to today's live number, so the line starts at the old count and ends at the new one.
+// Drawn as HeroUI's KPI chart (a Recharts area chart): a monotone line edge to edge, with
+// a dotted fill fading downwards. 0 sits "bottom" px above the tile's edge, so a line at 0
+// never runs along the border or into the corners, and the dots stop there too, so the
+// fill is the count itself (none at 0). Left out until there are 3 days to draw.
+const SPARK = { w: 240, h: 56, top: 4, bottom: 8 };
+function sparkline(key, now) {
+  const c = weekChange(key, now);
+  if (!c) return '';
+  const today = isoDay(Date.now());
+  const points = Object.keys(officerSeries).sort()
+    .filter((d) => d >= c.from && d < today && officerSeries[d][key] != null)
+    .map((d) => [d, officerSeries[d][key]]);
+  points.push([today, now]);
+  if (points.length < 3) return '';
+  const { w, h, top, bottom } = SPARK;
+  const t0 = Date.parse(points[0][0]);
+  const span = Date.parse(today) - t0;
+  const max = Math.max(1, ...points.map(([, v]) => v));
+  const line = monotonePath(points.map(([d, v]) => [
+    ((Date.parse(d) - t0) / span) * w,
+    top + (1 - v / max) * (h - top - bottom),
+  ]));
+  // The fill is a dot grid (as on Coinbase's charts) in CSS, so the dots stay round
+  // however the chart stretches; the area under the line masks it to shape
+  const area = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${line}L${w},${h - bottom}L0,${h - bottom}Z"/></svg>`;
+  // Coloured like the change under the number
+  return `<span class="stat__spark ${c.cls}" style="--area: url('data:image/svg+xml,${encodeURIComponent(area)}'); --floor: ${bottom}px" aria-hidden="true">
+    <span class="stat__dots"></span>
+    <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+      <path d="${line}" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+    </svg>
+  </span>`;
 }
 
 // Summary tiles above the roster: who needs a word, for the raid team
@@ -842,14 +905,16 @@ function renderOfficerSummary() {
   const box = $('#officer-summary');
   box.hidden = !officer;
   if (!officer) return;
-  // Every tile has the same parts: label, trend and number. The number is the size of
-  // its list, and the tile opens that list (an empty one says so, happily)
+  // Every tile has the same parts: label, number, trend and (with history) its line. The
+  // number is the size of its list, and the tile opens that list (an empty one says so, happily)
   const tile = (key) => {
     const members = officerList(key);
+    const n = members.length;
     return `<button class="stat" type="button" data-list="${key}">
       <span class="stat__label">${OFFICER_LISTS[key].title}</span>
-      ${trendBadge(key, members.length)}
-      <span class="stat__value">${members.length}</span>
+      <span class="stat__value">${n} ${n === 1 ? 'spiller' : 'spillere'}</span>
+      ${trendLine(key, n)}
+      ${sparkline(key, n)}
     </button>`;
   };
   box.innerHTML = ['behind', 'enchants', 'stale'].map(tile).join('');

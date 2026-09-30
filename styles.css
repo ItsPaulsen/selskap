@@ -18,11 +18,9 @@
   --bone: #ebedf0;
   --muted: #999da5;
   --gold: #d9a441;
-  /* Bad and good, as a pair: text colours, and the tinted pill surfaces behind them */
+  /* Bad and good, as a pair */
   --warn: #ea7871;
-  --warn-bg: #3c1e20;
   --good: #74d88f;
-  --good-bg: #1c3125;
 
   /* WoW item quality colors */
   --q-poor: #9d9d9d;
@@ -154,6 +152,7 @@ button, input, select { font: inherit; color: inherit; }
 .stat--skeleton { cursor: default; }
 .sk-label { width: 96px; height: 10px; margin: 4px 0; border-radius: 999px; }
 .sk-value { width: 32px; height: 20px; margin: 4px 0; }
+.sk-trend { width: 104px; height: 10px; margin: 3px 0; border-radius: 999px; }
 /* Read by screen readers only */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -724,13 +723,12 @@ button, input, select { font: inherit; color: inherit; }
    (the margins collapse, so both sides need it; 16 below 640, see there) */
 .stats:not([hidden]) + .card, .is-unlocked .stats[hidden] + .card { margin-top: 24px; }
 .stat {
-  /* The label on top; the number below it, with the trend on the right */
+  /* Label, number and the change under it, then that week's line along the bottom, edge
+     to edge (clipped to the corners) */
   display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas: "label label" "value trend";
-  align-items: center;
-  gap: 16px 8px;
-  padding: 20px;
+  grid-template-areas: "label" "value" "trend" "spark";
+  padding: 16px;
+  overflow: clip;
   /* The card look: same surface, line and shadow as the roster card */
   border: 1px solid var(--line);
   border-radius: 24px;
@@ -746,29 +744,40 @@ button, input, select { font: inherit; color: inherit; }
 @media (hover: hover) and (pointer: fine) {
   .stat:not(.stat--skeleton):hover { background: var(--panel); }
 }
-.stat__label { grid-area: label; color: var(--muted); font-size: 14px; line-height: 18px; }
+.stat__label { grid-area: label; margin-bottom: 16px; color: var(--muted); font-size: 14px; line-height: 18px; }
 .stat__value { grid-area: value; font-size: 24px; line-height: 28px; font-weight: 500; font-variant-numeric: tabular-nums; }
-/* Change since a week ago: a pill tinted by whether it's better or worse, the arrow
-   saying which way */
-.stat__trend {
-  grid-area: trend;
-  justify-self: end;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 20px;
-  padding: 0 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+/* Change since a week ago, then what it's against in muted text */
+.stat__trend { grid-area: trend; display: flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 16px; white-space: nowrap; }
+.stat__change { font-weight: 500; font-variant-numeric: tabular-nums; }
+.stat__change.is-better { color: var(--good); }
+.stat__change.is-worse { color: var(--warn); }
+.stat__change.is-same { color: var(--bone); }
+/* As HeroUI's KPI chart under the text: out to the tile's sides and bottom (the padding) */
+.stat__spark {
+  grid-area: spark;
+  position: relative;
+  height: 56px;
+  margin: 16px -16px -16px;
   color: var(--muted);
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
 }
-.stat__trend-icon { width: 14px; height: 14px; }
-.stat__trend.is-better { background: var(--good-bg); color: var(--good); }
-.stat__trend.is-worse { background: var(--warn-bg); color: var(--warn); }
+.stat__spark.is-better { color: var(--good); }
+.stat__spark.is-worse { color: var(--warn); }
+.stat__spark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* The fill: a 4px grid of dots in the line's colour, cut to the area under the line
+   (--area, from app.js) and fading down to the 0 line (--floor above the bottom). Not
+   quite to nothing, so a low count's few rows still show */
+.stat__dots {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, currentColor 0.75px, transparent 1.25px) 0 0 / 4px 4px;
+  opacity: 0.5;
+  -webkit-mask-image: var(--area), linear-gradient(#000, rgb(0 0 0 / 0.15) calc(100% - var(--floor)));
+  mask-image: var(--area), linear-gradient(#000, rgb(0 0 0 / 0.15) calc(100% - var(--floor)));
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
 
 /* Sheet (design system): edge-anchored native <dialog>, same focus trap, Esc and
    inert backdrop as the password dialog. Slides in fully opaque (only the backdrop
@@ -965,7 +974,7 @@ button, input, select { font: inherit; color: inherit; }
   .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .stats:not([hidden]) + .card, .is-unlocked .stats[hidden] + .card { margin-top: 16px; }
   /* One step below the roster card's 24, as 24 is below its 32 on desktop */
-  .stat { padding: 16px; border-radius: 16px; }
+  .stat { border-radius: 16px; }
   .controls { margin: 0 -16px; padding: 0 16px 16px; }
   .roster > li { margin: 0 -16px; padding: 0 16px; }
   .row__chevron { display: block; }
