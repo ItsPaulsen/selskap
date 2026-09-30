@@ -893,8 +893,7 @@ function sparkline(key, now) {
   // The fill is a dot grid (as on Coinbase's charts) in CSS, so the dots stay round
   // however the chart stretches; the area under the line masks it to shape
   const area = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${line}L${w},${h - bottom}L0,${h - bottom}Z"/></svg>`;
-  // Coloured like the change under the number
-  return `<span class="stat__spark ${c.cls}" style="--area: url('data:image/svg+xml,${encodeURIComponent(area)}'); --floor: ${bottom}px" aria-hidden="true">
+  return `<span class="stat__spark" style="--area: url('data:image/svg+xml,${encodeURIComponent(area)}'); --floor: ${bottom}px" aria-hidden="true">
     <span class="stat__dots"></span>
     <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
       <path d="${line}" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
