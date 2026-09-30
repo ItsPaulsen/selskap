@@ -950,9 +950,10 @@ button, input, select { font: inherit; color: inherit; }
   .menu__compact { display: block; }
   .sk-menu { width: 40px; }
   /* 16px padding, so a 24px radius keeps the corners concentric with the content */
-  .card { padding: 16px 16px 8px; margin: 16px 0; border-radius: 24px; }
+  .card { padding: 16px 16px 8px; margin: 32px 0 16px; border-radius: 24px; }
   /* Two per row on phones; an odd last tile takes the whole row */
-  .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
+  /* 32 down from the heading, as on desktop; 16 between the boxes */
+  .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 8px; margin: 32px 0 16px; }
   .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .stats:not([hidden]) + .card, .is-unlocked .stats[hidden] + .card { margin-top: 16px; }
   /* One step below the roster card's 24, as 24 is below its 32 on desktop */
