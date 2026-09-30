@@ -354,9 +354,9 @@ button, input, select { font: inherit; color: inherit; }
 /* A lighter surface, edge to edge in the card: on hover, and held by the open character
    (row and gear together) so it's clear which one is open */
 .roster > li { transition: background 150ms var(--ease); }
-.roster > li:has(> .row[aria-expanded="true"]) { background: var(--panel); }
+.roster > li:has(> .row[aria-expanded="true"]) { background: var(--panel); --row-surface: var(--panel); }
 @media (hover: hover) and (pointer: fine) {
-  .roster > li:not(.skeleton-row):has(> .row:hover) { background: var(--panel); }
+  .roster > li:not(.skeleton-row):has(> .row:hover) { background: var(--panel); --row-surface: var(--panel); }
 }
 
 .row {
@@ -414,7 +414,30 @@ button, input, select { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) { .strip-wrap, .logs-link { transition: none; } }
 
 /* Zoomed 108% to hide the frame baked into WoW icons, so the rounded corners look clean */
-.spec-icon { width: 36px; height: 36px; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
+.spec-icon { position: relative; width: 36px; height: 36px; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
+/* Character level: a gold disc on the spec icon's corner, in WoW's level yellow, ringed
+   in the row's own surface so it looks cut out of the icon (the ring follows the row's
+   hover/open surface) */
+.level {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  /* 16px of gold inside the 2px ring */
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border: 2px solid var(--row-surface, var(--surface));
+  border-radius: 999px;
+  background: #ffd100;
+  color: var(--stone);
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 150ms var(--ease);
+}
 
 .who .name { font: 500 15px/20px var(--sans); display: block; }
 .who .sub { display: block; color: var(--muted); font-size: 12px; line-height: 16px; }

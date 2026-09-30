@@ -118,6 +118,7 @@ function filtered() {
   const sorters = {
     name: byName,
     ilvl: (a, b) => (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
+    level: (a, b) => b.level - a.level || (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
     enchants: (a, b) => s(b).missing - s(a).missing || byName(a, b),
   };
   return list.sort(sorters[state.sort]);
@@ -193,6 +194,9 @@ function renderDetail(m, st, figureReady = true) {
 // Spec icon, falling back to the class icon when the spec is unknown
 const specIcon = (m) => SPEC_ICONS[m.classId]?.[m.spec?.name] || `classicon_${(CLASSES[m.classId]?.name || 'unknown').toLowerCase()}`;
 
+// The level on the spec icon, only while a character is below max level (config.json)
+const levelBadge = (m) => (m.level < (config.maxLevel || 60) ? `<span class="level" aria-label="Level ${m.level}">${m.level}</span>` : '');
+
 function renderRow(m) {
   // Searching for an item: highlight it in the strip and dim the rest
   const hits = itemHits(m);
@@ -206,7 +210,7 @@ function renderRow(m) {
 
   return `<li>
     <div class="row" data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}">
-      <span class="spec-icon" title="${esc(specTitle)}" style="background-image:url('${ICON_URL(specIcon(m))}')"></span>
+      <span class="spec-icon" title="${esc(specTitle)}" style="background-image:url('${ICON_URL(specIcon(m))}')">${levelBadge(m)}</span>
       <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span>${sub}</span>
       <div class="strip-wrap" aria-hidden="true"><div class="strip${hits ? ' is-searching' : ''}">${renderStrip(st, hits)}</div></div>
       ${logsLink(m)}
@@ -694,14 +698,19 @@ async function init() {
   render();
 }
 
-// The same for everyone; officer insights live in the summary card, not here
+// The same for everyone; officer insights live in the summary card, not here. "Level" is
+// only offered while the team isn't all one level (it goes by itself once everyone's max)
 function sortMenu() {
+  const levels = new Set(data.members.filter(inView).map((m) => m.level));
+  const byLevel = levels.size > 1;
+  if (!byLevel && state.sort === 'level') state.sort = 'ilvl';
   menu($('#sort-menu'), {
     label: 'Sorter etter',
     value: state.sort,
     compactIcon: 'sortAscending',
     options: [
       { value: 'ilvl', label: 'Item level' },
+      ...(byLevel ? [{ value: 'level', label: 'Level' }] : []),
       { value: 'enchants', label: 'Mangler enchant' },
       { value: 'name', label: 'Navn (A–Å)' },
     ],
