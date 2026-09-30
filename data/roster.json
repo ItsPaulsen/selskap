@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-09-29T20:49:46.418Z",
- "checkedAt": "2026-09-30T18:41:19.378Z",
+ "updatedAt": "2026-09-30T20:19:29.162Z",
+ "checkedAt": "2026-09-30T20:19:29.162Z",
  "guild": {
   "name": "Selskap",
   "realm": "Living Flame",
@@ -8,7 +8,44 @@
  },
  "rankNames": {},
  "gearMinLevel": 60,
- "raid": null,
+ "raid": {
+  "id": 2018,
+  "name": "Scarlet Enclave",
+  "bosses": [
+   {
+    "id": 3185,
+    "name": "Balnazzar"
+   },
+   {
+    "id": 3187,
+    "name": "Beatrix"
+   },
+   {
+    "id": 3186,
+    "name": "Solistrasza"
+   },
+   {
+    "id": 3197,
+    "name": "Mason"
+   },
+   {
+    "id": 3196,
+    "name": "Beastmaster"
+   },
+   {
+    "id": 3188,
+    "name": "Reborn Council"
+   },
+   {
+    "id": 3190,
+    "name": "Lillian Voss"
+   },
+   {
+    "id": 3189,
+    "name": "Caldoran"
+   }
+  ]
+ },
  "members": [
   {
    "name": "Acez",
@@ -1260,6 +1297,19 @@
    "spec": {
     "name": "Elemental",
     "trees": "Elemental 30, Enhancement 21"
+   },
+   "parses": {
+    "avg": 65.7,
+    "best": [
+     36,
+     61,
+     77,
+     75,
+     82,
+     65,
+     67,
+     56
+    ]
    }
   },
   {
@@ -1524,6 +1574,19 @@
    "spec": {
     "name": "Protection",
     "trees": "Protection 31, Arms 17, Fury 3"
+   },
+   "parses": {
+    "avg": 85.1,
+    "best": [
+     95,
+     92,
+     95,
+     98,
+     93,
+     60,
+     68,
+     82
+    ]
    }
   },
   {
@@ -7508,6 +7571,19 @@
    "spec": {
     "name": "Protection",
     "trees": "Protection 31, Arms 17, Fury 3"
+   },
+   "parses": {
+    "avg": 81.8,
+    "best": [
+     88,
+     91,
+     88,
+     82,
+     79,
+     90,
+     62,
+     80
+    ]
    }
   },
   {
@@ -7760,6 +7836,19 @@
    "spec": {
     "name": "Balance",
     "trees": "Balance 38, Restoration 13"
+   },
+   "parses": {
+    "avg": 97.6,
+    "best": [
+     98,
+     99,
+     95,
+     99,
+     99,
+     97,
+     95,
+     96
+    ]
    }
   },
   {
@@ -8502,6 +8591,19 @@
    "spec": {
     "name": "Fury",
     "trees": "Fury 31, Arms 20"
+   },
+   "parses": {
+    "avg": 95.5,
+    "best": [
+     98,
+     99,
+     99,
+     99,
+     94,
+     99,
+     83,
+     94
+    ]
    }
   },
   {
@@ -9531,6 +9633,19 @@
    "spec": {
     "name": "Assassination",
     "trees": "Assassination 30, Combat 21"
+   },
+   "parses": {
+    "avg": 81.4,
+    "best": [
+     80,
+     86,
+     87,
+     89,
+     82,
+     74,
+     83,
+     72
+    ]
    }
   },
   {
@@ -10034,6 +10149,19 @@
    "spec": {
     "name": "Elemental",
     "trees": "Elemental 31, Restoration 20"
+   },
+   "parses": {
+    "avg": 86.3,
+    "best": [
+     95,
+     91,
+     88,
+     90,
+     90,
+     92,
+     84,
+     60
+    ]
    }
   },
   {
@@ -12311,6 +12439,19 @@
    "spec": {
     "name": "Fire",
     "trees": "Fire 36, Frost 13, Arcane 2"
+   },
+   "parses": {
+    "avg": 45.8,
+    "best": [
+     57,
+     35,
+     55,
+     61,
+     78,
+     13,
+     38,
+     15
+    ]
    }
   },
   {
@@ -13547,6 +13688,19 @@
    "spec": {
     "name": "Feral",
     "trees": "Feral Combat 32, Balance 14, Restoration 5"
+   },
+   "parses": {
+    "avg": 87.4,
+    "best": [
+     97,
+     91,
+     88,
+     90,
+     87,
+     66,
+     93,
+     88
+    ]
    }
   },
   {
@@ -13811,6 +13965,19 @@
    "spec": {
     "name": "Assassination",
     "trees": "Assassination 31, Subtlety 12, Combat 8"
+   },
+   "parses": {
+    "avg": 43.9,
+    "best": [
+     null,
+     95,
+     55,
+     31,
+     16,
+     44,
+     59,
+     56
+    ]
    }
   },
   {
@@ -17101,6 +17268,19 @@
    "spec": {
     "name": "Fury",
     "trees": "Fury 31, Arms 20"
+   },
+   "parses": {
+    "avg": 55.7,
+    "best": [
+     34,
+     77,
+     49,
+     58,
+     60,
+     49,
+     75,
+     62
+    ]
    }
   },
   {
@@ -18163,6 +18343,19 @@
    "spec": {
     "name": "Survival",
     "trees": "Survival 31, Marksmanship 20"
+   },
+   "parses": {
+    "avg": 96.1,
+    "best": [
+     99,
+     98,
+     97,
+     99,
+     95,
+     93,
+     93,
+     94
+    ]
    }
   },
   {
@@ -19180,6 +19373,19 @@
    "spec": {
     "name": "Fire",
     "trees": "Fire 34, Frost 14, Arcane 3"
+   },
+   "parses": {
+    "avg": 67.6,
+    "best": [
+     85,
+     73,
+     94,
+     75,
+     52,
+     74,
+     48,
+     43
+    ]
    }
   },
   {
@@ -22265,6 +22471,19 @@
    "spec": {
     "name": "Feral",
     "trees": "Feral Combat 31, Balance 14, Restoration 6"
+   },
+   "parses": {
+    "avg": 84.9,
+    "best": [
+     88,
+     91,
+     90,
+     91,
+     84,
+     82,
+     87,
+     69
+    ]
    }
   },
   {
@@ -28628,6 +28847,19 @@
    "spec": {
     "name": "Shadow",
     "trees": "Shadow 38, Discipline 13"
+   },
+   "parses": {
+    "avg": 67.7,
+    "best": [
+     78,
+     83,
+     75,
+     48,
+     89,
+     67,
+     46,
+     67
+    ]
    }
   },
   {
@@ -29856,6 +30088,19 @@
    "spec": {
     "name": "Demonology",
     "trees": "Demonology 30, Destruction 21"
+   },
+   "parses": {
+    "avg": 62.4,
+    "best": [
+     79,
+     68,
+     88,
+     82,
+     63,
+     39,
+     45,
+     38
+    ]
    }
   },
   {
@@ -32159,6 +32404,19 @@
    "spec": {
     "name": "Fire",
     "trees": "Fire 37, Frost 14"
+   },
+   "parses": {
+    "avg": 89.3,
+    "best": [
+     87,
+     90,
+     89,
+     94,
+     95,
+     91,
+     86,
+     80
+    ]
    }
   },
   {
@@ -33442,6 +33700,19 @@
    "spec": {
     "name": "Arcane",
     "trees": "Arcane 41, Fire 10"
+   },
+   "parses": {
+    "avg": 88.9,
+    "best": [
+     83,
+     91,
+     90,
+     93,
+     86,
+     90,
+     null,
+     null
+    ]
    }
   },
   {
@@ -33681,6 +33952,19 @@
    "spec": {
     "name": "Fire",
     "trees": "Fire 37, Frost 14"
+   },
+   "parses": {
+    "avg": 77,
+    "best": [
+     83,
+     65,
+     80,
+     81,
+     90,
+     87,
+     67,
+     47
+    ]
    }
   },
   {
@@ -39858,6 +40142,19 @@
    "spec": {
     "name": "Shadow",
     "trees": "Shadow 38, Discipline 13"
+   },
+   "parses": {
+    "avg": 81.9,
+    "best": [
+     99,
+     88,
+     98,
+     89,
+     29,
+     97,
+     98,
+     59
+    ]
    }
   },
   {
@@ -42384,6 +42681,19 @@
    "spec": {
     "name": "Enhancement",
     "trees": "Enhancement 32, Elemental 19"
+   },
+   "parses": {
+    "avg": 75.5,
+    "best": [
+     88,
+     82,
+     91,
+     66,
+     67,
+     82,
+     73,
+     58
+    ]
    }
   },
   {
