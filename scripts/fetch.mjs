@@ -5,6 +5,7 @@
 import fs from 'node:fs/promises';
 import { updateOfficerData } from './officer.mjs';
 import { fetchParses } from './parses.mjs';
+import { isRaider } from '../officer-rules.mjs';
 
 const root = new URL('../', import.meta.url);
 const cfg = JSON.parse(await fs.readFile(new URL('config.json', root), 'utf8'));
@@ -235,13 +236,14 @@ for (const g of allItems) {
 const withIlvl = allItems.filter((g) => g.ilvl != null).length;
 console.log(`Item levels known for ${withIlvl} of ${allItems.length} equipped items.`);
 
-// Best parses from Warcraft Logs (scripts/parses.mjs), for the characters with gear.
-// Last run's are handed in, so a failed lookup keeps them
+// Best parses from Warcraft Logs (scripts/parses.mjs), for the raid team only: the site
+// shows no one else, and every character costs Warcraft Logs points (3600 an hour, and
+// the whole guild would use them up). Last run's are handed in, so a failed lookup keeps them
 const lastParses = previous?.raid && {
   raid: previous.raid,
   parses: Object.fromEntries((previous.members || []).filter((m) => m.parses).map((m) => [m.slug, m.parses])),
 };
-const wcl = await fetchParses(geared, cfg, lastParses);
+const wcl = await fetchParses(members.filter((m) => isRaider(m, cfg.gearMinLevel)), cfg, lastParses);
 for (const m of members) if (wcl?.parses[m.slug]) m.parses = wcl.parses[m.slug];
 const raid = wcl?.raid || null;
 

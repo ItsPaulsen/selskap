@@ -588,6 +588,8 @@ button, input, select { font: inherit; color: inherit; }
 .parses { display: grid; grid-template-columns: 200px minmax(0, 1fr); margin: 0 0 24px; border: 1px solid var(--line); border-radius: 16px; }
 .parses__sum { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 16px; border-right: 1px solid var(--line); text-align: center; }
 .parses__tier { color: var(--bone); font-size: 14px; line-height: 18px; }
+/* The tier names the panel under the gear, so it's a step up there (the sheet has a title) */
+.parses__sum .parses__tier { font-weight: 500; }
 .parses__score { display: flex; flex-direction: column; align-items: center; margin-top: 4px; }
 .parses__avg { font-size: 32px; line-height: 40px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .parses__cap { color: var(--muted); font-size: 12px; line-height: 16px; }

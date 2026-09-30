@@ -27,8 +27,12 @@ async function getToken(id, secret) {
   return (await res.json()).access_token;
 }
 
-// One GraphQL request. Rate limits, server errors and dropped connections get a few more
-// tries (1s, 2s, ... apart), as with the Battle.net API.
+// The hour's points are used up (every query costs points, 3600 an hour on a free
+// client): waiting a few seconds won't help, so the run stops asking
+class RateLimited extends Error {}
+
+// One GraphQL request. Server errors and dropped connections get a few more tries (1s,
+// 2s, ... apart), as with the Battle.net API; a rate limit ends the run's lookups.
 async function query(url, token, body, attempt = 1) {
   const retry = async () => {
     await new Promise((r) => setTimeout(r, 1000 * attempt));
@@ -45,7 +49,8 @@ async function query(url, token, body, attempt = 1) {
     if (attempt <= 5) return retry();
     throw err;
   }
-  if ((res.status === 429 || res.status >= 500) && attempt <= 5) return retry();
+  if (res.status === 429) throw new RateLimited("Warcraft Logs' points for this hour are used up");
+  if (res.status >= 500 && attempt <= 5) return retry();
   if (!res.ok) throw new Error(`Warcraft Logs query failed with status ${res.status}`);
   const json = await res.json();
   if (json.errors?.length && !json.data) throw new Error(`Warcraft Logs: ${json.errors[0].message}`);
@@ -61,6 +66,15 @@ async function raidZoneId(url, token, raidZone) {
   const zone = data.worldData?.zones?.find((z) => z.name.toLowerCase() === String(raidZone).toLowerCase());
   if (!zone) throw new Error('no zone by that name');
   return zone.id;
+}
+
+// The tier's name and all its bosses in raid order, so bosses nobody has killed show too.
+// The same tier as last run is reused, which saves the query
+async function raidInfo(url, token, zoneId, previous) {
+  if (previous?.raid?.id === zoneId) return previous.raid;
+  const data = await query(url, token, `{ worldData { zone(id: ${zoneId}) { id name encounters { id name } } } }`);
+  const z = data.worldData?.zone;
+  return z ? { id: z.id, name: z.name, bosses: z.encounters.map((e) => ({ id: e.id, name: e.name })) } : null;
 }
 
 // GraphQL takes JSON-style string literals
@@ -93,23 +107,38 @@ export async function fetchParses(members, cfg, previous) {
     return previous;
   }
 
-  // Rankings per slug, as Warcraft Logs gives them. The tier is config.json's raidZone (a
-  // zone name, or its ID), or else the one Warcraft Logs ranks by default (its current
-  // raid): then the first answer says which it is, and the rest ask for that one
-  const rankings = {};
+  // The tier is config.json's raidZone (a zone name, or its ID), or else the one Warcraft
+  // Logs ranks by default (its current raid): then the first answer says which it is, and
+  // the rest ask for that one. Looked up before the characters, so running out of points
+  // part way can't lose the parses that did come in
   let zoneId = null;
+  let raid = null;
   try {
     zoneId = await raidZoneId(url, token, cfg.raidZone);
+    if (zoneId) raid = await raidInfo(url, token, zoneId, previous);
   } catch (err) {
+    if (err instanceof RateLimited) {
+      console.log(`::warning::${err.message}; the last run's parses were kept.`);
+      return previous;
+    }
     console.log(`::warning::Raid tier "${cfg.raidZone}" couldn't be looked up (${err.message}); using Warcraft Logs' current one.`);
+    zoneId = null;
   }
+
+  // Rankings per slug, as Warcraft Logs gives them (undefined: the lookup failed)
+  const rankings = {};
   let failures = 0;
+  let points = null;
   for (let i = 0; i < members.length; i += BATCH) {
     const batch = members.slice(i, i + BATCH);
     try {
-      const data = await query(url, token, `{ characterData {
-        ${batch.map((m, j) => characterField(`c${j}`, m, cfg, zoneId)).join('\n')}
-      } }`);
+      const data = await query(url, token, `{
+        rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn }
+        characterData {
+          ${batch.map((m, j) => characterField(`c${j}`, m, cfg, zoneId)).join('\n')}
+        }
+      }`);
+      points = data.rateLimitData || points;
       batch.forEach((m, j) => {
         const r = data.characterData?.[`c${j}`]?.zoneRankings;
         // No character (never logged, or hidden) is an answer: they just have no parses
@@ -117,11 +146,15 @@ export async function fetchParses(members, cfg, previous) {
         zoneId ||= r?.zone || null;
       });
     } catch (err) {
-      failures += batch.length;
-      console.warn(`Parses failed for ${batch.map((m) => m.name).join(', ')}: ${err.message}`);
-      for (const m of batch) rankings[m.slug] = undefined;
+      // Out of points: this batch and the rest keep what they had
+      const rest = err instanceof RateLimited ? members.slice(i) : batch;
+      failures += rest.length;
+      console.warn(`Parses failed for ${rest.map((m) => m.name).join(', ')}: ${err.message}`);
+      for (const m of rest) rankings[m.slug] = undefined;
+      if (err instanceof RateLimited) break;
     }
   }
+  if (points) console.log(`Warcraft Logs points: ${Math.round(points.pointsSpentThisHour)} of ${points.limitPerHour} spent this hour, resets in ${Math.round(points.pointsResetIn / 60)} min.`);
   if (!zoneId) {
     if (!failures) {
       console.log('No parses found for anyone yet.');
@@ -130,15 +163,12 @@ export async function fetchParses(members, cfg, previous) {
     console.log(`::warning::${failures} parse lookup(s) failed; the last run's parses were kept.`);
     return previous;
   }
-
-  // The tier's name and all its bosses in raid order, so bosses nobody has killed show too
-  let raid = previous?.raid?.id === zoneId ? previous.raid : null;
-  try {
-    const data = await query(url, token, `{ worldData { zone(id: ${zoneId}) { id name encounters { id name } } } }`);
-    const z = data.worldData?.zone;
-    if (z) raid = { id: z.id, name: z.name, bosses: z.encounters.map((e) => ({ id: e.id, name: e.name })) };
-  } catch (err) {
-    console.warn(`Raid tier lookup failed: ${err.message}`);
+  if (!raid) {
+    try {
+      raid = await raidInfo(url, token, zoneId, previous);
+    } catch (err) {
+      console.warn(`Raid tier lookup failed: ${err.message}`);
+    }
   }
   if (!raid) return previous;
 
