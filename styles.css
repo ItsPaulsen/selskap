@@ -30,6 +30,11 @@
   --q-epic: #a335ee;
   --q-legendary: #ff8000;
   --q-empty: #24262c;
+  /* Warcraft Logs' parse colours above epic (below it they're the quality colours) */
+  --p-pink: #e268a8;
+  --p-gold: #e5cc80;
+  /* The parse panel's bars: one quiet colour for all, the numbers carry the rest */
+  --bar: #9079b4;
 
   --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
@@ -382,31 +387,35 @@ button, input, select { font: inherit; color: inherit; }
   user-select: none;
   -webkit-user-select: none;
 }
-/* Warcraft Logs link: takes the gear strip's place in the row once it's open
-   (both share the third grid cell; the strip fades out, the link fades in) */
-.row .strip-wrap, .logs-link--row { grid-column: 3; grid-row: 1; }
-.logs-link {
+.row .strip-wrap { grid-column: 3; grid-row: 1; }
+/* A small pill button on a field surface (Detaljer, the Warcraft Logs link) */
+.pill-button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   height: 32px;
-  padding: 0 12px 0 14px;
+  padding: 0 14px;
+  border: 0;
   border-radius: 999px;
   background: var(--field);
   color: var(--bone);
+  font: inherit;
   font-size: 14px;
   line-height: 18px;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
-  transition: background 150ms var(--ease), opacity 150ms var(--ease), visibility 150ms;
+  cursor: pointer;
+  transition: background 150ms var(--ease);
 }
-.logs-link__icon { width: 16px; height: 16px; color: var(--muted); }
+.pill-button:has(.pill-button__icon) { padding-right: 12px; }
+.pill-button[hidden] { display: none; }
+.pill-button__icon { width: 16px; height: 16px; color: var(--muted); }
 @media (hover: hover) and (pointer: fine) {
-  .logs-link:hover { background: var(--field-hover); }
+  .pill-button:hover { background: var(--field-hover); }
 }
-.logs-link--row { justify-self: end; opacity: 0; visibility: hidden; }
-.row[aria-expanded="true"] .logs-link--row { opacity: 1; visibility: visible; }
+.pill-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 /* Open/closed hint at the far right, phones only (the gear strip is hidden there);
    flips instantly like the dropdown chevrons */
@@ -417,7 +426,7 @@ button, input, select { font: inherit; color: inherit; }
    (same timing as the slide; visibility keeps hidden icons from being hovered) */
 .strip-wrap { transition: opacity 150ms var(--ease), visibility 150ms; }
 .row[aria-expanded="true"] .strip-wrap { opacity: 0; visibility: hidden; }
-@media (prefers-reduced-motion: reduce) { .strip-wrap, .logs-link { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .strip-wrap { transition: none; } }
 
 /* Zoomed 108% to hide the frame baked into WoW icons, so the rounded corners look clean */
 .spec-icon { position: relative; width: 36px; height: 36px; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
@@ -561,6 +570,67 @@ button, input, select { font: inherit; color: inherit; }
 .render, .avatar { transition: opacity 150ms var(--ease); }
 .doll-figure.is-loading .render, .doll-figure.is-loading .avatar { opacity: 0; }
 .doll-figure .spinner { position: absolute; color: var(--muted); }
+
+/* Parse colours (Warcraft Logs' brackets, see app.js): the class sets --parse, .parse uses it */
+.parse { color: var(--parse); }
+.parse--grey { --parse: var(--q-poor); }
+.parse--green { --parse: var(--q-uncommon); }
+.parse--blue { --parse: var(--q-rare); }
+.parse--purple { --parse: var(--q-epic); }
+.parse--orange { --parse: var(--q-legendary); }
+.parse--pink { --parse: var(--p-pink); }
+.parse--gold { --parse: var(--p-gold); }
+.who .sub .parse { color: var(--parse); }
+
+/* Parses under the gear: the tier and best average on the left, then one bar per boss
+   (0-100, raid order) with its parse under it. Bars in one quiet colour and numbers
+   muted, so the average's parse colour stands out */
+.parses { display: grid; grid-template-columns: 200px minmax(0, 1fr); margin: 0 0 24px; border: 1px solid var(--line); border-radius: 16px; }
+.parses__sum { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 16px; border-right: 1px solid var(--line); text-align: center; }
+.parses__tier { color: var(--bone); font-size: 14px; line-height: 18px; }
+.parses__score { display: flex; flex-direction: column; align-items: center; margin-top: 4px; }
+.parses__avg { font-size: 32px; line-height: 40px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.parses__cap { color: var(--muted); font-size: 12px; line-height: 16px; }
+.parses__more { margin-top: 16px; }
+.parses__bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; margin: 0; padding: 24px 16px 20px; list-style: none; }
+/* Each boss is a full-width column, so the hover target is roomy, not just the 8px bar */
+.parses__boss { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+/* A faint full-height track gives the 0-100 scale without an axis; unkilled is an empty track */
+.parses__track { position: relative; width: 8px; height: 96px; border-radius: 999px; background: rgba(255, 255, 255, 0.04); overflow: hidden; }
+.parses__fill { position: absolute; inset: auto 0 0; border-radius: 999px; background: var(--bar); transition: background 150ms var(--ease); }
+.parses__num { color: var(--muted); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; transition: color 150ms var(--ease); }
+.parses__boss.is-none .parses__num { opacity: 0.5; }
+/* Mouse only (phones don't show the bars): the hovered boss lights up and names itself
+   in a small tooltip above, the ends' tooltips kept inside the panel */
+@media (hover: hover) and (pointer: fine) {
+  .parses__boss:hover { z-index: 2; }
+  .parses__boss:hover .parses__fill { background: color-mix(in srgb, var(--bar), #fff 25%); }
+  .parses__boss:hover .parses__num { color: var(--bone); }
+  .parses__boss::before {
+    content: attr(data-boss);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    box-shadow: var(--shadow-card);
+    color: var(--bone);
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    translate: -50% 4px;
+    transition: opacity 150ms var(--ease), translate 150ms var(--ease);
+  }
+  .parses__boss:first-child::before { left: 0; translate: 0 4px; }
+  .parses__boss:last-child::before { left: auto; right: 0; translate: 0 4px; }
+  .parses__boss:hover::before { opacity: 1; translate: -50% 0; }
+  .parses__boss:first-child:hover::before, .parses__boss:last-child:hover::before { translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .parses__boss::before { transition: none; } }
 .doll-figure:not(.is-loading) .spinner { display: none; }
 
 /* Spinner (design system): the svg turns while the arc's dash grows and shrinks, so the
@@ -952,10 +1022,19 @@ button, input, select { font: inherit; color: inherit; }
 .sheet-empty strong { display: block; margin-bottom: 4px; color: var(--bone); font-size: 18px; line-height: 24px; font-weight: 500; }
 .sheet-row__value { font-size: 14px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* Open view: items gained lately */
-.officer-new { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 0 20px; }
-.officer-new__label { margin-right: 6px; color: var(--muted); font-size: 13px; line-height: 16px; }
-.officer-new .icon { width: 28px; height: 28px; border: 1px solid; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
+/* Sheet footer: one action under the list (the parse sheet's Warcraft Logs link) */
+.sheet__footer { padding: 16px 24px; border-top: 1px solid var(--line); }
+/* Parse sheet: the average first, then a row per boss (12px in, like the rows) */
+.parse-sheet__sum { display: flex; flex-direction: column; padding: 12px 12px 16px; }
+.parse-sheet__sum .parses__avg { margin-top: 4px; }
+/* The boss's portrait before its name; an empty field square until (or if) it loads */
+.sheet-row__boss { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.boss-icon { flex: none; width: 28px; height: 28px; border-radius: 6px; background: var(--field) center / cover no-repeat; }
+.sheet-row.is-none .boss-icon { opacity: 0.5; }
+.sheet-row__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; }
+.sheet-row.is-none { color: var(--muted); }
+.sheet-row.is-none .sheet-row__value { color: var(--muted); font-weight: 400; }
+
 
 @media (max-width: 639px) {
   .top h1 { font-size: 38px; }
@@ -980,8 +1059,6 @@ button, input, select { font: inherit; color: inherit; }
   .controls { margin: 0 -16px; padding: 0 16px 16px; }
   .roster > li { margin: 0 -16px; padding: 0 16px; }
   .row__chevron { display: block; }
-  /* No Logs button on phones */
-  .logs-link--row { display: none; }
   .row { grid-template-columns: 36px 1fr 20px; row-gap: 10px; min-height: 56px; padding: 8px 0; }
   /* No gear strip on phones: tap the character to see the gear */
   .row .strip-wrap { display: none; }
@@ -998,6 +1075,14 @@ button, input, select { font: inherit; color: inherit; }
   /* Unwrap the columns so all three weapons can move to the end of the list */
   .doll-col { display: contents; }
   .doll .weapons { order: 1; }
+  /* Parses: just the summary on one line (tier over average, Detaljer beside), no bars */
+  .parses { grid-template-columns: 1fr; margin-bottom: 16px; }
+  .parses__bars { display: none; }
+  .parses__sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tier more" "score more"; align-items: center; column-gap: 12px; padding: 12px 16px; border-right: 0; text-align: left; }
+  .parses__tier { grid-area: tier; }
+  .parses__score { grid-area: score; flex-direction: row; align-items: baseline; gap: 6px; margin-top: 2px; }
+  .parses .parses__avg { font-size: 20px; line-height: 24px; }
+  .parses__more { grid-area: more; margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

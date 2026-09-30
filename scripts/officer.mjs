@@ -170,7 +170,6 @@ export async function updateOfficerData(members, logins, dataDir, config) {
   // The oldest snapshot on or after a date (so "7 days" still works while history is young)
   const dates = Object.keys(history.days).sort();
   const since = (n) => dates.find((d) => d >= daysAgo(n));
-  const items = new Map(members.flatMap((m) => m.gear || []).map((g) => [g.id, g]));
 
   // How many days back each window really reaches (less than asked while history is young)
   const covered = (n) => (since(n) ? Math.round((Date.parse(today) - Date.parse(since(n))) / 864e5) : 0);
@@ -190,15 +189,6 @@ export async function updateOfficerData(members, logins, dataDir, config) {
       // Slots upgraded since that snapshot (null without item levels to compare)
       row[`upgrades${n}`] = then?.gear ? upgrades(now, then.gear).length : null;
     }
-    // Items worn now that weren't in the 30-day-old snapshot, and which of them are upgrades
-    const then30 = history.days[since(30)]?.[m.slug];
-    const thenIds = then30 && (then30.gear ? Object.values(then30.gear).map(([id]) => id) : then30.items);
-    const upgraded = new Set(then30?.gear ? upgrades(now, then30.gear) : []);
-    row.newItems = thenIds
-      ? m.gear.filter((g) => !thenIds.includes(g.id) && !SKIP_SLOTS.has(g.slot)).map((g) => ({
-        id: g.id, name: items.get(g.id)?.name, quality: g.quality, icon: g.icon, ilvl: g.ilvl ?? null, upgrade: upgraded.has(g.id),
-      }))
-      : [];
     row.since = since(30) || today;
     stats[m.slug] = row;
   }

@@ -24,6 +24,9 @@ jobs:
           CLIENT_ID: ${{ secrets.BNET_CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.BNET_CLIENT_SECRET }}
           OFFICER_PASSWORD: ${{ secrets.OFFICER_PASSWORD }}
+          # Warcraft Logs API client, for parses (see scripts/parses.mjs)
+          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
+          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
           # Only while changing the officer password (see scripts/officer.mjs)
           OFFICER_PASSWORD_PREVIOUS: ${{ secrets.OFFICER_PASSWORD_PREVIOUS }}
 

@@ -4,6 +4,7 @@
 
 import fs from 'node:fs/promises';
 import { updateOfficerData } from './officer.mjs';
+import { fetchParses } from './parses.mjs';
 
 const root = new URL('../', import.meta.url);
 const cfg = JSON.parse(await fs.readFile(new URL('config.json', root), 'utf8'));
@@ -234,6 +235,16 @@ for (const g of allItems) {
 const withIlvl = allItems.filter((g) => g.ilvl != null).length;
 console.log(`Item levels known for ${withIlvl} of ${allItems.length} equipped items.`);
 
+// Best parses from Warcraft Logs (scripts/parses.mjs), for the characters with gear.
+// Last run's are handed in, so a failed lookup keeps them
+const lastParses = previous?.raid && {
+  raid: previous.raid,
+  parses: Object.fromEntries((previous.members || []).filter((m) => m.parses).map((m) => [m.slug, m.parses])),
+};
+const wcl = await fetchParses(geared, cfg, lastParses);
+for (const m of members) if (wcl?.parses[m.slug]) m.parses = wcl.parses[m.slug];
+const raid = wcl?.raid || null;
+
 members.sort((a, b) => a.name.localeCompare(b.name));
 
 // Encrypted officer stats (last login, gear over time); runs every time, since logins
@@ -245,7 +256,7 @@ await updateOfficerData(members, logins, new URL('data/', root), cfg);
 // a fetch that has stopped running.
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const now = new Date().toISOString();
-const unchanged = previous && same(previous.members, members) && same(previous.rankNames, cfg.rankNames || {});
+const unchanged = previous && same(previous.members, members) && same(previous.raid ?? null, raid) && same(previous.rankNames, cfg.rankNames || {});
 if (unchanged && previous.checkedAt?.slice(0, 10) === now.slice(0, 10)) {
   console.log('No changes since last run.');
   // Not exit(0): officer.mjs may have set a failing exit code
@@ -258,6 +269,8 @@ const out = {
   guild: { name: roster.guild.name, realm: roster.guild.realm.name, faction: roster.guild.faction?.name },
   rankNames: cfg.rankNames || {},
   gearMinLevel: cfg.gearMinLevel,
+  // The raid tier the parses are for (null without Warcraft Logs)
+  raid,
   members,
 };
 

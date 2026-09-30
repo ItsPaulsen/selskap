@@ -50,7 +50,8 @@ function whData(item, st) {
 }
 const REAL_SLOTS = SLOTS.filter(Boolean);
 
-const state = { search: '', classId: '', sort: 'ilvl', open: null };
+// Sorted by parse by default; item level while nobody has parses (see sortMenu)
+const state = { search: '', classId: '', sort: 'parse', open: null };
 let data = null;
 let config = {};
 
@@ -123,6 +124,8 @@ function filtered() {
     name: byName,
     ilvl: (a, b) => (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
     level: (a, b) => b.level - a.level || (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
+    // Best parse average, high to low; no parses last, by item level
+    parse: (a, b) => (hasParses(b) ? b.parses.avg : -1) - (hasParses(a) ? a.parses.avg : -1) || sorters.ilvl(a, b),
     enchants: (a, b) => s(b).missing - s(a).missing || byName(a, b),
   };
   return list.sort(sorters[state.sort]);
@@ -170,10 +173,43 @@ function renderSlot(st, key, hits) {
 
 // Warcraft Logs character page. The host is in config.json (sod. for Living Flame),
 // so switching to WoW Forever is a config change.
-function logsLink(m) {
+function logsUrl(m) {
   if (!config.warcraftlogs || !config.region || !config.realm) return '';
-  const url = `${config.warcraftlogs}/character/${config.region}/${config.realm}/${encodeURIComponent(m.name.toLowerCase())}`;
-  return `<a class="logs-link logs-link--row" href="${url}" target="_blank" rel="noopener" aria-label="Warcraft Logs (opens in a new tab)">Logs${tabler('externalLink', 'logs-link__icon')}</a>`;
+  return `${config.warcraftlogs}/character/${config.region}/${config.realm}/${encodeURIComponent(m.name.toLowerCase())}`;
+}
+
+// ── Parses (Warcraft Logs) ─────────────────────────────────────────────────
+// Best parses for the raid tier in data.raid (see scripts/parses.mjs): m.parses is
+// { avg, best: [per boss in raid order, null if not killed] }. Coloured by Warcraft Logs'
+// brackets, whose colours everyone knows (most are the item quality colours)
+const PARSE_BRACKETS = [[100, 'gold'], [99, 'pink'], [95, 'orange'], [75, 'purple'], [50, 'blue'], [25, 'green'], [0, 'grey']];
+const parseClass = (v) => `parse parse--${PARSE_BRACKETS.find(([min]) => v >= min)[1]}`;
+// Boss portraits, by Warcraft Logs encounter ID (what scripts/parses.mjs stores)
+const BOSS_ICON_URL = (id) => `https://assets.rpglogs.com/img/warcraft/bosses/${id}-icon.jpg`;
+const hasParses = (m) => Boolean(data.raid && m.parses?.avg != null);
+const parseAvg = (m) => m.parses.avg.toFixed(1);
+
+// In the open view, under the gear: the tier and the average, and on desktop one bar per
+// boss with its parse under it. The bars are neutral and the numbers muted, so the
+// average is the one colour here; hovering a bar names its boss. Details opens the sheet
+function renderParses(m) {
+  if (!hasParses(m)) return '';
+  const bars = data.raid.bosses.map((b, i) => {
+    const v = m.parses.best[i];
+    // Unkilled: a low stub and a dash, so the gap shows
+    return `<li class="parses__boss${v == null ? ' is-none' : ''}" data-boss="${esc(b.name)}">
+      <span class="parses__track"><span class="parses__fill" style="height: ${v == null ? 0 : Math.max(v, 2)}%"></span></span>
+      <span class="parses__num">${v ?? '–'}</span>
+    </li>`;
+  }).join('');
+  return `<section class="parses" aria-label="Parses">
+    <div class="parses__sum">
+      <span class="parses__tier">${esc(data.raid.name)}</span>
+      <span class="parses__score"><span class="parses__avg ${parseClass(m.parses.avg)}">${parseAvg(m)}</span><span class="parses__cap">Beste snitt</span></span>
+      <button class="pill-button parses__more" type="button" data-parses="${esc(m.slug)}">Detaljer</button>
+    </div>
+    <ol class="parses__bars" aria-hidden="true">${bars}</ol>
+  </section>`;
 }
 
 // Spinner (design system): a faint track with an arc that grows and shrinks as it turns
@@ -195,7 +231,7 @@ function renderDetail(m, st, figureReady = true) {
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
     <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}</div>
     <div class="doll-col right">${col(PAPERDOLL.right)}</div>
-  </div>${officerNewItems(m)}</div>`;
+  </div>${renderParses(m)}</div>`;
 }
 
 // Spec icon, falling back to the class icon when the spec is unknown
@@ -212,7 +248,9 @@ function renderRow(m) {
   const open = state.open === m.slug;
   // Class is left out: the name color and spec icon already say it (still searchable)
   // The spec icon says the spec (name and talent points on hover); item level below the name
-  const sub = `<span class="sub">${[m.ilvl && `<b>${m.ilvl}</b> ilvl`, ...officerBits(m)].filter(Boolean).join(' · ')}</span>`;
+  // Beside the item level: the best parse average, in its colour
+  const parse = hasParses(m) && `<b class="${parseClass(m.parses.avg)}" title="Beste snitt, ${esc(data.raid.name)}">${parseAvg(m)}</b>`;
+  const sub = `<span class="sub">${[m.ilvl && `<b>${m.ilvl}</b> ilvl`, parse, ...officerBits(m)].filter(Boolean).join(' · ')}</span>`;
   const specTitle = m.spec ? `${m.spec.name.replace(' Combat', '')}: ${m.spec.trees}` : cls.name;
 
   return `<li>
@@ -220,7 +258,6 @@ function renderRow(m) {
       <span class="spec-icon" title="${esc(specTitle)}" style="background-image:url('${ICON_URL(specIcon(m))}')">${levelBadge(m)}</span>
       <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span>${sub}</span>
       <div class="strip-wrap" aria-hidden="true"><div class="strip${hits ? ' is-searching' : ''}">${renderStrip(st, hits)}</div></div>
-      ${logsLink(m)}
       ${tabler('chevron', 'row__chevron')}
     </div>
     ${open ? renderDetail(m, st) : ''}
@@ -640,6 +677,8 @@ function bind() {
   $('#roster').addEventListener('click', (e) => {
     // Gear links in the open view go to Wowhead instead of closing the row
     if (e.target.closest('a')) return;
+    const parses = e.target.closest('[data-parses]');
+    if (parses) return openParseSheet(parses.dataset.parses);
     const row = e.target.closest('.row[data-slug]');
     if (row) toggle(row.dataset.slug);
   });
@@ -677,6 +716,7 @@ async function init() {
   document.addEventListener('visibilitychange', syncFog);
   syncFog();
   bind();
+  parseSheetInit();
   try {
     const [res, cfg] = await Promise.all([
       fetch('data/roster.json', { cache: 'no-store' }),
@@ -726,11 +766,15 @@ function sortMenu() {
   const levels = new Set(data.members.filter(inView).map((m) => m.level));
   const byLevel = levels.size > 1;
   if (!byLevel && state.sort === 'level') state.sort = 'ilvl';
+  // Only once someone has parses (Warcraft Logs set up, and logs to rank)
+  const byParse = data.members.some(hasParses);
+  if (!byParse && state.sort === 'parse') state.sort = 'ilvl';
   menu($('#sort-menu'), {
     label: 'Sorter etter',
     value: state.sort,
     compactIcon: 'sortAscending',
     options: [
+      ...(byParse ? [{ value: 'parse', label: 'Parse' }] : []),
       { value: 'ilvl', label: 'Item level' },
       ...(byLevel ? [{ value: 'level', label: 'Level' }] : []),
       { value: 'enchants', label: 'Mangler enchant' },
@@ -745,7 +789,7 @@ function sortMenu() {
 // Last login and gear progress live in data/officer.enc.json, encrypted by the fetch
 // script with OFFICER_PASSWORD (see scripts/officer.mjs). The password is asked for
 // here and the file is decrypted in the browser; it's remembered for this tab only.
-let officer = null; // { slug: { lastLogin, ilvlExact, ilvl7, ilvl30, upgrades7, upgrades30, newItems, since } }
+let officer = null; // { slug: { lastLogin, ilvlExact, ilvl7, ilvl30, upgrades7, upgrades30, since } }
 let officerDays = { 7: 0 }; // how many days of history the 7-day window really reaches
 let officerSeries = {}; // { 'YYYY-MM-DD': { behind, enchants, stale } }, one per day
 const off = (m) => officer?.[m.slug] || {};
@@ -1005,14 +1049,7 @@ function openOfficerSheet(key) {
   sheetList = list;
   sheet.querySelector('.sheet-list').innerHTML = members.length ? members.map(row).join('')
     : '<li class="sheet-empty"><span class="sheet-empty__emoji" aria-hidden="true">🎉</span><strong>Woho!</strong>Ingenting å se her</li>';
-  const viewport = sheet.querySelector('.sheet__scroll');
-  viewport.scrollTop = 0;
-  lockScroll(sheet);
-  sheet.showModal();
-  // As in the design system: park focus on the scrolling viewport, so no button shows a
-  // stray ring on open and the arrow keys scroll the list
-  viewport.tabIndex = -1;
-  viewport.focus({ preventScroll: true });
+  showSheet(sheet);
 }
 
 // A row with details opens below itself, with the same slide as the roster rows; one
@@ -1078,33 +1115,77 @@ function infoPopover(trigger, pop) {
 
 function officerSheetInit() {
   const sheet = $('#officer-sheet');
-  sheet.querySelector('[data-sheet-close]').innerHTML = tabler('x', 'sheet__close-icon');
   sheet.querySelector('[data-sheet-info]').innerHTML = tabler('info', 'sheet__close-icon');
   infoPopover(sheet.querySelector('[data-sheet-info]'), $('#sheet-info'));
   $('#officer-summary').addEventListener('click', (e) => {
     const opener = e.target.closest('[data-list]');
     if (opener) openOfficerSheet(opener.dataset.list);
   });
+  sheetInit(sheet, (e) => {
+    const row = e.target.closest('.sheet-row--button');
+    if (row) toggleSheetRow(row);
+  });
+}
+
+// ── Sheets (design system) ─────────────────────────────────────────────────
+// What every sheet does: the close button, a click on the backdrop and the scroll area.
+// onClick gets the clicks inside that are the sheet's own
+function sheetInit(sheet, onClick) {
+  sheet.querySelector('[data-sheet-close]').innerHTML = tabler('x', 'sheet__close-icon');
   sheet.addEventListener('click', (e) => {
     if (e.target.closest('[data-sheet-close]')) return sheet.close();
-    const row = e.target.closest('.sheet-row--button');
-    if (row) return toggleSheetRow(row);
     // Backdrop click: the target is the <dialog> itself, outside its box
     if (e.target === sheet) {
       const r = sheet.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) sheet.close();
+      return;
     }
+    onClick?.(e);
   });
   scrollArea(sheet.querySelector('[data-scroll-area]'));
 }
 
-// In the open view: items gained in the last 30 days
-function officerNewItems(m) {
-  // Upgrades first, then the rest of what's new
-  const items = officer && off(m).newItems?.toSorted((a, b) => (b.upgrade ? 1 : 0) - (a.upgrade ? 1 : 0));
-  if (!items?.length) return '';
-  const link = (g) => `<a class="icon q-${g.quality}"${iconStyle(g)} href="${WOWHEAD_URL(g.id)}" target="_blank" rel="noopener" aria-label="${esc(g.name)}${g.upgrade ? ' (oppgradering)' : ''}"></a>`;
-  return `<div class="officer-new"><span class="officer-new__label">Nytt siden ${esc(off(m).since)}</span>${items.map(link).join('')}</div>`;
+function showSheet(sheet) {
+  const viewport = sheet.querySelector('.sheet__scroll');
+  viewport.scrollTop = 0;
+  lockScroll(sheet);
+  sheet.showModal();
+  // As in the design system: park focus on the scrolling viewport, so no button shows a
+  // stray ring on open and the arrow keys scroll the list
+  viewport.tabIndex = -1;
+  viewport.focus({ preventScroll: true });
+}
+
+// A character's parses, one boss per row in raid order, with the link to Warcraft Logs
+// at the bottom for everything else
+function openParseSheet(slug) {
+  const m = data.members.find((x) => x.slug === slug);
+  if (!m || !hasParses(m)) return;
+  const sheet = $('#parse-sheet');
+  sheet.querySelector('.sheet__title').innerHTML = `<span style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span>`;
+  const rows = data.raid.bosses.map((b, i) => {
+    const v = m.parses.best[i];
+    return `<li class="sheet-row${v == null ? ' is-none' : ''}">
+      <span class="sheet-row__boss"><span class="boss-icon" style="background-image:url('${BOSS_ICON_URL(b.id)}')"></span><span class="sheet-row__name">${esc(b.name)}</span></span>
+      <span class="sheet-row__value${v == null ? '' : ` ${parseClass(v)}`}">${v ?? '–'}</span>
+    </li>`;
+  }).join('');
+  sheet.querySelector('.parse-sheet').innerHTML = `<div class="parse-sheet__sum">
+      <span class="parses__tier">${esc(data.raid.name)}</span>
+      <span class="parses__avg ${parseClass(m.parses.avg)}">${parseAvg(m)}</span>
+      <span class="parses__cap">Beste snitt</span>
+    </div>
+    <ul class="sheet-list">${rows}</ul>`;
+  const logs = sheet.querySelector('[data-parse-logs]');
+  logs.href = logsUrl(m);
+  logs.hidden = !logs.href;
+  showSheet(sheet);
+}
+
+function parseSheetInit() {
+  const sheet = $('#parse-sheet');
+  sheet.querySelector('[data-parse-logs]').innerHTML = `Warcraft Logs${tabler('externalLink', 'pill-button__icon')}`;
+  sheetInit(sheet);
 }
 
 function officerInit(login) {

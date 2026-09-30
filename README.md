@@ -4,6 +4,7 @@ Roster and gear overview for a WoW guild, using the Battle.net API.
 
 - `config.json`: which guild to track (region, realm, guild, namespace, rank names)
 - `scripts/fetch.mjs`: fetches roster + gear, writes `data/roster.json`
+- `scripts/parses.mjs`: best parses from Warcraft Logs, for the same file
 - `.github/workflows/fetch.yml`: runs the script every hour and commits new data
 - `index.html`, `styles.css`, `app.js`: the dashboard (static, no build step)
 
@@ -11,6 +12,18 @@ Roster and gear overview for a WoW guild, using the Battle.net API.
 
 When Forever gets API support, update `config.json`:
 `namespace`, `realm` and `guild`. Nothing else should need to change.
+
+## Parses (Warcraft Logs)
+
+Best parses come from the Warcraft Logs API. Create a client at
+https://www.warcraftlogs.com/api/clients (any name, redirect URL can be
+https://localhost) and add its ID and secret as the GitHub secrets
+`WCL_CLIENT_ID` and `WCL_CLIENT_SECRET`. The next hourly run fills them in.
+Without them the site works as before, just without parses.
+
+The raid tier is `raidZone` in `config.json`, by name as Warcraft Logs spells
+it (`"Scarlet Enclave"`; a zone ID works too). Without it, Warcraft Logs'
+current raid is used.
 
 ## Changing the officer password
 
