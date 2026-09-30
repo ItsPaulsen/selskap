@@ -21,16 +21,20 @@ export function needsEnchant(item) {
   return !item.enchant;
 }
 
-// The raid team: max level, with gear (Blizzard has none for long-gone characters)
+// The raid team: from gearMinLevel up, with gear (Blizzard has none for long-gone characters)
 export const isRaider = (m, gearMinLevel) => m.level >= (gearMinLevel || 60) && Boolean(m.gear) && m.rank <= RAIDER_MAX_RANK;
+// Gear only counts at max level: a levelling character is always "behind" and nobody
+// enchants levelling gear, so those tiles skip them (config.maxLevel)
+export const atMaxLevel = (m, config) => m.level >= (config.maxLevel || 60);
 export const isStale = (o, now) => Boolean(o.lastLogin) && o.lastLogin < now - STALE_DAYS * DAY;
 
 // "Well below" the team, in item levels (config.json, so it can be tuned without code)
 export const behindBy = (config) => config.behindIlvl ?? 3;
 
-// Median exact item level of the active raiders: a few very geared players don't pull
-// it up the way they would an average
-export function teamMedian(raiders, statOf, now) {
+// Median exact item level of the active max-level raiders: a few very geared players don't
+// pull it up the way they would an average
+export function teamMedian(members, statOf, config, now = Date.now()) {
+  const raiders = members.filter((m) => isRaider(m, config.gearMinLevel) && atMaxLevel(m, config));
   const v = raiders.map(statOf).filter((o) => !isStale(o, now) && o.ilvlExact != null).map((o) => o.ilvlExact).sort((a, b) => a - b);
   if (!v.length) return null;
   const mid = Math.floor(v.length / 2);
@@ -48,16 +52,17 @@ export const OFFICER_RULES = {
   // Not progressing and behind the team (upgrades = slots that got a new item with a
   // higher item level): bad luck is fine when you're already geared, not when you're
   // far behind. The inactive are listed on their own.
-  behind: (m, o, { config, now, median }) => median != null && o.upgrades7 === 0 && !isStale(o, now)
+  behind: (m, o, { config, now, median }) => median != null && atMaxLevel(m, config) && o.upgrades7 === 0 && !isStale(o, now)
     && o.ilvlExact != null && o.ilvlExact <= median - behindBy(config),
-  enchants: (m, o, { now }) => !isStale(o, now) && missingEnchants(m).length > 0,
+  enchants: (m, o, { config, now }) => atMaxLevel(m, config) && !isStale(o, now) && missingEnchants(m).length > 0,
+  // Everyone, levelling or not
   stale: (m, o, { now }) => isStale(o, now),
 };
 
 // The raiders behind each tile, unsorted: { behind: [...], enchants: [...], ... }
 export function officerLists(members, statOf, config, now = Date.now()) {
   const raiders = members.filter((m) => isRaider(m, config.gearMinLevel));
-  const ctx = { config, now, median: teamMedian(raiders, statOf, now) };
+  const ctx = { config, now, median: teamMedian(members, statOf, config, now) };
   return Object.fromEntries(Object.entries(OFFICER_RULES).map(([key, rule]) => [key, raiders.filter((m) => rule(m, statOf(m), ctx))]));
 }
 

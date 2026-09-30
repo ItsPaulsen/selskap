@@ -842,8 +842,10 @@ const exact = (n) => n.toFixed(2);
 
 // The tile thresholds (config.json) and the team's median, for the lists and their rules
 const rulesConfig = () => ({ ...config, gearMinLevel: data.gearMinLevel });
-const median = () => teamMedian(data.members.filter(inView), off, Date.now());
+const median = () => teamMedian(data.members, off, rulesConfig());
 const gap = (m, med) => off(m).ilvlExact - med;
+// Who the gear tiles leave out (officer-rules.mjs)
+const notCounted = () => `Inaktive spillere og karakterer under level ${config.maxLevel || 60} er ikke med.`;
 // While history is younger than the window, say how much there is
 const days = (n) => `${n} ${n === 1 ? 'dag' : 'dager'}`;
 const young = (n) => (officerDays[n] < n ? ` Bygger på ${days(officerDays[n])} med historikk så langt.` : '');
@@ -860,14 +862,14 @@ const OFFICER_LISTS = {
   // not when you're far behind (the inactive are listed on their own)
   behind: {
     title: 'Henger etter',
-    desc: (med) => `Ingen oppgraderinger de siste 7 dagene og minst ${behindBy(config)} item level under medianen${med != null ? ` (${exact(med)})` : ''}. Inaktive spillere er ikke med.${young(7)}`,
+    desc: (med) => `Ingen oppgraderinger de siste 7 dagene og minst ${behindBy(config)} item level under medianen${med != null ? ` (${exact(med)})` : ''}. ${notCounted()}${young(7)}`,
     // Furthest behind first
     sort: (a, b, med) => gap(a, med) - gap(b, med) || byName(a, b),
     value: (m, med) => exact(gap(m, med)).replace('-', '−'),
   },
   enchants: {
     title: 'Mangler enchant',
-    desc: () => 'Slots som kan enchantes, men ikke er det. Inaktive spillere er ikke med.',
+    desc: () => `Slots som kan enchantes, men ikke er det. ${notCounted()}`,
     sort: (a, b) => b._stats.missing - a._stats.missing || byName(a, b),
     value: (m) => m._stats.missing,
     // Opens to the items that lack one
