@@ -173,8 +173,8 @@ button, input, select { font: inherit; color: inherit; }
   border: 1px solid var(--line);
   border-radius: 32px;
   box-shadow: var(--shadow-card);
-  /* Tight bottom: the last row's own padding already gives it room */
-  padding: 24px 24px 8px;
+  /* No bottom padding: the last row reaches the edge, so its hover surface does too */
+  padding: 24px 24px 0;
   margin: 32px 0 24px;
 }
 
@@ -351,6 +351,8 @@ button, input, select { font: inherit; color: inherit; }
   contain-intrinsic-size: auto 72px;
 }
 .roster > li:last-child { border-bottom: 0; }
+/* The last row's surface follows the card's rounded corners (its radius less the 1px border) */
+.roster > li:last-child { border-radius: 0 0 31px 31px; }
 /* A lighter surface, edge to edge in the card: on hover, and held by the open character
    (row and gear together) so it's clear which one is open */
 .roster > li { transition: background 150ms var(--ease); }
@@ -570,8 +572,8 @@ button, input, select { font: inherit; color: inherit; }
 
 .empty { padding: 48px 0; color: var(--muted); max-width: 52ch; }
 /* In the list, the row rule (padding 0 24px) would otherwise win and put it on the divider.
-   Bottom 16 + the card's 8 = the same 24 as above. */
-.roster > li.empty { padding-top: 24px; padding-bottom: 16px; }
+   24 below, as above. */
+.roster > li.empty { padding-top: 24px; padding-bottom: 24px; }
 .empty strong { color: var(--bone); display: block; font-size: 18px; line-height: 24px; font-weight: 500; margin-bottom: 4px; }
 
 /* Class chips: a full-width row under the search that scrolls sideways.
@@ -950,7 +952,8 @@ button, input, select { font: inherit; color: inherit; }
   .menu__compact { display: block; }
   .sk-menu { width: 40px; }
   /* 16px padding, so a 24px radius keeps the corners concentric with the content */
-  .card { padding: 16px 16px 8px; margin: 32px 0 16px; border-radius: 24px; }
+  .card { padding: 16px 16px 0; margin: 32px 0 16px; border-radius: 24px; }
+  .roster > li:last-child { border-radius: 0 0 23px 23px; }
   /* Two per row on phones; an odd last tile takes the whole row */
   /* 32 down from the heading, as on desktop; 16 between the boxes */
   .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 8px; margin: 32px 0 16px; }
