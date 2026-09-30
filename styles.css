@@ -1025,6 +1025,45 @@ button, input, select { font: inherit; color: inherit; }
 .sheet-empty strong { display: block; margin-bottom: 4px; color: var(--bone); font-size: 18px; line-height: 24px; font-weight: 500; }
 .sheet-row__value { font-size: 14px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+/* Bottom sheet (touch screens: the item tooltip): the same sheet, anchored to the bottom
+   edge, as tall as its content and at most up to 48px from the top (dvh: the visible
+   height, which a phone's browser bars change), sliding up */
+.sheet--bottom {
+  inset: auto 0 0 0;
+  width: 100%;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  border-left: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 16px 16px 0 0;
+  transform: translateY(100%);
+}
+.sheet--bottom[open] { transform: translateY(0); }
+@starting-style { .sheet--bottom[open] { transform: translateY(100%); } }
+/* 16 above and below: the item's 36px icon already makes the header taller than a title */
+.sheet--bottom .sheet__header { padding-block: 16px; }
+.sheet--bottom .sheet__inner { max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
+/* Title: the item's icon and its name in quality colour */
+.item-sheet__title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.item-sheet__title .icon { flex: none; width: 36px; height: 36px; border: 1px solid; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
+/* Wowhead's tooltip, in the site's type and Wowhead's colours (q = their yellow) */
+.item-tip { padding: 4px 12px 8px; font-size: 14px; line-height: 20px; }
+.item-tip table { width: 100%; border-collapse: collapse; }
+.item-tip td, .item-tip th { padding: 0; vertical-align: top; }
+.item-tip th { font-weight: 400; text-align: right; }
+.item-tip .q { color: #ffd100; }
+.item-tip .q0 { color: var(--q-poor); }
+.item-tip .q1 { color: var(--q-common); }
+.item-tip .q2 { color: var(--q-uncommon); }
+.item-tip .q3 { color: var(--q-rare); }
+.item-tip .q4 { color: var(--q-epic); }
+.item-tip .q5 { color: var(--q-legendary); }
+/* Set pieces worn: Wowhead marks them q13, its pale yellow */
+.item-tip .q13 { color: #ffff98; }
+.item-tip .indent { padding-left: 12px; }
+.item-tip__loading { display: flex; justify-content: center; padding: 24px 0; color: var(--muted); }
+.item-tip__error { margin: 0; color: var(--muted); }
+
 /* Sheet footer: one action under the list (the parse sheet's Warcraft Logs link), full
    width and with no line above it */
 .sheet__footer { padding: 16px 24px; }

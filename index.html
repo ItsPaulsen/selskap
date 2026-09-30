@@ -143,6 +143,25 @@
     </div>
   </dialog>
 
+  <!-- An item's tooltip on touch screens, which have no hover (see openItemSheet) -->
+  <dialog class="sheet sheet--bottom" id="item-sheet" aria-labelledby="item-sheet-title">
+    <div class="sheet__inner">
+      <header class="sheet__header">
+        <h2 class="sheet__title item-sheet__title" id="item-sheet-title"></h2>
+        <div class="sheet__actions">
+          <button class="sheet__close" type="button" aria-label="Lukk" data-sheet-close></button>
+        </div>
+      </header>
+      <div class="sheet__body scroll-area" data-scroll-area>
+        <div class="scroll-area__viewport sheet__scroll"><div class="item-tip"></div></div>
+        <div class="scroll-area__bar" aria-hidden="true"><div class="scroll-area__thumb"></div></div>
+      </div>
+      <footer class="sheet__footer">
+        <a class="pill-button" data-item-wowhead target="_blank" rel="noopener" aria-label="Wowhead (åpnes i ny fane)"></a>
+      </footer>
+    </div>
+  </dialog>
+
   <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false, hide: { sellprice: true, droppedby: true, dropchance: true } };</script>
   <script src="https://wow.zamimg.com/js/tooltips.js"></script>
   <!-- A module: it imports the officer tile rules it shares with the fetch -->

@@ -40,13 +40,13 @@ const SLOTS = [
 const ICON_URL = (icon) => `https://wow.zamimg.com/images/wow/icons/large/${icon}.jpg`;
 const iconStyle = (item) => (item.icon ? ` style="background-image:url('${ICON_URL(esc(item.icon))}')"` : '');
 const WOWHEAD_URL = (id) => `https://www.wowhead.com/classic/item=${id}`;
-// Tells Wowhead's tooltip the item's enchant and, for set items, which pieces
-// the character wears so the tooltip shows e.g. (5/8) and the active bonuses
+// What Wowhead's tooltip needs besides the item: its enchant and, for a set piece, the
+// pieces worn (the gear links' data-wowhead, and the item sheet's query on touch screens)
+const itemParams = (item, st) => [item.enchantId && `ench=${item.enchantId}`, item.set && `pcs=${st.pieces}`].filter(Boolean).join('&');
+// Tells Wowhead's tooltip script those, so the tooltip shows e.g. (5/8) and the active bonuses
 function whData(item, st) {
-  const params = [];
-  if (item.enchantId) params.push(`ench=${item.enchantId}`);
-  if (item.set) params.push(`pcs=${st.pieces}`);
-  return params.length ? ` data-wowhead="${params.join('&amp;')}"` : '';
+  const params = itemParams(item, st);
+  return params ? ` data-wowhead="${esc(params)}"` : '';
 }
 const REAL_SLOTS = SLOTS.filter(Boolean);
 
@@ -471,6 +471,9 @@ async function toggle(slug) {
   animating = true;
   const prev = state.open;
   state.open = prev === slug ? null : slug;
+  // Touch screens show an item's tooltip in a sheet: fetch this character's now, so a tap
+  // finds it ready
+  if (state.open && touchOnly.matches) prefetchTooltips(data.members.find((m) => m.slug === state.open));
   // No re-render, so the clicked row keeps focus on its own (a focus() here scrolled/jumped)
   await Promise.all([collapse(prev), state.open && expand(state.open)]);
   animating = false;
@@ -701,10 +704,17 @@ function bind() {
   search.addEventListener('keydown', (e) => { if (e.key === 'Enter') search.blur(); });
   $('[data-search-clear]').addEventListener('click', () => { search.value = ''; setSearch(''); search.focus(); });
   $('#roster').addEventListener('click', (e) => {
-    // Gear links in the open view go to Wowhead instead of closing the row
-    if (e.target.closest('a')) return;
     const parses = e.target.closest('[data-parses]');
     if (parses) return openParseSheet(parses.dataset.parses);
+    // Touch screens have no hover for the tooltip: a tap on an item (icon or name) shows it
+    // in a sheet instead of going straight to Wowhead
+    const slot = touchOnly.matches && e.target.closest('.detail .slot:not(.is-empty)');
+    if (slot) {
+      e.preventDefault();
+      return openItemSheet(slot.querySelector('a.icon'));
+    }
+    // Gear links in the open view go to Wowhead instead of closing the row
+    if (e.target.closest('a')) return;
     const row = e.target.closest('.row[data-slug]');
     if (row) toggle(row.dataset.slug);
   });
@@ -743,6 +753,7 @@ async function init() {
   syncFog();
   bind();
   parseSheetInit();
+  itemSheetInit();
   try {
     const [res, cfg] = await Promise.all([
       fetch('data/roster.json', { cache: 'no-store' }),
@@ -1207,6 +1218,117 @@ function openParseSheet(slug) {
   logs.href = logsUrl(m);
   logs.hidden = !logs.href;
   showSheet(sheet);
+}
+
+// ── Item sheet (touch screens) ─────────────────────────────────────────────
+// Wowhead's tooltip script shows tooltips on hover and sends a tap straight to Wowhead, so
+// touch screens get the same tooltip in a bottom sheet: fetched from Wowhead's tooltip
+// service (what the script uses), cleaned the same way, with the link at the bottom
+const touchOnly = matchMedia('(hover: none)');
+const tooltipCache = new Map();
+
+async function itemTooltip(id, params) {
+  const url = `https://nether.wowhead.com/classic/tooltip/item/${id}?dataEnv=4&locale=0${params ? `&${params}` : ''}`;
+  if (!tooltipCache.has(url)) {
+    tooltipCache.set(url, fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status)))));
+  }
+  try {
+    return await tooltipCache.get(url);
+  } catch (err) {
+    tooltipCache.delete(url);
+    throw err;
+  }
+}
+
+// The tooltip's body, as on desktop: no name (the sheet's title has it), durability,
+// level requirement or sell price, and no links inside (they'd go nowhere here).
+// worn: the character's item IDs, for the set (Wowhead's service leaves that to the page)
+function tooltipBody(html, worn) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = TOOLTIP_JUNK.reduce((h, re) => h.replace(re, ''), html.replace(/<!--nstart-->[\s\S]*?<!--nend-->/, ''));
+  const root = tpl.content;
+  root.querySelectorAll('.whtt-sellprice').forEach((el) => el.remove());
+  root.querySelectorAll('a').forEach((a) => {
+    const span = document.createElement('span');
+    span.className = a.className;
+    span.append(...a.childNodes);
+    a.replaceWith(span);
+  });
+  markSet(root, worn);
+  // With the name gone the first cell may start with line breaks
+  const cell = root.querySelector('td');
+  while (cell?.firstChild && (cell.firstChild.nodeName === 'BR' || cell.firstChild.nodeType === Node.COMMENT_NODE || (cell.firstChild.nodeType === Node.TEXT_NODE && !cell.firstChild.textContent.trim()))) {
+    cell.firstChild.remove();
+  }
+  const out = document.createElement('div');
+  out.append(root);
+  return out.innerHTML;
+}
+
+// The set, as Wowhead's script marks it on desktop: the pieces worn in their yellow, the
+// count, and the bonuses reached in green. Pieces are tagged <!--si{id}--> in the list
+function markSet(root, worn) {
+  const pieces = [...root.querySelectorAll('.indent > span')];
+  if (!pieces.length) return;
+  const idOf = (el) => [...el.childNodes].find((n) => n.nodeType === Node.COMMENT_NODE && /^si\d+$/.test(n.data))?.data.slice(2);
+  let count = 0;
+  for (const el of pieces) {
+    if (!worn.has(idOf(el))) continue;
+    el.classList.add('q13');
+    count++;
+  }
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const bonus = n.data.match(/^\((\d+)\) Set/);
+    if (bonus && Number(bonus[1]) <= count) n.parentElement.classList.add('q2');
+    if (/^\s*\(0\/(\d+)\)/.test(n.data)) n.data = n.data.replace(/\(0\//, `(${count}/`);
+  }
+}
+
+function prefetchTooltips(m) {
+  for (const item of m?.gear || []) itemTooltip(item.id, itemParams(item, m._stats)).catch(() => {});
+}
+
+async function openItemSheet(link) {
+  const sheet = $('#item-sheet');
+  const id = new URL(link.href).pathname.match(/item=(\d+)/)?.[1];
+  const params = link.dataset.wowhead || '';
+  const quality = [...link.classList].find((c) => c.startsWith('q-'))?.slice(2) || 'COMMON';
+  const m = data.members.find((x) => x.slug === link.closest('li')?.querySelector('.row')?.dataset.slug);
+  const worn = new Set((m?.gear || []).map((g) => String(g.id)));
+  const pending = itemTooltip(id, params);
+  // Wait a moment for the tooltip, so the sheet slides up at its full height instead of
+  // growing mid-slide; slower than that, it opens with a spinner and fills in after
+  const ready = await Promise.race([
+    pending.then((t) => ({ t }), () => ({ failed: true })),
+    new Promise((r) => setTimeout(() => r(null), 400)),
+  ]);
+  const tip = sheet.querySelector('.item-tip');
+  const fill = (res) => {
+    tip.innerHTML = res.failed
+      ? '<p class="item-tip__error">Fikk ikke hentet detaljene. Se dem på Wowhead.</p>'
+      : tooltipBody(res.t.tooltip, worn);
+  };
+  sheet.querySelector('.sheet__title').innerHTML = `<span class="icon q-${quality}" style="${esc(link.getAttribute('style') || '')}"></span><span class="t-${quality}">${esc(link.getAttribute('aria-label'))}</span>`;
+  sheet.querySelector('[data-item-wowhead]').href = link.href;
+  if (ready) fill(ready);
+  else tip.innerHTML = `<div class="item-tip__loading">${SPINNER}</div>`;
+  showSheet(sheet);
+  if (ready) return;
+  const res = await pending.then((t) => ({ t }), () => ({ failed: true }));
+  // Still this item (not closed, or another opened meanwhile)
+  if (sheet.open && sheet.querySelector('[data-item-wowhead]').href === link.href) fill(res);
+}
+
+function itemSheetInit() {
+  const sheet = $('#item-sheet');
+  const wowhead = sheet.querySelector('[data-item-wowhead]');
+  wowhead.innerHTML = `Wowhead${tabler('externalLink', 'pill-button__icon')}`;
+  // As with the Warcraft Logs link: back from the new tab, focus stays off the button
+  wowhead.addEventListener('click', () => {
+    setTimeout(() => sheet.querySelector('.sheet__scroll').focus({ preventScroll: true }));
+  });
+  sheetInit(sheet);
 }
 
 function parseSheetInit() {
