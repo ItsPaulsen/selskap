@@ -170,14 +170,22 @@ function logsLink(m) {
   return `<a class="logs-link logs-link--row" href="${url}" target="_blank" rel="noopener" aria-label="Warcraft Logs (opens in a new tab)">Logs${tabler('externalLink', 'logs-link__icon')}</a>`;
 }
 
-function renderDetail(m, st) {
+// Spinner (design system): a faint track with an arc that grows and shrinks as it turns
+const SPINNER = `<svg class="spinner" viewBox="0 0 50 50" aria-hidden="true">
+  <circle class="spinner__track" cx="25" cy="25" r="20" fill="none" stroke-width="5"/>
+  <circle class="spinner__arc" cx="25" cy="25" r="20" fill="none" stroke-width="5"/>
+</svg>`;
+
+// figureReady: false while the character picture is still loading, which puts a spinner
+// in its place until it's there
+function renderDetail(m, st, figureReady = true) {
   const col = (keys) => keys.map((k) => renderSlot(st, k)).join('');
-  const figure = m.render
+  const figure = (figureReady ? '' : SPINNER) + (m.render
     ? `<div class="render" style="background-image:url('${esc(m.render)}')"></div>`
-    : m.avatar ? `<img class="avatar" src="${esc(m.avatar)}" alt="" loading="lazy">` : '';
+    : m.avatar ? `<img class="avatar" src="${esc(m.avatar)}" alt="">` : '');
   return `<div class="detail"><div class="doll">
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
-    <div class="doll-figure">${figure}</div>
+    <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}</div>
     <div class="doll-col right">${col(PAPERDOLL.right)}</div>
   </div>${officerNewItems(m)}</div>`;
 }
@@ -211,9 +219,7 @@ function renderRow(m) {
 function render() {
   updateItemWords();
   const list = filtered();
-  // The first render replaces the skeleton rows
-  $('#roster').removeAttribute('aria-busy');
-  $('#roster-status')?.remove();
+  doneLoading();
   // The red missing-enchant marks under the gear only show when sorting by them
   $('#roster').classList.toggle('show-enchants', state.sort === 'enchants');
   $('#roster').innerHTML = list.length
@@ -223,7 +229,16 @@ function render() {
       : '<li class="empty"><strong>Ingen treff 😕</strong></li>';
 }
 
+// The loading skeletons go on the first render, or when there's nothing to render
+function doneLoading() {
+  $('#guild-meta .sk-meta')?.remove();
+  $('.roster-card').classList.remove('is-loading');
+  $('#roster').removeAttribute('aria-busy');
+  $('#roster-status')?.remove();
+}
+
 function renderEmpty() {
+  doneLoading();
   $('#roster').innerHTML = `<li class="empty">
     <strong>No roster data yet.</strong>
     Run the “Fetch roster” workflow in the repo’s Actions tab. The page fills in once it has finished.
@@ -318,6 +333,8 @@ function scrollArea(area) {
 // Accordion slide, same timing as the design system's --motion-default
 const MOTION = { duration: 150, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' };
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// Tailwind's sm, as in the CSS: below it the gear view has no character picture
+const phoneLayout = matchMedia('(max-width: 639px)');
 const rowFor = (slug) => $(`.row[data-slug="${CSS.escape(slug)}"]`);
 
 async function collapse(slug) {
@@ -329,19 +346,39 @@ async function collapse(slug) {
   detail?.remove();
 }
 
+// Character pictures, loaded and decoded ahead of time: on hover or focus of a row, so it's
+// usually ready by the click. Phones don't show the picture, so they never load it
+const pictures = new Map(); // src -> promise, settled once decoded (or failed)
+const decoded = new Set();
+const pictureOf = (m) => !phoneLayout.matches && (m.render || m.avatar);
+function loadPicture(src) {
+  if (!pictures.has(src)) {
+    const img = new Image();
+    img.src = src;
+    pictures.set(src, img.decode().catch(() => {}).then(() => decoded.add(src)));
+  }
+  return pictures.get(src);
+}
+function preloadPicture(row) {
+  const m = row && data?.members.find((x) => x.slug === row.dataset.slug);
+  const src = m && pictureOf(m);
+  if (src) loadPicture(src);
+}
+
 async function expand(slug) {
   const row = rowFor(slug);
   const m = data.members.find((x) => x.slug === slug);
   if (!row || !m) return;
-  // Decode the full-body render first so it doesn't stutter mid-slide (give up after 400ms)
-  if (m.render) {
-    const img = new Image();
-    img.src = m.render;
-    await Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 400))]);
-  }
+  // Never wait for the picture: the row opens at once, with the picture if it's decoded,
+  // otherwise a spinner in its place until it is (decoding it first keeps it from
+  // popping in half-drawn mid-slide)
+  const src = pictureOf(m);
+  const ready = !src || decoded.has(src);
   row.setAttribute('aria-expanded', 'true');
-  row.insertAdjacentHTML('afterend', renderDetail(m, m._stats));
-  await slide(row.nextElementSibling, 'open');
+  row.insertAdjacentHTML('afterend', renderDetail(m, m._stats, ready));
+  const detail = row.nextElementSibling;
+  if (!ready) loadPicture(src).then(() => detail.querySelector('.doll-figure')?.classList.remove('is-loading'));
+  await slide(detail, 'open');
 }
 
 // Opening/closing only touches the two affected rows, never the whole list,
@@ -565,7 +602,7 @@ function dragScroll(el) {
 function bind() {
   const search = $('#search');
   // Short placeholder on phones (the aria-label keeps the full text); same 640px breakpoint as the CSS
-  const phone = matchMedia('(max-width: 639px)');
+  const phone = phoneLayout;
   // The full text is the aria-label (index.html may already have shortened the placeholder)
   const fullPlaceholder = search.getAttribute('aria-label');
   const setPlaceholder = () => { search.placeholder = phone.matches ? 'Søk' : fullPlaceholder; };
@@ -589,6 +626,9 @@ function bind() {
     const row = e.target.closest('.row[data-slug]');
     if (row) toggle(row.dataset.slug);
   });
+  // Start on a row's picture as soon as it's pointed at or focused
+  $('#roster').addEventListener('pointerover', (e) => preloadPicture(e.target.closest('.row[data-slug]')));
+  $('#roster').addEventListener('focusin', (e) => preloadPicture(e.target.closest('.row[data-slug]')));
   $('#roster').addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const row = e.target.closest('.row[data-slug]');
@@ -629,6 +669,8 @@ async function init() {
     data = await res.json();
     config = cfg;
   } catch {
+    doneLoading();
+    $('.controls').hidden = true;
     $('#roster').innerHTML = '<li class="empty"><strong>Could not load roster data.</strong>Check that data/roster.json exists in the repo.</li>';
     return;
   }

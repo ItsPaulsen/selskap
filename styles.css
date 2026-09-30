@@ -141,7 +141,13 @@ button, input, select { font: inherit; color: inherit; }
 .sk-sub { width: 56px; height: 10px; margin: 3px 0; border-radius: 999px; }
 .strip .icon.skeleton { border-color: transparent; background: var(--field); }
 /* Controls: the sort trigger (a 40px icon button on phones) and the class chips */
+/* The search field too: it can't be used before the roster is there, so it waits hidden
+   behind a skeleton of the same size */
+.sk-search { flex: 1 1 180px; min-width: 0; height: 40px; border-radius: 999px; }
+.roster-card.is-loading .search, .roster-card:not(.is-loading) .sk-search { display: none; }
 .sk-menu { width: 173px; height: 40px; border-radius: 999px; }
+/* "Oppdatert 29. sep. kl. 12:31" under the title (its line height is already reserved) */
+.sk-meta { width: 168px; height: 10px; margin: 4px auto; border-radius: 999px; }
 .sk-chip { flex: none; width: 58px; height: 32px; border-radius: 999px; }
 /* Officer tiles: shown while a remembered login loads */
 .is-unlocked .stats[hidden] { display: grid; }
@@ -519,6 +525,25 @@ button, input, select { font: inherit; color: inherit; }
 }
 .doll-col { position: relative; z-index: 1; }
 .avatar { width: 84px; height: 84px; border-radius: 50%; opacity: 0.9; }
+/* Picture still loading: a spinner in its place, and the picture fades in once it's there */
+.render, .avatar { transition: opacity 150ms var(--ease); }
+.doll-figure.is-loading .render, .doll-figure.is-loading .avatar { opacity: 0; }
+.doll-figure .spinner { position: absolute; color: var(--muted); }
+.doll-figure:not(.is-loading) .spinner { display: none; }
+
+/* Spinner (design system): the svg turns while the arc's dash grows and shrinks, so the
+   fill travels round the track one way. It shows ongoing state, so reduced motion only
+   slows it down */
+.spinner { width: 32px; height: 32px; animation: spinner-rotate 2s linear infinite; }
+.spinner__track { stroke: color-mix(in oklab, currentcolor 18%, transparent); }
+.spinner__arc { stroke: currentcolor; stroke-dasharray: 1px, 200px; transform-origin: center; animation: spinner-dash 2s ease-in-out infinite; }
+@keyframes spinner-rotate { to { transform: rotate(360deg); } }
+@keyframes spinner-dash {
+  0% { stroke-dasharray: 1px, 200px; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 100px, 200px; stroke-dashoffset: -15px; }
+  100% { stroke-dasharray: 1px, 200px; stroke-dashoffset: -120px; }
+}
+@media (prefers-reduced-motion: reduce) { .spinner, .spinner__arc { animation-duration: 6s; } }
 
 .empty { padding: 48px 0; color: var(--muted); max-width: 52ch; }
 /* In the list, the row rule (padding 0 24px) would otherwise win and put it on the divider.
@@ -895,6 +920,7 @@ button, input, select { font: inherit; color: inherit; }
   .top h1 { font-size: 38px; }
   .controls input { font-size: 16px; }
   .meta { font-size: 12px; line-height: 16px; min-height: 16px; }
+  .sk-meta { width: 144px; margin: 3px auto; }
   /* The sort menu shrinks to a 40px icon button next to the search */
   .menu__trigger:has(.menu__compact) { width: 40px; min-width: 0 !important; padding: 0; justify-content: center; }
   .menu__trigger:has(.menu__compact) > :not(.menu__compact) { display: none; }
