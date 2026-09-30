@@ -353,12 +353,13 @@ button, input, select { font: inherit; color: inherit; }
 .roster > li:last-child { border-bottom: 0; }
 /* The last row's surface follows the card's rounded corners (its radius less the 1px border) */
 .roster > li:last-child { border-radius: 0 0 31px 31px; }
-/* A lighter surface, edge to edge in the card: on hover, and held by the open character
-   (row and gear together) so it's clear which one is open */
+/* A lighter surface, edge to edge in the card, on hover: it says "click me". Opening,
+   it covers the whole section and fades out alongside the slide (the open gear view is
+   plain) and stays off while open */
 .roster > li { transition: background 150ms var(--ease); }
-.roster > li:has(> .row[aria-expanded="true"]) { background: var(--panel); --row-surface: var(--panel); }
+.roster > li.is-opening { background: var(--panel); --row-surface: var(--panel); transition: none; }
 @media (hover: hover) and (pointer: fine) {
-  .roster > li:not(.skeleton-row):has(> .row:hover) { background: var(--panel); --row-surface: var(--panel); }
+  .roster > li:not(.skeleton-row):has(> .row[aria-expanded="false"]:hover) { background: var(--panel); --row-surface: var(--panel); }
 }
 
 .row {

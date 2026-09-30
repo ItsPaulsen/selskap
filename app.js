@@ -388,6 +388,12 @@ async function expand(slug) {
   row.insertAdjacentHTML('afterend', renderDetail(m, m._stats, ready));
   const detail = row.nextElementSibling;
   if (!ready) loadPicture(src).then(() => detail.querySelector('.doll-figure')?.classList.remove('is-loading'));
+  // The hover surface covers the whole section as it opens and fades out alongside the
+  // slide: set it without a transition, commit that style, then let it go
+  const li = row.parentElement;
+  li.classList.add('is-opening');
+  getComputedStyle(li).backgroundColor;
+  li.classList.remove('is-opening');
   await slide(detail, 'open');
 }
 
