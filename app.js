@@ -106,12 +106,14 @@ const updateItemWords = () => {
 
 // Matching items for one character, going by the item words found in their own gear
 // (so "rogue duskwraith" highlights by "duskwraith": no item has "rogue"): items with all
-// of them (e.g. "dragonstalker helm"), or, if no single item has them all, any of them
+// of them (e.g. "dragonstalker helm"), or, if no single item has them all, any of them.
+// None of their items match (found by name, say): nothing to light up, so nothing dims
 function itemHits(m) {
   if (!itemWords.length) return null;
   const names = (m.gear || []).map((g) => [g, g.name.toLowerCase()]);
   const words = itemWords.filter((w) => names.some(([, n]) => n.includes(w)));
-  const all = names.filter(([, n]) => words.length && words.every((w) => n.includes(w)));
+  if (!words.length) return null;
+  const all = names.filter(([, n]) => words.every((w) => n.includes(w)));
   const hits = all.length ? all : names.filter(([, n]) => words.some((w) => n.includes(w)));
   return new Set(hits.map(([g]) => g));
 }
