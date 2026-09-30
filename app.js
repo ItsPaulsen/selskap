@@ -50,8 +50,8 @@ function whData(item, st) {
 }
 const REAL_SLOTS = SLOTS.filter(Boolean);
 
-// Sorted by parse by default; item level while nobody has parses (see sortMenu)
-const state = { search: '', classId: '', sort: 'parse', open: null };
+// sort: set by sortMenu to the default for where the guild is (level, item level, parse)
+const state = { search: '', classId: '', sort: null, open: null };
 let data = null;
 let config = {};
 
@@ -242,12 +242,19 @@ function renderDetail(m, st, figureReady = true) {
 // Spec icon, falling back to the class icon when the spec is unknown
 const specIcon = (m) => SPEC_ICONS[m.classId]?.[m.spec?.name] || `classicon_${(CLASSES[m.classId]?.name || 'unknown').toLowerCase()}`;
 
-// The level on the spec icon, only while a character is below max level (config.json)
-const levelBadge = (m) => (m.level < (config.maxLevel || 60) ? `<span class="level" aria-label="Level ${m.level}">${m.level}</span>` : '');
+// The level on the spec icon, only while a character is below max level (config.json),
+// or for everyone while sorting by level: then it's the number the list goes by
+const levelBadge = (m) => (m.level < (config.maxLevel || 60) || state.sort === 'level'
+  ? `<span class="level" aria-label="Level ${m.level}">${m.level}</span>` : '');
+
+// The spec by name ("Feral Combat" is split into Feral and Guardian by the fetch)
+const specName = (m) => m.spec?.name.replace(' Combat', '') || CLASSES[m.classId]?.name || '';
 
 // A plain number and a muted unit. The parse's colour waits for the open view: the row
-// has the class colour already. Level sorts show item level (the level is on the spec icon)
+// has the class colour already. By level, the level is on the spec icon, so the line
+// says the spec
 function subLine(m) {
+  if (state.sort === 'level') return esc(specName(m));
   if (state.sort === 'parse') return `<span title="Beste snitt, ${esc(data.raid.name)}"><b>${parseAvg(m)}</b> parse</span>`;
   // "8 items uten enchant", "1 item uten enchant"
   if (state.sort === 'enchants') {
@@ -267,7 +274,7 @@ function renderRow(m) {
   // The spec icon says the spec (name and talent points on hover); below the name, the one
   // number the list is sorted by: the reason the character is where it is
   const sub = `<span class="sub">${subLine(m)}</span>`;
-  const specTitle = m.spec ? `${m.spec.name.replace(' Combat', '')}: ${m.spec.trees}` : cls.name;
+  const specTitle = m.spec ? `${specName(m)}: ${m.spec.trees}` : cls.name;
 
   return `<li>
     <div class="row" data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}">
@@ -781,23 +788,35 @@ async function init() {
 
 // The same for everyone; officer insights live in the summary card, not here. "Level" is
 // only offered while the team isn't all one level (it goes by itself once everyone's max)
+// The same for everyone, and it follows the guild through a new game (WoW Forever starts
+// everyone at level 1). Each sort appears once it has something to go by, and the newest
+// one is the default:
+//   Level            while levels differ and nobody has parses yet (the default until a raid
+//                    is at max level); once the guild raids, levelling alts don't matter
+//   Item level       always; the default once a raid (config.raidSize, 20) is at max level
+//   Mangler enchant  from then too: nobody enchants levelling gear
+//   Parse            once someone has parses (Warcraft Logs set up, a raid logged); then
+//                    the default
 function sortMenu() {
-  const levels = new Set(data.members.filter(inView).map((m) => m.level));
-  const byLevel = levels.size > 1;
-  if (!byLevel && state.sort === 'level') state.sort = 'ilvl';
-  // Only once someone has parses (Warcraft Logs set up, and logs to rank)
+  const team = data.members.filter(inView);
   const byParse = data.members.some(hasParses);
-  if (!byParse && state.sort === 'parse') state.sort = 'ilvl';
+  const byLevel = !byParse && new Set(team.map((m) => m.level)).size > 1;
+  const raidReady = team.filter((m) => atMaxLevel(m, config)).length >= (config.raidSize || 20);
+  const options = [
+    byParse && { value: 'parse', label: 'Parse' },
+    { value: 'ilvl', label: 'Item level' },
+    byLevel && { value: 'level', label: 'Level' },
+    raidReady && { value: 'enchants', label: 'Mangler enchant' },
+  ].filter(Boolean);
+  const fallback = byParse ? 'parse' : raidReady || !byLevel ? 'ilvl' : 'level';
+  if (!options.some((o) => o.value === state.sort)) state.sort = fallback;
+  // The default leads the menu
+  options.sort((a, b) => (b.value === fallback) - (a.value === fallback));
   menu($('#sort-menu'), {
     label: 'Sorter etter',
     value: state.sort,
     compactIcon: 'sortAscending',
-    options: [
-      ...(byParse ? [{ value: 'parse', label: 'Parse' }] : []),
-      { value: 'ilvl', label: 'Item level' },
-      ...(byLevel ? [{ value: 'level', label: 'Level' }] : []),
-      { value: 'enchants', label: 'Mangler enchant' },
-    ],
+    options,
     // The enchant and parse sorts hide characters (fully enchanted, no parses), so recount the chips
     onChange: (v) => { state.sort = v; drawChips(); render(); },
   });
@@ -1192,7 +1211,13 @@ function openParseSheet(slug) {
 
 function parseSheetInit() {
   const sheet = $('#parse-sheet');
-  sheet.querySelector('[data-parse-logs]').innerHTML = `Warcraft Logs${tabler('externalLink', 'pill-button__icon')}`;
+  const logs = sheet.querySelector('[data-parse-logs]');
+  logs.innerHTML = `Warcraft Logs${tabler('externalLink', 'pill-button__icon')}`;
+  // The link opens a new tab; coming back, the browser would hand focus back to it and
+  // show its ring. Park focus on the list again instead, as on open
+  logs.addEventListener('click', () => {
+    setTimeout(() => sheet.querySelector('.sheet__scroll').focus({ preventScroll: true }));
+  });
   sheetInit(sheet);
 }
 

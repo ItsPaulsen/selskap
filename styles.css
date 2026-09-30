@@ -1021,14 +1021,16 @@ button, input, select { font: inherit; color: inherit; }
 .sheet-empty strong { display: block; margin-bottom: 4px; color: var(--bone); font-size: 18px; line-height: 24px; font-weight: 500; }
 .sheet-row__value { font-size: 14px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* Sheet footer: one action under the list (the parse sheet's Warcraft Logs link) */
-.sheet__footer { padding: 16px 24px; border-top: 1px solid var(--line); }
+/* Sheet footer: one action under the list (the parse sheet's Warcraft Logs link), full
+   width and with no line above it */
+.sheet__footer { padding: 16px 24px; }
+.sheet__footer .pill-button { width: 100%; }
 /* Parse sheet: the average first, then a row per boss (12px in, like the rows) */
 .parse-sheet__sum { display: flex; flex-direction: column; padding: 12px 12px 16px; }
 .parse-sheet__sum .parses__avg { margin-top: 4px; }
 /* The boss's portrait before its name; an empty field square until (or if) it loads */
 .sheet-row__boss { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.boss-icon { flex: none; width: 28px; height: 28px; border-radius: 6px; background: var(--field) center / cover no-repeat; }
+.boss-icon { flex: none; width: 28px; height: 28px; border-radius: 4px; background: var(--field) center / cover no-repeat; }
 .sheet-row.is-none .boss-icon { opacity: 0.5; }
 .sheet-row__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; }
 .sheet-row.is-none { color: var(--muted); }
