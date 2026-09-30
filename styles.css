@@ -71,7 +71,9 @@ a[href] { cursor: pointer; }
 body::before, body::after {
   content: '';
   position: fixed;
-  inset: auto 0 0 0;
+  /* Short of the scrollbar's width while the page is locked (a sheet or dialog open), so
+     the band keeps its width and the cover-scaled art doesn't shift when the bar goes */
+  inset: auto var(--scrollbar-comp, 0px) 0 0;
   height: var(--band-height);
   z-index: -1;
   mask-image: var(--band-fade);
@@ -93,7 +95,8 @@ body::after {
    on different rhythms. Slowed down here, and moved with transform instead of left. */
 .fog {
   position: fixed;
-  inset: auto 0 0 0;
+  /* Same as the art: keeps its width while the page is locked */
+  inset: auto var(--scrollbar-comp, 0px) 0 0;
   height: var(--band-height);
   z-index: -1;
   overflow: hidden;
