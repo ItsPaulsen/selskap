@@ -827,11 +827,12 @@ function weekChange(key, now) {
   const then = from && officerSeries[from][key];
   if (then == null) return null;
   const d = now - then;
-  return { d, from, weekAgo, cls: d > 0 ? 'is-worse' : d < 0 ? 'is-better' : 'is-same' };
+  // No change keeps the muted ink, text and line alike: nothing to flag
+  return { d, from, weekAgo, cls: d > 0 ? 'is-worse' : d < 0 ? 'is-better' : '' };
 }
 
-// Under the number: the change, signed and green down or red up (no change is a plain 0),
-// then what it's against
+// Under the number: the change, signed and green down or red up (no change is a plain,
+// muted 0), then what it's against
 function trendLine(key, now) {
   const c = weekChange(key, now);
   if (!c) return '<span class="stat__trend">Ingen historikk ennå</span>';
@@ -870,7 +871,7 @@ function monotonePath(pts) {
 // a dotted fill fading downwards. 0 sits "bottom" px above the tile's edge, so a line at 0
 // never runs along the border or into the corners, and the dots stop there too, so the
 // fill is the count itself (none at 0). Left out until there are 3 days to draw.
-const SPARK = { w: 240, h: 56, top: 4, bottom: 8 };
+const SPARK = { w: 240, h: 48, top: 4, bottom: 8 };
 function sparkline(key, now) {
   const c = weekChange(key, now);
   if (!c) return '';
@@ -883,7 +884,8 @@ function sparkline(key, now) {
   const { w, h, top, bottom } = SPARK;
   const t0 = Date.parse(points[0][0]);
   const span = Date.parse(today) - t0;
-  const max = Math.max(1, ...points.map(([, v]) => v));
+  // The top is at least 5, so one player coming or going (1 to 0) is a dip, not a cliff
+  const max = Math.max(5, ...points.map(([, v]) => v));
   const line = monotonePath(points.map(([d, v]) => [
     ((Date.parse(d) - t0) / span) * w,
     top + (1 - v / max) * (h - top - bottom),

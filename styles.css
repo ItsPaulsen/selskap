@@ -151,7 +151,7 @@ button, input, select { font: inherit; color: inherit; }
 .is-unlocked .stats[hidden] { display: grid; }
 .stat--skeleton { cursor: default; }
 .sk-label { width: 96px; height: 10px; margin: 4px 0; border-radius: 999px; }
-.sk-value { width: 32px; height: 20px; margin: 4px 0; }
+.sk-value { width: 32px; height: 16px; margin: 4px 0; }
 .sk-trend { width: 104px; height: 10px; margin: 3px 0; border-radius: 999px; }
 /* Read by screen readers only */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -744,20 +744,19 @@ button, input, select { font: inherit; color: inherit; }
 @media (hover: hover) and (pointer: fine) {
   .stat:not(.stat--skeleton):hover { background: var(--panel); }
 }
-.stat__label { grid-area: label; margin-bottom: 16px; color: var(--muted); font-size: 14px; line-height: 18px; }
-.stat__value { grid-area: value; font-size: 24px; line-height: 28px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.stat__label { grid-area: label; margin-bottom: 12px; color: var(--muted); font-size: 14px; line-height: 18px; }
+.stat__value { grid-area: value; font-size: 20px; line-height: 24px; font-weight: 500; font-variant-numeric: tabular-nums; }
 /* Change since a week ago, then what it's against in muted text */
-.stat__trend { grid-area: trend; display: flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 16px; white-space: nowrap; }
+.stat__trend { grid-area: trend; display: flex; align-items: center; gap: 4px; margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 16px; white-space: nowrap; }
 .stat__change { font-weight: 500; font-variant-numeric: tabular-nums; }
 .stat__change.is-better { color: var(--good); }
 .stat__change.is-worse { color: var(--warn); }
-.stat__change.is-same { color: var(--bone); }
 /* As HeroUI's KPI chart under the text: out to the tile's sides and bottom (the padding) */
 .stat__spark {
   grid-area: spark;
   position: relative;
-  height: 56px;
-  margin: 16px -16px -16px;
+  height: 48px;
+  margin: 12px -16px -16px;
   color: var(--muted);
 }
 .stat__spark.is-better { color: var(--good); }
