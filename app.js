@@ -149,12 +149,14 @@ function renderStrip(st, hits) {
   return `<span class="grp">${armor}</span><span class="grp">${rest}</span>`;
 }
 
-// Armory layout: two columns around the character, all weapons under the wrist.
+// Armory layout: two columns around the character, all weapons under the wrist and the
+// rings and trinkets under the feet, each group set apart as in the row's strip.
 // Empty weapon slots (no off hand, no relic) are left out.
 const PAPERDOLL = {
   left: ['HEAD', 'NECK', 'SHOULDER', 'BACK', 'CHEST', 'WRIST'],
   weapons: ['MAIN_HAND', 'OFF_HAND', 'RANGED'],
-  right: ['HANDS', 'WAIST', 'LEGS', 'FEET', 'FINGER_1', 'FINGER_2', 'TRINKET_1', 'TRINKET_2'],
+  right: ['HANDS', 'WAIST', 'LEGS', 'FEET'],
+  jewellery: ['FINGER_1', 'FINGER_2', 'TRINKET_1', 'TRINKET_2'],
 };
 
 function renderSlot(st, key, hits) {
@@ -230,7 +232,7 @@ function renderDetail(m, st, figureReady = true) {
   return `<div class="detail"><div class="doll${hits ? ' is-searching' : ''}">
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
     <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}</div>
-    <div class="doll-col right">${col(PAPERDOLL.right)}</div>
+    <div class="doll-col right">${col(PAPERDOLL.right)}<div class="jewellery">${col(PAPERDOLL.jewellery)}</div></div>
   </div>${renderParses(m)}</div>`;
 }
 

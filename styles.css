@@ -531,8 +531,9 @@ button, input, select { font: inherit; color: inherit; }
   font-size: 14px;
 }
 .doll-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-/* Weapons sit at the bottom of each column with a little extra space above */
-.doll .weapons { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+/* Weapons (left) and rings and trinkets (right) sit at the bottom of their columns with
+   a little extra space above, like the groups in the row's strip */
+.doll .weapons, .doll .jewellery { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 .slot { display: flex; align-items: center; gap: 10px; min-height: 48px; }
 /* Zoomed 108% to hide the frame baked into WoW icons; the quality border is ours */
 .doll .icon { width: 48px; height: 48px; border-radius: 8px; border-width: 1.5px; background-size: 108%; }
@@ -1072,7 +1073,7 @@ button, input, select { font: inherit; color: inherit; }
   .doll .icon { width: 32px; height: 32px; }
   .slot { min-height: 32px; }
   .doll { row-gap: 8px; }
-  .doll-col, .doll .weapons { gap: 8px; }
+  .doll-col, .doll .weapons, .doll .jewellery { gap: 8px; }
   .doll-col.right .slot { flex-direction: row; text-align: left; }
   /* Unwrap the columns so all three weapons can move to the end of the list */
   .doll-col { display: contents; }
