@@ -607,6 +607,8 @@ function cleanTooltips() {
 }
 
 async function init() {
+  // A remembered officer login, read while the roster loads
+  const login = loadLogin();
   cleanTooltips();
   // CSS animations keep their clock running in a background tab; pause the fog there
   const fog = $('.fog');
@@ -642,7 +644,7 @@ async function init() {
   const classIds = [...new Set(data.members.map((m) => m.classId))].sort((a, b) => CLASSES[a]?.name.localeCompare(CLASSES[b]?.name));
   classChips(classIds);
   sortMenu();
-  officerInit();
+  officerInit(await login);
   render();
 }
 
@@ -671,10 +673,15 @@ let officerDays = { 7: 0 }; // how many days of history the 7-day window really 
 let officerSeries = {}; // { 'YYYY-MM-DD': { behind, enchants, stale } }, one per day
 const off = (m) => officer?.[m.slug] || {};
 
-async function decryptOfficer(password) {
+// The password as a PBKDF2 key that can't be exported: it can derive the decryption key
+// (the file's salt changes whenever it's rewritten), but no script can read it back
+const passwordKey = (password) => crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+
+// Rejects with a TypeError when the file can't be fetched, and an OperationError when the
+// key doesn't open it (wrong or changed password)
+async function decryptOfficer(base) {
   const box = await (await fetch('data/officer.enc.json', { cache: 'no-store' })).json();
   const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
   const key = await crypto.subtle.deriveKey(
     { name: 'PBKDF2', salt: unb64(box.salt), iterations: box.iterations, hash: 'SHA-256' },
     base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
@@ -682,6 +689,38 @@ async function decryptOfficer(password) {
   const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, key, unb64(box.data));
   // { stats, days7, counts }
   return JSON.parse(new TextDecoder().decode(plain));
+}
+
+// ── Remembered login ───────────────────────────────────────────────────────
+// Logging in is remembered in this browser for REMEMBER_DAYS after the last visit: the
+// password key (non-extractable, see passwordKey) and the last decrypted data live in
+// IndexedDB. A flag in localStorage, holding only the expiry, lets index.html show the
+// logout icon from the first paint. Logging out removes both.
+const REMEMBER_DAYS = 30;
+const REMEMBER_FLAG = 'officer-remembered';
+function loginStore(mode, fn) {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open('selskap', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('officer');
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const tx = open.result.transaction('officer', mode);
+      const req = fn(tx.objectStore('officer'));
+      tx.oncomplete = () => { open.result.close(); resolve(req.result); };
+      tx.onerror = () => reject(tx.error);
+    };
+  });
+}
+// { key, data, until } or null (none, or storage blocked)
+const loadLogin = () => loginStore('readonly', (store) => store.get('login')).catch(() => null);
+function saveLogin(key, data) {
+  const until = Date.now() + REMEMBER_DAYS * 864e5;
+  try { localStorage.setItem(REMEMBER_FLAG, String(until)); } catch { /* storage blocked */ }
+  return loginStore('readwrite', (store) => store.put({ key, data, until }, 'login')).catch(() => {});
+}
+function forgetLogin() {
+  try { localStorage.removeItem(REMEMBER_FLAG); } catch { /* storage blocked */ }
+  return loginStore('readwrite', (store) => store.delete('login')).catch(() => {});
 }
 
 // "i dag", "i går", "3 d", "2 uker", "3 mnd"
@@ -920,7 +959,7 @@ function officerNewItems(m) {
   return `<div class="officer-new"><span class="officer-new__label">Nytt siden ${esc(off(m).since)}</span>${items.map(link).join('')}</div>`;
 }
 
-function officerInit() {
+function officerInit(login) {
   const btn = $('#officer-btn');
   const dialog = $('#officer-dialog');
   const form = dialog.querySelector('form');
@@ -952,27 +991,13 @@ function officerInit() {
     renderOfficerSummary();
     render();
   };
-  // The password and the decrypted officer data, for this tab only: a reload then shows officer
-  // mode straight away instead of after the (deliberately slow) key derivation
-  const remember = (pw, payload) => {
-    try {
-      if (pw) {
-        sessionStorage.setItem('officer-pw', pw);
-        sessionStorage.setItem('officer-data', JSON.stringify(payload));
-      } else {
-        sessionStorage.removeItem('officer-pw');
-        sessionStorage.removeItem('officer-data');
-      }
-    } catch { /* storage blocked */ }
-  };
-
   officerSheetInit();
   // Logging out asks first
   const logout = $('#officer-logout');
   logout.querySelector('[data-cancel]').addEventListener('click', () => logout.close());
   logout.querySelector('form').addEventListener('submit', () => {
     // method="dialog" closes it; focus goes back to the corner button, now the lock
-    remember(null);
+    forgetLogin();
     setMode(null);
   });
   btn.addEventListener('click', () => {
@@ -993,8 +1018,9 @@ function officerInit() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     try {
-      const payload = await decryptOfficer(input.value);
-      remember(input.value, payload);
+      const key = await passwordKey(input.value);
+      const payload = await decryptOfficer(key);
+      saveLogin(key, payload);
       dialog.close();
       // The dialog hands focus back to the button, which would show its ring after Enter
       btn.blur();
@@ -1005,24 +1031,27 @@ function officerInit() {
     }
   });
 
-  // Same tab, already unlocked: stay unlocked across reloads. Show the cached data before
-  // the first render, then decrypt the current file to pick up a newer fetch
-  let saved = null;
-  let cached = null;
-  try {
-    saved = sessionStorage.getItem('officer-pw');
-    cached = JSON.parse(sessionStorage.getItem('officer-data'));
-  } catch { /* storage blocked or bad JSON */ }
-  if (!saved) return;
-  if (cached) setMode(cached);
-  decryptOfficer(saved)
+  // Remembered from an earlier visit: show the last data before the first render (no
+  // jump), then decrypt the current file to pick up a newer fetch
+  if (!login || !(login.until > Date.now())) {
+    // Expired, or the flag outlived the stored login (site data partly cleared)
+    if (login || document.documentElement.classList.contains('is-unlocked')) {
+      forgetLogin();
+      setMode(null);
+    }
+    return;
+  }
+  setMode(login.data);
+  decryptOfficer(login.key)
     .then((payload) => {
-      remember(saved, payload);
-      if (JSON.stringify(payload) !== JSON.stringify(cached)) setMode(payload);
+      // Renews the 30 days
+      saveLogin(login.key, payload);
+      if (JSON.stringify(payload) !== JSON.stringify(login.data)) setMode(payload);
     })
-    // Password changed since (or the file is gone): back to locked
-    .catch(() => {
-      remember(null);
+    .catch((err) => {
+      // The password changed: back to locked. Offline or a failed fetch: keep what we have
+      if (err?.name !== 'OperationError') return;
+      forgetLogin();
       setMode(null);
     });
 }

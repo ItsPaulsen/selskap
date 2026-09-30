@@ -9,8 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <!-- Unlocked earlier in this tab: hide the lock button from the first paint (app.js takes over) -->
-  <script>try { if (sessionStorage.getItem('officer-pw')) document.documentElement.classList.add('is-unlocked'); } catch { /* storage blocked */ }</script>
+  <!-- Logged in and remembered (the flag holds only the expiry): show the logout icon from
+       the first paint (app.js takes over) -->
+  <script>try { if (Number(localStorage.getItem('officer-remembered')) > Date.now()) document.documentElement.classList.add('is-unlocked'); } catch { /* storage blocked */ }</script>
 </head>
 <body>
   <!-- Slow drifting fog over the backdrop art, faded with it (three texture layers) -->
