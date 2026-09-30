@@ -1,5 +1,5 @@
 import {
-  STALE_DAYS, needsEnchant, isRaider, behindBy, teamMedian, missingEnchants, officerLists,
+  STALE_DAYS, needsEnchant, isRaider, atMaxLevel, behindBy, teamMedian, missingEnchants, officerLists,
 } from './officer-rules.mjs';
 
 const CLASSES = {
@@ -60,10 +60,15 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 function stats(m) {
   if (!m.gear) return null;
   const bySlot = Object.fromEntries(m.gear.map((g) => [g.slot, g]));
-  const missing = REAL_SLOTS.filter(([s]) => needsEnchant(bySlot[s])).length;
+  // Enchants only matter at max level (nobody enchants levelling gear), as on the officer
+  // tile: below it nothing is marked missing, in the gear or the "Mangler enchant" sort
+  const enchants = atMaxLevel(m, config);
+  const missing = enchants ? REAL_SLOTS.filter(([s]) => needsEnchant(bySlot[s])).length : 0;
   const pieces = m.gear.map((g) => g.id).join(':');
-  return { bySlot, missing, pieces };
+  return { bySlot, missing, pieces, enchants };
 }
+// An item missing an enchant that counts (see stats)
+const lacksEnchant = (st, item) => st.enchants && needsEnchant(item);
 
 // Only the raid team for now (the Raiders / Max level tabs were removed); see officer-rules.mjs
 const inView = (m) => isRaider(m, data.gearMinLevel);
@@ -131,7 +136,7 @@ function renderStrip(st, hits) {
     // A plain picture of the gear: no links or tooltips here, the open view has those
     const item = st.bySlot[slot[0]];
     if (!item) return '<i class="icon is-empty"></i>';
-    const warn = needsEnchant(item);
+    const warn = lacksEnchant(st, item);
     const hit = hits?.has(item) ? ' is-hit' : '';
     return `<i class="icon q-${item.quality}${warn ? ' no-ench' : ''}${hit}"${iconStyle(item)}></i>`;
   };
@@ -155,7 +160,7 @@ function renderSlot(st, key, hits) {
   const hit = hits?.has(item) ? ' is-hit' : '';
   const ench = item.enchant
     ? `<span class="ench">${esc(item.enchant)}</span>`
-    : needsEnchant(item) ? '<span class="ench missing">No enchant</span>' : '';
+    : lacksEnchant(st, item) ? '<span class="ench missing">No enchant</span>' : '';
   const link = `href="${WOWHEAD_URL(item.id)}"${whData(item, st)} target="_blank" rel="noopener"`;
   return `<div class="slot${hit}">
     <a class="icon q-${item.quality}"${iconStyle(item)} ${link} aria-label="${esc(item.name)}"></a>
