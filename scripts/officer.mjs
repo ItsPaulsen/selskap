@@ -183,13 +183,9 @@ export async function updateOfficerData(members, logins, dataDir, config) {
     const lastLogin = logins[m.slug] ?? oldOfficer?.value.stats?.[m.slug]?.lastLogin ?? null;
     const row = { lastLogin, ilvlExact: exactIlvl(m.gear) };
     if (row.ilvlExact != null && m.ilvl != null && Math.abs(row.ilvlExact - m.ilvl) > 1) offByOne++;
-    for (const n of [7, 30]) {
-      const then = history.days[since(n)]?.[m.slug];
-      row[`ilvl${n}`] = then && m.ilvl != null && then.ilvl != null ? m.ilvl - then.ilvl : null;
-      // Slots upgraded since that snapshot (null without item levels to compare)
-      row[`upgrades${n}`] = then?.gear ? upgrades(now, then.gear).length : null;
-    }
-    row.since = since(30) || today;
+    // Slots upgraded in the last 7 days (null without item levels to compare), for Henger etter
+    const then = history.days[since(7)]?.[m.slug];
+    row.upgrades7 = then?.gear ? upgrades(now, then.gear).length : null;
     stats[m.slug] = row;
   }
   // Today's tile counts, same rules as the page (officer-rules.mjs), kept per day so the

@@ -85,12 +85,14 @@ function matches(m) {
     const haystack = (m._haystack ??= [m.name, CLASSES[m.classId]?.name, m.spec?.name, ...(m.gear || []).map((g) => g.name)].join(' ').toLowerCase());
     if (!terms.every((t) => haystack.includes(t))) return false;
   }
-  // When sorting by missing enchants, only show the ones that have something to fix
+  // When sorting by missing enchants, only show the ones that have something to fix; by
+  // parse, only the ones who have parses
   if (state.sort === 'enchants' && !m._stats?.missing) return false;
+  if (state.sort === 'parse' && !hasParses(m)) return false;
   return true;
 }
 
-// Norwegian alphabet order, so Æ, Ø and Å come after Z ("Navn (A–Å)")
+// Norwegian alphabet order, so Æ, Ø and Å come after Z (ties in every sort)
 const byName = (a, b) => a.name.localeCompare(b.name, 'nb');
 
 const searchTerms = () => state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -123,11 +125,10 @@ function filtered() {
 
   const s = (m) => m._stats || { missing: 0 };
   const sorters = {
-    name: byName,
     ilvl: (a, b) => (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
     level: (a, b) => b.level - a.level || (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
-    // Best parse average, high to low; no parses last, by item level
-    parse: (a, b) => (hasParses(b) ? b.parses.avg : -1) - (hasParses(a) ? a.parses.avg : -1) || sorters.ilvl(a, b),
+    // Best parse average, high to low (only those with parses are listed, see matches)
+    parse: (a, b) => b.parses.avg - a.parses.avg || sorters.ilvl(a, b),
     enchants: (a, b) => s(b).missing - s(a).missing || byName(a, b),
   };
   return list.sort(sorters[state.sort]);
@@ -167,7 +168,7 @@ function renderSlot(st, key, hits) {
   const hit = hits?.has(item) ? ' is-hit' : '';
   const ench = item.enchant
     ? `<span class="ench">${esc(item.enchant)}</span>`
-    : lacksEnchant(st, item) ? '<span class="ench missing">No enchant</span>' : '';
+    : lacksEnchant(st, item) ? '<span class="ench missing">Ingen enchant</span>' : '';
   const link = `href="${WOWHEAD_URL(item.id)}"${whData(item, st)} target="_blank" rel="noopener"`;
   return `<div class="slot${hit}">
     <a class="icon q-${item.quality}"${iconStyle(item)} ${link} aria-label="${esc(item.name)}"></a>
@@ -194,8 +195,8 @@ const hasParses = (m) => Boolean(data.raid && m.parses?.avg != null);
 const parseAvg = (m) => m.parses.avg.toFixed(1);
 
 // In the open view, under the gear: the tier and the average, and on desktop one bar per
-// boss with its parse under it. The bars are neutral and the numbers muted, so the
-// average is the one colour here; hovering a bar names its boss. Details opens the sheet
+// boss with its parse under it. The bars are one quiet colour and the numbers plain, so
+// the average is the one parse colour here; hovering a bar names its boss. Se detaljer opens the sheet
 function renderParses(m) {
   if (!hasParses(m)) return '';
   const bars = data.raid.bosses.map((b, i) => {
@@ -210,7 +211,7 @@ function renderParses(m) {
     <div class="parses__sum">
       <span class="parses__tier">${esc(data.raid.name)}</span>
       <span class="parses__score"><span class="parses__avg ${parseClass(m.parses.avg)}">${parseAvg(m)}</span><span class="parses__cap">Beste snitt</span></span>
-      <button class="pill-button parses__more" type="button" data-parses="${esc(m.slug)}">Detaljer</button>
+      <button class="pill-button parses__more" type="button" data-parses="${esc(m.slug)}">Se detaljer${tabler('chevronRight', 'pill-button__icon')}</button>
     </div>
     <ol class="parses__bars" aria-hidden="true">${bars}</ol>
   </section>`;
@@ -244,6 +245,18 @@ const specIcon = (m) => SPEC_ICONS[m.classId]?.[m.spec?.name] || `classicon_${(C
 // The level on the spec icon, only while a character is below max level (config.json)
 const levelBadge = (m) => (m.level < (config.maxLevel || 60) ? `<span class="level" aria-label="Level ${m.level}">${m.level}</span>` : '');
 
+// A plain number and a muted unit. The parse's colour waits for the open view: the row
+// has the class colour already. Level sorts show item level (the level is on the spec icon)
+function subLine(m) {
+  if (state.sort === 'parse') return `<span title="Beste snitt, ${esc(data.raid.name)}"><b>${parseAvg(m)}</b> parse</span>`;
+  // "8 items uten enchant", "1 item uten enchant"
+  if (state.sort === 'enchants') {
+    const n = m._stats.missing;
+    return `<b>${n}</b> ${n === 1 ? 'item' : 'items'} uten enchant`;
+  }
+  return m.ilvl ? `<b>${m.ilvl}</b> ilvl` : '';
+}
+
 function renderRow(m) {
   // Searching for an item: highlight it in the strip and dim the rest
   const hits = itemHits(m);
@@ -251,10 +264,9 @@ function renderRow(m) {
   const st = m._stats;
   const open = state.open === m.slug;
   // Class is left out: the name color and spec icon already say it (still searchable)
-  // The spec icon says the spec (name and talent points on hover); item level below the name
-  // Beside the item level: the best parse average, in its colour
-  const parse = hasParses(m) && `<b class="${parseClass(m.parses.avg)}" title="Beste snitt, ${esc(data.raid.name)}">${parseAvg(m)}</b>`;
-  const sub = `<span class="sub">${[m.ilvl && `<b>${m.ilvl}</b> ilvl`, parse, ...officerBits(m)].filter(Boolean).join(' · ')}</span>`;
+  // The spec icon says the spec (name and talent points on hover); below the name, the one
+  // number the list is sorted by: the reason the character is where it is
+  const sub = `<span class="sub">${subLine(m)}</span>`;
   const specTitle = m.spec ? `${m.spec.name.replace(' Combat', '')}: ${m.spec.trees}` : cls.name;
 
   return `<li>
@@ -281,7 +293,9 @@ function render() {
     ? list.map(renderRow).join('')
     : state.sort === 'enchants'
       ? '<li class="empty"><strong>No missing enchants.</strong>Everyone here is fully enchanted.</li>'
-      : '<li class="empty"><strong>Ingen treff 😕</strong></li>';
+      : state.sort === 'parse' && !state.search
+        ? '<li class="empty"><strong>Ingen parses her</strong></li>'
+        : '<li class="empty"><strong>Ingen treff 😕</strong></li>';
 }
 
 // The loading skeletons go on the first render, or when there's nothing to render
@@ -477,6 +491,7 @@ async function slide(el, dir) {
 // Tabler outline icons (24px grid, 2px stroke), as in the design system
 const TABLER = {
   chevron: '<path d="M6 9l6 6l6 -6"/>',
+  chevronRight: '<path d="M9 6l6 6l-6 6"/>',
   externalLink: '<path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/>',
   sortAscending: '<path d="M4 6l7 0"/><path d="M4 12l7 0"/><path d="M4 18l9 0"/><path d="M15 9l3 -3l3 3"/><path d="M18 6l0 12"/>',
   check: '<path d="M5 12l5 5l10 -10"/>',
@@ -782,9 +797,8 @@ function sortMenu() {
       { value: 'ilvl', label: 'Item level' },
       ...(byLevel ? [{ value: 'level', label: 'Level' }] : []),
       { value: 'enchants', label: 'Mangler enchant' },
-      { value: 'name', label: 'Navn (A–Å)' },
     ],
-    // The enchant sort hides fully enchanted characters, so recount the chips
+    // The enchant and parse sorts hide characters (fully enchanted, no parses), so recount the chips
     onChange: (v) => { state.sort = v; drawChips(); render(); },
   });
 }
@@ -793,7 +807,7 @@ function sortMenu() {
 // Last login and gear progress live in data/officer.enc.json, encrypted by the fetch
 // script with OFFICER_PASSWORD (see scripts/officer.mjs). The password is asked for
 // here and the file is decrypted in the browser; it's remembered for this tab only.
-let officer = null; // { slug: { lastLogin, ilvlExact, ilvl7, ilvl30, upgrades7, upgrades30, since } }
+let officer = null; // { slug: { lastLogin, ilvlExact, upgrades7 } }
 let officerDays = { 7: 0 }; // how many days of history the 7-day window really reaches
 let officerSeries = {}; // { 'YYYY-MM-DD': { behind, enchants, stale } }, one per day
 const off = (m) => officer?.[m.slug] || {};
@@ -856,16 +870,6 @@ function since(ts) {
   if (d < 14) return `${d} d`;
   if (d < 60) return `${Math.floor(d / 7)} uker`;
   return `${Math.floor(d / 30)} mnd`;
-}
-
-// Extra bit on the row's ilvl line: the 30-day ilvl change when there is one (last
-// login lives in the officer card's lists)
-function officerBits(m) {
-  if (!officer) return [];
-  const o = off(m);
-  const bits = [];
-  if (o.ilvl30) bits.push(`<span class="${o.ilvl30 > 0 ? 'is-up' : 'is-down'}" title="Endring i item level siden ${o.since}">${o.ilvl30 > 0 ? '+' : ''}${o.ilvl30}</span>`);
-  return bits;
 }
 
 const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
