@@ -98,16 +98,15 @@ const updateItemWords = () => {
   itemWords = searchTerms().filter((t) => data.members.some((m) => m.gear?.some((g) => g.name.toLowerCase().includes(t))));
 };
 
-// Matching items for one character: all item words in one item (e.g. "dragonstalker
-// helm"), or, if no single item has them all, any of them. Class and spec words are
-// skipped, so "rogue duskwraith" highlights by "duskwraith".
+// Matching items for one character, going by the item words found in their own gear
+// (so "rogue duskwraith" highlights by "duskwraith": no item has "rogue"): items with all
+// of them (e.g. "dragonstalker helm"), or, if no single item has them all, any of them
 function itemHits(m) {
   if (!itemWords.length) return null;
-  const own = [CLASSES[m.classId]?.name, m.spec?.name].join(' ').toLowerCase();
-  const words = itemWords.filter((t) => !own.includes(t));
   const names = (m.gear || []).map((g) => [g, g.name.toLowerCase()]);
-  const all = names.filter(([, n]) => words.every((w) => n.includes(w)));
-  const hits = words.length && all.length ? all : names.filter(([, n]) => words.some((w) => n.includes(w)));
+  const words = itemWords.filter((w) => names.some(([, n]) => n.includes(w)));
+  const all = names.filter(([, n]) => words.length && words.every((w) => n.includes(w)));
+  const hits = all.length ? all : names.filter(([, n]) => words.some((w) => n.includes(w)));
   return new Set(hits.map(([g]) => g));
 }
 
