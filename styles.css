@@ -475,6 +475,8 @@ button, input, select { font: inherit; color: inherit; }
   position: relative;
   flex: none;
 }
+/* Between rings/trinkets and the weapons: 8px, plus the two icon gaps (one slot when wrapped) */
+.strip .gap { width: 8px; }
 /* Empty slot in a closed row: chip surface with a hairline border */
 .strip .icon.is-empty { background: var(--field); border-color: var(--hairline); }
 /* One line of 28px icons needs exactly 564px. Below that (fractions included) it goes to two lines,
@@ -486,6 +488,9 @@ button, input, select { font: inherit; color: inherit; }
   .strip .icon.no-ench::after { display: none; }
   /* Force two lines: at 24px everything would fit on one line again */
   .strip { flex-direction: column; align-items: flex-end; row-gap: 4px; }
+  /* The trinket-to-weapon gap is one empty slot, so the lower line's icons sit right under
+     the upper line's (both are right-aligned: 4 + gap + 3 under the last 8 of 10) */
+  .strip .gap { width: 24px; }
 }
 /* Only while sorting by missing enchants (render() sets .show-enchants on the list) */
 .roster:not(.show-enchants) .strip .icon.no-ench::after { display: none; }
@@ -503,7 +508,6 @@ button, input, select { font: inherit; color: inherit; }
   border-radius: 1px;
   background: var(--warn);
 }
-.strip .gap { width: 8px; }
 
 .q-POOR { border-color: var(--q-poor) !important; }
 .q-COMMON { border-color: var(--q-common) !important; }
@@ -537,13 +541,13 @@ button, input, select { font: inherit; color: inherit; }
 /* Weapons (left) and rings and trinkets (right) sit at the bottom of their columns with
    a little extra space above, like the groups in the row's strip */
 .doll .weapons, .doll .jewellery { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
-.slot { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+.slot { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 /* Zoomed 108% to hide the frame baked into WoW icons; the quality border is ours */
-.doll .icon { width: 48px; height: 48px; border-radius: 8px; border-width: 1.5px; background-size: 108%; }
+.doll .icon { width: 44px; height: 44px; border-radius: 8px; border-width: 1.5px; background-size: 108%; }
 /* Names and enchants run over the render, but wrap 16px before the middle of the
-   view: half its width minus 48 icon, 10 gap and 16 air (32px between the columns),
+   view: half its width minus 44 icon, 10 gap and 16 air (32px between the columns),
    and never wider than 320px */
-.slot-text { display: flex; flex-direction: column; flex: none; max-width: min(calc(50cqw - 74px), 320px); gap: 2px; font-size: 13px; line-height: 16px; cursor: default;
+.slot-text { display: flex; flex-direction: column; flex: none; max-width: min(calc(50cqw - 70px), 320px); gap: 2px; font-size: 13px; line-height: 16px; cursor: default;
   /* Stacked shadows make a soft dark halo, so names stay readable over the render */
   text-shadow: 0 0 2px rgb(0 0 0 / 0.9), 0 0 4px rgb(0 0 0 / 0.8), 0 1px 3px rgb(0 0 0 / 0.9); }
 .doll-col.right .slot { flex-direction: row-reverse; text-align: right; }
