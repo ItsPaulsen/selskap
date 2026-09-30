@@ -476,6 +476,9 @@ button, input, select { font: inherit; color: inherit; }
 /* Item search: the matching gear stays lit, the rest of the strip dims */
 .strip .icon { transition: opacity 150ms var(--ease); }
 .strip.is-searching .icon:not(.is-hit) { opacity: 0.2; }
+/* The same in the open gear view: matching items stay, the rest (icon and text) dims */
+.doll .slot { transition: opacity 150ms var(--ease); }
+.doll.is-searching .slot:not(.is-hit) { opacity: 0.2; }
 .strip .icon.no-ench::after {
   content: '';
   position: absolute;

@@ -150,14 +150,15 @@ const PAPERDOLL = {
   right: ['HANDS', 'WAIST', 'LEGS', 'FEET', 'FINGER_1', 'FINGER_2', 'TRINKET_1', 'TRINKET_2'],
 };
 
-function renderSlot(st, key) {
+function renderSlot(st, key, hits) {
   const item = st.bySlot[key];
   if (!item) return '<div class="slot is-empty"><i class="icon"></i></div>';
+  const hit = hits?.has(item) ? ' is-hit' : '';
   const ench = item.enchant
     ? `<span class="ench">${esc(item.enchant)}</span>`
     : needsEnchant(item) ? '<span class="ench missing">No enchant</span>' : '';
   const link = `href="${WOWHEAD_URL(item.id)}"${whData(item, st)} target="_blank" rel="noopener"`;
-  return `<div class="slot">
+  return `<div class="slot${hit}">
     <a class="icon q-${item.quality}"${iconStyle(item)} ${link} aria-label="${esc(item.name)}"></a>
     <span class="slot-text"><span class="t-${item.quality}">${esc(item.name)}</span>${ench}</span>
   </div>`;
@@ -180,11 +181,13 @@ const SPINNER = `<svg class="spinner" viewBox="0 0 50 50" aria-hidden="true">
 // figureReady: false while the character picture is still loading, which puts a spinner
 // in its place until it's there
 function renderDetail(m, st, figureReady = true) {
-  const col = (keys) => keys.map((k) => renderSlot(st, k)).join('');
+  // Searching for an item: the gear view lights it up and dims the rest, like the strip
+  const hits = itemHits(m);
+  const col = (keys) => keys.map((k) => renderSlot(st, k, hits)).join('');
   const figure = (figureReady ? '' : SPINNER) + (m.render
     ? `<div class="render" style="background-image:url('${esc(m.render)}')"></div>`
     : m.avatar ? `<img class="avatar" src="${esc(m.avatar)}" alt="">` : '');
-  return `<div class="detail"><div class="doll">
+  return `<div class="detail"><div class="doll${hits ? ' is-searching' : ''}">
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
     <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}</div>
     <div class="doll-col right">${col(PAPERDOLL.right)}</div>
