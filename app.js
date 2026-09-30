@@ -1320,8 +1320,59 @@ async function openItemSheet(link) {
   if (sheet.open && sheet.querySelector('[data-item-wowhead]').href === link.href) fill(res);
 }
 
+// Drag the bottom sheet down by its header to close it: it follows the finger, and let go
+// past a quarter of its height (or flicked down) it slides out; otherwise it springs back
+function dragToClose(sheet) {
+  const header = sheet.querySelector('.sheet__header');
+  let start = null;
+  // The last two moves, for the speed at release (the release itself lands where the last move did)
+  let prev = null;
+  let last = null;
+  const offset = (y) => Math.max(0, y - start.y);
+  const settle = (to, then) => {
+    sheet.style.transition = `transform ${MOTION.duration}ms ${MOTION.easing}`;
+    sheet.style.transform = to;
+    setTimeout(() => {
+      sheet.style.transition = '';
+      then?.();
+    }, MOTION.duration);
+  };
+  header.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || e.target.closest('button')) return;
+    start = { y: e.clientY, t: e.timeStamp };
+    prev = start;
+    last = start;
+    header.setPointerCapture(e.pointerId);
+  });
+  header.addEventListener('pointermove', (e) => {
+    if (!start) return;
+    prev = last;
+    last = { y: e.clientY, t: e.timeStamp };
+    sheet.style.transition = 'none';
+    sheet.style.transform = `translateY(${offset(e.clientY)}px)`;
+  });
+  const end = (e) => {
+    if (!start) return;
+    const dy = offset(e.clientY);
+    // Speed over the last move, in px/ms: a quick flick closes even when short
+    const speed = (last.y - prev.y) / Math.max(1, last.t - prev.t);
+    start = null;
+    if (dy > sheet.offsetHeight / 4 || (dy > 16 && speed > 0.5)) {
+      settle('translateY(100%)', () => {
+        sheet.close();
+        sheet.style.transform = '';
+      });
+    } else {
+      settle('', null);
+    }
+  };
+  header.addEventListener('pointerup', end);
+  header.addEventListener('pointercancel', end);
+}
+
 function itemSheetInit() {
   const sheet = $('#item-sheet');
+  dragToClose(sheet);
   const wowhead = sheet.querySelector('[data-item-wowhead]');
   wowhead.innerHTML = `Wowhead${tabler('externalLink', 'pill-button__icon')}`;
   // As with the Warcraft Logs link: back from the new tab, focus stays off the button

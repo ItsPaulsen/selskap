@@ -870,6 +870,11 @@ button, input, select { font: inherit; color: inherit; }
   color: var(--bone);
   box-shadow: 0 18px 48px 0 rgb(0 0 0 / 0.45);
   transform: translateX(256px);
+  /* Only the body scrolls. A modal dialog scrolls itself by default, so a sheet a pixel
+     taller than its box (rounding) let the header be dragged; and a drag there shouldn't
+     reach the page behind either */
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 .sheet[open] { transform: translateX(0); transition: transform 0.2s ease-out; }
 @starting-style { .sheet[open] { transform: translateX(256px); } }
@@ -1025,6 +1030,11 @@ button, input, select { font: inherit; color: inherit; }
 .sheet-empty strong { display: block; margin-bottom: 4px; color: var(--bone); font-size: 18px; line-height: 24px; font-weight: 500; }
 .sheet-row__value { font-size: 14px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+/* Touch screens show an item's tooltip in the bottom sheet (app.js, touchOnly). A tap
+   also sends mouseover, which would open Wowhead's hover tooltip over it, so theirs
+   stays hidden there */
+@media (hover: none) { .wowhead-tooltip { display: none !important; } }
+
 /* Bottom sheet (touch screens: the item tooltip): the same sheet, anchored to the bottom
    edge, as tall as its content and at most up to 48px from the top (dvh: the visible
    height, which a phone's browser bars change), sliding up */
@@ -1040,8 +1050,9 @@ button, input, select { font: inherit; color: inherit; }
 }
 .sheet--bottom[open] { transform: translateY(0); }
 @starting-style { .sheet--bottom[open] { transform: translateY(100%); } }
-/* 16 above and below: the item's 36px icon already makes the header taller than a title */
-.sheet--bottom .sheet__header { padding-block: 16px; }
+/* 16 above and below: the item's 36px icon already makes the header taller than a title.
+   It's the drag handle too (app.js, dragToClose), so the browser mustn't scroll on it */
+.sheet--bottom .sheet__header { padding-block: 16px; touch-action: none; }
 .sheet--bottom .sheet__inner { max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
 /* Title: the item's icon and its name in quality colour */
 .item-sheet__title { display: flex; align-items: center; gap: 12px; min-width: 0; }
