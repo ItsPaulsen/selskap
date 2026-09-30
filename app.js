@@ -701,6 +701,15 @@ async function init() {
   const day = at.toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
   const time = at.toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' });
   $('#guild-meta').textContent = `Oppdatert ${day} kl. ${time}`;
+  // The fetch runs every hour and marks each day it ran (checkedAt), even when nothing
+  // changed. Two days without that means it has stopped, so the data may be out of date.
+  const checked = Date.parse(data.checkedAt || data.updatedAt);
+  if (Date.now() - checked > 2 * 864e5) {
+    const warn = document.createElement('span');
+    warn.className = 'is-stale';
+    warn.textContent = ' · henting har stoppet';
+    $('#guild-meta').append(warn);
+  }
 
   const classIds = [...new Set(data.members.map((m) => m.classId))].sort((a, b) => CLASSES[a]?.name.localeCompare(CLASSES[b]?.name));
   classChips(classIds);

@@ -47,13 +47,25 @@ async function decrypt(password, box) {
   return JSON.parse(dec.decode(plain));
 }
 
-// Read and decrypt a file; null if it's missing or was made with another password
-async function readBox(file, password) {
+// Read and decrypt a file with the first password that opens it: { value, current }, where
+// current means it was OFFICER_PASSWORD (not the previous one). Null if there's no file yet.
+// Throws when none of them opens it, so the history is never replaced without anyone knowing.
+async function readBox(file, passwords) {
+  let box;
   try {
-    return await decrypt(password, JSON.parse(await fs.readFile(file, 'utf8')));
-  } catch {
-    return null;
+    box = JSON.parse(await fs.readFile(file, 'utf8'));
+  } catch (err) {
+    if (err.code === 'ENOENT') return null;
+    throw err;
   }
+  for (const [i, password] of passwords.entries()) {
+    try {
+      return { value: await decrypt(password, box), current: i === 0 };
+    } catch {
+      // Wrong password: try the next one
+    }
+  }
+  throw new Error(`${file.pathname.split('/').pop()} can't be opened with OFFICER_PASSWORD or OFFICER_PASSWORD_PREVIOUS`);
 }
 
 // Only rewrite when the content changed: a fresh salt/IV would otherwise make the
@@ -115,19 +127,34 @@ const daysAgo = (n) => day(new Date(Date.now() - n * 864e5));
 
 // members: the public roster; logins: { slug: last_login_timestamp } from the profiles;
 // config: config.json (the tile thresholds)
+//
+// To change the password, move the old one to OFFICER_PASSWORD_PREVIOUS first: the next run
+// opens the files with it and writes them again with the new one, and then it can go.
 export async function updateOfficerData(members, logins, dataDir, config) {
   const password = process.env.OFFICER_PASSWORD;
   if (!password) {
     console.log('OFFICER_PASSWORD not set, skipping officer data.');
     return;
   }
+  const passwords = [password, process.env.OFFICER_PASSWORD_PREVIOUS].filter(Boolean);
   const historyFile = new URL('history.enc.json', dataDir);
   const officerFile = new URL('officer.enc.json', dataDir);
 
+  let oldHistory, oldOfficer;
+  try {
+    oldHistory = await readBox(historyFile, passwords);
+    oldOfficer = await readBox(officerFile, passwords);
+  } catch (err) {
+    // Leave the files alone and fail the run (after the public roster is written), so
+    // GitHub emails about it instead of the history starting over
+    console.log(`::error::${err.message}. Officer data not updated; see the note on updateOfficerData.`);
+    process.exitCode = 1;
+    return;
+  }
+
   // History: { days: { 'YYYY-MM-DD': { slug: { ilvl, gear: { slot: [id, ilvl] } } } } }, one
   // per day (older snapshots have items: [ids] instead of gear, from before item levels)
-  const oldHistory = await readBox(historyFile, password);
-  const history = structuredClone(oldHistory || { days: {} });
+  const history = structuredClone(oldHistory?.value || { days: {} });
   const today = day(new Date());
   history.days[today] = Object.fromEntries(
     members.filter((m) => m.gear).map((m) => [m.slug, {
@@ -153,7 +180,9 @@ export async function updateOfficerData(members, logins, dataDir, config) {
   for (const m of members) {
     if (!m.gear) continue;
     const now = Object.fromEntries(m.gear.map((g) => [g.slot, [g.id, g.ilvl ?? null]]));
-    const row = { lastLogin: logins[m.slug] ?? null, ilvlExact: exactIlvl(m.gear) };
+    // A failed profile lookup this run keeps the last login we had
+    const lastLogin = logins[m.slug] ?? oldOfficer?.value.stats?.[m.slug]?.lastLogin ?? null;
+    const row = { lastLogin, ilvlExact: exactIlvl(m.gear) };
     if (row.ilvlExact != null && m.ilvl != null && Math.abs(row.ilvlExact - m.ilvl) > 1) offByOne++;
     for (const n of [7, 30]) {
       const then = history.days[since(n)]?.[m.slug];
@@ -180,8 +209,9 @@ export async function updateOfficerData(members, logins, dataDir, config) {
   // A sanity check on the exact average against Blizzard's rounded one
   if (offByOne) console.log(`Exact item level differs from Blizzard's by more than 1 for ${offByOne} character(s).`);
 
-  const oldOfficer = await readBox(officerFile, password);
-  const wroteHistory = await writeBox(historyFile, password, history, oldHistory);
-  const wroteOfficer = await writeBox(officerFile, password, { stats, days7: covered(7), counts: history.counts }, oldOfficer);
+  // Opened with the previous password: always rewrite, so they move to the new one
+  const kept = (box) => (box?.current ? box.value : null);
+  const wroteHistory = await writeBox(historyFile, password, history, kept(oldHistory));
+  const wroteOfficer = await writeBox(officerFile, password, { stats, days7: covered(7), counts: history.counts }, kept(oldOfficer));
   console.log(`Officer data: history ${wroteHistory ? 'updated' : 'unchanged'}, stats ${wroteOfficer ? 'updated' : 'unchanged'} (${dates.length} day(s) of history).`);
 }

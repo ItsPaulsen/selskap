@@ -24,8 +24,13 @@ jobs:
           CLIENT_ID: ${{ secrets.BNET_CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.BNET_CLIENT_SECRET }}
           OFFICER_PASSWORD: ${{ secrets.OFFICER_PASSWORD }}
+          # Only while changing the officer password (see scripts/officer.mjs)
+          OFFICER_PASSWORD_PREVIOUS: ${{ secrets.OFFICER_PASSWORD_PREVIOUS }}
 
+      # Also after a failed fetch: the officer data can fail on its own while the public
+      # roster was written fine. A fetch that failed before writing leaves nothing to commit.
       - name: Commit updated data
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "roster-bot"
           git config user.email "roster-bot@users.noreply.github.com"

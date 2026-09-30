@@ -12,6 +12,12 @@ Roster and gear overview for a WoW guild, using the Battle.net API.
 When Forever gets API support, update `config.json`:
 `namespace`, `realm` and `guild`. Nothing else should need to change.
 
+## Changing the officer password
+
+Add the old one as the secret `OFFICER_PASSWORD_PREVIOUS`, then set the new
+`OFFICER_PASSWORD`. After the next run has re-encrypted the officer data, the
+previous one can be deleted. Without it, the run fails and leaves the history as it is.
+
 ## Run locally
 
     CLIENT_ID=xxx CLIENT_SECRET=yyy node scripts/fetch.mjs

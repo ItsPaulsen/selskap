@@ -34,14 +34,23 @@ async function getToken() {
 
 const token = await getToken();
 
+// Rate limits, server errors and dropped connections are usually gone a moment later,
+// so those get a few more tries (1s, 2s, ... apart) before counting as a failure
 async function api(path, namespace = cfg.namespace, attempt = 1) {
-  const res = await fetch(`${HOST}${path}?namespace=${namespace}&locale=${cfg.locale}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (res.status === 429 && attempt <= 5) {
+  const retry = async () => {
     await new Promise((r) => setTimeout(r, 1000 * attempt));
     return api(path, namespace, attempt + 1);
+  };
+  let res;
+  try {
+    res = await fetch(`${HOST}${path}?namespace=${namespace}&locale=${cfg.locale}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  } catch (err) {
+    if (attempt <= 5) return retry();
+    throw err;
   }
+  if ((res.status === 429 || res.status >= 500) && attempt <= 5) return retry();
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`${path} failed with status ${res.status}`);
   return res.json();
@@ -128,22 +137,41 @@ function druidRole(spec) {
   return { bear, cat, name: bear > cat ? 'Guardian' : 'Feral' };
 }
 
+// Last run's roster: to compare against, reuse item icons from, and fall back on
+let previous = null;
+try {
+  previous = JSON.parse(await fs.readFile(outFile, 'utf8'));
+} catch {
+  // First run (or unreadable file): nothing to compare against or reuse icons from
+}
+const before = new Map((previous?.members || []).map((m) => [m.slug, m]));
+
+// A lookup that still fails after its retries keeps what the last run had, so a Blizzard
+// outage doesn't blank characters on the site. A 404 is an answer, not a failure: it stays empty.
+let failures = 0;
+function keep(m, fields, what, err) {
+  failures++;
+  const old = before.get(m.slug);
+  for (const f of fields) m[f] = old?.[f] ?? null;
+  console.warn(`${what} failed for ${m.name}, keeping the last run's: ${err.message}`);
+}
+
 const logins = {};
 await pool(geared, async (m) => {
   try {
     const eq = await api(`/profile/wow/character/${cfg.realm}/${m.slug}/equipment`);
     m.gear = eq ? eq.equipped_items.map(slimItem) : null;
   } catch (err) {
-    console.warn(`Skipped ${m.name}: ${err.message}`);
-    m.gear = null;
+    keep(m, ['gear'], 'Gear', err);
   }
   try {
     const profile = await api(`/profile/wow/character/${cfg.realm}/${m.slug}`);
     m.ilvl = profile?.equipped_item_level ?? null;
     // Officer-only, so kept out of the public roster (see officer.mjs)
     if (profile?.last_login_timestamp) logins[m.slug] = profile.last_login_timestamp;
-  } catch {
-    m.ilvl = null;
+  } catch (err) {
+    // The last login falls back in officer.mjs, which has the previous one
+    keep(m, ['ilvl'], 'Profile', err);
   }
   try {
     // Character renders (avatar, inset, full body) for the detail view
@@ -152,9 +180,8 @@ await pool(geared, async (m) => {
     // Blizzard only has a full-body render for some Classic characters; everyone has an avatar
     m.render = assets['main-raw'] || null;
     m.avatar = assets.avatar || null;
-  } catch {
-    m.render = null;
-    m.avatar = null;
+  } catch (err) {
+    keep(m, ['render', 'avatar'], 'Media', err);
   }
   try {
     const sp = await api(`/profile/wow/character/${cfg.realm}/${m.slug}/specializations`);
@@ -167,17 +194,11 @@ await pool(geared, async (m) => {
     if (spec) delete spec.ranks;
     m.spec = spec;
   } catch (err) {
-    console.warn(`No spec for ${m.name}: ${err.message}`);
-    m.spec = null;
+    keep(m, ['spec'], 'Spec', err);
   }
 });
-
-let previous = null;
-try {
-  previous = JSON.parse(await fs.readFile(outFile, 'utf8'));
-} catch {
-  // First run (or unreadable file): nothing to compare against or reuse icons from
-}
+// Shows on the workflow run in GitHub, without failing it: the next run usually gets them
+if (failures) console.log(`::warning::${failures} character lookup(s) failed; the last run's data was kept for those.`);
 
 // Item icons and item levels (static item data). Reuse the ones from the last run so we
 // only look up new items.
@@ -219,15 +240,21 @@ members.sort((a, b) => a.name.localeCompare(b.name));
 // change even when the public roster doesn't
 await updateOfficerData(members, logins, new URL('data/', root), cfg);
 
-// Only write if something changed, so we don't commit (and redeploy) every hour
+// Only write if something changed, so we don't commit (and redeploy) every hour. Once a
+// day it writes anyway, to move checkedAt: the page uses it to tell a quiet roster from
+// a fetch that has stopped running.
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-if (previous && same(previous.members, members) && same(previous.rankNames, cfg.rankNames || {})) {
+const now = new Date().toISOString();
+const unchanged = previous && same(previous.members, members) && same(previous.rankNames, cfg.rankNames || {});
+if (unchanged && previous.checkedAt?.slice(0, 10) === now.slice(0, 10)) {
   console.log('No changes since last run.');
-  process.exit(0);
+  // Not exit(0): officer.mjs may have set a failing exit code
+  process.exit();
 }
 
 const out = {
-  updatedAt: new Date().toISOString(),
+  updatedAt: unchanged ? previous.updatedAt : now,
+  checkedAt: now,
   guild: { name: roster.guild.name, realm: roster.guild.realm.name, faction: roster.guild.faction?.name },
   rankNames: cfg.rankNames || {},
   gearMinLevel: cfg.gearMinLevel,
@@ -235,4 +262,4 @@ const out = {
 };
 
 await fs.writeFile(outFile, JSON.stringify(out, null, 1));
-console.log('Wrote data/roster.json');
+console.log(unchanged ? 'No roster changes; marked today as checked.' : 'Wrote data/roster.json');
