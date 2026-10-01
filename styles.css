@@ -359,9 +359,11 @@ button, input, select { font: inherit; color: inherit; }
 /* Row dividers run edge to edge in the card, content keeps the card's padding.
    Off-screen rows skip layout, which keeps the open/close slide smooth. */
 .roster > li {
+  /* How far the row reaches past its content to the card's edges (16 on phones) */
+  --row-bleed: 24px;
   border-bottom: 1px solid var(--line);
-  margin: 0 -24px;
-  padding: 0 24px;
+  margin: 0 calc(-1 * var(--row-bleed));
+  padding: 0 var(--row-bleed);
   content-visibility: auto;
   contain-intrinsic-size: auto 72px;
 }
@@ -395,6 +397,59 @@ button, input, select { font: inherit; color: inherit; }
   -webkit-user-select: none;
 }
 .row .strip-wrap { grid-column: 3; grid-row: 1; }
+
+/* The raid team's top three by parse (parsePlaces in app.js): a line of light in gold,
+   silver or bronze travelling round the edge of the whole character (its row, and the
+   open view when open), edge to edge in the card, with a faint glow just inside it. Gold
+   is Warcraft Logs' (as on the parses); silver and bronze are matched to it. Light on
+   every screen: the line and its glow are two small layers moved by a transform
+   animation (app.js), which the compositor runs without the main thread or any repaint,
+   and rows off screen skip it (content-visibility). With reduced motion it rests on a corner. */
+.roster > li.podium { position: relative; isolation: isolate; }
+.podium--1 { --medal: var(--p-gold); }
+.podium--2 { --medal: #c3c8d0; }
+.podium--3 { --medal: #c98b5e; }
+/* The ring: the whole item, edge to edge in the card, open view included, with its corners
+   (the last one's are rounded like the card's), cut down to its 1px edge by the mask, so
+   only the light shows on it */
+.row__ring {
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  overflow: hidden;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: opacity 300ms var(--ease);
+}
+/* The glow: the same light, faint, in a band fading in from the edge over 12px, under
+   the row's content */
+.row__ring--glow {
+  z-index: -1;
+  padding: 0;
+  opacity: 0.35;
+  --fade: transparent 12px;
+  mask: linear-gradient(#000, var(--fade)), linear-gradient(to top, #000, var(--fade)),
+    linear-gradient(to right, #000, var(--fade)), linear-gradient(to left, #000, var(--fade));
+  mask-composite: add;
+}
+/* Closing a character (app.js): its light goes at once, and fades back in once it's closed */
+.podium.is-rejoining .row__ring { opacity: 0; transition-duration: 0s; }
+/* Round, so it lights the same length of edge on every side and goes round the corners
+   without turning, brightest in the middle. Sized by app.js (--size): just under twice the
+   row's height, so from one edge it fades out before it reaches the other, and bigger round
+   an open character. Centred on the ring's top-left corner; the animation moves it from there */
+.row__light {
+  --size: 120px;
+  position: absolute;
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  background: radial-gradient(closest-side, var(--medal), transparent);
+  will-change: transform;
+}
 /* A small pill button on a field surface (Detaljer, the Warcraft Logs link) */
 .pill-button {
   display: inline-flex;
@@ -1121,7 +1176,7 @@ button, input, select { font: inherit; color: inherit; }
   /* One step below the roster card's 24, as 24 is below its 32 on desktop */
   .stat { border-radius: 16px; }
   .controls { margin: 0 -16px; padding: 0 16px 16px; }
-  .roster > li { margin: 0 -16px; padding: 0 16px; }
+  .roster > li { --row-bleed: 16px; }
   .row__chevron { display: block; }
   .row { grid-template-columns: 36px 1fr 20px; row-gap: 10px; min-height: 56px; padding: 8px 0; }
   /* No gear strip on phones: tap the character to see the gear */

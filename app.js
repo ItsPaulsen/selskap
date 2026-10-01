@@ -56,6 +56,8 @@ let data = null;
 let config = {};
 
 const $ = (sel) => document.querySelector(sel);
+// The reduced-motion setting: no slides, smooth scrolling or moving podium lights
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function stats(m) {
@@ -264,7 +266,100 @@ function subLine(m) {
   return m.ilvl ? `<b>${m.ilvl}</b> ilvl` : '';
 }
 
-function renderRow(m) {
+// The raid team's top three by parse, while sorting by parse: { slug: 1, 2 or 3 }, for the
+// gold, silver and bronze rings. A place is one more than the number of teammates with a
+// higher average, so a tie shares one (two golds, then bronze). From the whole team, not
+// the filtered list, so a search or class filter never hands a place to someone else;
+// empty by any other sort
+function parsePlaces() {
+  if (state.sort !== 'parse') return new Map();
+  const team = data.members.filter((m) => inView(m) && hasParses(m));
+  const places = team.map((m) => [m.slug, 1 + team.filter((o) => o.parses.avg > m.parses.avg).length]);
+  return new Map(places.filter(([, place]) => place <= 3));
+}
+const PLACE_WORDS = { 1: 'førsteplass', 2: 'andreplass', 3: 'tredjeplass' };
+
+// The top three's ring light (.row__ring in styles.css) goes round the character's edge as
+// a transform animation, which the compositor runs without the main thread. Its corner
+// timings depend on the ring's shape, so they're set from its size, and again whenever that
+// changes (a resize, the gear strip wrapping, every frame of opening or closing). It moves
+// at one speed on every screen and round an open character too, where a lap just takes
+// longer and the light is bigger, and it stays on its point of the edge while the size
+// changes. Closed rows keep in step on the page's clock: closing, the light goes at once
+// (.is-rejoining) and fades back in at its place on the clock when it's closed, so it's
+// never seen to jump. Each character's light keeps its place across re-renders (every
+// keystroke in the search) in lightState.
+// px per ms: round a phone's closed row in about 5 seconds, a desktop one in about 14
+const PODIUM_LIGHT_SPEED = 0.16;
+const podiumObserver = new ResizeObserver((entries) => entries.forEach((e) => runPodiumLight(e.target)));
+// slug → { along, at, w, h }: how far round the light was (px from the top-left corner,
+// clockwise) at a time, and the ring it was on
+const lightState = new Map();
+const lightAlong = (st, now) => (st.along + (now - st.at) * PODIUM_LIGHT_SPEED) % (2 * (st.w + st.h));
+
+// Where a light at `was` on the old ring is on a new one of the same width: the same point,
+// on the same side. On the bottom it keeps its place across and moves with the bottom edge;
+// on a side it keeps its height, as far down as the new bottom goes
+function samePoint(was, w, oh, h) {
+  if (was <= w) return was;
+  if (was <= w + oh) return w + Math.min(was - w, h);
+  if (was <= 2 * w + oh) return w + h + (was - w - oh);
+  return 2 * w + h + (h - Math.min(oh - (was - 2 * w - oh), h));
+}
+
+function runPodiumLight(ring) {
+  const li = ring.parentElement;
+  const row = li.querySelector('.row');
+  const slug = row.dataset.slug;
+  const w = ring.offsetWidth, h = ring.offsetHeight;
+  if (!w || !h) return;
+  const rowH = row.offsetHeight;
+  const perimeter = 2 * (w + h);
+  const closed = h <= rowH + 1;
+  const now = performance.now();
+  // Where the page's clock has a closed row's light
+  const clock = (now * PODIUM_LIGHT_SPEED) % perimeter;
+  const old = lightState.get(slug);
+  let along;
+  if (!old) along = closed ? clock : 0;
+  else if (old.w !== w) along = (lightAlong(old, now) / (2 * (old.w + old.h))) * perimeter;
+  else along = samePoint(lightAlong(old, now), w, old.h, h);
+  const offClock = Math.min(Math.abs(clock - along), perimeter - Math.abs(clock - along)) > 1;
+  if (closed) along = clock;
+  lightState.set(slug, { along, at: now, w, h });
+
+  // Just under twice the closed row's height, so lighting one edge it fades out before the
+  // other; open, as much bigger as the edge is longer, but never across the narrower side
+  const size = Math.min((2 * rowH - 8) * (perimeter / (2 * (w + rowH))), 2 * Math.min(w, h) - 8);
+  const at = (x, y, d) => ({ transform: `translate(${x}px, ${y}px)`, offset: d / perimeter });
+  const keyframes = [at(0, 0, 0), at(w, 0, w), at(w, h, w + h), at(0, h, 2 * w + h), at(0, 0, perimeter)];
+  // The line and its glow (the glow's ring is the same size)
+  for (const light of li.querySelectorAll('.row__light')) {
+    light.style.setProperty('--size', `${size}px`);
+    light.getAnimations().forEach((a) => a.cancel());
+    if (reduceMotion.matches) continue;
+    const anim = light.animate(keyframes, { duration: perimeter / PODIUM_LIGHT_SPEED, iterations: Infinity });
+    anim.currentTime = along / PODIUM_LIGHT_SPEED;
+  }
+
+  // Closing: gone at once. Closed: on the clock, and if it was gone or out of step, hidden
+  // in the same frame it moves there, then faded back in. Opening again: back at once
+  if (old?.w === w && h < old.h && !closed) li.classList.add('is-rejoining');
+  else if (old?.w === w && h > old.h) li.classList.remove('is-rejoining');
+  if (closed && (offClock || li.classList.contains('is-rejoining'))) {
+    li.classList.add('is-rejoining');
+    requestAnimationFrame(() => requestAnimationFrame(() => li.classList.remove('is-rejoining')));
+  }
+}
+
+// After each render: the new rings, if any (observing one runs it once)
+function startPodiumLights() {
+  podiumObserver.disconnect();
+  document.querySelectorAll('.row__ring:not(.row__ring--glow)').forEach((ring) => podiumObserver.observe(ring));
+}
+reduceMotion.addEventListener('change', startPodiumLights);
+
+function renderRow(m, places = new Map()) {
   // Searching for an item: highlight it in the strip and dim the rest
   const hits = itemHits(m);
   const cls = CLASSES[m.classId] || { name: 'Unknown', color: '#666' };
@@ -275,11 +370,14 @@ function renderRow(m) {
   // number the list is sorted by: the reason the character is where it is
   const sub = `<span class="sub">${subLine(m)}</span>`;
   const specTitle = m.spec ? `${specName(m)}: ${m.spec.trees}` : cls.name;
+  const place = places.get(m.slug);
 
-  return `<li>
+  // The ring goes round the whole character, so it follows the open view's height too
+  return `<li${place ? ` class="podium podium--${place}"` : ''}>
+    ${place ? '<span class="row__ring row__ring--glow" aria-hidden="true"><span class="row__light"></span></span><span class="row__ring" aria-hidden="true"><span class="row__light"></span></span>' : ''}
     <div class="row" data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}">
       <span class="spec-icon" title="${esc(specTitle)}" style="background-image:url('${ICON_URL(specIcon(m))}')">${levelBadge(m)}</span>
-      <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span>${sub}</span>
+      <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span>${place ? `<span class="sr-only">, ${PLACE_WORDS[place]} på parse i raidteamet</span>` : ''}${sub}</span>
       <div class="strip-wrap" aria-hidden="true"><div class="strip${hits ? ' is-searching' : ''}">${renderStrip(st, hits)}</div></div>
       ${tabler('chevron', 'row__chevron')}
     </div>
@@ -296,13 +394,15 @@ function render() {
   doneLoading();
   // The red missing-enchant marks under the gear only show when sorting by them
   $('#roster').classList.toggle('show-enchants', state.sort === 'enchants');
+  const places = parsePlaces();
   $('#roster').innerHTML = list.length
-    ? list.map(renderRow).join('')
+    ? list.map((m) => renderRow(m, places)).join('')
     : state.sort === 'enchants'
       ? '<li class="empty"><strong>No missing enchants.</strong>Everyone here is fully enchanted.</li>'
       : state.sort === 'parse' && !state.search
         ? '<li class="empty"><strong>Ingen parses her</strong></li>'
         : '<li class="empty"><strong>Ingen treff 😕</strong></li>';
+  startPodiumLights();
 }
 
 // The loading skeletons go on the first render, or when there's nothing to render
@@ -408,7 +508,6 @@ function scrollArea(area) {
 
 // Accordion slide, same timing as the design system's --motion-default
 const MOTION = { duration: 150, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' };
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 // Tailwind's sm, as in the CSS: below it the gear view has no character picture
 const phoneLayout = matchMedia('(max-width: 639px)');
 const rowFor = (slug) => $(`.row[data-slug="${CSS.escape(slug)}"]`);
