@@ -3,7 +3,7 @@
 // Run: CLIENT_ID=xxx CLIENT_SECRET=yyy node scripts/fetch.mjs
 
 import fs from 'node:fs/promises';
-import { updateOfficerData } from './officer.mjs';
+import { updateOfficerData, dataSource } from './officer.mjs';
 import { fetchParses } from './parses.mjs';
 import { isRaider } from '../officer-rules.mjs';
 
@@ -146,6 +146,14 @@ try {
 } catch {
   // First run (or unreadable file): nothing to compare against or reuse icons from
 }
+// Moved to another realm or game (config.json): nothing from the old one carries over, not
+// even as a fallback, since a character with the same name there is someone else. Files from
+// before the source was kept are for this guild.
+const source = dataSource(cfg);
+if (previous?.source && previous.source !== source) {
+  console.log(`::notice::The roster was for ${previous.source}, now ${source}: starting over.`);
+  previous = null;
+}
 const before = new Map((previous?.members || []).map((m) => [m.slug, m]));
 
 // A lookup that still fails after its retries keeps what the last run had, so a Blizzard
@@ -258,7 +266,7 @@ await updateOfficerData(members, logins, new URL('data/', root), cfg);
 // a fetch that has stopped running.
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const now = new Date().toISOString();
-const unchanged = previous && same(previous.members, members) && same(previous.raid ?? null, raid) && same(previous.rankNames, cfg.rankNames || {});
+const unchanged = previous && previous.source === source && same(previous.members, members) && same(previous.raid ?? null, raid) && same(previous.rankNames, cfg.rankNames || {});
 if (unchanged && previous.checkedAt?.slice(0, 10) === now.slice(0, 10)) {
   console.log('No changes since last run.');
   // Not exit(0): officer.mjs may have set a failing exit code
@@ -268,6 +276,8 @@ if (unchanged && previous.checkedAt?.slice(0, 10) === now.slice(0, 10)) {
 const out = {
   updatedAt: unchanged ? previous.updatedAt : now,
   checkedAt: now,
+  // Which guild this is for (see dataSource)
+  source,
   guild: { name: roster.guild.name, realm: roster.guild.realm.name, faction: roster.guild.faction?.name },
   rankNames: cfg.rankNames || {},
   gearMinLevel: cfg.gearMinLevel,

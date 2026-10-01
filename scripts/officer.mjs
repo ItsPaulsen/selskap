@@ -38,7 +38,7 @@ async function encrypt(password, value) {
   return { v: 1, iterations: ITERATIONS, salt: b64(salt), iv: b64(iv), data: b64(data) };
 }
 
-async function decrypt(password, box) {
+export async function decrypt(password, box) {
   const plain = await crypto.subtle.decrypt(
     { name: 'AES-GCM', iv: unb64(box.iv) },
     await key(password, unb64(box.salt)),
@@ -90,7 +90,7 @@ function groupGear(gear) {
   return groups;
 }
 // now/then: { slot: [id, ilvl] }. Returns the ids of the items that are upgrades.
-function upgrades(now, then) {
+export function upgrades(now, then) {
   const before = groupGear(then);
   const ids = [];
   for (const [group, items] of Object.entries(groupGear(now))) {
@@ -109,19 +109,6 @@ function upgrades(now, then) {
   return ids;
 }
 
-// Average item level to two decimals (Blizzard's equipped_item_level is rounded): every
-// slot but shirt and tabard, an empty one counting 0, and a two-hander counted in the
-// off hand as well. Null when an item's level is unknown.
-const ILVL_SLOTS = 17;
-function exactIlvl(gear) {
-  const worn = gear.filter((g) => !SKIP_SLOTS.has(g.slot));
-  if (worn.some((g) => g.ilvl == null)) return null;
-  let sum = worn.reduce((n, g) => n + g.ilvl, 0);
-  const main = worn.find((g) => g.slot === 'MAIN_HAND');
-  if (main?.twoHand && !worn.some((g) => g.slot === 'OFF_HAND')) sum += main.ilvl;
-  return Math.round((sum / ILVL_SLOTS) * 100) / 100;
-}
-
 // ── Best gear ──────────────────────────────────────────────────────────────
 // What a character wears at the hourly fetch can be fishing, fire resistance or PvP gear,
 // which would make them look behind (or upgraded, once the real gear is back on). So each
@@ -132,8 +119,11 @@ function exactIlvl(gear) {
 // are what's known when the item is seen; snapshots from before them have none.
 const NEEDS_ENCHANT = 1; // could be enchanted and isn't (needsEnchant)
 const TWO_HAND = 2;      // fills the off hand too
-const gearMap = (gear) => Object.fromEntries(gear.filter((g) => GEAR_SLOTS.includes(g.slot)).map((g) => [g.slot,
-  [g.id, g.ilvl ?? null, (needsEnchant(g) ? NEEDS_ENCHANT : 0) | (g.twoHand ? TWO_HAND : 0)]]));
+const RANGED_WEAPON = 4; // a bow, gun, crossbow or thrown weapon (counts in exactIlvl)
+const RANGED_WEAPONS = new Set(['Bow', 'Gun', 'Crossbow', 'Thrown']);
+export const gearMap = (gear) => Object.fromEntries(gear.filter((g) => GEAR_SLOTS.includes(g.slot)).map((g) => [g.slot,
+  [g.id, g.ilvl ?? null, (needsEnchant(g) ? NEEDS_ENCHANT : 0) | (g.twoHand ? TWO_HAND : 0)
+    | (g.slot === 'RANGED' && g.itemClass === 2 && RANGED_WEAPONS.has(g.subclass) ? RANGED_WEAPON : 0)]]));
 const level = (e) => e?.[1] ?? -1;
 const PAIRS = ['FINGER', 'TRINKET'];
 const WEAPONS = ['MAIN_HAND', 'OFF_HAND'];
@@ -141,7 +131,7 @@ const SINGLE = GEAR_SLOTS.filter((s) => !WEAPONS.includes(s) && !PAIRS.some((p) 
 
 // The better of two gear maps, slot by slot. On a tie the newer wins, and so does the newer
 // copy of the same item: it may have been enchanted since.
-function bestGear(older, newer) {
+export function bestGear(older, newer) {
   const out = {};
   for (const slot of SINGLE) {
     const a = older[slot], b = newer[slot];
@@ -173,9 +163,34 @@ function bestGear(older, newer) {
 }
 
 // The items exactIlvl and the enchant list take, from a gear map
-const gearItems = (map) => Object.entries(map).map(([slot, [id, ilvl, flags = 0]]) => ({
+export const gearItems = (map) => Object.entries(map).map(([slot, [id, ilvl, flags = 0]]) => ({
   slot, id, ilvl, ...(flags & TWO_HAND && { twoHand: true }), ...(flags & NEEDS_ENCHANT && { needsEnchant: true }),
+  ...(flags & RANGED_WEAPON && { rangedWeapon: true }),
 }));
+
+// Average item level to two decimals, counted the way Blizzard's equipped_item_level is
+// (which rounds down; checked against the whole guild, 165 of 167 the same): 16 slots, an
+// empty one counting 0, without shirt, tabard and the ranged slot. The weapons are two of
+// them: main and off hand (a two-hander twice), or a bow, gun, crossbow or thrown weapon
+// twice when that's more, a hunter's real weapon. Wands, relics, totems and idols don't
+// count. Null when a counted item's level is unknown. items: from gearItems.
+const ILVL_SLOTS = 16;
+export function exactIlvl(items) {
+  const bySlot = Object.fromEntries(items.map((g) => [g.slot, g]));
+  const { MAIN_HAND: main, OFF_HAND: offHand } = bySlot;
+  const ranged = bySlot.RANGED?.rangedWeapon ? bySlot.RANGED : null;
+  const armour = items.filter((g) => !['MAIN_HAND', 'OFF_HAND', 'RANGED'].includes(g.slot));
+  if ([...armour, main, offHand, ranged].some((g) => g && g.ilvl == null)) return null;
+  const melee = (main?.ilvl ?? 0) + (offHand ? offHand.ilvl : main?.twoHand ? main.ilvl : 0);
+  const weapons = Math.max(melee, ranged ? 2 * ranged.ilvl : 0);
+  const sum = armour.reduce((n, g) => n + g.ilvl, weapons);
+  return Math.round((sum / ILVL_SLOTS) * 100) / 100;
+}
+
+// Which guild the data is for. Moving to another realm or game (config.json) starts the
+// history over: a character with the same name there is someone new, and their gear from
+// here would count as their best for KIT_DAYS days
+export const dataSource = (cfg) => [cfg.region, cfg.namespace, cfg.realm, cfg.guild].join('/');
 
 const day = (d) => d.toISOString().slice(0, 10);
 const daysAgo = (n) => day(new Date(Date.now() - n * 864e5));
@@ -207,11 +222,19 @@ export async function updateOfficerData(members, logins, dataDir, config) {
     return;
   }
 
-  // History: { days: { 'YYYY-MM-DD': { slug: { gear } } }, counts, items }. gear is the best
+  // History: { source, days: { 'YYYY-MM-DD': { slug: { gear } } }, counts, items }. gear is the best
   // seen that day (see bestGear); days from before that hold the day's last fetch, with
   // Blizzard's ilvl too, and some have items: [ids] instead, from before item levels.
   // items: what the officer list shows for items seen missing an enchant, { id: [name, quality, icon] }
-  const history = structuredClone(oldHistory?.value || { days: {} });
+  // Files from before the source was kept are for this guild (it never moved)
+  const source = dataSource(config);
+  const moved = Boolean(oldHistory?.value.source) && oldHistory.value.source !== source;
+  if (moved) {
+    console.log(`::notice::Officer history was for ${oldHistory.value.source}, now ${source}: starting it over.`);
+    oldOfficer = null;
+  }
+  const history = moved ? { days: {} } : structuredClone(oldHistory?.value || { days: {} });
+  history.source = source;
   const today = day(new Date());
   const seenToday = history.days[today] || {};
   history.days[today] = Object.fromEntries(
@@ -246,7 +269,7 @@ export async function updateOfficerData(members, logins, dataDir, config) {
   };
 
   const stats = {};
-  let offByOne = 0;
+  let mismatches = 0;
   for (const m of members) {
     if (!m.gear) continue;
     const kit = kitAt(m.slug, today);
@@ -254,9 +277,9 @@ export async function updateOfficerData(members, logins, dataDir, config) {
     // A failed profile lookup this run keeps the last login we had
     const lastLogin = logins[m.slug] ?? oldOfficer?.value.stats?.[m.slug]?.lastLogin ?? null;
     const row = { lastLogin, ilvlExact: exactIlvl(items) };
-    // A sanity check on the exact average, on what's worn now (what Blizzard's goes by)
-    const worn = exactIlvl(m.gear);
-    if (worn != null && m.ilvl != null && Math.abs(worn - m.ilvl) > 1) offByOne++;
+    // A check on the formula, on what's worn now (what Blizzard's goes by), which rounds down
+    const worn = exactIlvl(gearItems(gearMap(m.gear)));
+    if (worn != null && m.ilvl != null && Math.floor(worn) !== m.ilvl) mismatches++;
     // Slots upgraded in the last 7 days (null without item levels to compare), for Henger etter:
     // best gear now against the best gear then, so swapping between gear they have isn't one
     const then = since(7) && kitAt(m.slug, since(7));
@@ -275,8 +298,8 @@ export async function updateOfficerData(members, logins, dataDir, config) {
   // tiles can show how they've moved (the trend since a week ago)
   history.counts[today] = officerCounts(members, (m) => stats[m.slug] || {}, config);
 
-  // A sanity check on the exact average against Blizzard's rounded one
-  if (offByOne) console.log(`Exact item level differs from Blizzard's by more than 1 for ${offByOne} character(s).`);
+  // A few are normal (two wand users are a fraction off); many more means Blizzard changed theirs
+  if (mismatches) console.log(`Exact item level, rounded down, isn't Blizzard's for ${mismatches} character(s).`);
 
   // Opened with the previous password: always rewrite, so they move to the new one
   const kept = (box) => (box?.current ? box.value : null);
