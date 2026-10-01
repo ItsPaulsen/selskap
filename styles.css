@@ -3,9 +3,12 @@
   --stone: #121316;
   --surface: #17181c;
   --panel: #1b1c21;
-  --line: #26272c;  /* as azortharion.com: quiet enough on Windows monitors, where most of the guild is */
-  --field: #2a2b30;  /* search, dropdown, chips, empty gear slots */
-  --field-hover: #313238;  /* hover and active on fields, chips and menu items */
+  /* Lines and fields are white laid over whatever is under them, so they keep their contrast
+     on every surface (the top three's tinted rows, sheets, menus). The amounts give the
+     greys they started as on --surface: #26272c, #2a2b30 and #313238 */
+  --line: rgb(255 255 255 / 0.067);  /* as azortharion.com: quiet enough on Windows monitors, where most of the guild is */
+  --field: rgb(255 255 255 / 0.084);  /* search, dropdown, chips, empty gear slots */
+  --field-hover: rgb(255 255 255 / 0.116);  /* hover and active on fields, chips and menu items */
   --active: #55565c;  /* selected chip */
   --hairline: rgba(255, 255, 255, 0.12);  /* empty gear slots, search button divider */
   --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2), 0 0 12px 0 rgb(0 0 0 / 0.14);  /* cards and popovers */
@@ -407,19 +410,22 @@ button, input, select { font: inherit; color: inherit; }
    without the main thread or any repaint, and rows off screen skip it
    (content-visibility). With reduced motion it rests on the top edge. */
 .roster > li.podium { position: relative; isolation: isolate; }
-.podium--1 { --medal: var(--p-gold); }
-.podium--2 { --medal: #c3c8d0; }
-.podium--3 { --medal: #c98b5e; }
-/* Their hover (and opening) surface: the usual one (--panel: OKLCH lightness 0.2276,
-   chroma 0.0098), as light, turned to their medal's hue with half its colour: gold and
-   bronze are warm against the usual cool grey, so even its own amount of colour stands
-   out. Mixing the medal in would make it lighter than the others' hover too. Browsers
-   without relative colours keep the usual one */
+/* --tint: how far their surface goes from the usual one to their medal's hue (below) */
+.podium--1 { --medal: var(--p-gold); --tint: 35%; }
+.podium--2 { --medal: #c3c8d0; --tint: 100%; }
+.podium--3 { --medal: #c98b5e; --tint: 37%; }
+/* Their surface, always (closed, open, hovered): the usual hover surface (--panel: OKLCH
+   lightness 0.2276, chroma 0.0098), as light, moved towards their medal's hue (at half
+   that chroma) by --tint. Each lands as far from the usual surface (OKLab distance 0.005),
+   so the three tints read as one level: the usual surface is a cool grey, so silver gets
+   there all the way and warm gold and bronze in about a third. Mixing the medal colour
+   in would make it lighter too. Browsers without relative colours use the usual hover
+   surface. The lines and fields on it are white laid over it (--line, --field), so they
+   pick up the tint */
+.roster > li.podium { --row-hover: var(--panel); background: var(--row-hover); --row-surface: var(--row-hover); }
 @supports (color: oklch(from red l c h)) {
-  .podium { --row-hover: oklch(from var(--medal) 0.2276 0.005 h); }
+  .roster > li.podium { --row-hover: color-mix(in oklab, oklch(from var(--medal) 0.2276 0.005 h) var(--tint), var(--panel)); }
 }
-/* Open, they keep it (everyone else's open view is plain) */
-.roster > li.podium:has(> .row[aria-expanded="true"]) { background: var(--row-hover, var(--panel)); --row-surface: var(--row-hover, var(--panel)); }
 /* The whole item, edge to edge in the card, open view included, with its corners (the
    last one's are rounded like the card's), under the row's content */
 .podium__ring {
