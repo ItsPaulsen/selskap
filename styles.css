@@ -1196,15 +1196,6 @@ button, input, select { font: inherit; color: inherit; }
 .item-pop .item-tip { padding: 0; font-size: 13px; line-height: 17px; }
 .item-pop__name { display: block; font-size: 15px; line-height: 19px; font-weight: 500; text-shadow: var(--text-halo); }
 
-/* While a bottom sheet is open the page background is the sheet's colour. After the page
-   has been scrolled, iOS Safari ends a bottom sheet above its toolbar and fills the strip
-   below with a colour of its own: the sheet's when it's short, but a tall one (a long
-   tooltip or list) doesn't count as a bottom bar, and it falls back to the page's, which
-   showed as a darker band. The page itself is hidden behind the backdrop meanwhile */
-body:has(.sheet--bottom[open]) { background: var(--surface); }
-@media (max-width: 639px) {
-  body:has(.sheet[open]) { background: var(--surface); }
-}
 /* Item sheet (touch screens' item tooltip): a bottom sheet at any width, so it has the
    bottom sheet's drag handle and cap here too. 16 above and below: the item's 36px icon
    already makes the header taller than a title */
