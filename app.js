@@ -178,13 +178,6 @@ function renderSlot(st, key, hits) {
   </div>`;
 }
 
-// Warcraft Logs character page. The host is in config.json (sod. for Living Flame),
-// so switching to WoW Forever is a config change.
-function logsUrl(m) {
-  if (!config.warcraftlogs || !config.region || !config.realm) return '';
-  return `${config.warcraftlogs}/character/${config.region}/${config.realm}/${encodeURIComponent(m.name.toLowerCase())}`;
-}
-
 // ── Parses (Warcraft Logs) ─────────────────────────────────────────────────
 // Best parses for the raid tier in data.raid (see scripts/parses.mjs): m.parses is
 // { avg, best: [per boss in raid order, null if not killed] }. Coloured by Warcraft Logs'
@@ -928,7 +921,7 @@ async function init() {
   syncFog();
   bind();
   parseSheetInit();
-  itemSheetInit();
+  sheetInit($('#item-sheet'));
   itemTipInit();
   try {
     // no-cache: always checked with the server, but an unchanged file comes back as a
@@ -1380,9 +1373,8 @@ function showSheet(sheet) {
   viewport.focus({ preventScroll: true });
 }
 
-// A character's parses, one boss per row in raid order, with the link to Warcraft Logs
-// at the bottom for everything else. With parses in more than one tier, a row of chips
-// under the header switches between them (raid art and that tier's average, like the
+// A character's parses, one boss per row in raid order. With parses in more than one
+// tier, a row of chips above the list switches between them (raid art and that tier's average, like the
 // class chips' icon and count); the current tier is the one it opens on
 let parseSheetMember = null;
 let refreshTierChips = () => {};
@@ -1405,9 +1397,6 @@ function openParseSheet(slug) {
   }).join('');
   chips.scrollLeft = 0;
   drawParseTier(tiers[0]);
-  const logs = sheet.querySelector('[data-parse-logs]');
-  logs.href = logsUrl(m);
-  logs.hidden = !logs.href;
   showSheet(sheet);
   // The row was hidden or empty until now, so its edge fades are measured once it's shown
   refreshTierChips();
@@ -1545,12 +1534,16 @@ function linkTooltip(link) {
   const worn = new Set((m?.gear || []).map((g) => String(g.id)));
   return itemTooltip(id, link.dataset.wowhead || '').then(
     (t) => ({ quality, html: tooltipBody(t.tooltip, worn) }),
-    () => ({ quality, html: '<p class="item-tip__error">Fikk ikke hentet detaljene. Se dem på Wowhead.</p>' }),
+    () => ({ quality, html: '<p class="item-tip__error">Fikk ikke hentet detaljene.</p>' }),
   );
 }
 
+// The gear link the item sheet shows, so a slow tooltip only fills it if it's still that item's
+let itemSheetLink = null;
+
 async function openItemSheet(link) {
   const sheet = $('#item-sheet');
+  itemSheetLink = link;
   const quality = linkQuality(link);
   const pending = linkTooltip(link);
   // Wait a moment for the tooltip, so the sheet slides up at its full height instead of
@@ -1559,14 +1552,13 @@ async function openItemSheet(link) {
   const tip = sheet.querySelector('.item-tip');
   const fill = (res) => { tip.innerHTML = res.html; };
   sheet.querySelector('.sheet__title').innerHTML = `<span class="icon q-${quality}" style="${esc(link.getAttribute('style') || '')}"></span><span class="t-${quality}">${esc(link.getAttribute('aria-label'))}</span>`;
-  sheet.querySelector('[data-item-wowhead]').href = link.href;
   if (ready) fill(ready);
   else tip.innerHTML = `<div class="item-tip__loading">${SPINNER}</div>`;
   showSheet(sheet);
   if (ready) return;
   const res = await pending;
   // Still this item (not closed, or another opened meanwhile)
-  if (sheet.open && sheet.querySelector('[data-item-wowhead]').href === link.href) fill(res);
+  if (sheet.open && itemSheetLink === link) fill(res);
 }
 
 // ── Item tooltip (desktop) ─────────────────────────────────────────────────
@@ -1693,28 +1685,10 @@ function dragToClose(sheet) {
   header.addEventListener('pointercancel', end);
 }
 
-function itemSheetInit() {
-  const sheet = $('#item-sheet');
-  const wowhead = sheet.querySelector('[data-item-wowhead]');
-  wowhead.innerHTML = `Wowhead${tabler('externalLink', 'pill-button__icon')}`;
-  // As with the Warcraft Logs link: back from the new tab, focus stays off the button
-  wowhead.addEventListener('click', () => {
-    setTimeout(() => sheet.querySelector('.sheet__scroll').focus({ preventScroll: true }));
-  });
-  sheetInit(sheet);
-}
-
 function parseSheetInit() {
   const sheet = $('#parse-sheet');
-  const logs = sheet.querySelector('[data-parse-logs]');
-  logs.innerHTML = `Warcraft Logs${tabler('externalLink', 'pill-button__icon')}`;
-  // The link opens a new tab; coming back, the browser would hand focus back to it and
-  // show its ring. Park focus on the list again instead, as on open
-  logs.addEventListener('click', () => {
-    setTimeout(() => sheet.querySelector('.sheet__scroll').focus({ preventScroll: true }));
-  });
   // A tier chip swaps the list under it; the chips stay as they are (just which is
-  // pressed), so focus stays on the one clicked, and the list starts from the top again
+  // pressed), so focus stays on the one clicked, and the sheet scrolls back to the top
   const chips = $('#tier-chips');
   chips.addEventListener('click', (e) => {
     const chip = e.target.closest('.chip');

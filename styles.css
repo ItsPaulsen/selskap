@@ -482,7 +482,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 .podium__light::before { bottom: auto; height: 1px; }
 .podium__light::after { opacity: 0.35; mask: linear-gradient(#000, transparent); }
-/* A small pill button on a field surface (Detaljer, the Warcraft Logs link) */
+/* A small pill button on a field surface (Detaljer) */
 .pill-button {
   display: inline-flex;
   align-items: center;
@@ -1202,8 +1202,9 @@ button, input, select { font: inherit; color: inherit; }
 /* Title: the item's icon and its name in quality colour */
 .item-sheet__title { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .item-sheet__title .icon { flex: none; width: 36px; height: 36px; border: 1px solid; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
-/* Wowhead's tooltip, in the site's type and Wowhead's colours (q = their yellow) */
-.item-tip { padding: 4px 12px 8px; font-size: 14px; line-height: 20px; text-shadow: var(--text-halo); }
+/* Wowhead's tooltip, in the site's type and Wowhead's colours (q = their yellow); 24 from
+   the sheet's sides and bottom with the scroll area's 12 */
+.item-tip { padding: 4px 12px 12px; font-size: 14px; line-height: 20px; text-shadow: var(--text-halo); }
 .item-tip table { width: 100%; border-collapse: collapse; }
 .item-tip td, .item-tip th { padding: 0; vertical-align: top; }
 .item-tip th { font-weight: 400; text-align: right; }
@@ -1222,13 +1223,10 @@ button, input, select { font: inherit; color: inherit; }
 .item-tip__loading { display: flex; justify-content: center; padding: 24px 0; color: var(--muted); }
 .item-tip__error { margin: 0; color: var(--muted); }
 
-/* Sheet footer: one action under the list (the parse sheet's Warcraft Logs link), full
-   width and with no line above it */
-.sheet__footer { padding: 16px 24px; }
-.sheet__footer .pill-button { width: 100%; }
-/* Parse sheet's tier chips: under the header line, starting at 24 like the title; they
-   stay put while the list under them scrolls */
-.sheet__chips { padding: 16px 24px 0; }
+/* Parse sheet's tier chips: first in the list, so they scroll away with it; as they were
+   above it, 16 under the header line, 24 above the summary (12 of it the summary's) and
+   starting at 24 like the title (the scroll area's 12 plus 12) */
+.sheet__chips { padding: 4px 12px 12px; }
 .sheet__chips[hidden] { display: none; }
 /* Parse sheet: the average first, then a row per boss (12px in, like the rows) */
 .parse-sheet__sum { display: flex; flex-direction: column; padding: 12px 12px 16px; }

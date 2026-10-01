@@ -138,17 +138,17 @@
           <button class="sheet__close" type="button" aria-label="Lukk" data-sheet-close></button>
         </div>
       </header>
-      <!-- One chip per raid tier the character has parses in (only with more than one) -->
-      <div class="sheet__chips" hidden>
-        <div class="chips" id="tier-chips" role="group" aria-label="Raid"></div>
-      </div>
       <div class="sheet__body scroll-area" data-scroll-area>
-        <div class="scroll-area__viewport sheet__scroll"><div class="parse-sheet"></div></div>
+        <div class="scroll-area__viewport sheet__scroll">
+          <!-- One chip per raid tier the character has parses in (only with more than one);
+               they scroll away with the list -->
+          <div class="sheet__chips" hidden>
+            <div class="chips" id="tier-chips" role="group" aria-label="Raid"></div>
+          </div>
+          <div class="parse-sheet"></div>
+        </div>
         <div class="scroll-area__bar" aria-hidden="true"><div class="scroll-area__thumb"></div></div>
       </div>
-      <footer class="sheet__footer">
-        <a class="pill-button" data-parse-logs target="_blank" rel="noopener" aria-label="Warcraft Logs (åpnes i ny fane)"></a>
-      </footer>
     </div>
   </dialog>
 
@@ -165,9 +165,6 @@
         <div class="scroll-area__viewport sheet__scroll"><div class="item-tip"></div></div>
         <div class="scroll-area__bar" aria-hidden="true"><div class="scroll-area__thumb"></div></div>
       </div>
-      <footer class="sheet__footer">
-        <a class="pill-button" data-item-wowhead target="_blank" rel="noopener" aria-label="Wowhead (åpnes i ny fane)"></a>
-      </footer>
     </div>
   </dialog>
 
