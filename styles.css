@@ -404,22 +404,24 @@ button, input, select { font: inherit; color: inherit; }
 /* The raid team's top three by parse (parsePlaces in app.js): a line of light in gold,
    silver or bronze travelling round the edge of the whole character (its row, and the
    open view when open), edge to edge in the card, with a faint glow just inside it. Gold
-   is Warcraft Logs' (as on the parses); silver and bronze are matched to it. Light on
-   every screen: the light slides through four edge strips (app.js), bending round the
-   corners at its full length, moved by transform animations that the compositor runs
-   without the main thread or any repaint, and rows off screen skip it
+   is Warcraft Logs' (as on the parses) turned yellower; silver and bronze are matched to
+   it. Light on every screen: the light slides through four edge strips (app.js), bending
+   round the corners at its full length, moved by transform animations that the
+   compositor runs without the main thread or any repaint, and rows off screen skip it
    (content-visibility). With reduced motion it rests on the top edge. */
 .roster > li.podium { position: relative; isolation: isolate; }
 /* Their surface (below) and what their hover mixes in (--lift of --lift-to). Silver is
    neutral grey rather than its medal's own hue: that leans a little cyan, which next to
-   the usual blue-grey reads as green */
-.podium--1 { --medal: var(--p-gold); --tint-to: oklch(0.2276 0.007 100); --lift-to: var(--medal); --lift: 1.9%; }
+   the usual blue-grey reads as green. Gold is Warcraft Logs' gold (--p-gold) turned to
+   yellow (hue 102, where red and green are even): its own hue leans orange, which as a
+   faint tint on this dark reads as skin tone */
+.podium--1 { --medal: oklch(0.8496 0.0996 102); --tint-to: oklch(0.2276 0.0045 102); --lift-to: var(--medal); --lift: 1.9%; }
 .podium--2 { --medal: #c3c8d0; --tint-to: oklch(0.2345 0 0); --lift-to: oklch(0.8313 0 0); --lift: 2%; }
 .podium--3 { --medal: #c98b5e; --tint-to: oklch(0.2276 0.003 56.3); --lift-to: var(--medal); --lift: 2.6%; }
 /* Their surface, always (closed, open, hovered): as light as the usual hover surface
    (--panel: OKLCH lightness 0.2276), with the same small amount of colour each (chroma
-   0.003) in its own direction from neutral: gold a touch warm (over twice as much, 0.007,
-   and yellower, so first place reads as gold and a little ahead), bronze a touch rose, and
+   0.003) in its own direction from neutral: gold a touch yellow (half again as much,
+   0.0045, so first place is a little ahead), bronze a touch rose, and
    silver neutral grey, a touch lighter (0.2345) to stand as far from the usual blue-grey
    as they do (OKLab 0.012): it can't take on more colour and stay neutral. (The same
    distance as a tint from the usual surface instead lands all three on neutral grey.) Mixing the medal colour in would make it lighter too. The lines and fields on it
