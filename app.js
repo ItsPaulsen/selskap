@@ -325,8 +325,8 @@ const podiumObserver = new ResizeObserver((entries) => entries.forEach((e) => ru
 // Back on screen after scrolling away, it's made anew (from the clock): Safari can leave an
 // animation stopped once its row has been off screen
 const podiumOnScreen = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && runPodiumLight(e.target)));
-// slug → { along, at, w, h }: how far round the light was (px from the top-left corner,
-// clockwise) at a time, and the ring it was on
+// slug → { along, at, w, h, length }: how far round the light's head was (px from the
+// top-left corner, clockwise) at a time, the ring it was on and the line's length
 const lightState = new Map();
 const lightAlong = (st, now) => (st.along + (now - st.at) * PODIUM_LIGHT_SPEED) % (2 * (st.w + st.h));
 
@@ -380,13 +380,20 @@ function runPodiumLight(ring) {
   if (!old) along = closed ? clock : 0;
   else if (old.w !== w) along = (lightAlong(old, now) / (2 * (old.w + old.h))) * perimeter;
   else along = samePoint(lightAlong(old, now), w, old.h, h);
+  // The line: twice the closed row's height, less a little; open, as much longer as the
+  // edge is, and three times that again, growing with the slide (how far the open view is
+  // down: its content's full height even while the slide clips it). Never so long that
+  // it's on both ends of an edge at once
+  const view = row.nextElementSibling;
+  const opened = view ? Math.min(1, (h - rowH) / Math.max(1, view.scrollHeight)) : 0;
+  const length = Math.min((4 * rowH - 16) * (perimeter / (2 * (w + rowH))) * (1 + 2 * opened), perimeter - Math.max(w, h) - 1);
+  // `along` is the line's head, so a longer line would grow only behind it: move the head
+  // on by half the change, so it grows (and shrinks) the same at both ends
+  if (old?.length && !closed) along = (((along + (length - old.length) / 2) % perimeter) + perimeter) % perimeter;
   const offClock = Math.min(Math.abs(clock - along), perimeter - Math.abs(clock - along)) > 1;
   if (closed) along = clock;
-  lightState.set(slug, { along, at: now, w, h });
+  lightState.set(slug, { along, at: now, w, h, length });
 
-  // The line: twice the closed row's height, less a little; open, as much longer as the
-  // edge is (never so long that it's on both ends of an edge at once)
-  const length = Math.min((4 * rowH - 16) * (perimeter / (2 * (w + rowH))), perimeter - Math.max(w, h) - 1);
   // The four edges, clockwise from the top-left corner: where each starts along the way
   // round, its length, and where its strip sits (turned so it runs the same way)
   const edges = [
@@ -1359,6 +1366,7 @@ function sheetInit(sheet, onClick) {
     onClick?.(e);
   });
   scrollArea(sheet.querySelector('[data-scroll-area]'));
+  dragToClose(sheet);
 }
 
 function showSheet(sheet) {
@@ -1633,8 +1641,9 @@ function itemTipInit() {
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && current) hide(); }, true);
 }
 
-// Drag the bottom sheet down by its header to close it: it follows the finger, and let go
-// past a quarter of its height (or flicked down) it slides out; otherwise it springs back
+// Drag a bottom sheet down by its header to close it: it follows the finger, and let go
+// past a quarter of its height (or flicked down) it slides out; otherwise it springs back.
+// The item sheet is one at any width, the others only on phones (styles.css)
 function dragToClose(sheet) {
   const header = sheet.querySelector('.sheet__header');
   let start = null;
@@ -1652,6 +1661,7 @@ function dragToClose(sheet) {
   };
   header.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' || e.target.closest('button')) return;
+    if (!sheet.classList.contains('sheet--bottom') && !phoneLayout.matches) return;
     start = { y: e.clientY, t: e.timeStamp };
     prev = start;
     last = start;
@@ -1685,7 +1695,6 @@ function dragToClose(sheet) {
 
 function itemSheetInit() {
   const sheet = $('#item-sheet');
-  dragToClose(sheet);
   const wowhead = sheet.querySelector('[data-item-wowhead]');
   wowhead.innerHTML = `Wowhead${tabler('externalLink', 'pill-button__icon')}`;
   // As with the Warcraft Logs link: back from the new tab, focus stays off the button
