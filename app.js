@@ -305,6 +305,9 @@ const PODIUM_RING = `<span class="podium__ring" aria-hidden="true">${'<span clas
 // px per ms: round a phone's closed row in about 5 seconds, a desktop one in about 14
 const PODIUM_LIGHT_SPEED = 0.16;
 const podiumObserver = new ResizeObserver((entries) => entries.forEach((e) => runPodiumLight(e.target)));
+// Back on screen after scrolling away, it's made anew (from the clock): Safari can leave an
+// animation stopped once its row has been off screen
+const podiumOnScreen = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && runPodiumLight(e.target)));
 // slug → { along, at, w, h }: how far round the light was (px from the top-left corner,
 // clockwise) at a time, and the ring it was on
 const lightState = new Map();
@@ -409,7 +412,11 @@ function runPodiumLight(ring) {
 // After each render: the new rings, if any (observing one runs it once)
 function startPodiumLights() {
   podiumObserver.disconnect();
-  document.querySelectorAll('.podium__ring').forEach((ring) => podiumObserver.observe(ring));
+  podiumOnScreen.disconnect();
+  document.querySelectorAll('.podium__ring').forEach((ring) => {
+    podiumObserver.observe(ring);
+    podiumOnScreen.observe(ring);
+  });
 }
 reduceMotion.addEventListener('change', startPodiumLights);
 
