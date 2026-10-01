@@ -14,8 +14,13 @@
   <script>try { if (Number(localStorage.getItem('officer-remembered')) > Date.now()) document.documentElement.classList.add('is-unlocked'); } catch { /* storage blocked */ }</script>
 </head>
 <body>
-  <!-- Slow drifting fog over the backdrop art, faded with it (three texture layers) -->
-  <div class="fog" aria-hidden="true"><i></i><i></i><i></i></div>
+  <!-- The backdrop band: art, slow drifting fog (three texture layers) and a veil, in one
+       fixed element (see .backdrop) -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__art"></div>
+    <div class="fog"><i></i><i></i><i></i></div>
+    <div class="backdrop__veil"></div>
+  </div>
   <header class="top">
     <h1 id="guild-name">Selskap</h1>
     <p id="guild-meta" class="meta"><span class="skeleton sk-meta" aria-hidden="true"></span></p>

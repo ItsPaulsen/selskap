@@ -86,46 +86,39 @@ body {
 input, textarea { cursor: text; }
 a[href] { cursor: pointer; }
 
-/* Backdrop art: full width, at the bottom of the screen behind the content,
-   dimmed and faded up into the page background */
-/* Backdrop band at the bottom of the screen, three layers (in paint order):
-   art (body::before), drifting fog (.fog), then a dark veil (body::after) over both.
-   All three share the same upward fade. */
-body::before, body::after {
-  content: '';
+/* The backdrop band at the bottom of the screen, behind the content: full width, three
+   layers (in paint order) art, drifting fog and a dark veil, each faded up into the page
+   background. One fixed element with the page colour behind the layers: iOS 26
+   Safari doesn't draw fixed content behind its floating toolbar, and fills that strip
+   with the background colour of the fixed element at the edge instead, which with no
+   colour of its own came out black. Short of the scrollbar's width while the page is
+   locked (a sheet or dialog open), so the band keeps its width and the cover-scaled art
+   doesn't shift when the bar goes */
+.backdrop {
   position: fixed;
-  /* Short of the scrollbar's width while the page is locked (a sheet or dialog open), so
-     the band keeps its width and the cover-scaled art doesn't shift when the bar goes */
-  inset: var(--band-top) var(--scrollbar-comp, 0px) auto 0;
-  height: var(--band-height);
-  z-index: -1;
-  mask-image: var(--band-fade);
-  pointer-events: none;
-}
-body::before {
-  background: url('assets/backdrop.jpg') center 65% / cover no-repeat;
-  filter: saturate(0.75);
-  opacity: 0.4;
-}
-/* Page-colored veil, darkest at the bottom where the grass is greenest; it dims the fog too */
-body::after {
-  background: linear-gradient(to top, rgba(18, 19, 22, 0.6), rgba(18, 19, 22, 0.15) 60%);
-}
-
-/* Fog drifting across the backdrop, in the same bottom band and with the same fade.
-   After the classic CSS fog animation: three fog-texture layers, each two viewport
-   widths wide (the texture twice), sliding left forever while their opacity pulses
-   on different rhythms. Slowed down here, and moved with transform instead of left. */
-.fog {
-  position: fixed;
-  /* Same as the art: keeps its width while the page is locked */
   inset: var(--band-top) var(--scrollbar-comp, 0px) auto 0;
   height: var(--band-height);
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  mask-image: var(--band-fade);
+  background-color: var(--stone);
 }
+/* Each layer faded on its own (fading them together blends them differently) */
+.backdrop > * { position: absolute; inset: 0; mask-image: var(--band-fade); }
+.backdrop__art {
+  background: url('assets/backdrop.jpg') center 65% / cover no-repeat;
+  filter: saturate(0.75);
+  opacity: 0.4;
+}
+/* Page-colored veil, darkest at the bottom where the grass is greenest; it dims the fog too */
+.backdrop__veil {
+  background: linear-gradient(to top, rgba(18, 19, 22, 0.6), rgba(18, 19, 22, 0.15) 60%);
+}
+
+/* Fog drifting across the art. After the classic CSS fog animation: three fog-texture
+   layers, each two viewport widths wide (the texture twice), sliding left forever while
+   their opacity pulses on different rhythms. Slowed down here, and moved with transform
+   instead of left. */
 .fog i {
   position: absolute;
   inset: 0 auto 0 0;
