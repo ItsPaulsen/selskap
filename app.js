@@ -318,22 +318,24 @@ function samePoint(was, w, oh, h) {
   return 2 * w + h + (h - Math.min(oh - (was - 2 * w - oh), h));
 }
 
-// One edge's light over a lap, as the head of the line goes round from the top-left corner:
-// the line's start on the strip is the head's distance into the edge less the line's
-// length, from off the strip before it (-length) to off it after (len), where it waits
-// for the next lap. That's straight between the points where it comes on and goes off,
+// Where one edge's light is when the head of the line is `d` round from the top-left
+// corner: the line's start on the strip is the head's distance into the edge less the
+// line's length, from off the strip before it (-length) to off it after (len), where it
+// waits for the next lap. `end`: arriving at d (at the edge's start, a lap's end)
+function edgeAt(start, len, length, perimeter, d, end = false) {
+  const m = (((d - start) % perimeter) + perimeter) % perimeter;
+  return Math.min((end && m === 0 ? perimeter : m) - length, len);
+}
+
+// One edge's light over a lap: straight between the points where it comes on and goes off,
 // and a jump from after to before (unseen, both off the strip) as the head passes the
 // edge's start
 function edgeKeyframes(start, len, length, perimeter) {
-  const into = (d, end) => {
-    const m = (((d - start) % perimeter) + perimeter) % perimeter;
-    return Math.min((end && m === 0 ? perimeter : m) - length, len);
-  };
   const points = [...new Set([0, start % perimeter, (start + len + length) % perimeter, perimeter])].sort((a, b) => a - b);
   const frames = [];
   for (const d of points) {
     // Arriving at d, then leaving it (two frames at one point: a jump)
-    const values = [d > 0 && into(d, true), d < perimeter && into(d, false)].filter((v) => v !== false);
+    const values = [d > 0 && edgeAt(start, len, length, perimeter, d, true), d < perimeter && edgeAt(start, len, length, perimeter, d)].filter((v) => v !== false);
     for (const v of new Set(values)) frames.push({ transform: `translateX(${v}px)`, offset: d / perimeter });
   }
   return frames;
@@ -384,7 +386,10 @@ function runPodiumLight(ring) {
       light.style.transform = `translateX(${i ? -length : Math.min(24, len - length)}px)`;
       return;
     }
-    light.style.transform = '';
+    // Where the animation has it now: a new animation starts a frame later, and until then
+    // this shows (as every frame of opening or closing makes a new one, anywhere else
+    // would flicker)
+    light.style.transform = `translateX(${edgeAt(start, len, length, perimeter, along)}px)`;
     const anim = light.animate(edgeKeyframes(start, len, length, perimeter), { duration: perimeter / PODIUM_LIGHT_SPEED, iterations: Infinity });
     anim.currentTime = along / PODIUM_LIGHT_SPEED;
   });
