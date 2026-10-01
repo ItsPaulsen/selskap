@@ -3,7 +3,11 @@
 // daily counts kept in the history (for the week-on-week trend) are one calculation.
 //
 // A character is the public roster entry; its officer row ("o") comes from the
-// encrypted officer data: { lastLogin, ilvlExact, upgrades7, ... }.
+// encrypted officer data: { lastLogin, ilvlExact, upgrades7, unenchanted }.
+//
+// The gear in the officer row is each character's best from the last KIT_DAYS days (see
+// scripts/officer.mjs), not what they wear right now: an hour in fishing or fire
+// resistance gear doesn't make anyone look behind or missing enchants.
 
 export const STALE_DAYS = 14;
 // Ranks 0 (GM), 1 (officer) and 2 (raider) count as the raid team
@@ -13,6 +17,8 @@ export const ENCHANTABLE = new Set(['HEAD', 'SHOULDER', 'BACK', 'CHEST', 'WRIST'
 export const GEAR_SLOTS = ['HEAD', 'NECK', 'SHOULDER', 'BACK', 'CHEST', 'WRIST', 'HANDS', 'WAIST', 'LEGS', 'FEET',
   'FINGER_1', 'FINGER_2', 'TRINKET_1', 'TRINKET_2', 'MAIN_HAND', 'OFF_HAND', 'RANGED'];
 const DAY = 864e5;
+// How far back the officer stats look for each character's best gear
+export const KIT_DAYS = 14;
 
 export function needsEnchant(item) {
   if (!item || !ENCHANTABLE.has(item.slot)) return false;
@@ -41,12 +47,6 @@ export function teamMedian(members, statOf, config, now = Date.now()) {
   return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
 }
 
-// Items that could be enchanted but aren't, in paperdoll order
-export function missingEnchants(m) {
-  const bySlot = Object.fromEntries(m.gear.map((g) => [g.slot, g]));
-  return GEAR_SLOTS.map((slot) => bySlot[slot]).filter(needsEnchant);
-}
-
 // Who each tile counts. ctx: { config, now, median }
 export const OFFICER_RULES = {
   // Not progressing and behind the team (upgrades = slots that got a new item with a
@@ -54,7 +54,8 @@ export const OFFICER_RULES = {
   // far behind. The inactive are listed on their own.
   behind: (m, o, { config, now, median }) => median != null && atMaxLevel(m, config) && o.upgrades7 === 0 && !isStale(o, now)
     && o.ilvlExact != null && o.ilvlExact <= median - behindBy(config),
-  enchants: (m, o, { config, now }) => atMaxLevel(m, config) && !isStale(o, now) && missingEnchants(m).length > 0,
+  // Items in the best gear that could be enchanted but aren't (unenchanted, from the fetch)
+  enchants: (m, o, { config, now }) => atMaxLevel(m, config) && !isStale(o, now) && o.unenchanted?.length > 0,
   // Everyone, levelling or not
   stale: (m, o, { now }) => isStale(o, now),
 };

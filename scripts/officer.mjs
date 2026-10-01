@@ -5,13 +5,13 @@
 // asks for the same password and decrypts in the browser (see app.js).
 //
 //   data/officer.enc.json  what the page shows (small, recomputed every run)
-//   data/history.enc.json  one snapshot per day per character, kept HISTORY_DAYS
+//   data/history.enc.json  each character's best gear per day, kept HISTORY_DAYS
 //
 // Both use the same format: PBKDF2-SHA256 (250k rounds, random salt) -> AES-256-GCM.
 
 import fs from 'node:fs/promises';
 import { webcrypto as crypto } from 'node:crypto';
-import { officerCounts } from '../officer-rules.mjs';
+import { officerCounts, needsEnchant, isRaider, atMaxLevel, GEAR_SLOTS, KIT_DAYS } from '../officer-rules.mjs';
 
 const HISTORY_DAYS = 45;
 const ITERATIONS = 250000;
@@ -122,6 +122,61 @@ function exactIlvl(gear) {
   return Math.round((sum / ILVL_SLOTS) * 100) / 100;
 }
 
+// ── Best gear ──────────────────────────────────────────────────────────────
+// What a character wears at the hourly fetch can be fishing, fire resistance or PvP gear,
+// which would make them look behind (or upgraded, once the real gear is back on). So each
+// day keeps the best gear seen in any of that day's fetches, and the stats go by the best
+// of the last KIT_DAYS days (officer-rules.mjs); a sold or binned item drops out after that.
+//
+// Gear: { slot: [id, ilvl, flags] }, the slots in GEAR_SLOTS (no shirt or tabard). Flags
+// are what's known when the item is seen; snapshots from before them have none.
+const NEEDS_ENCHANT = 1; // could be enchanted and isn't (needsEnchant)
+const TWO_HAND = 2;      // fills the off hand too
+const gearMap = (gear) => Object.fromEntries(gear.filter((g) => GEAR_SLOTS.includes(g.slot)).map((g) => [g.slot,
+  [g.id, g.ilvl ?? null, (needsEnchant(g) ? NEEDS_ENCHANT : 0) | (g.twoHand ? TWO_HAND : 0)]]));
+const level = (e) => e?.[1] ?? -1;
+const PAIRS = ['FINGER', 'TRINKET'];
+const WEAPONS = ['MAIN_HAND', 'OFF_HAND'];
+const SINGLE = GEAR_SLOTS.filter((s) => !WEAPONS.includes(s) && !PAIRS.some((p) => s.startsWith(p)));
+
+// The better of two gear maps, slot by slot. On a tie the newer wins, and so does the newer
+// copy of the same item: it may have been enchanted since.
+function bestGear(older, newer) {
+  const out = {};
+  for (const slot of SINGLE) {
+    const a = older[slot], b = newer[slot];
+    const pick = !a || (b && (b[0] === a[0] || level(b) >= level(a))) ? b : a;
+    if (pick) out[slot] = pick;
+  }
+  // Rings and trinkets go in either slot: the best two of both maps (the same item counts
+  // as many times as either map wears it, so two of a ring stay two and one stays one)
+  for (const pair of PAIRS) {
+    const slots = [`${pair}_1`, `${pair}_2`];
+    const items = slots.map((s) => newer[s]).filter(Boolean);
+    for (const e of slots.map((s) => older[s]).filter(Boolean)) {
+      const worn = (map) => slots.filter((s) => map[s]?.[0] === e[0]).length;
+      if (items.filter((x) => x[0] === e[0]).length < worn(older)) items.push(e);
+    }
+    // A stable sort, so the newer stays first on a tie
+    items.sort((x, y) => level(y) - level(x)).slice(0, 2).forEach((e, i) => (out[slots[i]] = e));
+  }
+  // Weapons as one set, so a two-hander and an off hand from different days never mix: the
+  // set with the most item level, a two-hander counting for the off hand too (as exactIlvl)
+  const score = (map) => {
+    const [main, offHand] = WEAPONS.map((s) => map[s]);
+    return (main?.[1] ?? 0) + (offHand ? offHand[1] ?? 0 : main && main[2] & TWO_HAND ? main[1] ?? 0 : 0);
+  };
+  const hasWeapons = (map) => WEAPONS.some((s) => map[s]);
+  const set = !hasWeapons(older) || (hasWeapons(newer) && score(newer) >= score(older)) ? newer : older;
+  for (const s of WEAPONS) if (set[s]) out[s] = set[s];
+  return out;
+}
+
+// The items exactIlvl and the enchant list take, from a gear map
+const gearItems = (map) => Object.entries(map).map(([slot, [id, ilvl, flags = 0]]) => ({
+  slot, id, ilvl, ...(flags & TWO_HAND && { twoHand: true }), ...(flags & NEEDS_ENCHANT && { needsEnchant: true }),
+}));
+
 const day = (d) => d.toISOString().slice(0, 10);
 const daysAgo = (n) => day(new Date(Date.now() - n * 864e5));
 
@@ -152,20 +207,28 @@ export async function updateOfficerData(members, logins, dataDir, config) {
     return;
   }
 
-  // History: { days: { 'YYYY-MM-DD': { slug: { ilvl, gear: { slot: [id, ilvl] } } } } }, one
-  // per day (older snapshots have items: [ids] instead of gear, from before item levels)
+  // History: { days: { 'YYYY-MM-DD': { slug: { gear } } }, counts, items }. gear is the best
+  // seen that day (see bestGear); days from before that hold the day's last fetch, with
+  // Blizzard's ilvl too, and some have items: [ids] instead, from before item levels.
+  // items: what the officer list shows for items seen missing an enchant, { id: [name, quality, icon] }
   const history = structuredClone(oldHistory?.value || { days: {} });
   const today = day(new Date());
+  const seenToday = history.days[today] || {};
   history.days[today] = Object.fromEntries(
-    members.filter((m) => m.gear).map((m) => [m.slug, {
-      ilvl: m.ilvl ?? null,
-      gear: Object.fromEntries(m.gear.map((g) => [g.slot, [g.id, g.ilvl ?? null]])),
-    }])
+    members.filter((m) => m.gear).map((m) => [m.slug, { gear: bestGear(seenToday[m.slug]?.gear || {}, gearMap(m.gear)) }])
   );
+  history.items ||= {};
+  for (const g of members.flatMap((m) => m.gear || [])) {
+    if (needsEnchant(g)) history.items[g.id] = [g.name, g.quality, g.icon];
+  }
   const cutoff = daysAgo(HISTORY_DAYS);
   for (const d of Object.keys(history.days)) if (d < cutoff) delete history.days[d];
   history.counts ||= {};
   for (const d of Object.keys(history.counts)) if (d < cutoff) delete history.counts[d];
+  // Only the items still in the history
+  const inHistory = new Set(Object.values(history.days).flatMap((snap) => Object.values(snap))
+    .flatMap((c) => Object.values(c.gear || {})).filter((e) => e[2] & NEEDS_ENCHANT).map((e) => String(e[0])));
+  for (const id of Object.keys(history.items)) if (!inHistory.has(id)) delete history.items[id];
 
   // The oldest snapshot on or after a date (so "7 days" still works while history is young)
   const dates = Object.keys(history.days).sort();
@@ -174,18 +237,38 @@ export async function updateOfficerData(members, logins, dataDir, config) {
   // How many days back each window really reaches (less than asked while history is young)
   const covered = (n) => (since(n) ? Math.round((Date.parse(today) - Date.parse(since(n))) / 864e5) : 0);
 
+  // A character's best gear in the KIT_DAYS days up to a date, oldest first so the newer
+  // wins ties; null when they're in none of them (or only in snapshots without gear)
+  const kitAt = (slug, date) => {
+    const from = day(new Date(Date.parse(date) - (KIT_DAYS - 1) * 864e5));
+    const maps = dates.filter((d) => d >= from && d <= date).map((d) => history.days[d][slug]?.gear).filter(Boolean);
+    return maps.length ? maps.reduce(bestGear) : null;
+  };
+
   const stats = {};
   let offByOne = 0;
   for (const m of members) {
     if (!m.gear) continue;
-    const now = Object.fromEntries(m.gear.map((g) => [g.slot, [g.id, g.ilvl ?? null]]));
+    const kit = kitAt(m.slug, today);
+    const items = gearItems(kit);
     // A failed profile lookup this run keeps the last login we had
     const lastLogin = logins[m.slug] ?? oldOfficer?.value.stats?.[m.slug]?.lastLogin ?? null;
-    const row = { lastLogin, ilvlExact: exactIlvl(m.gear) };
-    if (row.ilvlExact != null && m.ilvl != null && Math.abs(row.ilvlExact - m.ilvl) > 1) offByOne++;
-    // Slots upgraded in the last 7 days (null without item levels to compare), for Henger etter
-    const then = history.days[since(7)]?.[m.slug];
-    row.upgrades7 = then?.gear ? upgrades(now, then.gear).length : null;
+    const row = { lastLogin, ilvlExact: exactIlvl(items) };
+    // A sanity check on the exact average, on what's worn now (what Blizzard's goes by)
+    const worn = exactIlvl(m.gear);
+    if (worn != null && m.ilvl != null && Math.abs(worn - m.ilvl) > 1) offByOne++;
+    // Slots upgraded in the last 7 days (null without item levels to compare), for Henger etter:
+    // best gear now against the best gear then, so swapping between gear they have isn't one
+    const then = since(7) && kitAt(m.slug, since(7));
+    row.upgrades7 = then ? upgrades(kit, then).length : null;
+    // Items in the best gear missing an enchant, in paperdoll order, for Mangler enchant: only
+    // for those the tile counts (max-level raiders), to keep the file small
+    if (isRaider(m, config.gearMinLevel) && atMaxLevel(m, config)) row.unenchanted = items.filter((g) => g.needsEnchant)
+      .sort((a, b) => GEAR_SLOTS.indexOf(a.slot) - GEAR_SLOTS.indexOf(b.slot))
+      .map(({ slot, id }) => {
+        const [name, quality, icon] = history.items[id] || [];
+        return { slot, id, name, quality, icon };
+      });
     stats[m.slug] = row;
   }
   // Today's tile counts, same rules as the page (officer-rules.mjs), kept per day so the

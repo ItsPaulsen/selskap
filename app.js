@@ -1,5 +1,5 @@
 import {
-  STALE_DAYS, needsEnchant, isRaider, atMaxLevel, behindBy, teamMedian, missingEnchants, officerLists,
+  STALE_DAYS, needsEnchant, isRaider, atMaxLevel, behindBy, teamMedian, officerLists, KIT_DAYS,
 } from './officer-rules.mjs';
 
 const CLASSES = {
@@ -797,30 +797,31 @@ async function init() {
   render();
 }
 
-// The same for everyone; officer insights live in the summary card, not here. "Level" is
-// only offered while the team isn't all one level (it goes by itself once everyone's max)
-// The same for everyone, and it follows the guild through a new game (WoW Forever starts
-// everyone at level 1). Each sort appears once it has something to go by, and the newest
-// one is the default:
-//   Level            while levels differ and nobody has parses yet (the default until a raid
-//                    is at max level); once the guild raids, levelling alts don't matter
-//   Item level       always; the default once a raid (config.raidSize, 20) is at max level
-//   Mangler enchant  from then too: nobody enchants levelling gear
-//   Parse            once someone has parses (Warcraft Logs set up, a raid logged); then
-//                    the default
+// The same for everyone; officer insights live in the summary card, not here. It follows
+// the guild through a new game (WoW Forever starts everyone at level 1). Each sort appears
+// once it has something to go by, and the newest one is the default:
+//   Level            while levelling (fewer than a raid, config.raidSize (20), at max level),
+//                    alone, so the menu is hidden; after that while levels differ, until the
+//                    guild has parses: then levelling alts don't matter
+//   Item level       once a raid is at max level; the default then
+//   Parse            once a raid's worth of characters have parses; then the default
+//   Mangler enchant  from then too: enchants matter once the guild is raiding for real
 function sortMenu() {
   const team = data.members.filter(inView);
-  const byParse = data.members.some(hasParses);
-  const byLevel = !byParse && new Set(team.map((m) => m.level)).size > 1;
-  const raidReady = team.filter((m) => atMaxLevel(m, config)).length >= (config.raidSize || 20);
+  const raid = config.raidSize || 20;
+  const byParse = team.filter(hasParses).length >= raid;
+  const raidReady = team.filter((m) => atMaxLevel(m, config)).length >= raid;
+  const byLevel = !byParse && (!raidReady || new Set(team.map((m) => m.level)).size > 1);
   const options = [
     byParse && { value: 'parse', label: 'Parse' },
-    { value: 'ilvl', label: 'Item level' },
+    raidReady && { value: 'ilvl', label: 'Item level' },
     byLevel && { value: 'level', label: 'Level' },
-    raidReady && { value: 'enchants', label: 'Mangler enchant' },
+    byParse && { value: 'enchants', label: 'Mangler enchant' },
   ].filter(Boolean);
-  const fallback = byParse ? 'parse' : raidReady || !byLevel ? 'ilvl' : 'level';
+  const fallback = byParse ? 'parse' : raidReady ? 'ilvl' : 'level';
   if (!options.some((o) => o.value === state.sort)) state.sort = fallback;
+  // Nothing to choose between while levelling
+  $('#sort-menu').hidden = options.length < 2;
   // The default leads the menu
   options.sort((a, b) => (b.value === fallback) - (a.value === fallback));
   menu($('#sort-menu'), {
@@ -837,7 +838,7 @@ function sortMenu() {
 // Last login and gear progress live in data/officer.enc.json, encrypted by the fetch
 // script with OFFICER_PASSWORD (see scripts/officer.mjs). The password is asked for
 // here and the file is decrypted in the browser; it's remembered for this tab only.
-let officer = null; // { slug: { lastLogin, ilvlExact, upgrades7 } }
+let officer = null; // { slug: { lastLogin, ilvlExact, upgrades7, unenchanted } }, from each one's best gear
 let officerDays = { 7: 0 }; // how many days of history the 7-day window really reaches
 let officerSeries = {}; // { 'YYYY-MM-DD': { behind, enchants, stale } }, one per day
 const off = (m) => officer?.[m.slug] || {};
@@ -1019,6 +1020,8 @@ const median = () => teamMedian(data.members, off, rulesConfig());
 const gap = (m, med) => off(m).ilvlExact - med;
 // Who the gear tiles leave out (officer-rules.mjs)
 const notCounted = () => `Inaktive spillere og karakterer under level ${config.maxLevel || 60} er ikke med.`;
+// The gear tiles go by each one's best gear lately (scripts/officer.mjs), not what they wear now
+const bestGearNote = `Går etter det beste utstyret hver spiller har hatt på seg de siste ${KIT_DAYS} dagene, så fiskeutstyr og lignende teller ikke.`;
 // While history is younger than the window, say how much there is
 const days = (n) => `${n} ${n === 1 ? 'dag' : 'dager'}`;
 const young = (n) => (officerDays[n] < n ? ` Bygger på ${days(officerDays[n])} med historikk så langt.` : '');
@@ -1035,18 +1038,18 @@ const OFFICER_LISTS = {
   // not when you're far behind (the inactive are listed on their own)
   behind: {
     title: 'Henger etter',
-    desc: (med) => `Ingen oppgraderinger de siste 7 dagene og minst ${behindBy(config)} item level under medianen${med != null ? ` (${exact(med)})` : ''}. ${notCounted()}${young(7)}`,
+    desc: (med) => `Ingen oppgraderinger de siste 7 dagene og minst ${behindBy(config)} item level under medianen${med != null ? ` (${exact(med)})` : ''}. ${bestGearNote} ${notCounted()}${young(7)}`,
     // Furthest behind first
     sort: (a, b, med) => gap(a, med) - gap(b, med) || byName(a, b),
     value: (m, med) => exact(gap(m, med)).replace('-', '−'),
   },
   enchants: {
     title: 'Mangler enchant',
-    desc: () => `Slots som kan enchantes, men ikke er det. ${notCounted()}`,
-    sort: (a, b) => b._stats.missing - a._stats.missing || byName(a, b),
-    value: (m) => m._stats.missing,
+    desc: () => `Slots som kan enchantes, men ikke er det. ${bestGearNote} ${notCounted()}`,
+    sort: (a, b) => off(b).unenchanted.length - off(a).unenchanted.length || byName(a, b),
+    value: (m) => off(m).unenchanted.length,
     // Opens to the items that lack one
-    items: missingEnchants,
+    items: (m) => off(m).unenchanted,
   },
   // Just the names (in class colour) and how long they've been gone
   stale: {
