@@ -191,10 +191,18 @@ function logsUrl(m) {
 // brackets, whose colours everyone knows (most are the item quality colours)
 const PARSE_BRACKETS = [[100, 'gold'], [99, 'pink'], [95, 'orange'], [75, 'purple'], [50, 'blue'], [25, 'green'], [0, 'grey']];
 const parseClass = (v) => `parse parse--${PARSE_BRACKETS.find(([min]) => v >= min)[1]}`;
-// Boss portraits, by Warcraft Logs encounter ID (what scripts/parses.mjs stores)
-const BOSS_ICON_URL = (id) => `https://assets.rpglogs.com/img/warcraft/bosses/${id}-icon.jpg`;
+// Boss portraits and raid art by Warcraft Logs ID: a boss's or tier's icon (the raid's
+// first release, which has the art; see scripts/parses.mjs), or its own ID in older data
+const BOSS_ICON_URL = (b) => `https://assets.rpglogs.com/img/warcraft/bosses/${b.icon ?? b.id}-icon.jpg`;
+const RAID_ICON_URL = (r) => `https://assets.rpglogs.com/img/warcraft/zones/zone-${r.icon ?? r.id}.png`;
 const hasParses = (m) => Boolean(data.raid && m.parses?.avg != null);
 const parseAvg = (m) => m.parses.avg.toFixed(1);
+// The tiers a character has parses in, for the sheet: the current one first, then the older
+// ones in data.pastRaids (m.pastParses, by zone ID), newest first. Each { raid, parses }
+const parseTiers = (m) => [
+  { raid: data.raid, parses: m.parses },
+  ...(data.pastRaids || []).map((raid) => ({ raid, parses: m.pastParses?.[raid.id] })),
+].filter((t) => t.raid && t.parses?.avg != null);
 
 // In the open view, under the gear: the tier and the average, and on desktop one bar per
 // boss with its parse under it. The bars are one quiet colour and the numbers plain, so
@@ -840,6 +848,8 @@ function dragScroll(el) {
   el.addEventListener('click', (e) => {
     if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
   }, true);
+  // For a row that was hidden when this ran: call once it shows to measure its fades
+  return fade;
 }
 
 function bind() {
@@ -1364,29 +1374,50 @@ function showSheet(sheet) {
 }
 
 // A character's parses, one boss per row in raid order, with the link to Warcraft Logs
-// at the bottom for everything else
+// at the bottom for everything else. With parses in more than one tier, a row of chips
+// under the header switches between them (raid art and that tier's average, like the
+// class chips' icon and count); the current tier is the one it opens on
+let parseSheetMember = null;
+let refreshTierChips = () => {};
+
 function openParseSheet(slug) {
   const m = data.members.find((x) => x.slug === slug);
   if (!m || !hasParses(m)) return;
+  parseSheetMember = m;
   const sheet = $('#parse-sheet');
   sheet.querySelector('.sheet__title').innerHTML = `<span style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span>`;
-  const rows = data.raid.bosses.map((b, i) => {
-    const v = m.parses.best[i];
-    return `<li class="sheet-row${v == null ? ' is-none' : ''}">
-      <span class="sheet-row__boss"><span class="boss-icon" style="background-image:url('${BOSS_ICON_URL(b.id)}')"></span><span class="sheet-row__name">${esc(b.name)}</span></span>
-      <span class="sheet-row__value${v == null ? '' : ` ${parseClass(v)}`}">${v ?? '–'}</span>
-    </li>`;
-  }).join('');
-  sheet.querySelector('.parse-sheet').innerHTML = `<div class="parse-sheet__sum">
-      <span class="parses__tier">${esc(data.raid.name)}</span>
-      <span class="parses__avg ${parseClass(m.parses.avg)}">${parseAvg(m)}</span>
-      <span class="parses__cap">Beste snitt</span>
-    </div>
-    <ul class="sheet-list">${rows}</ul>`;
+  const tiers = parseTiers(m);
+  const chips = $('#tier-chips');
+  chips.parentElement.hidden = tiers.length < 2;
+  chips.innerHTML = tiers.map((t, i) => `
+    <button class="chip" type="button" data-tier="${i}" aria-pressed="${i === 0}" aria-label="${esc(t.raid.name)}: ${t.parses.avg.toFixed(1)}" title="${esc(t.raid.name)}">
+      <span class="chip__icon" style="background-image:url('${RAID_ICON_URL(t.raid)}')"></span>${t.parses.avg.toFixed(1)}
+    </button>`).join('');
+  chips.scrollLeft = 0;
+  drawParseTier(tiers[0]);
   const logs = sheet.querySelector('[data-parse-logs]');
   logs.href = logsUrl(m);
   logs.hidden = !logs.href;
   showSheet(sheet);
+  // The row was hidden or empty until now, so its edge fades are measured once it's shown
+  refreshTierChips();
+}
+
+// One tier's summary and boss rows in the open sheet
+function drawParseTier({ raid, parses }) {
+  const rows = raid.bosses.map((b, i) => {
+    const v = parses.best[i];
+    return `<li class="sheet-row${v == null ? ' is-none' : ''}">
+      <span class="sheet-row__boss"><span class="boss-icon" style="background-image:url('${BOSS_ICON_URL(b)}')"></span><span class="sheet-row__name">${esc(b.name)}</span></span>
+      <span class="sheet-row__value${v == null ? '' : ` ${parseClass(v)}`}">${v ?? '–'}</span>
+    </li>`;
+  }).join('');
+  $('#parse-sheet .parse-sheet').innerHTML = `<div class="parse-sheet__sum">
+      <span class="parses__tier">${esc(raid.name)}</span>
+      <span class="parses__avg ${parseClass(parses.avg)}">${parses.avg.toFixed(1)}</span>
+      <span class="parses__cap">Beste snitt</span>
+    </div>
+    <ul class="sheet-list">${rows}</ul>`;
 }
 
 // ── Item sheet (touch screens) ─────────────────────────────────────────────
@@ -1560,6 +1591,17 @@ function parseSheetInit() {
   logs.addEventListener('click', () => {
     setTimeout(() => sheet.querySelector('.sheet__scroll').focus({ preventScroll: true }));
   });
+  // A tier chip swaps the list under it; the chips stay as they are (just which is
+  // pressed), so focus stays on the one clicked, and the list starts from the top again
+  const chips = $('#tier-chips');
+  chips.addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip || !parseSheetMember) return;
+    chips.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    drawParseTier(parseTiers(parseSheetMember)[chip.dataset.tier]);
+    sheet.querySelector('.sheet__scroll').scrollTop = 0;
+  });
+  refreshTierChips = dragScroll(chips);
   sheetInit(sheet);
 }
 

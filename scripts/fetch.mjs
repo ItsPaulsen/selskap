@@ -246,14 +246,26 @@ console.log(`Item levels known for ${withIlvl} of ${allItems.length} equipped it
 
 // Best parses from Warcraft Logs (scripts/parses.mjs), for the raid team only: the site
 // shows no one else, and every character costs Warcraft Logs points (3600 an hour, and
-// the whole guild would use them up). Last run's are handed in, so a failed lookup keeps them
-const lastParses = previous?.raid && {
-  raid: previous.raid,
-  parses: Object.fromEntries((previous.members || []).filter((m) => m.parses).map((m) => [m.slug, m.parses])),
+// the whole guild would use them up). Last run's are handed in, so a failed lookup keeps
+// them. Older tiers are looked up on the day's first run only (the one that moves checkedAt)
+const parsesOf = (pick) => Object.fromEntries((previous?.members || []).map((m) => [m.slug, pick(m)]).filter(([, p]) => p));
+const lastParses = previous && {
+  raid: previous.raid || null,
+  parses: parsesOf((m) => m.parses),
+  past: (previous.pastRaids || []).map((r) => ({ raid: r, parses: parsesOf((m) => m.pastParses?.[r.id]) })),
 };
-const wcl = await fetchParses(members.filter((m) => isRaider(m, cfg.gearMinLevel)), cfg, lastParses);
-for (const m of members) if (wcl?.parses[m.slug]) m.parses = wcl.parses[m.slug];
+const today = new Date().toISOString().slice(0, 10);
+const wcl = await fetchParses(members.filter((m) => isRaider(m, cfg.gearMinLevel)), cfg, lastParses, {
+  refreshPast: previous?.checkedAt?.slice(0, 10) !== today,
+});
+for (const m of members) {
+  if (wcl?.parses[m.slug]) m.parses = wcl.parses[m.slug];
+  // By zone ID, for the tiers in pastRaids
+  const past = Object.fromEntries((wcl?.past || []).filter((p) => p.parses[m.slug]).map((p) => [p.raid.id, p.parses[m.slug]]));
+  if (Object.keys(past).length) m.pastParses = past;
+}
 const raid = wcl?.raid || null;
+const pastRaids = (wcl?.past || []).map((p) => p.raid);
 
 members.sort((a, b) => a.name.localeCompare(b.name));
 
@@ -266,7 +278,7 @@ await updateOfficerData(members, logins, new URL('data/', root), cfg);
 // a fetch that has stopped running.
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const now = new Date().toISOString();
-const unchanged = previous && previous.source === source && same(previous.members, members) && same(previous.raid ?? null, raid) && same(previous.rankNames, cfg.rankNames || {});
+const unchanged = previous && previous.source === source && same(previous.members, members) && same(previous.raid ?? null, raid) && same(previous.pastRaids || [], pastRaids) && same(previous.rankNames, cfg.rankNames || {});
 if (unchanged && previous.checkedAt?.slice(0, 10) === now.slice(0, 10)) {
   console.log('No changes since last run.');
   // Not exit(0): officer.mjs may have set a failing exit code
@@ -283,6 +295,8 @@ const out = {
   gearMinLevel: cfg.gearMinLevel,
   // The raid tier the parses are for (null without Warcraft Logs)
   raid,
+  // Older tiers, newest first, for the parse sheet (each member's pastParses, by zone ID)
+  pastRaids,
   members,
 };
 

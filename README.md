@@ -30,7 +30,7 @@ in the guild's armory URL (lowercase, dashes for spaces).
 | `guild` | `selskap` | the new guild's slug |
 | `gearMinLevel` | `60` | `1`, or the list stays empty until people hit 60 |
 | `warcraftlogs` | `https://sod.warcraftlogs.com` | the Warcraft Logs site that lists Forever's logs |
-| `raidZone` | `"Scarlet Enclave"` | remove it until Forever has a raid logged, then its name as Warcraft Logs spells it |
+| `raidZones` | `["Scarlet Enclave", { "name": "Naxxramas", "size": 20 }]` | remove it until Forever has a raid logged, then its tiers, newest first |
 
 `maxLevel` (60), `raidSize` (20) and `behindIlvl` stay. Ranks 0 to 2 (GM, officer,
 raider) count as the raid team, so give the new guild the same rank order.
@@ -59,9 +59,13 @@ https://localhost) and add its ID and secret as the GitHub secrets
 `WCL_CLIENT_ID` and `WCL_CLIENT_SECRET`. The next hourly run fills them in.
 Without them the site works as before, just without parses.
 
-The raid tier is `raidZone` in `config.json`, by name as Warcraft Logs spells
-it (`"Scarlet Enclave"`; a zone ID works too). Without it, Warcraft Logs'
-current raid is used.
+The raid tiers are `raidZones` in `config.json`, newest first, by name as Warcraft
+Logs spells it (a zone ID works too). The first is the current tier, which the list
+sorts by; the rest are the older tiers the parse sheet switches to, looked up once a
+day (their parses rarely change, and each tier costs as many points as the current
+one). A raid ranked by size takes `{ "name": "Naxxramas", "size": 20 }`; without a
+size, Warcraft Logs' default for that raid is used. Without `raidZones`, Warcraft
+Logs' current raid is used.
 
 ## Changing the officer password
 

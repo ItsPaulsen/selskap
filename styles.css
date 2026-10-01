@@ -1186,6 +1186,10 @@ button, input, select { font: inherit; color: inherit; }
    width and with no line above it */
 .sheet__footer { padding: 16px 24px; }
 .sheet__footer .pill-button { width: 100%; }
+/* Parse sheet's tier chips: under the header line, starting at 24 like the title; they
+   stay put while the list under them scrolls */
+.sheet__chips { padding: 16px 24px 0; }
+.sheet__chips[hidden] { display: none; }
 /* Parse sheet: the average first, then a row per boss (12px in, like the rows) */
 .parse-sheet__sum { display: flex; flex-direction: column; padding: 12px 12px 16px; }
 .parse-sheet__sum .parses__avg { margin-top: 4px; }

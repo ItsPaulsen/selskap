@@ -7,7 +7,7 @@
   "gearMinLevel": 60,
   "maxLevel": 60,
   "warcraftlogs": "https://sod.warcraftlogs.com",
-  "raidZone": "Scarlet Enclave",
+  "raidZones": ["Scarlet Enclave", { "name": "Naxxramas", "size": 20 }],
   "behindIlvl": 3,
   "raidSize": 20
 }

@@ -138,6 +138,10 @@
           <button class="sheet__close" type="button" aria-label="Lukk" data-sheet-close></button>
         </div>
       </header>
+      <!-- One chip per raid tier the character has parses in (only with more than one) -->
+      <div class="sheet__chips" hidden>
+        <div class="chips" id="tier-chips" role="group" aria-label="Raid"></div>
+      </div>
       <div class="sheet__body scroll-area" data-scroll-area>
         <div class="scroll-area__viewport sheet__scroll"><div class="parse-sheet"></div></div>
         <div class="scroll-area__bar" aria-hidden="true"><div class="scroll-area__thumb"></div></div>

@@ -1,12 +1,14 @@
 // Best parses from Warcraft Logs: for each character, their best parse on every boss of
-// the current raid tier and the average of those (their "best performance average").
+// the current raid tier and the average of those (their "best performance average"), and
+// the same for older tiers (config.json's raidZones), which the parse sheet switches between.
 //
 // Uses the Warcraft Logs API (v2, GraphQL) with a client ID and secret (GitHub secrets
 // WCL_CLIENT_ID and WCL_CLIENT_SECRET); without them this is skipped. The site's host in
 // config.json (warcraftlogs) decides which game's logs are asked (sod., classic., ...).
 //
-// Returns { raid, parses } where raid is { id, name, bosses: [{ id, name }] } in raid
-// order and parses is { slug: { avg, best: [per boss, null if not killed] } }.
+// Returns { raid, parses, past } where raid is the current tier, { id, name, icon, size?,
+// bosses: [{ id, name, icon }] } in raid order, parses is { slug: { avg, best: [per boss,
+// null if not killed] } }, and past is the older tiers as [{ raid, parses }], newest first.
 
 const TOKEN_URL = 'https://www.warcraftlogs.com/oauth/token';
 // Characters per request: aliases let one query ask for many at once
@@ -57,32 +59,49 @@ async function query(url, token, body, attempt = 1) {
   return json.data;
 }
 
-// The zone ID for config.json's raidZone: a number is used as it is, a name is looked up
-// among the site's zones (so the config says "Scarlet Enclave", not an ID). Null without one
-async function raidZoneId(url, token, raidZone) {
-  if (!raidZone) return null;
-  if (Number.isInteger(Number(raidZone))) return Number(raidZone);
-  const data = await query(url, token, '{ worldData { zones { id name } } }');
-  const zone = data.worldData?.zones?.find((z) => z.name.toLowerCase() === String(raidZone).toLowerCase());
-  if (!zone) throw new Error('no zone by that name');
-  return zone.id;
+
+// Every zone on the site, with what a tier needs: its sizes (to check a configured one),
+// its bosses in raid order, and the name to find its first release by (see tierOf)
+const ZONES = '{ worldData { zones { id name difficulties { sizes } encounters { id name } } } }';
+
+// A tier as the site stores it: { id, name, icon, size?, bosses: [{ id, name, icon }] }.
+// Warcraft Logs only has art for a raid's first release (Era's Naxxramas, not Season of
+// Discovery's), so icon is the zone of that name with the lowest ID, and each boss's icon
+// the encounter of the same name in it
+function tierOf(zones, zone, size) {
+  const first = zones.filter((z) => z.name === zone.name).reduce((a, b) => (b.id < a.id ? b : a));
+  const art = new Map(first.encounters.map((e) => [e.name, e.id]));
+  return {
+    id: zone.id,
+    name: zone.name,
+    icon: first.id,
+    ...(size && { size }),
+    bosses: zone.encounters.map((e) => ({ id: e.id, name: e.name, icon: art.get(e.name) ?? e.id })),
+  };
 }
 
-// The tier's name and all its bosses in raid order, so bosses nobody has killed show too.
-// The same tier as last run is reused, which saves the query
-async function raidInfo(url, token, zoneId, previous) {
-  if (previous?.raid?.id === zoneId) return previous.raid;
-  const data = await query(url, token, `{ worldData { zone(id: ${zoneId}) { id name encounters { id name } } } }`);
-  const z = data.worldData?.zone;
-  return z ? { id: z.id, name: z.name, bosses: z.encounters.map((e) => ({ id: e.id, name: e.name })) } : null;
+// One of config.json's raidZones: a zone name as Warcraft Logs spells it (or its ID), or
+// { name, size } for a raid ranked by size. A name can be on the site more than once (the
+// same raid re-released): the newest is meant. A size the raid isn't ranked at is an error
+// rather than a quiet fallback to the other size
+function resolveTier(zones, entry) {
+  const { name, size } = typeof entry === 'object' ? entry : { name: entry };
+  const same = Number.isInteger(Number(name))
+    ? zones.filter((z) => z.id === Number(name))
+    : zones.filter((z) => z.name.toLowerCase() === String(name).toLowerCase());
+  if (!same.length) throw new Error(`no zone called "${name}"`);
+  const zone = same.reduce((a, b) => (b.id > a.id ? b : a));
+  if (size && !zone.difficulties.some((d) => d.sizes.includes(size))) throw new Error(`${zone.name} isn't ranked at ${size} players`);
+  return tierOf(zones, zone, size);
 }
 
 // GraphQL takes JSON-style string literals
 const str = (s) => JSON.stringify(s);
 
-function characterField(alias, m, cfg, zoneId) {
+function characterField(alias, m, cfg, zoneId, size) {
   const args = [
     zoneId && `zoneID: ${zoneId}`,
+    size && `size: ${size}`,
     HEAL_SPECS.has(m.spec?.name) && 'metric: hps',
   ].filter(Boolean).join(', ');
   return `${alias}: character(name: ${str(m.name)}, serverSlug: ${str(cfg.realm)}, serverRegion: ${str(cfg.region.toUpperCase())}) {
@@ -90,94 +109,49 @@ function characterField(alias, m, cfg, zoneId) {
   }`;
 }
 
-// members: the characters to look up (with name, slug, spec); previous: last run's
-// { raid, parses }, kept for anyone whose lookup fails
-export async function fetchParses(members, cfg, previous) {
-  const { WCL_CLIENT_ID, WCL_CLIENT_SECRET } = process.env;
-  if (!WCL_CLIENT_ID || !WCL_CLIENT_SECRET || !cfg.warcraftlogs) {
-    console.log('WCL_CLIENT_ID/WCL_CLIENT_SECRET not set, skipping parses.');
-    return null;
-  }
-  const url = `${cfg.warcraftlogs}/api/v2/client`;
-  let token;
-  try {
-    token = await getToken(WCL_CLIENT_ID, WCL_CLIENT_SECRET);
-  } catch (err) {
-    console.log(`::warning::${err.message}; the last run's parses were kept.`);
-    return previous;
-  }
-
-  // The tier is config.json's raidZone (a zone name, or its ID), or else the one Warcraft
-  // Logs ranks by default (its current raid): then the first answer says which it is, and
-  // the rest ask for that one. Looked up before the characters, so running out of points
-  // part way can't lose the parses that did come in
-  let zoneId = null;
-  let raid = null;
-  try {
-    zoneId = await raidZoneId(url, token, cfg.raidZone);
-    if (zoneId) raid = await raidInfo(url, token, zoneId, previous);
-  } catch (err) {
-    if (err instanceof RateLimited) {
-      console.log(`::warning::${err.message}; the last run's parses were kept.`);
-      return previous;
-    }
-    console.log(`::warning::Raid tier "${cfg.raidZone}" couldn't be looked up (${err.message}); using Warcraft Logs' current one.`);
-    zoneId = null;
-  }
-
-  // Rankings per slug, as Warcraft Logs gives them (undefined: the lookup failed)
+// Every member's rankings for one tier (zoneId null: the one Warcraft Logs ranks by default),
+// BATCH characters per request. rankings[slug] is what Warcraft Logs gave (null: no
+// character), or undefined where the lookup failed; rateLimited says the hour's points ran out
+async function fetchRankings(url, token, members, cfg, zoneId, size) {
   const rankings = {};
   let failures = 0;
   let points = null;
+  let rateLimited = false;
   for (let i = 0; i < members.length; i += BATCH) {
     const batch = members.slice(i, i + BATCH);
     try {
       const data = await query(url, token, `{
         rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn }
         characterData {
-          ${batch.map((m, j) => characterField(`c${j}`, m, cfg, zoneId)).join('\n')}
+          ${batch.map((m, j) => characterField(`c${j}`, m, cfg, zoneId, size)).join('\n')}
         }
       }`);
       points = data.rateLimitData || points;
       batch.forEach((m, j) => {
-        const r = data.characterData?.[`c${j}`]?.zoneRankings;
         // No character (never logged, or hidden) is an answer: they just have no parses
-        rankings[m.slug] = r || null;
-        zoneId ||= r?.zone || null;
+        rankings[m.slug] = data.characterData?.[`c${j}`]?.zoneRankings || null;
       });
     } catch (err) {
       // Out of points: this batch and the rest keep what they had
-      const rest = err instanceof RateLimited ? members.slice(i) : batch;
+      rateLimited = err instanceof RateLimited;
+      const rest = rateLimited ? members.slice(i) : batch;
       failures += rest.length;
       console.warn(`Parses failed for ${rest.map((m) => m.name).join(', ')}: ${err.message}`);
       for (const m of rest) rankings[m.slug] = undefined;
-      if (err instanceof RateLimited) break;
+      if (rateLimited) break;
     }
   }
-  if (points) console.log(`Warcraft Logs points: ${Math.round(points.pointsSpentThisHour)} of ${points.limitPerHour} spent this hour, resets in ${Math.round(points.pointsResetIn / 60)} min.`);
-  if (!zoneId) {
-    if (!failures) {
-      console.log('No parses found for anyone yet.');
-      return null;
-    }
-    console.log(`::warning::${failures} parse lookup(s) failed; the last run's parses were kept.`);
-    return previous;
-  }
-  if (!raid) {
-    try {
-      raid = await raidInfo(url, token, zoneId, previous);
-    } catch (err) {
-      console.warn(`Raid tier lookup failed: ${err.message}`);
-    }
-  }
-  if (!raid) return previous;
+  return { rankings, failures, points, rateLimited };
+}
 
+// One tier's parses per slug, { avg, best: [per boss, null if not killed] }, from its
+// rankings. kept: last run's parses for this same tier, for anyone whose lookup failed
+function tierParses(raid, members, rankings, kept) {
   const parses = {};
   for (const m of members) {
     const r = rankings[m.slug];
-    // Failed lookup: keep what the last run had (only if it's the same tier)
     if (r === undefined) {
-      if (previous?.raid?.id === raid.id && previous.parses?.[m.slug]) parses[m.slug] = previous.parses[m.slug];
+      if (kept?.[m.slug]) parses[m.slug] = kept[m.slug];
       continue;
     }
     // Another tier's answer (config changed mid-run, say) isn't this tier's parses
@@ -194,7 +168,93 @@ export async function fetchParses(members, cfg, previous) {
     const avg = r.bestPerformanceAverage ?? killed.reduce((n, v) => n + v, 0) / killed.length;
     parses[m.slug] = { avg: Math.round(avg * 10) / 10, best };
   }
-  if (failures) console.log(`::warning::${failures} parse lookup(s) failed; the last run's parses were kept for those.`);
-  console.log(`Parses: ${raid.name}, ${Object.keys(parses).length} of ${members.length} characters.`);
-  return { raid, parses };
+  return parses;
+}
+
+// The same tier: zone and size (Naxxramas at 20 isn't Naxxramas at 40)
+const sameTier = (a, b) => a?.id === b?.id && a?.size === b?.size;
+
+// members: the characters to look up (with name, slug, spec); previous: last run's
+// { raid, parses, past: [{ raid, parses }] }, kept for anyone whose lookup fails.
+// refreshPast: look the older tiers up again (once a day; their parses rarely change, and
+// every tier costs as many points as the current one). Returns the same shape
+export async function fetchParses(members, cfg, previous, { refreshPast = true } = {}) {
+  const { WCL_CLIENT_ID, WCL_CLIENT_SECRET } = process.env;
+  if (!WCL_CLIENT_ID || !WCL_CLIENT_SECRET || !cfg.warcraftlogs) {
+    console.log('WCL_CLIENT_ID/WCL_CLIENT_SECRET not set, skipping parses.');
+    return null;
+  }
+  const url = `${cfg.warcraftlogs}/api/v2/client`;
+  let token;
+  let zones;
+  try {
+    token = await getToken(WCL_CLIENT_ID, WCL_CLIENT_SECRET);
+    zones = (await query(url, token, ZONES)).worldData?.zones || [];
+  } catch (err) {
+    console.log(`::warning::${err.message}; the last run's parses were kept.`);
+    return previous;
+  }
+
+  // config.json's raidZones: the current tier first, then older ones. Without any, the one
+  // Warcraft Logs ranks by default (its current raid), which the first answer names
+  const [currentEntry, ...pastEntries] = cfg.raidZones || [];
+  let raid = null;
+  if (currentEntry) {
+    try {
+      raid = resolveTier(zones, currentEntry);
+    } catch (err) {
+      console.log(`::warning::Raid tier ${str(currentEntry)} couldn't be used (${err.message}); using Warcraft Logs' current one.`);
+    }
+  }
+  const pastRaids = pastEntries.flatMap((entry) => {
+    try {
+      return [resolveTier(zones, entry)];
+    } catch (err) {
+      console.log(`::warning::Older raid tier ${str(entry)} left out (${err.message}).`);
+      return [];
+    }
+  });
+
+  const current = await fetchRankings(url, token, members, cfg, raid?.id, raid?.size);
+  let { points } = current;
+  if (!raid) {
+    const zoneId = Object.values(current.rankings).find((r) => r?.zone)?.zone;
+    const zone = zones.find((z) => z.id === zoneId);
+    if (zone) raid = tierOf(zones, zone);
+  }
+  let result = null;
+  if (raid) {
+    const kept = sameTier(previous?.raid, raid) ? previous.parses : null;
+    result = { raid, parses: tierParses(raid, members, current.rankings, kept) };
+    console.log(`Parses: ${raid.name}, ${Object.keys(result.parses).length} of ${members.length} characters.`);
+  } else if (current.failures) {
+    console.log(`::warning::${current.failures} parse lookup(s) failed; the last run's parses were kept.`);
+    return previous;
+  } else {
+    console.log('No parses found for anyone yet.');
+  }
+  if (current.failures) console.log(`::warning::${current.failures} parse lookup(s) failed; the last run's parses were kept for those.`);
+
+  // Older tiers: last run's as they are, except once a day (refreshPast) and for a tier
+  // last run didn't have. Out of points, the rest keep last run's too
+  let rateLimited = current.rateLimited;
+  const past = [];
+  for (const tier of pastRaids) {
+    const before = previous?.past?.find((p) => sameTier(p.raid, tier));
+    if (rateLimited || (before && !refreshPast)) {
+      if (before) past.push({ raid: tier, parses: before.parses });
+      continue;
+    }
+    const r = await fetchRankings(url, token, members, cfg, tier.id, tier.size);
+    points = r.points || points;
+    rateLimited = r.rateLimited;
+    const parses = tierParses(tier, members, r.rankings, before?.parses);
+    past.push({ raid: tier, parses });
+    const label = `${tier.name}${tier.size ? ` (${tier.size})` : ''}`;
+    console.log(`Parses: ${label}, ${Object.keys(parses).length} of ${members.length} characters.`);
+    if (r.failures) console.log(`::warning::${r.failures} ${label} parse lookup(s) failed; the last run's were kept for those.`);
+  }
+  if (points) console.log(`Warcraft Logs points: ${Math.round(points.pointsSpentThisHour)} of ${points.limitPerHour} spent this hour, resets in ${Math.round(points.pointsResetIn / 60)} min.`);
+  if (!result && !past.length) return null;
+  return { raid: result?.raid || null, parses: result?.parses || {}, past };
 }
