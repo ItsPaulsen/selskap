@@ -280,7 +280,9 @@ const parsesReady = (team = parseTeam()) => team.length >= (config.raidSize || 2
 function parsePlaces() {
   const team = parseTeam();
   if (!parsesReady(team)) return new Map();
-  const places = team.map((m) => [m.slug, 1 + team.filter((o) => o.parses.avg > m.parses.avg).length]);
+  // Best first: a place is where the first average as good as theirs sits, plus one
+  const avgs = team.map((m) => m.parses.avg).sort((a, b) => b - a);
+  const places = team.map((m) => [m.slug, avgs.indexOf(m.parses.avg) + 1]);
   return new Map(places.filter(([, place]) => place <= 3));
 }
 const PLACE_WORDS = { 1: 'førsteplass', 2: 'andreplass', 3: 'tredjeplass' };

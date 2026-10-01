@@ -409,33 +409,36 @@ button, input, select { font: inherit; color: inherit; }
    round the corners at its full length, moved by transform animations that the
    compositor runs without the main thread or any repaint, and rows off screen skip it
    (content-visibility). With reduced motion it rests on the top edge. */
-.roster > li.podium { position: relative; isolation: isolate; }
-/* Their surface (below) and what their hover mixes in (--lift of --lift-to). Silver is
-   a bright neutral (OKLCH 0.89) rather than a blue-grey: that leans a little cyan, which
-   next to the usual blue-grey reads as green, and whiter reads more as silver. Gold is Warcraft Logs' gold (--p-gold) turned to
-   yellow (hue 102, where red and green are even): its own hue leans orange, which as a
-   faint tint on this dark reads as skin tone */
-.podium--1 { --medal: oklch(0.8496 0.0996 102); --tint-to: oklch(0.2276 0.008 102); --lift-to: var(--medal); --lift: 1.9%; }
-.podium--2 { --medal: oklch(0.89 0 0); --tint-to: oklch(0.241 0 0); --lift-to: var(--medal); --lift: 1.8%; }
-.podium--3 { --medal: #c98b5e; --tint-to: oklch(0.2276 0.007 45); --lift-to: var(--medal); --lift: 2.6%; }
-/* Their surface, always (closed, open, hovered): as light as the usual hover surface
-   (--panel: OKLCH lightness 0.2276), each with just enough colour for its hue to show on
-   a screen this dark (any less and gold and bronze land on the same 8-bit grey): gold
-   yellow, red and green even (0.008, hue 102), bronze copper, red ahead of green (0.007,
-   hue 45), and silver neutral grey, a touch lighter (0.241), as white is to silver: it
-   can't take on colour and stay neutral. Gold, first, is a
-   little ahead. Mixing the medal colour in would make it lighter too. The lines and
-   fields on it are white laid over it (--line, --field), so they pick up the tint */
-.roster > li.podium { --row-hover: var(--tint-to); background: var(--row-hover); --row-surface: var(--row-hover); }
+/* Each medal (the light's colour), its surface and its hover (below). Gold is Warcraft
+   Logs' (--p-gold) turned to yellow (hue 102, red and green even): its own hue leans
+   orange, which as a faint tint on this dark reads as skin tone. Silver is a bright
+   neutral rather than a blue-grey, which leans cyan and next to the usual blue-grey reads
+   as green. Their surface (--tint) is as light as the usual hover surface (--panel, OKLCH
+   lightness 0.2276), with just enough colour for its hue to show on a screen this dark
+   (any less and gold and bronze land on the same 8-bit grey): gold yellow, bronze copper
+   (red ahead of green), silver neutral and a touch lighter, as it can't take on colour
+   and stay neutral. Gold, first, is a little ahead. Mixing the medal colour in instead
+   would make them lighter too. --lift: how much of its medal the hover mixes in */
+.podium--1 { --medal: oklch(0.8496 0.0996 102); --tint: oklch(0.2276 0.008 102); --lift: 1.9%; }
+.podium--2 { --medal: oklch(0.89 0 0); --tint: oklch(0.241 0 0); --lift: 1.8%; }
+.podium--3 { --medal: #c98b5e; --tint: oklch(0.2276 0.007 45); --lift: 2.6%; }
+/* Always on their tint, closed, open and hovered (--row-hover is what the usual hover and
+   opening paint). The lines and fields on it are white laid over it (--line, --field),
+   so they pick up the tint */
+.roster > li.podium {
+  position: relative;
+  isolation: isolate;
+  --row-hover: var(--tint);
+  --row-surface: var(--tint);
+  background: var(--tint);
+}
 /* Hovered, lighter towards their medal rather than towards white, by two thirds of any
    row's hover step (--surface to --panel is OKLab lightness 0.0178; theirs 0.012, as
-   they're tinted already), so each mixes in what that takes of its medal (--lift of
-   --lift-to: the darker bronze needs more) */
+   they're tinted already): --lift of its medal (the darker bronze needs more) */
 @media (hover: hover) and (pointer: fine) {
   .roster > li.podium:has(> .row[aria-expanded="false"]:hover) {
-    --row-lift: color-mix(in oklab, var(--row-hover), var(--lift-to) var(--lift));
-    background: var(--row-lift);
-    --row-surface: var(--row-lift);
+    --row-surface: color-mix(in oklab, var(--tint), var(--medal) var(--lift));
+    background: var(--row-surface);
   }
 }
 /* The whole item, edge to edge in the card, open view included, with its corners (the
