@@ -171,8 +171,10 @@
     </div>
   </dialog>
 
-  <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false, hide: { sellprice: true, droppedby: true, dropchance: true } };</script>
-  <script src="https://wow.zamimg.com/js/tooltips.js"></script>
+  <!-- An item's tooltip on desktop, beside the gear slot hovered or focused (app.js,
+       itemTipInit); touch screens use the item sheet above -->
+  <div class="popover popover--panel item-pop" id="item-pop" popover="manual" role="tooltip"><div class="item-tip"></div></div>
+
   <!-- A module: it imports the officer tile rules it shares with the fetch -->
   <script type="module" src="app.js"></script>
 </body>

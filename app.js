@@ -41,9 +41,9 @@ const ICON_URL = (icon) => `https://wow.zamimg.com/images/wow/icons/large/${icon
 const iconStyle = (item) => (item.icon ? ` style="background-image:url('${ICON_URL(esc(item.icon))}')"` : '');
 const WOWHEAD_URL = (id) => `https://www.wowhead.com/classic/item=${id}`;
 // What Wowhead's tooltip needs besides the item: its enchant and, for a set piece, the
-// pieces worn (the gear links' data-wowhead, and the item sheet's query on touch screens)
+// pieces worn (the gear links' data-wowhead, which the tooltip and item sheet ask with)
 const itemParams = (item, st) => [item.enchantId && `ench=${item.enchantId}`, item.set && `pcs=${st.pieces}`].filter(Boolean).join('&');
-// Tells Wowhead's tooltip script those, so the tooltip shows e.g. (5/8) and the active bonuses
+// Puts those on the gear link, for the tooltip's query
 function whData(item, st) {
   const params = itemParams(item, st);
   return params ? ` data-wowhead="${esc(params)}"` : '';
@@ -197,20 +197,29 @@ const BOSS_ICON_URL = (b) => `https://assets.rpglogs.com/img/warcraft/bosses/${b
 const RAID_ICON_URL = (r) => `https://assets.rpglogs.com/img/warcraft/zones/zone-${r.icon ?? r.id}.png`;
 const hasParses = (m) => Boolean(data.raid && m.parses?.avg != null);
 const parseAvg = (m) => m.parses.avg.toFixed(1);
-// The tiers a character has parses in, for the sheet: the current one first, then the older
-// ones in data.pastRaids (m.pastParses, by zone ID), newest first. Each { raid, parses }
-const parseTiers = (m) => [
-  { raid: data.raid, parses: m.parses },
-  ...(data.pastRaids || []).map((raid) => ({ raid, parses: m.pastParses?.[raid.id] })),
-].filter((t) => t.raid && t.parses?.avg != null);
+// A character's tiers, each { raid, parses }: the current one first, always (parses null
+// while they have none there: a new tier has just come, and it's the one that counts), then
+// the older ones in data.pastRaids they have parses in (m.pastParses, by zone ID), newest first
+const parseTiers = (m) => (data.raid ? [
+  { raid: data.raid, parses: hasParses(m) ? m.parses : null },
+  ...(data.pastRaids || []).map((raid) => ({ raid, parses: m.pastParses?.[raid.id] })).filter((t) => t.parses?.avg != null),
+] : []);
+// The panel and the sheet show for anyone with parses in any tier
+const showsParses = (m) => parseTiers(m).some((t) => t.parses);
+// A tier's average in the panel and the sheet; a grey dash with none in it
+const tierAvg = (parses) => (parses
+  ? `<span class="parses__avg ${parseClass(parses.avg)}">${parses.avg.toFixed(1)}</span>`
+  : '<span class="parses__avg is-none">–</span>');
 
 // In the open view, under the gear: the tier and the average, and on desktop one bar per
 // boss with its parse under it. The bars are one quiet colour and the numbers plain, so
-// the average is the one parse colour here; hovering a bar names its boss. Detaljer opens the sheet
+// the average is the one parse colour here; hovering a bar names its boss. Detaljer opens the sheet.
+// Always the current tier: with parses only in older ones, a dash and empty bars
 function renderParses(m) {
-  if (!hasParses(m)) return '';
+  if (!showsParses(m)) return '';
+  const parses = hasParses(m) ? m.parses : null;
   const bars = data.raid.bosses.map((b, i) => {
-    const v = m.parses.best[i];
+    const v = parses?.best[i];
     // Unkilled: a low stub and a dash, so the gap shows
     return `<li class="parses__boss${v == null ? ' is-none' : ''}" data-boss="${esc(b.name)}">
       <span class="parses__track"><span class="parses__fill" style="height: ${v == null ? 0 : Math.max(v, 2)}%"></span></span>
@@ -220,7 +229,7 @@ function renderParses(m) {
   return `<section class="parses" aria-label="Parses">
     <div class="parses__sum">
       <span class="parses__tier">${esc(data.raid.name)}</span>
-      <span class="parses__score"><span class="parses__avg ${parseClass(m.parses.avg)}">${parseAvg(m)}</span><span class="parses__cap">Beste snitt</span></span>
+      <span class="parses__score">${tierAvg(parses)}${parses ? '<span class="parses__cap">Beste snitt</span>' : ''}</span>
       <button class="pill-button parses__more" type="button" data-parses="${esc(m.slug)}">Detaljer${tabler('chevronRight', 'pill-button__icon')}</button>
     </div>
     <ol class="parses__bars" aria-hidden="true">${bars}</ol>
@@ -639,9 +648,8 @@ async function toggle(slug) {
   animating = true;
   const prev = state.open;
   state.open = prev === slug ? null : slug;
-  // Touch screens show an item's tooltip in a sheet: fetch this character's now, so a tap
-  // finds it ready
-  if (state.open && touchOnly.matches) prefetchTooltips(data.members.find((m) => m.slug === state.open));
+  // Fetch this character's item tooltips now, so a hover (or a tap's sheet) finds them ready
+  if (state.open) prefetchTooltips(data.members.find((m) => m.slug === state.open));
   // No re-render, so the clicked row keeps focus on its own (a focus() here scrolled/jumped)
   await Promise.all([collapse(prev), state.open && expand(state.open)]);
   animating = false;
@@ -900,22 +908,12 @@ function bind() {
   });
 }
 
-// Wowhead has no setting for these tooltip lines, so strip them when a tooltip is drawn
+// Tooltip lines Wowhead's service has no setting for, stripped when a tooltip is drawn
 const TOOLTIP_JUNK = [/<br>Durability \d+ \/ \d+/g, /Requires Level (<!--rlvl-->)?\d+<br>/g];
-function cleanTooltips() {
-  new MutationObserver(() => {
-    document.querySelectorAll('.wowhead-tooltip td').forEach((td) => {
-      const html = td.innerHTML;
-      const cleaned = TOOLTIP_JUNK.reduce((h, re) => h.replace(re, ''), html);
-      if (cleaned !== html) td.innerHTML = cleaned;
-    });
-  }).observe(document.body, { childList: true, subtree: true });
-}
 
 async function init() {
   // A remembered officer login, read while the roster loads
   const login = loadLogin();
-  cleanTooltips();
   // CSS animations keep their clock running in a background tab; pause the fog there
   const fog = $('.fog');
   const syncFog = () => fog?.classList.toggle('is-paused', document.hidden);
@@ -924,6 +922,7 @@ async function init() {
   bind();
   parseSheetInit();
   itemSheetInit();
+  itemTipInit();
   try {
     // no-cache: always checked with the server, but an unchanged file comes back as a
     // near-empty 304 (the server's ETag) instead of being downloaded again
@@ -1382,17 +1381,20 @@ let refreshTierChips = () => {};
 
 function openParseSheet(slug) {
   const m = data.members.find((x) => x.slug === slug);
-  if (!m || !hasParses(m)) return;
+  if (!m || !showsParses(m)) return;
   parseSheetMember = m;
   const sheet = $('#parse-sheet');
   sheet.querySelector('.sheet__title').innerHTML = `<span style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span>`;
   const tiers = parseTiers(m);
   const chips = $('#tier-chips');
   chips.parentElement.hidden = tiers.length < 2;
-  chips.innerHTML = tiers.map((t, i) => `
-    <button class="chip" type="button" data-tier="${i}" aria-pressed="${i === 0}" aria-label="${esc(t.raid.name)}: ${t.parses.avg.toFixed(1)}" title="${esc(t.raid.name)}">
-      <span class="chip__icon" style="background-image:url('${RAID_ICON_URL(t.raid)}')"></span>${t.parses.avg.toFixed(1)}
-    </button>`).join('');
+  chips.innerHTML = tiers.map((t, i) => {
+    const avg = t.parses ? t.parses.avg.toFixed(1) : '–';
+    return `
+    <button class="chip" type="button" data-tier="${i}" aria-pressed="${i === 0}" aria-label="${esc(t.raid.name)}: ${t.parses ? avg : 'ingen parses'}" title="${esc(t.raid.name)}">
+      <span class="chip__icon" style="background-image:url('${RAID_ICON_URL(t.raid)}')"></span>${avg}
+    </button>`;
+  }).join('');
   chips.scrollLeft = 0;
   drawParseTier(tiers[0]);
   const logs = sheet.querySelector('[data-parse-logs]');
@@ -1403,10 +1405,10 @@ function openParseSheet(slug) {
   refreshTierChips();
 }
 
-// One tier's summary and boss rows in the open sheet
+// One tier's summary and boss rows in the open sheet (parses null: dashes all through)
 function drawParseTier({ raid, parses }) {
   const rows = raid.bosses.map((b, i) => {
-    const v = parses.best[i];
+    const v = parses?.best[i];
     return `<li class="sheet-row${v == null ? ' is-none' : ''}">
       <span class="sheet-row__boss"><span class="boss-icon" style="background-image:url('${BOSS_ICON_URL(b)}')"></span><span class="sheet-row__name">${esc(b.name)}</span></span>
       <span class="sheet-row__value${v == null ? '' : ` ${parseClass(v)}`}">${v ?? '–'}</span>
@@ -1414,16 +1416,17 @@ function drawParseTier({ raid, parses }) {
   }).join('');
   $('#parse-sheet .parse-sheet').innerHTML = `<div class="parse-sheet__sum">
       <span class="parses__tier">${esc(raid.name)}</span>
-      <span class="parses__avg ${parseClass(parses.avg)}">${parses.avg.toFixed(1)}</span>
-      <span class="parses__cap">Beste snitt</span>
+      ${tierAvg(parses)}
+      ${parses ? '<span class="parses__cap">Beste snitt</span>' : ''}
     </div>
     <ul class="sheet-list">${rows}</ul>`;
 }
 
 // ── Item sheet (touch screens) ─────────────────────────────────────────────
-// Wowhead's tooltip script shows tooltips on hover and sends a tap straight to Wowhead, so
-// touch screens get the same tooltip in a bottom sheet: fetched from Wowhead's tooltip
-// service (what the script uses), cleaned the same way, with the link at the bottom
+// Item tooltips come from Wowhead's tooltip service (what their own tooltip script uses),
+// cleaned and with the worn set pieces marked. Desktop shows one beside the gear slot
+// hovered or focused (itemTipInit); touch screens, which have no hover, a bottom sheet
+// with the link to Wowhead at the bottom
 const touchOnly = matchMedia('(hover: none)');
 const tooltipCache = new Map();
 
@@ -1440,7 +1443,7 @@ async function itemTooltip(id, params) {
   }
 }
 
-// The tooltip's body, as on desktop: no name (the sheet's title has it), durability,
+// The tooltip's body: no name (the sheet's title has it; the desktop tooltip adds its own), durability,
 // level requirement or sell price, and no links inside (they'd go nowhere here).
 // worn: the character's item IDs, for the set (Wowhead's service leaves that to the page)
 function tooltipBody(html, worn) {
@@ -1448,6 +1451,13 @@ function tooltipBody(html, worn) {
   tpl.innerHTML = TOOLTIP_JUNK.reduce((h, re) => h.replace(re, ''), html.replace(/<!--nstart-->[\s\S]*?<!--nend-->/, ''));
   const root = tpl.content;
   root.querySelectorAll('.whtt-sellprice').forEach((el) => el.remove());
+  // The flavour text (the yellow quote at the bottom) goes too; the service has no setting
+  // for it. It's the one yellow line in quotes (Item Level shares the class), with its line break
+  root.querySelectorAll('span.q').forEach((el) => {
+    if (!/^\s*"/.test(el.textContent)) return;
+    if (el.previousSibling?.nodeName === 'BR') el.previousSibling.remove();
+    el.remove();
+  });
   root.querySelectorAll('a').forEach((a) => {
     const span = document.createElement('span');
     span.className = a.className;
@@ -1455,17 +1465,43 @@ function tooltipBody(html, worn) {
     a.replaceWith(span);
   });
   markSet(root, worn);
-  // With the name gone the first cell may start with line breaks
-  const cell = root.querySelector('td');
-  while (cell?.firstChild && (cell.firstChild.nodeName === 'BR' || cell.firstChild.nodeType === Node.COMMENT_NODE || (cell.firstChild.nodeType === Node.TEXT_NODE && !cell.firstChild.textContent.trim()))) {
-    cell.firstChild.remove();
-  }
+  // Class names ("Classes: Shaman") in the site's class colours; Wowhead tags them c{class ID}
+  root.querySelectorAll('span[class^="c"]').forEach((el) => {
+    const cls = CLASSES[el.className.match(/^c(\d+)$/)?.[1]];
+    if (cls) el.style.color = cls.color;
+  });
+  // With the name gone the tooltip can start on empty lines: the line breaks before its first
+  // text go, also those inside an element (Item Level's starts its own line, so without a
+  // line above it, like Sanctified, it began with an empty one)
+  dropLeadingBreaks(root);
+  // Wowhead spaces sections with a whole empty line (a second <br>, or one straight after
+  // the set's piece list); a set gap instead (.item-tip__gap)
+  root.querySelectorAll('br').forEach((br) => {
+    let prev = br.previousSibling;
+    while (prev && (prev.nodeType === Node.COMMENT_NODE || (prev.nodeType === Node.TEXT_NODE && !prev.data.trim()))) prev = prev.previousSibling;
+    if (prev?.nodeName !== 'BR' && prev?.nodeName !== 'DIV') return;
+    const gap = document.createElement('span');
+    gap.className = 'item-tip__gap';
+    br.replaceWith(gap);
+  });
   const out = document.createElement('div');
   out.append(root);
   return out.innerHTML;
 }
 
-// The set, as Wowhead's script marks it on desktop: the pieces worn in their yellow, the
+// Removes the <br>s in node before its first text; true once that text is reached
+function dropLeadingBreaks(node) {
+  for (let n = node.firstChild; n;) {
+    const next = n.nextSibling;
+    if (n.nodeType === Node.TEXT_NODE && n.data.trim()) return true;
+    if (n.nodeName === 'BR') n.remove();
+    else if (n.nodeType === Node.ELEMENT_NODE && dropLeadingBreaks(n)) return true;
+    n = next;
+  }
+  return false;
+}
+
+// The set, as Wowhead's own tooltip marks it: the pieces worn in their yellow, the
 // count, and the bonuses reached in green. Pieces are tagged <!--si{id}--> in the list
 function markSet(root, worn) {
   const pieces = [...root.querySelectorAll('.indent > span')];
@@ -1489,35 +1525,110 @@ function prefetchTooltips(m) {
   for (const item of m?.gear || []) itemTooltip(item.id, itemParams(item, m._stats)).catch(() => {});
 }
 
-async function openItemSheet(link) {
-  const sheet = $('#item-sheet');
+// A gear link's item quality, from its q-{QUALITY} class
+const linkQuality = (link) => [...link.classList].find((c) => c.startsWith('q-'))?.slice(2) || 'COMMON';
+
+// A gear link's tooltip: { quality, html }, html being the cleaned body, or a line saying
+// it couldn't be fetched. Settles either way
+function linkTooltip(link) {
   const id = new URL(link.href).pathname.match(/item=(\d+)/)?.[1];
-  const params = link.dataset.wowhead || '';
-  const quality = [...link.classList].find((c) => c.startsWith('q-'))?.slice(2) || 'COMMON';
+  const quality = linkQuality(link);
   const m = data.members.find((x) => x.slug === link.closest('li')?.querySelector('.row')?.dataset.slug);
   const worn = new Set((m?.gear || []).map((g) => String(g.id)));
-  const pending = itemTooltip(id, params);
+  return itemTooltip(id, link.dataset.wowhead || '').then(
+    (t) => ({ quality, html: tooltipBody(t.tooltip, worn) }),
+    () => ({ quality, html: '<p class="item-tip__error">Fikk ikke hentet detaljene. Se dem på Wowhead.</p>' }),
+  );
+}
+
+async function openItemSheet(link) {
+  const sheet = $('#item-sheet');
+  const quality = linkQuality(link);
+  const pending = linkTooltip(link);
   // Wait a moment for the tooltip, so the sheet slides up at its full height instead of
   // growing mid-slide; slower than that, it opens with a spinner and fills in after
-  const ready = await Promise.race([
-    pending.then((t) => ({ t }), () => ({ failed: true })),
-    new Promise((r) => setTimeout(() => r(null), 400)),
-  ]);
+  const ready = await Promise.race([pending, new Promise((r) => setTimeout(() => r(null), 400))]);
   const tip = sheet.querySelector('.item-tip');
-  const fill = (res) => {
-    tip.innerHTML = res.failed
-      ? '<p class="item-tip__error">Fikk ikke hentet detaljene. Se dem på Wowhead.</p>'
-      : tooltipBody(res.t.tooltip, worn);
-  };
+  const fill = (res) => { tip.innerHTML = res.html; };
   sheet.querySelector('.sheet__title').innerHTML = `<span class="icon q-${quality}" style="${esc(link.getAttribute('style') || '')}"></span><span class="t-${quality}">${esc(link.getAttribute('aria-label'))}</span>`;
   sheet.querySelector('[data-item-wowhead]').href = link.href;
   if (ready) fill(ready);
   else tip.innerHTML = `<div class="item-tip__loading">${SPINNER}</div>`;
   showSheet(sheet);
   if (ready) return;
-  const res = await pending.then((t) => ({ t }), () => ({ failed: true }));
+  const res = await pending;
   // Still this item (not closed, or another opened meanwhile)
   if (sheet.open && sheet.querySelector('[data-item-wowhead]').href === link.href) fill(res);
+}
+
+// ── Item tooltip (desktop) ─────────────────────────────────────────────────
+// Pointing at a gear slot's icon (or tabbing to it) shows its tooltip right beside the icon,
+// in a Popover panel, placed like the design system's Tooltip: on the preferred side (the
+// left column's to the right, the right column's to the left, over the item's own name as
+// Wowhead's did), flipped when there's no room, top level with the icon and kept in the viewport.
+// As with Wowhead's (not the design system's, which can be hovered), it goes the moment the
+// pointer leaves the icon, and the pointer passes through it; scrolling or Esc dismisses it too.
+// Tooltips are prefetched when a character opens (toggle), so it shows at once
+function itemTipInit() {
+  const PAD = 8;
+  const GAP = 8;
+  const pop = $('#item-pop');
+  const body = pop.querySelector('.item-tip');
+  // The slot shown, or being fetched for
+  let current = null;
+
+  const place = (slot) => {
+    const t = slot.querySelector('a.icon').getBoundingClientRect();
+    const w = pop.offsetWidth;
+    const h = pop.offsetHeight;
+    let side = slot.closest('.doll-col.right') ? 'left' : 'right';
+    if (side === 'right' && t.right + GAP + w > innerWidth - PAD) side = 'left';
+    else if (side === 'left' && t.left - GAP - w < PAD) side = 'right';
+    const left = side === 'right' ? t.right + GAP : t.left - GAP - w;
+    pop.style.left = `${Math.round(Math.max(PAD, Math.min(left, innerWidth - w - PAD)))}px`;
+    pop.style.top = `${Math.round(Math.max(PAD, Math.min(t.top, innerHeight - h - PAD)))}px`;
+  };
+  const hide = () => {
+    current?.querySelector('a.icon')?.removeAttribute('aria-describedby');
+    current = null;
+    if (pop.matches(':popover-open')) pop.hidePopover();
+  };
+  const show = async (slot) => {
+    if (slot === current) return;
+    current?.querySelector('a.icon')?.removeAttribute('aria-describedby');
+    current = slot;
+    const link = slot.querySelector('a.icon');
+    const res = await linkTooltip(link);
+    // Moved on while it was fetching
+    if (current !== slot || !slot.isConnected) return;
+    body.innerHTML = `<b class="item-pop__name t-${res.quality}">${esc(link.getAttribute('aria-label'))}</b>${res.html}`;
+    link.setAttribute('aria-describedby', 'item-pop');
+    if (!pop.matches(':popover-open')) pop.showPopover();
+    place(slot);
+  };
+
+  const target = (e) => !touchOnly.matches && e.target.closest?.('.detail .slot:not(.is-empty) > a.icon')?.parentElement;
+  const roster = $('#roster');
+  roster.addEventListener('pointerover', (e) => {
+    const slot = e.pointerType === 'mouse' && target(e);
+    if (slot) show(slot);
+  });
+  roster.addEventListener('pointerout', (e) => {
+    if (e.pointerType === 'mouse' && target(e)) hide();
+  });
+  // Keyboard: tabbing to an item's link shows it, leaving hides it
+  roster.addEventListener('focusin', (e) => {
+    const slot = target(e);
+    if (slot && e.target.matches(':focus-visible')) show(slot);
+  });
+  roster.addEventListener('focusout', (e) => {
+    if (target(e)) hide();
+  });
+  // The panel is fixed, so it would float away from its slot on scroll: dismiss it instead.
+  // A click opens the item on Wowhead (or closes the row), so it goes then too
+  addEventListener('scroll', () => current && hide(), { capture: true, passive: true });
+  addEventListener('pointerdown', () => current && hide(), true);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && current) hide(); }, true);
 }
 
 // Drag the bottom sheet down by its header to close it: it follows the finger, and let go

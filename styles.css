@@ -34,6 +34,9 @@
   --q-epic: #a335ee;
   --q-legendary: #ff8000;
   --q-empty: #24262c;
+  /* A soft dark halo behind text: keeps gear names readable over the render, and edges
+     WoW's bright quality colours crisply (without it, thin green text looks blurry) */
+  --text-halo: 0 0 2px rgb(0 0 0 / 0.9), 0 0 4px rgb(0 0 0 / 0.8), 0 1px 3px rgb(0 0 0 / 0.9);
   /* Warcraft Logs' parse colours above epic (below it they're the quality colours) */
   --p-pink: #e268a8;
   --p-gold: #e5cc80;
@@ -638,7 +641,7 @@ button, input, select { font: inherit; color: inherit; }
    and never wider than 320px */
 .slot-text { display: flex; flex-direction: column; flex: none; max-width: min(calc(50cqw - 70px), 320px); gap: 2px; font-size: 13px; line-height: 16px; cursor: default;
   /* Stacked shadows make a soft dark halo, so names stay readable over the render */
-  text-shadow: 0 0 2px rgb(0 0 0 / 0.9), 0 0 4px rgb(0 0 0 / 0.8), 0 1px 3px rgb(0 0 0 / 0.9); }
+  text-shadow: var(--text-halo); }
 .doll-col.right .slot { flex-direction: row-reverse; text-align: right; }
 .slot.is-empty .icon { opacity: 0.5; }
 .slot-text > span:first-child { font-weight: 500; }
@@ -689,6 +692,8 @@ button, input, select { font: inherit; color: inherit; }
 .parses__score { display: flex; flex-direction: column; align-items: center; margin-top: 4px; }
 .parses__avg { font-size: 32px; line-height: 40px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .parses__cap { color: var(--muted); font-size: 12px; line-height: 16px; }
+/* No parses in the current tier yet (only older ones): a grey dash */
+.parses__avg.is-none { color: var(--muted); }
 /* The chevron is slim and drawn in the middle of its box (more air than the external-link
    icon), so tighter on both sides: about 9px from the text to the visible stroke and 13px
    from it to the edge. As specific as the trailing-icon padding, so it wins */
@@ -1053,7 +1058,9 @@ button, input, select { font: inherit; color: inherit; }
   opacity: 0;
   transform: translateY(-4px);
 }
-.popover:popover-open { opacity: 1; transform: translateY(0); transition: opacity 0.15s ease-out, transform 0.15s ease-out; }
+/* Rests on transform: none, not translateY(0): with any transform left on, the panel can
+   stay a GPU layer, which draws its text softer (no subpixel smoothing) */
+.popover:popover-open { opacity: 1; transform: none; transition: opacity 0.15s ease-out, transform 0.15s ease-out; }
 @starting-style { .popover:popover-open { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .popover:popover-open { transition: none; } }
 /* Roomier, for prose; primary ink, since the text is the whole content */
@@ -1137,10 +1144,14 @@ button, input, select { font: inherit; color: inherit; }
 .sheet-empty strong { display: block; margin-bottom: 4px; color: var(--bone); font-size: 18px; line-height: 24px; font-weight: 500; }
 .sheet-row__value { font-size: 14px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* Touch screens show an item's tooltip in the bottom sheet (app.js, touchOnly). A tap
-   also sends mouseover, which would open Wowhead's hover tooltip over it, so theirs
-   stays hidden there */
-@media (hover: none) { .wowhead-tooltip { display: none !important; } }
+/* Desktop item tooltip (app.js, itemTipInit): a Popover panel beside the gear slot,
+   Wowhead's tooltip width; the same body as the item sheet, under the item's name */
+/* The pointer passes through it (it closes as the pointer leaves the icon, as Wowhead's) */
+.item-pop { width: 320px; max-height: calc(100vh - 16px); overflow: hidden; pointer-events: none; }
+/* A size smaller than the sheet's (14 and 16), and as tight as Wowhead's tooltip (17px
+   lines, 19 for the name) */
+.item-pop .item-tip { padding: 0; font-size: 13px; line-height: 17px; }
+.item-pop__name { display: block; font-size: 15px; line-height: 19px; font-weight: 500; text-shadow: var(--text-halo); }
 
 /* Bottom sheet (touch screens: the item tooltip): the same sheet, anchored to the bottom
    edge, as tall as its content and at most up to 48px from the top (dvh: the visible
@@ -1165,7 +1176,7 @@ button, input, select { font: inherit; color: inherit; }
 .item-sheet__title { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .item-sheet__title .icon { flex: none; width: 36px; height: 36px; border: 1px solid; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
 /* Wowhead's tooltip, in the site's type and Wowhead's colours (q = their yellow) */
-.item-tip { padding: 4px 12px 8px; font-size: 14px; line-height: 20px; }
+.item-tip { padding: 4px 12px 8px; font-size: 14px; line-height: 20px; text-shadow: var(--text-halo); }
 .item-tip table { width: 100%; border-collapse: collapse; }
 .item-tip td, .item-tip th { padding: 0; vertical-align: top; }
 .item-tip th { font-weight: 400; text-align: right; }
@@ -1179,6 +1190,8 @@ button, input, select { font: inherit; color: inherit; }
 /* Set pieces worn: Wowhead marks them q13, its pale yellow */
 .item-tip .q13 { color: #ffff98; }
 .item-tip .indent { padding-left: 12px; }
+/* Between sections (app.js turns Wowhead's empty lines into these) */
+.item-tip__gap { display: block; height: 8px; }
 .item-tip__loading { display: flex; justify-content: center; padding: 24px 0; color: var(--muted); }
 .item-tip__error { margin: 0; color: var(--muted); }
 
