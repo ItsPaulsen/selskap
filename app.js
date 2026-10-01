@@ -1742,10 +1742,14 @@ function officerInit(login) {
     forgetLogin();
     setMode(null);
   });
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', (e) => {
     if (officer) {
       lockScroll(logout);
       logout.showModal();
+      // The dialog focuses Avbryt, and iOS Safari rings it even after a tap. Opened with a
+      // tap or click (detail: the click count, 0 from the keyboard), park focus on the
+      // dialog instead, as the sheets do; from the keyboard Avbryt keeps it, so Enter cancels
+      if (e.detail) logout.focus();
       return;
     }
     error.hidden = true;

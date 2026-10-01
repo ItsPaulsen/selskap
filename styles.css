@@ -887,6 +887,8 @@ button, input, select { font: inherit; color: inherit; }
 /* Edge adds its own reveal button to password fields; ours replaces it */
 .officer-field input::-ms-reveal { display: none; }
 .officer-dialog .officer-error { margin: 8px 8px 0; color: var(--warn); font-size: 14px; line-height: 18px; }
+/* Focus parked on the logout dialog itself (app.js) shows nothing */
+.officer-dialog:focus-visible { outline: none; }
 /* Two equal buttons */
 .officer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
 .officer-actions button {
@@ -1194,6 +1196,15 @@ button, input, select { font: inherit; color: inherit; }
 .item-pop .item-tip { padding: 0; font-size: 13px; line-height: 17px; }
 .item-pop__name { display: block; font-size: 15px; line-height: 19px; font-weight: 500; text-shadow: var(--text-halo); }
 
+/* While a bottom sheet is open the page background is the sheet's colour. After the page
+   has been scrolled, iOS Safari ends a bottom sheet above its toolbar and fills the strip
+   below with a colour of its own: the sheet's when it's short, but a tall one (a long
+   tooltip or list) doesn't count as a bottom bar, and it falls back to the page's, which
+   showed as a darker band. The page itself is hidden behind the backdrop meanwhile */
+body:has(.sheet--bottom[open]) { background: var(--surface); }
+@media (max-width: 639px) {
+  body:has(.sheet[open]) { background: var(--surface); }
+}
 /* Item sheet (touch screens' item tooltip): a bottom sheet at any width, so it has the
    bottom sheet's drag handle and cap here too. 16 above and below: the item's 36px icon
    already makes the header taller than a title */
