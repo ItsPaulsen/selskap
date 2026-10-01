@@ -266,29 +266,40 @@ function subLine(m) {
   return m.ilvl ? `<b>${m.ilvl}</b> ilvl` : '';
 }
 
-// The raid team's top three by parse, while sorting by parse: { slug: 1, 2 or 3 }, for the
-// gold, silver and bronze rings. A place is one more than the number of teammates with a
-// higher average, so a tie shares one (two golds, then bronze). From the whole team, not
-// the filtered list, so a search or class filter never hands a place to someone else;
-// empty by any other sort
+// Parses only count once a raid's worth (config.raidSize, 20) of the team has them: before
+// that, two people with a first log aren't a ranking. Then the Parse sort appears (sortMenu)
+// and the top three get their medals
+const parseTeam = () => data.members.filter((m) => inView(m) && hasParses(m));
+const parsesReady = (team = parseTeam()) => team.length >= (config.raidSize || 20);
+
+// The raid team's top three by parse: { slug: 1, 2 or 3 }, for the gold, silver and bronze
+// lights, by every sort, since they're the best. A place is one more than the number of
+// teammates with a higher average, so a tie shares one (two golds, then bronze). From the
+// whole team, not the filtered list, so a search or class filter never hands a place to
+// someone else
 function parsePlaces() {
-  if (state.sort !== 'parse') return new Map();
-  const team = data.members.filter((m) => inView(m) && hasParses(m));
+  const team = parseTeam();
+  if (!parsesReady(team)) return new Map();
   const places = team.map((m) => [m.slug, 1 + team.filter((o) => o.parses.avg > m.parses.avg).length]);
   return new Map(places.filter(([, place]) => place <= 3));
 }
 const PLACE_WORDS = { 1: 'førsteplass', 2: 'andreplass', 3: 'tredjeplass' };
 
-// The top three's ring light (.row__ring in styles.css) goes round the character's edge as
-// a transform animation, which the compositor runs without the main thread. Its corner
-// timings depend on the ring's shape, so they're set from its size, and again whenever that
-// changes (a resize, the gear strip wrapping, every frame of opening or closing). It moves
-// at one speed on every screen and round an open character too, where a lap just takes
-// longer and the light is bigger, and it stays on its point of the edge while the size
-// changes. Closed rows keep in step on the page's clock: closing, the light goes at once
+// The top three's light (.podium__ring in styles.css) runs round the character's edge: a
+// line of light that slides through four strips, one per edge, one after the other, so at
+// a corner it's partly on both and bends round it at its full length. Each strip's light
+// is a transform animation, which the compositor runs without the main thread. The
+// timings depend on the edge's size, so they're set from it, and again whenever it changes
+// (a resize, the gear strip wrapping, every frame of opening or closing). It moves at one
+// speed on every screen and round an open character too, where a lap just takes longer
+// and the line is longer, and it stays on its point of the edge while the size changes.
+// Closed rows keep in step on the page's clock: closing, the light goes at once
 // (.is-rejoining) and fades back in at its place on the clock when it's closed, so it's
 // never seen to jump. Each character's light keeps its place across re-renders (every
 // keystroke in the search) in lightState.
+
+// The ring: four edge strips, each with its light (a line and its glow)
+const PODIUM_RING = `<span class="podium__ring" aria-hidden="true">${'<span class="podium__edge"><span class="podium__light"></span></span>'.repeat(4)}</span>`;
 // px per ms: round a phone's closed row in about 5 seconds, a desktop one in about 14
 const PODIUM_LIGHT_SPEED = 0.16;
 const podiumObserver = new ResizeObserver((entries) => entries.forEach((e) => runPodiumLight(e.target)));
@@ -305,6 +316,27 @@ function samePoint(was, w, oh, h) {
   if (was <= w + oh) return w + Math.min(was - w, h);
   if (was <= 2 * w + oh) return w + h + (was - w - oh);
   return 2 * w + h + (h - Math.min(oh - (was - 2 * w - oh), h));
+}
+
+// One edge's light over a lap, as the head of the line goes round from the top-left corner:
+// the line's start on the strip is the head's distance into the edge less the line's
+// length, from off the strip before it (-length) to off it after (len), where it waits
+// for the next lap. That's straight between the points where it comes on and goes off,
+// and a jump from after to before (unseen, both off the strip) as the head passes the
+// edge's start
+function edgeKeyframes(start, len, length, perimeter) {
+  const into = (d, end) => {
+    const m = (((d - start) % perimeter) + perimeter) % perimeter;
+    return Math.min((end && m === 0 ? perimeter : m) - length, len);
+  };
+  const points = [...new Set([0, start % perimeter, (start + len + length) % perimeter, perimeter])].sort((a, b) => a - b);
+  const frames = [];
+  for (const d of points) {
+    // Arriving at d, then leaving it (two frames at one point: a jump)
+    const values = [d > 0 && into(d, true), d < perimeter && into(d, false)].filter((v) => v !== false);
+    for (const v of new Set(values)) frames.push({ transform: `translateX(${v}px)`, offset: d / perimeter });
+  }
+  return frames;
 }
 
 function runPodiumLight(ring) {
@@ -328,19 +360,34 @@ function runPodiumLight(ring) {
   if (closed) along = clock;
   lightState.set(slug, { along, at: now, w, h });
 
-  // Just under twice the closed row's height, so lighting one edge it fades out before the
-  // other; open, as much bigger as the edge is longer, but never across the narrower side
-  const size = Math.min((2 * rowH - 8) * (perimeter / (2 * (w + rowH))), 2 * Math.min(w, h) - 8);
-  const at = (x, y, d) => ({ transform: `translate(${x}px, ${y}px)`, offset: d / perimeter });
-  const keyframes = [at(0, 0, 0), at(w, 0, w), at(w, h, w + h), at(0, h, 2 * w + h), at(0, 0, perimeter)];
-  // The line and its glow (the glow's ring is the same size)
-  for (const light of li.querySelectorAll('.row__light')) {
-    light.style.setProperty('--size', `${size}px`);
+  // The line: twice the closed row's height, less a little; open, as much longer as the
+  // edge is (never so long that it's on both ends of an edge at once)
+  const length = Math.min((4 * rowH - 16) * (perimeter / (2 * (w + rowH))), perimeter - Math.max(w, h) - 1);
+  // The four edges, clockwise from the top-left corner: where each starts along the way
+  // round, its length, and where its strip sits (turned so it runs the same way)
+  const edges = [
+    [0, w, 'translate(0, 0)'],
+    [w, h, `translate(${w}px, 0) rotate(90deg)`],
+    [w + h, w, `translate(${w}px, ${h}px) rotate(180deg)`],
+    [2 * w + h, h, `translate(0, ${h}px) rotate(270deg)`],
+  ];
+  const strips = li.querySelectorAll('.podium__edge');
+  edges.forEach(([start, len, place], i) => {
+    const strip = strips[i];
+    const light = strip.firstElementChild;
+    strip.style.width = `${len}px`;
+    strip.style.transform = place;
+    light.style.width = `${length}px`;
     light.getAnimations().forEach((a) => a.cancel());
-    if (reduceMotion.matches) continue;
-    const anim = light.animate(keyframes, { duration: perimeter / PODIUM_LIGHT_SPEED, iterations: Infinity });
+    if (reduceMotion.matches) {
+      // Still: on the top edge, near its start
+      light.style.transform = `translateX(${i ? -length : Math.min(24, len - length)}px)`;
+      return;
+    }
+    light.style.transform = '';
+    const anim = light.animate(edgeKeyframes(start, len, length, perimeter), { duration: perimeter / PODIUM_LIGHT_SPEED, iterations: Infinity });
     anim.currentTime = along / PODIUM_LIGHT_SPEED;
-  }
+  });
 
   // Closing: gone at once. Closed: on the clock, and if it was gone or out of step, hidden
   // in the same frame it moves there, then faded back in. Opening again: back at once
@@ -355,7 +402,7 @@ function runPodiumLight(ring) {
 // After each render: the new rings, if any (observing one runs it once)
 function startPodiumLights() {
   podiumObserver.disconnect();
-  document.querySelectorAll('.row__ring:not(.row__ring--glow)').forEach((ring) => podiumObserver.observe(ring));
+  document.querySelectorAll('.podium__ring').forEach((ring) => podiumObserver.observe(ring));
 }
 reduceMotion.addEventListener('change', startPodiumLights);
 
@@ -374,7 +421,7 @@ function renderRow(m, places = new Map()) {
 
   // The ring goes round the whole character, so it follows the open view's height too
   return `<li${place ? ` class="podium podium--${place}"` : ''}>
-    ${place ? '<span class="row__ring row__ring--glow" aria-hidden="true"><span class="row__light"></span></span><span class="row__ring" aria-hidden="true"><span class="row__light"></span></span>' : ''}
+    ${place ? PODIUM_RING : ''}
     <div class="row" data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}">
       <span class="spec-icon" title="${esc(specTitle)}" style="background-image:url('${ICON_URL(specIcon(m))}')">${levelBadge(m)}</span>
       <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span>${place ? `<span class="sr-only">, ${PLACE_WORDS[place]} på parse i raidteamet</span>` : ''}${sub}</span>
@@ -910,7 +957,7 @@ async function init() {
 function sortMenu() {
   const team = data.members.filter(inView);
   const raid = config.raidSize || 20;
-  const byParse = team.filter(hasParses).length >= raid;
+  const byParse = parsesReady();
   const raidReady = team.filter((m) => atMaxLevel(m, config)).length >= raid;
   const byLevel = !byParse && (!raidReady || new Set(team.map((m) => m.level)).size > 1);
   const options = [
@@ -930,8 +977,10 @@ function sortMenu() {
     value: state.sort,
     compactIcon: 'sortAscending',
     options,
-    // The enchant and parse sorts hide characters (fully enchanted, no parses), so recount the chips
-    onChange: (v) => { state.sort = v; drawChips(); render(); },
+    // The enchant and parse sorts hide characters (fully enchanted, no parses), so recount the
+    // chips. An open character closes: the new order would move it, often off screen (a
+    // search or class filter keeps it open, since that narrows down to someone)
+    onChange: (v) => { state.sort = v; state.open = null; drawChips(); render(); },
   });
 }
 
