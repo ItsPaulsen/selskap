@@ -411,11 +411,12 @@ button, input, select { font: inherit; color: inherit; }
 .podium--2 { --medal: #c3c8d0; }
 .podium--3 { --medal: #c98b5e; }
 /* Their hover (and opening) surface: the usual one (--panel: OKLCH lightness 0.2276,
-   chroma 0.0098), the same but turned to their medal's hue. Mixing the medal in would
-   make it lighter than the others' hover too. Browsers without relative colours keep the
-   usual one */
+   chroma 0.0098), as light, turned to their medal's hue with half its colour: gold and
+   bronze are warm against the usual cool grey, so even its own amount of colour stands
+   out. Mixing the medal in would make it lighter than the others' hover too. Browsers
+   without relative colours keep the usual one */
 @supports (color: oklch(from red l c h)) {
-  .podium { --row-hover: oklch(from var(--medal) 0.2276 0.0098 h); }
+  .podium { --row-hover: oklch(from var(--medal) 0.2276 0.005 h); }
 }
 /* The whole item, edge to edge in the card, open view included, with its corners (the
    last one's are rounded like the card's), under the row's content */
