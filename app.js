@@ -755,10 +755,12 @@ async function init() {
   parseSheetInit();
   itemSheetInit();
   try {
+    // no-cache: always checked with the server, but an unchanged file comes back as a
+    // near-empty 304 (the server's ETag) instead of being downloaded again
     const [res, cfg] = await Promise.all([
-      fetch('data/roster.json', { cache: 'no-store' }),
+      fetch('data/roster.json', { cache: 'no-cache' }),
       // Public site settings (realm, region, Warcraft Logs host); no secrets in it
-      fetch('config.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({})),
+      fetch('config.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({})),
     ]);
     data = await res.json();
     config = cfg;
@@ -850,7 +852,7 @@ const passwordKey = (password) => crypto.subtle.importKey('raw', new TextEncoder
 // Rejects with a TypeError when the file can't be fetched, and an OperationError when the
 // key doesn't open it (wrong or changed password)
 async function decryptOfficer(base) {
-  const box = await (await fetch('data/officer.enc.json', { cache: 'no-store' })).json();
+  const box = await (await fetch('data/officer.enc.json', { cache: 'no-cache' })).json();
   const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   const key = await crypto.subtle.deriveKey(
     { name: 'PBKDF2', salt: unb64(box.salt), iterations: box.iterations, hash: 'SHA-256' },
