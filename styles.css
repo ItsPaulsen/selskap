@@ -411,9 +411,10 @@ button, input, select { font: inherit; color: inherit; }
    (content-visibility). With reduced motion it rests on the top edge. */
 .roster > li.podium { position: relative; isolation: isolate; }
 /* --tint: how far their surface goes from the usual one to their medal's hue (below) */
-.podium--1 { --medal: var(--p-gold); --tint: 35%; }
-.podium--2 { --medal: #c3c8d0; --tint: 100%; }
-.podium--3 { --medal: #c98b5e; --tint: 37%; }
+/* --lift: how much of it their hover mixes in (below) */
+.podium--1 { --medal: var(--p-gold); --tint: 35%; --lift: 2.9%; }
+.podium--2 { --medal: #c3c8d0; --tint: 100%; --lift: 3%; }
+.podium--3 { --medal: #c98b5e; --tint: 37%; --lift: 3.9%; }
 /* Their surface, always (closed, open, hovered): the usual hover surface (--panel: OKLCH
    lightness 0.2276, chroma 0.0098), as light, moved towards their medal's hue (at half
    that chroma) by --tint. Each lands as far from the usual surface (OKLab distance 0.005),
@@ -426,11 +427,14 @@ button, input, select { font: inherit; color: inherit; }
 @supports (color: oklch(from red l c h)) {
   .roster > li.podium { --row-hover: color-mix(in oklab, oklch(from var(--medal) 0.2276 0.005 h) var(--tint), var(--panel)); }
 }
-/* Hovered, as much lighter as any row's hover is (--surface to --panel: 1.7% white) */
+/* Hovered, lighter towards their medal rather than towards white: as much lighter as any
+   row's hover is (--surface to --panel, OKLab lightness 0.0178), so each mixes in what
+   that takes of its medal (--lift: the darker bronze needs more) */
 @media (hover: hover) and (pointer: fine) {
   .roster > li.podium:has(> .row[aria-expanded="false"]:hover) {
-    background: color-mix(in srgb, var(--row-hover), #fff 1.7%);
-    --row-surface: color-mix(in srgb, var(--row-hover), #fff 1.7%);
+    --row-lift: color-mix(in oklab, var(--row-hover), var(--medal) var(--lift));
+    background: var(--row-lift);
+    --row-surface: var(--row-lift);
   }
 }
 /* The whole item, edge to edge in the card, open view included, with its corners (the
