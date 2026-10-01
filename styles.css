@@ -1,4 +1,7 @@
 :root {
+  /* A dark page: the browser's own parts (autofill, scrollbars, form controls) are drawn
+     dark too, not in their light default */
+  color-scheme: dark;
   /* Neutral near-black palette (after azortharion.com) */
   --stone: #121316;
   --surface: #17181c;
@@ -51,7 +54,14 @@
    pinned to the bottom instead, it jumped with the toolbar and left the page colour bare
    under it */
 @supports (height: 1lvh) {
-  :root { --band-height: 80lvh; --band-top: calc(100lvh - var(--band-height)); }
+  :root {
+    --band-height: 80lvh;
+    --band-top: calc(100lvh - var(--band-height));
+    /* How much of the bottom a browser's toolbar can cover (the largest screen less the
+       smallest; 0 on desktop), and the fade above it: 64px, or none without a toolbar */
+    --toolbar-room: calc(100lvh - 100svh);
+    --toolbar-fade: min(64px, calc(var(--toolbar-room) * 1000));
+  }
 }
 
 * { box-sizing: border-box; }
@@ -103,8 +113,17 @@ a[href] { cursor: pointer; }
   pointer-events: none;
   background-color: var(--stone);
 }
-/* Each layer faded on its own (fading them together blends them differently) */
-.backdrop > * { position: absolute; inset: 0; mask-image: var(--band-fade); }
+/* Each layer faded on its own (fading them together blends them differently), up into the
+   page and, at the bottom, out just above where a phone's toolbar can come: iOS Safari
+   doesn't draw fixed content behind its toolbar, so the art would stop there in a hard
+   line while the toolbar is out (with it away, the strip under it stays dark) */
+.backdrop > * {
+  position: absolute;
+  inset: 0;
+  mask-image: var(--band-fade),
+    linear-gradient(to bottom, #000 calc(100% - var(--toolbar-room, 0px) - var(--toolbar-fade, 0px)), transparent calc(100% - var(--toolbar-room, 0px)));
+  mask-composite: intersect;
+}
 .backdrop__art {
   background: url('assets/backdrop.jpg') center 65% / cover no-repeat;
   filter: saturate(0.75);
@@ -859,6 +878,20 @@ button, input, select { font: inherit; color: inherit; }
   caret-color: var(--caret);
 }
 .officer-dialog input:focus-visible { outline: none; background: var(--field-hover); }
+/* Filled in by the browser (a saved password): its own colour went nearly white, so the
+   field is covered with its usual colour (on --surface, opaque) with a little of the
+   accent in it, lighter while focused like the field. A browser's autofill background
+   can't be overridden, only painted over (the inset shadow) */
+.officer-dialog input:is(:autofill, :-webkit-autofill) {
+  --fill: color-mix(in oklab, var(--bar) 12%, color-mix(in srgb, #fff 8.4%, var(--surface)));
+  -webkit-box-shadow: 0 0 0 40px var(--fill) inset;
+  box-shadow: 0 0 0 40px var(--fill) inset;
+  -webkit-text-fill-color: var(--bone);
+  caret-color: var(--caret);
+}
+.officer-dialog input:is(:autofill, :-webkit-autofill):focus-visible {
+  --fill: color-mix(in oklab, var(--bar) 12%, color-mix(in srgb, #fff 11.6%, var(--surface)));
+}
 /* The masking dots are the browser's own glyph, so size can only be steered via the
    font (about 4px at this size); the gap between them is exact */
 .officer-dialog input[type="password"] { letter-spacing: 2px; }
