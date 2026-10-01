@@ -1602,6 +1602,8 @@ function itemTipInit() {
     // Moved on while it was fetching
     if (current !== slot || !slot.isConnected) return;
     body.innerHTML = `<b class="item-pop__name t-${res.quality}">${esc(link.getAttribute('aria-label'))}</b>${res.html}`;
+    // The border in the item's quality colour (styles.css)
+    pop.dataset.quality = res.quality;
     link.setAttribute('aria-describedby', 'item-pop');
     if (!pop.matches(':popover-open')) pop.showPopover();
     place(slot);

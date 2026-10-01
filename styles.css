@@ -638,8 +638,8 @@ button, input, select { font: inherit; color: inherit; }
 .doll .icon { width: 44px; height: 44px; border-radius: 8px; border-width: 1.5px; background-size: 108%; }
 /* Names and enchants run over the render, but wrap 16px before the middle of the
    view: half its width minus 44 icon, 10 gap and 16 air (32px between the columns),
-   and never wider than 320px */
-.slot-text { display: flex; flex-direction: column; flex: none; max-width: min(calc(50cqw - 70px), 320px); gap: 2px; font-size: 13px; line-height: 16px; cursor: default;
+   and never wider than 220px */
+.slot-text { display: flex; flex-direction: column; flex: none; max-width: min(calc(50cqw - 70px), 220px); gap: 2px; font-size: 13px; line-height: 16px; cursor: default;
   /* Stacked shadows make a soft dark halo, so names stay readable over the render */
   text-shadow: var(--text-halo); }
 .doll-col.right .slot { flex-direction: row-reverse; text-align: right; }
@@ -1144,10 +1144,22 @@ button, input, select { font: inherit; color: inherit; }
 .sheet-empty strong { display: block; margin-bottom: 4px; color: var(--bone); font-size: 18px; line-height: 24px; font-weight: 500; }
 .sheet-row__value { font-size: 14px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* Desktop item tooltip (app.js, itemTipInit): a Popover panel beside the gear slot,
-   Wowhead's tooltip width; the same body as the item sheet, under the item's name */
-/* The pointer passes through it (it closes as the pointer leaves the icon, as Wowhead's) */
-.item-pop { width: 320px; max-height: calc(100vh - 16px); overflow: hidden; pointer-events: none; }
+/* Desktop item tooltip (app.js, itemTipInit): a Popover panel beside the gear icon,
+   Wowhead's tooltip width; the same body as the item sheet, under the item's name. The
+   pointer passes through it (it closes as the pointer leaves the icon, as Wowhead's) */
+.item-pop { width: 320px; max-height: calc(100vh - 16px); overflow: hidden; pointer-events: none;
+  /* Tighter than other popovers (16 and 16), towards Wowhead's own (about 8, and 3-4) */
+  padding: 12px; border-radius: 12px;
+  /* See-through near-black (#0e0f11 at 80%) */
+  background: rgb(14 15 17 / 0.8); }
+/* Its border in the item's quality colour at 50%, as the gear icons' frame but quieter
+   than the name inside; common (white) keeps the panel's own line, since white says
+   nothing and is the loudest on the dark panel */
+.item-pop[data-quality="POOR"] { border-color: color-mix(in srgb, var(--q-poor) 50%, transparent); }
+.item-pop[data-quality="UNCOMMON"] { border-color: color-mix(in srgb, var(--q-uncommon) 50%, transparent); }
+.item-pop[data-quality="RARE"] { border-color: color-mix(in srgb, var(--q-rare) 50%, transparent); }
+.item-pop[data-quality="EPIC"] { border-color: color-mix(in srgb, var(--q-epic) 50%, transparent); }
+.item-pop[data-quality="LEGENDARY"] { border-color: color-mix(in srgb, var(--q-legendary) 50%, transparent); }
 /* A size smaller than the sheet's (14 and 16), and as tight as Wowhead's tooltip (17px
    lines, 19 for the name) */
 .item-pop .item-tip { padding: 0; font-size: 13px; line-height: 17px; }
