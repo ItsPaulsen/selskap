@@ -1230,10 +1230,12 @@ button, input, select { font: inherit; color: inherit; }
   /* Unwrap the columns so all three weapons can move to the end of the list */
   .doll-col { display: contents; }
   .doll .weapons { order: 1; }
-  /* Parses: just the summary on one line (tier over average, Se detaljer beside), no bars,
-     16px under the gear (24 on desktop) */
-  .doll:has(+ .parses) { padding-bottom: 16px; }
-  .parses { grid-template-columns: 1fr; margin-bottom: 16px; }
+  /* Parses: just the summary on one line (tier over average, Detaljer beside), no bars,
+     and first, above the gear: on a phone the gear is a long column, and the summary is
+     the headline (on desktop both fit, the gear first). 8px under the row, as the gear
+     was, and 16px above the gear */
+  .detail { display: flex; flex-direction: column; }
+  .parses { order: -1; grid-template-columns: 1fr; margin: 8px 0; }
   .parses__bars { display: none; }
   .parses__sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tier more" "score more"; align-items: center; column-gap: 12px; padding: 12px 16px; border-right: 0; text-align: left; }
   .parses__tier { grid-area: tier; }
