@@ -946,8 +946,10 @@ async function init() {
   }
 
   const classIds = [...new Set(data.members.map((m) => m.classId))].sort((a, b) => CLASSES[a]?.name.localeCompare(CLASSES[b]?.name));
-  classChips(classIds);
+  // The sort first: it decides who's listed (Parse lists only those with parses), and the
+  // class chips count those
   sortMenu();
+  classChips(classIds);
   officerInit(await login);
   render();
 }
