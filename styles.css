@@ -604,7 +604,11 @@ button, input, select { font: inherit; color: inherit; }
 .parses__score { display: flex; flex-direction: column; align-items: center; margin-top: 4px; }
 .parses__avg { font-size: 32px; line-height: 40px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .parses__cap { color: var(--muted); font-size: 12px; line-height: 16px; }
-.parses__more { margin-top: 16px; }
+/* The chevron is slim and drawn in the middle of its box (more air than the external-link
+   icon), so tighter on both sides: about 9px from the text to the visible stroke and 13px
+   from it to the edge. As specific as the trailing-icon padding, so it wins */
+.parses__more { margin-top: 16px; gap: 4px; }
+.pill-button.parses__more { padding-right: 8px; }
 .parses__bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; margin: 0; padding: 16px; list-style: none; }
 /* Each boss is a full-width column, so the hover target is roomy, not just the 8px bar */
 .parses__boss { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; }

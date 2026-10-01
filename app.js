@@ -196,7 +196,7 @@ const parseAvg = (m) => m.parses.avg.toFixed(1);
 
 // In the open view, under the gear: the tier and the average, and on desktop one bar per
 // boss with its parse under it. The bars are one quiet colour and the numbers plain, so
-// the average is the one parse colour here; hovering a bar names its boss. Se detaljer opens the sheet
+// the average is the one parse colour here; hovering a bar names its boss. Detaljer opens the sheet
 function renderParses(m) {
   if (!hasParses(m)) return '';
   const bars = data.raid.bosses.map((b, i) => {
@@ -211,7 +211,7 @@ function renderParses(m) {
     <div class="parses__sum">
       <span class="parses__tier">${esc(data.raid.name)}</span>
       <span class="parses__score"><span class="parses__avg ${parseClass(m.parses.avg)}">${parseAvg(m)}</span><span class="parses__cap">Beste snitt</span></span>
-      <button class="pill-button parses__more" type="button" data-parses="${esc(m.slug)}">Se detaljer${tabler('chevronRight', 'pill-button__icon')}</button>
+      <button class="pill-button parses__more" type="button" data-parses="${esc(m.slug)}">Detaljer${tabler('chevronRight', 'pill-button__icon')}</button>
     </div>
     <ol class="parses__bars" aria-hidden="true">${bars}</ol>
   </section>`;
