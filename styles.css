@@ -426,6 +426,13 @@ button, input, select { font: inherit; color: inherit; }
 @supports (color: oklch(from red l c h)) {
   .roster > li.podium { --row-hover: color-mix(in oklab, oklch(from var(--medal) 0.2276 0.005 h) var(--tint), var(--panel)); }
 }
+/* Hovered, as much lighter as any row's hover is (--surface to --panel: 1.7% white) */
+@media (hover: hover) and (pointer: fine) {
+  .roster > li.podium:has(> .row[aria-expanded="false"]:hover) {
+    background: color-mix(in srgb, var(--row-hover), #fff 1.7%);
+    --row-surface: color-mix(in srgb, var(--row-hover), #fff 1.7%);
+  }
+}
 /* The whole item, edge to edge in the card, open view included, with its corners (the
    last one's are rounded like the card's), under the row's content */
 .podium__ring {
