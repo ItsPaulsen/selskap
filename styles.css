@@ -651,14 +651,16 @@ button, input, select { font: inherit; color: inherit; }
 .detail a { text-decoration: none; }
 
 /* Blizzard renders are 1600x1200 with the character standing in roughly the
-   37-82% band vertically. Scaling the image to 200% of the column height makes the
-   character ~90% as tall as the columns, and it may spill behind the gear sideways. */
+   37-82% band vertically, but big shoulders reach above it. Scaling the image to 180% of
+   the column height makes the character ~80% as tall as the columns, shows the image
+   from ~30% down (room for the shoulders; 200% cut them off flat at the top), and puts
+   the feet at ~94% of the height (67% position). It may spill behind the gear sideways. */
 .doll-figure { position: relative; display: flex; align-items: center; justify-content: center; min-height: 360px; }
 .render {
   position: absolute;
   top: 0; bottom: 0;
   left: -60%; right: -60%;
-  background: no-repeat 50% 70% / auto 200%;
+  background: no-repeat 50% 67% / auto 180%;
   pointer-events: none;
   /* The render spans past the middle column (-60% to +60%); fade it towards both sides
      so the parts behind the gear names (weapons, shoulders) dim and the body stays full */
