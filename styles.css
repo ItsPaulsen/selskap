@@ -415,17 +415,17 @@ button, input, select { font: inherit; color: inherit; }
    the usual blue-grey reads as green. Gold is Warcraft Logs' gold (--p-gold) turned to
    yellow (hue 102, where red and green are even): its own hue leans orange, which as a
    faint tint on this dark reads as skin tone */
-.podium--1 { --medal: oklch(0.8496 0.0996 102); --tint-to: oklch(0.2276 0.0045 102); --lift-to: var(--medal); --lift: 1.9%; }
+.podium--1 { --medal: oklch(0.8496 0.0996 102); --tint-to: oklch(0.2276 0.008 102); --lift-to: var(--medal); --lift: 1.9%; }
 .podium--2 { --medal: #c3c8d0; --tint-to: oklch(0.2345 0 0); --lift-to: oklch(0.8313 0 0); --lift: 2%; }
-.podium--3 { --medal: #c98b5e; --tint-to: oklch(0.2276 0.003 56.3); --lift-to: var(--medal); --lift: 2.6%; }
+.podium--3 { --medal: #c98b5e; --tint-to: oklch(0.2276 0.007 45); --lift-to: var(--medal); --lift: 2.6%; }
 /* Their surface, always (closed, open, hovered): as light as the usual hover surface
-   (--panel: OKLCH lightness 0.2276), with the same small amount of colour each (chroma
-   0.003) in its own direction from neutral: gold a touch yellow (half again as much,
-   0.0045, so first place is a little ahead), bronze a touch rose, and
-   silver neutral grey, a touch lighter (0.2345) to stand as far from the usual blue-grey
-   as they do (OKLab 0.012): it can't take on more colour and stay neutral. (The same
-   distance as a tint from the usual surface instead lands all three on neutral grey.) Mixing the medal colour in would make it lighter too. The lines and fields on it
-   are white laid over it (--line, --field), so they pick up the tint */
+   (--panel: OKLCH lightness 0.2276), each with just enough colour for its hue to show on
+   a screen this dark (any less and gold and bronze land on the same 8-bit grey): gold
+   yellow, red and green even (0.008, hue 102), bronze copper, red ahead of green (0.007,
+   hue 45), and silver neutral grey, a touch lighter (0.2345) so it stands about as far
+   from the usual blue-grey: it can't take on colour and stay neutral. Gold, first, is a
+   little ahead. Mixing the medal colour in would make it lighter too. The lines and
+   fields on it are white laid over it (--line, --field), so they pick up the tint */
 .roster > li.podium { --row-hover: var(--tint-to); background: var(--row-hover); --row-surface: var(--row-hover); }
 /* Hovered, lighter towards their medal rather than towards white, by two thirds of any
    row's hover step (--surface to --panel is OKLab lightness 0.0178; theirs 0.012, as
