@@ -2,21 +2,29 @@ name: Fetch roster
 
 on:
   schedule:
-    - cron: '17 * * * *'   # every hour, at 17 minutes past
+    - cron: '17 * * * *'   # every hour, at 17 minutes past (GitHub's runners are busiest at :00)
   workflow_dispatch:        # lets you run it manually from the Actions tab
 
 permissions:
   contents: write
 
+# One fetch at a time: a manual run while the hourly one is going waits for it, instead of
+# both reading the same officer history and the second push failing
+concurrency:
+  group: fetch-roster
+  cancel-in-progress: false
+
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    # A normal run takes under a minute; a hung API call shouldn't hold the queue for hours
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24   # the current LTS
 
       - name: Fetch roster and gear
         run: node scripts/fetch.mjs
@@ -32,10 +40,15 @@ jobs:
 
       # Also after a failed fetch: the officer data can fail on its own while the public
       # roster was written fine. A fetch that failed before writing leaves nothing to commit.
+      # Code pushed while the fetch ran would reject the push, so it rebases onto that first
+      # (only the bot writes data/, so there's nothing to conflict with)
       - name: Commit updated data
         if: ${{ !cancelled() }}
         run: |
           git config user.name "roster-bot"
           git config user.email "roster-bot@users.noreply.github.com"
           git add data/
-          git diff --staged --quiet || (git commit -m "Update roster data" && git push)
+          git diff --staged --quiet && exit 0
+          git commit -m "Update roster data"
+          git pull --rebase
+          git push
