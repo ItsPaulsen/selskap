@@ -19,8 +19,6 @@
   /* Backdrop band (art, fog, veil): how tall it is and how it fades out upward.
      An eased curve rather than a straight line, so the top has no visible edge. */
   --band-height: 80vh;
-  /* Where the band starts: its height up from the bottom of the screen */
-  --band-top: calc(100vh - var(--band-height));
   --band-fade: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.85) 20%, rgb(0 0 0 / 0.62) 38%, rgb(0 0 0 / 0.4) 54%, rgb(0 0 0 / 0.22) 68%, rgb(0 0 0 / 0.1) 80%, rgb(0 0 0 / 0.03) 91%, transparent 100%);
   --bone: #ebedf0;
   --muted: #999da5;
@@ -48,22 +46,6 @@
 
   --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
-/* On phones the visible screen grows and shrinks as the browser's toolbar slides away and
-   back (iOS Safari). The band is placed from the top and sized to the largest screen
-   (lvh), so it doesn't move when the toolbar does and always reaches down behind it;
-   pinned to the bottom instead, it jumped with the toolbar and left the page colour bare
-   under it */
-@supports (height: 1lvh) {
-  :root {
-    --band-height: 80lvh;
-    --band-top: calc(100lvh - var(--band-height));
-    /* How much of the bottom a browser's toolbar can cover (the largest screen less the
-       smallest; 0 on desktop), and the fade above it: 64px, or none without a toolbar */
-    --toolbar-room: calc(100lvh - 100svh);
-    --toolbar-fade: min(64px, calc(var(--toolbar-room) * 1000));
-  }
-}
-
 * { box-sizing: border-box; }
 
 /* Page locked behind the password dialog; app.js pads the right edge by the scrollbar's
@@ -98,32 +80,24 @@ a[href] { cursor: pointer; }
 
 /* The backdrop band at the bottom of the screen, behind the content: full width, three
    layers (in paint order) art, drifting fog and a dark veil, each faded up into the page
-   background. One fixed element with the page colour behind the layers: iOS 26
-   Safari doesn't draw fixed content behind its floating toolbar, and fills that strip
-   with the background colour of the fixed element at the edge instead, which with no
-   colour of its own came out black. Short of the scrollbar's width while the page is
+   background. Pinned to the bottom of what's visible, so on a phone it moves up and down
+   with the browser's toolbar. One fixed element with the page colour behind the layers:
+   iOS 26 Safari doesn't draw fixed content behind its floating toolbar, and fills that
+   strip with the background colour of the fixed element at the edge instead, which with
+   no colour of its own came out black. Short of the scrollbar's width while the page is
    locked (a sheet or dialog open), so the band keeps its width and the cover-scaled art
    doesn't shift when the bar goes */
 .backdrop {
   position: fixed;
-  inset: var(--band-top) var(--scrollbar-comp, 0px) auto 0;
+  inset: auto var(--scrollbar-comp, 0px) 0 0;
   height: var(--band-height);
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
   background-color: var(--stone);
 }
-/* Each layer faded on its own (fading them together blends them differently), up into the
-   page and, at the bottom, out just above where a phone's toolbar can come: iOS Safari
-   doesn't draw fixed content behind its toolbar, so the art would stop there in a hard
-   line while the toolbar is out (with it away, the strip under it stays dark) */
-.backdrop > * {
-  position: absolute;
-  inset: 0;
-  mask-image: var(--band-fade),
-    linear-gradient(to bottom, #000 calc(100% - var(--toolbar-room, 0px) - var(--toolbar-fade, 0px)), transparent calc(100% - var(--toolbar-room, 0px)));
-  mask-composite: intersect;
-}
+/* Each layer faded on its own (fading them together blends them differently) */
+.backdrop > * { position: absolute; inset: 0; mask-image: var(--band-fade); }
 .backdrop__art {
   background: url('assets/backdrop.jpg') center 65% / cover no-repeat;
   filter: saturate(0.75);
