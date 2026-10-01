@@ -418,6 +418,8 @@ button, input, select { font: inherit; color: inherit; }
 @supports (color: oklch(from red l c h)) {
   .podium { --row-hover: oklch(from var(--medal) 0.2276 0.005 h); }
 }
+/* Open, they keep it (everyone else's open view is plain) */
+.roster > li.podium:has(> .row[aria-expanded="true"]) { background: var(--row-hover, var(--panel)); --row-surface: var(--row-hover, var(--panel)); }
 /* The whole item, edge to edge in the card, open view included, with its corners (the
    last one's are rounded like the card's), under the row's content */
 .podium__ring {
