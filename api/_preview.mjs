@@ -20,11 +20,10 @@ function setMeta(html, key, value) {
 }
 const dropMeta = (html, key) => html.replace(new RegExp(`\\s*<meta property="${key}" content="[^"]*">`), '');
 
-// "Balance Druid · 97.6 parse · 94 ilvl"; below max level, the level leads and the item level goes
+// "Balance · 97.6 parse · 94 ilvl": the spec only (the class only when the spec is unknown); below
+// max level, the level leads and the item level goes
 function summary(m, config) {
-  const cls = CLASSES[m.classId]?.name || '';
-  const spec = m.spec?.name.replace(' Combat', '');
-  const parts = [spec ? `${spec} ${cls}` : cls];
+  const parts = [m.spec?.name.replace(' Combat', '') || CLASSES[m.classId]?.name];
   if (!atMaxLevel(m, config)) parts.unshift(`Level ${m.level}`);
   if (m.parses) parts.push(`${m.parses.avg.toFixed(1)} parse`);
   if (atMaxLevel(m, config) && m.ilvl) parts.push(`${m.ilvl} ilvl`);

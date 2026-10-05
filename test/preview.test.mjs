@@ -16,7 +16,7 @@ test('a raider: their name, spec, parse and item level, and their portrait small
   const page = characterPreview(html, roster(member({ parses: { avg: 96.14 } })), config, 'ku%C3%A5%C3%A5', 'https://x/ku%C3%A5%C3%A5');
   assert.equal(meta(page, 'og:title'), 'Kuåå');
   assert.equal(meta(page, 'og:site_name'), 'Selskap');
-  assert.equal(meta(page, 'og:description'), 'Balance Druid · 96.1 parse · 73 ilvl');
+  assert.equal(meta(page, 'og:description'), 'Balance · 96.1 parse · 73 ilvl');
   assert.equal(meta(page, 'og:image'), 'https://render.example/avatar.jpg');
   assert.equal(meta(page, 'twitter:card'), 'summary');
   assert.equal(meta(page, 'og:image:width'), undefined);
@@ -25,8 +25,13 @@ test('a raider: their name, spec, parse and item level, and their portrait small
 test('the slug in any case, encoded or not; levelling characters lead with their level', () => {
   const m = member({ level: 34, spec: { name: 'Feral Combat' } });
   for (const slug of ['ku%C3%A5%C3%A5', 'KUÅÅ', 'kuåå']) {
-    assert.equal(meta(characterPreview(html, { ...roster(m), gearMinLevel: 1 }, config, slug, 'u'), 'og:description'), 'Level 34 · Feral Druid');
+    assert.equal(meta(characterPreview(html, { ...roster(m), gearMinLevel: 1 }, config, slug, 'u'), 'og:description'), 'Level 34 · Feral');
   }
+});
+
+test('the class when the spec is unknown', () => {
+  const page = characterPreview(html, roster(member({ spec: null })), config, 'kuåå', 'u');
+  assert.equal(meta(page, 'og:description'), 'Druid · 73 ilvl');
 });
 
 test('anyone the page does not list gets null (the front page as it is)', () => {
