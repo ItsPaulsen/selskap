@@ -4,12 +4,20 @@ Roster and gear overview for a WoW guild, using the Battle.net API.
 
 - `config.json`: which guild to track (region, realm, guild, namespace, rank names)
 - `scripts/fetch.mjs`: fetches roster + gear, writes `data/roster.json`
+- `scripts/blizzard.mjs`: the Battle.net API (token and requests), for the fetch and the check
+- `scripts/check.mjs`: checks another guild's or game's settings before switching, writes nothing
 - `scripts/parses.mjs`: best parses from Warcraft Logs, for the same file
 - `scripts/officer.mjs`: the encrypted officer stats (last login, best gear, upgrades)
 - `officer-rules.mjs`: the officer tiles' rules, shared by the fetch and the page
 - `.github/workflows/fetch.yml`: runs the script every hour and commits new data
+- `.github/workflows/check.yml`: runs the check from the Actions tab ("Check guild")
 - `test/`: tests for the officer stats (`node --test`)
 - `index.html`, `styles.css`, `app.js`: the dashboard (static, no build step)
+- `assets/preview.jpg`: the picture a shared link shows (Discord and the like)
+
+A link to one character is the page's address with their name after a `#`
+(`https://selskap.kristianpaulsen.com/#henthe`): it opens the page on them, and the address
+bar shows it whenever a character is open.
 
 ## Switching to WoW Forever
 
@@ -20,6 +28,11 @@ keeps showing this guild as it is now.
 **1. Find Forever's API values.** Blizzard's API docs list the profile namespace for
 each Classic game (today's is `profile-classic1x-eu`). The realm and guild are the slugs
 in the guild's armory URL (lowercase, dashes for spaces).
+
+**Check them** before changing anything: Actions → Check guild → Run workflow, with the
+new namespace, realm, guild and Warcraft Logs site (blank fields keep `config.json`'s). It
+finds the guild, fetches one character's gear and an item, looks up `raidZones`, and says
+what the site would show. It writes nothing; a red run says what's wrong.
 
 **2. Change `config.json`:**
 
@@ -32,7 +45,7 @@ in the guild's armory URL (lowercase, dashes for spaces).
 | `warcraftlogs` | `https://sod.warcraftlogs.com` | the Warcraft Logs site that lists Forever's logs |
 | `raidZones` | `["Scarlet Enclave", { "name": "Naxxramas", "size": 20 }]` | remove it until Forever has a raid logged, then its tiers, newest first |
 
-`maxLevel` (60), `raidSize` (20) and `behindIlvl` stay. Ranks 0 to 2 (GM, officer,
+`maxLevel` (60), `raidSize` (20), `behindIlvl` and `behindXp` stay. Ranks 0 to 2 (GM, officer,
 raider) count as the raid team, so give the new guild the same rank order.
 
 **3. Commit, push and run it.** Then Actions → Fetch roster → Run workflow, so you
@@ -45,8 +58,15 @@ character with the same name on the new realm is someone else.
 - everyone shows with their level on the spec icon, sorted by level, and the sort menu
   is hidden (Level is the only sort); Item level comes once 20 are max level, and Parse
   and "Mangler enchant" once 20 have parses
-- officer mode: "Henger etter" and "Mangler enchant" are empty (they only count max
-  level), "Inaktive" works from the first run, and the tiles' lines come back after 3 days
+- officer mode: "Henger etter" goes by level instead of gear: raiders with less than
+  `behindXp` (0.6, so 60%) of the XP the team's median raider has, who also gained less XP
+  than the others levelling this week (XP, since higher levels take longer). It counts nobody on the first day (no week to compare yet) and turns back
+  into the gear tile by itself once 20 raiders are max level. "Mangler enchant" is empty
+  (it only counts max level), "Inaktive" works from the first run, and the tiles' lines
+  come back after 3 days
+
+**5. A new preview picture.** `assets/preview.jpg` is a 1200×630 screenshot of the site, so
+it still shows this guild's characters. Take a new one once the new roster is up.
 
 **Going back** to the old realm also starts over. The old officer history is still in git:
 restore `data/history.enc.json` from the last commit before the switch.

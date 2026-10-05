@@ -1,5 +1,6 @@
 import {
-  STALE_DAYS, needsEnchant, isRaider, atMaxLevel, behindBy, teamMedian, officerLists, KIT_DAYS,
+  STALE_DAYS, needsEnchant, isRaider, atMaxLevel, behindBy, behindXpShare, teamMedian, teamLevels, levelling,
+  officerLists, KIT_DAYS,
 } from './officer-rules.mjs';
 
 const CLASSES = {
@@ -469,6 +470,7 @@ function render() {
   // An open character stays open while it's in the results; filtered out, it closes for
   // good (rather than coming back open when the search or class filter is cleared)
   if (state.open && !list.some((m) => m.slug === state.open)) state.open = null;
+  syncLink();
   doneLoading();
   // The red missing-enchant marks under the gear only show when sorting by them
   $('#roster').classList.toggle('show-enchants', state.sort === 'enchants');
@@ -650,9 +652,45 @@ async function toggle(slug) {
   state.open = prev === slug ? null : slug;
   // Fetch this character's item tooltips now, so a hover (or a tap's sheet) finds them ready
   if (state.open) prefetchTooltips(data.members.find((m) => m.slug === state.open));
+  syncLink();
   // No re-render, so the clicked row keeps focus on its own (a focus() here scrolled/jumped)
   await Promise.all([collapse(prev), state.open && expand(state.open)]);
   animating = false;
+}
+
+// ── Links to a character ───────────────────────────────────────────────────
+// The open character is in the address (…/#henthe), so it can be copied and shared, and a
+// link like that opens the page on them. Replaced rather than pushed: opening rows doesn't
+// fill the back button
+const linkedSlug = () => decodeURIComponent(location.hash.slice(1));
+function syncLink() {
+  const hash = state.open ? `#${state.open}` : '';
+  if (location.hash !== hash) history.replaceState(null, '', hash || location.pathname + location.search);
+}
+async function openLinked(slug) {
+  // The address cleared by hand: close whoever's open
+  if (!slug) return state.open && toggle(state.open);
+  const m = data.members.find((x) => decodeURIComponent(x.slug) === slug);
+  // Not someone the page lists (gone from the guild, a typo): the plain page
+  if (!m || !inView(m)) return syncLink();
+  if (state.open === m.slug) return;
+  // The parse and enchant sorts list only some: then the one that lists everyone (the search
+  // and class filter are cleared too, for a link opened in a tab that had them)
+  if (!filtered().includes(m)) {
+    state.search = '';
+    $('#search').value = '';
+    state.classId = '';
+    if (!filtered().includes(m)) state.sort = levelling(data.members, rulesConfig()) ? 'level' : 'ilvl';
+    sortMenu();
+    drawChips();
+    render();
+  }
+  // Into view first, so it opens where it can be seen; then to the top of the screen, which
+  // near the end of the list is only there once the open view has made the page longer
+  const li = rowFor(m.slug).parentElement;
+  li.scrollIntoView({ block: 'start' });
+  await toggle(m.slug);
+  li.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
 }
 
 async function slide(el, dir) {
@@ -967,13 +1005,19 @@ async function init() {
   sortMenu();
   classChips(classIds);
   officerInit(await login);
+  // Read before the first render, which writes the (still closed) list's address
+  const linked = linkedSlug();
   render();
+  if (linked) openLinked(linked);
+  // A link pasted into the same tab
+  addEventListener('hashchange', () => openLinked(linkedSlug()));
 }
 
 // The same for everyone; officer insights live in the summary card, not here. It follows
 // the guild through a new game (WoW Forever starts everyone at level 1). Each sort appears
 // once it has something to go by, and the newest one is the default:
-//   Level            while levelling (fewer than a raid, config.raidSize (20), at max level),
+//   Level            while levelling (fewer than a raid, config.raidSize (20), at max level:
+//                    officer-rules.mjs's levelling, which the officer tiles follow too),
 //                    alone, so the menu is hidden; after that while levels differ, until the
 //                    guild has parses: then levelling alts don't matter
 //   Item level       once a raid is at max level; the default then
@@ -981,9 +1025,8 @@ async function init() {
 //   Mangler enchant  from then too: enchants matter once the guild is raiding for real
 function sortMenu() {
   const team = data.members.filter(inView);
-  const raid = config.raidSize || 20;
   const byParse = parsesReady();
-  const raidReady = team.filter((m) => atMaxLevel(m, config)).length >= raid;
+  const raidReady = !levelling(data.members, rulesConfig());
   const byLevel = !byParse && (!raidReady || new Set(team.map((m) => m.level)).size > 1);
   const options = [
     byParse && { value: 'parse', label: 'Parse' },
@@ -1013,9 +1056,9 @@ function sortMenu() {
 // Last login and gear progress live in data/officer.enc.json, encrypted by the fetch
 // script with OFFICER_PASSWORD (see scripts/officer.mjs). The password is asked for
 // here and the file is decrypted in the browser; it's remembered for this tab only.
-let officer = null; // { slug: { lastLogin, ilvlExact, upgrades7, unenchanted } }, from each one's best gear
+let officer = null; // { slug: { lastLogin, ilvlExact, upgrades7, unenchanted, levels7 } }, from each one's best gear
 let officerDays = { 7: 0 }; // how many days of history the 7-day window really reaches
-let officerSeries = {}; // { 'YYYY-MM-DD': { behind, enchants, stale } }, one per day
+let officerSeries = {}; // { 'YYYY-MM-DD': { behind, enchants, levelling, stale } }, one per day
 const off = (m) => officer?.[m.slug] || {};
 
 // The password as a PBKDF2 key that can't be exported: it can derive the decryption key
@@ -1181,7 +1224,9 @@ function renderOfficerSummary() {
       ${sparkline(key, n)}
     </button>`;
   };
-  box.innerHTML = ['behind', 'enchants', 'stale'].map(tile).join('');
+  // While levelling, Henger etter goes by level instead of gear: nobody's gear is behind yet
+  const behind = levelling(data.members, rulesConfig()) ? 'levelling' : 'behind';
+  box.innerHTML = [behind, 'enchants', 'stale'].map(tile).join('');
 }
 
 // ── Officer lists (the sheet) ──────────────────────────────────────────────
@@ -1191,8 +1236,9 @@ const exact = (n) => n.toFixed(2);
 
 // The tile thresholds (config.json) and the team's median, for the lists and their rules
 const rulesConfig = () => ({ ...config, gearMinLevel: data.gearMinLevel });
-const median = () => teamMedian(data.members, off, rulesConfig());
 const gap = (m, med) => off(m).ilvlExact - med;
+// A real minus sign, as wide as the plus
+const minus = (s) => String(s).replace('-', '−');
 // Who the gear tiles leave out (officer-rules.mjs)
 const notCounted = () => `Inaktive spillere og karakterer under level ${config.maxLevel || 60} er ikke med.`;
 // The gear tiles go by each one's best gear lately (scripts/officer.mjs), not what they wear now
@@ -1206,17 +1252,30 @@ const sheetItem = (g) =>
   `<li class="sheet-item"><span class="icon q-${g.quality}"${iconStyle(g)}></span><span class="sheet-item__name t-${g.quality}">${esc(g.name)}</span></li>`;
 
 // Which raiders each tile counts, in what order the sheet lists them, and what each
-// row shows on the right (value) and, when it opens, below (items)
+// row shows on the right (value) and, when it opens, below (items). ctx: what the list
+// measures against, handed to desc, sort and value
 const OFFICER_LISTS = {
   // Not progressing and behind the team (upgrades = slots that got a new item with a
   // higher item level, see scripts/officer.mjs): bad luck is fine when you're already geared,
   // not when you're far behind (the inactive are listed on their own)
   behind: {
     title: 'Henger etter',
+    ctx: () => teamMedian(data.members, off, rulesConfig()),
     desc: (med) => `Ingen oppgraderinger de siste 7 dagene og minst ${behindBy(config)} item level under medianen${med != null ? ` (${exact(med)})` : ''}. ${bestGearNote} ${notCounted()}${young(7)}`,
     // Furthest behind first
     sort: (a, b, med) => gap(a, med) - gap(b, med) || byName(a, b),
-    value: (m, med) => exact(gap(m, med)).replace('-', '−'),
+    value: (m, med) => minus(exact(gap(m, med))),
+  },
+  // Henger etter while levelling (officer-rules.mjs): well below the team in XP and gaining
+  // less XP than the others still levelling, so not catching up. XP, since higher levels take
+  // longer; the rows still say the gap in levels, which reads easier
+  levelling: {
+    title: 'Henger etter',
+    ctx: () => teamLevels(data.members, off, rulesConfig()),
+    desc: ({ median }) => `Under ${Math.round(behindXpShare(config) * 100)} % av XP-en medianen har${median != null ? ` (level ${median})` : ''}, og mindre XP de siste 7 dagene enn de andre som levler. Går etter XP fordi høyere level tar lengre tid. Inaktive spillere og karakterer på level ${config.maxLevel || 60} er ikke med.${young(7)}`,
+    // Furthest behind first
+    sort: (a, b) => a.level - b.level || byName(a, b),
+    value: (m, { median }) => minus(m.level - median),
   },
   enchants: {
     title: 'Mangler enchant',
@@ -1238,18 +1297,20 @@ const OFFICER_LISTS = {
 };
 // Who's in each list comes from the shared rules (officer-rules.mjs); the order is ours
 const officerList = (key) => {
-  const med = median();
-  return officerLists(data.members, off, rulesConfig())[key].sort((a, b) => OFFICER_LISTS[key].sort(a, b, med));
+  const list = OFFICER_LISTS[key];
+  const ctx = list.ctx?.();
+  return officerLists(data.members, off, rulesConfig())[key].sort((a, b) => list.sort(a, b, ctx));
 };
 
 
 let sheetList = null; // the list the sheet shows, for opening a row's details
+let sheetCtx = null; // and what it measures against (see OFFICER_LISTS)
 
 function openOfficerSheet(key) {
   const sheet = $('#officer-sheet');
   const list = OFFICER_LISTS[key];
   const members = officerList(key);
-  const med = median();
+  const ctx = list.ctx?.();
   sheet.querySelector('.sheet__title').innerHTML = `${list.title}<span class="sheet__count">${members.length}</span>`;
   // What the list means lives behind the info button (see officerSheetInit)
   sheet.querySelector('[data-sheet-info]').hidden = !list.desc;
@@ -1257,12 +1318,13 @@ function openOfficerSheet(key) {
   // list with details, where a row opens to them
   const row = (m) => {
     const inner = `<span class="who"><span class="name" style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span></span>
-      <span class="sheet-row__value">${list.value(m, med)}</span>`;
+      <span class="sheet-row__value">${list.value(m, ctx)}</span>`;
     return list.items
       ? `<li><button class="sheet-row sheet-row--button" type="button" aria-expanded="false" data-slug="${esc(m.slug)}">${inner}${tabler('chevron', 'sheet-row__chevron')}</button></li>`
       : `<li class="sheet-row${list.quiet ? ' sheet-row--quiet' : ''}">${inner}</li>`;
   };
   sheetList = list;
+  sheetCtx = ctx;
   sheet.querySelector('.sheet-list').innerHTML = members.length ? members.map(row).join('')
     : '<li class="sheet-empty"><span class="sheet-empty__emoji" aria-hidden="true">🎉</span><strong>Woho!</strong>Ingenting å se her</li>';
   showSheet(sheet);
@@ -1316,7 +1378,7 @@ function infoPopover(trigger, pop) {
   };
   trigger.setAttribute('aria-expanded', 'false');
   pop.addEventListener('beforetoggle', (e) => {
-    if (e.newState === 'open') pop.textContent = sheetList.desc(median());
+    if (e.newState === 'open') pop.textContent = sheetList.desc(sheetCtx);
   });
   pop.addEventListener('toggle', (e) => {
     trigger.setAttribute('aria-expanded', String(e.newState === 'open'));
@@ -1442,11 +1504,18 @@ async function itemTooltip(id, params) {
 
 // The tooltip's body: no name (the sheet's title has it; the desktop tooltip adds its own), durability,
 // level requirement or sell price, and no links inside (they'd go nowhere here).
-// worn: the character's item IDs, for the set (Wowhead's service leaves that to the page)
+// worn: the character's item IDs, for the set (Wowhead's service leaves that to the page).
+// Returns { html, tag }: tag is the grey label Wowhead puts on the name's line ("SoD Phase 2"),
+// or null, for whoever draws the name to put beside it
 function tooltipBody(html, worn) {
   const tpl = document.createElement('template');
-  tpl.innerHTML = TOOLTIP_JUNK.reduce((h, re) => h.replace(re, ''), html.replace(/<!--nstart-->[\s\S]*?<!--nend-->/, ''));
+  tpl.innerHTML = TOOLTIP_JUNK.reduce((h, re) => h.replace(re, ''), html);
   const root = tpl.content;
+  // The name, alone or in a small table with the label on its right
+  const name = root.querySelector('b[class^="q"]');
+  const nameTable = name?.closest('table[style*="inline-table"]');
+  const tag = nameTable?.querySelector('th')?.textContent.trim() || null;
+  (nameTable || name)?.remove();
   root.querySelectorAll('.whtt-sellprice').forEach((el) => el.remove());
   // The flavour text (the yellow quote at the bottom) goes too; the service has no setting
   // for it. It's the one yellow line in quotes (Item Level shares the class), with its line break
@@ -1483,7 +1552,7 @@ function tooltipBody(html, worn) {
   });
   const out = document.createElement('div');
   out.append(root);
-  return out.innerHTML;
+  return { html: out.innerHTML, tag };
 }
 
 // Removes the <br>s in node before its first text; true once that text is reached
@@ -1533,7 +1602,7 @@ function linkTooltip(link) {
   const m = data.members.find((x) => x.slug === link.closest('li')?.querySelector('.row')?.dataset.slug);
   const worn = new Set((m?.gear || []).map((g) => String(g.id)));
   return itemTooltip(id, link.dataset.wowhead || '').then(
-    (t) => ({ quality, html: tooltipBody(t.tooltip, worn) }),
+    (t) => ({ quality, ...tooltipBody(t.tooltip, worn) }),
     () => ({ quality, html: '<p class="item-tip__error">Fikk ikke hentet detaljene.</p>' }),
   );
 }
@@ -1550,7 +1619,9 @@ async function openItemSheet(link) {
   // growing mid-slide; slower than that, it opens with a spinner and fills in after
   const ready = await Promise.race([pending, new Promise((r) => setTimeout(() => r(null), 400))]);
   const tip = sheet.querySelector('.item-tip');
-  const fill = (res) => { tip.innerHTML = res.html; };
+  // The label has no room beside the sheet's title (the close button is there), so it
+  // leads the body, on the right as on Wowhead's name line
+  const fill = (res) => { tip.innerHTML = (res.tag ? `<span class="item-tip__tag">${esc(res.tag)}</span>` : '') + res.html; };
   sheet.querySelector('.sheet__title').innerHTML = `<span class="icon q-${quality}" style="${esc(link.getAttribute('style') || '')}"></span><span class="t-${quality}">${esc(link.getAttribute('aria-label'))}</span>`;
   if (ready) fill(ready);
   else tip.innerHTML = `<div class="item-tip__loading">${SPINNER}</div>`;
@@ -1601,7 +1672,9 @@ function itemTipInit() {
     const res = await linkTooltip(link);
     // Moved on while it was fetching
     if (current !== slot || !slot.isConnected) return;
-    body.innerHTML = `<b class="item-pop__name t-${res.quality}">${esc(link.getAttribute('aria-label'))}</b>${res.html}`;
+    // The name with Wowhead's label ("SoD Phase 2") on its line, as on Wowhead
+    const tag = res.tag ? `<span class="item-pop__tag">${esc(res.tag)}</span>` : '';
+    body.innerHTML = `<div class="item-pop__head"><b class="item-pop__name t-${res.quality}">${esc(link.getAttribute('aria-label'))}</b>${tag}</div>${res.html}`;
     // The border in the item's quality colour (styles.css)
     pop.dataset.quality = res.quality;
     link.setAttribute('aria-describedby', 'item-pop');

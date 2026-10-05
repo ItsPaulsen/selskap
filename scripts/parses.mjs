@@ -16,7 +16,7 @@ const BATCH = 10;
 // Healers are ranked by healing, everyone else by damage
 const HEAL_SPECS = new Set(['Holy', 'Discipline', 'Restoration']);
 
-async function getToken(id, secret) {
+export async function getToken(id, secret) {
   const res = await fetch(TOKEN_URL, {
     method: 'POST',
     headers: {
@@ -35,7 +35,7 @@ class RateLimited extends Error {}
 
 // One GraphQL request. Server errors and dropped connections get a few more tries (1s,
 // 2s, ... apart), as with the Battle.net API; a rate limit ends the run's lookups.
-async function query(url, token, body, attempt = 1) {
+export async function query(url, token, body, attempt = 1) {
   const retry = async () => {
     await new Promise((r) => setTimeout(r, 1000 * attempt));
     return query(url, token, body, attempt + 1);
@@ -62,7 +62,7 @@ async function query(url, token, body, attempt = 1) {
 
 // Every zone on the site, with what a tier needs: its sizes (to check a configured one),
 // its bosses in raid order, and the name to find its first release by (see tierOf)
-const ZONES = '{ worldData { zones { id name difficulties { sizes } encounters { id name } } } }';
+export const ZONES = '{ worldData { zones { id name difficulties { sizes } encounters { id name } } } }';
 
 // A tier as the site stores it: { id, name, icon, size?, bosses: [{ id, name, icon }] }.
 // Warcraft Logs only has art for a raid's first release (Era's Naxxramas, not Season of
@@ -84,7 +84,7 @@ function tierOf(zones, zone, size) {
 // { name, size } for a raid ranked by size. A name can be on the site more than once (the
 // same raid re-released): the newest is meant. A size the raid isn't ranked at is an error
 // rather than a quiet fallback to the other size
-function resolveTier(zones, entry) {
+export function resolveTier(zones, entry) {
   const { name, size } = typeof entry === 'object' ? entry : { name: entry };
   const same = Number.isInteger(Number(name))
     ? zones.filter((z) => z.id === Number(name))

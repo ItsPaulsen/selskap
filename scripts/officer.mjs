@@ -222,7 +222,7 @@ export async function updateOfficerData(members, logins, dataDir, config) {
     return;
   }
 
-  // History: { source, days: { 'YYYY-MM-DD': { slug: { gear } } }, counts, items }. gear is the best
+  // History: { source, days: { 'YYYY-MM-DD': { slug: { gear, level } } }, counts, items }. gear is the best
   // seen that day (see bestGear); days from before that hold the day's last fetch, with
   // Blizzard's ilvl too, and some have items: [ids] instead, from before item levels.
   // items: what the officer list shows for items seen missing an enchant, { id: [name, quality, icon] }
@@ -237,8 +237,12 @@ export async function updateOfficerData(members, logins, dataDir, config) {
   history.source = source;
   const today = day(new Date());
   const seenToday = history.days[today] || {};
+  // The level too, for the levelling tile (levels only go up, so the day's highest)
   history.days[today] = Object.fromEntries(
-    members.filter((m) => m.gear).map((m) => [m.slug, { gear: bestGear(seenToday[m.slug]?.gear || {}, gearMap(m.gear)) }])
+    members.filter((m) => m.gear).map((m) => [m.slug, {
+      gear: bestGear(seenToday[m.slug]?.gear || {}, gearMap(m.gear)),
+      level: Math.max(m.level, seenToday[m.slug]?.level ?? 0),
+    }])
   );
   history.items ||= {};
   for (const g of members.flatMap((m) => m.gear || [])) {
@@ -292,6 +296,13 @@ export async function updateOfficerData(members, logins, dataDir, config) {
         const [name, quality, icon] = history.items[id] || [];
         return { slot, id, name, quality, icon };
       });
+    // Levels gained in the last 7 days, for the levelling tile: since the first day in them
+    // that has their level (snapshots from before levels were kept have none). Only for
+    // raiders still levelling, the ones that tile counts
+    if (isRaider(m, config.gearMinLevel) && !atMaxLevel(m, config)) {
+      const from = dates.find((d) => d >= since(7) && history.days[d][m.slug]?.level != null);
+      row.levels7 = from ? m.level - history.days[from][m.slug].level : null;
+    }
     stats[m.slug] = row;
   }
   // Today's tile counts, same rules as the page (officer-rules.mjs), kept per day so the

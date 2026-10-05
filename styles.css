@@ -368,6 +368,8 @@ button, input, select { font: inherit; color: inherit; }
   padding: 0 var(--row-bleed);
   content-visibility: auto;
   contain-intrinsic-size: auto 72px;
+  /* A linked character (#slug) scrolls to here, not flush with the screen's edge */
+  scroll-margin-top: 16px;
 }
 .roster > li:last-child { border-bottom: 0; }
 /* The last row's surface follows the card's rounded corners (its radius less the 1px border) */
@@ -1194,7 +1196,10 @@ button, input, select { font: inherit; color: inherit; }
 /* A size smaller than the sheet's (14 and 16), and as tight as Wowhead's tooltip (17px
    lines, 19 for the name) */
 .item-pop .item-tip { padding: 0; font-size: 13px; line-height: 17px; }
+.item-pop__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .item-pop__name { display: block; font-size: 15px; line-height: 19px; font-weight: 500; text-shadow: var(--text-halo); }
+/* Wowhead's label on the name's line ("SoD Phase 2"): their grey, not bold */
+.item-pop__tag { flex: none; font-size: 13px; line-height: 19px; color: var(--q-poor); text-shadow: var(--text-halo); }
 
 /* Item sheet (touch screens' item tooltip): a bottom sheet at any width, so it has the
    bottom sheet's drag handle and cap here too. 16 above and below: the item's 36px icon
@@ -1222,6 +1227,8 @@ button, input, select { font: inherit; color: inherit; }
 .item-tip .indent { padding-left: 12px; }
 /* Between sections (app.js turns Wowhead's empty lines into these) */
 .item-tip__gap { display: block; height: 8px; }
+/* The item sheet's copy of that label: its own line, on the right */
+.item-tip__tag { display: block; text-align: right; color: var(--q-poor); }
 .item-tip__loading { display: flex; justify-content: center; padding: 24px 0; color: var(--muted); }
 .item-tip__error { margin: 0; color: var(--muted); }
 

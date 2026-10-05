@@ -3,7 +3,7 @@
 // daily counts kept in the history (for the week-on-week trend) are one calculation.
 //
 // A character is the public roster entry; its officer row ("o") comes from the
-// encrypted officer data: { lastLogin, ilvlExact, upgrades7, unenchanted }.
+// encrypted officer data: { lastLogin, ilvlExact, upgrades7, unenchanted, levels7 }.
 //
 // The gear in the officer row is each character's best from the last KIT_DAYS days (see
 // scripts/officer.mjs), not what they wear right now: an hour in fishing or fire
@@ -36,18 +36,56 @@ export const isStale = (o, now) => Boolean(o.lastLogin) && o.lastLogin < now - S
 
 // "Well below" the team, in item levels (config.json, so it can be tuned without code)
 export const behindBy = (config) => config.behindIlvl ?? 3;
+// The same while levelling, as a share of the team's XP: under 60% of what the median raider has
+export const behindXpShare = (config) => config.behindXp ?? 0.6;
+
+// The XP from one level to the next in Classic, levels 1 to 59 (4,084,700 in all to reach 60).
+// Levels take longer the higher they are, so the levelling tile goes by XP: 5 levels behind is an
+// evening at level 15 and days of playing at 50
+const XP_TO_LEVEL = [400, 900, 1400, 2100, 2800, 3600, 4500, 5400, 6500, 7600, 8800, 10100, 11400, 12900, 14400,
+  16000, 17700, 19400, 21300, 23200, 25200, 27300, 29400, 31700, 34000, 36400, 38900, 41400, 44300, 47400, 50800,
+  54500, 58600, 62800, 67100, 71600, 76100, 80800, 85700, 90700, 95800, 101000, 106300, 111800, 117500, 123200,
+  129100, 135100, 141200, 147500, 153900, 160400, 167100, 173900, 180800, 187900, 195000, 202300, 209800];
+const XP_AT = XP_TO_LEVEL.reduce((sum, xp) => [...sum, sum.at(-1) + xp], [0]);
+// The XP it takes to reach a level from 1 (whole levels: Blizzard's API has no XP within one)
+export const xpAt = (level) => XP_AT[Math.min(Math.max(level, 1), XP_AT.length) - 1];
+
+// While levelling: fewer than a raid (config.raidSize) of the raid team at max level, as in a
+// new game where everyone starts at level 1. The page's sort menu and the levelling tile
+// (Henger etter by level, in place of by gear) go by it
+export const levelling = (members, config) =>
+  members.filter((m) => isRaider(m, config.gearMinLevel) && atMaxLevel(m, config)).length < (config.raidSize || 20);
+
+const medianOf = (values) => {
+  const v = [...values].sort((a, b) => a - b);
+  if (!v.length) return null;
+  const mid = Math.floor(v.length / 2);
+  return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
+};
 
 // Median exact item level of the active max-level raiders: a few very geared players don't
 // pull it up the way they would an average
 export function teamMedian(members, statOf, config, now = Date.now()) {
   const raiders = members.filter((m) => isRaider(m, config.gearMinLevel) && atMaxLevel(m, config));
-  const v = raiders.map(statOf).filter((o) => !isStale(o, now) && o.ilvlExact != null).map((o) => o.ilvlExact).sort((a, b) => a - b);
-  if (!v.length) return null;
-  const mid = Math.floor(v.length / 2);
-  return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
+  return medianOf(raiders.map(statOf).filter((o) => !isStale(o, now) && o.ilvlExact != null).map((o) => o.ilvlExact));
 }
 
-// Who each tile counts. ctx: { config, now, median }
+// The XP a character gained in the last 7 days, from their officer row's levels7 (null without)
+export const xpGained = (m, o) => (o.levels7 == null ? null : xpAt(m.level) - xpAt(m.level - o.levels7));
+
+// The active raid team's levels, for the levelling tile: { median, xp, gain }. median is the
+// median level of everyone (max level too), in whole levels, and xp the median XP; gain is the
+// median XP gained in the last 7 days by those still levelling, the pace someone behind is held
+// to. Medians, so a few who play day and night move neither
+export function teamLevels(members, statOf, config, now = Date.now()) {
+  const active = members.filter((m) => isRaider(m, config.gearMinLevel) && !isStale(statOf(m), now));
+  const median = medianOf(active.map((m) => m.level));
+  const xp = medianOf(active.map((m) => xpAt(m.level)));
+  const gain = medianOf(active.filter((m) => !atMaxLevel(m, config)).map((m) => xpGained(m, statOf(m))).filter((v) => v != null));
+  return { median: median == null ? null : Math.floor(median), xp, gain };
+}
+
+// Who each tile counts. ctx: { config, now, median, levels }
 export const OFFICER_RULES = {
   // Not progressing and behind the team (upgrades = slots that got a new item with a
   // higher item level): bad luck is fine when you're already geared, not when you're
@@ -56,6 +94,11 @@ export const OFFICER_RULES = {
     && o.ilvlExact != null && o.ilvlExact <= median - behindBy(config),
   // Items in the best gear that could be enchanted but aren't (unenchanted, from the fetch)
   enchants: (m, o, { config, now }) => atMaxLevel(m, config) && !isStale(o, now) && o.unenchanted?.length > 0,
+  // While levelling (see levelling), in place of behind: well below the team in XP and falling
+  // further behind, gaining less XP this week than the others still levelling. Someone behind
+  // who's catching up is fine, as with gear
+  levelling: (m, o, { config, now, levels }) => levels.xp != null && !atMaxLevel(m, config) && !isStale(o, now)
+    && xpAt(m.level) < levels.xp * behindXpShare(config) && xpGained(m, o) != null && xpGained(m, o) < (levels.gain ?? 0),
   // Everyone, levelling or not
   stale: (m, o, { now }) => isStale(o, now),
 };
@@ -63,7 +106,7 @@ export const OFFICER_RULES = {
 // The raiders behind each tile, unsorted: { behind: [...], enchants: [...], ... }
 export function officerLists(members, statOf, config, now = Date.now()) {
   const raiders = members.filter((m) => isRaider(m, config.gearMinLevel));
-  const ctx = { config, now, median: teamMedian(members, statOf, config, now) };
+  const ctx = { config, now, median: teamMedian(members, statOf, config, now), levels: teamLevels(members, statOf, config, now) };
   return Object.fromEntries(Object.entries(OFFICER_RULES).map(([key, rule]) => [key, raiders.filter((m) => rule(m, statOf(m), ctx))]));
 }
 

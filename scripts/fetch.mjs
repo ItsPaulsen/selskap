@@ -3,6 +3,7 @@
 // Run: CLIENT_ID=xxx CLIENT_SECRET=yyy node scripts/fetch.mjs
 
 import fs from 'node:fs/promises';
+import { connect, staticNamespace } from './blizzard.mjs';
 import { updateOfficerData, dataSource } from './officer.mjs';
 import { fetchParses } from './parses.mjs';
 import { isRaider } from '../officer-rules.mjs';
@@ -17,46 +18,10 @@ if (!CLIENT_ID || !CLIENT_SECRET) {
   process.exit(1);
 }
 
-const HOST = `https://${cfg.region}.api.blizzard.com`;
-const STATIC_NS = cfg.namespace.replace(/^profile-/, 'static-');
+const STATIC_NS = staticNamespace(cfg);
 const CONCURRENCY = 8;
 
-async function getToken() {
-  const res = await fetch('https://oauth.battle.net/token', {
-    method: 'POST',
-    headers: {
-      Authorization: 'Basic ' + Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString('base64'),
-      'Content-Type': 'application/x-www-form-urlencoded',
-    },
-    body: 'grant_type=client_credentials',
-  });
-  if (!res.ok) throw new Error(`Token request failed with status ${res.status}`);
-  return (await res.json()).access_token;
-}
-
-const token = await getToken();
-
-// Rate limits, server errors and dropped connections are usually gone a moment later,
-// so those get a few more tries (1s, 2s, ... apart) before counting as a failure
-async function api(path, namespace = cfg.namespace, attempt = 1) {
-  const retry = async () => {
-    await new Promise((r) => setTimeout(r, 1000 * attempt));
-    return api(path, namespace, attempt + 1);
-  };
-  let res;
-  try {
-    res = await fetch(`${HOST}${path}?namespace=${namespace}&locale=${cfg.locale}`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-  } catch (err) {
-    if (attempt <= 5) return retry();
-    throw err;
-  }
-  if ((res.status === 429 || res.status >= 500) && attempt <= 5) return retry();
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`${path} failed with status ${res.status}`);
-  return res.json();
-}
+const api = await connect(cfg, CLIENT_ID, CLIENT_SECRET);
 
 // Run async tasks with a concurrency limit
 async function pool(items, fn) {

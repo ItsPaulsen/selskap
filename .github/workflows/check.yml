@@ -1,0 +1,45 @@
+name: Check guild
+
+# Before switching config.json to another guild or game (WoW Forever): checks the new values
+# against Battle.net and Warcraft Logs and says what the site would show (scripts/check.mjs).
+# Writes and commits nothing. Actions → Check guild → Run workflow; blank fields keep config.json's
+on:
+  workflow_dispatch:
+    inputs:
+      namespace:
+        description: 'Profile namespace (e.g. profile-classic1x-eu)'
+        required: false
+      realm:
+        description: 'Realm slug (lowercase, dashes for spaces)'
+        required: false
+      guild:
+        description: 'Guild slug (lowercase, dashes for spaces)'
+        required: false
+      warcraftlogs:
+        description: 'Warcraft Logs site (e.g. https://classic.warcraftlogs.com)'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24   # the same as the fetch
+
+      - run: node scripts/check.mjs
+        env:
+          CLIENT_ID: ${{ secrets.BNET_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.BNET_CLIENT_SECRET }}
+          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
+          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
+          NAMESPACE: ${{ inputs.namespace }}
+          REALM: ${{ inputs.realm }}
+          GUILD: ${{ inputs.guild }}
+          WARCRAFTLOGS: ${{ inputs.warcraftlogs }}
