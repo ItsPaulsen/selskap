@@ -67,9 +67,9 @@ character with the same name on the new realm is someone else.
 - officer mode: "Henger etter" goes by level instead of gear: raiders with less than
   `behindXp` (0.6, so 60%) of the XP the team's median raider has, who also gained less XP
   than the others levelling this week (XP, since higher levels take longer). It counts nobody on the first day (no week to compare yet) and turns back
-  into the gear tile by itself once 20 raiders are max level. "Mangler enchant" is empty
-  (it only counts max level), "Inaktive" works from the first run, and the tiles' lines
-  come back after 3 days
+  into the gear tile by itself once 20 raiders are max level. "Mangler enchant" is left
+  out until then (nobody enchants levelling gear), "Inaktive" works from the first run,
+  and the tiles' lines come back after 3 days
 
 **5. A new preview picture.** `assets/preview.jpg` is a 1200×630 screenshot of the site, so
 it still shows this guild's characters. Take a new one once the new roster is up.

@@ -24,8 +24,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <!-- Logged in and remembered (the flag holds only the expiry): show the logout icon from
-       the first paint (app.js takes over) -->
-  <script>try { if (Number(localStorage.getItem('officer-remembered')) > Date.now()) document.documentElement.classList.add('is-unlocked'); } catch { /* storage blocked */ }</script>
+       the first paint (app.js takes over), and as many skeleton tiles as last time (two
+       while levelling) -->
+  <script>try { if (Number(localStorage.getItem('officer-remembered')) > Date.now()) document.documentElement.classList.add('is-unlocked'); if (localStorage.getItem('officer-tiles') === '2') document.documentElement.classList.add('is-two-tiles'); } catch { /* storage blocked */ }</script>
 </head>
 <body>
   <!-- The backdrop band: art, slow drifting fog (three texture layers) and a veil, in one

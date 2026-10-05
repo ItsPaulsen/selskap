@@ -1102,6 +1102,9 @@ async function decryptOfficer(base) {
 // logout icon from the first paint. Logging out removes both.
 const REMEMBER_DAYS = 30;
 const REMEMBER_FLAG = 'officer-remembered';
+// How many tiles the summary showed last (3, or 2 while levelling), so index.html shows as many
+// skeletons and the list doesn't move when the real ones arrive
+const TILES_FLAG = 'officer-tiles';
 function loginStore(mode, fn) {
   return new Promise((resolve, reject) => {
     const open = indexedDB.open('selskap', 1);
@@ -1123,7 +1126,10 @@ function saveLogin(key, data) {
   return loginStore('readwrite', (store) => store.put({ key, data, until }, 'login')).catch(() => {});
 }
 function forgetLogin() {
-  try { localStorage.removeItem(REMEMBER_FLAG); } catch { /* storage blocked */ }
+  try {
+    localStorage.removeItem(REMEMBER_FLAG);
+    localStorage.removeItem(TILES_FLAG);
+  } catch { /* storage blocked */ }
   return loginStore('readwrite', (store) => store.delete('login')).catch(() => {});
 }
 
@@ -1240,9 +1246,12 @@ function renderOfficerSummary() {
       ${sparkline(key, n)}
     </button>`;
   };
-  // While levelling, Henger etter goes by level instead of gear: nobody's gear is behind yet
-  const behind = levelling(data.members, rulesConfig()) ? 'levelling' : 'behind';
-  box.innerHTML = [behind, 'enchants', 'stale'].map(tile).join('');
+  // While levelling, Henger etter goes by level instead of gear (nobody's gear is behind yet),
+  // and Mangler enchant is left out: nobody enchants levelling gear, and it only counts max
+  // level. Both come back by themselves once a raid's worth is at max level
+  const tiles = levelling(data.members, rulesConfig()) ? ['levelling', 'stale'] : ['behind', 'enchants', 'stale'];
+  box.innerHTML = tiles.map(tile).join('');
+  try { localStorage.setItem(TILES_FLAG, String(tiles.length)); } catch { /* storage blocked */ }
 }
 
 // ── Officer lists (the sheet) ──────────────────────────────────────────────
@@ -1268,7 +1277,7 @@ const sheetItem = (g) =>
   `<li class="sheet-item"><span class="icon q-${g.quality}"${iconStyle(g)}></span><span class="sheet-item__name t-${g.quality}">${esc(g.name)}</span></li>`;
 
 // Which raiders each tile counts, in what order the sheet lists them, and what each
-// row shows on the right (value) and, when it opens, below (items). ctx: what the list
+// row shows before the name (lead), on the right (value) and, when it opens, below (items). ctx: what the list
 // measures against, handed to desc, sort and value
 const OFFICER_LISTS = {
   // Not progressing and behind the team (upgrades = slots that got a new item with a
@@ -1288,7 +1297,9 @@ const OFFICER_LISTS = {
   levelling: {
     title: 'Henger etter',
     ctx: () => teamLevels(data.members, off, rulesConfig()),
-    desc: ({ median }) => `Under ${Math.round(behindXpShare(config) * 100)} % av XP-en medianen har${median != null ? ` (level ${median})` : ''}, og mindre XP de siste 7 dagene enn de andre som levler. Går etter XP fordi høyere level tar lengre tid. Inaktive spillere og karakterer på level ${config.maxLevel || 60} er ikke med.${young(7)}`,
+    desc: ({ median }) => `Under ${Math.round(behindXpShare(config) * 100)} % av XP-en medianen har${median != null ? ` (level ${median})` : ''}, og mindre XP de siste 7 dagene enn de andre som levler. Inaktive spillere er ikke med.${young(7)}`,
+    // Their level before the name, so the gap on the right has something to go by
+    lead: (m) => m.level,
     // Furthest behind first
     sort: (a, b) => a.level - b.level || byName(a, b),
     value: (m, { median }) => minus(m.level - median),
@@ -1333,7 +1344,9 @@ function openOfficerSheet(key) {
   // Name (in class colour) and the number on the right. Rows are info only, except in a
   // list with details, where a row opens to them
   const row = (m) => {
-    const inner = `<span class="who"><span class="name" style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span></span>
+    // The lead is read out with what it is ("Level 30, Runaldo"), not run into the name
+    const lead = list.lead ? `<span class="sheet-row__level" aria-hidden="true">${list.lead(m)}</span><span class="sr-only">Level ${list.lead(m)}, </span>` : '';
+    const inner = `<span class="who">${lead}<span class="name" style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span></span>
       <span class="sheet-row__value">${list.value(m, ctx)}</span>`;
     return list.items
       ? `<li><button class="sheet-row sheet-row--button" type="button" aria-expanded="false" data-slug="${esc(m.slug)}">${inner}${tabler('chevron', 'sheet-row__chevron')}</button></li>`

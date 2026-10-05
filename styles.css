@@ -34,6 +34,8 @@
   --q-epic: #a335ee;
   --q-legendary: #ff8000;
   --q-empty: #24262c;
+  /* Levels: the badge on the spec icon, and the level before a name in the levelling sheet */
+  --level: #ffd100;
   /* A soft dark halo behind text: keeps gear names readable over the render, and edges
      WoW's bright quality colours crisply (without it, thin green text looks blurry) */
   --text-halo: 0 0 2px rgb(0 0 0 / 0.9), 0 0 4px rgb(0 0 0 / 0.8), 0 1px 3px rgb(0 0 0 / 0.9);
@@ -165,6 +167,8 @@ button, input, select { font: inherit; color: inherit; }
 /* Officer tiles: shown while a remembered login loads */
 .is-unlocked .stats[hidden] { display: grid; }
 .stat--skeleton { cursor: default; }
+/* Two tiles last time (levelling, see renderOfficerSummary): as many skeletons */
+.is-two-tiles .stat--skeleton:nth-child(3) { display: none; }
 .sk-label { width: 96px; height: 10px; margin: 4px 0; border-radius: 999px; }
 .sk-value { width: 32px; height: 16px; margin: 4px 0; }
 .sk-trend { width: 104px; height: 10px; margin: 3px 0; border-radius: 999px; }
@@ -542,7 +546,7 @@ button, input, select { font: inherit; color: inherit; }
   padding: 0 4px;
   border: 2px solid var(--row-surface, var(--surface));
   border-radius: 999px;
-  background: #ffd100;
+  background: var(--level);
   color: var(--stone);
   font-size: 10px;
   line-height: 16px;
@@ -1158,6 +1162,11 @@ button, input, select { font: inherit; color: inherit; }
   min-height: 40px;
   padding: 10px 12px;
 }
+/* The level before the name (Henger etter while levelling), in the level badge's yellow; two
+   digits wide, so the names line up from level 1 to 59 */
+.sheet-row__level { min-width: 2ch; margin-right: 8px; color: var(--level); font: 500 15px/20px var(--sans); font-variant-numeric: tabular-nums; text-align: right; }
+/* The name is a block of its own (the roster's line goes under it): side by side here */
+.who:has(> .sheet-row__level) { display: flex; align-items: baseline; }
 /* The name carries the row; a plain time beside it is regular weight (Inaktive) */
 .sheet-row--quiet .sheet-row__value { font-weight: 400; }
 /* A row that opens to details: hover surface and a chevron, like the dropdowns */
