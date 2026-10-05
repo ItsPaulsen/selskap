@@ -982,7 +982,7 @@ async function init() {
 
   data.members.forEach((m) => (m._stats = stats(m)));
 
-  document.title = `${data.guild.name} – medlemmer`;
+  document.title = data.guild.name;
   $('#guild-name').textContent = data.guild.name;
   // Norwegian: "Oppdatert 29. sep. kl. 12:31"
   const at = new Date(data.updatedAt);
