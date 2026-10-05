@@ -93,6 +93,14 @@ one). A raid ranked by size takes `{ "name": "Naxxramas", "size": 20 }`; without
 size, Warcraft Logs' default for that raid is used. Without `raidZones`, Warcraft
 Logs' current raid is used.
 
+## Hourly fetch
+
+GitHub's schedule only runs the fetch every 3 to 7 hours. A Cloudflare Worker
+(`cron/hourly-fetch.js`) starts it every hour instead, with a GitHub token that can
+only start this repo's workflows (fine-grained, Actions: read and write), as its secret
+`GITHUB_TOKEN`, and the cron trigger `17 * * * *`. When the token expires, the fetch falls
+back to GitHub's own schedule: make a new token and replace the secret.
+
 ## Changing the officer password
 
 Add the old one as the secret `OFFICER_PASSWORD_PREVIOUS`, then set the new
