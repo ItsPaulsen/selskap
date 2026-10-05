@@ -212,7 +212,7 @@ function renderParses(m) {
   return `<section class="parses" aria-label="Parses">
     <div class="parses__sum">
       <span class="parses__tier">${esc(data.raid.name)}</span>
-      <span class="parses__score">${tierAvg(parses)}${parses ? '<span class="parses__cap">Beste snitt</span>' : ''}</span>
+      ${tierAvg(parses)}
       <button class="pill-button parses__more" type="button" data-parses="${esc(m.slug)}">Detaljer${tabler('chevronRight', 'pill-button__icon')}</button>
     </div>
     <ol class="parses__bars" aria-hidden="true">${bars}</ol>
@@ -1492,7 +1492,6 @@ function drawParseTier({ raid, parses }) {
   $('#parse-sheet .parse-sheet').innerHTML = `<div class="parse-sheet__sum">
       <span class="parses__tier">${esc(raid.name)}</span>
       ${tierAvg(parses)}
-      ${parses ? '<span class="parses__cap">Beste snitt</span>' : ''}
     </div>
     <ul class="sheet-list">${rows}</ul>`;
 }

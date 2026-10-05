@@ -700,20 +700,24 @@ button, input, select { font: inherit; color: inherit; }
    plain ink, so the average's parse colour stands out */
 .parses { display: grid; grid-template-columns: 200px minmax(0, 1fr); margin: 0 0 24px; border: 1px solid var(--line); border-radius: 16px; }
 .parses__sum { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; border-right: 1px solid var(--line); text-align: center; }
-.parses__tier { color: var(--bone); font-size: 14px; line-height: 18px; }
-/* The tier names the panel under the gear, so it's a step up there (the sheet has a title) */
-.parses__sum .parses__tier { font-weight: 500; }
-.parses__score { display: flex; flex-direction: column; align-items: center; margin-top: 4px; }
-.parses__avg { font-size: 32px; line-height: 40px; font-weight: 500; font-variant-numeric: tabular-nums; }
-.parses__cap { color: var(--muted); font-size: 12px; line-height: 16px; }
+/* 500, under the gear and in the parse sheet alike */
+.parses__tier { color: var(--bone); font-size: 14px; line-height: 18px; font-weight: 500; }
+.parses__avg { margin-top: 4px; font-size: 32px; line-height: 40px; font-weight: 500; font-variant-numeric: tabular-nums; }
 /* No parses in the current tier yet (only older ones): a grey dash */
 .parses__avg.is-none { color: var(--muted); }
+/* 8 above Detaljer, so a raid name on two lines still fits in the bars' height */
+.parses__more { margin-top: 8px; gap: 4px; }
 /* The chevron is slim and drawn in the middle of its box (more air than the external-link
    icon), so tighter on both sides: about 9px from the text to the visible stroke and 13px
    from it to the edge. As specific as the trailing-icon padding, so it wins */
-.parses__more { margin-top: 16px; gap: 4px; }
 .pill-button.parses__more { padding-right: 8px; }
 .parses__bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; margin: 0; padding: 16px; list-style: none; }
+/* Narrow screens with the bars (640 to 767): a slimmer summary and less padding beside the
+   bars, so a 13-boss tier keeps a gap between three-digit numbers (100 100), 5px at 640 */
+@media (min-width: 640px) and (max-width: 767px) {
+  .parses { grid-template-columns: 160px minmax(0, 1fr); }
+  .parses__bars { padding: 16px 8px; }
+}
 /* Each boss is a full-width column, so the hover target is roomy, not just the 8px bar */
 .parses__boss { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 /* A full-height track in the chips' resting colour gives the 0-100 scale without an axis;
@@ -1249,7 +1253,6 @@ button, input, select { font: inherit; color: inherit; }
 .sheet__chips[hidden] { display: none; }
 /* Parse sheet: the average first, then a row per boss (12px in, like the rows) */
 .parse-sheet__sum { display: flex; flex-direction: column; padding: 12px 12px 16px; }
-.parse-sheet__sum .parses__avg { margin-top: 4px; }
 /* The boss's portrait before its name; an empty field square until (or if) it loads */
 .sheet-row__boss { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .boss-icon { flex: none; width: 28px; height: 28px; border-radius: 4px; background: var(--field) center / cover no-repeat; }
@@ -1307,8 +1310,7 @@ button, input, select { font: inherit; color: inherit; }
   .parses__bars { display: none; }
   .parses__sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tier more" "score more"; align-items: center; column-gap: 12px; padding: 12px 16px; border-right: 0; text-align: left; }
   .parses__tier { grid-area: tier; }
-  .parses__score { grid-area: score; flex-direction: row; align-items: baseline; gap: 6px; margin-top: 2px; }
-  .parses .parses__avg { font-size: 20px; line-height: 24px; }
+  .parses .parses__avg { grid-area: score; margin-top: 2px; font-size: 20px; line-height: 24px; }
   .parses__more { grid-area: more; margin-top: 0; }
   /* An empty officer list: the bottom sheet is as tall as the message, so it gets even
      room above and below instead of the side sheet's lift */
