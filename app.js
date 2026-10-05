@@ -609,7 +609,8 @@ function preloadPicture(row) {
   if (src) loadPicture(src);
 }
 
-async function expand(slug) {
+// instant: no slide (a character's link lands on them already open)
+async function expand(slug, { instant = false } = {}) {
   const row = rowFor(slug);
   const m = data.members.find((x) => x.slug === slug);
   if (!row || !m) return;
@@ -622,6 +623,7 @@ async function expand(slug) {
   row.insertAdjacentHTML('afterend', renderDetail(m, m._stats, ready));
   const detail = row.nextElementSibling;
   if (!ready) loadPicture(src).then(() => detail.querySelector('.doll-figure')?.classList.remove('is-loading'));
+  if (instant) return;
   // The hover surface covers the whole section as it opens and fades out alongside the
   // slide: set it without a transition, commit that style, then let it go
   const li = row.parentElement;
@@ -682,12 +684,28 @@ async function openLinked(slug) {
     drawChips();
     render();
   }
-  // Into view first, so it opens where it can be seen; then to the top of the screen, which
-  // near the end of the list is only there once the open view has made the page longer
   const li = rowFor(m.slug).parentElement;
+  // Someone else open (an old #link pasted into the tab): the usual slide from one to the
+  // other, into view first, then to the top of the screen once the open view is in place
+  if (state.open) {
+    li.scrollIntoView({ block: 'start' });
+    await toggle(m.slug);
+    li.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    return;
+  }
+  // Arriving by the link: already open and at the top, no slide or scrolling to watch (the
+  // slide is for opening a row by hand)
+  state.open = m.slug;
+  prefetchTooltips(m);
+  syncLink();
+  await expand(m.slug, { instant: true });
+  // Rows off screen skip layout (content-visibility in styles.css) and count as a closed
+  // row's height, so the page isn't long enough to scroll it to the top: laid out until it
+  // has been drawn on screen (back to auto any sooner and it's skipped once more, the page
+  // shrinks for a frame and the scroll snaps back)
+  li.style.contentVisibility = 'visible';
   li.scrollIntoView({ block: 'start' });
-  await toggle(m.slug);
-  li.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  requestAnimationFrame(() => requestAnimationFrame(() => { li.style.contentVisibility = ''; }));
 }
 
 async function slide(el, dir) {
