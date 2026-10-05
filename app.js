@@ -763,6 +763,9 @@ function menu(root, { label, value, options, onChange, compactIcon }) {
     value = v;
     const o = options.find((x) => x.value === v) || options[0];
     trigger.innerHTML = `${compactIcon ? tabler(compactIcon, 'menu__compact') : ''}<span class="menu__value">${esc(o.label)}</span>${tabler('chevron', 'menu__chevron')}`;
+    // The name says what it's for and holds what it shows ("Sorter etter: Parse"), so voice
+    // control finds it by the word on screen
+    trigger.setAttribute('aria-label', `${label}: ${o.label}`);
     items.forEach((it) => it.setAttribute('aria-selected', String(it.dataset.value === v)));
   };
   // Fix the trigger to its widest option so it doesn't resize (and shift the
