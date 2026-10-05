@@ -934,6 +934,18 @@ function bind() {
   // The list filters as you type, so "Search" (and Enter) just closes the phone keyboard
   $('[data-search-submit]').addEventListener('click', () => search.blur());
   search.addEventListener('keydown', (e) => { if (e.key === 'Enter') search.blur(); });
+  // Into the search from anywhere: Cmd/Ctrl+K, or / when not typing somewhere (as on GitHub
+  // and Slack). Cmd/Ctrl+F stays the browser's find. Not while a dialog or sheet is open
+  addEventListener('keydown', (e) => {
+    if (document.querySelector('dialog[open]')) return;
+    const typing = e.target.closest?.('input, textarea, select, [contenteditable]');
+    const k = (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k';
+    const slash = e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !typing;
+    if (!k && !slash) return;
+    e.preventDefault();
+    search.focus();
+    search.select();
+  });
   $('[data-search-clear]').addEventListener('click', () => { search.value = ''; setSearch(''); search.focus(); });
   $('#roster').addEventListener('click', (e) => {
     const parses = e.target.closest('[data-parses]');
