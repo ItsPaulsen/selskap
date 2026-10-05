@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/character.mjs": { "includeFiles": "{index.html,config.json,data/roster.json}" }
+  },
+  "rewrites": [
+    { "source": "/:slug([^/.]+)", "destination": "/api/character?slug=:slug" }
+  ]
+}

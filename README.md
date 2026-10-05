@@ -11,13 +11,19 @@ Roster and gear overview for a WoW guild, using the Battle.net API.
 - `officer-rules.mjs`: the officer tiles' rules, shared by the fetch and the page
 - `.github/workflows/fetch.yml`: runs the script every hour and commits new data
 - `.github/workflows/check.yml`: runs the check from the Actions tab ("Check guild")
-- `test/`: tests for the officer stats (`node --test`)
+- `test/`: tests for the officer stats and the link preview (`node --test`)
 - `index.html`, `styles.css`, `app.js`: the dashboard (static, no build step)
-- `assets/preview.jpg`: the picture a shared link shows (Discord and the like)
+- `classes.mjs`: class names and colours, shared by the page and the link preview
+- `assets/preview.jpg`: the picture a shared link to the front page shows (Discord and the like)
+- `api/character.mjs`, `api/_preview.mjs`, `vercel.json`: a character's link (below)
+- `scripts/serve.mjs`: the site locally, routed as on Vercel
 
-A link to one character is the page's address with their name after a `#`
-(`https://selskap.kristianpaulsen.com/#henthe`): it opens the page on them, and the address
-bar shows it whenever a character is open.
+A link to one character is the address with their name after it
+(`https://selskap.kristianpaulsen.com/henthe`): it opens the page on them, and the address
+bar shows it whenever a character is open. Shared in Discord, it shows their portrait, name,
+spec, parse and item level, small beside the text; the front page keeps the big screenshot.
+Vercel routes such a path to `api/character.mjs`, which serves the page with that
+character's preview tags. Older `#henthe` links still open the character.
 
 ## Switching to WoW Forever
 
@@ -96,7 +102,7 @@ previous one can be deleted. Without it, the run fails and leaves the history as
 ## Run locally
 
     CLIENT_ID=xxx CLIENT_SECRET=yyy node scripts/fetch.mjs
-    python3 -m http.server 4321 --bind 127.0.0.1
+    node scripts/serve.mjs
 
 Then open http://localhost:4321
 
@@ -104,5 +110,5 @@ Then open http://localhost:4321
 
     node --test
 
-The officer stats (item level average, best gear, the tile rules) are tested in `test/`,
+The officer stats (item level average, best gear, the tile rules) and a character's link preview are tested in `test/`,
 with nothing to install. GitHub runs them on every push that changes code.

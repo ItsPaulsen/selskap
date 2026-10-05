@@ -1,0 +1,41 @@
+// Tests for a character's link preview (api/_preview.mjs). Run: node --test
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import { characterPreview } from '../api/_preview.mjs';
+
+const html = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+const config = { maxLevel: 60 };
+const member = (extra) => ({ name: 'Kuåå', slug: 'ku%C3%A5%C3%A5', level: 60, classId: 11, rank: 2, gear: [], ilvl: 73,
+  spec: { name: 'Balance' }, avatar: 'https://render.example/avatar.jpg', ...extra });
+const roster = (m) => ({ guild: { name: 'Selskap' }, gearMinLevel: 60, members: [m] });
+const meta = (page, key) => page.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)">`))?.[1];
+
+test('a raider: their name, spec, parse and item level, and their portrait small', () => {
+  const page = characterPreview(html, roster(member({ parses: { avg: 96.14 } })), config, 'ku%C3%A5%C3%A5', 'https://x/ku%C3%A5%C3%A5');
+  assert.equal(meta(page, 'og:title'), 'Kuåå');
+  assert.equal(meta(page, 'og:site_name'), 'Selskap');
+  assert.equal(meta(page, 'og:description'), 'Balance Druid · 96.1 parse · 73 ilvl');
+  assert.equal(meta(page, 'og:image'), 'https://render.example/avatar.jpg');
+  assert.equal(meta(page, 'twitter:card'), 'summary');
+  assert.equal(meta(page, 'og:image:width'), undefined);
+});
+
+test('the slug in any case, encoded or not; levelling characters lead with their level', () => {
+  const m = member({ level: 34, spec: { name: 'Feral Combat' } });
+  for (const slug of ['ku%C3%A5%C3%A5', 'KUÅÅ', 'kuåå']) {
+    assert.equal(meta(characterPreview(html, { ...roster(m), gearMinLevel: 1 }, config, slug, 'u'), 'og:description'), 'Level 34 · Feral Druid');
+  }
+});
+
+test('anyone the page does not list gets null (the front page as it is)', () => {
+  assert.equal(characterPreview(html, roster(member()), config, 'nobody', 'u'), null);
+  assert.equal(characterPreview(html, roster(member({ rank: 4 })), config, 'kuåå', 'u'), null);
+  assert.equal(characterPreview(html, roster(member()), config, '%E0%A4%A', 'u'), null);
+});
+
+test('names are escaped in the tags', () => {
+  const page = characterPreview(html, roster(member({ name: 'A"<b>' })), config, 'kuåå', 'u');
+  assert.equal(meta(page, 'og:title'), 'A&quot;&lt;b&gt;');
+});

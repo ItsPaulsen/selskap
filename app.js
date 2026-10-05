@@ -2,18 +2,7 @@ import {
   STALE_DAYS, needsEnchant, isRaider, atMaxLevel, behindBy, behindXpShare, teamMedian, teamLevels, levelling,
   officerLists, KIT_DAYS,
 } from './officer-rules.mjs';
-
-const CLASSES = {
-  1: { name: 'Warrior', color: '#C69B6D' },
-  2: { name: 'Paladin', color: '#F48CBA' },
-  3: { name: 'Hunter', color: '#AAD372' },
-  4: { name: 'Rogue', color: '#FFF468' },
-  5: { name: 'Priest', color: '#FFFFFF' },
-  7: { name: 'Shaman', color: '#0070DD' },
-  8: { name: 'Mage', color: '#3FC7EB' },
-  9: { name: 'Warlock', color: '#8788EE' },
-  11: { name: 'Druid', color: '#FF7C0A' },
-};
+import { CLASSES } from './classes.mjs';
 
 // Classic talent tree icons, by class id and tree name as the API returns it
 const SPEC_ICONS = {
@@ -659,18 +648,26 @@ async function toggle(slug) {
 }
 
 // ── Links to a character ───────────────────────────────────────────────────
-// The open character is in the address (…/#henthe), so it can be copied and shared, and a
-// link like that opens the page on them. Replaced rather than pushed: opening rows doesn't
-// fill the back button
-const linkedSlug = () => decodeURIComponent(location.hash.slice(1));
+// The open character is in the address (…/henthe), so it can be copied and shared, and a
+// link like that opens the page on them. A path, not a #: link previews (Discord) never see
+// what's after a #, and the server fills in the character's own preview (api/_preview.mjs).
+// Older #henthe links still open. Replaced rather than pushed: opening rows doesn't fill
+// the back button
+const linkedSlug = () => {
+  try {
+    return decodeURIComponent(location.hash.slice(1) || location.pathname.slice(1)).toLowerCase();
+  } catch {
+    return '';
+  }
+};
 function syncLink() {
-  const hash = state.open ? `#${state.open}` : '';
-  if (location.hash !== hash) history.replaceState(null, '', hash || location.pathname + location.search);
+  const path = state.open ? `/${state.open}` : '/';
+  if (location.pathname !== path || location.hash) history.replaceState(null, '', path + location.search);
 }
 async function openLinked(slug) {
   // The address cleared by hand: close whoever's open
   if (!slug) return state.open && toggle(state.open);
-  const m = data.members.find((x) => decodeURIComponent(x.slug) === slug);
+  const m = data.members.find((x) => decodeURIComponent(x.slug).toLowerCase() === slug);
   // Not someone the page lists (gone from the guild, a typo): the plain page
   if (!m || !inView(m)) return syncLink();
   if (state.open === m.slug) return;
@@ -1009,7 +1006,7 @@ async function init() {
   const linked = linkedSlug();
   render();
   if (linked) openLinked(linked);
-  // A link pasted into the same tab
+  // An old #link pasted into the same tab
   addEventListener('hashchange', () => openLinked(linkedSlug()));
 }
 
