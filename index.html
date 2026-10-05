@@ -19,9 +19,10 @@
   <!-- The large image, not a thumbnail beside the text -->
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Geist from the site itself (assets/fonts, SIL OFL): no waiting on Google's servers before
+       the first paint. The Latin file is the one every page needs; preloaded so the text
+       doesn't wait for styles.css to ask for it -->
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <!-- Logged in and remembered (the flag holds only the expiry): show the logout icon from
        the first paint (app.js takes over), and as many skeleton tiles as last time (two
@@ -42,6 +43,8 @@
   </header>
 
 
+  <!-- The page's content, for screen readers' jump-to-main; the margins pass through it -->
+  <main>
   <!-- Officer summary, only shown once officer mode is unlocked. The skeleton tiles show
        from the first paint when the login is remembered (is-unlocked), so the list doesn't
        jump down when the real ones arrive -->
@@ -87,6 +90,7 @@
       <li class="skeleton-row"><div class="row"><span class="spec-icon skeleton"></span><span class="who"><span class="skeleton sk-name"></span><span class="skeleton sk-sub"></span></span><div class="strip-wrap"><div class="strip"><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><span class="gap"></span><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span></div></div></div></li>
   </ul>
   </section>
+  </main>
 
   <footer class="foot">
     <!-- Lock to get in, logout once in; both icons are here so the right one shows from
