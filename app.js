@@ -226,7 +226,8 @@ const SPINNER = `<svg class="spinner" viewBox="0 0 50 50" aria-hidden="true">
 </svg>`;
 
 // figureReady: false while the character picture is still loading, which puts a spinner
-// in its place until it's there
+// in its place until it's there. Under the picture, the item level: the row's line only says
+// it when sorting by it (phones have no picture, and so no item level here either)
 function renderDetail(m, st, figureReady = true) {
   // Searching for an item: the gear view lights it up and dims the rest, like the strip
   const hits = itemHits(m);
@@ -236,7 +237,7 @@ function renderDetail(m, st, figureReady = true) {
     : m.avatar ? `<img class="avatar" src="${esc(m.avatar)}" alt="">` : '');
   return `<div class="detail"><div class="doll${hits ? ' is-searching' : ''}">
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
-    <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}</div>
+    <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}${m.ilvl ? `<span class="doll-ilvl"><b>${m.ilvl}</b> ilvl</span>` : ''}</div>
     <div class="doll-col right">${col(PAPERDOLL.right)}<div class="jewellery">${col(PAPERDOLL.jewellery)}</div></div>
   </div>${renderParses(m)}</div>`;
 }

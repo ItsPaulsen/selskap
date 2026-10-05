@@ -674,6 +674,16 @@ button, input, select { font: inherit; color: inherit; }
 .render, .avatar { transition: opacity 150ms var(--ease); }
 .doll-figure.is-loading .render, .doll-figure.is-loading .avatar { opacity: 0; }
 .doll-figure .spinner { position: absolute; color: var(--muted); }
+/* The item level at the foot of the picture, as the row's line has it (number and a muted
+   unit), on a pill of the row's own surface (the top three's tints too), solid so a render's
+   feet behind it don't show through the text */
+.doll-ilvl {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: baseline; gap: 4px; height: 32px; padding: 6px 12px;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--row-surface, var(--surface));
+  color: var(--muted); font-size: 14px; line-height: 20px; white-space: nowrap;
+}
+.doll-ilvl b { color: var(--bone); font-weight: 500; font-variant-numeric: tabular-nums; }
 
 /* Parse colours (Warcraft Logs' brackets, see app.js): the class sets --parse, .parse uses it */
 .parse { color: var(--parse); }
