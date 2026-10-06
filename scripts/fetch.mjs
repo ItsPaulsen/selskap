@@ -6,6 +6,7 @@ import fs from 'node:fs/promises';
 import { connect, staticNamespace } from './blizzard.mjs';
 import { updateOfficerData, dataSource } from './officer.mjs';
 import { fetchParses } from './parses.mjs';
+import { newEvents } from './events.mjs';
 import { isRaider } from '../officer-rules.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -238,12 +239,16 @@ members.sort((a, b) => a.name.localeCompare(b.name));
 // change even when the public roster doesn't
 await updateOfficerData(members, logins, new URL('data/', root), cfg);
 
+// What's new since the last run (scripts/events.mjs): the log keeps every event, for the
+// race to max level and so nothing is said twice
+const now = new Date().toISOString();
+const events = [...(previous?.events || []), ...newEvents(previous, members, raid, cfg, now)];
+
 // Only write if something changed, so we don't commit (and redeploy) every hour. Once a
 // day it writes anyway, to move checkedAt: the page uses it to tell a quiet roster from
 // a fetch that has stopped running.
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const now = new Date().toISOString();
-const unchanged = previous && previous.source === source && same(previous.members, members) && same(previous.raid ?? null, raid) && same(previous.pastRaids || [], pastRaids) && same(previous.rankNames, cfg.rankNames || {});
+const unchanged = previous && previous.source === source && same(previous.members, members) && same(previous.raid ?? null, raid) && same(previous.pastRaids || [], pastRaids) && same(previous.rankNames, cfg.rankNames || {}) && same(previous.events || [], events);
 if (unchanged && previous.checkedAt?.slice(0, 10) === now.slice(0, 10)) {
   console.log('No changes since last run.');
   // Not exit(0): officer.mjs may have set a failing exit code
@@ -263,6 +268,8 @@ const out = {
   // Older tiers, newest first, for the parse sheet (each member's pastParses, by zone ID)
   pastRaids,
   members,
+  // What's new, oldest first (see events.mjs)
+  events,
 };
 
 await fs.writeFile(outFile, JSON.stringify(out, null, 1));

@@ -8,10 +8,11 @@ Roster and gear overview for a WoW guild, using the Battle.net API.
 - `scripts/check.mjs`: checks another guild's or game's settings before switching, writes nothing
 - `scripts/parses.mjs`: best parses from Warcraft Logs, for the same file
 - `scripts/officer.mjs`: the encrypted officer stats (last login, best gear, upgrades)
+- `scripts/events.mjs`: what's new since the last run, for the "Nytt" sheet and the race to 60
 - `officer-rules.mjs`: the officer tiles' rules, shared by the fetch and the page
 - `.github/workflows/fetch.yml`: runs the script every hour and commits new data
 - `.github/workflows/check.yml`: runs the check from the Actions tab ("Check guild")
-- `test/`: tests for the officer stats and the link preview (`node --test`)
+- `test/`: tests for the officer stats, what's new and the link preview (`node --test`)
 - `index.html`, `styles.css`, `app.js`: the dashboard (static, no build step)
 - `classes.mjs`: class names and colours, shared by the page and the link preview
 - `assets/preview.jpg`: the picture a shared link to the front page shows (Discord and the like)
@@ -76,6 +77,23 @@ it still shows this guild's characters. Take a new one once the new roster is up
 
 **Going back** to the old realm also starts over. The old officer history is still in git:
 restore `data/history.enc.json` from the last commit before the switch.
+
+## What's new ("Nytt")
+
+Each run compares the roster with the last one and logs what's new in `data/roster.json`
+(`events`): a character reaching max level, an average of 95 or more in the current raid
+tier, and a 100 on a boss there. Each happens once per character (and tier, and boss), and
+only changes count: nothing is logged on the first run, after switching guilds, or for a
+tier the last run didn't track, so turning it on never floods the list with old 100s. Times
+are the fetch's, so to the hour.
+
+The page shows the newest of the last 30 days in a pill under the title (with a card or two
+stacked behind it while more are unseen), which opens them all by day; an event opens its
+character. When one run finds several, a 100 leads, then an average, then a ding.
+
+Until parses rank the raid team, the podium lights go to the first three to reach max
+level, by those times: two who got there in the same hour share a place. A character who
+was already max level when the site first saw them has no time, so no place.
 
 ## Parses (Warcraft Logs)
 

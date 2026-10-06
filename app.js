@@ -116,9 +116,13 @@ function filtered() {
   let list = data.members.filter((m) => matches(m) && (!state.classId || String(m.classId) === state.classId));
 
   const s = (m) => m._stats || { missing: 0 };
+  // At max level, who got there first (the race, see racePlaces), so first place is on top;
+  // those without a time (already there when the site first saw them) after
+  const reached = new Map(newsEvents().filter((e) => e.type === 'max').map((e) => [e.slug, e.ms]));
+  const reachedAt = (m) => reached.get(m.slug) ?? Number.MAX_SAFE_INTEGER;
   const sorters = {
     ilvl: (a, b) => (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
-    level: (a, b) => b.level - a.level || (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
+    level: (a, b) => b.level - a.level || reachedAt(a) - reachedAt(b) || (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
     // Best parse average, high to low (only those with parses are listed, see matches)
     parse: (a, b) => b.parses.avg - a.parses.avg || sorters.ilvl(a, b),
     enchants: (a, b) => s(b).missing - s(a).missing || byName(a, b),
@@ -247,7 +251,8 @@ const specIcon = (m) => SPEC_ICONS[m.classId]?.[m.spec?.name] || `classicon_${(C
 
 // The level on the spec icon, only while a character is below max level (config.json),
 // or for everyone while sorting by level: then it's the number the list goes by
-const levelBadge = (m) => (m.level < (config.maxLevel || 60) || state.sort === 'level'
+const maxLevel = () => config.maxLevel || 60;
+const levelBadge = (m) => (m.level < maxLevel() || state.sort === 'level'
   ? `<span class="level" aria-label="Level ${m.level}">${m.level}</span>` : '');
 
 // The spec by name ("Feral Combat" is split into Feral and Guardian by the fetch)
@@ -287,6 +292,24 @@ function parsePlaces() {
   return new Map(places.filter(([, place]) => place <= 3));
 }
 const PLACE_WORDS = { 1: 'førsteplass', 2: 'andreplass', 3: 'tredjeplass' };
+
+// Before parses rank anyone (levelling, then the first raids): the race to max level. The
+// first three of the raid team to get there (the fetch's events, see newsEvents), by when the
+// fetch saw it: to the hour, so the same hour shares a place. As with parses, a place is one
+// more than the number who got there sooner
+function racePlaces() {
+  const reached = newsEvents().filter((e) => e.type === 'max');
+  const times = reached.map((e) => e.ms).sort((a, b) => a - b);
+  return new Map(reached.map((e) => [e.slug, times.indexOf(e.ms) + 1]).filter(([, place]) => place <= 3));
+}
+const RACE_WORDS = { 1: 'først', 2: 'nummer to', 3: 'nummer tre' };
+
+// Who has the gold, silver and bronze lights, and what a screen reader says about it
+function podium() {
+  return parsesReady()
+    ? { places: parsePlaces(), words: (place) => `${PLACE_WORDS[place]} på parse i raidteamet` }
+    : { places: racePlaces(), words: (place) => `${RACE_WORDS[place]} til level ${maxLevel()} i raidteamet` };
+}
 
 // The top three's light (.podium__ring in styles.css) runs round the character's edge: a
 // line of light that slides through four strips, one per edge, one after the other, so at
@@ -428,7 +451,7 @@ function startPodiumLights() {
 }
 reduceMotion.addEventListener('change', startPodiumLights);
 
-function renderRow(m, places = new Map()) {
+function renderRow(m, { places, words }) {
   // Searching for an item: highlight it in the strip and dim the rest
   const hits = itemHits(m);
   const cls = CLASSES[m.classId] || { name: 'Unknown', color: '#666' };
@@ -446,7 +469,7 @@ function renderRow(m, places = new Map()) {
     ${place ? PODIUM_RING : ''}
     <div class="row" data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}">
       <span class="spec-icon" title="${esc(specTitle)}" style="background-image:url('${ICON_URL(specIcon(m))}')">${levelBadge(m)}</span>
-      <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span>${place ? `<span class="sr-only">, ${PLACE_WORDS[place]} på parse i raidteamet</span>` : ''}${sub}</span>
+      <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span>${place ? `<span class="sr-only">, ${words(place)}</span>` : ''}${sub}</span>
       <div class="strip-wrap" aria-hidden="true"><div class="strip${hits ? ' is-searching' : ''}">${renderStrip(st, hits)}</div></div>
       ${tabler('chevron', 'row__chevron')}
     </div>
@@ -464,7 +487,7 @@ function render() {
   doneLoading();
   // The red missing-enchant marks under the gear only show when sorting by them
   $('#roster').classList.toggle('show-enchants', state.sort === 'enchants');
-  const places = parsePlaces();
+  const places = podium();
   $('#roster').innerHTML = list.length
     ? list.map((m) => renderRow(m, places)).join('')
     : state.sort === 'enchants'
@@ -477,7 +500,7 @@ function render() {
 
 // The loading skeletons go on the first render, or when there's nothing to render
 function doneLoading() {
-  $('#guild-meta .sk-meta')?.remove();
+  $('.sk-news')?.remove();
   $('.roster-card').classList.remove('is-loading');
   $('#roster').removeAttribute('aria-busy');
   $('#roster-status')?.remove();
@@ -732,6 +755,7 @@ async function slide(el, dir) {
 const TABLER = {
   chevron: '<path d="M6 9l6 6l6 -6"/>',
   chevronRight: '<path d="M9 6l6 6l-6 6"/>',
+  arrowRight: '<path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/>',
   externalLink: '<path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/>',
   sortAscending: '<path d="M4 6l7 0"/><path d="M4 12l7 0"/><path d="M4 18l9 0"/><path d="M15 9l3 -3l3 3"/><path d="M18 6l0 12"/>',
   check: '<path d="M5 12l5 5l10 -10"/>',
@@ -990,6 +1014,7 @@ async function init() {
   syncFog();
   bind();
   parseSheetInit();
+  newsInit();
   sheetInit($('#item-sheet'));
   itemTipInit();
   try {
@@ -1021,14 +1046,10 @@ async function init() {
   const time = at.toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' });
   $('#guild-meta').textContent = `Oppdatert ${day} kl. ${time}`;
   // The fetch runs every hour and marks each day it ran (checkedAt), even when nothing
-  // changed. Two days without that means it has stopped, so the data may be out of date.
+  // changed. Two days without that means it has stopped, so the data may be out of date:
+  // said under the title, not down with the date
   const checked = Date.parse(data.checkedAt || data.updatedAt);
-  if (Date.now() - checked > 2 * 864e5) {
-    const warn = document.createElement('span');
-    warn.className = 'is-stale';
-    warn.textContent = ' · henting har stoppet';
-    $('#guild-meta').append(warn);
-  }
+  $('#guild-stale').hidden = Date.now() - checked <= 2 * 864e5;
 
   const classIds = [...new Set(data.members.map((m) => m.classId))].sort((a, b) => CLASSES[a]?.name.localeCompare(CLASSES[b]?.name));
   // The sort first: it decides who's listed (Parse lists only those with parses), and the
@@ -1039,6 +1060,7 @@ async function init() {
   // Read before the first render, which writes the (still closed) list's address
   const linked = linkedSlug();
   render();
+  drawNews();
   if (linked) openLinked(linked);
   // An old #link pasted into the same tab
   addEventListener('hashchange', () => openLinked(linkedSlug()));
@@ -1522,6 +1544,111 @@ function drawParseTier({ raid, parses }) {
       ${tierAvg(parses)}
     </div>
     <ul class="sheet-list">${rows}</ul>`;
+}
+
+// ── What's new ─────────────────────────────────────────────────────────────
+// The fetch logs what's new (scripts/events.mjs): who reached max level, an average of 95 or
+// more and a 100 on a boss. The newest of the last FEED_DAYS days sits in a pill under the
+// title, with cards stacked behind it while more are unseen in this browser, and opens the
+// Nytt sheet, which lists them all by day. Only the raid team's, under the name they have now
+const FEED_DAYS = 30;
+const NEWS_FLAG = 'news'; // a pill last time: index.html shows its skeleton from the first paint
+const NEWS_SEEN = 'news-seen'; // the newest event when the sheet was last opened
+
+// The raid team's events, each with its character (m) and time (ms)
+function newsEvents() {
+  const team = new Map(data.members.filter(inView).map((m) => [m.slug, m]));
+  return (data.events || []).filter((e) => team.has(e.slug)).map((e) => ({ ...e, m: team.get(e.slug), ms: Date.parse(e.at) }));
+}
+// The last FEED_DAYS days', newest first. One run often finds several (a raid night's 100s),
+// all at its time: then a 100 leads, then an average, then a ding, so the pill shows the best
+const NEWS_RANK = { perfect: 0, avg: 1, max: 2 };
+const feed = () => newsEvents().filter((e) => Date.now() - e.ms < FEED_DAYS * 864e5)
+  .sort((a, b) => b.ms - a.ms || NEWS_RANK[a.type] - NEWS_RANK[b.type]);
+
+const seenUntil = () => {
+  try {
+    return Number(localStorage.getItem(NEWS_SEEN)) || 0;
+  } catch {
+    return 0;
+  }
+};
+
+// Calendar days between then and now, in local time (for the sheet's "I går")
+const dayStart = (ms) => new Date(ms).setHours(0, 0, 0, 0);
+const daysAgo = (ms) => Math.round((dayStart(Date.now()) - dayStart(ms)) / 864e5);
+// A day's heading in the sheet: "I dag", "I går", "Mandag 9. nov."
+function dayTitle(ms) {
+  const d = daysAgo(ms);
+  if (d === 0) return 'I dag';
+  if (d === 1) return 'I går';
+  const s = new Date(ms).toLocaleDateString('nb-NO', { weekday: 'long', day: 'numeric', month: 'short' });
+  return s[0].toUpperCase() + s.slice(1);
+}
+
+// What happened, after the name in its class colour; the number as heavy as the name, a parse
+// in its colour. The pill says it in words; the sheet, a list of them, with an arrow in place
+// of the verb (still read out)
+const NEWS_VERBS = { max: 'dinget', avg: 'har', perfect: 'parset' };
+function newsLine(e, { sheet = false } = {}) {
+  const name = `<span class="name" style="color:${CLASSES[e.m.classId]?.color}">${esc(e.m.name)}</span>`;
+  const verb = sheet ? `${tabler('arrowRight', 'news-arrow')}<span class="sr-only">${NEWS_VERBS[e.type]}</span>` : `${NEWS_VERBS[e.type]} `;
+  if (e.type === 'max') return `${name} ${verb}<span class="news-num">${maxLevel()}</span>`;
+  if (e.type === 'avg') return `${name} ${verb}<span class="news-num ${parseClass(e.value)}">${e.value.toFixed(1)}</span> i snitt`;
+  return `${name} ${verb}<span class="news-num ${parseClass(100)}">100</span> på ${esc(e.bossName)}`;
+}
+
+function drawNews() {
+  const items = feed();
+  const news = $('#news');
+  try { localStorage.setItem(NEWS_FLAG, items.length ? '1' : '0'); } catch { /* storage blocked */ }
+  news.hidden = !items.length;
+  if (!items.length) return;
+  const e = items[0];
+  const unseen = e.ms > seenUntil();
+  // More unseen than the one it shows: a card stacked behind it, two from three on. A hint
+  // that there's more, not a count; it goes once the sheet has been opened
+  const more = items.filter((x) => x.ms > seenUntil()).length - 1;
+  news.dataset.stack = Math.min(Math.max(more, 0), 2);
+  $('#news-btn').innerHTML = `<span class="sr-only">Nytt${unseen ? ', ulest' : ''}: </span>
+    <span class="news__text">${newsLine(e)}</span>
+    ${tabler('chevronRight', 'news__chevron')}`;
+}
+
+function openNews() {
+  const items = feed();
+  if (!items.length) return;
+  const days = Map.groupBy(items, (e) => dayStart(e.ms));
+  const time = (ms) => new Date(ms).toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' });
+  // One line each, the time on the right
+  const row = (e) => `<li><button class="sheet-row sheet-row--button news-row" type="button" data-slug="${esc(e.slug)}">
+      <span class="news-row__line">${newsLine(e, { sheet: true })}</span>
+      <span class="news-row__time">${time(e.ms)}</span>
+    </button></li>`;
+  $('#news-sheet .news-feed').innerHTML = [...days.values()].map((list) => `<section class="news-day">
+      <h3 class="news-day__title">${dayTitle(list[0].ms)}</h3>
+      <ul class="sheet-list">${list.map(row).join('')}</ul>
+    </section>`).join('');
+  // Seen: the stack goes until something newer comes
+  try { localStorage.setItem(NEWS_SEEN, String(items[0].ms)); } catch { /* storage blocked */ }
+  drawNews();
+  showSheet($('#news-sheet'));
+}
+
+function newsInit() {
+  $('#news-btn').addEventListener('click', openNews);
+  const sheet = $('#news-sheet');
+  // An event opens its character, as their link does, once the sheet has let go of the page
+  sheetInit(sheet, (e) => {
+    const row = e.target.closest('.news-row');
+    if (!row) return;
+    sheet.addEventListener('close', () => {
+      const slug = row.dataset.slug;
+      if (state.open === slug) return rowFor(slug).parentElement.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      openLinked(decodeURIComponent(slug).toLowerCase());
+    }, { once: true });
+    sheet.close();
+  });
 }
 
 // ── Item sheet (touch screens) ─────────────────────────────────────────────

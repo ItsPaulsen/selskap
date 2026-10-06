@@ -34,8 +34,8 @@
   <link rel="stylesheet" href="styles.css">
   <!-- Logged in and remembered (the flag holds only the expiry): show the logout icon from
        the first paint (app.js takes over), and as many skeleton tiles as last time (two
-       while levelling) -->
-  <script>try { if (Number(localStorage.getItem('officer-remembered')) > Date.now()) document.documentElement.classList.add('is-unlocked'); if (localStorage.getItem('officer-tiles') === '2') document.documentElement.classList.add('is-two-tiles'); } catch { /* storage blocked */ }</script>
+       while levelling). The news pill's skeleton too, when there was one last time -->
+  <script>try { if (Number(localStorage.getItem('officer-remembered')) > Date.now()) document.documentElement.classList.add('is-unlocked'); if (localStorage.getItem('officer-tiles') === '2') document.documentElement.classList.add('is-two-tiles'); if (localStorage.getItem('news') === '1') document.documentElement.classList.add('has-news'); } catch { /* storage blocked */ }</script>
 </head>
 <body>
   <!-- The backdrop band: art, slow drifting fog (three texture layers) and a veil, in one
@@ -47,7 +47,16 @@
   </div>
   <header class="top">
     <h1 id="guild-name">Selskap</h1>
-    <p id="guild-meta" class="meta"><span class="skeleton sk-meta" aria-hidden="true"></span></p>
+    <!-- Only when the hourly fetch has stopped (app.js): up here, where it's seen -->
+    <p id="guild-stale" class="stale" hidden>Henting har stoppet</p>
+    <!-- What's new: the newest event, opening the Nytt sheet (app.js, drawNews) -->
+    <span class="skeleton sk-news" aria-hidden="true"></span>
+    <!-- With more than one unseen, a card or two stacked behind it (data-stack) -->
+    <div class="news" id="news" hidden>
+      <span class="news__layer" aria-hidden="true"></span>
+      <span class="news__layer" aria-hidden="true"></span>
+      <button class="news__pill" id="news-btn" type="button" aria-haspopup="dialog"></button>
+    </div>
   </header>
 
 
@@ -98,6 +107,9 @@
       <li class="skeleton-row"><div class="row"><span class="spec-icon skeleton"></span><span class="who"><span class="skeleton sk-name"></span><span class="skeleton sk-sub"></span></span><div class="strip-wrap"><div class="strip"><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span><span class="grp"><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i><span class="gap"></span><i class="icon skeleton"></i><i class="icon skeleton"></i><i class="icon skeleton"></i></span></div></div></div></li>
   </ul>
   </section>
+
+  <!-- When the roster last changed: reference, so under it -->
+  <p id="guild-meta" class="meta"></p>
   </main>
 
   <footer class="foot">
@@ -174,6 +186,22 @@
           </div>
           <div class="parse-sheet"></div>
         </div>
+        <div class="scroll-area__bar" aria-hidden="true"><div class="scroll-area__thumb"></div></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- What's new, by day: the news pill opens it, and an event opens its character -->
+  <dialog class="sheet" id="news-sheet" aria-labelledby="news-sheet-title">
+    <div class="sheet__inner">
+      <header class="sheet__header">
+        <h2 class="sheet__title" id="news-sheet-title">Nytt</h2>
+        <div class="sheet__actions">
+          <button class="sheet__close" type="button" aria-label="Lukk" data-sheet-close></button>
+        </div>
+      </header>
+      <div class="sheet__body scroll-area" data-scroll-area>
+        <div class="scroll-area__viewport sheet__scroll"><div class="news-feed"></div></div>
         <div class="scroll-area__bar" aria-hidden="true"><div class="scroll-area__thumb"></div></div>
       </div>
     </div>

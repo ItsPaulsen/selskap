@@ -176,7 +176,6 @@ button, input, select { font: inherit; color: inherit; }
 .roster-card.is-loading .search, .roster-card:not(.is-loading) .sk-search { display: none; }
 .sk-menu { width: 173px; height: 40px; border-radius: 999px; }
 /* "Oppdatert 29. sep. kl. 12:31" under the title (its line height is already reserved) */
-.sk-meta { width: 168px; height: 10px; margin: 4px auto; border-radius: 999px; }
 .sk-chip { flex: none; width: 58px; height: 32px; border-radius: 999px; }
 /* Officer tiles: shown while a remembered login loads */
 .is-unlocked .stats[hidden] { display: grid; }
@@ -197,8 +196,62 @@ button, input, select { font: inherit; color: inherit; }
   margin: 0;
   letter-spacing: -0.01em;
 }
-.meta { color: var(--muted); font-size: 14px; line-height: 18px; margin: 8px 0 0; min-height: 18px; } /* holds its line before the date loads, so the card doesn't shift */
-.meta .is-stale { color: var(--warn); } /* the hourly fetch has stopped (see app.js) */
+/* The hourly fetch has stopped (see app.js) */
+.stale { color: var(--warn); font-size: 14px; line-height: 18px; margin: 8px 0 0; }
+.stale[hidden] { display: none; }
+/* When the roster last changed, under the roster card (its margin is the gap) */
+.meta { color: color-mix(in srgb, var(--bone) 50%, transparent); font-size: 14px; line-height: 18px; margin: 0; text-align: center; }
+
+/* What's new: a pill under the title with the newest event, opening the Nytt sheet. As wide
+   as its text, up to the page's; the skeleton holds its height from the first paint when
+   there was one last time (has-news, set in index.html) */
+.news, .has-news .sk-news { margin: 24px auto 0; }
+.sk-news { display: none; width: 256px; height: 32px; border-radius: 999px; }
+.has-news .sk-news { display: block; }
+/* With more unseen, cards stacked behind it (data-stack 1 or 2): each 8px narrower a side and
+   4px lower than the one in front, a step darker towards the page. Out of the flow, so the
+   page doesn't move when they come and go; its own stacking, so they sit behind the pill
+   but in front of the backdrop */
+.news { position: relative; isolation: isolate; width: fit-content; max-width: 100%; }
+.news[hidden] { display: none; }
+.news__layer {
+  position: absolute;
+  inset: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--surface), var(--stone) 40%);
+  box-shadow: var(--shadow-card);
+  transform: translateY(4px);
+  visibility: hidden;
+}
+.news__layer:first-child { inset: 0 16px; background: color-mix(in oklab, var(--surface), var(--stone) 80%); transform: translateY(8px); }
+.news[data-stack="1"] .news__layer:nth-child(2), .news[data-stack="2"] .news__layer { visibility: visible; }
+.news__pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  height: 32px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--bone);
+  font: 400 14px/18px var(--sans);
+  cursor: pointer;
+  transition: background 150ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .news__pill:hover { background: var(--panel); }
+}
+.news__pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.news__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The name and the number (60, 100, the average) carry the line */
+.news .name, .news-row .name, .news-num { font-weight: 500; }
+/* 4px from the text, half the pill's gap */
+.news__chevron { flex: none; width: 16px; height: 16px; margin-left: -4px; color: var(--muted); }
 
 /* Boxed sections */
 .card {
@@ -1176,6 +1229,14 @@ button, input, select { font: inherit; color: inherit; }
   min-height: 40px;
   padding: 10px 12px;
 }
+/* Nytt: a heading per day, then each event on one line, the time on the right */
+.news-day + .news-day { margin-top: 8px; }
+.news-day__title { margin: 0; padding: 8px 12px 4px; color: var(--muted); font-size: 13px; line-height: 16px; font-weight: 500; }
+.sheet-row--button.news-row { grid-template-columns: 1fr auto; }
+.news-row__line { min-width: 0; font-size: 14px; line-height: 18px; }
+/* In place of the verb, 4px either side (the space before it is the other half) */
+.news-arrow { width: 16px; height: 16px; margin: 0 4px 0 0; color: var(--muted); vertical-align: -3px; }
+.news-row__time { color: var(--muted); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; }
 /* The level before the name (Henger etter while levelling), in the level badge's yellow; two
    digits wide, so the names line up from level 1 to 59 */
 .sheet-row__level { min-width: 2ch; margin-right: 8px; color: var(--level); font: 500 15px/20px var(--sans); font-variant-numeric: tabular-nums; text-align: right; }
@@ -1288,8 +1349,7 @@ button, input, select { font: inherit; color: inherit; }
 @media (max-width: 639px) {
   .top h1 { font-size: 38px; }
   .controls input { font-size: 16px; }
-  .meta { font-size: 12px; line-height: 16px; min-height: 16px; }
-  .sk-meta { width: 144px; margin: 3px auto; }
+  .meta, .stale { font-size: 12px; line-height: 16px; }
   /* The sort menu shrinks to a 40px icon button next to the search */
   .menu__trigger:has(.menu__compact) { width: 40px; min-width: 0 !important; padding: 0; justify-content: center; }
   .menu__trigger:has(.menu__compact) > :not(.menu__compact) { display: none; }
