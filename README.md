@@ -81,15 +81,17 @@ restore `data/history.enc.json` from the last commit before the switch.
 ## What's new ("Nytt")
 
 Each run compares the roster with the last one and logs what's new in `data/roster.json`
-(`events`): a character reaching max level, an average of 95 or more in the current raid
-tier, and a 100 on a boss there. Each happens once per character (and tier, and boss), and
+(`events`): a character reaching max level, the first of the raid team to reach 10, 20, 30,
+40 and 50 (only the first: two in the same run both count, anyone after that doesn't), an
+average of 95 or more in the current raid tier, and a 100 on a boss there. Each happens once per character (and tier, and boss), and
 only changes count: nothing is logged on the first run, after switching guilds, or for a
 tier the last run didn't track, so turning it on never floods the list with old 100s. Times
 are the fetch's, so to the hour.
 
 The page shows the newest of the last 30 days in a pill under the title (with a card or two
 stacked behind it while more are unseen), which opens them all by day; an event opens its
-character. When one run finds several, a 100 leads, then an average, then a ding.
+character. When one run finds several, a 100 leads, then an average, then a ding to max level, then a
+milestone.
 
 Until parses rank the raid team, the podium lights go to the first three to reach max
 level, by those times: two who got there in the same hour share a place. A character who

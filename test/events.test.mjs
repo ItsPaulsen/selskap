@@ -18,6 +18,29 @@ test('reaching max level, once', () => {
   assert.deepEqual(newEvents(logged, [member()], raid, cfg, at), []);
 });
 
+test('the first to a milestone, and only the first', () => {
+  const before = roster([member({ level: 18 }), member({ name: 'Bjarn', slug: 'bjarn', level: 19 })]);
+  const now = [member({ level: 21 }), member({ name: 'Bjarn', slug: 'bjarn', level: 22 })];
+  // Both got there in the same run: both are first
+  assert.deepEqual(newEvents(before, now, raid, cfg, at), [
+    { at, type: 'first', slug: 'ekta', name: 'Ekta', level: 20 },
+    { at, type: 'first', slug: 'bjarn', name: 'Bjarn', level: 20 },
+  ]);
+  // Someone was there already, or it's logged: nobody else gets it
+  const later = roster([member({ level: 21 }), member({ name: 'Bjarn', slug: 'bjarn', level: 19 })]);
+  assert.deepEqual(newEvents(later, [member({ level: 21 }), member({ name: 'Bjarn', slug: 'bjarn', level: 20 })], raid, cfg, at), []);
+  const logged = roster([member({ level: 19 })], { events: [{ at, type: 'first', slug: 'bjarn', name: 'Bjarn', level: 20 }] });
+  assert.deepEqual(newEvents(logged, [member({ level: 20 })], raid, cfg, at), []);
+});
+
+test('a jump past two milestones in one run counts both; past ones are never handed out', () => {
+  assert.deepEqual(newEvents(roster([member({ level: 9 })]), [member({ level: 21 })], raid, cfg, at).map((e) => e.level), [10, 20]);
+  // Switching games with the team at 40: 10 to 40 are gone
+  const late = roster([member({ level: 40 }), member({ name: 'Bjarn', slug: 'bjarn', level: 35 })]);
+  assert.deepEqual(newEvents(late, [member({ level: 51 }), member({ name: 'Bjarn', slug: 'bjarn', level: 41 })], raid, cfg, at)
+    .map((e) => [e.name, e.level]), [['Ekta', 50]]);
+});
+
 test('nothing on the first run, or for someone new to the roster', () => {
   assert.deepEqual(newEvents(null, [member()], raid, cfg, at), []);
   assert.deepEqual(newEvents(roster([]), [member({ parses: { avg: 99, best: [100, 98] } })], raid, cfg, at), []);

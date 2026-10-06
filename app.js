@@ -1547,8 +1547,8 @@ function drawParseTier({ raid, parses }) {
 }
 
 // ── What's new ─────────────────────────────────────────────────────────────
-// The fetch logs what's new (scripts/events.mjs): who reached max level, an average of 95 or
-// more and a 100 on a boss. The newest of the last FEED_DAYS days sits in a pill under the
+// The fetch logs what's new (scripts/events.mjs): who reached max level, the first to reach 10,
+// 20 and so on, an average of 95 or more and a 100 on a boss. The newest of the last FEED_DAYS days sits in a pill under the
 // title, with cards stacked behind it while more are unseen in this browser, and opens the
 // Nytt sheet, which lists them all by day. Only the raid team's, under the name they have now
 const FEED_DAYS = 30;
@@ -1562,7 +1562,7 @@ function newsEvents() {
 }
 // The last FEED_DAYS days', newest first. One run often finds several (a raid night's 100s),
 // all at its time: then a 100 leads, then an average, then a ding, so the pill shows the best
-const NEWS_RANK = { perfect: 0, avg: 1, max: 2 };
+const NEWS_RANK = { perfect: 0, avg: 1, max: 2, first: 3 };
 const feed = () => newsEvents().filter((e) => Date.now() - e.ms < FEED_DAYS * 864e5)
   .sort((a, b) => b.ms - a.ms || NEWS_RANK[a.type] - NEWS_RANK[b.type]);
 
@@ -1589,11 +1589,12 @@ function dayTitle(ms) {
 // What happened, after the name in its class colour; the number as heavy as the name, a parse
 // in its colour. The pill says it in words; the sheet, a list of them, with an arrow in place
 // of the verb (still read out)
-const NEWS_VERBS = { max: 'dinget', avg: 'har', perfect: 'parset' };
+const NEWS_VERBS = { max: 'dinget', first: 'dinget', avg: 'har', perfect: 'parset' };
 function newsLine(e, { sheet = false } = {}) {
   const name = `<span class="name" style="color:${CLASSES[e.m.classId]?.color}">${esc(e.m.name)}</span>`;
   const verb = sheet ? `${tabler('arrowRight', 'news-arrow')}<span class="sr-only">${NEWS_VERBS[e.type]}</span>` : `${NEWS_VERBS[e.type]} `;
   if (e.type === 'max') return `${name} ${verb}<span class="news-num">${maxLevel()}</span>`;
+  if (e.type === 'first') return `${name} ${verb}<span class="news-num">${e.level}</span> først`;
   if (e.type === 'avg') return `${name} ${verb}<span class="news-num ${parseClass(e.value)}">${e.value.toFixed(1)}</span> i snitt`;
   return `${name} ${verb}<span class="news-num ${parseClass(100)}">100</span> på ${esc(e.bossName)}`;
 }
