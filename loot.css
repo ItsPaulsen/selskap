@@ -182,9 +182,9 @@ button.cell--none { cursor: pointer; }
 @media (hover: hover) and (pointer: fine) {
   button.cell--none:hover { background: var(--field); }
 }
-/* No target in that slot (a two-hander's off hand, a spec without BiS): the roster's empty gear
-   slot, a field square with a hairline edge where the icon would be */
-.cell--none::before { content: ''; box-sizing: border-box; width: 28px; height: 28px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--field); }
+/* No target in that slot (a two-hander's off hand, a spec without BiS): a field square where the
+   icon would be (the roster's empty gear slot, without its hairline edge) */
+.cell--none::before { content: ''; box-sizing: border-box; width: 28px; height: 28px; border-radius: 4px; background: var(--field); }
 /* No BiS count: a short dash at the column's right edge */
 .g-dash { display: inline-block; width: 8px; height: 2px; border-radius: 999px; background: var(--hairline); vertical-align: middle; }
 /* Set by an officer: a dot in the corner, ringed in the card's surface */

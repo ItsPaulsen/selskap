@@ -27,7 +27,7 @@
   --field: rgb(255 255 255 / 0.084);  /* search, dropdown, chips, empty gear slots */
   --field-hover: rgb(255 255 255 / 0.116);  /* hover and active on fields, chips and menu items */
   --active: #55565c;  /* selected chip */
-  --hairline: rgba(255, 255, 255, 0.12);  /* empty gear slots, search button divider */
+  --hairline: rgba(255, 255, 255, 0.12);  /* search button divider, the Loot Council's no-BiS dash */
   --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2), 0 0 12px 0 rgb(0 0 0 / 0.14);  /* cards and popovers */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);  /* design system's --motion-default easing, 150ms */
   /* Backdrop band (art, fog, veil): how tall it is and how it fades out upward.
@@ -642,8 +642,8 @@ button, input, select { font: inherit; color: inherit; }
 }
 /* Between rings/trinkets and the weapons: 8px, plus the two icon gaps (one slot when wrapped) */
 .strip .gap { width: 8px; }
-/* Empty slot in a closed row: chip surface with a hairline border */
-.strip .icon.is-empty { background: var(--field); border-color: var(--hairline); }
+/* Empty slot in a closed row: the chip surface, no border (as the Loot Council's empty slots) */
+.strip .icon.is-empty { background: var(--field); border-color: transparent; }
 /* One line of 28px icons needs exactly 564px. Below that (fractions included) it goes to two lines,
    and the icons drop to 24px. */
 .strip-wrap { container-type: inline-size; min-width: 0; }
