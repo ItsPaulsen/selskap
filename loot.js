@@ -6,12 +6,13 @@
 // draws them. Data: data/roster.json, data/loot.json (WoWSims, scripts/wowsims.mjs) and
 // data/seen.enc.json (when each character first wore each item, scripts/officer.mjs).
 
-import { specIcon } from './classes.mjs';
-import { $, esc, ICON_URL, SPINNER, tabler, menu, sheetInit, showSheet, infoPopover } from './ui.mjs';
+import { $, esc, ICON_URL, SPINNER, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll, phoneLayout } from './ui.mjs';
 import { itemTooltip, tooltipBody, itemTips } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 import { lootTable, wantedBy, targetItems, LOOT_DAYS, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
+import { searchTerms, itemWordsIn, itemHits } from './search.mjs';
+import { CLASSES } from './classes.mjs';
 
 // WoWSims' item qualities by number, as the roster's names (the q-/t- colour classes)
 const QUALITY = ['POOR', 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'LEGENDARY', 'LEGENDARY'];
@@ -19,12 +20,18 @@ const QUALITY = ['POOR', 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'LEG
 const SLOT_SHORT = ['Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Ring', 'Ring', 'Trinket', 'Trinket', 'Main', 'Off', 'Ranged'];
 const SLOT_NAMES = ['Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Ring 1', 'Ring 2', 'Trinket 1', 'Trinket 2', 'Main hand', 'Off hand', 'Ranged'];
 const STATUS = { obtained: 'Har', competition: 'Konkurranse', open: 'Ingen konkurranse', craft: 'Craft/Quest', none: 'Ingen mål' };
-const TANKS = new Set(['Protection', 'Guardian']);
-const HEALERS = new Set(['Holy', 'Discipline', 'Restoration']);
-const role = (m) => (TANKS.has(m.spec?.name) ? 'Tank' : HEALERS.has(m.spec?.name) ? 'Healer' : 'DPS');
 const PHASE_KEY = 'loot-phase';
 
-const state = { view: 'grid', phase: null, drop: null, sort: 'bis' };
+const state = { view: 'grid', phase: null, drop: null, sort: 'bis', search: '', armor: '' };
+// The armour each class wears at max level: the grid's groups and filter (what raiders compete
+// over), heaviest first
+const ARMOR = { 1: 'Plate', 2: 'Plate', 3: 'Mail', 7: 'Mail', 4: 'Leather', 11: 'Leather', 5: 'Cloth', 8: 'Cloth', 9: 'Cloth' };
+const ARMORS = ['Plate', 'Mail', 'Leather', 'Cloth'];
+// Classes by armour, so those who compete for the same pieces sit together: warrior, paladin,
+// hunter, shaman, rogue, druid, mage, warlock, priest; by name within a class
+const CLASS_ORDER = [1, 2, 3, 7, 4, 11, 8, 9, 5];
+const byClass = (a, b) => CLASS_ORDER.indexOf(a.member.classId) - CLASS_ORDER.indexOf(b.member.classId)
+  || a.member.name.localeCompare(b.member.name, 'nb');
 let roster = null;
 let config = {};
 let loot = null;
@@ -39,16 +46,25 @@ let editable = false;
 
 const item = (id) => loot.items[id] || null;
 const quality = (it) => QUALITY[it?.quality ?? 1];
+// A raider's name in their class colour (as the roster's), in place of a spec icon: the grid
+// is icons enough
+const nameStyle = (m) => ` style="color:${CLASSES[m.classId]?.color || 'inherit'}"`;
 const iconStyle = (icon) => (icon ? ` style="background-image:url('${ICON_URL(esc(icon))}')"` : '');
 // A row by its key (data-char): the character ID, or the slug in a roster from before IDs
 const rowById = (key) => table.rows.find((r) => r.key === key);
 // Edits are kept by character ID: none for a row without one (until the next fetch has them)
 const canEdit = (row) => editable && row.member.id != null;
-// "+12 %", "−4 %", or a dash when there's no number (trinkets, set pieces, unknown items).
-// Over doubling says "> +100 %": what's worn then scores next to nothing (stats the weights
-// don't count), so the exact number means nothing
-const percent = (v) => (v == null ? '—' : v > 1 ? '> +100 %' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(Math.round(v * 100))} %`);
-const upClass = (v) => (v == null || v <= 0 ? ' is-quiet' : '');
+// "+1,4 %", "−0,3 %", or a dash when there's no number (trinkets, set pieces, unknown items)
+const percent = (v) => {
+  if (v == null) return '—';
+  const n = Math.round(v * 1000) / 10;
+  return `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toLocaleString('nb-NO', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
+};
+// Green for an upgrade, red for a downgrade, muted for none or no number (rounded as shown)
+const upClass = (v) => {
+  const n = v == null ? 0 : Math.round(v * 1000);
+  return n > 0 ? ' is-up' : n < 0 ? ' is-down' : ' is-quiet';
+};
 
 // Where an item comes from, in a few words: the boss and raid, a token's raid, or the craft
 function sourceText(it) {
@@ -163,7 +179,7 @@ function phaseMenu() {
 
 // ── Lockout ────────────────────────────────────────────────────────────────
 function renderLockout() {
-  const rows = table.rows.filter((r) => r.lockout.length);
+  const rows = table.rows.filter((r) => r.lockout.length).sort(byClass);
   // Only once someone has got something this lockout (and the item history is there)
   $('#loot-lockout').hidden = !rows.length;
   if (!rows.length) return;
@@ -171,14 +187,13 @@ function renderLockout() {
   $('#lockout-note').textContent = `Nye BiS-items siden reset ${at}`;
   $('#lockout-list').innerHTML = rows.map((r) => `
     <li class="lockout" data-char="${r.key}">
-      <span class="spec-icon"${iconStyle(specIcon(r.member))}></span>
-      <span class="lockout__name">${esc(r.member.name)}</span>
+      <span class="lockout__name"${nameStyle(r.member)}>${esc(r.member.name)}</span>
       <span class="lockout__items">${r.lockout.map((id) => `<span class="icon q-${quality(item(id))}" data-item="${id}"${iconStyle(item(id)?.icon)}></span>`).join('')}</span>
     </li>`).join('');
 }
 
 // ── Grid ───────────────────────────────────────────────────────────────────
-function renderCell(row, c) {
+function renderCell(row, c, hit = false) {
   if (!c.item) {
     // Officers can pick a target where WoWSims has none
     return canEdit(row)
@@ -187,8 +202,80 @@ function renderCell(row, c) {
   }
   const it = item(c.item);
   const name = it?.name || `Item ${c.item}`;
-  return `<td class="g-cell"><button class="cell cell--${c.status}${c.override ? ' is-override' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ${STATUS[c.status].toLowerCase()}`)}"><span class="icon q-${quality(it)}"${iconStyle(it?.icon)}></span></button></td>`;
+  return `<td class="g-cell"><button class="cell cell--${c.status}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ${STATUS[c.status].toLowerCase()}`)}"><span class="icon q-${quality(it)}"${iconStyle(it?.icon)}></span></button></td>`;
 }
+
+// ── Search and armour filter (the roster's rules, search.mjs) ──
+// Every word must be in the raider's name, class, spec or a target's name
+const haystack = (r) => (r._haystack ??= [r.member.name, CLASSES[r.member.classId]?.name, r.member.spec?.name,
+  ...r.cells.map((c) => item(c.item)?.name)].filter(Boolean).join(' ').toLowerCase());
+const searchMatch = (r) => searchTerms(state.search).every((t) => haystack(r).includes(t));
+const shownRows = () => table.rows.filter((r) => searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)).sort(byClass);
+
+// The chips: all, then each armour type the search leaves someone in (a type with none drops
+// out, unless it's the one selected)
+function renderArmorChips() {
+  const hits = table.rows.filter(searchMatch);
+  const root = $('#armor-chips');
+  root.hidden = !hits.length;
+  root.innerHTML = [['', 'Alle'], ...ARMORS.map((a) => [a, a])].map(([value, label]) => {
+    const n = value ? hits.filter((r) => ARMOR[r.member.classId] === value).length : hits.length;
+    if (value && !n && value !== state.armor) return '';
+    return `<button class="chip" type="button" data-armor="${value}" aria-pressed="${state.armor === value}">${label}</button>`;
+  }).join('');
+}
+
+function setSearch(value) {
+  state.search = value;
+  // An armour filter with nothing left for this search would leave an empty grid: back to all
+  if (state.armor && !table.rows.some((r) => searchMatch(r) && ARMOR[r.member.classId] === state.armor)) state.armor = '';
+  renderArmorChips();
+  renderGrid();
+}
+
+function gridSearchInit() {
+  const input = $('#grid-search');
+  const full = input.getAttribute('aria-label');
+  const setPlaceholder = () => { input.placeholder = phoneLayout.matches ? 'Søk' : full; };
+  phoneLayout.addEventListener('change', setPlaceholder);
+  setPlaceholder();
+  input.addEventListener('input', () => setSearch(input.value));
+  // It filters as you type: Søk (and Enter) only closes a phone's keyboard
+  const controls = input.closest('.controls');
+  controls.querySelector('[data-search-submit]').addEventListener('click', () => input.blur());
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') input.blur(); });
+  controls.querySelector('[data-search-clear]').addEventListener('click', () => { input.value = ''; setSearch(''); input.focus(); });
+  // Into the search from anywhere, as on the roster: Cmd/Ctrl+K, or / when not typing
+  addEventListener('keydown', (e) => {
+    if (state.view !== 'grid' || !unlocked || document.querySelector('dialog[open]')) return;
+    const typing = e.target.closest?.('input, textarea, select, [contenteditable]');
+    const k = (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k';
+    const slash = e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !typing;
+    if (!k && !slash) return;
+    e.preventDefault();
+    input.focus();
+    input.select();
+  });
+  const chips = $('#armor-chips');
+  chips.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-armor]');
+    if (!chip) return;
+    state.armor = chip.dataset.armor;
+    renderArmorChips();
+    renderGrid();
+  });
+  dragScroll(chips);
+}
+
+// One raider's row: name, a cell per slot, BiS count. hits: the cells an item search lights
+const gridRow = (r, hits) => `
+      <tr data-char="${r.key}">
+        <th class="g-name" scope="row"${r.set ? '' : ' title="Ingen BiS fra WoWSims for denne specen"'}>
+          <span class="g-who"><span class="g-who__name"${nameStyle(r.member)}>${esc(r.member.name)}</span></span>
+        </th>
+        ${r.cells.map((c) => renderCell(r, c, hits?.has(c))).join('')}
+        <td class="g-num">${r.bis.of ? `${r.bis.have}<span class="g-of">/${r.bis.of}</span>` : '—'}</td>
+      </tr>`;
 
 function renderGrid() {
   const grid = $('#loot-grid');
@@ -196,6 +283,11 @@ function renderGrid() {
     grid.innerHTML = `<tbody><tr><td class="loot-empty">Ingen raidere på level ${config.maxLevel || 60} ennå.</td></tr></tbody>`;
     return;
   }
+  const rows = shownRows();
+  // Words in some target's name light those up in every row, and dim the rest
+  const words = itemWordsIn(searchTerms(state.search), table.rows.flatMap((r) => r.cells.map((c) => item(c.item)?.name).filter(Boolean)));
+  const hitsOf = (r) => itemHits(words, r.cells.filter((c) => item(c.item)).map((c) => [c, item(c.item).name]));
+  grid.classList.toggle('is-searching', words.length > 0);
   grid.innerHTML = `
     <colgroup><col class="col-name"><col class="col-slot" span="${SLOT_SHORT.length}"><col class="col-bis"></colgroup>
     <thead><tr>
@@ -203,23 +295,15 @@ function renderGrid() {
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
       <th class="g-num" scope="col">BiS</th>
     </tr></thead>
-    <tbody>${table.rows.map((r) => `
-      <tr data-char="${r.key}">
-        <th class="g-name" scope="row"${r.set ? '' : ' title="Ingen BiS fra WoWSims for denne specen"'}>
-          <span class="g-who"><span class="spec-icon"${iconStyle(specIcon(r.member))}></span><span class="g-who__name">${esc(r.member.name)}</span></span>
-        </th>
-        ${r.cells.map((c) => renderCell(r, c)).join('')}
-        <td class="g-num">${r.bis.of ? `${r.bis.have}<span class="g-of">/${r.bis.of}</span>` : '—'}</td>
-      </tr>`).join('')}
-    </tbody>`;
+    ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">Ingen treff.</td></tr></tbody>`}
+    <tbody>${rows.map((r) => gridRow(r, hitsOf(r))).join('')}</tbody>`;
 }
 
 // ── A target's sheet ───────────────────────────────────────────────────────
 function wantRows(itemId) {
   return wantedBy(table, loot, itemId).map(({ row, cell }) => `
     <li class="want${cell.has ? ' is-has' : ''}">
-      <span class="spec-icon"${iconStyle(specIcon(row.member))}></span>
-      <span class="want__name">${esc(row.member.name)}</span>
+      <span class="want__name"${nameStyle(row.member)}>${esc(row.member.name)}</span>
       <span class="want__bis">${row.bis.have}/${row.bis.of}</span>
       <span class="want__up${upClass(cell.upgrade)}">${cell.has ? '' : percent(cell.upgrade)}</span>
       <span class="want__state">${cell.has ? 'Har' : 'Trenger'}</span>
@@ -325,10 +409,10 @@ function openCell(key, slot) {
   const wanted = wantedBy(table, loot, c.item).length;
   sheet.querySelector('.cell-detail').innerHTML = `
     <dl class="facts">
-      ${fact('Raider', `<span class="spec-icon"${iconStyle(specIcon(row.member))}></span>${esc(row.member.name)}`)}
+      ${fact('Raider', `<span${nameStyle(row.member)}>${esc(row.member.name)}</span>`)}
       ${fact('Slot', SLOT_NAMES[slot])}
       ${fact('Status', `<i class="dot dot--${c.status}"></i>${STATUS[c.status]}`)}
-      ${fact('Kilde', esc(sourceText(it) || ''))}
+      ${fact('Fra', esc(sourceText(it) || ''))}
       ${fact('Mål fra', esc(from))}
       ${c.note ? fact('Notat', esc(c.note)) : ''}
       ${c.has ? '' : fact('Oppgradering', `<span class="${upClass(c.upgrade).trim()}">${percent(c.upgrade)}</span>`)}
@@ -423,7 +507,7 @@ function renderDrop() {
       </div>
       ${list.map(({ row, cell }) => `
       <div class="drop-row${cell.has ? ' is-has' : ''}" role="row">
-        <span class="drop-row__who" role="cell"><span class="spec-icon"${iconStyle(specIcon(row.member))}></span><b>${esc(row.member.name)}</b><span class="role">${role(row.member)}</span></span>
+        <span class="drop-row__who" role="cell"><b${nameStyle(row.member)}>${esc(row.member.name)}</b></span>
         <span class="bisbar" role="cell"><span class="bisbar__track"><i style="width:${row.bis.of ? Math.round((row.bis.have / row.bis.of) * 100) : 0}%"></i></span><span class="bisbar__num">${row.bis.have}/${row.bis.of}</span></span>
         <span class="drop-row__up${upClass(cell.upgrade)}" role="cell">${cell.has ? '' : percent(cell.upgrade)}</span>
         <span class="drop-row__loot" role="cell">${seen ? row.loot28 : '—'}</span>
@@ -494,6 +578,7 @@ function setView(view, { push = true } = {}) {
 
 function render() {
   renderLockout();
+  renderArmorChips();
   renderGrid();
   if (state.view === 'drop') renderDrop();
 }
@@ -569,13 +654,13 @@ async function init() {
     $('#loot').hidden = false;
     return;
   }
-  $('#guild-name').textContent = roster.guild.name;
   document.title = `Loot Council · ${roster.guild.name}`;
   let saved = null;
   try { saved = Number(localStorage.getItem(PHASE_KEY)); } catch { /* storage blocked */ }
   state.phase = loot.phases.includes(saved) ? saved : loot.phases.at(-1);
   phaseMenu();
   dropInit();
+  gridSearchInit();
   const info = document.querySelector('[data-sync-info]');
   info.innerHTML = tabler('info', 'info-btn__icon');
   infoPopover(info, $('#sync-info'), syncInfo);

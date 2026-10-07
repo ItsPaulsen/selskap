@@ -61,6 +61,12 @@
 
   <!-- The page's content, for screen readers' jump-to-main; the margins pass through it -->
   <main>
+  <!-- The Loot Council page (loot.html), above the officer tiles: officers only, and not while
+       levelling (app.js). Shown from the first paint when the login is remembered (styles.css) -->
+  <a class="loot-link" id="loot-link" href="/loot" hidden>
+    <span>Loot Council</span>
+    <svg class="loot-link__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg>
+  </a>
   <!-- Officer summary, only shown once officer mode is unlocked. The skeleton tiles show
        from the first paint when the login is remembered (is-unlocked), so the list doesn't
        jump down when the real ones arrive -->
@@ -69,12 +75,6 @@
     <div class="stat stat--skeleton" aria-hidden="true"><span class="stat__label"><span class="skeleton sk-label"></span></span><span class="stat__value"><span class="skeleton sk-value"></span></span><span class="stat__trend"><span class="skeleton sk-trend"></span></span><span class="stat__spark"></span></div>
     <div class="stat stat--skeleton" aria-hidden="true"><span class="stat__label"><span class="skeleton sk-label"></span></span><span class="stat__value"><span class="skeleton sk-value"></span></span><span class="stat__trend"><span class="skeleton sk-trend"></span></span><span class="stat__spark"></span></div>
   </section>
-  <!-- The Loot Council page (loot.html), with the tiles: officers only, and not while levelling
-       (app.js). Shown from the first paint when the login is remembered (styles.css) -->
-  <a class="loot-link" id="loot-link" href="/loot" hidden>
-    <span>Loot Council</span>
-    <svg class="loot-link__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg>
-  </a>
 
   <!-- is-loading: skeletons until the first render (app.js removes it) -->
   <section class="card roster-card is-loading">

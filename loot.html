@@ -27,7 +27,7 @@
     <!-- Back to the roster, where the officer tiles and this page's entry are -->
     <a class="back" href="/" aria-label="Til medlemslisten">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg>
-      <span id="guild-name">Selskap</span>
+      <span>Tilbake</span>
     </a>
     <h1>Loot Council</h1>
   </header>
@@ -71,9 +71,26 @@
               <li><i class="dot dot--obtained"></i>Har</li>
               <li><i class="dot dot--competition"></i>Konkurranse</li>
               <li><i class="dot dot--craft"></i>Craft/Quest</li>
-              <li><i class="dot dot--override"></i>Endret av offiser</li>
+              <li><i class="dot dot--override"></i>Endret</li>
             </ul>
           </header>
+          <!-- Search and armour filter, as the roster's: names, classes and specs filter the rows,
+               item names light up those targets and dim the rest -->
+          <div class="controls loot-controls" role="group" aria-label="Søk og filter">
+            <span class="search">
+              <input id="grid-search" type="search" aria-keyshortcuts="/ Control+K Meta+K" placeholder="Søk etter navn, spec eller item" aria-label="Søk etter navn, spec eller item" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+              <span class="search__go">
+                <button class="search__btn" type="button" aria-label="Tøm søk" data-search-clear>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>
+                </button>
+                <span class="search__sep" aria-hidden="true"></span>
+                <button class="search__btn" type="button" aria-label="Søk" data-search-submit>
+                  <svg class="icon-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.222" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg>
+                </button>
+              </span>
+            </span>
+            <div class="chips" id="armor-chips" role="group" aria-label="Filtrer på armour"></div>
+          </div>
           <div class="loot-scroll" id="loot-scroll">
             <table class="loot-grid" id="loot-grid"></table>
           </div>

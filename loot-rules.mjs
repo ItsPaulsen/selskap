@@ -57,10 +57,14 @@ export function score(item, weights, slot) {
   return sum;
 }
 
-// How much better the target is than what's worn, as a share (0.12 = 12 %). Null for
-// trinkets and set pieces (weights can't value a proc or a set bonus) and whenever an item
-// or the weights are unknown. Rings and trinkets replace the weaker of the two worn; weapons
-// compare as a set, a two-hander against main and off hand together.
+// How much the target adds to the whole character, as a share (0.014 = 1.4 %): its score
+// minus what it replaces, over the score of everything they wear. Against the whole character
+// rather than the slot, so it reads like a sim's gain (a slot alone made +20 % of a ring look
+// huge) and compares across slots: a weapon counts for more than a ring. Rings and trinkets
+// replace the weaker of the two worn; weapons compare as a set, a two-hander against main and
+// off hand together. Null for trinkets and set pieces (weights can't value a proc or a set
+// bonus), and whenever the slot's items or the weights are unknown. A worn item WoWSims
+// doesn't know (a quest reward it skipped) is left out of the total.
 export function upgrade(loot, weights, worn, slot, targetId) {
   const target = loot.items[targetId];
   if (!target || !weights || target.type === TYPE_TRINKET || target.set) return null;
@@ -82,8 +86,9 @@ export function upgrade(loot, weights, worn, slot, targetId) {
     before = Math.min(...pair.map((s) => value(s)));
     after = value(slot, target);
   }
-  if (!(before > 0)) return null;
-  return (after - before) / before;
+  const total = Object.keys(worn).reduce((sum, s) => sum + value(Number(s)), 0);
+  if (!(total > 0)) return null;
+  return (after - before) / total;
 }
 
 // What a raider wears now, by slot index ({ 0: itemId, ... })

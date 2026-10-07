@@ -15,7 +15,7 @@
    1280px. The side padding is the roster's */
 body.loot-page { max-width: 1440px; }
 
-/* Back to the roster: the top-left corner, as the lock is the top-right one */
+/* Back to the roster: the top-left corner, as the lock is the top-right one, and styled as it */
 .back {
   position: absolute;
   top: 8px;
@@ -90,8 +90,7 @@ body.loot-page { max-width: 1440px; }
 /* This lockout: a pill per raider with what they got (hidden until someone has) */
 .loot-lockout[hidden] { display: none; }
 .lockout-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.lockout { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px 0 4px; border-radius: 999px; background: var(--field); }
-.lockout .spec-icon { width: 32px; height: 32px; border-radius: 999px; }
+.lockout { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 6px 0 14px; border-radius: 999px; background: var(--field); }
 .lockout__name { font-size: 14px; line-height: 18px; font-weight: 500; }
 .lockout__items { display: flex; gap: 4px; }
 .lockout__items .icon { width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 999px; background: var(--q-empty) center / 108% no-repeat; }
@@ -110,7 +109,7 @@ body.loot-page { max-width: 1440px; }
 /* Out to the card's edges, so it scrolls edge to edge; the card's 24px is in the first and
    last columns instead of padding here, so the pinned names cover the left edge too (a
    pinned cell stops at the scroll padding, and the cells would show through beside it) */
-.loot-scroll { --grid-inset: 24px; --name-col: 180px; overflow-x: auto; margin: 0 -24px; scrollbar-width: thin; }
+.loot-scroll { --grid-inset: 24px; --name-col: 140px; overflow-x: auto; margin: 0 -24px; scrollbar-width: thin; }
 /* Fixed layout: the names and numbers have their widths, and the 17 slots share the rest
    equally (sized by their headings, "Shoulder" got more room than "Neck"). At least 44px a
    slot; narrower than that the grid scrolls */
@@ -126,7 +125,6 @@ body.loot-page { max-width: 1440px; }
 /* Scrolled sideways: a line where the cells go under the names */
 .loot-scroll.is-scrolled .g-name { box-shadow: 1px 0 0 var(--line); }
 .g-who { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.g-who .spec-icon { flex: none; width: 24px; height: 24px; border-radius: 4px; }
 .g-who__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; }
 .g-slot { overflow: hidden; text-overflow: ellipsis; text-align: center; }
 .g-cell { padding: 2px; text-align: center; }
@@ -186,16 +184,19 @@ button.cell--none { cursor: pointer; }
 .fact { display: contents; }
 .fact dt { color: var(--muted); }
 .fact dd { display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; }
-.fact .spec-icon { flex: none; width: 20px; height: 20px; border-radius: 4px; }
 .is-quiet { color: var(--muted); }
+/* Upgrade % (want list, item dropped, the sheet): better green, worse red, as the officer tiles */
+.is-up { color: var(--good); }
+.is-down { color: var(--warn); }
 .cell-sub { display: flex; align-items: baseline; margin: 8px 0 0; padding: 12px 12px 4px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 16px; font-weight: 500; }
 .want-list { margin: 0; padding: 0; list-style: none; }
-.want { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 56px 56px; align-items: center; gap: 12px; min-height: 40px; padding: 8px 12px; font-size: 14px; line-height: 18px; }
-.want .spec-icon { width: 24px; height: 24px; border-radius: 4px; }
+.want { display: grid; grid-template-columns: minmax(0, 1fr) auto 56px 56px; align-items: center; gap: 12px; min-height: 40px; padding: 8px 12px; font-size: 14px; line-height: 18px; }
 .want__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
-.want__bis, .want__up { color: var(--bone); font-variant-numeric: tabular-nums; text-align: right; }
+.want__bis, .want__up { font-variant-numeric: tabular-nums; text-align: right; }
 .want__bis { color: var(--muted); }
-.want__up.is-quiet { color: var(--muted); }
+/* Upgrade % (want list, item dropped, the sheet): better green, worse red, as the officer tiles */
+.is-up { color: var(--good); }
+.is-down { color: var(--warn); }
 .want__state { color: var(--muted); font-size: 13px; text-align: right; }
 .want:not(.is-has) .want__state { color: var(--compete); }
 .want.is-has { opacity: 0.45; }
@@ -259,9 +260,7 @@ button.cell--none { cursor: pointer; }
 .drop-row--head > * { min-height: 32px; border-top: 0; color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 500; }
 .drop-row.is-has > * { opacity: 0.45; }
 .drop-row__who { gap: 8px; min-width: 0; }
-.drop-row__who .spec-icon { flex: none; width: 24px; height: 24px; border-radius: 4px; }
 .drop-row__who b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
-.role { flex: none; padding: 0 6px; border-radius: 999px; background: var(--field); color: var(--muted); font-size: 11px; line-height: 16px; font-weight: 500; }
 .bisbar { gap: 8px; }
 .bisbar__track { position: relative; flex: 1; height: 6px; overflow: hidden; border-radius: 999px; background: var(--field); }
 .bisbar__track i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--bar); }
@@ -274,14 +273,13 @@ button.cell--none { cursor: pointer; }
   .back { padding: 0; width: 32px; justify-content: center; }
   .loot-bar { margin-top: 24px; }
   .loot .card { padding: 16px; border-radius: 24px; }
-  .loot-scroll { --grid-inset: 16px; --name-col: 124px; margin: 0 -16px; }
-  .g-who .spec-icon { display: none; }
+  .loot-controls { margin: 0 -16px 16px; padding: 0 16px 16px; }
+  .loot-scroll { --grid-inset: 16px; --name-col: 104px; margin: 0 -16px; }
   /* Who, BiS count, upgrade and has/needs; the bar and loot count need the room */
   .drop-table { grid-template-columns: minmax(0, 1fr) auto auto auto; }
   .drop-row > :nth-child(4) { display: none; }
   .bisbar__track { display: none; }
   .bisbar__num { min-width: 0; }
-  .role { display: none; }
 }
 
 /* Officer actions: under a target's facts, and the award in an item's row */
@@ -353,3 +351,10 @@ button.cell--none { cursor: pointer; }
   .pill-button.is-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--bar), #fff 12%); }
 }
 .pill-button:disabled { opacity: 0.45; cursor: default; }
+
+/* The grid's search and armour chips: the roster's controls, its divider running to the
+   card's edges, 16 down to the table */
+.loot-controls { margin-bottom: 16px; }
+/* Item search: the matching targets stay lit, the rest of the grid dims (as the roster's strip) */
+.loot-grid .cell { transition: background 150ms var(--ease), opacity 150ms var(--ease); }
+.loot-grid.is-searching .cell:not(.is-hit) { opacity: 0.2; }

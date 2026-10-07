@@ -109,16 +109,21 @@ test('officer overrides: a target per phase, obtained marks and the gear set', (
   assert.equal(row.cells[10].status, 'obtained');
 });
 
-test('upgrade %: against what is worn, weakest ring, none for trinkets', () => {
+test('upgrade %: against the whole character, weakest ring, none for trinkets', () => {
   const w = loot.specs.mage.weights;
   assert.equal(score(loot.items[100], w, 0), 20);
-  assert.equal(upgrade(loot, w, { 0: 200 }, 0, 100), 1);
-  // A ring replaces the weaker one worn (5), not the slot's own
-  assert.equal(upgrade(loot, w, { 10: 211, 11: 210 }, 10, 110), 1);
+  // Head 10 → 20, out of everything worn: 10 (head) + 8 + 5 (rings) = 23
+  assert.equal(upgrade(loot, w, { 0: 200, 10: 211, 11: 210 }, 0, 100), 10 / 23);
+  // A ring replaces the weaker one worn (5), whichever slot it's in
+  assert.equal(upgrade(loot, w, { 10: 211, 11: 210 }, 10, 110), 5 / 13);
+  assert.equal(upgrade(loot, w, { 10: 211, 11: 210 }, 11, 110), 5 / 13);
   assert.equal(upgrade(loot, w, {}, 12, 112), null);
-  // Nothing worn there, or an item WoWSims doesn't know: no number
+  // An empty slot counts from nothing; with nothing worn at all, no number
+  assert.equal(upgrade(loot, w, { 10: 211 }, 0, 100), 20 / 8);
   assert.equal(upgrade(loot, w, {}, 0, 100), null);
+  // The slot's own item unknown: no number; another slot's unknown item is left out
   assert.equal(upgrade(loot, w, { 0: 999 }, 0, 100), null);
+  assert.equal(upgrade(loot, w, { 0: 200, 1: 999 }, 0, 100), 1);
   assert.equal(upgrade(loot, null, { 0: 200 }, 0, 100), null);
 });
 
@@ -131,10 +136,10 @@ test('upgrade %: weapons as a set', () => {
   };
   const l = { items };
   const w = { stats: { 3: 1 }, mainHandDps: 0, offHandDps: 0, rangedDps: 0 };
-  // A two-hander against main and off hand together
-  assert.equal(upgrade(l, w, { 14: 2, 15: 3 }, 14, 1), 0.5);
+  // A two-hander against main and off hand together (20 worn in all)
+  assert.equal(upgrade(l, w, { 14: 2, 15: 3 }, 14, 1), 10 / 20);
   // A main hand keeps the off hand
-  assert.equal(upgrade(l, w, { 14: 2, 15: 3 }, 14, 4), 0.25);
+  assert.equal(upgrade(l, w, { 14: 2, 15: 3 }, 14, 4), 5 / 20);
   // From a two-hander to a main hand alone
   assert.equal(upgrade(l, w, { 14: 1 }, 14, 4), (20 - 30) / 30);
   // An off hand next to a two-hander doesn't add up

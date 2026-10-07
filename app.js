@@ -4,6 +4,7 @@ import {
 } from './officer-rules.mjs';
 import { CLASSES, specIcon } from './classes.mjs';
 import { linkedMember } from './links.mjs';
+import { searchTerms as terms, itemWordsIn, itemHits as itemHitsIn } from './search.mjs';
 import {
   $, esc, ICON_URL, reduceMotion, SPINNER, MOTION, phoneLayout, tabler, menu, dragScroll, sheetInit, showSheet, infoPopover,
 } from './ui.mjs';
@@ -72,30 +73,16 @@ function matches(m) {
 // Norwegian alphabet order, so Æ, Ø and Å come after Z (ties in every sort)
 const byName = (a, b) => a.name.localeCompare(b.name, 'nb');
 
-const searchTerms = () => state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const searchTerms = () => terms(state.search);
 
-// Item search highlighting. Decided once per search: the words that match some
-// item on anyone are "item words" (so a name-only search like "fezeles" dims nothing).
-// While there are any, every row dims its strip and lights only its matching items;
-// a character who's listed because of their name but has none stays fully dimmed.
+// Item search highlighting (search.mjs): while some words are in an item's name, every row
+// dims its strip and lights only its matching items; a character who's listed because of
+// their name but has none stays fully dimmed
 let itemWords = [];
 const updateItemWords = () => {
-  itemWords = searchTerms().filter((t) => data.members.some((m) => m.gear?.some((g) => g.name.toLowerCase().includes(t))));
+  itemWords = itemWordsIn(searchTerms(), data.members.flatMap((m) => (m.gear || []).map((g) => g.name)));
 };
-
-// Matching items for one character, going by the item words found in their own gear
-// (so "rogue duskwraith" highlights by "duskwraith": no item has "rogue"): items with all
-// of them (e.g. "dragonstalker helm"), or, if no single item has them all, any of them.
-// None of their items match (found by name, say): nothing to light up, so nothing dims
-function itemHits(m) {
-  if (!itemWords.length) return null;
-  const names = (m.gear || []).map((g) => [g, g.name.toLowerCase()]);
-  const words = itemWords.filter((w) => names.some(([, n]) => n.includes(w)));
-  if (!words.length) return null;
-  const all = names.filter(([, n]) => words.every((w) => n.includes(w)));
-  const hits = all.length ? all : names.filter(([, n]) => words.some((w) => n.includes(w)));
-  return new Set(hits.map(([g]) => g));
-}
+const itemHits = (m) => itemHitsIn(itemWords, (m.gear || []).map((g) => [g, g.name]));
 
 function filtered() {
   let list = data.members.filter((m) => matches(m) && (!state.classId || String(m.classId) === state.classId));

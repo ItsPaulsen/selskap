@@ -912,15 +912,14 @@ button, input, select { font: inherit; color: inherit; }
   border: 0;
   border-radius: 999px;
   background: none;
-  color: #fff;
-  /* White at 24%, barely there until you go looking for it */
-  opacity: 0.24;
+  /* Muted, lit with a field surface on hover: as the Loot Council's back button opposite it */
+  color: var(--muted);
   cursor: pointer;
-  transition: opacity 150ms var(--ease);
+  transition: color 150ms var(--ease), background 150ms var(--ease);
 }
-.officer-btn:active, .officer-btn:focus-visible { opacity: 0.4; }
+.officer-btn:active { color: var(--bone); background: var(--field); }
 @media (hover: hover) and (pointer: fine) {
-  .officer-btn:hover { opacity: 0.4; }
+  .officer-btn:hover { color: var(--bone); background: var(--field); }
 }
 .officer-btn__icon { width: 16px; height: 16px; }
 .officer-btn__icon--logout, .is-unlocked .officer-btn__icon--lock { display: none; }
@@ -1005,15 +1004,15 @@ button, input, select { font: inherit; color: inherit; }
 /* Down to the roster card: 1.5x the tile gap, so the tiles read as their own group
    (the margins collapse, so both sides need it; 16 below 640, see there) */
 .stats:not([hidden]) ~ .card, .is-unlocked .stats[hidden] ~ .card { margin-top: 24px; }
-/* The Loot Council's entry: a full-width row under the tiles, in their card look. 16 under
-   them like the gap between tiles (the -8 takes the tiles' 24 down to that) */
+/* The Loot Council's entry: a full-width row above the tiles, in their card look; 32 down from
+   the heading like any first box, and 16 to the tiles, as they're apart */
 .loot-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  height: 56px;
-  margin: -8px 0 24px;
+  height: 48px;
+  margin: 32px 0 16px;
   padding: 0 16px 0 20px;
   border: 1px solid var(--line);
   border-radius: 24px;
@@ -1030,6 +1029,8 @@ button, input, select { font: inherit; color: inherit; }
 /* A remembered login with the full tiles last time (not the levelling two): there from the
    first paint, so the roster doesn't move down when app.js shows it */
 .is-unlocked:not(.is-two-tiles) .loot-link[hidden] { display: flex; }
+/* With it there, the tiles sit 16 under it, not 32 */
+.loot-link:not([hidden]) + .stats, .is-unlocked:not(.is-two-tiles) .loot-link[hidden] + .stats { margin-top: 16px; }
 .loot-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
   .loot-link:hover { background: var(--panel); }
@@ -1402,8 +1403,9 @@ button, input, select { font: inherit; color: inherit; }
   .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 8px; margin: 32px 0 16px; }
   .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .stats:not([hidden]) ~ .card, .is-unlocked .stats[hidden] ~ .card { margin-top: 16px; }
-  /* 8 under the tiles, as they're 8 apart here; 16 to the roster */
-  .loot-link { margin-bottom: 16px; border-radius: 16px; }
+  /* 8 above the tiles, as they're 8 apart here */
+  .loot-link { margin-bottom: 8px; border-radius: 16px; }
+  .loot-link:not([hidden]) + .stats, .is-unlocked:not(.is-two-tiles) .loot-link[hidden] + .stats { margin-top: 8px; }
   /* One step below the roster card's 24, as 24 is below its 32 on desktop */
   .stat { border-radius: 16px; }
   .controls { margin: 0 -16px; padding: 0 16px 16px; }

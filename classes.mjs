@@ -6,7 +6,8 @@ export const CLASSES = {
   3: { name: 'Hunter', color: '#AAD372' },
   4: { name: 'Rogue', color: '#FFF468' },
   5: { name: 'Priest', color: '#FFFFFF' },
-  7: { name: 'Shaman', color: '#0070DD' },
+  // Blizzard's #0070DD with 15% white: theirs is too dark to read on the site's near-black
+  7: { name: 'Shaman', color: '#2685E2' },
   8: { name: 'Mage', color: '#3FC7EB' },
   9: { name: 'Warlock', color: '#8788EE' },
   11: { name: 'Druid', color: '#FF7C0A' },
