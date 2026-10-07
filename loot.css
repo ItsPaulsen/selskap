@@ -142,6 +142,12 @@ body.loot-page { max-width: 1280px; }
 .loot-grid th { font-weight: 500; }
 .loot-grid thead th { padding: 0 2px 8px; color: var(--muted); font-size: 11px; line-height: 14px; white-space: nowrap; }
 .loot-grid tbody tr + tr > * { border-top: 1px solid var(--line); }
+/* The row under the mouse lights up, edge to edge in the card as the roster's rows (the pinned
+   name too), so it's easy to follow a raider across the 17 slots */
+.loot-grid tbody tr[data-char] > * { transition: background 150ms var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .loot-grid tbody tr[data-char]:hover > * { background: var(--panel); }
+}
 .g-name { position: sticky; left: 0; z-index: 1; width: 1%; padding: 0 12px 0 var(--grid-inset); background: var(--surface); text-align: left; transition: box-shadow 150ms var(--ease); }
 .loot-grid tr > :last-child { padding-right: var(--grid-inset); }
 .loot-grid thead .g-name { padding-left: var(--grid-inset); }
