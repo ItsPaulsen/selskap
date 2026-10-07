@@ -151,6 +151,11 @@ test('craft and loot', () => {
   assert.equal(isCraft({ sources: [{ kind: 'crafted' }, { kind: 'quest' }] }), true);
   assert.equal(isCraft({ sources: [{ kind: 'crafted' }, { kind: 'drop' }] }), false);
   assert.equal(isCraft({}), false);
+  // A quest reward is the raider's own, unless it's bought with a main raid's token
+  assert.equal(isCraft({ quality: 4, sources: [{ kind: 'quest' }] }), true);
+  assert.equal(isCraft({ quality: 4, sources: [{ kind: 'quest' }] }, true), false);
+  assert.equal(isLoot({ quality: 4, sources: [{ kind: 'quest' }] }), false);
+  assert.equal(isLoot({ quality: 4, sources: [{ kind: 'quest' }] }, true), true);
   assert.equal(isLoot({ quality: 4, sources: [{ kind: 'vendor', zone: 1 }] }), true);
   assert.equal(isLoot({ quality: 4, sources: [{ kind: 'vendor', npc: 'Quartermaster' }] }), false);
   assert.equal(isLoot({ quality: 3, sources: [{ kind: 'drop' }] }), false);

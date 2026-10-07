@@ -6,11 +6,12 @@
 // draws them. Data: data/roster.json, data/loot.json (WoWSims, scripts/wowsims.mjs) and
 // data/seen.enc.json (when each character first wore each item, scripts/officer.mjs).
 
-import { $, esc, ICON_URL, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll } from './ui.mjs';
+import { $, esc, ICON_URL, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll, lockScroll } from './ui.mjs';
 import { itemTooltip, tooltipBody, itemTips } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
-import { lootTable, wantedBy, targetItems, isLoot, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, isLoot, isCraft, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
+import { raidToken } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits } from './search.mjs';
 import { CLASSES } from './classes.mjs';
 
@@ -191,11 +192,10 @@ function renderLockout() {
   // Only once someone has got something this lockout (and the item history is there)
   $('#loot-lockout').hidden = !rows.length;
   if (!rows.length) return;
-  // A pill opens that raider's first new target (the cell's sheet)
-  const slotOf = (r, id) => r.cells.find((c) => c.item === id)?.slot ?? r.cells.find((c) => c.has && c.item)?.slot;
+  // A pill opens the raider's sheet: what they got this lockout
   $('#lockout-list').innerHTML = rows.map((r) => `
     <li data-char="${r.key}">
-      <button class="lockout" type="button" data-open="${slotOf(r, r.lockout[0])}">
+      <button class="lockout" type="button" data-raider="${r.key}">
         <span class="lockout__name"${nameStyle(r.member)}>${esc(r.member.name)}</span>
         <span class="lockout__items">${r.lockout.map((id) => `<span class="icon q-${quality(item(id))}" data-item="${id}"${iconStyle(item(id)?.icon)}></span>`).join('')}</span>
       </button>
@@ -269,7 +269,7 @@ function suggestions(query) {
     .sort((a, b) => b.need - a.need || item(a.item).name.localeCompare(item(b.item).name));
   if (!words.length || wanted.length >= SUGGESTIONS) return wanted.slice(0, SUGGESTIONS);
   const taken = new Set(wanted.map((t) => t.item));
-  const others = Object.keys(loot.items).map(Number).filter((id) => !taken.has(id) && isLoot(item(id)) && named(id))
+  const others = Object.keys(loot.items).map(Number).filter((id) => !taken.has(id) && isLoot(item(id), raidToken(loot.source.repo, id)) && named(id))
     .sort((a, b) => item(a).name.localeCompare(item(b).name)).map((id) => ({ item: id, need: 0, want: 0 }));
   return [...wanted, ...others].slice(0, SUGGESTIONS);
 }
@@ -428,10 +428,10 @@ function renderGrid() {
 }
 
 // ── The sheet: a target, or an item and who should get it ──────────────────
-// Clicking a cell opens it for that raider's target (its facts, marking it, changing it);
-// picking an item in the search opens it for the item alone. Both list everyone who wants the
-// item, sortable, with upgrade %, loot and the award button: where the decision is made
-let sheetAt = null; // { key, slot } for a cell, { item } for an item
+// Clicking a cell opens it for that raider's target (its facts, marking it as handed out,
+// changing it); picking an item in the search opens it for the item: everyone who needs it,
+// with the award button, where the decision is made
+let sheetAt = null; // { key, slot } for a cell, { item } for an item, { raider } for a lockout pill
 
 // Who goes first: fewest BiS pieces, then the biggest upgrade, then by name
 const byNeed = (a, b) => a.row.bis.have - b.row.bis.have
@@ -449,8 +449,10 @@ function wantState(row, cell, itemId) {
 // upgrades) doesn't move anyone; opening it again sorts again
 let wantOrder = null; // { item, keys }
 
-// Everyone who needs the item, the most in need first (byNeed)
+// Everyone who needs the item, the most in need first (byNeed). None for a crafted or quest
+// item: it's theirs to get, not ours to hand out
 function wantedSection(itemId) {
+  if (isCraft(item(itemId), raidToken(loot.source.repo, itemId))) return '';
   // Those who still need it; someone who has it is no candidate, unless it was just awarded
   // to them (they stay, with undo, so a misclick can be taken back)
   let list = wantedBy(table, loot, itemId).filter(({ cell }) => !cell.has || cell.marked?.award);
@@ -475,13 +477,12 @@ function wantedSection(itemId) {
     </div>`;
 }
 
-// What an officer can do with a target: mark it as theirs (in their bags, or another set),
-// or take an award or mark back. Nothing when the fetch has seen them wear it
+// What an officer can do with a raid-loot target they still need: mark it as handed out. Once
+// they have it, the sheet offers Fjern for an award or mark instead
 function cellActions(row, c) {
-  if (!canEdit(row)) return '';
-  if (c.marked) return `<button class="pill-button" type="button" data-unmark="${row.key}:${c.item}">${c.marked.award ? 'Angre tildeling' : 'Fjern markering'}</button>`;
-  if (c.has) return '';
-  return `<button class="pill-button" type="button" data-mark="${row.key}:${c.item}">Marker som har</button>`;
+  // Crafted and quest items aren't ours to hand out: nothing to mark
+  if (!canEdit(row) || c.has || c.craft) return '';
+  return `<button class="pill-button" type="button" data-mark="${row.key}:${c.item}">Marker som tildelt</button>`;
 }
 
 // ── Changing a target ──
@@ -541,12 +542,50 @@ const itemTitle = (id) => {
 };
 const fact = (label, value) => (value ? `<div class="fact"><dt>${label}</dt><dd>${value}</dd></div>` : '');
 
+// Fjern in the raider's sheet asks first (#confirm-remove, the logout dialog's look): it takes
+// back an item handed out, maybe days ago, not a misclick just made
+let removing = null; // [row key, item ID]
+function confirmRemove(e, key, itemId) {
+  const dialog = $('#confirm-remove');
+  removing = [key, itemId];
+  dialog.querySelector('[data-confirm-text]').textContent = `${item(itemId)?.name || 'Itemet'} tas fra ${rowById(key).member.name}.`;
+  lockScroll(dialog);
+  dialog.showModal();
+  // As the logout dialog: opened with a click, focus rests on the dialog (no ring on Avbryt);
+  // from the keyboard Avbryt keeps it, so Enter cancels
+  if (e.detail) dialog.focus();
+}
+
+// A raider's sheet (from a Denne IDen pill): what they got this lockout. An award or mark can be
+// taken back (Fjern); what the fetch saw them wear can't, there's nothing of ours to undo
+function renderRaiderSheet(row, title, body) {
+  title.innerHTML = `<span${nameStyle(row.member)}>${esc(row.member.name)}</span>`;
+  const list = row.lockout.map((id) => {
+    const it = item(id);
+    const button = row.marked?.[id] && canEdit(row)
+      ? `<button class="pill-button award-btn is-undo" type="button" data-remove="${row.key}:${id}" aria-label="Fjern ${esc(it?.name || '')}">Fjern</button>`
+      : '';
+    return `
+      <div class="got-row" role="row">
+        <span class="got-row__item" role="cell"><span class="icon q-${quality(it)}" data-item="${id}"${iconStyle(it?.icon)}></span><span class="got-row__name t-${quality(it)}">${esc(it?.name || `Item ${id}`)}</span></span>
+        <span role="cell">${button}</span>
+      </div>`;
+  }).join('');
+  body.innerHTML = `
+    <h3 class="cell-sub cell-sub--top">Tildelt denne IDen</h3>
+    ${list ? `<div class="got-table" role="table" aria-label="Tildelt denne IDen">${list}</div>` : '<p class="sheet-note">Ingenting tildelt denne IDen.</p>'}`;
+}
+
 // The sheet's content for what sheetAt points at
 function renderSheet() {
   const sheet = $('#cell-sheet');
   const title = sheet.querySelector('.sheet__title');
   const body = sheet.querySelector('.cell-detail');
   editing = null;
+  if (sheetAt.raider) {
+    renderRaiderSheet(rowById(sheetAt.raider), title, body);
+    return;
+  }
   if (sheetAt.item) {
     const it = item(sheetAt.item);
     title.innerHTML = itemTitle(sheetAt.item);
@@ -567,20 +606,33 @@ function renderSheet() {
   const it = item(c.item);
   title.innerHTML = itemTitle(c.item);
   const from = c.override ? 'Offiser' : `WoWSims · ${row.set.file.replace(/[_/.-]+/g, ' ')}`;
-  // An older phase: the facts only, to look at
-  const actions = cellActions(row, c);
-  body.innerHTML = `
+  // When it became theirs: first worn, or awarded or marked (none for what they had before)
+  const at = row.got[c.item] ?? (c.marked && Date.parse(c.marked.at));
+  const facts = `
     <dl class="facts">
       ${fact('Raider', `<span${nameStyle(row.member)}>${esc(row.member.name)}</span>`)}
       ${fact('Slot', SLOT_NAMES[c.slot])}
       ${fact('Status', `<span class="status status--${c.status}">${STATUS[c.status]}</span>`)}
+      ${c.has && at ? fact('Tildelt', esc(new Date(at).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }))) : ''}
       ${fact('Fra', esc(sourceText(it) || ''))}
       ${fact('Mål fra', esc(from))}
-      ${c.marked ? fact(c.marked.award ? 'Tildelt' : 'Markert', esc(new Date(c.marked.at).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }))) : ''}
-    </dl>
-    ${currentPhase() ? `${actions ? `<div class="cell-actions">${actions}</div>` : ''}
-    ${wantedSection(c.item)}
-    ${editorHtml(row, c)}` : ''}`;
+    </dl>`;
+  // They have it: the facts, nothing to decide (nobody else gets it from here, and the target is
+  // reached); an award or mark of ours can be taken back. A target an officer chose keeps its
+  // Endre mål even so: it's only what they should chase, and may be changed back. An older
+  // phase: the facts only
+  if (c.has || !currentPhase()) {
+    const remove = c.has && c.marked && canEdit(row)
+      ? `<div class="cell-actions"><button class="pill-button award-btn is-undo" type="button" data-remove="${row.key}:${c.item}">Fjern</button></div>` : '';
+    body.innerHTML = facts + remove + (c.override ? editorHtml(row, c) : '');
+    return;
+  }
+  const actions = cellActions(row, c);
+  // A cell is about that raider: Marker som tildelt hands it to them. Choosing between raiders
+  // (Tildel item) is the search's: pick the item that dropped, then who gets it
+  body.innerHTML = `${facts}
+    ${actions ? `<div class="cell-actions">${actions}</div>` : ''}
+    ${editorHtml(row, c)}`;
 }
 
 function openSheet(at) {
@@ -694,8 +746,8 @@ async function init() {
   lockInfo.innerHTML = tabler('info', 'info-btn__icon');
   infoPopover(lockInfo, $('#lockout-info'), lockoutInfo);
   $('#lockout-list').addEventListener('click', (e) => {
-    const open = e.target.closest('[data-open]');
-    if (open && open.dataset.open !== 'undefined') openCell(open.closest('[data-char]').dataset.char, Number(open.dataset.open));
+    const pill = e.target.closest('[data-raider]');
+    if (pill) openSheet({ raider: pill.dataset.raider });
   });
   $('#cell-sheet').addEventListener('input', (e) => {
     if (!editing || !e.target.matches('[data-edit-search]')) return;
@@ -705,15 +757,21 @@ async function init() {
   sheetInit($('#cell-sheet'), (e) => {
     const pickBtn = e.target.closest('[data-pick]');
     if (pickBtn && editing) pickTarget(Number(pickBtn.dataset.pick));
+    // Marker som tildelt: an award, as Tildel from the search
     const mark = e.target.closest('[data-mark]');
-    if (mark) {
-      const [key, itemId] = mark.dataset.mark.split(':');
-      save(editField.obtained(rowById(key).id, itemId), { at: new Date().toISOString() });
-    }
+    if (mark) award(...mark.dataset.mark.split(':'));
     const undo = e.target.closest('[data-unmark]');
     if (undo) unmark(...undo.dataset.unmark.split(':'));
+    const remove = e.target.closest('[data-remove]');
+    if (remove) confirmRemove(e, ...remove.dataset.remove.split(':'));
     const give = e.target.closest('[data-award]');
     if (give) award(...give.dataset.award.split(':'));
+  });
+  const confirm = $('#confirm-remove');
+  confirm.querySelector('[data-cancel]').addEventListener('click', () => confirm.close());
+  confirm.querySelector('form').addEventListener('submit', () => {
+    if (removing) unmark(...removing);
+    removing = null;
   });
   $('#cell-sheet').addEventListener('close', () => {
     sheetAt = null;

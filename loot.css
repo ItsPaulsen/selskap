@@ -363,3 +363,16 @@ button.cell--none { cursor: pointer; }
 .want-row:first-child > * { border-top: 0; }
 .want-row__who { overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 .want-row__state { color: var(--compete); font-size: 13px; }
+
+/* A raider's sheet (a Denne IDen pill): the heading starts the sheet, so no line above it (16
+   under the header, as the facts would be) */
+.cell-sub--top { margin-top: 0; padding-top: 4px; border-top: 0; }
+/* What they got: the item, and Fjern for an award or mark */
+.got-table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, max-content); padding: 0 12px 4px; }
+.got-row { display: contents; }
+.got-row > * { display: flex; align-items: center; justify-content: flex-end; min-height: 40px; padding-left: 16px; border-top: 1px solid var(--line); }
+.got-row:first-child > * { border-top: 0; }
+.got-row > :first-child { justify-content: flex-start; padding-left: 0; }
+.got-row__item { gap: 10px; min-width: 0; }
+.got-row__item .icon { flex: none; width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
+.got-row__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }

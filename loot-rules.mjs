@@ -12,7 +12,7 @@
 // Slots are WoWSims' order, the same as GEAR_SLOTS (HEAD … RANGED).
 
 import { GEAR_SLOTS, isRaider, atMaxLevel } from './officer-rules.mjs';
-import { pickSet, wowsimsSpec, itemGroup } from './loot-specs.mjs';
+import { pickSet, wowsimsSpec, itemGroup, raidToken } from './loot-specs.mjs';
 
 const DAY = 864e5;
 export const RING_SLOTS = [10, 11];
@@ -36,15 +36,17 @@ export function lastReset(region, now) {
 // Who the loot council tracks: the raid team at max level
 export const tracked = (members, config) => members.filter((m) => isRaider(m, config.gearMinLevel) && atMaxLevel(m, config));
 
-// Crafted, quest and reputation items: no one competes for them. An item WoWSims knows no
-// source for counts as loot, so it's never hidden from the competition.
-export function isCraft(item) {
+// Crafted, quest and reputation items: no one competes for them, they're the raider's own to
+// get. An item WoWSims knows no source for counts as loot, so it's never hidden from the
+// competition. token: a quest reward bought with a main raid's token (raidToken in
+// loot-specs.mjs), which is raid loot
+export function isCraft(item, token = false) {
   const kinds = (item?.sources || []).map((s) => s.kind);
-  return kinds.length > 0 && kinds.every((k) => k === 'crafted' || k === 'quest' || k === 'rep');
+  return !token && kinds.length > 0 && kinds.every((k) => k === 'crafted' || k === 'quest' || k === 'rep');
 }
-// Raid loot (the search's list offers it after the targets): epic or better, from a boss or a
-// raid's token vendor (a vendor out in the world has an NPC, not a zone)
-export const isLoot = (item) => Boolean(item) && item.quality >= 4 && (item.sources || []).some((s) => s.kind === 'drop' || (s.kind === 'vendor' && s.zone));
+// Raid loot (the search's list offers it after the targets): epic or better, from a boss, a
+// raid's token vendor (a vendor out in the world has an NPC, not a zone) or a main raid's token
+export const isLoot = (item, token = false) => Boolean(item) && item.quality >= 4 && (token || (item.sources || []).some((s) => s.kind === 'drop' || (s.kind === 'vendor' && s.zone)));
 
 // What one item is worth to a spec: its stats times the spec's weights, plus its weapon DPS
 // times the weight for the slot it's in. Null without weights or the item.
@@ -124,7 +126,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
         wowsims: set?.items[slot] || 0,
         has: Boolean(item) && owned.has(group(item)),
         wornNow: Boolean(item) && Object.values(worn).some((w) => group(w) === group(item)),
-        craft: Boolean(item) && isCraft(loot.items[item]),
+        craft: Boolean(item) && isCraft(loot.items[item], raidToken(repo, item)),
         // An officer's award or mark for it ({ at, award }), if any
         marked: (item && marked[item]) || null,
       };
@@ -147,7 +149,9 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     const lockout = dated.filter(([i, t]) => t >= reset && targets.has(group(i))).map(([i]) => i);
 
     // key: who the row is on the page (the slug until the roster has IDs)
-    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights: specData?.weights || null, cells, lockout };
+    // marked: their officer awards and marks, by item ID ({ at, award }); got: when each item
+    // became theirs (ms; none for what they had before we watched)
+    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights: specData?.weights || null, cells, lockout, marked, got: Object.fromEntries(dates) };
   });
 
   // Who still needs each item group (the rows themselves: an ID could be missing, from a

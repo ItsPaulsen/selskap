@@ -65,6 +65,14 @@ export const WOWSIMS_SPECS = { 'wowsims/sod': SOD };
 // a name for it ("Token (2)"). Empty until a game needs it: WoWSims names the finished piece,
 // not the token, and doesn't say which token buys what.
 export const ITEM_GROUPS = { 'wowsims/sod': [] };
+
+// Quest rewards bought with a token from one of the main raids (a boss's head, an eye): raid
+// loot the officers hand out, though WoWSims only calls them "quest" (and doesn't say which raid
+// a quest belongs to). Item IDs, per repo. Every other quest reward is the raider's own, as a
+// craft is. SoD's main raids (Scarlet Enclave, Naxxramas) have none among the BiS lists; Forever's
+// go here once its tokens are known
+export const RAID_TOKEN_QUESTS = { 'wowsims/sod': [] };
+export const raidToken = (repo, id) => (RAID_TOKEN_QUESTS[repo] || []).includes(Number(id));
 const groupIndex = new Map();
 // The group an item counts as: its group's name, or the item ID as a string
 export function itemGroup(repo, id) {
