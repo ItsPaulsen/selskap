@@ -99,11 +99,11 @@ test('the table: targets, what they have, competition and BiS counts', () => {
 test('officer overrides: a target per phase, obtained marks and the gear set', () => {
   const a = mage(1, 'Ana');
   const overrides = {
-    targets: { 1: { 1: { 0: { item: 200, note: 'Cheaper' } } }, 2: { 1: { 1: { item: 100 } } } },
+    targets: { 1: { 1: { 0: { item: 200 } } }, 2: { 1: { 1: { item: 100 } } } },
     obtained: { 1: { 110: { at: '2026-10-01T20:00:00.000Z' } } },
   };
   const [row] = lootTable({ loot, members: [a], seen: null, overrides, phase: 1, config, now: NOW }).rows;
-  assert.deepEqual(row.cells[0], { ...row.cells[0], item: 200, override: true, note: 'Cheaper', wowsims: 100, status: 'open' });
+  assert.deepEqual(row.cells[0], { ...row.cells[0], item: 200, override: true, wowsims: 100, status: 'open' });
   // The phase-2 override doesn't show in phase 1
   assert.equal(row.cells[1].item, 101);
   assert.equal(row.cells[10].status, 'obtained');
@@ -196,9 +196,8 @@ test('an award counts from when it was given, and a later sighting changes nothi
 test('edits: only the fields and values the page makes', () => {
   assert.equal(validEdit('obtained:12:345', { at: '2026-10-07T20:00:00Z', award: true }), true);
   assert.equal(validEdit('obtained:12:345', { at: 'yesterday' }), false);
-  assert.equal(validEdit('target:8:12:16', { item: 5, note: 'x' }), true);
+  assert.equal(validEdit('target:8:12:16', { item: 5 }), true);
   assert.equal(validEdit('target:8:12:17', { item: 5 }), false);
-  assert.equal(validEdit('target:8:12:3', { item: 5, note: 'x'.repeat(201) }), false);
   assert.equal(validEdit('set:12', { variant: 'frost' }), true);
   assert.equal(validEdit('__proto__', { variant: 'x' }), false);
   assert.deepEqual(parseEdits({ 'target:8:12:3': { item: 5 }, 'obtained:12:9': { at: 'x' }, 'set:12': { variant: 'frost' }, nope: {} }),
@@ -261,4 +260,23 @@ test('competition without character IDs (a roster from before they were kept)', 
   delete b.id;
   const { rows } = lootTable({ loot, members: [a, b], seen: null, phase: 1, config, now: NOW });
   assert.equal(rows[0].cells[0].status, 'competition');
+});
+
+test('search: a partly typed item name matches that item only, not its words spread out', async () => {
+  const { searchTerms, itemSearch, rowMatches, itemHits } = await import('../search.mjs');
+  const names = ['Cloak of Draconic Might', 'Cloak of the Gathering Storm', 'Choker of the Fire Lord', 'Dragonslayer\'s Signet'];
+  const s = itemSearch(searchTerms('cloak of dra'), names);
+  assert.deepEqual(s, { words: ['cloak', 'of', 'dra'], together: true });
+  // A shaman with the Storm cloak and Dragonslayer's: every word somewhere, but not on one item
+  assert.equal(rowMatches(searchTerms('cloak of dra'), s, 'Ekta Shaman Elemental', ['Cloak of the Gathering Storm', 'Dragonslayer\'s Signet']), false);
+  assert.equal(rowMatches(searchTerms('cloak of dra'), s, 'Fezwar Warrior Fury', ['Cloak of Draconic Might', 'Choker of the Fire Lord']), true);
+  // Only that cloak lights up, not everything with "of"
+  assert.deepEqual([...itemHits(s, [[1, 'Cloak of Draconic Might'], [2, 'Choker of the Fire Lord']])], [1]);
+  // A class and an item still work together; an item word alone lights its items
+  const t = itemSearch(searchTerms('warrior choker'), names);
+  assert.equal(t.together, false);
+  assert.equal(rowMatches(searchTerms('warrior choker'), t, 'Fezwar Warrior Fury', ['Choker of the Fire Lord']), true);
+  assert.deepEqual([...itemHits(t, [[1, 'Cloak of Draconic Might'], [2, 'Choker of the Fire Lord']])], [2]);
+  // A name-only search: no item words, nothing dims
+  assert.equal(itemHits(itemSearch(searchTerms('fezwar'), names), [[1, 'Cloak of Draconic Might']]), null);
 });

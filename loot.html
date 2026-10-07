@@ -40,78 +40,59 @@
     </section>
 
     <div class="loot" id="loot" hidden>
-      <!-- The two views, and the phase (for both) on the right -->
+      <!-- The phase, on the right -->
       <div class="loot-bar">
-        <div class="chips loot-views" role="group" aria-label="Visning">
-          <button class="chip" type="button" data-view="grid" aria-pressed="true">Oversikt</button>
-          <button class="chip" type="button" data-view="drop" aria-pressed="false">Item droppet</button>
-        </div>
         <div class="menu" id="phase-menu"></div>
       </div>
 
-      <section class="loot-view" data-view="grid">
-        <!-- Targets first worn since the weekly reset, to share in Discord -->
-        <section class="card loot-lockout" id="loot-lockout" aria-labelledby="lockout-title" hidden>
-          <header class="loot-card__head">
+      <!-- Targets first worn since the weekly reset, to share in Discord -->
+      <section class="card loot-lockout" id="loot-lockout" aria-labelledby="lockout-title" hidden>
+        <header class="loot-card__head">
+          <div class="loot-card__titled">
             <h2 class="loot-card__title" id="lockout-title">Denne IDen</h2>
-            <p class="loot-card__note" id="lockout-note"></p>
-          </header>
-          <ul class="lockout-list" id="lockout-list"></ul>
-        </section>
-
-        <section class="card loot-grid-card" aria-labelledby="grid-title">
-          <header class="loot-card__head">
-            <!-- The title with an info button: where the gear and BiS come from, and how fresh -->
-            <div class="loot-card__titled">
-              <h2 class="loot-card__title" id="grid-title">Best in Slot</h2>
-              <button class="info-btn" type="button" aria-label="Om dataene" popovertarget="sync-info" data-sync-info></button>
-              <div class="popover popover--panel sync-info" id="sync-info" popover></div>
-            </div>
-            <ul class="loot-legend" aria-label="Fargene">
-              <li><i class="dot dot--obtained"></i>Har</li>
-              <li><i class="dot dot--competition"></i>Konkurranse</li>
-              <li><i class="dot dot--craft"></i>Craft/Quest</li>
-              <li><i class="dot dot--override"></i>Endret</li>
-            </ul>
-          </header>
-          <!-- Search and armour filter, as the roster's: names, classes and specs filter the rows,
-               item names light up those targets and dim the rest -->
-          <div class="controls loot-controls" role="group" aria-label="Søk og filter">
-            <span class="search">
-              <input id="grid-search" type="search" aria-keyshortcuts="/ Control+K Meta+K" placeholder="Søk etter navn, spec eller item" aria-label="Søk etter navn, spec eller item" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-              <span class="search__go">
-                <button class="search__btn" type="button" aria-label="Tøm søk" data-search-clear>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>
-                </button>
-                <span class="search__sep" aria-hidden="true"></span>
-                <button class="search__btn" type="button" aria-label="Søk" data-search-submit>
-                  <svg class="icon-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.222" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg>
-                </button>
-              </span>
-            </span>
-            <div class="chips" id="armor-chips" role="group" aria-label="Filtrer på armour"></div>
+            <button class="info-btn" type="button" aria-label="Om listen" popovertarget="lockout-info" data-lockout-info></button>
+            <div class="popover popover--panel" id="lockout-info" popover></div>
           </div>
-          <div class="loot-scroll" id="loot-scroll">
-            <table class="loot-grid" id="loot-grid"></table>
-          </div>
-        </section>
+        </header>
+        <ul class="lockout-list" id="lockout-list"></ul>
       </section>
 
-      <section class="loot-view" data-view="drop" hidden>
-        <section class="card loot-drop">
-          <div class="drop-search">
-            <span class="search">
-              <input id="drop-search" type="search" placeholder="Hvilket item droppet?" aria-label="Hvilket item droppet?" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="drop-suggest" aria-autocomplete="list">
-              <span class="search__go">
-                <button class="search__btn" type="button" aria-label="Tøm søk" data-search-clear>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>
-                </button>
-              </span>
-            </span>
-            <div class="popover drop-suggest" id="drop-suggest" popover="manual" role="listbox" aria-label="Items"></div>
+      <section class="card loot-grid-card" aria-labelledby="grid-title">
+        <header class="loot-card__head">
+          <!-- The title with an info button: where the gear and BiS come from, and how fresh -->
+          <div class="loot-card__titled">
+            <h2 class="loot-card__title" id="grid-title">Best in Slot</h2>
+            <button class="info-btn" type="button" aria-label="Om dataene" popovertarget="sync-info" data-sync-info></button>
+            <div class="popover popover--panel sync-info" id="sync-info" popover></div>
           </div>
-          <div class="drop-result" id="drop-result"></div>
-        </section>
+          <ul class="loot-legend" aria-label="Fargene">
+            <li><i class="dot dot--obtained"></i>Har</li>
+            <li><i class="dot dot--competition"></i>Konkurranse</li>
+            <li><i class="dot dot--craft"></i>Craft/Quest</li>
+            <li><i class="dot dot--override"></i>Endret</li>
+          </ul>
+        </header>
+        <!-- Item search: the targets light up as you type and a list of items drops down; picking
+             one opens who should get it. The armour chips filter the rows -->
+        <div class="controls loot-controls" role="group" aria-label="Søk og filter">
+          <span class="search">
+            <input id="grid-search" type="search" aria-keyshortcuts="/ Control+K Meta+K" placeholder="Søk etter item" aria-label="Søk etter item" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="grid-suggest" aria-autocomplete="list">
+            <span class="search__go">
+              <button class="search__btn" type="button" aria-label="Tøm søk" data-search-clear>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>
+              </button>
+              <span class="search__sep" aria-hidden="true"></span>
+              <button class="search__btn" type="button" aria-label="Søk" data-search-submit>
+                <svg class="icon-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.222" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg>
+              </button>
+            </span>
+          </span>
+          <div class="popover item-suggest" id="grid-suggest" popover="manual" role="listbox" aria-label="Items"></div>
+          <div class="chips" id="armor-chips" role="group" aria-label="Filtrer på armour"></div>
+        </div>
+        <div class="loot-scroll" id="loot-scroll">
+          <table class="loot-grid" id="loot-grid"></table>
+        </div>
       </section>
     </div>
   </main>
@@ -150,8 +131,8 @@
     </form>
   </dialog>
 
-  <!-- A target: the item, whose it is, and everyone else who wants it (design system Sheet) -->
-  <dialog class="sheet" id="cell-sheet" aria-labelledby="cell-sheet-title">
+  <!-- A target or an item: its facts, and who should get it (design system Sheet) -->
+  <dialog class="sheet sheet--wide" id="cell-sheet" aria-labelledby="cell-sheet-title">
     <div class="sheet__inner">
       <header class="sheet__header">
         <h2 class="sheet__title item-sheet__title" id="cell-sheet-title"></h2>

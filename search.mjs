@@ -4,20 +4,40 @@
 // The words of a search, lowercase
 export const searchTerms = (query) => query.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-// Decided once per search: the words that are in some item's name anywhere ("item words"), so
-// a name-only search ("fezeles") dims nothing. names: every item name in view
-export const itemWordsIn = (terms, names) => terms.filter((t) => names.some((n) => n.toLowerCase().includes(t)));
+// Decided once per search, from every item name in view: the words that are in some item's
+// name ("item words"; a name-only search like "fezeles" has none, and dims nothing), and
+// whether one item has them all. Then they're that item's name, typed in part ("cloak of
+// dra"), and only an item with every one of them counts, so a common word ("of") can't light
+// up half the gear, nor can the words be found on different items.
+export function itemSearch(terms, names) {
+  const lower = names.map((n) => n.toLowerCase());
+  const words = terms.filter((t) => lower.some((n) => n.includes(t)));
+  const together = words.length > 1 && lower.some((n) => words.every((w) => n.includes(w)));
+  return { words, together };
+}
 
-// One row's items to light up, going by the item words found in its own items (so "rogue
-// duskwraith" lights by "duskwraith": no item has "rogue"): items with all of them ("dragonstalker
-// helm"), or, if no single item has them all, any of them. Null when none of its items match
-// (listed by name, say): nothing to light up, so nothing dims. items: [item, name] pairs
-export function itemHits(itemWords, items) {
-  if (!itemWords.length) return null;
+// Whether a row matches: every word in its text (name, class, spec) or its items' names, and
+// while the item words are one item's name, an item of its own with all of them
+export function rowMatches(terms, search, text, itemNames) {
+  const names = itemNames.map((n) => n.toLowerCase());
+  const haystack = [text.toLowerCase(), ...names].join(' ');
+  if (!terms.every((t) => haystack.includes(t))) return false;
+  return !search.together || names.some((n) => search.words.every((w) => n.includes(w)));
+}
+
+// One row's items to light up. While the item words are one item's name: the items with all
+// of them. Otherwise by the item words found in its own items (so "rogue duskwraith" lights by
+// "duskwraith": no item has "rogue"): items with all of those, or, if none has them all, any of
+// them. Null when none of its items match (listed by name, say): nothing to light up, so
+// nothing dims. items: [item, name] pairs
+export function itemHits(search, items) {
+  if (!search.words.length) return null;
   const named = items.map(([item, name]) => [item, name.toLowerCase()]);
-  const words = itemWords.filter((w) => named.some(([, n]) => n.includes(w)));
+  const withAll = (words) => named.filter(([, n]) => words.every((w) => n.includes(w)));
+  if (search.together) return new Set(withAll(search.words).map(([item]) => item));
+  const words = search.words.filter((w) => named.some(([, n]) => n.includes(w)));
   if (!words.length) return null;
-  const all = named.filter(([, n]) => words.every((w) => n.includes(w)));
+  const all = withAll(words);
   const hits = all.length ? all : named.filter(([, n]) => words.some((w) => n.includes(w)));
   return new Set(hits.map(([item]) => item));
 }

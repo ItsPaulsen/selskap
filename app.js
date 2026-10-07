@@ -4,7 +4,7 @@ import {
 } from './officer-rules.mjs';
 import { CLASSES, specIcon } from './classes.mjs';
 import { linkedMember } from './links.mjs';
-import { searchTerms as terms, itemWordsIn, itemHits as itemHitsIn } from './search.mjs';
+import { searchTerms as terms, itemSearch, rowMatches, itemHits as itemHitsIn } from './search.mjs';
 import {
   $, esc, ICON_URL, reduceMotion, SPINNER, MOTION, phoneLayout, tabler, menu, dragScroll, sheetInit, showSheet, infoPopover,
 } from './ui.mjs';
@@ -58,11 +58,9 @@ function matches(m) {
   if (!inView(m)) return false;
   // Every word must match the name, class, spec or an equipped item, so
   // "elemental sham" and "rogue dragonstalker" both work
-  const terms = searchTerms();
-  if (terms.length) {
-    const haystack = (m._haystack ??= [m.name, CLASSES[m.classId]?.name, m.spec?.name, ...(m.gear || []).map((g) => g.name)].join(' ').toLowerCase());
-    if (!terms.every((t) => haystack.includes(t))) return false;
-  }
+  // (search.mjs: while the item words are one item's name, the row needs that item)
+  const words = searchTerms();
+  if (words.length && !rowMatches(words, itemSearchNow(), `${m.name} ${CLASSES[m.classId]?.name || ''} ${m.spec?.name || ''}`, (m.gear || []).map((g) => g.name))) return false;
   // When sorting by missing enchants, only show the ones that have something to fix; by
   // parse, only the ones who have parses
   if (state.sort === 'enchants' && !m._stats?.missing) return false;
@@ -78,11 +76,17 @@ const searchTerms = () => terms(state.search);
 // Item search highlighting (search.mjs): while some words are in an item's name, every row
 // dims its strip and lights only its matching items; a character who's listed because of
 // their name but has none stays fully dimmed
-let itemWords = [];
-const updateItemWords = () => {
-  itemWords = itemWordsIn(searchTerms(), data.members.flatMap((m) => (m.gear || []).map((g) => g.name)));
+let currentItemSearch = { words: [], together: false };
+let itemSearchFor = null;
+// The item side of the current search, worked out once per search text
+const itemSearchNow = () => {
+  if (itemSearchFor !== state.search) {
+    itemSearchFor = state.search;
+    currentItemSearch = itemSearch(searchTerms(), data.members.flatMap((m) => (m.gear || []).map((g) => g.name)));
+  }
+  return currentItemSearch;
 };
-const itemHits = (m) => itemHitsIn(itemWords, (m.gear || []).map((g) => [g, g.name]));
+const itemHits = (m) => itemHitsIn(itemSearchNow(), (m.gear || []).map((g) => [g, g.name]));
 
 function filtered() {
   let list = data.members.filter((m) => matches(m) && (!state.classId || String(m.classId) === state.classId));
@@ -410,7 +414,6 @@ function renderRow(m, { places, words }) {
 }
 
 function render() {
-  updateItemWords();
   const list = filtered();
   // An open character stays open while it's in the results; filtered out, it closes for
   // good (rather than coming back open when the search or class filter is cleared)

@@ -56,9 +56,9 @@
   /* Warcraft Logs' parse colours above epic (below it they're the quality colours) */
   --p-pink: #e268a8;
   --p-gold: #e5cc80;
-  /* The site's one accent: the charts (parse bars, officer tile lines), the focus ring and
-     the text caret all follow it */
-  --bar: #9079b4;
+  /* The site's one accent, the brand yellow: the charts (parse bars, officer tile lines), the
+     focus ring, the text caret and the main buttons all follow it */
+  --bar: #f8b700;
   --focus: var(--bar);
   /* A quarter lighter (as a hovered bar), so the caret's thin line still reads */
   --caret: color-mix(in srgb, var(--bar), #fff 25%);

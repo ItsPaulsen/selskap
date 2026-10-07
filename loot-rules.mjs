@@ -6,7 +6,7 @@
 //   loot       data/loot.json (scripts/wowsims.mjs): BiS lists, weights, items
 //   members    the public roster (data/roster.json)
 //   seen       the officer data's seen items ({ chars: { id: { itemId: ISO time | 0 } } })
-//   overrides  officer edits (parseEdits): { targets: { phase: { charId: { slot: { item, note } } } },
+//   overrides  officer edits (parseEdits): { targets: { phase: { charId: { slot: { item } } } },
 //              obtained: { charId: { itemId: { at, award } } }, sets: { charId: variant }
 //
 // Slots are WoWSims' order, the same as GEAR_SLOTS (HEAD … RANGED).
@@ -122,7 +122,6 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
         slot,
         item,
         override: Boolean(override),
-        note: override?.note || '',
         wowsims: set?.items[slot] || 0,
         has: Boolean(item) && owned.has(group(item)),
         wornNow: Boolean(item) && Object.values(worn).some((w) => group(w) === group(item)),
@@ -244,7 +243,7 @@ export function slotCandidates(loot, row, slot, query = '') {
 
 // ── Officer edits ──────────────────────────────────────────────────────────
 // Kept as one field per edit (api/_loot-store.mjs), named for what it changes:
-//   target:<phase>:<charId>:<slot>  { item, note }   a target instead of WoWSims'
+//   target:<phase>:<charId>:<slot>  { item }         a target instead of WoWSims'
 //   obtained:<charId>:<itemId>      { at, award }    awarded (award: true) or marked as theirs
 //   set:<charId>                    { variant }      which of WoWSims' gear sets they follow
 export const editField = {
@@ -253,7 +252,6 @@ export const editField = {
   set: (charId) => `set:${charId}`,
 };
 const FIELD = /^(?:target:(\d{1,2}):(\d{1,12}):(\d{1,2})|obtained:(\d{1,12}):(\d{1,9})|set:(\d{1,12}))$/;
-const NOTE_MAX = 200;
 const isDate = (v) => typeof v === 'string' && !Number.isNaN(Date.parse(v));
 const isId = (v) => Number.isInteger(v) && v > 0;
 
@@ -261,7 +259,7 @@ const isId = (v) => Number.isInteger(v) && v > 0;
 export function validEdit(field, value) {
   const m = FIELD.exec(field);
   if (!m || !value || typeof value !== 'object') return false;
-  if (m[1] != null) return Number(m[3]) < 17 && isId(value.item) && (value.note == null || (typeof value.note === 'string' && value.note.length <= NOTE_MAX));
+  if (m[1] != null) return Number(m[3]) < 17 && isId(value.item);
   if (m[4] != null) return isDate(value.at) && (value.award == null || value.award === true);
   return typeof value.variant === 'string' && value.variant.length <= 40;
 }

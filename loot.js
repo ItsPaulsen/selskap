@@ -6,12 +6,12 @@
 // draws them. Data: data/roster.json, data/loot.json (WoWSims, scripts/wowsims.mjs) and
 // data/seen.enc.json (when each character first wore each item, scripts/officer.mjs).
 
-import { $, esc, ICON_URL, SPINNER, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll, phoneLayout } from './ui.mjs';
+import { $, esc, ICON_URL, SPINNER, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll } from './ui.mjs';
 import { itemTooltip, tooltipBody, itemTips } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
-import { lootTable, wantedBy, targetItems, LOOT_DAYS, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, isLoot, LOOT_DAYS, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
-import { searchTerms, itemWordsIn, itemHits } from './search.mjs';
+import { searchTerms, itemSearch, rowMatches, itemHits } from './search.mjs';
 import { CLASSES } from './classes.mjs';
 
 // WoWSims' item qualities by number, as the roster's names (the q-/t- colour classes)
@@ -22,7 +22,7 @@ const SLOT_NAMES = ['Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands
 const STATUS = { obtained: 'Har', competition: 'Konkurranse', open: 'Ingen konkurranse', craft: 'Craft/Quest', none: 'Ingen mål' };
 const PHASE_KEY = 'loot-phase';
 
-const state = { view: 'grid', phase: null, drop: null, sort: 'bis', search: '', armor: '' };
+const state = { phase: null, sort: 'bis', search: '', armor: '' };
 // The armour each class wears at max level: the grid's groups and filter (what raiders compete
 // over), heaviest first
 const ARMOR = { 1: 'Plate', 2: 'Plate', 3: 'Mail', 7: 'Mail', 4: 'Leather', 11: 'Leather', 5: 'Cloth', 8: 'Cloth', 9: 'Cloth' };
@@ -115,7 +115,6 @@ async function save(field, value) {
     else edits[field] = v;
     rebuild();
     render();
-    if ($('#cell-sheet').open && openCellAt) openCell(...openCellAt);
   };
   apply(value);
   try {
@@ -183,13 +182,22 @@ function renderLockout() {
   // Only once someone has got something this lockout (and the item history is there)
   $('#loot-lockout').hidden = !rows.length;
   if (!rows.length) return;
-  const at = new Date(table.reset).toLocaleString('nb-NO', { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  $('#lockout-note').textContent = `Nye BiS-items siden reset ${at}`;
+  // A pill opens that raider's first new target (the cell's sheet)
+  const slotOf = (r, id) => r.cells.find((c) => c.item === id)?.slot ?? r.cells.find((c) => c.has && c.item)?.slot;
   $('#lockout-list').innerHTML = rows.map((r) => `
-    <li class="lockout" data-char="${r.key}">
-      <span class="lockout__name"${nameStyle(r.member)}>${esc(r.member.name)}</span>
-      <span class="lockout__items">${r.lockout.map((id) => `<span class="icon q-${quality(item(id))}" data-item="${id}"${iconStyle(item(id)?.icon)}></span>`).join('')}</span>
+    <li data-char="${r.key}">
+      <button class="lockout" type="button" data-open="${slotOf(r, r.lockout[0])}">
+        <span class="lockout__name"${nameStyle(r.member)}>${esc(r.member.name)}</span>
+        <span class="lockout__items">${r.lockout.map((id) => `<span class="icon q-${quality(item(id))}" data-item="${id}"${iconStyle(item(id)?.icon)}></span>`).join('')}</span>
+      </button>
     </li>`).join('');
+}
+
+// The lockout's info: since when it counts
+function lockoutInfo(pop) {
+  const at = new Date(table.reset).toLocaleDateString('nb-NO', { weekday: 'long', day: 'numeric', month: 'short' });
+  // The date ends in a full stop already ("7. okt.")
+  pop.textContent = `Nye BiS-items siden reset ${at}`;
 }
 
 // ── Grid ───────────────────────────────────────────────────────────────────
@@ -205,11 +213,19 @@ function renderCell(row, c, hit = false) {
   return `<td class="g-cell"><button class="cell cell--${c.status}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ${STATUS[c.status].toLowerCase()}`)}"><span class="icon q-${quality(it)}"${iconStyle(it?.icon)}></span></button></td>`;
 }
 
-// ── Search and armour filter (the roster's rules, search.mjs) ──
-// Every word must be in the raider's name, class, spec or a target's name
-const haystack = (r) => (r._haystack ??= [r.member.name, CLASSES[r.member.classId]?.name, r.member.spec?.name,
-  ...r.cells.map((c) => item(c.item)?.name)].filter(Boolean).join(' ').toLowerCase());
-const searchMatch = (r) => searchTerms(state.search).every((t) => haystack(r).includes(t));
+// ── Item search and armour filter ──────────────────────────────────────────
+// The search is for items (search.mjs's item rules): as you type, the matching targets light
+// up and the rest dims, and a list of items drops down, the most needed first. Picking one
+// opens its sheet: who should get it. Raiders without it as a target leave the grid meanwhile
+const targetNames = (r) => r.cells.map((c) => item(c.item)?.name).filter(Boolean);
+let itemSearchCache = null;
+const itemSearchNow = () => {
+  if (itemSearchCache?.query !== state.search || itemSearchCache.table !== table) {
+    itemSearchCache = { query: state.search, table, search: itemSearch(searchTerms(state.search), table.rows.flatMap(targetNames)) };
+  }
+  return itemSearchCache.search;
+};
+const searchMatch = (r) => rowMatches(searchTerms(state.search), itemSearchNow(), '', targetNames(r));
 const shownRows = () => table.rows.filter((r) => searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)).sort(byClass);
 
 // The chips: all, then each armour type the search leaves someone in (a type with none drops
@@ -233,21 +249,97 @@ function setSearch(value) {
   renderGrid();
 }
 
+// The items the list offers for the search (every word in the name): what someone has as a
+// target first, the most needed first, then raid loot nobody wants (a drop can be anything)
+const SUGGESTIONS = 8;
+function suggestions(query) {
+  const words = searchTerms(query);
+  const named = (id) => item(id) && words.every((w) => item(id).name.toLowerCase().includes(w));
+  const wanted = targetItems(table).filter((t) => named(t.item))
+    .sort((a, b) => b.need - a.need || item(a.item).name.localeCompare(item(b.item).name));
+  if (!words.length || wanted.length >= SUGGESTIONS) return wanted.slice(0, SUGGESTIONS);
+  const taken = new Set(wanted.map((t) => t.item));
+  const others = Object.keys(loot.items).map(Number).filter((id) => !taken.has(id) && isLoot(item(id)) && named(id))
+    .sort((a, b) => item(a).name.localeCompare(item(b).name)).map((id) => ({ item: id, need: 0, want: 0 }));
+  return [...wanted, ...others].slice(0, SUGGESTIONS);
+}
+
+function renderSuggest() {
+  const input = $('#grid-search');
+  const list = $('#grid-suggest');
+  const hits = document.activeElement === input ? suggestions(input.value) : [];
+  input.setAttribute('aria-expanded', String(hits.length > 0));
+  if (!hits.length) {
+    if (list.matches(':popover-open')) list.hidePopover();
+    return;
+  }
+  const count = (t) => (t.need ? `${t.need} trenger` : t.want ? 'alle har' : 'ingen mål');
+  list.innerHTML = hits.map((t, i) => {
+    const it = item(t.item);
+    return `<button class="suggest${i === 0 ? ' is-active' : ''}" type="button" role="option" tabindex="-1" data-suggest="${t.item}">
+      <span class="icon q-${quality(it)}"${iconStyle(it.icon)}></span>
+      <span class="suggest__name t-${quality(it)}">${esc(it.name)}</span>
+      <span class="suggest__count">${count(t)}</span>
+    </button>`;
+  }).join('');
+  if (!list.matches(':popover-open')) list.showPopover();
+  const r = input.getBoundingClientRect();
+  list.style.left = `${Math.round(r.left)}px`;
+  list.style.top = `${Math.round(r.bottom + 4)}px`;
+  list.style.width = `${Math.round(r.width)}px`;
+}
+
+// An item picked from the list: its name in the field (so it's what lights up) and its sheet
+function pick(id) {
+  const input = $('#grid-search');
+  input.value = item(id)?.name || '';
+  setSearch(input.value);
+  input.blur();
+  renderSuggest();
+  openItem(id);
+}
+
 function gridSearchInit() {
   const input = $('#grid-search');
-  const full = input.getAttribute('aria-label');
-  const setPlaceholder = () => { input.placeholder = phoneLayout.matches ? 'Søk' : full; };
-  phoneLayout.addEventListener('change', setPlaceholder);
-  setPlaceholder();
-  input.addEventListener('input', () => setSearch(input.value));
-  // It filters as you type: Søk (and Enter) only closes a phone's keyboard
+  const list = $('#grid-suggest');
+  const move = (dir) => {
+    const all = [...list.querySelectorAll('.suggest')];
+    const i = all.findIndex((o) => o.classList.contains('is-active'));
+    all.forEach((o) => o.classList.remove('is-active'));
+    all[(i + dir + all.length) % all.length]?.classList.add('is-active');
+  };
+  input.addEventListener('input', () => {
+    setSearch(input.value);
+    renderSuggest();
+  });
+  input.addEventListener('focus', renderSuggest);
+  input.addEventListener('blur', () => setTimeout(renderSuggest));
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      move(e.key === 'ArrowDown' ? 1 : -1);
+    }
+    if (e.key === 'Enter') {
+      const active = list.querySelector('.suggest.is-active');
+      if (active) pick(Number(active.dataset.suggest));
+      else input.blur();
+    }
+    if (e.key === 'Escape') input.blur();
+  });
+  // pointerdown, before the field's blur closes the list
+  list.addEventListener('pointerdown', (e) => {
+    const option = e.target.closest('[data-suggest]');
+    if (!option) return;
+    e.preventDefault();
+    pick(Number(option.dataset.suggest));
+  });
+  addEventListener('resize', () => list.matches(':popover-open') && renderSuggest());
   const controls = input.closest('.controls');
-  controls.querySelector('[data-search-submit]').addEventListener('click', () => input.blur());
-  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') input.blur(); });
+  controls.querySelector('[data-search-submit]').addEventListener('click', () => input.focus());
   controls.querySelector('[data-search-clear]').addEventListener('click', () => { input.value = ''; setSearch(''); input.focus(); });
   // Into the search from anywhere, as on the roster: Cmd/Ctrl+K, or / when not typing
   addEventListener('keydown', (e) => {
-    if (state.view !== 'grid' || !unlocked || document.querySelector('dialog[open]')) return;
+    if (!unlocked || document.querySelector('dialog[open]')) return;
     const typing = e.target.closest?.('input, textarea, select, [contenteditable]');
     const k = (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k';
     const slash = e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !typing;
@@ -285,9 +377,9 @@ function renderGrid() {
   }
   const rows = shownRows();
   // Words in some target's name light those up in every row, and dim the rest
-  const words = itemWordsIn(searchTerms(state.search), table.rows.flatMap((r) => r.cells.map((c) => item(c.item)?.name).filter(Boolean)));
-  const hitsOf = (r) => itemHits(words, r.cells.filter((c) => item(c.item)).map((c) => [c, item(c.item).name]));
-  grid.classList.toggle('is-searching', words.length > 0);
+  const search = itemSearchNow();
+  const hitsOf = (r) => itemHits(search, r.cells.filter((c) => item(c.item)).map((c) => [c, item(c.item).name]));
+  grid.classList.toggle('is-searching', search.words.length > 0);
   grid.innerHTML = `
     <colgroup><col class="col-name"><col class="col-slot" span="${SLOT_SHORT.length}"><col class="col-bis"></colgroup>
     <thead><tr>
@@ -295,23 +387,54 @@ function renderGrid() {
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
       <th class="g-num" scope="col">BiS</th>
     </tr></thead>
-    ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">Ingen treff.</td></tr></tbody>`}
+    ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">Ingen har et item som heter det som mål.</td></tr></tbody>`}
     <tbody>${rows.map((r) => gridRow(r, hitsOf(r))).join('')}</tbody>`;
 }
 
-// ── A target's sheet ───────────────────────────────────────────────────────
-function wantRows(itemId) {
-  return wantedBy(table, loot, itemId).map(({ row, cell }) => `
-    <li class="want${cell.has ? ' is-has' : ''}">
-      <span class="want__name"${nameStyle(row.member)}>${esc(row.member.name)}</span>
-      <span class="want__bis">${row.bis.have}/${row.bis.of}</span>
-      <span class="want__up${upClass(cell.upgrade)}">${cell.has ? '' : percent(cell.upgrade)}</span>
-      <span class="want__state">${cell.has ? 'Har' : 'Trenger'}</span>
-    </li>`).join('');
+// ── The sheet: a target, or an item and who should get it ──────────────────
+// Clicking a cell opens it for that raider's target (its facts, marking it, changing it);
+// picking an item in the search opens it for the item alone. Both list everyone who wants the
+// item, sortable, with upgrade %, loot and the award button: where the decision is made
+let sheetAt = null; // { key, slot } for a cell, { item } for an item
+
+const SORTS = [
+  { value: 'bis', label: 'Færrest BiS', by: (a, b) => a.row.bis.have - b.row.bis.have },
+  { value: 'upgrade', label: 'Størst oppgradering', by: (a, b) => (b.cell.upgrade ?? -Infinity) - (a.cell.upgrade ?? -Infinity) },
+  { value: 'loot', label: 'Minst loot', by: (a, b) => a.row.loot28 - b.row.loot28 },
+];
+
+// Needs it: the award button (or just "Trenger" without a store). Awarded: says so, with undo
+function wantState(row, cell, itemId) {
+  if (cell.marked?.award) return `<span class="awarded">Tildelt</span>${canEdit(row) ? `<button class="link-btn" type="button" data-unmark="${row.key}:${itemId}">Angre</button>` : ''}`;
+  if (cell.has) return 'Har';
+  return canEdit(row) ? `<button class="pill-button award-btn" type="button" data-award="${row.key}:${itemId}" aria-label="Gi til ${esc(row.member.name)}">Gi</button>` : 'Trenger';
 }
 
-// The cell the sheet shows ([row key, slot]), so it can redraw after an edit
-let openCellAt = null;
+// Everyone with the item as a target: still needs first (by the chosen sort), has it last
+function wantedSection(itemId) {
+  const sort = SORTS.find((s) => s.value === state.sort);
+  const list = wantedBy(table, loot, itemId).sort((a, b) => a.cell.has - b.cell.has || sort.by(a, b) || a.row.member.name.localeCompare(b.row.member.name, 'nb'));
+  const head = `<h3 class="cell-sub">Hvem skal ha den<span class="sheet__count">${list.length}</span></h3>`;
+  if (!list.length) return `${head}<p class="sheet-note">Ingen har dette som mål.</p>`;
+  return `${head}
+    <div class="chips want-sorts" role="group" aria-label="Sorter etter">
+      ${SORTS.map((s) => `<button class="chip" type="button" data-sort="${s.value}" aria-pressed="${s.value === state.sort}">${s.label}</button>`).join('')}
+    </div>
+    <div class="want-table" role="table" aria-label="Hvem som vil ha det">
+      <div class="want-row want-row--head" role="row">
+        <span role="columnheader">Raider</span><span role="columnheader">BiS</span><span role="columnheader">Oppgradering</span>
+        <span role="columnheader" title="Raid-loot de siste ${LOOT_DAYS} dagene">Loot 4 uker</span><span role="columnheader"></span>
+      </div>
+      ${list.map(({ row, cell }) => `
+      <div class="want-row${cell.has ? ' is-has' : ''}" role="row">
+        <span class="want-row__who" role="cell"${nameStyle(row.member)}>${esc(row.member.name)}</span>
+        <span role="cell">${row.bis.have}<span class="g-of">/${row.bis.of}</span></span>
+        <span class="${upClass(cell.upgrade).trim()}" role="cell">${cell.has ? '' : percent(cell.upgrade)}</span>
+        <span role="cell">${seen ? row.loot28 : '—'}</span>
+        <span class="want-row__state" role="cell">${wantState(row, cell, itemId)}</span>
+      </div>`).join('')}
+    </div>`;
+}
 
 // What an officer can do with a target: mark it as theirs (in their bags, or another set),
 // or take an award or mark back. Nothing when the fetch has seen them wear it
@@ -323,24 +446,26 @@ function cellActions(row, c) {
 }
 
 // ── Changing a target ──
-// The sheet's editor: what's picked and the note, until saved. The list starts with the
-// items best for their spec (the weights), and the search narrows it
-let editing = null; // { key (the row's), slot, item, note, query }
+// The sheet's list of items for the slot: best for their spec first (the weights), narrowed by
+// the search. Picking one saves it at once; WoWSims' pick is always there (badged), and
+// picking it takes the change back
+let editing = null; // { key (the row's), slot, query }
 const PICKS = 8;
 const PICKS_SEARCH = 30;
 
 function pickList() {
   const row = rowById(editing.key);
   const c = row.cells[editing.slot];
+  // WoWSims' pick first (when the search leaves it), then the rest by how good they are for
+  // the spec; the current target stays in the list wherever it ranks
   const all = slotCandidates(loot, row, editing.slot, editing.query);
-  const shown = all.slice(0, editing.query ? PICKS_SEARCH : PICKS);
-  // The picked item and the current target stay in the list, wherever they'd rank
-  for (const id of [editing.item, c.item]) {
-    if (id && !shown.some((x) => x.id === id) && item(id) && !editing.query) shown.push({ id, item: item(id) });
-  }
+  const wowsims = all.find((x) => x.id === c.wowsims) || (!editing.query && c.wowsims && item(c.wowsims) ? { id: c.wowsims, item: item(c.wowsims) } : null);
+  const rest = all.filter((x) => x.id !== c.wowsims);
+  const shown = [...(wowsims ? [wowsims] : []), ...rest.slice(0, (editing.query ? PICKS_SEARCH : PICKS) - (wowsims ? 1 : 0))];
+  if (!editing.query && c.item && item(c.item) && !shown.some((x) => x.id === c.item)) shown.push({ id: c.item, item: item(c.item) });
   if (!shown.length) return '<li class="pick-empty">Ingen items passer.</li>';
   return shown.map(({ id, item: it }) => `
-    <li><button class="pick${id === editing.item ? ' is-selected' : ''}" type="button" data-pick="${id}" role="option" aria-selected="${id === editing.item}">
+    <li><button class="pick${id === c.item ? ' is-selected' : ''}" type="button" data-pick="${id}" role="option" aria-selected="${id === c.item}">
       <span class="icon q-${quality(it)}"${iconStyle(it.icon)}></span>
       <span class="pick__text"><span class="pick__name t-${quality(it)}">${esc(it.name)}</span><span class="pick__meta">${esc([sourceText(it), `ilvl ${it.ilvl}`].filter(Boolean).join(' · '))}</span></span>
       ${id === c.wowsims ? '<span class="pick__tag">WoWSims</span>' : ''}
@@ -348,15 +473,9 @@ function pickList() {
     </button></li>`).join('');
 }
 
-// Whether the editor holds something other than what's saved
-function editChanged() {
-  const c = rowById(editing.key).cells[editing.slot];
-  return editing.item !== c.item || editing.note.trim() !== c.note;
-}
-
 function editorHtml(row, c) {
   if (!canEdit(row)) return '';
-  editing = { key: row.key, slot: c.slot, item: c.item, note: c.note, query: '' };
+  editing = { key: row.key, slot: c.slot, query: '' };
   return `
     <section class="target-edit" aria-labelledby="edit-title">
       <h3 class="cell-sub" id="edit-title">Endre mål<span class="cell-sub__note">gjelder Phase ${state.phase}</span></h3>
@@ -364,223 +483,80 @@ function editorHtml(row, c) {
         <input type="search" data-edit-search placeholder="Søk etter ${esc(SLOT_NAMES[c.slot].toLowerCase())}" aria-label="Søk etter item" autocomplete="off" spellcheck="false">
       </div>
       <ul class="pick-list" role="listbox" aria-label="Items" data-pick-list>${pickList()}</ul>
-      <label class="note-field">
-        <span>Notat</span>
-        <textarea data-edit-note rows="2" maxlength="200" placeholder="Valgfritt, f.eks. hvorfor">${esc(c.note)}</textarea>
-      </label>
-      <div class="cell-actions">
-        <button class="pill-button is-primary" type="button" data-edit-save disabled>Lagre</button>
-        ${c.override ? '<button class="pill-button" type="button" data-edit-reset>Tilbake til WoWSims</button>' : ''}
-      </div>
     </section>`;
 }
 
-const syncSave = () => {
-  const btn = $('#cell-sheet [data-edit-save]');
-  if (btn) btn.disabled = !editChanged();
-};
-
-// Saves the editor: an override, or none when it's WoWSims' item again without a note
-function saveEdit() {
+// Picking an item: it's the target from now on, or WoWSims' again (no change kept)
+function pickTarget(id) {
   const row = rowById(editing.key);
   const c = row.cells[editing.slot];
-  const field = editField.target(state.phase, row.id, editing.slot);
-  const note = editing.note.trim();
-  save(field, editing.item === c.wowsims && !note ? null : { item: editing.item, ...(note && { note }) });
+  if (id === c.item) return;
+  save(editField.target(state.phase, row.id, editing.slot), id === c.wowsims ? null : { item: id });
 }
 
-function openCell(key, slot) {
-  openCellAt = [key, slot];
-  const row = rowById(key);
-  const c = row?.cells[slot];
-  if (!row) return;
-  const it = item(c.item);
+const itemTitle = (id) => {
+  const it = item(id);
+  return `<span class="icon q-${quality(it)}"${iconStyle(it?.icon)}></span><span class="t-${quality(it)}">${esc(it?.name || `Item ${id}`)}</span>`;
+};
+const fact = (label, value) => (value ? `<div class="fact"><dt>${label}</dt><dd>${value}</dd></div>` : '');
+
+// The sheet's content for what sheetAt points at
+function renderSheet() {
   const sheet = $('#cell-sheet');
+  const title = sheet.querySelector('.sheet__title');
+  const body = sheet.querySelector('.cell-detail');
+  editing = null;
+  if (sheetAt.item) {
+    const it = item(sheetAt.item);
+    title.innerHTML = itemTitle(sheetAt.item);
+    body.innerHTML = `
+      <dl class="facts">${fact('Fra', esc(sourceText(it) || ''))}${fact('Item level', it?.ilvl)}</dl>
+      ${wantedSection(sheetAt.item)}`;
+    return;
+  }
+  const row = rowById(sheetAt.key);
+  const c = row?.cells[sheetAt.slot];
+  if (!c) return;
   if (!c.item) {
     // No target (a spec WoWSims has no BiS for): only the editor, to pick one
-    sheet.querySelector('.sheet__title').textContent = `${row.member.name} · ${SLOT_NAMES[slot]}`;
-    sheet.querySelector('.cell-detail').innerHTML = canEdit(row) ? editorHtml(row, c) : '<p class="drop-hint">Ingen mål.</p>';
-    if (!sheet.open) showSheet(sheet);
+    title.textContent = `${row.member.name} · ${SLOT_NAMES[c.slot]}`;
+    body.innerHTML = canEdit(row) ? editorHtml(row, c) : '<p class="sheet-note">Ingen mål.</p>';
     return;
   }
-  sheet.querySelector('.sheet__title').innerHTML = `<span class="icon q-${quality(it)}"${iconStyle(it?.icon)}></span><span class="t-${quality(it)}">${esc(it?.name || `Item ${c.item}`)}</span>`;
+  const it = item(c.item);
+  title.innerHTML = itemTitle(c.item);
   const from = c.override ? 'Offiser' : `WoWSims · ${row.set.file.replace(/[_/.-]+/g, ' ')}`;
-  const fact = (label, value) => (value ? `<div class="fact"><dt>${label}</dt><dd>${value}</dd></div>` : '');
-  const wanted = wantedBy(table, loot, c.item).length;
-  sheet.querySelector('.cell-detail').innerHTML = `
+  const actions = cellActions(row, c);
+  body.innerHTML = `
     <dl class="facts">
       ${fact('Raider', `<span${nameStyle(row.member)}>${esc(row.member.name)}</span>`)}
-      ${fact('Slot', SLOT_NAMES[slot])}
-      ${fact('Status', `<i class="dot dot--${c.status}"></i>${STATUS[c.status]}`)}
+      ${fact('Slot', SLOT_NAMES[c.slot])}
+      ${fact('Status', `<span class="status status--${c.status}">${STATUS[c.status]}</span>`)}
       ${fact('Fra', esc(sourceText(it) || ''))}
       ${fact('Mål fra', esc(from))}
-      ${c.note ? fact('Notat', esc(c.note)) : ''}
-      ${c.has ? '' : fact('Oppgradering', `<span class="${upClass(c.upgrade).trim()}">${percent(c.upgrade)}</span>`)}
       ${c.marked ? fact(c.marked.award ? 'Tildelt' : 'Markert', esc(new Date(c.marked.at).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }))) : ''}
     </dl>
-    ${cellActions(row, c) ? `<div class="cell-actions">${cellActions(row, c)}</div>` : ''}
-    <h3 class="cell-sub">Ønskes av<span class="sheet__count">${wanted}</span></h3>
-    <ul class="want-list">${wantRows(c.item)}</ul>
+    ${actions ? `<div class="cell-actions">${actions}</div>` : ''}
+    ${wantedSection(c.item)}
     ${editorHtml(row, c)}`;
+}
+
+function openSheet(at) {
+  sheetAt = at;
+  renderSheet();
+  const sheet = $('#cell-sheet');
   if (!sheet.open) showSheet(sheet);
 }
-
-// ── Item dropped ───────────────────────────────────────────────────────────
-const SORTS = [
-  { value: 'bis', label: 'Færrest BiS', by: (a, b) => a.row.bis.have - b.row.bis.have },
-  { value: 'upgrade', label: 'Størst oppgradering', by: (a, b) => (b.cell.upgrade ?? -Infinity) - (a.cell.upgrade ?? -Infinity) },
-  { value: 'loot', label: 'Minst loot', by: (a, b) => a.row.loot28 - b.row.loot28 },
-];
-
-// The items anyone wants that match the search (every word), the most needed first
-function suggestions(query) {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  return targetItems(table)
-    .filter((t) => item(t.item) && words.every((w) => item(t.item).name.toLowerCase().includes(w)))
-    .sort((a, b) => b.need - a.need || item(a.item).name.localeCompare(item(b.item).name))
-    .slice(0, 8);
-}
-
-function renderSuggest() {
-  const input = $('#drop-search');
-  const list = $('#drop-suggest');
-  const hits = suggestions(input.value);
-  if (!hits.length || document.activeElement !== input) {
-    if (list.matches(':popover-open')) list.hidePopover();
-    input.setAttribute('aria-expanded', 'false');
-    return;
-  }
-  list.innerHTML = hits.map((t, i) => {
-    const it = item(t.item);
-    return `<button class="suggest${i === 0 ? ' is-active' : ''}" type="button" role="option" tabindex="-1" data-pick="${t.item}">
-      <span class="icon q-${quality(it)}"${iconStyle(it.icon)}></span>
-      <span class="suggest__name t-${quality(it)}">${esc(it.name)}</span>
-      <span class="suggest__count">${t.need ? `${t.need} trenger` : 'alle har'}</span>
-    </button>`;
-  }).join('');
-  if (!list.matches(':popover-open')) list.showPopover();
-  const r = input.getBoundingClientRect();
-  list.style.left = `${Math.round(r.left)}px`;
-  list.style.top = `${Math.round(r.bottom + 4)}px`;
-  list.style.width = `${Math.round(r.width)}px`;
-  input.setAttribute('aria-expanded', 'true');
-}
-
-function pick(id) {
-  state.drop = id;
-  const input = $('#drop-search');
-  input.value = item(id)?.name || '';
-  input.blur();
-  renderSuggest();
-  renderDrop();
-}
-
-// Needs it: the award button (or just "Trenger" without a store). Awarded: says so, with undo
-function dropState(row, cell) {
-  if (cell.marked?.award) return `<span class="awarded">Tildelt</span>${canEdit(row) ? `<button class="link-btn" type="button" data-unmark="${row.key}:${state.drop}">Angre</button>` : ''}`;
-  if (cell.has) return 'Har';
-  return canEdit(row) ? `<button class="pill-button award-btn" type="button" data-award="${row.key}" aria-label="Gi til ${esc(row.member.name)}">Gi</button>` : 'Trenger';
-}
-
-function renderDrop() {
-  const root = $('#drop-result');
-  if (!state.drop) {
-    root.innerHTML = '<p class="drop-hint">Søk opp itemet som droppet for å se hvem som har det som mål.</p>';
-    return;
-  }
-  const it = item(state.drop);
-  const sort = SORTS.find((s) => s.value === state.sort);
-  const list = wantedBy(table, loot, state.drop).sort((a, b) => a.cell.has - b.cell.has || sort.by(a, b) || a.row.member.name.localeCompare(b.row.member.name, 'nb'));
-  root.innerHTML = `
-    <header class="drop-head">
-      <span class="icon q-${quality(it)}" data-item="${state.drop}"${iconStyle(it?.icon)}></span>
-      <span class="drop-head__text"><b class="t-${quality(it)}">${esc(it?.name || '')}</b><span>${esc(sourceText(it) || '')}</span></span>
-    </header>
-    <div class="chips drop-sorts" role="group" aria-label="Sorter etter">
-      ${SORTS.map((s) => `<button class="chip" type="button" data-sort="${s.value}" aria-pressed="${s.value === state.sort}">${s.label}</button>`).join('')}
-    </div>
-    ${list.length ? `
-    <div class="drop-table" role="table" aria-label="Hvem som vil ha det">
-      <div class="drop-row drop-row--head" role="row">
-        <span role="columnheader">Raider</span><span role="columnheader">BiS</span><span role="columnheader">Oppgradering</span>
-        <span role="columnheader" title="Raid-loot de siste ${LOOT_DAYS} dagene">Loot 4 uker</span><span role="columnheader"></span>
-      </div>
-      ${list.map(({ row, cell }) => `
-      <div class="drop-row${cell.has ? ' is-has' : ''}" role="row">
-        <span class="drop-row__who" role="cell"><b${nameStyle(row.member)}>${esc(row.member.name)}</b></span>
-        <span class="bisbar" role="cell"><span class="bisbar__track"><i style="width:${row.bis.of ? Math.round((row.bis.have / row.bis.of) * 100) : 0}%"></i></span><span class="bisbar__num">${row.bis.have}/${row.bis.of}</span></span>
-        <span class="drop-row__up${upClass(cell.upgrade)}" role="cell">${cell.has ? '' : percent(cell.upgrade)}</span>
-        <span class="drop-row__loot" role="cell">${seen ? row.loot28 : '—'}</span>
-        <span class="drop-row__state" role="cell">${dropState(row, cell)}</span>
-      </div>`).join('')}
-    </div>` : '<p class="drop-hint">Ingen har dette som mål.</p>'}`;
-}
-
-function dropInit() {
-  const input = $('#drop-search');
-  const list = $('#drop-suggest');
-  const options = () => [...list.querySelectorAll('.suggest')];
-  const move = (dir) => {
-    const all = options();
-    const i = all.findIndex((o) => o.classList.contains('is-active'));
-    all.forEach((o) => o.classList.remove('is-active'));
-    all[(i + dir + all.length) % all.length]?.classList.add('is-active');
-  };
-  input.addEventListener('input', renderSuggest);
-  input.addEventListener('focus', () => { input.select(); renderSuggest(); });
-  input.addEventListener('blur', () => setTimeout(renderSuggest));
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); move(e.key === 'ArrowDown' ? 1 : -1); }
-    if (e.key === 'Enter') {
-      const active = list.querySelector('.suggest.is-active');
-      if (active) pick(Number(active.dataset.pick));
-    }
-    if (e.key === 'Escape') input.blur();
-  });
-  // pointerdown, before the field's blur closes the list
-  list.addEventListener('pointerdown', (e) => {
-    const option = e.target.closest('[data-pick]');
-    if (!option) return;
-    e.preventDefault();
-    pick(Number(option.dataset.pick));
-  });
-  document.querySelector('.drop-search [data-search-clear]').addEventListener('click', () => {
-    input.value = '';
-    state.drop = null;
-    renderDrop();
-    input.focus();
-  });
-  $('#drop-result').addEventListener('click', (e) => {
-    const chip = e.target.closest('[data-sort]');
-    if (chip) {
-      state.sort = chip.dataset.sort;
-      renderDrop();
-    }
-    const give = e.target.closest('[data-award]');
-    if (give) award(give.dataset.award, state.drop);
-    const undo = e.target.closest('[data-unmark]');
-    if (undo) unmark(...undo.dataset.unmark.split(':'));
-  });
-  addEventListener('resize', () => list.matches(':popover-open') && renderSuggest());
-}
-
-// ── Views ──────────────────────────────────────────────────────────────────
-function setView(view, { push = true } = {}) {
-  state.view = view;
-  document.querySelectorAll('.loot-views .chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.view === view)));
-  document.querySelectorAll('.loot-view').forEach((v) => (v.hidden = v.dataset.view !== view));
-  if (push) history.pushState(null, '', view === 'drop' ? '?drop' : location.pathname);
-  if (view === 'drop') {
-    renderDrop();
-    if (!state.drop) $('#drop-search').focus();
-  }
-}
+const openCell = (key, slot) => openSheet({ key, slot });
+const openItem = (id) => openSheet({ item: id });
+// After an edit or a phase change: the open sheet shows the new state
+const refreshSheet = () => $('#cell-sheet').open && sheetAt && renderSheet();
 
 function render() {
   renderLockout();
   renderArmorChips();
   renderGrid();
-  if (state.view === 'drop') renderDrop();
+  refreshSheet();
 }
 
 // ── Officer login ──────────────────────────────────────────────────────────
@@ -659,33 +635,27 @@ async function init() {
   try { saved = Number(localStorage.getItem(PHASE_KEY)); } catch { /* storage blocked */ }
   state.phase = loot.phases.includes(saved) ? saved : loot.phases.at(-1);
   phaseMenu();
-  dropInit();
   gridSearchInit();
+  // An old link to the item dropped view (?drop): the page has one view now
+  if (location.search === '?drop') history.replaceState(null, '', location.pathname);
   const info = document.querySelector('[data-sync-info]');
   info.innerHTML = tabler('info', 'info-btn__icon');
   infoPopover(info, $('#sync-info'), syncInfo);
+  const lockInfo = document.querySelector('[data-lockout-info]');
+  lockInfo.innerHTML = tabler('info', 'info-btn__icon');
+  infoPopover(lockInfo, $('#lockout-info'), lockoutInfo);
+  $('#lockout-list').addEventListener('click', (e) => {
+    const open = e.target.closest('[data-open]');
+    if (open && open.dataset.open !== 'undefined') openCell(open.closest('[data-char]').dataset.char, Number(open.dataset.open));
+  });
   $('#cell-sheet').addEventListener('input', (e) => {
-    if (!editing) return;
-    if (e.target.matches('[data-edit-search]')) {
-      editing.query = e.target.value;
-      $('#cell-sheet [data-pick-list]').innerHTML = pickList();
-    }
-    if (e.target.matches('[data-edit-note]')) editing.note = e.target.value;
-    syncSave();
+    if (!editing || !e.target.matches('[data-edit-search]')) return;
+    editing.query = e.target.value;
+    $('#cell-sheet [data-pick-list]').innerHTML = pickList();
   });
   sheetInit($('#cell-sheet'), (e) => {
     const pickBtn = e.target.closest('[data-pick]');
-    if (pickBtn && editing) {
-      editing.item = Number(pickBtn.dataset.pick);
-      document.querySelectorAll('#cell-sheet [data-pick]').forEach((b) => {
-        const on = b === pickBtn;
-        b.classList.toggle('is-selected', on);
-        b.setAttribute('aria-selected', String(on));
-      });
-      syncSave();
-    }
-    if (e.target.closest('[data-edit-save]') && editing && editChanged()) saveEdit();
-    if (e.target.closest('[data-edit-reset]') && editing) save(editField.target(state.phase, rowById(editing.key).id, editing.slot), null);
+    if (pickBtn && editing) pickTarget(Number(pickBtn.dataset.pick));
     const mark = e.target.closest('[data-mark]');
     if (mark) {
       const [key, itemId] = mark.dataset.mark.split(':');
@@ -693,17 +663,18 @@ async function init() {
     }
     const undo = e.target.closest('[data-unmark]');
     if (undo) unmark(...undo.dataset.unmark.split(':'));
+    const give = e.target.closest('[data-award]');
+    if (give) award(...give.dataset.award.split(':'));
+    const sort = e.target.closest('[data-sort]');
+    if (sort) {
+      state.sort = sort.dataset.sort;
+      renderSheet();
+    }
   });
   $('#cell-sheet').addEventListener('close', () => {
-    openCellAt = null;
+    sheetAt = null;
     editing = null;
   });
-
-  document.querySelector('.loot-views').addEventListener('click', (e) => {
-    const chip = e.target.closest('[data-view]');
-    if (chip && chip.dataset.view !== state.view) setView(chip.dataset.view);
-  });
-  addEventListener('popstate', () => setView(location.search === '?drop' ? 'drop' : 'grid', { push: false }));
   // The line after the pinned names, while the grid is scrolled sideways
   const scroller = $('#loot-scroll');
   scroller.addEventListener('scroll', () => scroller.classList.toggle('is-scrolled', scroller.scrollLeft > 0), { passive: true });
@@ -728,7 +699,6 @@ async function init() {
     describes: (el) => el.matches('button'),
   });
   loginInit(await login);
-  if (location.search === '?drop') setView('drop', { push: false });
 }
 
 init();
