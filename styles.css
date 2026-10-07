@@ -1004,7 +1004,37 @@ button, input, select { font: inherit; color: inherit; }
 .stats[hidden] { display: none; }
 /* Down to the roster card: 1.5x the tile gap, so the tiles read as their own group
    (the margins collapse, so both sides need it; 16 below 640, see there) */
-.stats:not([hidden]) + .card, .is-unlocked .stats[hidden] + .card { margin-top: 24px; }
+.stats:not([hidden]) ~ .card, .is-unlocked .stats[hidden] ~ .card { margin-top: 24px; }
+/* The Loot Council's entry: a full-width row under the tiles, in their card look. 16 under
+   them like the gap between tiles (the -8 takes the tiles' 24 down to that) */
+.loot-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 56px;
+  margin: -8px 0 24px;
+  padding: 0 16px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--bone);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 150ms var(--ease);
+}
+.loot-link[hidden] { display: none; }
+/* A remembered login with the full tiles last time (not the levelling two): there from the
+   first paint, so the roster doesn't move down when app.js shows it */
+.is-unlocked:not(.is-two-tiles) .loot-link[hidden] { display: flex; }
+.loot-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .loot-link:hover { background: var(--panel); }
+}
+.loot-link__chevron { width: 20px; height: 20px; color: var(--muted); }
 .stat {
   /* Label, number and the change under it, then that week's line along the bottom, edge
      to edge (clipped to the corners) */
@@ -1371,7 +1401,9 @@ button, input, select { font: inherit; color: inherit; }
   /* 32 down from the heading, as on desktop; 16 between the boxes */
   .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 8px; margin: 32px 0 16px; }
   .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .stats:not([hidden]) + .card, .is-unlocked .stats[hidden] + .card { margin-top: 16px; }
+  .stats:not([hidden]) ~ .card, .is-unlocked .stats[hidden] ~ .card { margin-top: 16px; }
+  /* 8 under the tiles, as they're 8 apart here; 16 to the roster */
+  .loot-link { margin-bottom: 16px; border-radius: 16px; }
   /* One step below the roster card's 24, as 24 is below its 32 on desktop */
   .stat { border-radius: 16px; }
   .controls { margin: 0 -16px; padding: 0 16px 16px; }

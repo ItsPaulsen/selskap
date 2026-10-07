@@ -6,6 +6,8 @@
 //
 //   data/officer.enc.json  what the page shows (small, recomputed every run)
 //   data/history.enc.json  each character's best gear per day, kept HISTORY_DAYS
+//   data/seen.enc.json     when each character first wore each item, kept for good (the
+//                          loot council: what they have, loot this lockout and last 4 weeks)
 //
 // Both use the same format: PBKDF2-SHA256 (250k rounds, random salt) -> AES-256-GCM.
 
@@ -187,6 +189,40 @@ export function exactIlvl(items) {
   return Math.round((sum / ILVL_SLOTS) * 100) / 100;
 }
 
+// ── Items seen ─────────────────────────────────────────────────────────────
+// When each character first wore each item, for the loot council (loot-rules.mjs): an item
+// once worn counts as theirs even when it's in their bags, and its date is when they got it.
+// By Blizzard's character ID, so a rename keeps it, and never pruned, so someone who leaves
+// the raid team and comes back still has theirs.
+//
+// Seen: { chars: { id: { itemId: ISO time | 0 } } }. 0 means they had it before we watched:
+// everything worn at a character's first fetch, which is no new loot. The file starts from
+// the officer history: the oldest day is "before", later days are dated to the day.
+const SEEN_SKIP = new Set(['SHIRT', 'TABARD']);
+const wornIds = (gear) => (gear || []).filter((g) => !SEEN_SKIP.has(g.slot) && g.id).map((g) => g.id);
+
+// The seen items after a fetch. seen: last run's (null the first time); history: the officer
+// history's days ({ day: { slug: { gear } } }), for starting the file; now: ISO time.
+export function updateSeen(seen, members, history, now) {
+  const out = structuredClone(seen || { chars: {} });
+  const ids = new Map(members.filter((m) => m.id).map((m) => [m.slug, String(m.id)]));
+  const add = (id, items, when) => {
+    const known = out.chars[id];
+    if (!known) out.chars[id] = Object.fromEntries(items.map((i) => [i, 0]));
+    else for (const i of items) if (!(i in known)) known[i] = when;
+  };
+  if (!seen) {
+    for (const d of Object.keys(history || {}).sort()) {
+      for (const [slug, snap] of Object.entries(history[d])) {
+        const id = ids.get(slug);
+        if (id) add(id, Object.values(snap.gear || {}).map((e) => e[0]), `${d}T00:00:00.000Z`);
+      }
+    }
+  }
+  for (const m of members) if (m.id && m.gear) add(String(m.id), wornIds(m.gear), now);
+  return out;
+}
+
 // Which guild the data is for. Moving to another realm or game (config.json) starts the
 // history over: a character with the same name there is someone new, and their gear from
 // here would count as their best for KIT_DAYS days
@@ -209,11 +245,13 @@ export async function updateOfficerData(members, logins, dataDir, config) {
   const passwords = [password, process.env.OFFICER_PASSWORD_PREVIOUS].filter(Boolean);
   const historyFile = new URL('history.enc.json', dataDir);
   const officerFile = new URL('officer.enc.json', dataDir);
+  const seenFile = new URL('seen.enc.json', dataDir);
 
-  let oldHistory, oldOfficer;
+  let oldHistory, oldOfficer, oldSeen;
   try {
     oldHistory = await readBox(historyFile, passwords);
     oldOfficer = await readBox(officerFile, passwords);
+    oldSeen = await readBox(seenFile, passwords);
   } catch (err) {
     // Leave the files alone and fail the run (after the public roster is written), so
     // GitHub emails about it instead of the history starting over
@@ -233,6 +271,8 @@ export async function updateOfficerData(members, logins, dataDir, config) {
     console.log(`::notice::Officer history was for ${oldHistory.value.source}, now ${source}: starting it over.`);
     oldOfficer = null;
   }
+  // The seen items start over too (and from nothing: the old history is someone else's)
+  const seenMoved = Boolean(oldSeen?.value.source) && oldSeen.value.source !== source;
   const history = moved ? { days: {} } : structuredClone(oldHistory?.value || { days: {} });
   history.source = source;
   const today = day(new Date());
@@ -315,6 +355,8 @@ export async function updateOfficerData(members, logins, dataDir, config) {
   // Opened with the previous password: always rewrite, so they move to the new one
   const kept = (box) => (box?.current ? box.value : null);
   const wroteHistory = await writeBox(historyFile, password, history, kept(oldHistory));
+  const seen = { ...updateSeen(seenMoved ? null : oldSeen?.value, members, moved ? {} : oldHistory?.value.days, new Date().toISOString()), source };
+  const wroteSeen = await writeBox(seenFile, password, seen, kept(oldSeen));
   const wroteOfficer = await writeBox(officerFile, password, { stats, days7: covered(7), counts: history.counts }, kept(oldOfficer));
-  console.log(`Officer data: history ${wroteHistory ? 'updated' : 'unchanged'}, stats ${wroteOfficer ? 'updated' : 'unchanged'} (${dates.length} day(s) of history).`);
+  console.log(`Officer data: history ${wroteHistory ? 'updated' : 'unchanged'}, stats ${wroteOfficer ? 'updated' : 'unchanged'}, seen items ${wroteSeen ? 'updated' : 'unchanged'} (${dates.length} day(s) of history).`);
 }

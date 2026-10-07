@@ -1,0 +1,371 @@
+// Design system pieces both pages use (index.html's app.js and loot.html's loot.js): small
+// helpers, the spinner, Tabler icons, scroll lock, scroll area, dropdown menu, sideways drag
+// scrolling and sheets.
+
+export const $ = (sel) => document.querySelector(sel);
+// The reduced-motion setting: no slides, smooth scrolling or moving podium lights
+export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Wowhead's icon CDN has every icon; Blizzard's is missing some of the newer SoD ones
+export const ICON_URL = (icon) => `https://wow.zamimg.com/images/wow/icons/large/${icon}.jpg`;
+
+// Spinner (design system): a faint track with an arc that grows and shrinks as it turns
+export const SPINNER = `<svg class="spinner" viewBox="0 0 50 50" aria-hidden="true">
+  <circle class="spinner__track" cx="25" cy="25" r="20" fill="none" stroke-width="5"/>
+  <circle class="spinner__arc" cx="25" cy="25" r="20" fill="none" stroke-width="5"/>
+</svg>`;
+
+// Lock page scroll while a modal (the password dialog, the sheet) is open, padding by
+// the scrollbar's width (0 with overlay scrollbars) so the layout stays put
+const lockedDialogs = new WeakSet();
+export function lockScroll(dialog) {
+  const root = document.documentElement;
+  if (!root.classList.contains('is-locked')) {
+    const bar = innerWidth - root.clientWidth;
+    root.style.paddingRight = bar ? `${bar}px` : '';
+    // Positioned-to-the-viewport things (the lock button) need the same offset
+    root.style.setProperty('--scrollbar-comp', `${bar}px`);
+    root.classList.add('is-locked');
+  }
+  // One listener per dialog. The close event arrives a moment after close(), so only
+  // unlock when no dialog is open by then (closing one and opening another at once)
+  if (lockedDialogs.has(dialog)) return;
+  lockedDialogs.add(dialog);
+  dialog.addEventListener('close', () => {
+    if (document.querySelector('dialog[open]')) return;
+    root.classList.remove('is-locked');
+    root.style.paddingRight = '';
+    root.style.removeProperty('--scrollbar-comp');
+  });
+}
+
+// Scroll area (design system): native scrolling with the platform bar hidden and a
+// thin thumb of our own, shown on hover and while scrolling, so it reads the same on
+// every OS (no overlay bar that hides on macOS, no fixed gutter on Windows)
+export function scrollArea(area) {
+  const MIN_THUMB = 24; // keep it grabbable on long lists
+  const SLACK = 8; // sub-pixel overflow on content that fits shouldn't show a bar
+  const viewport = area.querySelector('.scroll-area__viewport');
+  const bar = area.querySelector('.scroll-area__bar');
+  const thumb = area.querySelector('.scroll-area__thumb');
+  let hideTimer;
+  const update = () => {
+    const { scrollHeight, clientHeight, scrollTop } = viewport;
+    const overflow = scrollHeight - clientHeight;
+    area.dataset.scrollable = String(overflow > SLACK);
+    if (overflow <= SLACK) return;
+    const track = bar.clientHeight;
+    const height = Math.max(MIN_THUMB, (clientHeight / scrollHeight) * track);
+    thumb.style.height = `${height}px`;
+    thumb.style.top = `${(scrollTop / overflow) * (track - height)}px`;
+  };
+  viewport.addEventListener('scroll', () => {
+    update();
+    area.classList.add('is-scrolling');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => area.classList.remove('is-scrolling'), 700);
+  }, { passive: true });
+  // The list is refilled on every open: watch the viewport and its content
+  const ro = new ResizeObserver(update);
+  ro.observe(viewport);
+  [...viewport.children].forEach((child) => ro.observe(child));
+  // Drag: pointer movement maps to scrollTop by the track-to-content ratio
+  thumb.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    const startY = e.clientY;
+    const startScroll = viewport.scrollTop;
+    const overflow = viewport.scrollHeight - viewport.clientHeight;
+    const range = bar.clientHeight - thumb.offsetHeight;
+    if (range <= 0) return;
+    area.classList.add('is-dragging');
+    thumb.setPointerCapture(e.pointerId);
+    const move = (ev) => { viewport.scrollTop = startScroll + ((ev.clientY - startY) / range) * overflow; };
+    const up = () => {
+      area.classList.remove('is-dragging');
+      thumb.removeEventListener('pointermove', move);
+      thumb.removeEventListener('pointerup', up);
+      thumb.removeEventListener('pointercancel', up);
+    };
+    thumb.addEventListener('pointermove', move);
+    thumb.addEventListener('pointerup', up);
+    thumb.addEventListener('pointercancel', up);
+  });
+  // A click on the track pages toward it, like a native bar
+  bar.addEventListener('pointerdown', (e) => {
+    if (e.target === thumb) return;
+    const dir = e.clientY < thumb.getBoundingClientRect().top ? -1 : 1;
+    viewport.scrollBy({ top: dir * viewport.clientHeight * 0.9, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  });
+  update();
+}
+
+// Accordion slide, same timing as the design system's --motion-default
+export const MOTION = { duration: 150, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' };
+// Tailwind's sm, as in the CSS: below it the gear view has no character picture
+export const phoneLayout = matchMedia('(max-width: 639px)');
+
+// Tabler outline icons (24px grid, 2px stroke), as in the design system
+export const TABLER = {
+  chevron: '<path d="M6 9l6 6l6 -6"/>',
+  chevronRight: '<path d="M9 6l6 6l-6 6"/>',
+  arrowRight: '<path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/>',
+  externalLink: '<path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/>',
+  sortAscending: '<path d="M4 6l7 0"/><path d="M4 12l7 0"/><path d="M4 18l9 0"/><path d="M15 9l3 -3l3 3"/><path d="M18 6l0 12"/>',
+  check: '<path d="M5 12l5 5l10 -10"/>',
+  x: '<path d="M18 6l-12 12"/><path d="M6 6l12 12"/>',
+  info: '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/>',
+  eye: '<path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/>',
+  eyeOff: '<path d="M10.585 10.587a2 2 0 0 0 2.829 2.828"/><path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87"/><path d="M3 3l18 18"/>',
+};
+export const tabler = (name, cls) =>
+  `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TABLER[name]}</svg>`;
+
+// Dropdown menu (design system pattern): a field-styled trigger opens a floating
+// list with a check on the selected option. Native popover
+// handles show/hide, outside click and Esc; this adds placement and the keyboard.
+let menuCount = 0;
+// compactIcon: a Tabler icon the trigger shrinks to on small screens (CSS decides when)
+export function menu(root, { label, value, options, onChange, compactIcon }) {
+  const id = `menu-${++menuCount}`;
+  root.innerHTML = `
+    <button class="menu__trigger" type="button" popovertarget="${id}" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}" aria-label="${esc(label)}"></button>
+    <div class="menu__list" id="${id}" popover role="listbox" aria-label="${esc(label)}">
+      ${options.map((o) => `<button class="menu__item" type="button" role="option" tabindex="-1" data-value="${esc(o.value)}"><span>${esc(o.label)}</span>${tabler('check', 'menu__check')}</button>`).join('')}
+    </div>`;
+  const trigger = root.querySelector('.menu__trigger');
+  const list = root.querySelector('.menu__list');
+  const items = [...list.querySelectorAll('.menu__item')];
+
+  const select = (v) => {
+    value = v;
+    const o = options.find((x) => x.value === v) || options[0];
+    trigger.innerHTML = `${compactIcon ? tabler(compactIcon, 'menu__compact') : ''}<span class="menu__value">${esc(o.label)}</span>${tabler('chevron', 'menu__chevron')}`;
+    // The name says what it's for and holds what it shows ("Sorter etter: Parse"), so voice
+    // control finds it by the word on screen
+    trigger.setAttribute('aria-label', `${label}: ${o.label}`);
+    items.forEach((it) => it.setAttribute('aria-selected', String(it.dataset.value === v)));
+  };
+  // Fix the trigger to its widest option so it doesn't resize (and shift the
+  // controls) when the choice changes. Re-measured once the web font has loaded.
+  const fitWidth = () => {
+    trigger.style.minWidth = '';
+    const current = value; // select() updates value, so restore the real choice after measuring
+    let widest = 0;
+    for (const o of options) { select(o.value); widest = Math.max(widest, trigger.offsetWidth); }
+    select(current);
+    trigger.style.minWidth = `${Math.ceil(widest)}px`;
+  };
+  select(value);
+  fitWidth();
+  document.fonts?.ready.then(fitWidth);
+
+  const place = () => {
+    const r = trigger.getBoundingClientRect();
+    list.style.minWidth = `${r.width}px`;
+    // Measure at the left edge first, so the viewport can't squeeze (and wrap) it
+    list.style.left = '0px';
+    list.style.top = '0px';
+    const w = list.offsetWidth;
+    const h = list.offsetHeight;
+    // Flip up when there's no room below, and align to the trigger's right edge
+    // when there's no room to the right
+    const below = r.bottom + 4;
+    const top = below + h > innerHeight - 8 && r.top - h - 4 > 0 ? r.top - h - 4 : below;
+    const vw = document.documentElement.clientWidth; // excludes the scrollbar, unlike innerWidth
+    const start = r.left + w > vw - 8 ? r.right - w : r.left;
+    const left = Math.max(8, Math.min(start, vw - w - 8));
+    list.style.top = `${Math.round(top)}px`;
+    list.style.left = `${Math.round(left)}px`;
+  };
+  const close = () => list.matches(':popover-open') && list.hidePopover();
+
+  // popovertarget makes the trigger the native invoker: a click toggles it, and a
+  // click on the trigger doesn't count as an outside click (so it closes, not reopens)
+  trigger.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); list.showPopover(); }
+  });
+  list.addEventListener('toggle', (e) => {
+    const open = e.newState === 'open';
+    trigger.setAttribute('aria-expanded', String(open));
+    if (open) {
+      place();
+      (items.find((it) => it.dataset.value === value) || items[0]).focus();
+      addEventListener('scroll', close, { passive: true, once: true });
+      addEventListener('resize', close, { once: true });
+    } else if (!document.activeElement || document.activeElement === document.body || list.contains(document.activeElement)) {
+      trigger.focus();
+    }
+  });
+  list.addEventListener('click', (e) => {
+    const it = e.target.closest('.menu__item');
+    if (!it) return;
+    close();
+    if (it.dataset.value !== value) { select(it.dataset.value); onChange(value); }
+  });
+  list.addEventListener('pointermove', (e) => {
+    const it = e.target.closest('.menu__item');
+    if (it && it !== document.activeElement) it.focus({ preventScroll: true });
+  });
+  list.addEventListener('keydown', (e) => {
+    const i = items.indexOf(document.activeElement);
+    const go = (n) => { e.preventDefault(); items[(n + items.length) % items.length].focus(); };
+    if (e.key === 'ArrowDown') go(i + 1);
+    else if (e.key === 'ArrowUp') go(i - 1);
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(items.length - 1);
+    else if (e.key === 'Tab') close();
+  });
+}
+
+// Sideways scrolling for a row: touch and trackpads scroll natively; this adds
+// click-and-drag for mice, plus edge fades that show there's more to scroll.
+export function dragScroll(el) {
+  const fade = () => {
+    const max = el.scrollWidth - el.clientWidth;
+    el.style.setProperty('--fade-l', el.scrollLeft > 1 ? '32px' : '0px');
+    el.style.setProperty('--fade-r', el.scrollLeft < max - 1 ? '32px' : '0px');
+    el.classList.toggle('is-scrollable', max > 0);
+  };
+  el.addEventListener('scroll', fade, { passive: true });
+  addEventListener('resize', fade);
+  fade();
+
+  let start = null;
+  let dragged = false;
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || el.scrollWidth <= el.clientWidth) return;
+    start = { x: e.clientX, left: el.scrollLeft };
+    dragged = false;
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    // A few pixels of slack so a normal click never turns into a drag
+    if (!dragged && Math.abs(dx) < 5) return;
+    if (!dragged) { dragged = true; el.setPointerCapture(e.pointerId); el.classList.add('is-dragging'); }
+    el.scrollLeft = start.left - dx;
+  });
+  const end = () => { start = null; el.classList.remove('is-dragging'); };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+  // Letting go after a drag shouldn't also select the chip under the pointer
+  el.addEventListener('click', (e) => {
+    if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
+  }, true);
+  // For a row that was hidden when this ran: call once it shows to measure its fades
+  return fade;
+}
+
+// ── Sheets (design system) ─────────────────────────────────────────────────
+// What every sheet does: the close button, a click on the backdrop and the scroll area.
+// onClick gets the clicks inside that are the sheet's own
+export function sheetInit(sheet, onClick) {
+  sheet.querySelector('[data-sheet-close]').innerHTML = tabler('x', 'sheet__close-icon');
+  sheet.addEventListener('click', (e) => {
+    if (e.target.closest('[data-sheet-close]')) return sheet.close();
+    // Backdrop click: the target is the <dialog> itself, outside its box
+    if (e.target === sheet) {
+      const r = sheet.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) sheet.close();
+      return;
+    }
+    onClick?.(e);
+  });
+  scrollArea(sheet.querySelector('[data-scroll-area]'));
+  dragToClose(sheet);
+}
+
+export function showSheet(sheet) {
+  const viewport = sheet.querySelector('.sheet__scroll');
+  viewport.scrollTop = 0;
+  lockScroll(sheet);
+  sheet.showModal();
+  // As in the design system: park focus on the scrolling viewport, so no button shows a
+  // stray ring on open and the arrow keys scroll the list
+  viewport.tabIndex = -1;
+  viewport.focus({ preventScroll: true });
+}
+
+// Drag a bottom sheet down by its header to close it: it follows the finger, and let go
+// past a quarter of its height (or flicked down) it slides out; otherwise it springs back.
+// The item sheet is one at any width, the others only on phones (styles.css)
+function dragToClose(sheet) {
+  const header = sheet.querySelector('.sheet__header');
+  let start = null;
+  // The last two moves, for the speed at release (the release itself lands where the last move did)
+  let prev = null;
+  let last = null;
+  const offset = (y) => Math.max(0, y - start.y);
+  const settle = (to, then) => {
+    sheet.style.transition = `transform ${MOTION.duration}ms ${MOTION.easing}`;
+    sheet.style.transform = to;
+    setTimeout(() => {
+      sheet.style.transition = '';
+      then?.();
+    }, MOTION.duration);
+  };
+  header.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || e.target.closest('button')) return;
+    if (!sheet.classList.contains('sheet--bottom') && !phoneLayout.matches) return;
+    start = { y: e.clientY, t: e.timeStamp };
+    prev = start;
+    last = start;
+    header.setPointerCapture(e.pointerId);
+  });
+  header.addEventListener('pointermove', (e) => {
+    if (!start) return;
+    prev = last;
+    last = { y: e.clientY, t: e.timeStamp };
+    sheet.style.transition = 'none';
+    sheet.style.transform = `translateY(${offset(e.clientY)}px)`;
+  });
+  const end = (e) => {
+    if (!start) return;
+    const dy = offset(e.clientY);
+    // Speed over the last move, in px/ms: a quick flick closes even when short
+    const speed = (last.y - prev.y) / Math.max(1, last.t - prev.t);
+    start = null;
+    if (dy > sheet.offsetHeight / 4 || (dy > 16 && speed > 0.5)) {
+      settle('translateY(100%)', () => {
+        sheet.close();
+        sheet.style.transform = '';
+      });
+    } else {
+      settle('', null);
+    }
+  };
+  header.addEventListener('pointerup', end);
+  header.addEventListener('pointercancel', end);
+}
+
+// An info button's popover (design system Popover: the native popover gives outside-click
+// and Esc dismissal and focus return; this places it under the button, clamped to the
+// viewport, and keeps aria-expanded in sync). fill(pop) writes its content as it opens
+export function infoPopover(trigger, pop, fill) {
+  const GAP = 4;
+  const PAD = 8;
+  const place = () => {
+    const t = trigger.getBoundingClientRect();
+    const p = pop.getBoundingClientRect();
+    // Within the page's visible area (clientWidth leaves out the scrollbar, innerWidth doesn't)
+    const { clientWidth: vw, clientHeight: vh } = document.documentElement;
+    let top = t.bottom + GAP;
+    if (top + p.height + PAD > vh && t.top - p.height - GAP > 0) top = t.top - p.height - GAP;
+    const left = Math.max(PAD, Math.min(t.left, vw - p.width - PAD));
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+  };
+  trigger.setAttribute('aria-expanded', 'false');
+  pop.addEventListener('beforetoggle', (e) => {
+    if (e.newState === 'open') fill(pop);
+  });
+  pop.addEventListener('toggle', (e) => {
+    trigger.setAttribute('aria-expanded', String(e.newState === 'open'));
+    if (e.newState === 'open') {
+      place();
+      addEventListener('resize', place);
+    } else {
+      removeEventListener('resize', place);
+    }
+  });
+}

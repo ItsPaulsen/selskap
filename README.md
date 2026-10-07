@@ -10,6 +10,11 @@ Roster and gear overview for a WoW guild, using the Battle.net API.
 - `scripts/officer.mjs`: the encrypted officer stats (last login, best gear, upgrades)
 - `scripts/events.mjs`: what's new since the last run, for the "Nytt" sheet and the race to 60
 - `officer-rules.mjs`: the officer tiles' rules, shared by the fetch and the page
+- `scripts/wowsims.mjs`: BiS lists, stat weights and items from WoWSims, for the loot council (`data/loot.json`, only re-read when WoWSims has a new commit; `node scripts/wowsims.mjs` also lists each raider's BiS)
+- `loot-specs.mjs`: which WoWSims spec and gear set each spec gets, per WoWSims repo
+- `loot.html`, `loot.js`, `loot.css`: the Loot Council page (`/loot`, officers only): each raider's target per slot, competition, and who should get an item that dropped
+- `loot-rules.mjs`: the Loot Council's rules (targets, what someone has, competition, upgrade %), shared by the page and the tests
+- `ui.mjs`, `item-tips.mjs`, `officer-login.mjs`: what both pages share (design system pieces, item tooltips, the officer login)
 - `links.mjs`: who a character's link points to (full slug, or a first name while it's unique), shared by the page and the link preview
 - `.github/workflows/fetch.yml`: runs the script every hour and commits new data
 - `.github/workflows/check.yml`: runs the check from the Actions tab ("Check guild")
@@ -52,6 +57,7 @@ what the site would show. It writes nothing; a red run says what's wrong.
 | `gearMinLevel` | `60` | `1`, or the list stays empty until people hit 60 |
 | `warcraftlogs` | `https://sod.warcraftlogs.com` | the Warcraft Logs site that lists Forever's logs |
 | `raidZones` | `["Scarlet Enclave", { "name": "Naxxramas", "size": 20 }]` | remove it until Forever has a raid logged, then Hyjal Summit first and Barrow Deeps with `"current": true` (see Parses) |
+| `wowsims` | `wowsims/sod` | WoWSims' Forever repo once it exists, plus its specs in `loot-specs.mjs` (run `node scripts/wowsims.mjs` to see who gets which BiS); until then the loot council has no BiS lists |
 
 `maxLevel` (60), `raidSize` (20), `behindIlvl` and `behindXp` stay. Ranks 0 to 2 (GM, officer,
 raider) count as the raid team, so give the new guild the same rank order.

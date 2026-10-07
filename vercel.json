@@ -4,6 +4,7 @@
     "api/character.mjs": { "includeFiles": "{index.html,config.json,data/roster.json}" }
   },
   "rewrites": [
+    { "source": "/loot", "destination": "/loot.html" },
     { "source": "/:slug([^/.]+)", "destination": "/api/character?slug=:slug" }
   ]
 }

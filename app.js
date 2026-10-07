@@ -2,22 +2,13 @@ import {
   STALE_DAYS, needsEnchant, isRaider, atMaxLevel, behindBy, behindXpShare, teamMedian, teamLevels, levelling,
   officerLists, KIT_DAYS,
 } from './officer-rules.mjs';
-import { CLASSES } from './classes.mjs';
+import { CLASSES, specIcon } from './classes.mjs';
 import { linkedMember } from './links.mjs';
-
-// Classic talent tree icons, by class id and tree name as the API returns it
-const SPEC_ICONS = {
-  1: { Arms: 'ability_warrior_savageblow', Fury: 'ability_warrior_innerrage', Protection: 'ability_warrior_defensivestance' },
-  2: { Holy: 'spell_holy_holybolt', Protection: 'spell_holy_devotionaura', Retribution: 'spell_holy_auraoflight' },
-  3: { 'Beast Mastery': 'ability_hunter_beasttaming', Marksmanship: 'ability_marksmanship', Survival: 'ability_hunter_swiftstrike' },
-  4: { Assassination: 'ability_rogue_eviscerate', Combat: 'ability_backstab', Subtlety: 'ability_stealth' },
-  5: { Discipline: 'spell_holy_wordfortitude', Holy: 'spell_holy_guardianspirit', Shadow: 'spell_shadow_shadowwordpain' },
-  7: { Elemental: 'spell_nature_lightning', Enhancement: 'spell_nature_lightningshield', Restoration: 'spell_nature_magicimmunity' },
-  8: { Arcane: 'spell_holy_magicalsentry', Fire: 'spell_fire_firebolt02', Frost: 'spell_frost_frostbolt02' },
-  9: { Affliction: 'spell_shadow_deathcoil', Demonology: 'spell_shadow_metamorphosis', Destruction: 'spell_shadow_rainoffire' },
-  // Feral and Guardian are split from the Feral Combat tree by talents in the fetch script
-  11: { Balance: 'spell_nature_starfall', Feral: 'ability_druid_catform', 'Feral Combat': 'ability_druid_catform', Guardian: 'ability_racial_bearform', Restoration: 'spell_nature_healingtouch' },
-};
+import {
+  $, esc, ICON_URL, reduceMotion, SPINNER, MOTION, phoneLayout, tabler, menu, dragScroll, sheetInit, showSheet, infoPopover,
+} from './ui.mjs';
+import { touchOnly, itemTooltip, tooltipBody, itemTips, openSheetFor } from './item-tips.mjs';
+import { decryptFile, TILES_FLAG, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 
 // Slot order in the gear strip. null = small visual gap between groups.
 const SLOTS = [
@@ -27,8 +18,6 @@ const SLOTS = [
   ['FINGER_1', 'Ring 1'], ['FINGER_2', 'Ring 2'], ['TRINKET_1', 'Trinket 1'], ['TRINKET_2', 'Trinket 2'], null,
   ['MAIN_HAND', 'Main hand'], ['OFF_HAND', 'Off hand'], ['RANGED', 'Ranged'],
 ];
-// Wowhead's icon CDN has every icon; Blizzard's is missing some of the newer SoD ones
-const ICON_URL = (icon) => `https://wow.zamimg.com/images/wow/icons/large/${icon}.jpg`;
 const iconStyle = (item) => (item.icon ? ` style="background-image:url('${ICON_URL(esc(item.icon))}')"` : '');
 // What Wowhead's tooltip needs besides the item: its enchant and, for a set piece, the
 // pieces worn (the gear icons' data-wowhead, which the tooltip and item sheet ask with)
@@ -45,10 +34,6 @@ const state = { search: '', classId: '', sort: null, open: null };
 let data = null;
 let config = {};
 
-const $ = (sel) => document.querySelector(sel);
-// The reduced-motion setting: no slides, smooth scrolling or moving podium lights
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function stats(m) {
   if (!m.gear) return null;
@@ -225,12 +210,6 @@ function renderParses(m) {
   </section>`;
 }
 
-// Spinner (design system): a faint track with an arc that grows and shrinks as it turns
-const SPINNER = `<svg class="spinner" viewBox="0 0 50 50" aria-hidden="true">
-  <circle class="spinner__track" cx="25" cy="25" r="20" fill="none" stroke-width="5"/>
-  <circle class="spinner__arc" cx="25" cy="25" r="20" fill="none" stroke-width="5"/>
-</svg>`;
-
 // figureReady: false while the character picture is still loading, which puts a spinner
 // in its place until it's there. Under the picture, the item level: the row's line only says
 // it when sorting by it (phones have no picture, and so no item level here either)
@@ -249,7 +228,6 @@ function renderDetail(m, st, figureReady = true) {
 }
 
 // Spec icon, falling back to the class icon when the spec is unknown
-const specIcon = (m) => SPEC_ICONS[m.classId]?.[m.spec?.name] || `classicon_${(CLASSES[m.classId]?.name || 'unknown').toLowerCase()}`;
 
 // The level on the spec icon, only while a character is below max level (config.json),
 // or for everyone while sorting by level: then it's the number the list goes by
@@ -482,94 +460,6 @@ function renderEmpty() {
   $('.controls').hidden = true;
 }
 
-// Lock page scroll while a modal (the password dialog, the sheet) is open, padding by
-// the scrollbar's width (0 with overlay scrollbars) so the layout stays put
-const lockedDialogs = new WeakSet();
-function lockScroll(dialog) {
-  const root = document.documentElement;
-  if (!root.classList.contains('is-locked')) {
-    const bar = innerWidth - root.clientWidth;
-    root.style.paddingRight = bar ? `${bar}px` : '';
-    // Positioned-to-the-viewport things (the lock button) need the same offset
-    root.style.setProperty('--scrollbar-comp', `${bar}px`);
-    root.classList.add('is-locked');
-  }
-  // One listener per dialog. The close event arrives a moment after close(), so only
-  // unlock when no dialog is open by then (closing one and opening another at once)
-  if (lockedDialogs.has(dialog)) return;
-  lockedDialogs.add(dialog);
-  dialog.addEventListener('close', () => {
-    if (document.querySelector('dialog[open]')) return;
-    root.classList.remove('is-locked');
-    root.style.paddingRight = '';
-    root.style.removeProperty('--scrollbar-comp');
-  });
-}
-
-// Scroll area (design system): native scrolling with the platform bar hidden and a
-// thin thumb of our own, shown on hover and while scrolling, so it reads the same on
-// every OS (no overlay bar that hides on macOS, no fixed gutter on Windows)
-function scrollArea(area) {
-  const MIN_THUMB = 24; // keep it grabbable on long lists
-  const SLACK = 8; // sub-pixel overflow on content that fits shouldn't show a bar
-  const viewport = area.querySelector('.scroll-area__viewport');
-  const bar = area.querySelector('.scroll-area__bar');
-  const thumb = area.querySelector('.scroll-area__thumb');
-  let hideTimer;
-  const update = () => {
-    const { scrollHeight, clientHeight, scrollTop } = viewport;
-    const overflow = scrollHeight - clientHeight;
-    area.dataset.scrollable = String(overflow > SLACK);
-    if (overflow <= SLACK) return;
-    const track = bar.clientHeight;
-    const height = Math.max(MIN_THUMB, (clientHeight / scrollHeight) * track);
-    thumb.style.height = `${height}px`;
-    thumb.style.top = `${(scrollTop / overflow) * (track - height)}px`;
-  };
-  viewport.addEventListener('scroll', () => {
-    update();
-    area.classList.add('is-scrolling');
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => area.classList.remove('is-scrolling'), 700);
-  }, { passive: true });
-  // The list is refilled on every open: watch the viewport and its content
-  const ro = new ResizeObserver(update);
-  ro.observe(viewport);
-  [...viewport.children].forEach((child) => ro.observe(child));
-  // Drag: pointer movement maps to scrollTop by the track-to-content ratio
-  thumb.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    const startY = e.clientY;
-    const startScroll = viewport.scrollTop;
-    const overflow = viewport.scrollHeight - viewport.clientHeight;
-    const range = bar.clientHeight - thumb.offsetHeight;
-    if (range <= 0) return;
-    area.classList.add('is-dragging');
-    thumb.setPointerCapture(e.pointerId);
-    const move = (ev) => { viewport.scrollTop = startScroll + ((ev.clientY - startY) / range) * overflow; };
-    const up = () => {
-      area.classList.remove('is-dragging');
-      thumb.removeEventListener('pointermove', move);
-      thumb.removeEventListener('pointerup', up);
-      thumb.removeEventListener('pointercancel', up);
-    };
-    thumb.addEventListener('pointermove', move);
-    thumb.addEventListener('pointerup', up);
-    thumb.addEventListener('pointercancel', up);
-  });
-  // A click on the track pages toward it, like a native bar
-  bar.addEventListener('pointerdown', (e) => {
-    if (e.target === thumb) return;
-    const dir = e.clientY < thumb.getBoundingClientRect().top ? -1 : 1;
-    viewport.scrollBy({ top: dir * viewport.clientHeight * 0.9, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-  });
-  update();
-}
-
-// Accordion slide, same timing as the design system's --motion-default
-const MOTION = { duration: 150, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' };
-// Tailwind's sm, as in the CSS: below it the gear view has no character picture
-const phoneLayout = matchMedia('(max-width: 639px)');
 const rowFor = (slug) => $(`.row[data-slug="${CSS.escape(slug)}"]`);
 
 async function collapse(slug) {
@@ -712,119 +602,6 @@ async function slide(el, dir) {
   el.style.overflow = '';
 }
 
-// Tabler outline icons (24px grid, 2px stroke), as in the design system
-const TABLER = {
-  chevron: '<path d="M6 9l6 6l6 -6"/>',
-  chevronRight: '<path d="M9 6l6 6l-6 6"/>',
-  arrowRight: '<path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/>',
-  externalLink: '<path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/>',
-  sortAscending: '<path d="M4 6l7 0"/><path d="M4 12l7 0"/><path d="M4 18l9 0"/><path d="M15 9l3 -3l3 3"/><path d="M18 6l0 12"/>',
-  check: '<path d="M5 12l5 5l10 -10"/>',
-  x: '<path d="M18 6l-12 12"/><path d="M6 6l12 12"/>',
-  info: '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/>',
-  eye: '<path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/>',
-  eyeOff: '<path d="M10.585 10.587a2 2 0 0 0 2.829 2.828"/><path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87"/><path d="M3 3l18 18"/>',
-};
-const tabler = (name, cls) =>
-  `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TABLER[name]}</svg>`;
-
-// Dropdown menu (design system pattern): a field-styled trigger opens a floating
-// list with a check on the selected option. Native popover
-// handles show/hide, outside click and Esc; this adds placement and the keyboard.
-let menuCount = 0;
-// compactIcon: a Tabler icon the trigger shrinks to on small screens (CSS decides when)
-function menu(root, { label, value, options, onChange, compactIcon }) {
-  const id = `menu-${++menuCount}`;
-  root.innerHTML = `
-    <button class="menu__trigger" type="button" popovertarget="${id}" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}" aria-label="${esc(label)}"></button>
-    <div class="menu__list" id="${id}" popover role="listbox" aria-label="${esc(label)}">
-      ${options.map((o) => `<button class="menu__item" type="button" role="option" tabindex="-1" data-value="${esc(o.value)}"><span>${esc(o.label)}</span>${tabler('check', 'menu__check')}</button>`).join('')}
-    </div>`;
-  const trigger = root.querySelector('.menu__trigger');
-  const list = root.querySelector('.menu__list');
-  const items = [...list.querySelectorAll('.menu__item')];
-
-  const select = (v) => {
-    value = v;
-    const o = options.find((x) => x.value === v) || options[0];
-    trigger.innerHTML = `${compactIcon ? tabler(compactIcon, 'menu__compact') : ''}<span class="menu__value">${esc(o.label)}</span>${tabler('chevron', 'menu__chevron')}`;
-    // The name says what it's for and holds what it shows ("Sorter etter: Parse"), so voice
-    // control finds it by the word on screen
-    trigger.setAttribute('aria-label', `${label}: ${o.label}`);
-    items.forEach((it) => it.setAttribute('aria-selected', String(it.dataset.value === v)));
-  };
-  // Fix the trigger to its widest option so it doesn't resize (and shift the
-  // controls) when the choice changes. Re-measured once the web font has loaded.
-  const fitWidth = () => {
-    trigger.style.minWidth = '';
-    const current = value; // select() updates value, so restore the real choice after measuring
-    let widest = 0;
-    for (const o of options) { select(o.value); widest = Math.max(widest, trigger.offsetWidth); }
-    select(current);
-    trigger.style.minWidth = `${Math.ceil(widest)}px`;
-  };
-  select(value);
-  fitWidth();
-  document.fonts?.ready.then(fitWidth);
-
-  const place = () => {
-    const r = trigger.getBoundingClientRect();
-    list.style.minWidth = `${r.width}px`;
-    // Measure at the left edge first, so the viewport can't squeeze (and wrap) it
-    list.style.left = '0px';
-    list.style.top = '0px';
-    const w = list.offsetWidth;
-    const h = list.offsetHeight;
-    // Flip up when there's no room below, and align to the trigger's right edge
-    // when there's no room to the right
-    const below = r.bottom + 4;
-    const top = below + h > innerHeight - 8 && r.top - h - 4 > 0 ? r.top - h - 4 : below;
-    const vw = document.documentElement.clientWidth; // excludes the scrollbar, unlike innerWidth
-    const start = r.left + w > vw - 8 ? r.right - w : r.left;
-    const left = Math.max(8, Math.min(start, vw - w - 8));
-    list.style.top = `${Math.round(top)}px`;
-    list.style.left = `${Math.round(left)}px`;
-  };
-  const close = () => list.matches(':popover-open') && list.hidePopover();
-
-  // popovertarget makes the trigger the native invoker: a click toggles it, and a
-  // click on the trigger doesn't count as an outside click (so it closes, not reopens)
-  trigger.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); list.showPopover(); }
-  });
-  list.addEventListener('toggle', (e) => {
-    const open = e.newState === 'open';
-    trigger.setAttribute('aria-expanded', String(open));
-    if (open) {
-      place();
-      (items.find((it) => it.dataset.value === value) || items[0]).focus();
-      addEventListener('scroll', close, { passive: true, once: true });
-      addEventListener('resize', close, { once: true });
-    } else if (!document.activeElement || document.activeElement === document.body || list.contains(document.activeElement)) {
-      trigger.focus();
-    }
-  });
-  list.addEventListener('click', (e) => {
-    const it = e.target.closest('.menu__item');
-    if (!it) return;
-    close();
-    if (it.dataset.value !== value) { select(it.dataset.value); onChange(value); }
-  });
-  list.addEventListener('pointermove', (e) => {
-    const it = e.target.closest('.menu__item');
-    if (it && it !== document.activeElement) it.focus({ preventScroll: true });
-  });
-  list.addEventListener('keydown', (e) => {
-    const i = items.indexOf(document.activeElement);
-    const go = (n) => { e.preventDefault(); items[(n + items.length) % items.length].focus(); };
-    if (e.key === 'ArrowDown') go(i + 1);
-    else if (e.key === 'ArrowUp') go(i - 1);
-    else if (e.key === 'Home') go(0);
-    else if (e.key === 'End') go(items.length - 1);
-    else if (e.key === 'Tab') close();
-  });
-}
-
 // Class filter: a scrollable row of chips (icon + live count) under the search
 let drawChips = () => {};
 function classChips(classIds) {
@@ -861,45 +638,6 @@ function classChips(classIds) {
     render();
   });
   dragScroll(root);
-}
-
-// Sideways scrolling for a row: touch and trackpads scroll natively; this adds
-// click-and-drag for mice, plus edge fades that show there's more to scroll.
-function dragScroll(el) {
-  const fade = () => {
-    const max = el.scrollWidth - el.clientWidth;
-    el.style.setProperty('--fade-l', el.scrollLeft > 1 ? '32px' : '0px');
-    el.style.setProperty('--fade-r', el.scrollLeft < max - 1 ? '32px' : '0px');
-    el.classList.toggle('is-scrollable', max > 0);
-  };
-  el.addEventListener('scroll', fade, { passive: true });
-  addEventListener('resize', fade);
-  fade();
-
-  let start = null;
-  let dragged = false;
-  el.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse' || e.button !== 0 || el.scrollWidth <= el.clientWidth) return;
-    start = { x: e.clientX, left: el.scrollLeft };
-    dragged = false;
-  });
-  el.addEventListener('pointermove', (e) => {
-    if (!start) return;
-    const dx = e.clientX - start.x;
-    // A few pixels of slack so a normal click never turns into a drag
-    if (!dragged && Math.abs(dx) < 5) return;
-    if (!dragged) { dragged = true; el.setPointerCapture(e.pointerId); el.classList.add('is-dragging'); }
-    el.scrollLeft = start.left - dx;
-  });
-  const end = () => { start = null; el.classList.remove('is-dragging'); };
-  el.addEventListener('pointerup', end);
-  el.addEventListener('pointercancel', end);
-  // Letting go after a drag shouldn't also select the chip under the pointer
-  el.addEventListener('click', (e) => {
-    if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
-  }, true);
-  // For a row that was hidden when this ran: call once it shows to measure its fades
-  return fade;
 }
 
 function bind() {
@@ -956,9 +694,6 @@ function bind() {
     toggle(row.dataset.slug);
   });
 }
-
-// Tooltip lines Wowhead's service has no setting for, stripped when a tooltip is drawn
-const TOOLTIP_JUNK = [/<br>Durability \d+ \/ \d+/g, /Requires Level (<!--rlvl-->)?\d+<br>/g];
 
 async function init() {
   // A remembered officer login, read while the roster loads
@@ -1072,62 +807,8 @@ let officer = null; // { slug: { lastLogin, ilvlExact, upgrades7, unenchanted, l
 let officerDays = { 7: 0 }; // how many days of history the 7-day window really reaches
 let officerSeries = {}; // { 'YYYY-MM-DD': { behind, enchants, levelling, stale } }, one per day
 const off = (m) => officer?.[m.slug] || {};
-
-// The password as a PBKDF2 key that can't be exported: it can derive the decryption key
-// (the file's salt changes whenever it's rewritten), but no script can read it back
-const passwordKey = (password) => crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
-
-// Rejects with a TypeError when the file can't be fetched, and an OperationError when the
-// key doesn't open it (wrong or changed password)
-async function decryptOfficer(base) {
-  const box = await (await fetch('data/officer.enc.json', { cache: 'no-cache' })).json();
-  const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-  const key = await crypto.subtle.deriveKey(
-    { name: 'PBKDF2', salt: unb64(box.salt), iterations: box.iterations, hash: 'SHA-256' },
-    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
-  );
-  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, key, unb64(box.data));
-  // { stats, days7, counts }
-  return JSON.parse(new TextDecoder().decode(plain));
-}
-
-// ── Remembered login ───────────────────────────────────────────────────────
-// Logging in is remembered in this browser for REMEMBER_DAYS after the last visit: the
-// password key (non-extractable, see passwordKey) and the last decrypted data live in
-// IndexedDB. A flag in localStorage, holding only the expiry, lets index.html show the
-// logout icon from the first paint. Logging out removes both.
-const REMEMBER_DAYS = 30;
-const REMEMBER_FLAG = 'officer-remembered';
-// How many tiles the summary showed last (3, or 2 while levelling), so index.html shows as many
-// skeletons and the list doesn't move when the real ones arrive
-const TILES_FLAG = 'officer-tiles';
-function loginStore(mode, fn) {
-  return new Promise((resolve, reject) => {
-    const open = indexedDB.open('selskap', 1);
-    open.onupgradeneeded = () => open.result.createObjectStore('officer');
-    open.onerror = () => reject(open.error);
-    open.onsuccess = () => {
-      const tx = open.result.transaction('officer', mode);
-      const req = fn(tx.objectStore('officer'));
-      tx.oncomplete = () => { open.result.close(); resolve(req.result); };
-      tx.onerror = () => reject(tx.error);
-    };
-  });
-}
-// { key, data, until } or null (none, or storage blocked)
-const loadLogin = () => loginStore('readonly', (store) => store.get('login')).catch(() => null);
-function saveLogin(key, data) {
-  const until = Date.now() + REMEMBER_DAYS * 864e5;
-  try { localStorage.setItem(REMEMBER_FLAG, String(until)); } catch { /* storage blocked */ }
-  return loginStore('readwrite', (store) => store.put({ key, data, until }, 'login')).catch(() => {});
-}
-function forgetLogin() {
-  try {
-    localStorage.removeItem(REMEMBER_FLAG);
-    localStorage.removeItem(TILES_FLAG);
-  } catch { /* storage blocked */ }
-  return loginStore('readwrite', (store) => store.delete('login')).catch(() => {});
-}
+// { stats, days7, counts }
+const decryptOfficer = (key) => decryptFile('data/officer.enc.json', key);
 
 // "i dag", "i går", "3 d", "2 uker", "3 mnd"
 function since(ts) {
@@ -1229,6 +910,8 @@ function sparkline(key, now) {
 function renderOfficerSummary() {
   const box = $('#officer-summary');
   box.hidden = !officer;
+  // The Loot Council once a raid is at max level (the same test as the tiles below)
+  $('#loot-link').hidden = !officer || levelling(data.members, rulesConfig());
   if (!officer) return;
   // Every tile has the same parts: label, number, trend and (with history) its line. The
   // number is the size of its list, and the tile opens that list (an empty one says so, happily)
@@ -1386,42 +1069,10 @@ async function toggleSheetRow(row) {
   sheetBusy = false;
 }
 
-// The list's rule in a popover under the info button (design system Popover: the native
-// popover gives outside-click and Esc dismissal and focus return; this places it under
-// the button, clamped to the viewport, and keeps aria-expanded in sync)
-function infoPopover(trigger, pop) {
-  const GAP = 4;
-  const PAD = 8;
-  const place = () => {
-    const t = trigger.getBoundingClientRect();
-    const p = pop.getBoundingClientRect();
-    // Within the page's visible area (clientWidth leaves out the scrollbar, innerWidth doesn't)
-    const { clientWidth: vw, clientHeight: vh } = document.documentElement;
-    let top = t.bottom + GAP;
-    if (top + p.height + PAD > vh && t.top - p.height - GAP > 0) top = t.top - p.height - GAP;
-    const left = Math.max(PAD, Math.min(t.left, vw - p.width - PAD));
-    pop.style.left = `${Math.round(left)}px`;
-    pop.style.top = `${Math.round(top)}px`;
-  };
-  trigger.setAttribute('aria-expanded', 'false');
-  pop.addEventListener('beforetoggle', (e) => {
-    if (e.newState === 'open') pop.textContent = sheetList.desc(sheetCtx);
-  });
-  pop.addEventListener('toggle', (e) => {
-    trigger.setAttribute('aria-expanded', String(e.newState === 'open'));
-    if (e.newState === 'open') {
-      place();
-      addEventListener('resize', place);
-    } else {
-      removeEventListener('resize', place);
-    }
-  });
-}
-
 function officerSheetInit() {
   const sheet = $('#officer-sheet');
   sheet.querySelector('[data-sheet-info]').innerHTML = tabler('info', 'sheet__close-icon');
-  infoPopover(sheet.querySelector('[data-sheet-info]'), $('#sheet-info'));
+  infoPopover(sheet.querySelector('[data-sheet-info]'), $('#sheet-info'), (pop) => { pop.textContent = sheetList.desc(sheetCtx); });
   $('#officer-summary').addEventListener('click', (e) => {
     const opener = e.target.closest('[data-list]');
     if (opener) openOfficerSheet(opener.dataset.list);
@@ -1430,36 +1081,6 @@ function officerSheetInit() {
     const row = e.target.closest('.sheet-row--button');
     if (row) toggleSheetRow(row);
   });
-}
-
-// ── Sheets (design system) ─────────────────────────────────────────────────
-// What every sheet does: the close button, a click on the backdrop and the scroll area.
-// onClick gets the clicks inside that are the sheet's own
-function sheetInit(sheet, onClick) {
-  sheet.querySelector('[data-sheet-close]').innerHTML = tabler('x', 'sheet__close-icon');
-  sheet.addEventListener('click', (e) => {
-    if (e.target.closest('[data-sheet-close]')) return sheet.close();
-    // Backdrop click: the target is the <dialog> itself, outside its box
-    if (e.target === sheet) {
-      const r = sheet.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) sheet.close();
-      return;
-    }
-    onClick?.(e);
-  });
-  scrollArea(sheet.querySelector('[data-scroll-area]'));
-  dragToClose(sheet);
-}
-
-function showSheet(sheet) {
-  const viewport = sheet.querySelector('.sheet__scroll');
-  viewport.scrollTop = 0;
-  lockScroll(sheet);
-  sheet.showModal();
-  // As in the design system: park focus on the scrolling viewport, so no button shows a
-  // stray ring on open and the arrow keys scroll the list
-  viewport.tabIndex = -1;
-  viewport.focus({ preventScroll: true });
 }
 
 // A character's parses, one boss per row in raid order. With parses in more than one
@@ -1617,115 +1238,6 @@ function newsInit() {
   });
 }
 
-// ── Item sheet (touch screens) ─────────────────────────────────────────────
-// Item tooltips come from Wowhead's tooltip service (what their own tooltip script uses),
-// cleaned and with the worn set pieces marked. Desktop shows one beside the gear slot
-// hovered or focused (itemTipInit); touch screens, which have no hover, a bottom sheet
-const touchOnly = matchMedia('(hover: none)');
-const tooltipCache = new Map();
-
-async function itemTooltip(id, params) {
-  const url = `https://nether.wowhead.com/classic/tooltip/item/${id}?dataEnv=4&locale=0${params ? `&${params}` : ''}`;
-  if (!tooltipCache.has(url)) {
-    tooltipCache.set(url, fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status)))));
-  }
-  try {
-    return await tooltipCache.get(url);
-  } catch (err) {
-    tooltipCache.delete(url);
-    throw err;
-  }
-}
-
-// The tooltip's body: no name (the sheet's title has it; the desktop tooltip adds its own), durability,
-// level requirement or sell price, and no links inside (they'd go nowhere here).
-// worn: the character's item IDs, for the set (Wowhead's service leaves that to the page).
-// Returns { html, tag }: tag is the grey label Wowhead puts on the name's line ("SoD Phase 2"),
-// or null, for whoever draws the name to put beside it
-function tooltipBody(html, worn, missing = false) {
-  const tpl = document.createElement('template');
-  let raw = TOOLTIP_JUNK.reduce((h, re) => h.replace(re, ''), html);
-  // An item that should be enchanted and isn't: a red line where the enchant's green one goes
-  // (Wowhead puts it straight before <!--ps-->), worded as the open view and the sort
-  if (missing) raw = raw.replace('<!--ps-->', '<br><span class="item-tip__missing">Mangler enchant</span><!--ps-->');
-  tpl.innerHTML = raw;
-  const root = tpl.content;
-  // The name, alone or in a small table with the label on its right
-  const name = root.querySelector('b[class^="q"]');
-  const nameTable = name?.closest('table[style*="inline-table"]');
-  const tag = nameTable?.querySelector('th')?.textContent.trim() || null;
-  (nameTable || name)?.remove();
-  root.querySelectorAll('.whtt-sellprice').forEach((el) => el.remove());
-  // The flavour text (the yellow quote at the bottom) goes too; the service has no setting
-  // for it. It's the one yellow line in quotes (Item Level shares the class), with its line break
-  root.querySelectorAll('span.q').forEach((el) => {
-    if (!/^\s*"/.test(el.textContent)) return;
-    if (el.previousSibling?.nodeName === 'BR') el.previousSibling.remove();
-    el.remove();
-  });
-  root.querySelectorAll('a').forEach((a) => {
-    const span = document.createElement('span');
-    span.className = a.className;
-    span.append(...a.childNodes);
-    a.replaceWith(span);
-  });
-  markSet(root, worn);
-  // Class names ("Classes: Shaman") in the site's class colours; Wowhead tags them c{class ID}
-  root.querySelectorAll('span[class^="c"]').forEach((el) => {
-    const cls = CLASSES[el.className.match(/^c(\d+)$/)?.[1]];
-    if (cls) el.style.color = cls.color;
-  });
-  // With the name gone the tooltip can start on empty lines: the line breaks before its first
-  // text go, also those inside an element (Item Level's starts its own line, so without a
-  // line above it, like Sanctified, it began with an empty one)
-  dropLeadingBreaks(root);
-  // Wowhead spaces sections with a whole empty line (a second <br>, or one straight after
-  // the set's piece list); a set gap instead (.item-tip__gap)
-  root.querySelectorAll('br').forEach((br) => {
-    let prev = br.previousSibling;
-    while (prev && (prev.nodeType === Node.COMMENT_NODE || (prev.nodeType === Node.TEXT_NODE && !prev.data.trim()))) prev = prev.previousSibling;
-    if (prev?.nodeName !== 'BR' && prev?.nodeName !== 'DIV') return;
-    const gap = document.createElement('span');
-    gap.className = 'item-tip__gap';
-    br.replaceWith(gap);
-  });
-  const out = document.createElement('div');
-  out.append(root);
-  return { html: out.innerHTML, tag };
-}
-
-// Removes the <br>s in node before its first text; true once that text is reached
-function dropLeadingBreaks(node) {
-  for (let n = node.firstChild; n;) {
-    const next = n.nextSibling;
-    if (n.nodeType === Node.TEXT_NODE && n.data.trim()) return true;
-    if (n.nodeName === 'BR') n.remove();
-    else if (n.nodeType === Node.ELEMENT_NODE && dropLeadingBreaks(n)) return true;
-    n = next;
-  }
-  return false;
-}
-
-// The set, as Wowhead's own tooltip marks it: the pieces worn in their yellow, the
-// count, and the bonuses reached in green. Pieces are tagged <!--si{id}--> in the list
-function markSet(root, worn) {
-  const pieces = [...root.querySelectorAll('.indent > span')];
-  if (!pieces.length) return;
-  const idOf = (el) => [...el.childNodes].find((n) => n.nodeType === Node.COMMENT_NODE && /^si\d+$/.test(n.data))?.data.slice(2);
-  let count = 0;
-  for (const el of pieces) {
-    if (!worn.has(idOf(el))) continue;
-    el.classList.add('q13');
-    count++;
-  }
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    const bonus = n.data.match(/^\((\d+)\) Set/);
-    if (bonus && Number(bonus[1]) <= count) n.parentElement.classList.add('q2');
-    if (/^\s*\(0\/(\d+)\)/.test(n.data)) n.data = n.data.replace(/\(0\//, `(${count}/`);
-  }
-}
-
 function prefetchTooltips(m) {
   for (const item of m?.gear || []) itemTooltip(item.id, itemParams(item, m._stats)).catch(() => {});
 }
@@ -1751,176 +1263,32 @@ function iconTooltip(icon) {
   );
 }
 
-// The gear icon the item sheet shows, so a slow tooltip only fills it if it's still that item's
-let itemSheetIcon = null;
-
 async function openItemSheet(icon) {
-  const sheet = $('#item-sheet');
-  itemSheetIcon = icon;
-  const quality = iconQuality(icon);
-  const pending = iconTooltip(icon);
-  // Wait a moment for the tooltip, so the sheet slides up at its full height instead of
-  // growing mid-slide; slower than that, it opens with a spinner and fills in after
-  const ready = await Promise.race([pending, new Promise((r) => setTimeout(() => r(null), 400))]);
-  const tip = sheet.querySelector('.item-tip');
-  // The label has no room beside the sheet's title (the close button is there), so it
-  // leads the body, on the right as on Wowhead's name line
-  const fill = (res) => { tip.innerHTML = (res.tag ? `<span class="item-tip__tag">${esc(res.tag)}</span>` : '') + res.html; };
-  sheet.querySelector('.sheet__title').innerHTML = `<span class="icon q-${quality}" style="${esc(icon.getAttribute('style') || '')}"></span><span class="t-${quality}">${esc(iconName(icon))}</span>`;
-  if (ready) fill(ready);
-  else tip.innerHTML = `<div class="item-tip__loading">${SPINNER}</div>`;
-  showSheet(sheet);
-  if (ready) return;
-  const res = await pending;
-  // Still this item (not closed, or another opened meanwhile)
-  if (sheet.open && itemSheetIcon === icon) fill(res);
+  openSheetFor($('#item-sheet'), icon, { quality: iconQuality(icon), name: iconName(icon), pending: iconTooltip(icon) });
 }
 
 // ── Item tooltip (desktop) ─────────────────────────────────────────────────
-// Pointing at a gear icon (or tabbing to one in the open view) shows its tooltip right beside
-// it, in a Popover panel, placed like the design system's Tooltip: on the preferred side
-// (the open view's left column's to the right, the right column's to the left, over the
-// item's own name as Wowhead's did; a row's under its strip, so the next icon along stays in
-// sight), flipped when there's no room and kept in the viewport.
-// As with Wowhead's (not the design system's, which can be hovered), it goes the moment the
-// pointer leaves the icon, and the pointer passes through it; scrolling or Esc dismisses it too.
-// Tooltips are prefetched when a character opens (toggle) or the mouse reaches a row's
-// strip, so it shows at once
+// The open view's left column's tooltip goes to the right of its icon, the right column's to
+// the left (over the item's own name, as Wowhead's did), a row's under its strip, so the next
+// icon along stays in sight. Tooltips are prefetched when a character opens (toggle) or the
+// mouse reaches a row's strip, so it shows at once
 function itemTipInit() {
-  const PAD = 8;
-  const GAP = 8;
-  const pop = $('#item-pop');
-  const body = pop.querySelector('.item-tip');
-  // The icon shown, or being fetched for
-  let current = null;
-
-  const place = (icon) => {
-    const t = icon.getBoundingClientRect();
-    const w = pop.offsetWidth;
-    const h = pop.offsetHeight;
-    // The page's visible area: without the scrollbar, which innerWidth counts
-    const vw = document.documentElement.clientWidth;
-    const vh = document.documentElement.clientHeight;
-    const clampX = (x) => Math.round(Math.max(PAD, Math.min(x, vw - w - PAD)));
-    const clampY = (y) => Math.round(Math.max(PAD, Math.min(y, vh - h - PAD)));
-    if (icon.closest('.strip')) {
-      // Under the icon, left edges level, or right edges when there's no room to the right;
-      // over it when there's no room below
-      const below = t.bottom + GAP + h <= vh - PAD;
-      pop.style.left = `${clampX(t.left + w <= vw - PAD ? t.left : t.right - w)}px`;
-      pop.style.top = `${clampY(below ? t.bottom + GAP : t.top - GAP - h)}px`;
-      return;
-    }
-    let side = icon.closest('.doll-col.right') ? 'left' : 'right';
-    if (side === 'right' && t.right + GAP + w > vw - PAD) side = 'left';
-    else if (side === 'left' && t.left - GAP - w < PAD) side = 'right';
-    pop.style.left = `${clampX(side === 'right' ? t.right + GAP : t.left - GAP - w)}px`;
-    pop.style.top = `${clampY(t.top)}px`;
-  };
-  const hide = () => {
-    current?.removeAttribute('aria-describedby');
-    current = null;
-    if (pop.matches(':popover-open')) pop.hidePopover();
-  };
-  const show = async (icon) => {
-    if (icon === current) return;
-    current?.removeAttribute('aria-describedby');
-    current = icon;
-    const res = await iconTooltip(icon);
-    // Moved on while it was fetching
-    if (current !== icon || !icon.isConnected) return;
-    // The name with Wowhead's label ("SoD Phase 2") on its line, as on Wowhead
-    const tag = res.tag ? `<span class="item-pop__tag">${esc(res.tag)}</span>` : '';
-    body.innerHTML = `<div class="item-pop__head"><b class="item-pop__name t-${res.quality}">${esc(iconName(icon))}</b>${tag}</div>${res.html}`;
-    // The border in the item's quality colour (styles.css)
-    pop.dataset.quality = res.quality;
+  itemTips({
+    root: $('#roster'),
+    pop: $('#item-pop'),
+    // An item's icon in the open view, or in a closed row's strip (the mouse only: it's out of
+    // the tab order)
+    target: (e, mouse) => e.target.closest?.(mouse ? '.detail .slot:not(.is-empty) > .icon, .strip .icon[data-item]' : '.detail .slot:not(.is-empty) > .icon'),
+    content: (icon) => iconTooltip(icon).then((res) => ({ ...res, name: iconName(icon) })),
+    side: (icon) => (icon.closest('.strip') ? 'below' : icon.closest('.doll-col.right') ? 'left' : 'right'),
     // The open view's icons are what screen readers reach; a row's strip is hidden from them
-    if (!icon.closest('.strip')) icon.setAttribute('aria-describedby', 'item-pop');
-    if (!pop.matches(':popover-open')) pop.showPopover();
-    place(icon);
-  };
-
-  // An item's icon in the open view, or in a closed row's strip (the mouse only: it's out of
-  // the tab order)
-  const target = (e, strip = false) => !touchOnly.matches
-    && e.target.closest?.(strip ? '.detail .slot:not(.is-empty) > .icon, .strip .icon[data-item]' : '.detail .slot:not(.is-empty) > .icon');
-  const roster = $('#roster');
-  roster.addEventListener('pointerover', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    // Reaching a row's strip: its gear's tooltips, so the first one shows at once
-    const strip = !touchOnly.matches && e.target.closest?.('.row .strip');
-    if (strip) prefetchTooltips(data.members.find((m) => m.slug === strip.closest('.row').dataset.slug));
-    const icon = target(e, true);
-    if (icon) show(icon);
+    describes: (icon) => !icon.closest('.strip'),
+    onMouseOver: (e) => {
+      // Reaching a row's strip: its gear's tooltips, so the first one shows at once
+      const strip = e.target.closest?.('.row .strip');
+      if (strip) prefetchTooltips(data.members.find((m) => m.slug === strip.closest('.row').dataset.slug));
+    },
   });
-  roster.addEventListener('pointerout', (e) => {
-    if (e.pointerType === 'mouse' && target(e, true)) hide();
-  });
-  // Keyboard: tabbing to an item's icon shows it, leaving hides it
-  roster.addEventListener('focusin', (e) => {
-    const icon = target(e);
-    if (icon && e.target.matches(':focus-visible')) show(icon);
-  });
-  roster.addEventListener('focusout', (e) => {
-    if (target(e)) hide();
-  });
-  // The panel is fixed, so it would float away from its icon on scroll: dismiss it instead.
-  // A click anywhere sends it away too
-  addEventListener('scroll', () => current && hide(), { capture: true, passive: true });
-  addEventListener('pointerdown', () => current && hide(), true);
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && current) hide(); }, true);
-}
-
-// Drag a bottom sheet down by its header to close it: it follows the finger, and let go
-// past a quarter of its height (or flicked down) it slides out; otherwise it springs back.
-// The item sheet is one at any width, the others only on phones (styles.css)
-function dragToClose(sheet) {
-  const header = sheet.querySelector('.sheet__header');
-  let start = null;
-  // The last two moves, for the speed at release (the release itself lands where the last move did)
-  let prev = null;
-  let last = null;
-  const offset = (y) => Math.max(0, y - start.y);
-  const settle = (to, then) => {
-    sheet.style.transition = `transform ${MOTION.duration}ms ${MOTION.easing}`;
-    sheet.style.transform = to;
-    setTimeout(() => {
-      sheet.style.transition = '';
-      then?.();
-    }, MOTION.duration);
-  };
-  header.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse' || e.target.closest('button')) return;
-    if (!sheet.classList.contains('sheet--bottom') && !phoneLayout.matches) return;
-    start = { y: e.clientY, t: e.timeStamp };
-    prev = start;
-    last = start;
-    header.setPointerCapture(e.pointerId);
-  });
-  header.addEventListener('pointermove', (e) => {
-    if (!start) return;
-    prev = last;
-    last = { y: e.clientY, t: e.timeStamp };
-    sheet.style.transition = 'none';
-    sheet.style.transform = `translateY(${offset(e.clientY)}px)`;
-  });
-  const end = (e) => {
-    if (!start) return;
-    const dy = offset(e.clientY);
-    // Speed over the last move, in px/ms: a quick flick closes even when short
-    const speed = (last.y - prev.y) / Math.max(1, last.t - prev.t);
-    start = null;
-    if (dy > sheet.offsetHeight / 4 || (dy > 16 && speed > 0.5)) {
-      settle('translateY(100%)', () => {
-        sheet.close();
-        sheet.style.transform = '';
-      });
-    } else {
-      settle('', null);
-    }
-  };
-  header.addEventListener('pointerup', end);
-  header.addEventListener('pointercancel', end);
 }
 
 function parseSheetInit() {
@@ -1941,25 +1309,6 @@ function parseSheetInit() {
 
 function officerInit(login) {
   const btn = $('#officer-btn');
-  const dialog = $('#officer-dialog');
-  const form = dialog.querySelector('form');
-  const input = dialog.querySelector('input');
-  const error = dialog.querySelector('.officer-error');
-  const reveal = dialog.querySelector('[data-reveal]');
-  // Eye toggle: show what's typed, or hide it again
-  const setReveal = (on) => {
-    input.type = on ? 'text' : 'password';
-    reveal.setAttribute('aria-pressed', String(on));
-    reveal.setAttribute('aria-label', on ? 'Skjul passord' : 'Vis passord');
-    reveal.innerHTML = tabler(on ? 'eyeOff' : 'eye', 'officer-reveal__icon');
-  };
-  setReveal(false);
-  // Keep focus (and the caret) in the field while toggling
-  reveal.addEventListener('pointerdown', (e) => e.preventDefault());
-  reveal.addEventListener('click', () => {
-    setReveal(input.type === 'password');
-    input.focus();
-  });
   const setMode = (payload) => {
     officer = payload?.stats || null;
     officerDays = { 7: payload?.days7 ?? 0 };
@@ -1972,48 +1321,18 @@ function officerInit(login) {
     render();
   };
   officerSheetInit();
-  // Logging out asks first
-  const logout = $('#officer-logout');
-  logout.querySelector('[data-cancel]').addEventListener('click', () => logout.close());
-  logout.querySelector('form').addEventListener('submit', () => {
-    // method="dialog" closes it; focus goes back to the corner button, now the lock
-    forgetLogin();
-    setMode(null);
-  });
-  btn.addEventListener('click', (e) => {
-    if (officer) {
-      lockScroll(logout);
-      logout.showModal();
-      // The dialog focuses Avbryt, and iOS Safari rings it even after a tap. Opened with a
-      // tap or click (detail: the click count, 0 from the keyboard), park focus on the
-      // dialog instead, as the sheets do; from the keyboard Avbryt keeps it, so Enter cancels
-      if (e.detail) logout.focus();
-      return;
-    }
-    error.hidden = true;
-    input.value = '';
-    setReveal(false);
-    lockScroll(dialog);
-    dialog.showModal();
-  });
-  // Avbryt is a plain button, not a submit: Enter submits with the form's first submit
-  // button, so a submit-type Avbryt would swallow Enter
-  dialog.querySelector('[data-cancel]').addEventListener('click', () => dialog.close());
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    try {
-      const key = await passwordKey(input.value);
-      const payload = await decryptOfficer(key);
+  const unlock = passwordDialog($('#officer-dialog'), {
+    check: decryptOfficer,
+    done: (key, payload) => {
       saveLogin(key, payload);
-      dialog.close();
       // The dialog hands focus back to the button, which would show its ring after Enter
       btn.blur();
       setMode(payload);
-    } catch {
-      error.hidden = false;
-      input.select();
-    }
+    },
   });
+  // Logging out asks first
+  const logout = logoutDialog($('#officer-logout'), () => setMode(null));
+  btn.addEventListener('click', (e) => (officer ? logout.open(e) : unlock.open()));
 
   // Remembered from an earlier visit: show the last data before the first render (no
   // jump), then decrypt the current file to pick up a newer fetch

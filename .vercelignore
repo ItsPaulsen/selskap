@@ -1,7 +1,8 @@
-# Not served: the page only loads index.html, styles.css, app.js, officer-rules.mjs,
-# classes.mjs, config.json, assets/ and data/, and a character's link goes through api/
+# Not served: the pages only load their HTML, CSS and JS, the shared .mjs modules,
+# config.json, assets/ and data/, and a character's link goes through api/
 .github/
 scripts/
 test/
 README.md
 cron/
+.loot-store.json

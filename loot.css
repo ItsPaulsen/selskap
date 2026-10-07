@@ -1,0 +1,343 @@
+/* The loot council page (loot.html), on top of styles.css: its tokens, cards, chips, menu,
+   sheet and tooltip are the roster's. */
+
+:root {
+  /* The grid's statuses: green as the site's good; orange for a contested item (a warning,
+     not bad news, so not --warn's red); blue for craft and quest, WoW's rare blue lifted to
+     read on the dark */
+  --compete: #e8873a;
+  --craft: #4a9be8;
+}
+
+/* Wider than the roster: the grid's 17 slots fit without sideways scrolling from about
+   1280px. The side padding is the roster's */
+body.loot-page { max-width: 1440px; }
+
+/* Back to the roster: the top-left corner, as the lock is the top-right one */
+.back {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 12px 0 6px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 18px;
+  text-decoration: none;
+  transition: color 150ms var(--ease), background 150ms var(--ease);
+}
+.back svg { width: 16px; height: 16px; }
+@media (hover: hover) and (pointer: fine) {
+  .back:hover { color: var(--bone); background: var(--field); }
+}
+
+/* Locked: one card in the middle saying what it is */
+.loot-locked { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 420px; margin: 48px auto; padding: 32px 24px; text-align: center; }
+.loot-locked[hidden] { display: none; }
+.loot-locked p { margin: 0; color: var(--muted); font-size: 14px; line-height: 18px; }
+.loot-locked strong { display: block; margin-bottom: 4px; color: var(--bone); font-size: 18px; line-height: 24px; font-weight: 500; }
+.loot[hidden] { display: none; }
+
+/* The bar over the cards: views, phase, and how fresh the gear is */
+.loot-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 32px 0 16px; }
+.loot-bar .chips { flex: none; flex-basis: auto; margin: -4px; }
+.loot-sync { flex: 1 1 auto; display: flex; align-items: center; justify-content: flex-end; gap: 2px; color: var(--muted); font-size: 14px; line-height: 18px; }
+/* A small round icon button after the text, lit while its popover is open (as the sheets' info) */
+.info-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 150ms var(--ease), color 150ms var(--ease);
+}
+.info-btn__icon { width: 18px; height: 18px; }
+@media (hover: hover) and (pointer: fine) {
+  .info-btn:hover { background: var(--field); }
+}
+.info-btn[aria-expanded="true"] { background: var(--field); color: var(--bone); }
+/* Where the data comes from: a heading per source, its line under it */
+.sync-info { width: 320px; }
+.info-list { margin: 0; }
+.info-list dt { font-weight: 500; }
+.info-list dd { margin: 2px 0 0; color: var(--muted); }
+.info-list dd + dt { margin-top: 12px; }
+.info-list a { color: var(--bone); }
+/* Chips with only a word in them: even ends */
+.loot .chip:not(:has(.chip__icon)) { padding: 0 14px; }
+
+/* Cards: the roster card's look, with padding all round (no list running to the edge) */
+.loot .card { margin: 0 0 16px; padding: 24px; }
+.loot-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 16px; }
+.loot-card__title { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; }
+.loot-card__note { margin: 0; color: var(--muted); font-size: 14px; line-height: 18px; }
+.loot-view[hidden] { display: none; }
+
+/* This lockout: a pill per raider with what they got (hidden until someone has) */
+.loot-lockout[hidden] { display: none; }
+.lockout-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.lockout { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px 0 4px; border-radius: 999px; background: var(--field); }
+.lockout .spec-icon { width: 32px; height: 32px; border-radius: 999px; }
+.lockout__name { font-size: 14px; line-height: 18px; font-weight: 500; }
+.lockout__items { display: flex; gap: 4px; }
+.lockout__items .icon { width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 999px; background: var(--q-empty) center / 108% no-repeat; }
+
+/* Legend: a dot per colour */
+.loot-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; line-height: 16px; }
+.loot-legend li { display: flex; align-items: center; gap: 6px; }
+.dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 999px; background: var(--field-hover); }
+.dot--obtained { background: var(--good); }
+.dot--competition { background: var(--compete); }
+.dot--craft { background: var(--craft); }
+.dot--override { width: 8px; height: 8px; margin: 1px; background: var(--bar); }
+
+/* The grid: names down the side (pinned while it scrolls sideways), a column per slot */
+.loot-scroll { overflow-x: auto; margin: 0 -24px; padding: 0 24px; scrollbar-width: thin; }
+.loot-grid { width: 100%; border-collapse: separate; border-spacing: 0; }
+.loot-grid th { font-weight: 500; }
+.loot-grid thead th { padding: 0 2px 8px; color: var(--muted); font-size: 11px; line-height: 14px; white-space: nowrap; }
+.loot-grid tbody tr + tr > * { border-top: 1px solid var(--line); }
+.g-name { position: sticky; left: 0; z-index: 1; width: 1%; padding: 0 12px 0 0; background: var(--surface); text-align: left; }
+.g-who { display: flex; align-items: center; gap: 8px; max-width: 168px; }
+.g-who .spec-icon { flex: none; width: 24px; height: 24px; border-radius: 4px; }
+.g-who__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; }
+.g-slot { min-width: 40px; text-align: center; }
+.g-cell { padding: 2px; text-align: center; }
+.g-num { padding: 0 0 0 12px; font-size: 14px; line-height: 18px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+thead .g-num { font-size: 11px; line-height: 14px; }
+.g-of { color: var(--muted); }
+.loot-empty { padding: 32px 0; color: var(--muted); font-size: 14px; text-align: center; }
+.loot-empty .spinner { width: 24px; height: 24px; }
+
+/* A target: the item's icon on its status colour */
+.cell {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--field);
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background 150ms var(--ease);
+}
+/* The status is what the grid is read for, so it's the frame: no quality border here (the
+   tooltip has the item's colour), and 4px of status colour round the icon */
+.cell .icon { width: 28px; height: 28px; border-radius: 4px; background: var(--q-empty) center / 112% no-repeat; }
+.cell--obtained { background: color-mix(in srgb, var(--good) 70%, transparent); }
+.cell--competition { background: var(--compete); }
+.cell--craft { background: var(--craft); }
+/* Done: it steps back (darker and greyer, not see-through, which tinted it green), so what's
+   still needed stands out */
+.cell--obtained .icon { filter: saturate(0.35) brightness(0.6); }
+/* No target in that slot (a two-hander's off hand, a spec without BiS) */
+.cell--none { cursor: default; background: none; }
+button.cell--none { cursor: pointer; }
+@media (hover: hover) and (pointer: fine) {
+  button.cell--none:hover { background: var(--field); }
+}
+.cell--none::before { content: ''; width: 8px; height: 2px; border-radius: 999px; background: var(--hairline); }
+/* Set by an officer: a dot in the corner, ringed in the card's surface */
+.cell.is-override::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: var(--bar);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cell:not(.cell--none):hover { filter: brightness(1.25); }
+}
+.cell:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+/* A target's sheet: what it is, then everyone who wants it */
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; padding: 4px 12px 12px; font-size: 14px; line-height: 20px; }
+.fact { display: contents; }
+.fact dt { color: var(--muted); }
+.fact dd { display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; }
+.fact .spec-icon { flex: none; width: 20px; height: 20px; border-radius: 4px; }
+.is-quiet { color: var(--muted); }
+.cell-sub { display: flex; align-items: baseline; margin: 8px 0 0; padding: 12px 12px 4px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 16px; font-weight: 500; }
+.want-list { margin: 0; padding: 0; list-style: none; }
+.want { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 56px 56px; align-items: center; gap: 12px; min-height: 40px; padding: 8px 12px; font-size: 14px; line-height: 18px; }
+.want .spec-icon { width: 24px; height: 24px; border-radius: 4px; }
+.want__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.want__bis, .want__up { color: var(--bone); font-variant-numeric: tabular-nums; text-align: right; }
+.want__bis { color: var(--muted); }
+.want__up.is-quiet { color: var(--muted); }
+.want__state { color: var(--muted); font-size: 13px; text-align: right; }
+.want:not(.is-has) .want__state { color: var(--compete); }
+.want.is-has { opacity: 0.45; }
+
+/* Item dropped: a big search, then who wants it */
+.drop-search .search { flex: none; }
+.drop-search input {
+  width: 100%;
+  height: 48px;
+  padding: 0 48px 0 44px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--field);
+  font-size: 16px;
+  line-height: 20px;
+  caret-color: var(--caret);
+}
+/* As the roster's search: with text the magnifier fades and the text slides over its place */
+.drop-search input { transition: padding 150ms var(--ease), background 150ms; }
+.drop-search input:not(:placeholder-shown) { padding-left: 20px; }
+.drop-search input:focus-visible { outline: none; background: var(--field-hover); }
+.drop-search input::-webkit-search-cancel-button { display: none; }
+.drop-search .search::before { left: 14px; }
+.drop-search .search__go { top: 8px; right: 8px; }
+.drop-suggest { padding: 4px; max-width: none; }
+.suggest {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 12px 6px 6px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--bone);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.suggest.is-active { background: var(--field-hover); }
+.suggest .icon { width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
+.suggest__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }
+.suggest__count { color: var(--muted); font-size: 13px; line-height: 16px; font-variant-numeric: tabular-nums; }
+.drop-hint { margin: 24px 0 8px; color: var(--muted); font-size: 14px; line-height: 18px; text-align: center; }
+.drop-head { display: flex; align-items: center; gap: 12px; margin: 24px 0 16px; }
+.drop-head .icon { flex: none; width: 40px; height: 40px; border: 1px solid var(--q-empty); border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
+.drop-head__text { display: flex; flex-direction: column; min-width: 0; }
+.drop-head__text b { font-size: 16px; line-height: 20px; font-weight: 500; }
+.drop-head__text span { color: var(--muted); font-size: 13px; line-height: 16px; }
+.drop-sorts { margin: 0 -4px 12px; }
+
+/* One slim line per raider */
+/* The last column as wide as its widest ("Tildelt Angre") */
+.drop-table { display: grid; grid-template-columns: minmax(160px, 1fr) 160px 112px 96px minmax(72px, max-content); }
+.drop-row { display: contents; }
+.drop-row > * { display: flex; align-items: center; min-height: 40px; padding: 0 8px; border-top: 1px solid var(--line); font-size: 14px; line-height: 18px; font-variant-numeric: tabular-nums; }
+.drop-row > :first-child { padding-left: 0; }
+.drop-row > :nth-child(n + 3) { justify-content: flex-end; }
+.drop-row--head > * { min-height: 32px; border-top: 0; color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 500; }
+.drop-row.is-has > * { opacity: 0.45; }
+.drop-row__who { gap: 8px; min-width: 0; }
+.drop-row__who .spec-icon { flex: none; width: 24px; height: 24px; border-radius: 4px; }
+.drop-row__who b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.role { flex: none; padding: 0 6px; border-radius: 999px; background: var(--field); color: var(--muted); font-size: 11px; line-height: 16px; font-weight: 500; }
+.bisbar { gap: 8px; }
+.bisbar__track { position: relative; flex: 1; height: 6px; overflow: hidden; border-radius: 999px; background: var(--field); }
+.bisbar__track i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--bar); }
+.bisbar__num { min-width: 40px; text-align: right; }
+.drop-row__state { color: var(--compete); font-size: 13px; white-space: nowrap; }
+.drop-row.is-has .drop-row__state { color: var(--muted); }
+
+@media (max-width: 639px) {
+  .back span { display: none; }
+  .back { padding: 0; width: 32px; justify-content: center; }
+  .loot-bar { margin-top: 24px; }
+  .loot-sync { flex-basis: 100%; justify-content: flex-start; font-size: 12px; line-height: 16px; }
+  .loot .card { padding: 16px; border-radius: 24px; }
+  .loot-scroll { margin: 0 -16px; padding: 0 16px; }
+  .g-who { max-width: 112px; }
+  .g-who .spec-icon { display: none; }
+  /* Who, BiS count, upgrade and has/needs; the bar and loot count need the room */
+  .drop-table { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+  .drop-row > :nth-child(4) { display: none; }
+  .bisbar__track { display: none; }
+  .bisbar__num { min-width: 0; }
+  .role { display: none; }
+}
+
+/* Officer actions: under a target's facts, and the award in an item's row */
+.cell-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 12px 16px; }
+.award-btn { height: 28px; padding: 0 14px; background: var(--bar); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .award-btn:hover { background: color-mix(in srgb, var(--bar), #fff 12%); }
+}
+.awarded { color: var(--good); font-weight: 500; }
+/* A text button (Angre): the link look, a pointer and a focus ring */
+.link-btn { margin-left: 8px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) {
+  .link-btn:hover { color: var(--bone); }
+}
+/* An awarded row stays readable (it's what was just done), unlike the has-it rows */
+.drop-row.is-has:has(.awarded) > * { opacity: 1; }
+/* Bottom centre, above everything */
+.toast { inset: auto 0 24px; margin: 0 auto; padding: 10px 16px; font-size: 14px; line-height: 18px; }
+
+/* Changing a target: search, the items (best for the spec first), a note, save */
+.cell-sub__note { margin-left: 8px; font-weight: 400; }
+.edit-search { padding: 4px 12px 8px; }
+.edit-search input, .note-field textarea {
+  width: 100%;
+  border: 1px solid transparent;
+  background: var(--field);
+  color: var(--bone);
+  font: inherit;
+  font-size: 14px;
+  line-height: 18px;
+  caret-color: var(--caret);
+}
+.edit-search input { height: 36px; padding: 0 14px; border-radius: 999px; }
+.edit-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.edit-search input:focus-visible, .note-field textarea:focus-visible { outline: none; background: var(--field-hover); }
+.pick-list { margin: 0; padding: 0 0 8px; list-style: none; }
+.pick {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto 18px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--bone);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pick:hover { background: var(--field); }
+}
+.pick:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.pick .icon { width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
+.pick__text { display: flex; flex-direction: column; min-width: 0; }
+.pick__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }
+.pick__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; line-height: 16px; }
+.pick__tag { padding: 0 6px; border-radius: 999px; background: var(--field); color: var(--muted); font-size: 11px; line-height: 16px; font-weight: 500; }
+.pick__check { width: 18px; height: 18px; color: var(--bar); visibility: hidden; }
+.pick.is-selected { background: var(--field); }
+.pick.is-selected .pick__check { visibility: visible; }
+.pick-empty { padding: 8px 12px; color: var(--muted); font-size: 14px; }
+.note-field { display: flex; flex-direction: column; gap: 6px; padding: 4px 12px 12px; color: var(--muted); font-size: 13px; line-height: 16px; }
+.note-field textarea { min-height: 56px; padding: 8px 14px; border-radius: 16px; resize: vertical; }
+.pill-button.is-primary { background: var(--bar); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .pill-button.is-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--bar), #fff 12%); }
+}
+.pill-button:disabled { opacity: 0.45; cursor: default; }

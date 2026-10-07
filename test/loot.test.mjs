@@ -1,0 +1,251 @@
+// Tests for the loot council: items seen (scripts/officer.mjs) and the grid rules
+// (loot-rules.mjs). Run: node --test
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { updateSeen } from '../scripts/officer.mjs';
+import { lootTable, wantedBy, targetItems, lastReset, upgrade, isCraft, isLoot, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../loot-rules.mjs';
+import { handle } from '../api/loot.mjs';
+import { authToken } from '../officer-auth.mjs';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { webcrypto } from 'node:crypto';
+import { GEAR_SLOTS } from '../officer-rules.mjs';
+
+const DAY = 864e5;
+const NOW = Date.parse('2026-10-08T12:00:00Z'); // a Thursday
+const config = { region: 'eu', gearMinLevel: 60, maxLevel: 60 };
+
+test('seen items: the first fetch is "had before", later items are dated', () => {
+  const ekta = { id: 7, slug: 'ekta', gear: [{ slot: 'HEAD', id: 1 }, { slot: 'SHIRT', id: 2 }] };
+  let seen = updateSeen(null, [ekta], {}, '2026-10-01T10:00:00.000Z');
+  assert.deepEqual(seen.chars, { 7: { 1: 0 } });
+  ekta.gear.push({ slot: 'NECK', id: 3 });
+  seen = updateSeen(seen, [ekta], {}, '2026-10-02T10:00:00.000Z');
+  assert.deepEqual(seen.chars['7'], { 1: 0, 3: '2026-10-02T10:00:00.000Z' });
+  // Taken off and back on: still the first date
+  ekta.gear = [{ slot: 'NECK', id: 3 }];
+  seen = updateSeen(seen, [ekta], {}, '2026-10-03T10:00:00.000Z');
+  assert.equal(seen.chars['7']['3'], '2026-10-02T10:00:00.000Z');
+  assert.equal(seen.chars['7']['1'], 0);
+});
+
+test('seen items start from the officer history, by character ID', () => {
+  const members = [{ id: 7, slug: 'ekta', gear: [{ slot: 'HEAD', id: 5 }] }, { id: 8, slug: 'kua', gear: null }];
+  const history = {
+    '2026-09-02': { ekta: { gear: { HEAD: [1, 60] } } },
+    '2026-09-01': { ekta: { gear: { HEAD: [9, 50] } }, gone: { gear: { HEAD: [1, 60] } } },
+    '2026-09-03': { ekta: { gear: { HEAD: [1, 60], NECK: [4, 70] } } },
+  };
+  const seen = updateSeen(null, members, history, '2026-10-01T10:00:00.000Z');
+  assert.deepEqual(seen.chars, { 7: { 9: 0, 1: '2026-09-02T00:00:00.000Z', 4: '2026-09-03T00:00:00.000Z', 5: '2026-10-01T10:00:00.000Z' } });
+});
+
+test('the weekly reset: Wednesday 04:00 UTC in the EU', () => {
+  assert.equal(new Date(lastReset('eu', NOW)).toISOString(), '2026-10-07T04:00:00.000Z');
+  assert.equal(new Date(lastReset('eu', Date.parse('2026-10-07T03:59:00Z'))).toISOString(), '2026-09-30T04:00:00.000Z');
+  assert.equal(new Date(lastReset('eu', Date.parse('2026-10-07T04:00:00Z'))).toISOString(), '2026-10-07T04:00:00.000Z');
+  assert.equal(new Date(lastReset('us', NOW)).toISOString(), '2026-10-06T15:00:00.000Z');
+});
+
+// A small loot.json: a mage spec with one phase-1 set, and items by ID
+const item = (extra) => ({ name: 'x', icon: 'i', type: 1, quality: 4, ilvl: 70, stats: {}, sources: [{ kind: 'drop', zone: 1, boss: 2 }], ...extra });
+const set = (bySlot) => GEAR_SLOTS.map((_, i) => bySlot[i] || 0);
+const loot = {
+  source: { repo: 'wowsims/test' },
+  specs: {
+    mage: {
+      weights: { stats: { 3: 1 }, mainHandDps: 0, offHandDps: 0, rangedDps: 0 },
+      sets: { p1_fire: { phase: 1, variant: 'fire', items: set({ 0: 100, 1: 101, 10: 110, 11: 111, 12: 112 }) } },
+    },
+  },
+  items: {
+    100: item({ stats: { 3: 20 } }),
+    101: item({ type: 2, sources: [{ kind: 'crafted' }] }),
+    110: item({ type: 11, stats: { 3: 10 } }),
+    111: item({ type: 11, stats: { 3: 12 } }),
+    112: item({ type: 12, stats: { 3: 99 } }),
+    200: item({ stats: { 3: 10 } }),
+    210: item({ type: 11, stats: { 3: 5 } }),
+    211: item({ type: 11, stats: { 3: 8 } }),
+  },
+};
+// loot-specs.mjs has no table for the test repo: give these mages one through the real one
+loot.source.repo = 'wowsims/sod';
+const mage = (id, name, gear = []) => ({ id, name, slug: name.toLowerCase(), level: 60, rank: 2, classId: 8, spec: { name: 'Fire' }, gear });
+
+test('the table: targets, what they have, competition and BiS counts', () => {
+  const a = mage(1, 'Ana', [{ slot: 'HEAD', id: 200 }, { slot: 'FINGER_1', id: 210 }, { slot: 'FINGER_2', id: 211 }]);
+  const b = mage(2, 'Ben', [{ slot: 'FINGER_2', id: 110 }]);
+  const levelling = { ...mage(3, 'Cia'), level: 40 };
+  const trial = { ...mage(4, 'Dag'), rank: 3 };
+  const seen = { chars: { 1: { 112: '2026-10-07T20:00:00.000Z' }, 2: { 100: '2026-09-01T20:00:00.000Z' } } };
+  const { rows } = lootTable({ loot, members: [b, a, levelling, trial], seen, phase: 1, config, now: NOW });
+
+  assert.deepEqual(rows.map((r) => r.member.name), ['Ana', 'Ben']);
+  const [ra, rb] = rows;
+  const status = (row) => Object.fromEntries(row.cells.filter((c) => c.item).map((c) => [c.item, c.status]));
+  // Head: Bb wore it once (in their bags now), so only Aa needs it
+  assert.deepEqual(status(ra), { 100: 'open', 101: 'craft', 110: 'open', 111: 'competition', 112: 'obtained' });
+  // Bb wears ring 110 in the other ring slot: rings match in either slot
+  assert.deepEqual(status(rb), { 100: 'obtained', 101: 'craft', 110: 'obtained', 111: 'competition', 112: 'open' });
+  assert.deepEqual(ra.bis, { have: 1, of: 5 });
+  assert.equal(ra.noComp, 2);
+  // Targets first worn since Wednesday's reset
+  assert.deepEqual(ra.lockout, [112]);
+  assert.deepEqual(rb.lockout, []);
+});
+
+test('officer overrides: a target per phase, obtained marks and the gear set', () => {
+  const a = mage(1, 'Ana');
+  const overrides = {
+    targets: { 1: { 1: { 0: { item: 200, note: 'Cheaper' } } }, 2: { 1: { 1: { item: 100 } } } },
+    obtained: { 1: { 110: { at: '2026-10-01T20:00:00.000Z' } } },
+  };
+  const [row] = lootTable({ loot, members: [a], seen: null, overrides, phase: 1, config, now: NOW }).rows;
+  assert.deepEqual(row.cells[0], { ...row.cells[0], item: 200, override: true, note: 'Cheaper', wowsims: 100, status: 'open' });
+  // The phase-2 override doesn't show in phase 1
+  assert.equal(row.cells[1].item, 101);
+  assert.equal(row.cells[10].status, 'obtained');
+});
+
+test('upgrade %: against what is worn, weakest ring, none for trinkets', () => {
+  const w = loot.specs.mage.weights;
+  assert.equal(score(loot.items[100], w, 0), 20);
+  assert.equal(upgrade(loot, w, { 0: 200 }, 0, 100), 1);
+  // A ring replaces the weaker one worn (5), not the slot's own
+  assert.equal(upgrade(loot, w, { 10: 211, 11: 210 }, 10, 110), 1);
+  assert.equal(upgrade(loot, w, {}, 12, 112), null);
+  // Nothing worn there, or an item WoWSims doesn't know: no number
+  assert.equal(upgrade(loot, w, {}, 0, 100), null);
+  assert.equal(upgrade(loot, w, { 0: 999 }, 0, 100), null);
+  assert.equal(upgrade(loot, null, { 0: 200 }, 0, 100), null);
+});
+
+test('upgrade %: weapons as a set', () => {
+  const items = {
+    1: { type: 13, hand: 4, stats: { 3: 30 } }, // two-hander
+    2: { type: 13, hand: 1, stats: { 3: 15 } },
+    3: { type: 13, hand: 3, stats: { 3: 5 } },
+    4: { type: 13, hand: 1, stats: { 3: 20 } },
+  };
+  const l = { items };
+  const w = { stats: { 3: 1 }, mainHandDps: 0, offHandDps: 0, rangedDps: 0 };
+  // A two-hander against main and off hand together
+  assert.equal(upgrade(l, w, { 14: 2, 15: 3 }, 14, 1), 0.5);
+  // A main hand keeps the off hand
+  assert.equal(upgrade(l, w, { 14: 2, 15: 3 }, 14, 4), 0.25);
+  // From a two-hander to a main hand alone
+  assert.equal(upgrade(l, w, { 14: 1 }, 14, 4), (20 - 30) / 30);
+  // An off hand next to a two-hander doesn't add up
+  assert.equal(upgrade(l, w, { 14: 1 }, 15, 3), null);
+});
+
+test('craft and loot', () => {
+  assert.equal(isCraft({ sources: [{ kind: 'crafted' }, { kind: 'quest' }] }), true);
+  assert.equal(isCraft({ sources: [{ kind: 'crafted' }, { kind: 'drop' }] }), false);
+  assert.equal(isCraft({}), false);
+  assert.equal(isLoot({ quality: 4, sources: [{ kind: 'vendor', zone: 1 }] }), true);
+  assert.equal(isLoot({ quality: 4, sources: [{ kind: 'vendor', npc: 'Quartermaster' }] }), false);
+  assert.equal(isLoot({ quality: 3, sources: [{ kind: 'drop' }] }), false);
+});
+
+test('loot last 4 weeks: raid loot first worn in the last 28 days', () => {
+  const a = mage(1, 'Ana');
+  const iso = (daysAgo) => new Date(NOW - daysAgo * DAY).toISOString();
+  const seen = { chars: { 1: { 100: iso(3), 110: iso(27), 111: iso(29), 101: iso(1), 200: 0 } } };
+  const [row] = lootTable({ loot, members: [a], seen, phase: 1, config, now: NOW }).rows;
+  // 100 and 110; 111 is too old, 101 is crafted, 200 was had before
+  assert.equal(row.loot28, 2);
+});
+
+test('wanted by: needs first, fewest BiS first, has-it last; search counts', () => {
+  const a = mage(1, 'Ana');
+  const b = mage(2, 'Ben', [{ slot: 'HEAD', id: 100 }]);
+  const c = mage(3, 'Cia', [{ slot: 'FINGER_1', id: 110 }]);
+  const table = lootTable({ loot, members: [a, b, c], seen: null, phase: 1, config, now: NOW });
+  assert.deepEqual(wantedBy(table, loot, 100).map((w) => [w.row.member.name, w.cell.has]), [['Ana', false], ['Cia', false], ['Ben', true]]);
+  assert.deepEqual(wantedBy(table, loot, 110).map((w) => w.row.member.name), ['Ana', 'Ben', 'Cia']);
+  const counts = Object.fromEntries(targetItems(table).map((t) => [t.item, [t.need, t.want]]));
+  assert.deepEqual(counts[100], [2, 3]);
+});
+
+test('an award counts from when it was given, and a later sighting changes nothing', () => {
+  const a = mage(1, 'Ana');
+  const iso = (daysAgo) => new Date(NOW - daysAgo * DAY).toISOString();
+  const overrides = parseEdits({ [editField.obtained(1, 100)]: { at: iso(0.2), award: true } });
+  let [row] = lootTable({ loot, members: [a], seen: null, overrides, phase: 1, config, now: NOW }).rows;
+  assert.equal(row.cells[0].status, 'obtained');
+  assert.deepEqual(row.cells[0].marked, { at: iso(0.2), award: true });
+  assert.deepEqual(row.lockout, [100]);
+  assert.equal(row.loot28, 1);
+  // The next fetch sees it worn: still the award's date, still one item
+  [row] = lootTable({ loot, members: [a], seen: { chars: { 1: { 100: iso(0.1) } } }, overrides, phase: 1, config, now: NOW }).rows;
+  assert.deepEqual(row.lockout, [100]);
+  assert.equal(row.loot28, 1);
+  // Had before we watched: a mark doesn't make it new loot
+  [row] = lootTable({ loot, members: [a], seen: { chars: { 1: { 100: 0 } } }, overrides, phase: 1, config, now: NOW }).rows;
+  assert.equal(row.loot28, 0);
+});
+
+test('edits: only the fields and values the page makes', () => {
+  assert.equal(validEdit('obtained:12:345', { at: '2026-10-07T20:00:00Z', award: true }), true);
+  assert.equal(validEdit('obtained:12:345', { at: 'yesterday' }), false);
+  assert.equal(validEdit('target:8:12:16', { item: 5, note: 'x' }), true);
+  assert.equal(validEdit('target:8:12:17', { item: 5 }), false);
+  assert.equal(validEdit('target:8:12:3', { item: 5, note: 'x'.repeat(201) }), false);
+  assert.equal(validEdit('set:12', { variant: 'frost' }), true);
+  assert.equal(validEdit('__proto__', { variant: 'x' }), false);
+  assert.deepEqual(parseEdits({ 'target:8:12:3': { item: 5 }, 'obtained:12:9': { at: 'x' }, 'set:12': { variant: 'frost' }, nope: {} }),
+    { targets: { 8: { 12: { 3: { item: 5 } } } }, obtained: { 12: { 9: { at: 'x' } } }, sets: { 12: 'frost' } });
+});
+
+test('the API: the right token reads and writes, anything else is refused', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'loot-api-'));
+  const env = { OFFICER_PASSWORD: 'hunter2', LOOT_STORE_FILE: path.join(dir, 'store.json') };
+  const base = await webcrypto.subtle.importKey('raw', new TextEncoder().encode('hunter2'), 'PBKDF2', false, ['deriveKey']);
+  const good = await authToken(webcrypto.subtle, base);
+  const req = (method, token, body) => new Request('http://x/api/loot', { method, headers: { Authorization: `Bearer ${token}` }, body: body && JSON.stringify(body) });
+  const field = editField.obtained(7, 100);
+  const value = { at: '2026-10-07T20:00:00.000Z', award: true };
+
+  assert.equal((await handle('GET', req('GET', 'wrong'), env)).status, 401);
+  assert.equal((await handle('POST', req('POST', 'wrong', { field, value }), env)).status, 401);
+  assert.equal((await handle('POST', req('POST', good, { field: 'evil', value }), env)).status, 400);
+  assert.equal((await handle('POST', req('POST', good, { field, value: { at: 'never' } }), env)).status, 400);
+  assert.equal((await handle('POST', req('POST', good, { field, value }), env)).status, 200);
+  assert.deepEqual(await (await handle('GET', req('GET', good), env)).json(), { edits: { [field]: value } });
+  assert.equal((await handle('POST', req('POST', good, { field, value: null }), env)).status, 200);
+  assert.deepEqual(await (await handle('GET', req('GET', good), env)).json(), { edits: {} });
+  // No password on the server: nothing gets in (only the local server opens it up)
+  assert.equal((await handle('GET', req('GET', good), { LOOT_STORE_FILE: env.LOOT_STORE_FILE })).status, 503);
+  await fs.rm(dir, { recursive: true, force: true });
+});
+
+test('which items fit a slot for a class', () => {
+  const MAGE = 8, WARRIOR = 1, HUNTER = 3, PRIEST = 5;
+  assert.equal(fitsSlot({ type: 1, armor: 1 }, 0, MAGE), true);
+  assert.equal(fitsSlot({ type: 1, armor: 4 }, 0, MAGE), false);
+  assert.equal(fitsSlot({ type: 1, armor: 4 }, 0, WARRIOR), true);
+  assert.equal(fitsSlot({ type: 1 }, 1, MAGE), false); // a helm isn't a neck
+  assert.equal(fitsSlot({ type: 11 }, 11, MAGE), true); // rings in either ring slot
+  assert.equal(fitsSlot({ type: 5, armor: 1, classes: [9] }, 4, MAGE), false); // a warlock's tier
+  assert.equal(fitsSlot({ type: 13, hand: 4 }, 14, MAGE), true); // a staff in the main hand
+  assert.equal(fitsSlot({ type: 13, hand: 4 }, 15, MAGE), false);
+  assert.equal(fitsSlot({ type: 13, hand: 2 }, 15, MAGE), false); // no dual wield
+  assert.equal(fitsSlot({ type: 13, hand: 2 }, 15, WARRIOR), true);
+  assert.equal(fitsSlot({ type: 13, hand: 3, weapon: 7 }, 15, MAGE), false); // no shields
+  assert.equal(fitsSlot({ type: 13, hand: 3, weapon: 5 }, 15, MAGE), true); // held in off hand
+  assert.equal(fitsSlot({ type: 14, ranged: 8 }, 16, PRIEST), true); // wand
+  assert.equal(fitsSlot({ type: 14, ranged: 8 }, 16, HUNTER), false);
+  assert.equal(fitsSlot({ type: 14, ranged: 1 }, 16, HUNTER), true);
+});
+
+test('candidates for a slot: best for the spec first, and the search narrows them', () => {
+  const [row] = lootTable({ loot, members: [mage(1, 'Ana')], seen: null, phase: 1, config, now: NOW }).rows;
+  assert.deepEqual(slotCandidates(loot, row, 0).map((c) => c.id), [100, 200]);
+  assert.deepEqual(slotCandidates(loot, row, 10).map((c) => c.id), [111, 110, 211, 210]);
+  loot.items[200].name = 'Hood of Testing';
+  assert.deepEqual(slotCandidates(loot, row, 0, 'hood').map((c) => c.id), [200]);
+});

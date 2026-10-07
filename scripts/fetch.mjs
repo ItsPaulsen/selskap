@@ -7,6 +7,7 @@ import { connect, staticNamespace } from './blizzard.mjs';
 import { updateOfficerData, dataSource } from './officer.mjs';
 import { fetchParses } from './parses.mjs';
 import { newEvents } from './events.mjs';
+import { updateLoot } from './wowsims.mjs';
 import { isRaider } from '../officer-rules.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -64,6 +65,8 @@ const members = roster.members.map((m) => {
   // The API already gives us a URL-safe name in the character link
   const slug = new URL(c.key.href).pathname.split('/').pop();
   return {
+    // Blizzard's character ID: stays the same through a rename (the loot council keys by it)
+    id: c.id,
     name: c.name,
     slug,
     level: c.level,
@@ -238,6 +241,11 @@ members.sort((a, b) => a.name.localeCompare(b.name));
 // Encrypted officer stats (last login, gear over time); runs every time, since logins
 // change even when the public roster doesn't
 await updateOfficerData(members, logins, new URL('data/', root), cfg);
+
+// WoWSims' BiS lists and items for the loot council (scripts/wowsims.mjs). Only reads WoWSims
+// when it has a new commit or someone wears an item it hasn't looked up, and keeps the last
+// data/loot.json if that fails
+await updateLoot(cfg, new URL('data/', root), { worn: allItems.map((g) => g.id) });
 
 // What's new since the last run (scripts/events.mjs): the log keeps every event, for the
 // race to max level and so nothing is said twice

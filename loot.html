@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loot Council</title>
+  <!-- Officers only: no preview when the link is shared, and not for search engines -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#121316">
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="loot.css">
+  <!-- Logged in and remembered (the flag holds only the expiry): the page's skeletons and the
+       logout icon from the first paint, instead of the locked card (loot.js takes over) -->
+  <script>try { if (Number(localStorage.getItem('officer-remembered')) > Date.now()) document.documentElement.classList.add('is-unlocked'); } catch { /* storage blocked */ }</script>
+</head>
+<body class="loot-page">
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__art"></div>
+    <div class="fog"><i></i><i></i><i></i></div>
+    <div class="backdrop__veil"></div>
+  </div>
+  <header class="top">
+    <!-- Back to the roster, where the officer tiles and this page's entry are -->
+    <a class="back" href="/" aria-label="Til medlemslisten">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg>
+      <span id="guild-name">Selskap</span>
+    </a>
+    <h1>Loot Council</h1>
+  </header>
+
+  <main>
+    <!-- Not logged in: the page is officers' only -->
+    <section class="card loot-locked" id="loot-locked" hidden>
+      <p><strong>Bare for offiserer</strong>Lås opp med offiserpassordet for å se Loot Council.</p>
+      <button class="pill-button" type="button" id="loot-unlock">Lås opp</button>
+    </section>
+
+    <div class="loot" id="loot" hidden>
+      <!-- The two views, the phase, and how fresh the gear is -->
+      <div class="loot-bar">
+        <div class="chips loot-views" role="group" aria-label="Visning">
+          <button class="chip" type="button" data-view="grid" aria-pressed="true">Oversikt</button>
+          <button class="chip" type="button" data-view="drop" aria-pressed="false">Item droppet</button>
+        </div>
+        <div class="menu" id="phase-menu"></div>
+        <!-- How fresh the gear is; the info button says where everything comes from -->
+        <div class="loot-sync">
+          <span id="loot-sync"></span>
+          <button class="info-btn" type="button" aria-label="Om dataene" popovertarget="sync-info" data-sync-info></button>
+          <div class="popover popover--panel sync-info" id="sync-info" popover></div>
+        </div>
+      </div>
+
+      <section class="loot-view" data-view="grid">
+        <!-- Targets first worn since the weekly reset, to share in Discord -->
+        <section class="card loot-lockout" id="loot-lockout" aria-labelledby="lockout-title" hidden>
+          <header class="loot-card__head">
+            <h2 class="loot-card__title" id="lockout-title">Denne IDen</h2>
+            <p class="loot-card__note" id="lockout-note"></p>
+          </header>
+          <ul class="lockout-list" id="lockout-list"></ul>
+        </section>
+
+        <section class="card loot-grid-card" aria-labelledby="grid-title">
+          <header class="loot-card__head">
+            <h2 class="loot-card__title" id="grid-title">Mål</h2>
+            <ul class="loot-legend" aria-label="Fargene">
+              <li><i class="dot dot--obtained"></i>Har</li>
+              <li><i class="dot dot--competition"></i>Konkurranse</li>
+              <li><i class="dot dot--open"></i>Ingen konkurranse</li>
+              <li><i class="dot dot--craft"></i>Craft / quest</li>
+              <li><i class="dot dot--override"></i>Endret av offiser</li>
+            </ul>
+          </header>
+          <div class="loot-scroll" id="loot-scroll">
+            <table class="loot-grid" id="loot-grid"></table>
+          </div>
+        </section>
+      </section>
+
+      <section class="loot-view" data-view="drop" hidden>
+        <section class="card loot-drop">
+          <div class="drop-search">
+            <span class="search">
+              <input id="drop-search" type="search" placeholder="Hvilket item droppet?" aria-label="Hvilket item droppet?" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="drop-suggest" aria-autocomplete="list">
+              <span class="search__go">
+                <button class="search__btn" type="button" aria-label="Tøm søk" data-search-clear>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>
+                </button>
+              </span>
+            </span>
+            <div class="popover drop-suggest" id="drop-suggest" popover="manual" role="listbox" aria-label="Items"></div>
+          </div>
+          <div class="drop-result" id="drop-result"></div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <button class="officer-btn" id="officer-btn" type="button" aria-label="Offisersvisning">
+      <svg class="officer-btn__icon officer-btn__icon--lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg>
+      <svg class="officer-btn__icon officer-btn__icon--logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2"/><path d="M9 12h12l-3 -3"/><path d="M18 15l3 -3"/></svg>
+    </button>
+  </footer>
+
+  <dialog class="officer-dialog" id="officer-dialog" aria-labelledby="officer-title">
+    <form method="dialog">
+      <h2 id="officer-title">Offiserer</h2>
+      <p>Skriv inn passordet.</p>
+      <div class="officer-field">
+        <input type="password" name="password" autocomplete="current-password" aria-label="Passord" required>
+        <button class="search__btn officer-reveal" type="button" aria-label="Vis passord" aria-pressed="false" data-reveal></button>
+      </div>
+      <p class="officer-error" hidden>Feil passord.</p>
+      <div class="officer-actions">
+        <button type="button" data-cancel>Avbryt</button>
+        <button type="submit">Lås opp</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="officer-dialog" id="officer-logout" aria-labelledby="officer-logout-title" tabindex="-1">
+    <form method="dialog">
+      <h2 id="officer-logout-title">Logg ut?</h2>
+      <p>Loot Council skjules igjen.</p>
+      <div class="officer-actions">
+        <button type="button" data-cancel>Avbryt</button>
+        <button class="is-danger" type="submit">Logg ut</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- A target: the item, whose it is, and everyone else who wants it (design system Sheet) -->
+  <dialog class="sheet" id="cell-sheet" aria-labelledby="cell-sheet-title">
+    <div class="sheet__inner">
+      <header class="sheet__header">
+        <h2 class="sheet__title item-sheet__title" id="cell-sheet-title"></h2>
+        <div class="sheet__actions">
+          <button class="sheet__close" type="button" aria-label="Lukk" data-sheet-close></button>
+        </div>
+      </header>
+      <div class="sheet__body scroll-area" data-scroll-area>
+        <div class="scroll-area__viewport sheet__scroll"><div class="cell-detail"></div></div>
+        <div class="scroll-area__bar" aria-hidden="true"><div class="scroll-area__thumb"></div></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- A short message at the bottom (a save that failed) -->
+  <div class="popover toast" id="toast" popover="manual" role="status"></div>
+
+  <!-- An item's tooltip on desktop, under the icon hovered (item-tips.mjs) -->
+  <div class="popover popover--panel item-pop" id="item-pop" popover="manual" role="tooltip"><div class="item-tip"></div></div>
+
+  <script type="module" src="loot.js"></script>
+</body>
+</html>
