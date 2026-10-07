@@ -6,7 +6,7 @@
 // draws them. Data: data/roster.json, data/loot.json (WoWSims, scripts/wowsims.mjs) and
 // data/seen.enc.json (when each character first wore each item, scripts/officer.mjs).
 
-import { $, esc, ICON_URL, SPINNER, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll } from './ui.mjs';
+import { $, esc, ICON_URL, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll } from './ui.mjs';
 import { itemTooltip, tooltipBody, itemTips } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 import { lootTable, wantedBy, targetItems, isLoot, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
@@ -174,6 +174,7 @@ function phaseMenu() {
   menu($('#phase-menu'), {
     label: 'Phase',
     value: String(state.phase),
+    compactIcon: 'stack',
     options,
     onChange: (v) => {
       state.phase = Number(v);
@@ -218,7 +219,7 @@ function renderCell(row, c, hit = false) {
   }
   const it = item(c.item);
   const name = it?.name || `Item ${c.item}`;
-  return `<td class="g-cell"><button class="cell cell--${c.status}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ${STATUS[c.status].toLowerCase()}`)}"><span class="icon q-${quality(it)}"${iconStyle(it?.icon)}></span></button></td>`;
+  return `<td class="g-cell"><button class="cell cell--${c.status}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ${STATUS[c.status].toLowerCase()}`)}"><span class="icon"${iconStyle(it?.icon)}></span></button></td>`;
 }
 
 // ── Item search and armour filter ──────────────────────────────────────────
@@ -391,7 +392,20 @@ const gridRow = (r, hits) => `
         <td class="g-num">${r.bis.of ? `<b class="g-have">${r.bis.have}</b><span class="g-of">/${r.bis.of}</span>` : '<span class="g-dash" aria-label="Ingen BiS"></span>'}</td>
       </tr>`;
 
+// No BiS from WoWSims for anyone (a game it doesn't cover yet, or a repo loot-specs.mjs has no
+// table for): say so over the grid, and that targets can be picked by hand
+function renderNote() {
+  const none = table.rows.length > 0 && !table.rows.some((r) => r.set);
+  const note = $('#loot-note');
+  note.hidden = !none;
+  if (none) note.textContent = `WoWSims har ingen BiS-lister for denne guilden ennå.${table.rows.some(canEdit) ? ' Trykk på en rute for å velge mål selv.' : ''}`;
+}
+
+// The grid's edge fade (dragScroll's), for after it's drawn: a search can change its width
+let gridFade = () => {};
+
 function renderGrid() {
+  requestAnimationFrame(() => gridFade());
   const grid = $('#loot-grid');
   if (!table.rows.length) {
     grid.innerHTML = `<tbody><tr><td class="loot-empty">Ingen raidere på level ${config.maxLevel || 60} ennå.</td></tr></tbody>`;
@@ -584,6 +598,7 @@ const refreshSheet = () => $('#cell-sheet').open && sheetAt && renderSheet();
 function render() {
   renderLockout();
   renderArmorChips();
+  renderNote();
   renderGrid();
   refreshSheet();
 }
@@ -650,12 +665,14 @@ async function init() {
   const syncFog = () => fog?.classList.toggle('is-paused', document.hidden);
   document.addEventListener('visibilitychange', syncFog);
   syncFog();
-  $('#loot-grid').innerHTML = `<tbody><tr><td class="loot-empty">${SPINNER}</td></tr></tbody>`;
   try {
     const get = (path) => fetch(path, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${path}: ${r.status}`))));
     [roster, config, loot] = await Promise.all([get('data/roster.json'), get('config.json'), get('data/loot.json')]);
   } catch {
-    $('#loot-grid').innerHTML = '<tbody><tr><td class="loot-empty">Fant ikke WoWSims-dataene (data/loot.json).</td></tr></tbody>';
+    // No data/loot.json: no WoWSims repo set up (config.json's wowsims) for this game yet
+    $('#loot-note').hidden = false;
+    $('#loot-note').textContent = 'WoWSims har ingen BiS-lister for denne guilden ennå.';
+    $('#loot-grid').innerHTML = '';
     $('#loot').hidden = false;
     return;
   }
@@ -699,9 +716,11 @@ async function init() {
     sheetAt = null;
     editing = null;
   });
-  // The line after the pinned names, while the grid is scrolled sideways
+  // The line after the pinned names, while the grid is scrolled sideways; the right edge's fade
+  // and mouse dragging as the chips have (re-measured whenever the grid is drawn)
   const scroller = $('#loot-scroll');
   scroller.addEventListener('scroll', () => scroller.classList.toggle('is-scrolled', scroller.scrollLeft > 0), { passive: true });
+  gridFade = dragScroll(scroller);
   $('#loot-grid').addEventListener('click', (e) => {
     const cell = e.target.closest('button.cell[data-slot]');
     if (cell) openCell(cell.closest('tr').dataset.char, Number(cell.dataset.slot));
@@ -718,13 +737,15 @@ async function init() {
       () => ({ quality: quality(it), name: it?.name || '', html: '<p class="item-tip__error">Fikk ikke hentet detaljene.</p>' }),
     );
   };
+  // Not on the grid's cells: in that many icons it would pop up all the time, and a click shows
+  // the item in the sheet (its title's icon has the tooltip)
   itemTips({
     root: $('#loot'),
     pop: $('#item-pop'),
-    target: (e) => e.target.closest?.('[data-item]'),
+    target: (e) => e.target.closest?.('[data-item]:not(.cell)'),
     content: tipContent,
     side: () => 'below',
-    describes: (el) => el.matches('button'),
+    describes: () => false,
   });
   // In the sheet too (the target list and the title's icon): to its left, over the page
   itemTips({

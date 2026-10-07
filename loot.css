@@ -11,9 +11,9 @@
   --override: #a56ef0;
 }
 
-/* Wider than the roster: the grid's 17 slots fit without sideways scrolling from about
-   1280px. The side padding is the roster's */
-body.loot-page { max-width: 1440px; }
+/* Wider than the roster (Tailwind's lg, 1024): its xl, 1280, where the grid's 17 slots fit
+   without sideways scrolling (it needs 966). The side padding is the roster's */
+body.loot-page { max-width: 1280px; }
 
 /* Back to the roster: the top-left corner, as the lock is the top-right one, and styled as it */
 .back {
@@ -44,10 +44,19 @@ body.loot-page { max-width: 1440px; }
 .loot-locked p { margin: 0; color: var(--muted); font-size: 14px; line-height: 18px; }
 .loot-locked strong { display: block; margin-bottom: 4px; color: var(--bone); font-size: 18px; line-height: 24px; font-weight: 500; }
 .loot[hidden] { display: none; }
+/* A remembered login (index.html's flag, set in the head): the page and its skeletons from the
+   first paint, not the locked card, until loot.js knows */
+.is-unlocked .loot[hidden] { display: block; }
+.is-unlocked .loot-locked { display: none; }
+/* Skeletons (design system): a cell, the name and the BiS count, each its real size */
+.sk-cell { display: inline-block; width: 28px; height: 28px; border-radius: 4px; vertical-align: middle; }
+.sk-bis { width: 32px; height: 10px; margin: 4px 0 4px auto; border-radius: 999px; }
+/* The phase menu's size ("Phase 8" and its chevron; 40 on phones, the icon button) */
+.sk-phase { width: 114px; }
 
 /* The bar over the cards: views, phase, and how fresh the gear is */
-.loot-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 32px 0 16px; }
-.loot-bar .menu { margin-left: auto; }
+/* 32 down from the heading to the first card, as everywhere */
+.loot { margin-top: 32px; }
 /* A small round icon button after a title, lit while its popover is open (as the sheets' info) */
 .info-btn {
   display: inline-grid;
@@ -79,7 +88,8 @@ body.loot-page { max-width: 1440px; }
 
 /* Cards: the roster card's look, with padding all round (no list running to the edge) */
 .loot .card { margin: 0 0 16px; padding: 24px; }
-.loot-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 16px; }
+/* 8 between the title and the legend when it wraps under it (narrow screens) */
+.loot-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
 .loot-card__title { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; }
 /* A title with its info button right after it (the button's round hover sits 4px off the text) */
 .loot-card__titled { display: flex; align-items: center; gap: 4px; margin: -6px 0; }
@@ -110,11 +120,17 @@ body.loot-page { max-width: 1440px; }
 /* Out to the card's edges, so it scrolls edge to edge; the card's 24px is in the first and
    last columns instead of padding here, so the pinned names cover the left edge too (a
    pinned cell stops at the scroll padding, and the cells would show through beside it) */
-.loot-scroll { --grid-inset: 24px; --name-col: 140px; overflow-x: auto; margin: 0 -24px; scrollbar-width: thin; }
+.loot-scroll { --grid-inset: 24px; --name-col: 140px; overflow-x: auto; margin: 0 -24px; scrollbar-width: thin;
+  /* While more is off to the right: the edge fades, as the chips' (dragScroll sets --fade-r);
+     not on the left, where the names are pinned */
+  --fade-r: 0px;
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--fade-r)), transparent 100%); }
+.loot-scroll.is-scrollable { cursor: grab; }
+.loot-scroll.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 /* Fixed layout: the names and numbers have their widths, and the 17 slots share the rest
-   equally (sized by their headings, "Shoulder" got more room than "Neck"). At least 44px a
-   slot; narrower than that the grid scrolls */
-.loot-grid { width: 100%; min-width: calc(2 * var(--grid-inset) + var(--name-col) + 17 * 44px + 64px); table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+   equally (sized by their headings, "Shoulder" got more room than "Neck"). At least 42px a
+   slot (14 round a 28px cell); narrower than that the grid scrolls */
+.loot-grid { width: 100%; min-width: calc(2 * var(--grid-inset) + var(--name-col) + 17 * 42px + 64px); table-layout: fixed; border-collapse: separate; border-spacing: 0; }
 .col-name { width: calc(var(--grid-inset) + var(--name-col)); }
 .col-bis { width: calc(64px + var(--grid-inset)); }
 .loot-grid th { font-weight: 500; }
@@ -135,38 +151,42 @@ thead .g-num { font-size: 11px; line-height: 14px; }
 .g-have { font-weight: 500; }
 .g-of { color: var(--muted); }
 .loot-empty { padding: 32px 0; color: var(--muted); font-size: 14px; text-align: center; }
-.loot-empty .spinner { width: 24px; height: 24px; }
+/* No BiS lists from WoWSims (a new game it hasn't covered yet): a line over the grid */
+.loot-note { margin: 0 0 16px; padding: 12px 16px; border-radius: 16px; background: var(--field); color: var(--muted); font-size: 14px; line-height: 18px; }
+.loot-note[hidden] { display: none; }
 
-/* A target: the item's icon on its status colour */
+/* A target: the item's icon, framed in its status colour. 28px with the frame inside it, as the
+   roster's gear icons have their quality border (box-sizing: border-box): the picture is 24 */
 .cell {
+  --frame: var(--field);
   position: relative;
   display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 6px;
-  background: var(--field);
+  border-radius: 4px;
+  background: none;
   vertical-align: middle;
   cursor: pointer;
-  transition: background 150ms var(--ease);
 }
 /* The status is what the grid is read for, so it's the frame: no quality border here (the
-   tooltip has the item's colour), and 2px of status colour round the icon */
-.cell .icon { width: 28px; height: 28px; border-radius: 4px; background: var(--q-empty) center / 112% no-repeat; }
-.cell--obtained { background: color-mix(in srgb, var(--good) 70%, transparent); }
-.cell--competition { background: var(--compete); }
-.cell--craft { background: var(--craft); }
-/* No target in that slot (a two-hander's off hand, a spec without BiS) */
+   tooltip has the item's colour), 2px of status colour instead */
+.cell .icon { width: 28px; height: 28px; border: 2px solid var(--frame); border-radius: 4px; background: var(--q-empty) center / 116% no-repeat; transition: border-color 150ms var(--ease); }
+.cell--obtained { --frame: color-mix(in srgb, var(--good) 70%, transparent); }
+.cell--competition { --frame: var(--compete); }
+.cell--craft { --frame: var(--craft); }
 .cell--none { cursor: default; background: none; }
 button.cell--none { cursor: pointer; }
 @media (hover: hover) and (pointer: fine) {
   button.cell--none:hover { background: var(--field); }
 }
-.cell--none::before, .g-dash { content: ''; width: 8px; height: 2px; border-radius: 999px; background: var(--hairline); }
-/* The same dash for no BiS count, at the column's right edge */
-.g-dash { display: inline-block; vertical-align: middle; }
+/* No target in that slot (a two-hander's off hand, a spec without BiS): the roster's empty gear
+   slot, a field square with a hairline edge where the icon would be */
+.cell--none::before { content: ''; box-sizing: border-box; width: 28px; height: 28px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--field); }
+/* No BiS count: a short dash at the column's right edge */
+.g-dash { display: inline-block; width: 8px; height: 2px; border-radius: 999px; background: var(--hairline); vertical-align: middle; }
 /* Set by an officer: a dot in the corner, ringed in the card's surface */
 .cell.is-override::after {
   content: '';
@@ -208,10 +228,10 @@ button.cell--none { cursor: pointer; }
 @media (max-width: 639px) {
   .back span { display: none; }
   .back { padding: 0; width: 32px; justify-content: center; }
-  .loot-bar { margin-top: 24px; }
   .loot .card { padding: 16px; border-radius: 24px; }
   .loot-controls { margin: 0 -16px 16px; padding: 0 16px 16px; }
   .loot-scroll { --grid-inset: 16px; --name-col: 104px; margin: 0 -16px; }
+  .sk-phase { width: 40px; }
 }
 
 /* Officer actions: under a target's facts, and Tildel in an item's row */
