@@ -165,7 +165,7 @@ function renderSlot(st, key, hits) {
   const hit = hits?.has(item) ? ' is-hit' : '';
   const ench = item.enchant
     ? `<span class="ench">${esc(item.enchant)}</span>`
-    : lacksEnchant(st, item) ? '<span class="ench missing">Ingen enchant</span>' : '';
+    : lacksEnchant(st, item) ? '<span class="ench missing">Mangler enchant</span>' : '';
   // Not a link: pointing at it (or tabbing to it) shows the tooltip, a tap the item sheet,
   // and a click does nothing, so it's focusable for the keyboard but keeps the arrow
   return `<div class="slot${hit}">
@@ -1642,9 +1642,13 @@ async function itemTooltip(id, params) {
 // worn: the character's item IDs, for the set (Wowhead's service leaves that to the page).
 // Returns { html, tag }: tag is the grey label Wowhead puts on the name's line ("SoD Phase 2"),
 // or null, for whoever draws the name to put beside it
-function tooltipBody(html, worn) {
+function tooltipBody(html, worn, missing = false) {
   const tpl = document.createElement('template');
-  tpl.innerHTML = TOOLTIP_JUNK.reduce((h, re) => h.replace(re, ''), html);
+  let raw = TOOLTIP_JUNK.reduce((h, re) => h.replace(re, ''), html);
+  // An item that should be enchanted and isn't: a red line where the enchant's green one goes
+  // (Wowhead puts it straight before <!--ps-->), in English as the rest of the tooltip
+  if (missing) raw = raw.replace('<!--ps-->', '<br><span class="item-tip__missing">Missing enchant</span><!--ps-->');
+  tpl.innerHTML = raw;
   const root = tpl.content;
   // The name, alone or in a small table with the label on its right
   const name = root.querySelector('b[class^="q"]');
@@ -1738,8 +1742,11 @@ function iconTooltip(icon) {
   const quality = iconQuality(icon);
   const m = data.members.find((x) => x.slug === icon.closest('li')?.querySelector('.row')?.dataset.slug);
   const worn = new Set((m?.gear || []).map((g) => String(g.id)));
+  // The same rule as the row's red mark and the open view's "Mangler enchant"
+  const item = m?.gear?.find((g) => String(g.id) === icon.dataset.item);
+  const missing = !!item && lacksEnchant(m._stats, item);
   return itemTooltip(icon.dataset.item, icon.dataset.wowhead || '').then(
-    (t) => ({ quality, ...tooltipBody(t.tooltip, worn) }),
+    (t) => ({ quality, ...tooltipBody(t.tooltip, worn, missing) }),
     () => ({ quality, html: '<p class="item-tip__error">Fikk ikke hentet detaljene.</p>' }),
   );
 }

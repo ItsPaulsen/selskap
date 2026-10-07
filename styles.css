@@ -1329,6 +1329,8 @@ button, input, select { font: inherit; color: inherit; }
 .item-tip__tag { display: block; text-align: right; color: var(--q-poor); }
 .item-tip__loading { display: flex; justify-content: center; padding: 24px 0; color: var(--muted); }
 .item-tip__error { margin: 0; color: var(--muted); }
+/* "Missing enchant", where a green enchant line would be (tooltipBody) */
+.item-tip__missing { color: var(--warn); }
 
 /* Parse sheet's tier chips: first in the list, so they scroll away with it; as they were
    above it, 16 under the header line, 24 above the summary (12 of it the summary's) and
