@@ -1646,8 +1646,8 @@ function tooltipBody(html, worn, missing = false) {
   const tpl = document.createElement('template');
   let raw = TOOLTIP_JUNK.reduce((h, re) => h.replace(re, ''), html);
   // An item that should be enchanted and isn't: a red line where the enchant's green one goes
-  // (Wowhead puts it straight before <!--ps-->), in English as the rest of the tooltip
-  if (missing) raw = raw.replace('<!--ps-->', '<br><span class="item-tip__missing">Missing enchant</span><!--ps-->');
+  // (Wowhead puts it straight before <!--ps-->), worded as the open view and the sort
+  if (missing) raw = raw.replace('<!--ps-->', '<br><span class="item-tip__missing">Mangler enchant</span><!--ps-->');
   tpl.innerHTML = raw;
   const root = tpl.content;
   // The name, alone or in a small table with the label on its right

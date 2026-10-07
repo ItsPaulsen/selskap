@@ -646,8 +646,6 @@ button, input, select { font: inherit; color: inherit; }
 .strip-wrap { container-type: inline-size; min-width: 0; }
 @container (width < 564px) {
   .strip .icon { width: 24px; height: 24px; }
-  /* No missing-enchant marks when wrapped; they crowd the two lines */
-  .strip .icon.no-ench::after { display: none; }
   /* Force two lines: at 24px everything would fit on one line again */
   .strip { flex-direction: column; align-items: flex-end; row-gap: 4px; }
   /* The trinket-to-weapon gap is one empty slot, so the lower line's icons sit right under
@@ -662,13 +660,22 @@ button, input, select { font: inherit; color: inherit; }
 /* The same in the open gear view: matching items stay, the rest (icon and text) dims */
 .doll .slot { transition: opacity 150ms var(--ease); }
 .doll.is-searching .slot:not(.is-hit) { opacity: 0.2; }
+/* Missing enchant: a red dot on the icon's top-right corner, ringed in the row's own
+   surface like the level disc, so it looks cut out of the icon; on its corner it fits
+   every strip, wrapped on two lines too */
 .strip .icon.no-ench::after {
   content: '';
   position: absolute;
-  left: 4px; right: 4px; bottom: -6px;
-  height: 2px;
-  border-radius: 1px;
+  top: -4px;
+  right: -4px;
+  /* 12px in all: 8px of red inside the 2px ring (border-box, which * doesn't give pseudo-elements) */
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--row-surface, var(--surface));
+  border-radius: 999px;
   background: var(--warn);
+  transition: border-color 150ms var(--ease);
 }
 
 .q-POOR { border-color: var(--q-poor) !important; }
@@ -1329,7 +1336,7 @@ button, input, select { font: inherit; color: inherit; }
 .item-tip__tag { display: block; text-align: right; color: var(--q-poor); }
 .item-tip__loading { display: flex; justify-content: center; padding: 24px 0; color: var(--muted); }
 .item-tip__error { margin: 0; color: var(--muted); }
-/* "Missing enchant", where a green enchant line would be (tooltipBody) */
+/* "Mangler enchant", where a green enchant line would be (tooltipBody) */
 .item-tip__missing { color: var(--warn); }
 
 /* Parse sheet's tier chips: first in the list, so they scroll away with it; as they were
