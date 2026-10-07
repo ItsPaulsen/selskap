@@ -7,6 +7,8 @@
      read on the dark */
   --compete: #e8873a;
   --craft: #4a9be8;
+  /* No competition: a mid grey, lighter than the selected chip's, still under the colours */
+  --open: #75777e;
   /* Set by an officer: a purple as strong as those (the site's accent, --bar, is the brand yellow) */
   --override: #a56ef0;
 }
@@ -158,9 +160,9 @@ thead .g-num { font-size: 11px; line-height: 14px; }
 /* A target: the item's icon, framed in its status colour. 28px with the frame inside it, as the
    roster's gear icons have their quality border (box-sizing: border-box): the picture is 24 */
 .cell {
-  /* No competition: a quiet grey frame (the selected chip's), light enough that every target
-     reads as a cell at a glance, still well under the status colours */
-  --frame: var(--active);
+  /* No competition: a grey frame, light enough that every target reads as a cell at a glance,
+     still well under the status colours */
+  --frame: var(--open);
   position: relative;
   display: inline-grid;
   place-items: center;
