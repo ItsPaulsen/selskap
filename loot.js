@@ -9,7 +9,7 @@
 import { $, esc, ICON_URL, SPINNER, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll } from './ui.mjs';
 import { itemTooltip, tooltipBody, itemTips } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
-import { lootTable, wantedBy, targetItems, isLoot, LOOT_DAYS, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, isLoot, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits } from './search.mjs';
 import { CLASSES } from './classes.mjs';
@@ -19,10 +19,15 @@ const QUALITY = ['POOR', 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'LEG
 // The grid's columns (WoWSims' slot order) and their names in the sheet
 const SLOT_SHORT = ['Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Ring', 'Ring', 'Trinket', 'Trinket', 'Main', 'Off', 'Ranged'];
 const SLOT_NAMES = ['Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Ring 1', 'Ring 2', 'Trinket 1', 'Trinket 2', 'Main hand', 'Off hand', 'Ranged'];
+// An item's slot by its WoWSims type (and for weapons how it's held), for the item's sheet
+const TYPE_SLOT = { 1: 'Head', 2: 'Neck', 3: 'Shoulder', 4: 'Back', 5: 'Chest', 6: 'Wrist', 7: 'Hands', 8: 'Waist', 9: 'Legs', 10: 'Feet', 11: 'Ring', 12: 'Trinket', 14: 'Ranged' };
+const HAND_SLOT = { 1: 'Main hand', 2: 'One-hand', 3: 'Off hand', 4: 'Two-hand' };
+const RELICS = new Set([4, 5, 7]); // idol, libram, totem
+const itemSlot = (it) => (!it ? '' : it.type === 13 ? HAND_SLOT[it.hand] || 'Weapon' : it.type === 14 && RELICS.has(it.ranged) ? 'Relic' : TYPE_SLOT[it.type] || '');
 const STATUS = { obtained: 'Har', competition: 'Konkurranse', open: 'Ingen konkurranse', craft: 'Craft/Quest', none: 'Ingen mål' };
 const PHASE_KEY = 'loot-phase';
 
-const state = { phase: null, sort: 'bis', search: '', armor: '' };
+const state = { phase: null, search: '', armor: '' };
 // The armour each class wears at max level: the grid's groups and filter (what raiders compete
 // over), heaviest first
 const ARMOR = { 1: 'Plate', 2: 'Plate', 3: 'Mail', 7: 'Mail', 4: 'Leather', 11: 'Leather', 5: 'Cloth', 8: 'Cloth', 9: 'Cloth' };
@@ -52,11 +57,14 @@ const nameStyle = (m) => ` style="color:${CLASSES[m.classId]?.color || 'inherit'
 const iconStyle = (icon) => (icon ? ` style="background-image:url('${ICON_URL(esc(icon))}')"` : '');
 // A row by its key (data-char): the character ID, or the slug in a roster from before IDs
 const rowById = (key) => table.rows.find((r) => r.key === key);
-// Edits are kept by character ID: none for a row without one (until the next fetch has them)
-const canEdit = (row) => editable && row.member.id != null;
-// "+1,4 %", "−0,3 %", or a dash when there's no number (trinkets, set pieces, unknown items)
+// The latest phase is the one to act in; older ones are history, to look at only
+const currentPhase = () => state.phase === loot.phases.at(-1);
+// Edits are kept by character ID: none for a row without one (until the next fetch has them),
+// and none in an older phase
+const canEdit = (row) => editable && row.member.id != null && currentPhase();
+// "+1,4 %", "−0,3 %" (the Tildel list leaves it empty where there's no number: trinkets, set
+// pieces, unknown items)
 const percent = (v) => {
-  if (v == null) return '—';
   const n = Math.round(v * 1000) / 10;
   return `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toLocaleString('nb-NO', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
 };
@@ -252,6 +260,7 @@ function setSearch(value) {
 // The items the list offers for the search (every word in the name): what someone has as a
 // target first, the most needed first, then raid loot nobody wants (a drop can be anything)
 const SUGGESTIONS = 8;
+const SUGGEST_FROM = 2;
 function suggestions(query) {
   const words = searchTerms(query);
   const named = (id) => item(id) && words.every((w) => item(id).name.toLowerCase().includes(w));
@@ -267,7 +276,8 @@ function suggestions(query) {
 function renderSuggest() {
   const input = $('#grid-search');
   const list = $('#grid-suggest');
-  const hits = document.activeElement === input ? suggestions(input.value) : [];
+  // Only once there's something to go by (2 letters), not on focus or right after clearing
+  const hits = document.activeElement === input && input.value.trim().length >= SUGGEST_FROM ? suggestions(input.value) : [];
   input.setAttribute('aria-expanded', String(hits.length > 0));
   if (!hits.length) {
     if (list.matches(':popover-open')) list.hidePopover();
@@ -335,8 +345,20 @@ function gridSearchInit() {
   });
   addEventListener('resize', () => list.matches(':popover-open') && renderSuggest());
   const controls = input.closest('.controls');
-  controls.querySelector('[data-search-submit]').addEventListener('click', () => input.focus());
-  controls.querySelector('[data-search-clear]').addEventListener('click', () => { input.value = ''; setSearch(''); input.focus(); });
+  // The search button picks what Enter would (the highlighted item, the first by default), or
+  // goes to the field when there's nothing to pick yet
+  controls.querySelector('[data-search-submit]').addEventListener('click', () => {
+    const hits = input.value.trim().length >= SUGGEST_FROM ? suggestions(input.value) : [];
+    const active = Number(list.querySelector('.suggest.is-active')?.dataset.suggest);
+    if (hits.length) pick(hits.some((t) => t.item === active) ? active : hits[0].item);
+    else input.focus();
+  });
+  controls.querySelector('[data-search-clear]').addEventListener('click', () => {
+    input.value = '';
+    setSearch('');
+    input.focus();
+    renderSuggest();
+  });
   // Into the search from anywhere, as on the roster: Cmd/Ctrl+K, or / when not typing
   addEventListener('keydown', (e) => {
     if (!unlocked || document.querySelector('dialog[open]')) return;
@@ -366,7 +388,7 @@ const gridRow = (r, hits) => `
           <span class="g-who"><span class="g-who__name"${nameStyle(r.member)}>${esc(r.member.name)}</span></span>
         </th>
         ${r.cells.map((c) => renderCell(r, c, hits?.has(c))).join('')}
-        <td class="g-num">${r.bis.of ? `${r.bis.have}<span class="g-of">/${r.bis.of}</span>` : '—'}</td>
+        <td class="g-num">${r.bis.of ? `<b class="g-have">${r.bis.have}</b><span class="g-of">/${r.bis.of}</span>` : '<span class="g-dash" aria-label="Ingen BiS"></span>'}</td>
       </tr>`;
 
 function renderGrid() {
@@ -397,40 +419,43 @@ function renderGrid() {
 // item, sortable, with upgrade %, loot and the award button: where the decision is made
 let sheetAt = null; // { key, slot } for a cell, { item } for an item
 
-const SORTS = [
-  { value: 'bis', label: 'Færrest BiS', by: (a, b) => a.row.bis.have - b.row.bis.have },
-  { value: 'upgrade', label: 'Størst oppgradering', by: (a, b) => (b.cell.upgrade ?? -Infinity) - (a.cell.upgrade ?? -Infinity) },
-  { value: 'loot', label: 'Minst loot', by: (a, b) => a.row.loot28 - b.row.loot28 },
-];
+// Who goes first: fewest BiS pieces, then the biggest upgrade, then by name
+const byNeed = (a, b) => a.row.bis.have - b.row.bis.have
+  || (b.cell.upgrade ?? -Infinity) - (a.cell.upgrade ?? -Infinity)
+  || a.row.member.name.localeCompare(b.row.member.name, 'nb');
 
-// Needs it: the award button (or just "Trenger" without a store). Awarded: says so, with undo
+// Needs it: the award button, Tildel (or just "Trenger" without a store). Just awarded: the same
+// button as Angre (the logout dialog's red-text look), the same size so nothing moves
 function wantState(row, cell, itemId) {
-  if (cell.marked?.award) return `<span class="awarded">Tildelt</span>${canEdit(row) ? `<button class="link-btn" type="button" data-unmark="${row.key}:${itemId}">Angre</button>` : ''}`;
-  if (cell.has) return 'Har';
-  return canEdit(row) ? `<button class="pill-button award-btn" type="button" data-award="${row.key}:${itemId}" aria-label="Gi til ${esc(row.member.name)}">Gi</button>` : 'Trenger';
+  if (cell.marked?.award) return canEdit(row) ? `<button class="pill-button award-btn is-undo" type="button" data-unmark="${row.key}:${itemId}" aria-label="Angre: ta den fra ${esc(row.member.name)}">Angre</button>` : '<span class="awarded">Tildelt</span>';
+  return canEdit(row) ? `<button class="pill-button award-btn" type="button" data-award="${row.key}:${itemId}" aria-label="Tildel til ${esc(row.member.name)}">Tildel</button>` : 'Trenger';
 }
 
-// Everyone with the item as a target: still needs first (by the chosen sort), has it last
+// The list's order while the sheet shows an item, so awarding (which changes BiS counts and
+// upgrades) doesn't move anyone; opening it again sorts again
+let wantOrder = null; // { item, keys }
+
+// Everyone who needs the item, the most in need first (byNeed)
 function wantedSection(itemId) {
-  const sort = SORTS.find((s) => s.value === state.sort);
-  const list = wantedBy(table, loot, itemId).sort((a, b) => a.cell.has - b.cell.has || sort.by(a, b) || a.row.member.name.localeCompare(b.row.member.name, 'nb'));
-  const head = `<h3 class="cell-sub">Hvem skal ha den<span class="sheet__count">${list.length}</span></h3>`;
-  if (!list.length) return `${head}<p class="sheet-note">Ingen har dette som mål.</p>`;
+  // Those who still need it; someone who has it is no candidate, unless it was just awarded
+  // to them (they stay, with undo, so a misclick can be taken back)
+  let list = wantedBy(table, loot, itemId).filter(({ cell }) => !cell.has || cell.marked?.award);
+  if (wantOrder?.item === itemId) {
+    const at = (x) => { const i = wantOrder.keys.indexOf(x.row.key); return i < 0 ? Infinity : i; };
+    list.sort((a, b) => at(a) - at(b));
+  } else {
+    list.sort(byNeed);
+    wantOrder = { item: itemId, keys: list.map((x) => x.row.key) };
+  }
+  const head = '<h3 class="cell-sub">Tildel item</h3>';
+  if (!list.length) return `${head}<p class="sheet-note">Ingen trenger den.</p>`;
   return `${head}
-    <div class="chips want-sorts" role="group" aria-label="Sorter etter">
-      ${SORTS.map((s) => `<button class="chip" type="button" data-sort="${s.value}" aria-pressed="${s.value === state.sort}">${s.label}</button>`).join('')}
-    </div>
     <div class="want-table" role="table" aria-label="Hvem som vil ha det">
-      <div class="want-row want-row--head" role="row">
-        <span role="columnheader">Raider</span><span role="columnheader">BiS</span><span role="columnheader">Oppgradering</span>
-        <span role="columnheader" title="Raid-loot de siste ${LOOT_DAYS} dagene">Loot 4 uker</span><span role="columnheader"></span>
-      </div>
       ${list.map(({ row, cell }) => `
-      <div class="want-row${cell.has ? ' is-has' : ''}" role="row">
+      <div class="want-row" role="row">
         <span class="want-row__who" role="cell"${nameStyle(row.member)}>${esc(row.member.name)}</span>
-        <span role="cell">${row.bis.have}<span class="g-of">/${row.bis.of}</span></span>
-        <span class="${upClass(cell.upgrade).trim()}" role="cell">${cell.has ? '' : percent(cell.upgrade)}</span>
-        <span role="cell">${seen ? row.loot28 : '—'}</span>
+        <span role="cell"><b class="g-have">${row.bis.have}</b><span class="g-of">/${row.bis.of}</span></span>
+        <span class="${upClass(cell.has ? 0 : cell.upgrade).trim()}" role="cell">${cell.has ? percent(0) : cell.upgrade == null ? '' : percent(cell.upgrade)}</span>
         <span class="want-row__state" role="cell">${wantState(row, cell, itemId)}</span>
       </div>`).join('')}
     </div>`;
@@ -466,9 +491,11 @@ function pickList() {
   if (!shown.length) return '<li class="pick-empty">Ingen items passer.</li>';
   return shown.map(({ id, item: it }) => `
     <li><button class="pick${id === c.item ? ' is-selected' : ''}" type="button" data-pick="${id}" role="option" aria-selected="${id === c.item}">
-      <span class="icon q-${quality(it)}"${iconStyle(it.icon)}></span>
-      <span class="pick__text"><span class="pick__name t-${quality(it)}">${esc(it.name)}</span><span class="pick__meta">${esc([sourceText(it), `ilvl ${it.ilvl}`].filter(Boolean).join(' · '))}</span></span>
-      ${id === c.wowsims ? '<span class="pick__tag">WoWSims</span>' : ''}
+      <span class="icon q-${quality(it)}" data-item="${id}"${iconStyle(it.icon)}></span>
+      <span class="pick__text">
+        <span class="pick__title"><span class="pick__name t-${quality(it)}">${esc(it.name)}</span>${id === c.wowsims ? '<span class="pick__tag">WoWSims</span>' : ''}</span>
+        <span class="pick__meta">${esc([sourceText(it), `ilvl ${it.ilvl}`].filter(Boolean).join(' · '))}</span>
+      </span>
       ${tabler('check', 'pick__check')}
     </button></li>`).join('');
 }
@@ -478,7 +505,7 @@ function editorHtml(row, c) {
   editing = { key: row.key, slot: c.slot, query: '' };
   return `
     <section class="target-edit" aria-labelledby="edit-title">
-      <h3 class="cell-sub" id="edit-title">Endre mål<span class="cell-sub__note">gjelder Phase ${state.phase}</span></h3>
+      <h3 class="cell-sub" id="edit-title">Endre mål for ${esc(row.member.name)}</h3>
       <div class="edit-search">
         <input type="search" data-edit-search placeholder="Søk etter ${esc(SLOT_NAMES[c.slot].toLowerCase())}" aria-label="Søk etter item" autocomplete="off" spellcheck="false">
       </div>
@@ -496,7 +523,7 @@ function pickTarget(id) {
 
 const itemTitle = (id) => {
   const it = item(id);
-  return `<span class="icon q-${quality(it)}"${iconStyle(it?.icon)}></span><span class="t-${quality(it)}">${esc(it?.name || `Item ${id}`)}</span>`;
+  return `<span class="icon q-${quality(it)}" data-item="${id}"${iconStyle(it?.icon)}></span><span class="t-${quality(it)}">${esc(it?.name || `Item ${id}`)}</span>`;
 };
 const fact = (label, value) => (value ? `<div class="fact"><dt>${label}</dt><dd>${value}</dd></div>` : '');
 
@@ -510,7 +537,7 @@ function renderSheet() {
     const it = item(sheetAt.item);
     title.innerHTML = itemTitle(sheetAt.item);
     body.innerHTML = `
-      <dl class="facts">${fact('Fra', esc(sourceText(it) || ''))}${fact('Item level', it?.ilvl)}</dl>
+      <dl class="facts">${fact('Slot', itemSlot(it))}${fact('Fra', esc(sourceText(it) || ''))}</dl>
       ${wantedSection(sheetAt.item)}`;
     return;
   }
@@ -526,6 +553,7 @@ function renderSheet() {
   const it = item(c.item);
   title.innerHTML = itemTitle(c.item);
   const from = c.override ? 'Offiser' : `WoWSims · ${row.set.file.replace(/[_/.-]+/g, ' ')}`;
+  // An older phase: the facts only, to look at
   const actions = cellActions(row, c);
   body.innerHTML = `
     <dl class="facts">
@@ -536,13 +564,14 @@ function renderSheet() {
       ${fact('Mål fra', esc(from))}
       ${c.marked ? fact(c.marked.award ? 'Tildelt' : 'Markert', esc(new Date(c.marked.at).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }))) : ''}
     </dl>
-    ${actions ? `<div class="cell-actions">${actions}</div>` : ''}
+    ${currentPhase() ? `${actions ? `<div class="cell-actions">${actions}</div>` : ''}
     ${wantedSection(c.item)}
-    ${editorHtml(row, c)}`;
+    ${editorHtml(row, c)}` : ''}`;
 }
 
 function openSheet(at) {
   sheetAt = at;
+  wantOrder = null;
   renderSheet();
   const sheet = $('#cell-sheet');
   if (!sheet.open) showSheet(sheet);
@@ -665,11 +694,6 @@ async function init() {
     if (undo) unmark(...undo.dataset.unmark.split(':'));
     const give = e.target.closest('[data-award]');
     if (give) award(...give.dataset.award.split(':'));
-    const sort = e.target.closest('[data-sort]');
-    if (sort) {
-      state.sort = sort.dataset.sort;
-      renderSheet();
-    }
   });
   $('#cell-sheet').addEventListener('close', () => {
     sheetAt = null;
@@ -682,21 +706,34 @@ async function init() {
     const cell = e.target.closest('button.cell[data-slot]');
     if (cell) openCell(cell.closest('tr').dataset.char, Number(cell.dataset.slot));
   });
+  // An item's tooltip: the set pieces marked by what the raider wears (a grid row's, or the
+  // sheet's raider)
+  const tipContent = (el) => {
+    const id = el.dataset.item;
+    const it = item(id);
+    const key = el.closest('[data-char]')?.dataset.char ?? (el.closest('#cell-sheet') && sheetAt?.key);
+    const worn = new Set(Object.values(rowById(key)?.worn || {}).map(String));
+    return itemTooltip(id, '').then(
+      (t) => ({ quality: quality(it), name: it?.name || '', ...tooltipBody(t.tooltip, worn) }),
+      () => ({ quality: quality(it), name: it?.name || '', html: '<p class="item-tip__error">Fikk ikke hentet detaljene.</p>' }),
+    );
+  };
   itemTips({
     root: $('#loot'),
     pop: $('#item-pop'),
     target: (e) => e.target.closest?.('[data-item]'),
-    content: (el) => {
-      const id = el.dataset.item;
-      const it = item(id);
-      const worn = new Set(Object.values(rowById(el.closest('[data-char]')?.dataset.char)?.worn || {}).map(String));
-      return itemTooltip(id, '').then(
-        (t) => ({ quality: quality(it), name: it?.name || '', ...tooltipBody(t.tooltip, worn) }),
-        () => ({ quality: quality(it), name: it?.name || '', html: '<p class="item-tip__error">Fikk ikke hentet detaljene.</p>' }),
-      );
-    },
+    content: tipContent,
     side: () => 'below',
     describes: (el) => el.matches('button'),
+  });
+  // In the sheet too (the target list and the title's icon): to its left, over the page
+  itemTips({
+    root: $('#cell-sheet'),
+    pop: $('#item-pop'),
+    target: (e) => e.target.closest?.('[data-item]'),
+    content: tipContent,
+    side: () => 'left',
+    describes: () => false,
   });
   loginInit(await login);
 }

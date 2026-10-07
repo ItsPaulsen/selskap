@@ -64,7 +64,7 @@ body.loot-page { max-width: 1440px; }
 }
 .info-btn__icon { width: 18px; height: 18px; }
 @media (hover: hover) and (pointer: fine) {
-  .info-btn:hover { background: var(--field); }
+  .info-btn:hover { background: var(--field); color: var(--bone); }
 }
 .info-btn[aria-expanded="true"] { background: var(--field); color: var(--bone); }
 /* Where the data comes from: a heading per source, its line under it */
@@ -131,6 +131,8 @@ body.loot-page { max-width: 1440px; }
 .g-cell { padding: 2px; text-align: center; }
 .g-num { padding: 0 0 0 12px; font-size: 14px; line-height: 18px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 thead .g-num { font-size: 11px; line-height: 14px; }
+/* BiS: what they have in the name's weight, out of how many in muted */
+.g-have { font-weight: 500; }
 .g-of { color: var(--muted); }
 .loot-empty { padding: 32px 0; color: var(--muted); font-size: 14px; text-align: center; }
 .loot-empty .spinner { width: 24px; height: 24px; }
@@ -162,7 +164,9 @@ button.cell--none { cursor: pointer; }
 @media (hover: hover) and (pointer: fine) {
   button.cell--none:hover { background: var(--field); }
 }
-.cell--none::before { content: ''; width: 8px; height: 2px; border-radius: 999px; background: var(--hairline); }
+.cell--none::before, .g-dash { content: ''; width: 8px; height: 2px; border-radius: 999px; background: var(--hairline); }
+/* The same dash for no BiS count, at the column's right edge */
+.g-dash { display: inline-block; vertical-align: middle; }
 /* Set by an officer: a dot in the corner, ringed in the card's surface */
 .cell.is-override::after {
   content: '';
@@ -196,7 +200,10 @@ button.cell--none { cursor: pointer; }
 /* Upgrade % (want list, item dropped, the sheet): better green, worse red, as the officer tiles */
 .is-up { color: var(--good); }
 .is-down { color: var(--warn); }
-.cell-sub { display: flex; align-items: baseline; margin: 8px 0 0; padding: 12px 12px 4px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 16px; font-weight: 500; }
+/* A section's heading: 20 under its line, as there's 20 above it (each section's 12 at the
+   bottom plus this 8), and 8 down to its content. The line runs as wide as the content (12 in,
+   as the facts and rows are), not out to the scroll area's edges */
+.cell-sub { display: flex; align-items: baseline; margin: 8px 12px 0; padding: 20px 0 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 16px; font-weight: 500; }
 
 @media (max-width: 639px) {
   .back span { display: none; }
@@ -207,25 +214,24 @@ button.cell--none { cursor: pointer; }
   .loot-scroll { --grid-inset: 16px; --name-col: 104px; margin: 0 -16px; }
 }
 
-/* Officer actions: under a target's facts, and the award in an item's row */
-.cell-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 12px 16px; }
-.award-btn { height: 28px; padding: 0 14px; background: var(--bar); color: var(--stone); }
+/* Officer actions: under a target's facts, and Tildel in an item's row */
+.cell-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 12px 12px; }
+/* Tildel and Angre: one size, so swapping them moves nothing: the wider word, Angre (39px),
+   with 12 a side, rounded to 64 */
+.award-btn { min-width: 64px; height: 24px; gap: 0; padding: 0 12px; background: var(--bar); color: var(--stone); }
 @media (hover: hover) and (pointer: fine) {
   .award-btn:hover { background: color-mix(in srgb, var(--bar), #fff 12%); }
+  .award-btn.is-undo:hover { background: var(--field-hover); }
 }
 .awarded { color: var(--good); font-weight: 500; }
-/* A text button (Angre): the link look, a pointer and a focus ring */
-.link-btn { margin-left: 8px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
-@media (hover: hover) and (pointer: fine) {
-  .link-btn:hover { color: var(--bone); }
+/* Angre, as the logout dialog's Logg ut: the field surface with red text */
+.award-btn.is-undo { background: var(--field); color: var(--warn); }
 }
 /* An awarded row stays readable (it's what was just done), unlike the has-it rows */
-.want-row.is-has:has(.awarded) > * { opacity: 1; }
 /* Bottom centre, above everything */
 .toast { inset: auto 0 24px; margin: 0 auto; padding: 10px 16px; font-size: 14px; line-height: 18px; }
 
 /* Changing a target: search, then the items (best for the spec first); a pick saves */
-.cell-sub__note { margin-left: 8px; font-weight: 400; }
 .edit-search { padding: 4px 12px 8px; }
 .edit-search input {
   width: 100%;
@@ -240,10 +246,12 @@ button.cell--none { cursor: pointer; }
 .edit-search input { height: 36px; padding: 0 14px; border-radius: 999px; }
 .edit-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .edit-search input:focus-visible { outline: none; background: var(--field-hover); }
-.pick-list { margin: 0; padding: 0 0 8px; list-style: none; }
+/* 8px in from the sheet's sides, past the search; 2px between items, so a hovered one and the
+   selected one don't run together */
+.pick-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0 8px 8px; list-style: none; }
 .pick {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto 18px;
+  grid-template-columns: 28px minmax(0, 1fr) 18px;
   align-items: center;
   gap: 10px;
   width: 100%;
@@ -262,9 +270,11 @@ button.cell--none { cursor: pointer; }
 .pick:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .pick .icon { width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
 .pick__text { display: flex; flex-direction: column; min-width: 0; }
-.pick__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }
+/* The name, and WoWSims' badge right after it */
+.pick__title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pick__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }
 .pick__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; line-height: 16px; }
-.pick__tag { padding: 0 6px; border-radius: 999px; background: var(--field); color: var(--muted); font-size: 11px; line-height: 16px; font-weight: 500; }
+.pick__tag { flex: none; padding: 0 6px; border-radius: 999px; background: var(--field); color: var(--muted); font-size: 11px; line-height: 16px; font-weight: 500; }
 .pick__check { width: 18px; height: 18px; color: var(--bar); visibility: hidden; }
 .pick.is-selected { background: var(--field); }
 .pick.is-selected .pick__check { visibility: visible; }
@@ -305,14 +315,14 @@ button.cell--none { cursor: pointer; }
   .sheet--wide:not(.sheet--bottom) { width: min(92vw, 480px); }
 }
 .sheet-note { margin: 0; padding: 4px 12px 12px; color: var(--muted); font-size: 14px; line-height: 18px; }
-.want-sorts { margin: 0 0 8px; padding: 4px 12px; }
-/* Who should get it: one slim line per raider, those who have it dimmed at the bottom */
-.want-table { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto minmax(56px, max-content); padding: 0 12px 12px; }
+/* Who should get it: one slim line per raider */
+/* 4 at the bottom: the last row's 40px already has 8 under its 24px button, so it's 20 down to
+   the next line, as everywhere */
+.want-table { display: grid; grid-template-columns: minmax(0, 1fr) auto auto minmax(56px, max-content); padding: 0 12px 4px; }
 .want-row { display: contents; }
 .want-row > * { display: flex; align-items: center; justify-content: flex-end; min-height: 40px; padding: 0 0 0 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .want-row > :first-child { justify-content: flex-start; padding-left: 0; }
-.want-row--head > * { min-height: 32px; border-top: 0; color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 500; }
-.want-row.is-has > * { opacity: 0.45; }
+/* No column headings (the numbers say what they are): no line above the first */
+.want-row:first-child > * { border-top: 0; }
 .want-row__who { overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 .want-row__state { color: var(--compete); font-size: 13px; }
-.want-row.is-has .want-row__state { color: var(--muted); }

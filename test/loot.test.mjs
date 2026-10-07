@@ -155,15 +155,6 @@ test('craft and loot', () => {
   assert.equal(isLoot({ quality: 3, sources: [{ kind: 'drop' }] }), false);
 });
 
-test('loot last 4 weeks: raid loot first worn in the last 28 days', () => {
-  const a = mage(1, 'Ana');
-  const iso = (daysAgo) => new Date(NOW - daysAgo * DAY).toISOString();
-  const seen = { chars: { 1: { 100: iso(3), 110: iso(27), 111: iso(29), 101: iso(1), 200: 0 } } };
-  const [row] = lootTable({ loot, members: [a], seen, phase: 1, config, now: NOW }).rows;
-  // 100 and 110; 111 is too old, 101 is crafted, 200 was had before
-  assert.equal(row.loot28, 2);
-});
-
 test('wanted by: needs first, fewest BiS first, has-it last; search counts', () => {
   const a = mage(1, 'Ana');
   const b = mage(2, 'Ben', [{ slot: 'HEAD', id: 100 }]);
@@ -183,14 +174,12 @@ test('an award counts from when it was given, and a later sighting changes nothi
   assert.equal(row.cells[0].status, 'obtained');
   assert.deepEqual(row.cells[0].marked, { at: iso(0.2), award: true });
   assert.deepEqual(row.lockout, [100]);
-  assert.equal(row.loot28, 1);
   // The next fetch sees it worn: still the award's date, still one item
   [row] = lootTable({ loot, members: [a], seen: { chars: { 1: { 100: iso(0.1) } } }, overrides, phase: 1, config, now: NOW }).rows;
   assert.deepEqual(row.lockout, [100]);
-  assert.equal(row.loot28, 1);
   // Had before we watched: a mark doesn't make it new loot
   [row] = lootTable({ loot, members: [a], seen: { chars: { 1: { 100: 0 } } }, overrides, phase: 1, config, now: NOW }).rows;
-  assert.equal(row.loot28, 0);
+  assert.deepEqual(row.lockout, []);
 });
 
 test('edits: only the fields and values the page makes', () => {

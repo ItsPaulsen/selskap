@@ -15,7 +15,6 @@ import { GEAR_SLOTS, isRaider, atMaxLevel } from './officer-rules.mjs';
 import { pickSet, wowsimsSpec, itemGroup } from './loot-specs.mjs';
 
 const DAY = 864e5;
-export const LOOT_DAYS = 28;
 export const RING_SLOTS = [10, 11];
 export const TRINKET_SLOTS = [12, 13];
 const MAIN_HAND = 14;
@@ -43,8 +42,8 @@ export function isCraft(item) {
   const kinds = (item?.sources || []).map((s) => s.kind);
   return kinds.length > 0 && kinds.every((k) => k === 'crafted' || k === 'quest' || k === 'rep');
 }
-// Raid loot, for "loot last 4 weeks": epic or better, from a boss or a raid's token vendor
-// (a vendor out in the world has an NPC, not a zone)
+// Raid loot (the search's list offers it after the targets): epic or better, from a boss or a
+// raid's token vendor (a vendor out in the world has an NPC, not a zone)
 export const isLoot = (item) => Boolean(item) && item.quality >= 4 && (item.sources || []).some((s) => s.kind === 'drop' || (s.kind === 'vendor' && s.zone));
 
 // What one item is worth to a spec: its stats times the spec's weights, plus its weapon DPS
@@ -101,7 +100,6 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
   const repo = loot.source.repo;
   const group = (id) => itemGroup(repo, id);
   const reset = lastReset(config.region, now);
-  const since = now - LOOT_DAYS * DAY;
 
   const rows = tracked(members, config).sort((a, b) => a.name.localeCompare(b.name, 'nb')).map((m) => {
     const id = String(m.id);
@@ -141,14 +139,13 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       const t = Date.parse(mark.at);
       if (!(dates.get(Number(i)) <= t)) dates.set(Number(i), t);
     }
-    // Raid loot that became theirs in the last 4 weeks, and targets since the reset
+    // Targets that became theirs since the reset
     const dated = [...dates];
-    const loot28 = dated.filter(([i, t]) => t >= since && isLoot(loot.items[i])).length;
     const targets = new Set(cells.filter((c) => c.item).map((c) => group(c.item)));
     const lockout = dated.filter(([i, t]) => t >= reset && targets.has(group(i))).map(([i]) => i);
 
     // key: who the row is on the page (the slug until the roster has IDs)
-    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights: specData?.weights || null, cells, loot28, lockout };
+    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights: specData?.weights || null, cells, lockout };
   });
 
   // Who still needs each item group (the rows themselves: an ID could be missing, from a
