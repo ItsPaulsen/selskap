@@ -1057,8 +1057,11 @@ async function init() {
   sortMenu();
   classChips(classIds);
   officerInit(await login);
-  // Read before the first render, which writes the (still closed) list's address
-  const linked = linkedSlug();
+  // Read before the first render, which writes the (still closed) list's address. A reload
+  // starts on the plain page: the link is for opening someone from elsewhere, and a refresh
+  // shouldn't keep the last character open
+  const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  const linked = reload ? '' : linkedSlug();
   render();
   drawNews();
   if (linked) openLinked(linked);
