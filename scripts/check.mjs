@@ -103,10 +103,12 @@ if (!WCL_CLIENT_ID || !WCL_CLIENT_SECRET || !cfg.warcraftlogs) {
     // The newest ones, to pick raidZones from (names as Warcraft Logs spells them)
     const newest = [...zones].sort((a, b) => b.id - a.id).slice(0, 6).map((z) => `${z.name} (${z.id})`);
     info(`Newest zones: ${newest.join(', ') || '–'}`);
-    for (const entry of cfg.raidZones || []) {
+    for (const [i, entry] of (cfg.raidZones || []).entries()) {
       try {
         const tier = resolveTier(zones, entry);
-        ok(`raidZones: ${tier.name}${tier.size ? ` (${tier.size})` : ''}, ${tier.bosses.length} boss${tier.bosses.length === 1 ? '' : 'es'}`);
+        // The first is the main raid; the rest are older, or beside it this season
+        const role = i === 0 ? 'main' : tier.current ? 'this season too' : 'older';
+        ok(`raidZones: ${tier.name}${tier.size ? ` (${tier.size})` : ''}, ${tier.bosses.length} boss${tier.bosses.length === 1 ? '' : 'es'}, ${role}`);
       } catch (err) {
         fail(`raidZones ${JSON.stringify(entry)}: ${err.message} on ${cfg.warcraftlogs}`);
       }

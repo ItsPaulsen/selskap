@@ -242,7 +242,7 @@ await updateOfficerData(members, logins, new URL('data/', root), cfg);
 // What's new since the last run (scripts/events.mjs): the log keeps every event, for the
 // race to max level and so nothing is said twice
 const now = new Date().toISOString();
-const added = newEvents(previous, members, raid, cfg, now);
+const added = newEvents(previous, members, raid, cfg, now, pastRaids);
 const events = [...(previous?.events || []), ...added];
 
 // Only write if something changed, so we don't commit (and redeploy) every hour. Once a

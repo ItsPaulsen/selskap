@@ -1,6 +1,8 @@
 // Best parses from Warcraft Logs: for each character, their best parse on every boss of
 // the current raid tier and the average of those (their "best performance average"), and
-// the same for older tiers (config.json's raidZones), which the parse sheet switches between.
+// the same for the other tiers in config.json's raidZones, which the parse sheet switches
+// between. Those are older tiers, or a raid of the current season beside the main one
+// (Barrow Deeps beside Hyjal Summit), marked { "current": true }.
 //
 // Uses the Warcraft Logs API (v2, GraphQL) with a client ID and secret (GitHub secrets
 // WCL_CLIENT_ID and WCL_CLIENT_SECRET); without them this is skipped. The site's host in
@@ -8,7 +10,8 @@
 //
 // Returns { raid, parses, past } where raid is the current tier, { id, name, icon, size?,
 // bosses: [{ id, name, icon }] } in raid order, parses is { slug: { avg, best: [per boss,
-// null if not killed] } }, and past is the older tiers as [{ raid, parses }], newest first.
+// null if not killed], kills: [per boss] } }, and past is the older tiers as [{ raid, parses }],
+// newest first. Kills tell a new parse from a percentile that moved on its own (events.mjs).
 
 const TOKEN_URL = 'https://www.warcraftlogs.com/oauth/token';
 // Characters per request: aliases let one query ask for many at once
@@ -81,18 +84,19 @@ function tierOf(zones, zone, size) {
 }
 
 // One of config.json's raidZones: a zone name as Warcraft Logs spells it (or its ID), or
-// { name, size } for a raid ranked by size. A name can be on the site more than once (the
+// { name, size, current } for a raid ranked by size, or one of the current season (looked
+// up every run, and its 100s and averages are news; see events.mjs). A name can be on the site more than once (the
 // same raid re-released): the newest is meant. A size the raid isn't ranked at is an error
 // rather than a quiet fallback to the other size
 export function resolveTier(zones, entry) {
-  const { name, size } = typeof entry === 'object' ? entry : { name: entry };
+  const { name, size, current } = typeof entry === 'object' ? entry : { name: entry };
   const same = Number.isInteger(Number(name))
     ? zones.filter((z) => z.id === Number(name))
     : zones.filter((z) => z.name.toLowerCase() === String(name).toLowerCase());
   if (!same.length) throw new Error(`no zone called "${name}"`);
   const zone = same.reduce((a, b) => (b.id > a.id ? b : a));
   if (size && !zone.difficulties.some((d) => d.sizes.includes(size))) throw new Error(`${zone.name} isn't ranked at ${size} players`);
-  return tierOf(zones, zone, size);
+  return { ...tierOf(zones, zone, size), ...(current && { current: true }) };
 }
 
 // GraphQL takes JSON-style string literals
@@ -144,7 +148,7 @@ async function fetchRankings(url, token, members, cfg, zoneId, size) {
   return { rankings, failures, points, rateLimited };
 }
 
-// One tier's parses per slug, { avg, best: [per boss, null if not killed] }, from its
+// One tier's parses per slug, { avg, best: [per boss, null if not killed], kills }, from its
 // rankings. kept: last run's parses for this same tier, for anyone whose lookup failed
 function tierParses(raid, members, rankings, kept) {
   const parses = {};
@@ -166,7 +170,8 @@ function tierParses(raid, members, rankings, kept) {
     // Warcraft Logs' own average; if it's missing, the same thing from the bosses here
     const killed = best.filter((v) => v != null);
     const avg = r.bestPerformanceAverage ?? killed.reduce((n, v) => n + v, 0) / killed.length;
-    parses[m.slug] = { avg: Math.round(avg * 10) / 10, best };
+    const kills = raid.bosses.map((b) => byBoss.get(b.id)?.totalKills || 0);
+    parses[m.slug] = { avg: Math.round(avg * 10) / 10, best, kills };
   }
   return parses;
 }
@@ -236,12 +241,13 @@ export async function fetchParses(members, cfg, previous, { refreshPast = true }
   if (current.failures) console.log(`::warning::${current.failures} parse lookup(s) failed; the last run's parses were kept for those.`);
 
   // Older tiers: last run's as they are, except once a day (refreshPast) and for a tier
-  // last run didn't have. Out of points, the rest keep last run's too
+  // last run didn't have; a raid of the current season every run. Out of points, the rest
+  // keep last run's too
   let rateLimited = current.rateLimited;
   const past = [];
   for (const tier of pastRaids) {
     const before = previous?.past?.find((p) => sameTier(p.raid, tier));
-    if (rateLimited || (before && !refreshPast)) {
+    if (rateLimited || (before && !refreshPast && !tier.current)) {
       if (before) past.push({ raid: tier, parses: before.parses });
       continue;
     }

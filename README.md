@@ -50,7 +50,7 @@ what the site would show. It writes nothing; a red run says what's wrong.
 | `guild` | `selskap` | the new guild's slug |
 | `gearMinLevel` | `60` | `1`, or the list stays empty until people hit 60 |
 | `warcraftlogs` | `https://sod.warcraftlogs.com` | the Warcraft Logs site that lists Forever's logs |
-| `raidZones` | `["Scarlet Enclave", { "name": "Naxxramas", "size": 20 }]` | remove it until Forever has a raid logged, then its tiers, newest first |
+| `raidZones` | `["Scarlet Enclave", { "name": "Naxxramas", "size": 20 }]` | remove it until Forever has a raid logged, then Hyjal Summit first and Barrow Deeps with `"current": true` (see Parses) |
 
 `maxLevel` (60), `raidSize` (20), `behindIlvl` and `behindXp` stay. Ranks 0 to 2 (GM, officer,
 raider) count as the raid team, so give the new guild the same rank order.
@@ -81,16 +81,18 @@ restore `data/history.enc.json` from the last commit before the switch.
 ## What's new ("Nytt")
 
 Each run compares the roster with the last one and logs what's new in `data/roster.json`
-(`events`): a character reaching max level, the first of the raid team to reach 10, 20, 30,
-40 and 50 (only the first: two in the same run both count, anyone after that doesn't), an
-average of 95 or more in the current raid tier, and a 100 on a boss there. Each happens once per character (and tier, and boss), and
-only changes count: nothing is logged on the first run, after switching guilds, or for a
+(`events`): a character reaching max level (the first of the raid team there says "først"),
+the first of the raid team to reach 10, 20, 30, 40 and 50 (only the first: two in the same run
+both count, anyone after that doesn't), an average of 95 or more in a raid of the current
+season and then each new whole number (96, 97, ...), and a 99 or 100 on a boss there (a 99 that becomes a 100 is news twice). Each happens
+once per character (and raid, and boss, and step; an average that dips and climbs back says
+nothing new), and only changes count: nothing is logged on the first run, after switching guilds, or for a
 tier the last run didn't track, so turning it on never floods the list with old 100s. Times
 are the fetch's, so to the hour.
 
 The page shows the newest of the last 30 days in a pill under the title (with a card or two
 stacked behind it while more are unseen), which opens them all by day; an event opens its
-character. When one run finds several, a 100 leads, then an average, then a ding to max level, then a
+character. When one run finds several, a 100 leads, then a 99, an average, then a ding to max level, then a
 milestone.
 
 Until parses rank the raid team, the podium lights go to the first three to reach max
@@ -112,6 +114,12 @@ day (their parses rarely change, and each tier costs as many points as the curre
 one). A raid ranked by size takes `{ "name": "Naxxramas", "size": 20 }`; without a
 size, Warcraft Logs' default for that raid is used. Without `raidZones`, Warcraft
 Logs' current raid is used.
+
+A raid that runs beside the main one in the same season (Barrow Deeps beside Hyjal Summit)
+takes `"current": true`: it's looked up every hour like the main raid, and its 99s, 100s and
+averages are news in the Nytt sheet and on Discord. The first entry stays the main raid,
+which the parse sort, the podium and the number under each name go by:
+`[{ "name": "Hyjal Summit", "size": 20 }, { "name": "Barrow Deeps", "size": 10, "current": true }]`.
 
 ## Discord
 

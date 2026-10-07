@@ -15,22 +15,25 @@ import { isRaider } from '../officer-rules.mjs';
 export const SITE = 'https://selskap.kristianpaulsen.com';
 // Discord's limit of embeds in one message
 const PER_MESSAGE = 10;
-// The same order as the page's feed for events of one run: a 100 first, a milestone last
-const RANK = { perfect: 0, avg: 1, max: 2, first: 3 };
+// The same order as the page's feed for events of one run: a 100 first, then a 99, a
+// milestone last
+const RANK = { boss: 0, avg: 2, max: 3, first: 4 };
+const rank = (e) => RANK[e.type] + (e.type === 'boss' && e.value < 100 ? 1 : 0);
 
-// The line after the name, the page's pill wording, with the number in bold
+// The line after the name, the page's wording, with the number in bold and the raid of an
+// average or a boss parse (two raids run side by side)
 function what(e, maxLevel) {
-  if (e.type === 'max') return `dinget **${maxLevel}**`;
+  if (e.type === 'max') return `dinget **${maxLevel}**${e.first ? ' først' : ''}`;
   if (e.type === 'first') return `dinget **${e.level}** først`;
-  if (e.type === 'avg') return `har **${e.value.toFixed(1)}** i snitt`;
-  return `parset **100** på ${e.bossName}`;
+  if (e.type === 'avg') return `har **${e.value.toFixed(1)}** i snitt i ${e.raidName}`;
+  return `parset **${e.value}** på ${e.bossName} i ${e.raidName}`;
 }
 
 // The webhook bodies for events (one run's), with members from roster.json for class and
 // portrait. Empty when there's nothing to say
 export function discordMessages(events, members, maxLevel) {
   const bySlug = new Map(members.map((m) => [m.slug, m]));
-  const embeds = [...events].sort((a, b) => RANK[a.type] - RANK[b.type]).map((e) => {
+  const embeds = [...events].sort((a, b) => rank(a) - rank(b)).map((e) => {
     const m = bySlug.get(e.slug);
     const color = CLASSES[m?.classId]?.color;
     // The embed's author line: the name, linking to their page, with the portrait small and
@@ -70,9 +73,9 @@ function sample(roster) {
   const [a, b, c, d] = [0, 1, 2, 3].map((i) => raiders[i % raiders.length]);
   const who = (m) => ({ slug: m.slug, name: m.name });
   return [
-    { type: 'perfect', ...who(a), bossName: roster.raid?.bosses[0]?.name || 'Balnazzar' },
-    { type: 'avg', ...who(b), value: 96.4 },
-    { type: 'max', ...who(c) },
+    { type: 'boss', ...who(a), value: 100, bossName: roster.raid?.bosses[0]?.name || 'Balnazzar', raidName: roster.raid?.name || 'Scarlet Enclave' },
+    { type: 'avg', ...who(b), value: 96.4, step: 96, raidName: roster.raid?.name || 'Scarlet Enclave' },
+    { type: 'max', ...who(c), first: true },
     { type: 'first', ...who(d), level: 50 },
   ];
 }

@@ -1548,7 +1548,8 @@ function drawParseTier({ raid, parses }) {
 
 // ── What's new ─────────────────────────────────────────────────────────────
 // The fetch logs what's new (scripts/events.mjs): who reached max level, the first to reach 10,
-// 20 and so on, an average of 95 or more and a 100 on a boss. The newest of the last FEED_DAYS days sits in a pill under the
+// 20 and so on, an average of 95 or more (then 96, 97, ...) and a 99 or 100 on a boss, in either raid
+// of the current season. The newest of the last FEED_DAYS days sits in a pill under the
 // title, with cards stacked behind it while more are unseen in this browser, and opens the
 // Nytt sheet, which lists them all by day. Only the raid team's, under the name they have now
 const FEED_DAYS = 30;
@@ -1561,10 +1562,11 @@ function newsEvents() {
   return (data.events || []).filter((e) => team.has(e.slug)).map((e) => ({ ...e, m: team.get(e.slug), ms: Date.parse(e.at) }));
 }
 // The last FEED_DAYS days', newest first. One run often finds several (a raid night's 100s),
-// all at its time: then a 100 leads, then an average, then a ding, so the pill shows the best
-const NEWS_RANK = { perfect: 0, avg: 1, max: 2, first: 3 };
+// all at its time: then a 100 leads, then a 99, an average, a ding, so the pill shows the best
+const NEWS_RANK = { boss: 0, avg: 2, max: 3, first: 4 };
+const newsRank = (e) => NEWS_RANK[e.type] + (e.type === 'boss' && e.value < 100 ? 1 : 0);
 const feed = () => newsEvents().filter((e) => Date.now() - e.ms < FEED_DAYS * 864e5)
-  .sort((a, b) => b.ms - a.ms || NEWS_RANK[a.type] - NEWS_RANK[b.type]);
+  .sort((a, b) => b.ms - a.ms || newsRank(a) - newsRank(b));
 
 const seenUntil = () => {
   try {
@@ -1588,15 +1590,17 @@ function dayTitle(ms) {
 
 // What happened, after the name in its class colour; the number as heavy as the name, a parse
 // in its colour. The pill says it in words; the sheet, a list of them, with an arrow in place
-// of the verb (still read out)
-const NEWS_VERBS = { max: 'dinget', first: 'dinget', avg: 'har', perfect: 'parset' };
+// of the verb (still read out) and the raid of an average or a boss parse (two run side by side; the
+// pill has no room for it)
+const NEWS_VERBS = { max: 'dinget', first: 'dinget', avg: 'har', boss: 'parset' };
 function newsLine(e, { sheet = false } = {}) {
   const name = `<span class="name" style="color:${CLASSES[e.m.classId]?.color}">${esc(e.m.name)}</span>`;
   const verb = sheet ? `${tabler('arrowRight', 'news-arrow')}<span class="sr-only">${NEWS_VERBS[e.type]}</span>` : `${NEWS_VERBS[e.type]} `;
-  if (e.type === 'max') return `${name} ${verb}<span class="news-num">${maxLevel()}</span>`;
+  const inRaid = sheet ? ` i ${esc(e.raidName)}` : '';
+  if (e.type === 'max') return `${name} ${verb}<span class="news-num">${maxLevel()}</span>${e.first ? ' først' : ''}`;
   if (e.type === 'first') return `${name} ${verb}<span class="news-num">${e.level}</span> først`;
-  if (e.type === 'avg') return `${name} ${verb}<span class="news-num ${parseClass(e.value)}">${e.value.toFixed(1)}</span> i snitt`;
-  return `${name} ${verb}<span class="news-num ${parseClass(100)}">100</span> på ${esc(e.bossName)}`;
+  if (e.type === 'avg') return `${name} ${verb}<span class="news-num ${parseClass(e.value)}">${e.value.toFixed(1)}</span> i snitt${inRaid}`;
+  return `${name} ${verb}<span class="news-num ${parseClass(e.value)}">${e.value}</span> på ${esc(e.bossName)}${inRaid}`;
 }
 
 function drawNews() {
