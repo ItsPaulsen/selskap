@@ -266,10 +266,10 @@ const specName = (m) => m.spec?.name.replace(' Combat', '') || CLASSES[m.classId
 function subLine(m) {
   if (state.sort === 'level') return esc(specName(m));
   if (state.sort === 'parse') return `<span title="Beste snitt, ${esc(data.raid.name)}"><b>${parseAvg(m)}</b> parse</span>`;
-  // "8 items uten enchant", "1 item uten enchant"
+  // "8 items mangler enchant", "1 item mangler enchant", as the sort is named
   if (state.sort === 'enchants') {
     const n = m._stats.missing;
-    return `<b>${n}</b> ${n === 1 ? 'item' : 'items'} uten enchant`;
+    return `<b>${n}</b> ${n === 1 ? 'item' : 'items'} mangler enchant`;
   }
   return m.ilvl ? `<b>${m.ilvl}</b> ilvl` : '';
 }
