@@ -91,7 +91,6 @@ test('the table: targets, what they have, competition and BiS counts', () => {
   // Bb wears ring 110 in the other ring slot: rings match in either slot
   assert.deepEqual(status(rb), { 100: 'obtained', 101: 'craft', 110: 'obtained', 111: 'competition', 112: 'open' });
   assert.deepEqual(ra.bis, { have: 1, of: 5 });
-  assert.equal(ra.noComp, 2);
   // Targets first worn since Wednesday's reset
   assert.deepEqual(ra.lockout, [112]);
   assert.deepEqual(rb.lockout, []);
@@ -248,4 +247,13 @@ test('candidates for a slot: best for the spec first, and the search narrows the
   assert.deepEqual(slotCandidates(loot, row, 10).map((c) => c.id), [111, 110, 211, 210]);
   loot.items[200].name = 'Hood of Testing';
   assert.deepEqual(slotCandidates(loot, row, 0, 'hood').map((c) => c.id), [200]);
+});
+
+test('competition without character IDs (a roster from before they were kept)', () => {
+  const a = { ...mage(1, 'Ana') };
+  const b = { ...mage(2, 'Ben') };
+  delete a.id;
+  delete b.id;
+  const { rows } = lootTable({ loot, members: [a, b], seen: null, phase: 1, config, now: NOW });
+  assert.equal(rows[0].cells[0].status, 'competition');
 });

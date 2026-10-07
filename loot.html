@@ -40,19 +40,13 @@
     </section>
 
     <div class="loot" id="loot" hidden>
-      <!-- The two views, the phase, and how fresh the gear is -->
+      <!-- The two views, and the phase (for both) on the right -->
       <div class="loot-bar">
         <div class="chips loot-views" role="group" aria-label="Visning">
           <button class="chip" type="button" data-view="grid" aria-pressed="true">Oversikt</button>
           <button class="chip" type="button" data-view="drop" aria-pressed="false">Item droppet</button>
         </div>
         <div class="menu" id="phase-menu"></div>
-        <!-- How fresh the gear is; the info button says where everything comes from -->
-        <div class="loot-sync">
-          <span id="loot-sync"></span>
-          <button class="info-btn" type="button" aria-label="Om dataene" popovertarget="sync-info" data-sync-info></button>
-          <div class="popover popover--panel sync-info" id="sync-info" popover></div>
-        </div>
       </div>
 
       <section class="loot-view" data-view="grid">
@@ -67,12 +61,16 @@
 
         <section class="card loot-grid-card" aria-labelledby="grid-title">
           <header class="loot-card__head">
-            <h2 class="loot-card__title" id="grid-title">Mål</h2>
+            <!-- The title with an info button: where the gear and BiS come from, and how fresh -->
+            <div class="loot-card__titled">
+              <h2 class="loot-card__title" id="grid-title">Best in Slot</h2>
+              <button class="info-btn" type="button" aria-label="Om dataene" popovertarget="sync-info" data-sync-info></button>
+              <div class="popover popover--panel sync-info" id="sync-info" popover></div>
+            </div>
             <ul class="loot-legend" aria-label="Fargene">
               <li><i class="dot dot--obtained"></i>Har</li>
               <li><i class="dot dot--competition"></i>Konkurranse</li>
-              <li><i class="dot dot--open"></i>Ingen konkurranse</li>
-              <li><i class="dot dot--craft"></i>Craft / quest</li>
+              <li><i class="dot dot--craft"></i>Craft/Quest</li>
               <li><i class="dot dot--override"></i>Endret av offiser</li>
             </ul>
           </header>

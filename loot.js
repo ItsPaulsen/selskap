@@ -18,7 +18,7 @@ const QUALITY = ['POOR', 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'LEG
 // The grid's columns (WoWSims' slot order) and their names in the sheet
 const SLOT_SHORT = ['Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Ring', 'Ring', 'Trinket', 'Trinket', 'Main', 'Off', 'Ranged'];
 const SLOT_NAMES = ['Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Ring 1', 'Ring 2', 'Trinket 1', 'Trinket 2', 'Main hand', 'Off hand', 'Ranged'];
-const STATUS = { obtained: 'Har', competition: 'Konkurranse', open: 'Ingen konkurranse', craft: 'Craft / quest', none: 'Ingen mål' };
+const STATUS = { obtained: 'Har', competition: 'Konkurranse', open: 'Ingen konkurranse', craft: 'Craft/Quest', none: 'Ingen mål' };
 const TANKS = new Set(['Protection', 'Guardian']);
 const HEALERS = new Set(['Holy', 'Discipline', 'Restoration']);
 const role = (m) => (TANKS.has(m.spec?.name) ? 'Tank' : HEALERS.has(m.spec?.name) ? 'Healer' : 'DPS');
@@ -40,7 +40,10 @@ let editable = false;
 const item = (id) => loot.items[id] || null;
 const quality = (it) => QUALITY[it?.quality ?? 1];
 const iconStyle = (icon) => (icon ? ` style="background-image:url('${ICON_URL(esc(icon))}')"` : '');
-const rowById = (id) => table.rows.find((r) => r.id === id);
+// A row by its key (data-char): the character ID, or the slug in a roster from before IDs
+const rowById = (key) => table.rows.find((r) => r.key === key);
+// Edits are kept by character ID: none for a row without one (until the next fetch has them)
+const canEdit = (row) => editable && row.member.id != null;
 // "+12 %", "−4 %", or a dash when there's no number (trinkets, set pieces, unknown items).
 // Over doubling says "> +100 %": what's worn then scores next to nothing (stats the weights
 // don't count), so the exact number means nothing
@@ -117,8 +120,8 @@ function toast(text) {
   toastTimer = setTimeout(() => el.hidePopover(), 4000);
 }
 
-const award = (charId, itemId) => save(editField.obtained(charId, itemId), { at: new Date().toISOString(), award: true });
-const unmark = (charId, itemId) => save(editField.obtained(charId, itemId), null);
+const award = (key, itemId) => save(editField.obtained(rowById(key).id, itemId), { at: new Date().toISOString(), award: true });
+const unmark = (key, itemId) => save(editField.obtained(rowById(key).id, itemId), null);
 
 // ── Header bar ─────────────────────────────────────────────────────────────
 function since(ms) {
@@ -130,10 +133,6 @@ function since(ms) {
   return new Date(ms).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
 }
 
-function renderSync() {
-  $('#loot-sync').textContent = `Oppdatert ${since(Date.parse(roster.updatedAt))}`;
-}
-
 // Where the page's data comes from, in the info button's popover
 function syncInfo(pop) {
   const day = (ms, time = true) => new Date(ms).toLocaleString('nb-NO', { weekday: time ? 'long' : undefined, day: 'numeric', month: 'short', ...(time && { hour: '2-digit', minute: '2-digit' }) });
@@ -141,7 +140,7 @@ function syncInfo(pop) {
   pop.innerHTML = `
     <dl class="info-list">
       <dt>Gear</dt>
-      <dd>Hentet hver time, og oppdateres når spilleren logger ut.</dd>
+      <dd>Oppdatert ${esc(since(Date.parse(roster.updatedAt)))}. Hentet hver time, og oppdateres når spilleren logger ut.</dd>
       <dt>BiS</dt>
       <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a> (${esc(repo)})${loot.source.date ? `, oppdatert ${esc(day(Date.parse(loot.source.date), false))}` : ''}. Oppdateres av seg selv når WoWSims endrer noe. Endrer en offiser noe, blir det stående.</dd>
     </dl>`;
@@ -171,7 +170,7 @@ function renderLockout() {
   const at = new Date(table.reset).toLocaleString('nb-NO', { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   $('#lockout-note').textContent = `Nye BiS-items siden reset ${at}`;
   $('#lockout-list').innerHTML = rows.map((r) => `
-    <li class="lockout" data-char="${r.id}">
+    <li class="lockout" data-char="${r.key}">
       <span class="spec-icon"${iconStyle(specIcon(r.member))}></span>
       <span class="lockout__name">${esc(r.member.name)}</span>
       <span class="lockout__items">${r.lockout.map((id) => `<span class="icon q-${quality(item(id))}" data-item="${id}"${iconStyle(item(id)?.icon)}></span>`).join('')}</span>
@@ -182,7 +181,7 @@ function renderLockout() {
 function renderCell(row, c) {
   if (!c.item) {
     // Officers can pick a target where WoWSims has none
-    return editable
+    return canEdit(row)
       ? `<td class="g-cell"><button class="cell cell--none" type="button" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ingen mål, velg et`)}"></button></td>`
       : '<td class="g-cell"><span class="cell cell--none" aria-label="Ingen mål"></span></td>';
   }
@@ -198,20 +197,19 @@ function renderGrid() {
     return;
   }
   grid.innerHTML = `
+    <colgroup><col class="col-name"><col class="col-slot" span="${SLOT_SHORT.length}"><col class="col-bis"></colgroup>
     <thead><tr>
       <th class="g-name" scope="col">Raider</th>
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
       <th class="g-num" scope="col">BiS</th>
-      <th class="g-num" scope="col" title="Mål ingen andre trenger">Alene</th>
     </tr></thead>
     <tbody>${table.rows.map((r) => `
-      <tr data-char="${r.id}">
+      <tr data-char="${r.key}">
         <th class="g-name" scope="row"${r.set ? '' : ' title="Ingen BiS fra WoWSims for denne specen"'}>
           <span class="g-who"><span class="spec-icon"${iconStyle(specIcon(r.member))}></span><span class="g-who__name">${esc(r.member.name)}</span></span>
         </th>
         ${r.cells.map((c) => renderCell(r, c)).join('')}
         <td class="g-num">${r.bis.of ? `${r.bis.have}<span class="g-of">/${r.bis.of}</span>` : '—'}</td>
-        <td class="g-num">${r.bis.of ? r.noComp : '—'}</td>
       </tr>`).join('')}
     </tbody>`;
 }
@@ -228,27 +226,27 @@ function wantRows(itemId) {
     </li>`).join('');
 }
 
-// The cell the sheet shows ([charId, slot]), so it can redraw after an edit
+// The cell the sheet shows ([row key, slot]), so it can redraw after an edit
 let openCellAt = null;
 
 // What an officer can do with a target: mark it as theirs (in their bags, or another set),
 // or take an award or mark back. Nothing when the fetch has seen them wear it
 function cellActions(row, c) {
-  if (!editable) return '';
-  if (c.marked) return `<button class="pill-button" type="button" data-unmark="${row.id}:${c.item}">${c.marked.award ? 'Angre tildeling' : 'Fjern markering'}</button>`;
+  if (!canEdit(row)) return '';
+  if (c.marked) return `<button class="pill-button" type="button" data-unmark="${row.key}:${c.item}">${c.marked.award ? 'Angre tildeling' : 'Fjern markering'}</button>`;
   if (c.has) return '';
-  return `<button class="pill-button" type="button" data-mark="${row.id}:${c.item}">Marker som har</button>`;
+  return `<button class="pill-button" type="button" data-mark="${row.key}:${c.item}">Marker som har</button>`;
 }
 
 // ── Changing a target ──
 // The sheet's editor: what's picked and the note, until saved. The list starts with the
 // items best for their spec (the weights), and the search narrows it
-let editing = null; // { charId, slot, item, note, query }
+let editing = null; // { key (the row's), slot, item, note, query }
 const PICKS = 8;
 const PICKS_SEARCH = 30;
 
 function pickList() {
-  const row = rowById(editing.charId);
+  const row = rowById(editing.key);
   const c = row.cells[editing.slot];
   const all = slotCandidates(loot, row, editing.slot, editing.query);
   const shown = all.slice(0, editing.query ? PICKS_SEARCH : PICKS);
@@ -268,13 +266,13 @@ function pickList() {
 
 // Whether the editor holds something other than what's saved
 function editChanged() {
-  const c = rowById(editing.charId).cells[editing.slot];
+  const c = rowById(editing.key).cells[editing.slot];
   return editing.item !== c.item || editing.note.trim() !== c.note;
 }
 
 function editorHtml(row, c) {
-  if (!editable) return '';
-  editing = { charId: row.id, slot: c.slot, item: c.item, note: c.note, query: '' };
+  if (!canEdit(row)) return '';
+  editing = { key: row.key, slot: c.slot, item: c.item, note: c.note, query: '' };
   return `
     <section class="target-edit" aria-labelledby="edit-title">
       <h3 class="cell-sub" id="edit-title">Endre mål<span class="cell-sub__note">gjelder Phase ${state.phase}</span></h3>
@@ -300,16 +298,16 @@ const syncSave = () => {
 
 // Saves the editor: an override, or none when it's WoWSims' item again without a note
 function saveEdit() {
-  const row = rowById(editing.charId);
+  const row = rowById(editing.key);
   const c = row.cells[editing.slot];
   const field = editField.target(state.phase, row.id, editing.slot);
   const note = editing.note.trim();
   save(field, editing.item === c.wowsims && !note ? null : { item: editing.item, ...(note && { note }) });
 }
 
-function openCell(charId, slot) {
-  openCellAt = [charId, slot];
-  const row = rowById(charId);
+function openCell(key, slot) {
+  openCellAt = [key, slot];
+  const row = rowById(key);
   const c = row?.cells[slot];
   if (!row) return;
   const it = item(c.item);
@@ -317,7 +315,7 @@ function openCell(charId, slot) {
   if (!c.item) {
     // No target (a spec WoWSims has no BiS for): only the editor, to pick one
     sheet.querySelector('.sheet__title').textContent = `${row.member.name} · ${SLOT_NAMES[slot]}`;
-    sheet.querySelector('.cell-detail').innerHTML = editable ? editorHtml(row, c) : '<p class="drop-hint">Ingen mål.</p>';
+    sheet.querySelector('.cell-detail').innerHTML = canEdit(row) ? editorHtml(row, c) : '<p class="drop-hint">Ingen mål.</p>';
     if (!sheet.open) showSheet(sheet);
     return;
   }
@@ -395,9 +393,9 @@ function pick(id) {
 
 // Needs it: the award button (or just "Trenger" without a store). Awarded: says so, with undo
 function dropState(row, cell) {
-  if (cell.marked?.award) return `<span class="awarded">Tildelt</span>${editable ? `<button class="link-btn" type="button" data-unmark="${row.id}:${state.drop}">Angre</button>` : ''}`;
+  if (cell.marked?.award) return `<span class="awarded">Tildelt</span>${canEdit(row) ? `<button class="link-btn" type="button" data-unmark="${row.key}:${state.drop}">Angre</button>` : ''}`;
   if (cell.has) return 'Har';
-  return editable ? `<button class="pill-button award-btn" type="button" data-award="${row.id}" aria-label="Gi til ${esc(row.member.name)}">Gi</button>` : 'Trenger';
+  return canEdit(row) ? `<button class="pill-button award-btn" type="button" data-award="${row.key}" aria-label="Gi til ${esc(row.member.name)}">Gi</button>` : 'Trenger';
 }
 
 function renderDrop() {
@@ -495,7 +493,6 @@ function setView(view, { push = true } = {}) {
 }
 
 function render() {
-  renderSync();
   renderLockout();
   renderGrid();
   if (state.view === 'drop') renderDrop();
@@ -603,11 +600,11 @@ async function init() {
       syncSave();
     }
     if (e.target.closest('[data-edit-save]') && editing && editChanged()) saveEdit();
-    if (e.target.closest('[data-edit-reset]') && editing) save(editField.target(state.phase, editing.charId, editing.slot), null);
+    if (e.target.closest('[data-edit-reset]') && editing) save(editField.target(state.phase, rowById(editing.key).id, editing.slot), null);
     const mark = e.target.closest('[data-mark]');
     if (mark) {
-      const [charId, itemId] = mark.dataset.mark.split(':');
-      save(editField.obtained(charId, itemId), { at: new Date().toISOString() });
+      const [key, itemId] = mark.dataset.mark.split(':');
+      save(editField.obtained(rowById(key).id, itemId), { at: new Date().toISOString() });
     }
     const undo = e.target.closest('[data-unmark]');
     if (undo) unmark(...undo.dataset.unmark.split(':'));
@@ -622,6 +619,9 @@ async function init() {
     if (chip && chip.dataset.view !== state.view) setView(chip.dataset.view);
   });
   addEventListener('popstate', () => setView(location.search === '?drop' ? 'drop' : 'grid', { push: false }));
+  // The line after the pinned names, while the grid is scrolled sideways
+  const scroller = $('#loot-scroll');
+  scroller.addEventListener('scroll', () => scroller.classList.toggle('is-scrolled', scroller.scrollLeft > 0), { passive: true });
   $('#loot-grid').addEventListener('click', (e) => {
     const cell = e.target.closest('button.cell[data-slot]');
     if (cell) openCell(cell.closest('tr').dataset.char, Number(cell.dataset.slot));

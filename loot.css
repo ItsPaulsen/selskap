@@ -7,6 +7,8 @@
      read on the dark */
   --compete: #e8873a;
   --craft: #4a9be8;
+  /* Set by an officer: a purple as strong as those, not the site's quieter accent (--bar) */
+  --override: #a56ef0;
 }
 
 /* Wider than the roster: the grid's 17 slots fit without sideways scrolling from about
@@ -45,9 +47,9 @@ body.loot-page { max-width: 1440px; }
 
 /* The bar over the cards: views, phase, and how fresh the gear is */
 .loot-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 32px 0 16px; }
+.loot-bar .menu { margin-left: auto; }
 .loot-bar .chips { flex: none; flex-basis: auto; margin: -4px; }
-.loot-sync { flex: 1 1 auto; display: flex; align-items: center; justify-content: flex-end; gap: 2px; color: var(--muted); font-size: 14px; line-height: 18px; }
-/* A small round icon button after the text, lit while its popover is open (as the sheets' info) */
+/* A small round icon button after a title, lit while its popover is open (as the sheets' info) */
 .info-btn {
   display: inline-grid;
   place-items: center;
@@ -80,6 +82,8 @@ body.loot-page { max-width: 1440px; }
 .loot .card { margin: 0 0 16px; padding: 24px; }
 .loot-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 16px; }
 .loot-card__title { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; }
+/* A title with its info button right after it (the button's round hover sits 4px off the text) */
+.loot-card__titled { display: flex; align-items: center; gap: 4px; margin: -6px 0; }
 .loot-card__note { margin: 0; color: var(--muted); font-size: 14px; line-height: 18px; }
 .loot-view[hidden] { display: none; }
 
@@ -95,23 +99,36 @@ body.loot-page { max-width: 1440px; }
 /* Legend: a dot per colour */
 .loot-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; line-height: 16px; }
 .loot-legend li { display: flex; align-items: center; gap: 6px; }
+/* Grey (no competition, the default) is in the side panel only; the legend lists the colours */
 .dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 999px; background: var(--field-hover); }
 .dot--obtained { background: var(--good); }
 .dot--competition { background: var(--compete); }
 .dot--craft { background: var(--craft); }
-.dot--override { width: 8px; height: 8px; margin: 1px; background: var(--bar); }
+.dot--override { background: var(--override); }
 
 /* The grid: names down the side (pinned while it scrolls sideways), a column per slot */
-.loot-scroll { overflow-x: auto; margin: 0 -24px; padding: 0 24px; scrollbar-width: thin; }
-.loot-grid { width: 100%; border-collapse: separate; border-spacing: 0; }
+/* Out to the card's edges, so it scrolls edge to edge; the card's 24px is in the first and
+   last columns instead of padding here, so the pinned names cover the left edge too (a
+   pinned cell stops at the scroll padding, and the cells would show through beside it) */
+.loot-scroll { --grid-inset: 24px; --name-col: 180px; overflow-x: auto; margin: 0 -24px; scrollbar-width: thin; }
+/* Fixed layout: the names and numbers have their widths, and the 17 slots share the rest
+   equally (sized by their headings, "Shoulder" got more room than "Neck"). At least 44px a
+   slot; narrower than that the grid scrolls */
+.loot-grid { width: 100%; min-width: calc(2 * var(--grid-inset) + var(--name-col) + 17 * 44px + 64px); table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.col-name { width: calc(var(--grid-inset) + var(--name-col)); }
+.col-bis { width: calc(64px + var(--grid-inset)); }
 .loot-grid th { font-weight: 500; }
 .loot-grid thead th { padding: 0 2px 8px; color: var(--muted); font-size: 11px; line-height: 14px; white-space: nowrap; }
 .loot-grid tbody tr + tr > * { border-top: 1px solid var(--line); }
-.g-name { position: sticky; left: 0; z-index: 1; width: 1%; padding: 0 12px 0 0; background: var(--surface); text-align: left; }
-.g-who { display: flex; align-items: center; gap: 8px; max-width: 168px; }
+.g-name { position: sticky; left: 0; z-index: 1; width: 1%; padding: 0 12px 0 var(--grid-inset); background: var(--surface); text-align: left; transition: box-shadow 150ms var(--ease); }
+.loot-grid tr > :last-child { padding-right: var(--grid-inset); }
+.loot-grid thead .g-name { padding-left: var(--grid-inset); }
+/* Scrolled sideways: a line where the cells go under the names */
+.loot-scroll.is-scrolled .g-name { box-shadow: 1px 0 0 var(--line); }
+.g-who { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .g-who .spec-icon { flex: none; width: 24px; height: 24px; border-radius: 4px; }
 .g-who__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; }
-.g-slot { min-width: 40px; text-align: center; }
+.g-slot { overflow: hidden; text-overflow: ellipsis; text-align: center; }
 .g-cell { padding: 2px; text-align: center; }
 .g-num { padding: 0 0 0 12px; font-size: 14px; line-height: 18px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 thead .g-num { font-size: 11px; line-height: 14px; }
@@ -124,25 +141,22 @@ thead .g-num { font-size: 11px; line-height: 14px; }
   position: relative;
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--field);
   vertical-align: middle;
   cursor: pointer;
   transition: background 150ms var(--ease);
 }
 /* The status is what the grid is read for, so it's the frame: no quality border here (the
-   tooltip has the item's colour), and 4px of status colour round the icon */
+   tooltip has the item's colour), and 2px of status colour round the icon */
 .cell .icon { width: 28px; height: 28px; border-radius: 4px; background: var(--q-empty) center / 112% no-repeat; }
 .cell--obtained { background: color-mix(in srgb, var(--good) 70%, transparent); }
 .cell--competition { background: var(--compete); }
 .cell--craft { background: var(--craft); }
-/* Done: it steps back (darker and greyer, not see-through, which tinted it green), so what's
-   still needed stands out */
-.cell--obtained .icon { filter: saturate(0.35) brightness(0.6); }
 /* No target in that slot (a two-hander's off hand, a spec without BiS) */
 .cell--none { cursor: default; background: none; }
 button.cell--none { cursor: pointer; }
@@ -160,7 +174,7 @@ button.cell--none { cursor: pointer; }
   height: 12px;
   border: 2px solid var(--surface);
   border-radius: 999px;
-  background: var(--bar);
+  background: var(--override);
 }
 @media (hover: hover) and (pointer: fine) {
   .cell:not(.cell--none):hover { filter: brightness(1.25); }
@@ -259,10 +273,8 @@ button.cell--none { cursor: pointer; }
   .back span { display: none; }
   .back { padding: 0; width: 32px; justify-content: center; }
   .loot-bar { margin-top: 24px; }
-  .loot-sync { flex-basis: 100%; justify-content: flex-start; font-size: 12px; line-height: 16px; }
   .loot .card { padding: 16px; border-radius: 24px; }
-  .loot-scroll { margin: 0 -16px; padding: 0 16px; }
-  .g-who { max-width: 112px; }
+  .loot-scroll { --grid-inset: 16px; --name-col: 124px; margin: 0 -16px; }
   .g-who .spec-icon { display: none; }
   /* Who, BiS count, upgrade and has/needs; the bar and loot count need the room */
   .drop-table { grid-template-columns: minmax(0, 1fr) auto auto auto; }

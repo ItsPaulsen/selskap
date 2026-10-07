@@ -143,17 +143,19 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     const targets = new Set(cells.filter((c) => c.item).map((c) => group(c.item)));
     const lockout = dated.filter(([i, t]) => t >= reset && targets.has(group(i))).map(([i]) => i);
 
-    return { member: m, id, spec, set, worn, weights: specData?.weights || null, cells, loot28, lockout };
+    // key: who the row is on the page (the slug until the roster has IDs)
+    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights: specData?.weights || null, cells, loot28, lockout };
   });
 
-  // Who still needs each item group
+  // Who still needs each item group (the rows themselves: an ID could be missing, from a
+  // roster fetched before IDs were kept, and would make everyone one raider)
   const needs = new Map();
   for (const row of rows) {
     for (const c of row.cells) {
       if (!c.item || c.has || c.craft) continue;
       const g = group(c.item);
       if (!needs.has(g)) needs.set(g, new Set());
-      needs.get(g).add(row.id);
+      needs.get(g).add(row);
     }
   }
   for (const row of rows) {
@@ -163,7 +165,6 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     }
     const targets = row.cells.filter((c) => c.item);
     row.bis = { have: targets.filter((c) => c.has).length, of: targets.length };
-    row.noComp = row.cells.filter((c) => c.status === 'open').length;
   }
   return { rows, reset };
 }
