@@ -90,7 +90,8 @@ test('the table: targets, what they have, competition and BiS counts', () => {
   assert.deepEqual(status(ra), { 100: 'open', 101: 'craft', 110: 'open', 111: 'competition', 112: 'obtained' });
   // Bb wears ring 110 in the other ring slot: rings match in either slot
   assert.deepEqual(status(rb), { 100: 'obtained', 101: 'craft', 110: 'obtained', 111: 'competition', 112: 'open' });
-  assert.deepEqual(ra.bis, { have: 1, of: 5 });
+  // The crafted neck (101) is in neither number
+  assert.deepEqual(ra.bis, { have: 1, of: 4 });
   // Targets first worn since Wednesday's reset
   assert.deepEqual(ra.lockout, [112]);
   assert.deepEqual(rb.lockout, []);
@@ -275,6 +276,9 @@ test('a crafted item they have stays craft: green is raid loot the officers gave
   const [row] = lootTable({ loot, members: [a], seen: null, phase: 1, config, now: NOW }).rows;
   assert.equal(row.cells[1].has, true);
   assert.equal(row.cells[1].status, 'craft');
-  // It still counts as one of their BiS pieces
-  assert.equal(row.bis.have, 1);
+  // Not in the BiS count: that's raid loot only
+  assert.deepEqual(row.bis, { have: 0, of: 4 });
+  // Nor new loot this lockout, worn for the first time today
+  const seen = { chars: { 1: { 101: new Date(NOW - 3600e3).toISOString() } } };
+  assert.deepEqual(lootTable({ loot, members: [a], seen, phase: 1, config, now: NOW }).rows[0].lockout, []);
 });

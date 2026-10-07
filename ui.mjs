@@ -341,12 +341,14 @@ function dragToClose(sheet) {
 
 // An info button's popover (design system Popover: the native popover gives outside-click
 // and Esc dismissal and focus return; this places it under the button, clamped to the
-// viewport, and keeps aria-expanded in sync). fill(pop) writes its content as it opens
+// viewport, and keeps aria-expanded in sync). fill(pop) writes its content as it opens. trigger
+// can be a function returning the button, for one that's redrawn (a table's heading)
 export function infoPopover(trigger, pop, fill) {
+  const button = () => (typeof trigger === 'function' ? trigger() : trigger);
   const GAP = 4;
   const PAD = 8;
   const place = () => {
-    const t = trigger.getBoundingClientRect();
+    const t = button().getBoundingClientRect();
     const p = pop.getBoundingClientRect();
     // Within the page's visible area (clientWidth leaves out the scrollbar, innerWidth doesn't)
     const { clientWidth: vw, clientHeight: vh } = document.documentElement;
@@ -356,12 +358,12 @@ export function infoPopover(trigger, pop, fill) {
     pop.style.left = `${Math.round(left)}px`;
     pop.style.top = `${Math.round(top)}px`;
   };
-  trigger.setAttribute('aria-expanded', 'false');
+  button()?.setAttribute('aria-expanded', 'false');
   pop.addEventListener('beforetoggle', (e) => {
     if (e.newState === 'open') fill(pop);
   });
   pop.addEventListener('toggle', (e) => {
-    trigger.setAttribute('aria-expanded', String(e.newState === 'open'));
+    button()?.setAttribute('aria-expanded', String(e.newState === 'open'));
     if (e.newState === 'open') {
       place();
       addEventListener('resize', place);

@@ -142,7 +142,8 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     }
     // Targets that became theirs since the reset
     const dated = [...dates];
-    const targets = new Set(cells.filter((c) => c.item).map((c) => group(c.item)));
+    // (raid loot only, as the BiS count: a crafted piece isn't the officers' to hand out)
+    const targets = new Set(cells.filter((c) => c.item && !c.craft).map((c) => group(c.item)));
     const lockout = dated.filter(([i, t]) => t >= reset && targets.has(group(i))).map(([i]) => i);
 
     // key: who the row is on the page (the slug until the roster has IDs)
@@ -167,7 +168,9 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       c.status = !c.item ? 'none' : c.craft ? 'craft' : c.has ? 'obtained' : needs.get(group(c.item)).size > 1 ? 'competition' : 'open';
       c.upgrade = c.item && !c.has ? upgrade(loot, row.weights, row.worn, c.slot, c.item) : null;
     }
-    const targets = row.cells.filter((c) => c.item);
+    // BiS x/n counts raid loot only, what the officers hand out: a crafted or quest target is
+    // theirs to get, and in neither number
+    const targets = row.cells.filter((c) => c.item && !c.craft);
     row.bis = { have: targets.filter((c) => c.has).length, of: targets.length };
   }
   return { rows, reset };

@@ -421,7 +421,7 @@ function renderGrid() {
     <thead><tr>
       <th class="g-name" scope="col">Raider</th>
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
-      <th class="g-num" scope="col">BiS</th>
+      <th class="g-num" scope="col"><span class="g-num__head">BiS<button class="info-btn info-btn--small" type="button" aria-label="Om BiS-tallet" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
     </tr></thead>
     ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">Ingen har et item som heter det som mål.</td></tr></tbody>`}
     <tbody>${rows.map((r) => gridRow(r, hitsOf(r))).join('')}</tbody>`;
@@ -687,6 +687,9 @@ async function init() {
   const info = document.querySelector('[data-sync-info]');
   info.innerHTML = tabler('info', 'info-btn__icon');
   infoPopover(info, $('#sync-info'), syncInfo);
+  infoPopover(() => document.querySelector('[popovertarget="bis-info"]'), $('#bis-info'), (pop) => {
+    pop.textContent = 'Teller bare raid-loot, det dere deler ut. Craft- og quest-items er ikke med.';
+  });
   const lockInfo = document.querySelector('[data-lockout-info]');
   lockInfo.innerHTML = tabler('info', 'info-btn__icon');
   infoPopover(lockInfo, $('#lockout-info'), lockoutInfo);
