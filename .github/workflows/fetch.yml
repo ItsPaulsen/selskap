@@ -37,12 +37,15 @@ jobs:
           WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
           # Only while changing the officer password (see scripts/officer.mjs)
           OFFICER_PASSWORD_PREVIOUS: ${{ secrets.OFFICER_PASSWORD_PREVIOUS }}
+          # Where it leaves this run's new events for the Discord post
+          NEW_EVENTS: ${{ runner.temp }}/new-events.json
 
       # Also after a failed fetch: the officer data can fail on its own while the public
       # roster was written fine. A fetch that failed before writing leaves nothing to commit.
       # Code pushed while the fetch ran would reject the push, so it rebases onto that first
       # (only the bot writes data/, so there's nothing to conflict with)
       - name: Commit updated data
+        id: commit
         if: ${{ !cancelled() }}
         run: |
           git config user.name "roster-bot"
@@ -52,3 +55,12 @@ jobs:
           git commit -m "Update roster data"
           git pull --rebase
           git push
+
+      # What's new, to Discord (scripts/discord.mjs): only once the data is pushed, so a push
+      # that failed can't have the next run post the same events twice. Without the
+      # DISCORD_WEBHOOK secret it posts nothing
+      - name: Post what's new to Discord
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' }}
+        run: node scripts/discord.mjs "${{ runner.temp }}/new-events.json"
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}

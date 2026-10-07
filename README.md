@@ -113,6 +113,16 @@ one). A raid ranked by size takes `{ "name": "Naxxramas", "size": 20 }`; without
 size, Warcraft Logs' default for that raid is used. Without `raidZones`, Warcraft
 Logs' current raid is used.
 
+## Discord
+
+The fetch posts what's new to a Discord channel through a webhook: one message per run,
+one card per event, once the data is pushed. Make a webhook in the channel (Edit Channel →
+Integrations → Webhooks; its name and picture are what the posts show, change them there
+whenever) and add its URL as the GitHub secret `DISCORD_WEBHOOK`. Without it nothing is
+posted. To see how it looks, post a sample from the roster:
+
+    DISCORD_WEBHOOK=https://discord.com/api/webhooks/… node scripts/discord.mjs --test
+
 ## Hourly fetch
 
 GitHub's schedule only runs the fetch every 3 to 7 hours. A Cloudflare Worker

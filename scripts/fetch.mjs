@@ -242,7 +242,8 @@ await updateOfficerData(members, logins, new URL('data/', root), cfg);
 // What's new since the last run (scripts/events.mjs): the log keeps every event, for the
 // race to max level and so nothing is said twice
 const now = new Date().toISOString();
-const events = [...(previous?.events || []), ...newEvents(previous, members, raid, cfg, now)];
+const added = newEvents(previous, members, raid, cfg, now);
+const events = [...(previous?.events || []), ...added];
 
 // Only write if something changed, so we don't commit (and redeploy) every hour. Once a
 // day it writes anyway, to move checkedAt: the page uses it to tell a quiet roster from
@@ -273,4 +274,6 @@ const out = {
 };
 
 await fs.writeFile(outFile, JSON.stringify(out, null, 1));
+// This run's new events, for the Discord post once the data is pushed (scripts/discord.mjs)
+if (process.env.NEW_EVENTS && added.length) await fs.writeFile(process.env.NEW_EVENTS, JSON.stringify(added));
 console.log(unchanged ? 'No roster changes; marked today as checked.' : 'Wrote data/roster.json');
