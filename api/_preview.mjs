@@ -8,6 +8,7 @@
 
 import { CLASSES } from '../classes.mjs';
 import { isRaider, atMaxLevel } from '../officer-rules.mjs';
+import { linkedMember } from '../links.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -30,14 +31,11 @@ function summary(m, config) {
   return parts.filter(Boolean).join(' · ');
 }
 
-// html: index.html; roster: data/roster.json; config: config.json; slug: from the path;
-// url: the page's own address. Null when the page doesn't list anyone by that slug, so the
-// caller serves the front page as it is
-export function characterPreview(html, roster, config, slug, url) {
-  // Slugs are kept percent-encoded (acn%C3%A9); a link may come either way, in any case
-  const decode = (s) => { try { return decodeURIComponent(s).toLowerCase(); } catch { return null; } };
-  const wanted = decode(slug);
-  const m = wanted && roster.members?.find((x) => decode(x.slug) === wanted);
+// html: index.html; roster: data/roster.json; config: config.json; slug: from the path (their
+// slug or first name, links.mjs); origin: the site's address. Null when the page doesn't list
+// anyone by that link, so the caller serves the front page as it is
+export function characterPreview(html, roster, config, slug, origin) {
+  const m = linkedMember(roster.members, slug);
   if (!m || !isRaider(m, roster.gearMinLevel)) return null;
   const guild = roster.guild?.name || 'Selskap';
   const text = summary(m, config);
@@ -47,7 +45,8 @@ export function characterPreview(html, roster, config, slug, url) {
   out = setMeta(out, 'og:title', m.name);
   out = setMeta(out, 'og:description', text);
   out = setMeta(out, 'description', text);
-  out = setMeta(out, 'og:url', url);
+  // Their full address, also when the link was the first name
+  out = setMeta(out, 'og:url', `${origin}/${m.slug}`);
   // Their portrait (Blizzard's avatar), small beside the text instead of the big screenshot
   out = setMeta(out, 'twitter:card', 'summary');
   for (const key of ['og:image:width', 'og:image:height', 'og:image:alt']) out = dropMeta(out, key);

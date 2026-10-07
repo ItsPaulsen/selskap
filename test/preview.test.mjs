@@ -13,13 +13,20 @@ const roster = (m) => ({ guild: { name: 'Selskap' }, gearMinLevel: 60, members: 
 const meta = (page, key) => page.match(new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)">`))?.[1];
 
 test('a raider: their name, spec, parse and item level, and their portrait small', () => {
-  const page = characterPreview(html, roster(member({ parses: { avg: 96.14 } })), config, 'ku%C3%A5%C3%A5', 'https://x/ku%C3%A5%C3%A5');
+  const page = characterPreview(html, roster(member({ parses: { avg: 96.14 } })), config, 'ku%C3%A5%C3%A5', 'https://x');
   assert.equal(meta(page, 'og:title'), 'Kuåå');
   assert.equal(meta(page, 'og:site_name'), 'Selskap');
   assert.equal(meta(page, 'og:description'), 'Balance · 96.1 parse · 73 ilvl');
   assert.equal(meta(page, 'og:image'), 'https://render.example/avatar.jpg');
   assert.equal(meta(page, 'twitter:card'), 'summary');
   assert.equal(meta(page, 'og:image:width'), undefined);
+  assert.equal(meta(page, 'og:url'), 'https://x/ku%C3%A5%C3%A5');
+});
+
+test('a first name alone, with their full address as the preview\'s', () => {
+  const page = characterPreview(html, roster(member({ name: 'Ekta Stormblade', slug: 'ekta-stormblade' })), config, 'Ekta', 'https://x');
+  assert.equal(meta(page, 'og:title'), 'Ekta Stormblade');
+  assert.equal(meta(page, 'og:url'), 'https://x/ekta-stormblade');
 });
 
 test('the slug in any case, encoded or not; levelling characters lead with their level', () => {

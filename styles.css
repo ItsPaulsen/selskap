@@ -525,10 +525,7 @@ button, input, select { font: inherit; color: inherit; }
   border-radius: inherit;
   overflow: hidden;
   pointer-events: none;
-  transition: opacity 300ms var(--ease);
 }
-/* Closing a character (app.js): its light goes at once, and fades back in once it's closed */
-.podium.is-rejoining .podium__ring { opacity: 0; transition-duration: 0s; }
 /* One edge: a strip along it, turned by app.js so it runs clockwise with its inner side
    facing in, as deep as the glow (12px) */
 .podium__edge {

@@ -10,6 +10,7 @@ Roster and gear overview for a WoW guild, using the Battle.net API.
 - `scripts/officer.mjs`: the encrypted officer stats (last login, best gear, upgrades)
 - `scripts/events.mjs`: what's new since the last run, for the "Nytt" sheet and the race to 60
 - `officer-rules.mjs`: the officer tiles' rules, shared by the fetch and the page
+- `links.mjs`: who a character's link points to (full slug, or a first name while it's unique), shared by the page and the link preview
 - `.github/workflows/fetch.yml`: runs the script every hour and commits new data
 - `.github/workflows/check.yml`: runs the check from the Actions tab ("Check guild")
 - `test/`: tests for the officer stats, what's new and the link preview (`node --test`)

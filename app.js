@@ -3,6 +3,7 @@ import {
   officerLists, KIT_DAYS,
 } from './officer-rules.mjs';
 import { CLASSES } from './classes.mjs';
+import { linkedMember } from './links.mjs';
 
 // Classic talent tree icons, by class id and tree name as the API returns it
 const SPEC_ICONS = {
@@ -29,11 +30,10 @@ const SLOTS = [
 // Wowhead's icon CDN has every icon; Blizzard's is missing some of the newer SoD ones
 const ICON_URL = (icon) => `https://wow.zamimg.com/images/wow/icons/large/${icon}.jpg`;
 const iconStyle = (item) => (item.icon ? ` style="background-image:url('${ICON_URL(esc(item.icon))}')"` : '');
-const WOWHEAD_URL = (id) => `https://www.wowhead.com/classic/item=${id}`;
 // What Wowhead's tooltip needs besides the item: its enchant and, for a set piece, the
-// pieces worn (the gear links' data-wowhead, which the tooltip and item sheet ask with)
+// pieces worn (the gear icons' data-wowhead, which the tooltip and item sheet ask with)
 const itemParams = (item, st) => [item.enchantId && `ench=${item.enchantId}`, item.set && `pcs=${st.pieces}`].filter(Boolean).join('&');
-// Puts those on the gear link, for the tooltip's query
+// Puts those on the gear icon, for the tooltip's query
 function whData(item, st) {
   const params = itemParams(item, st);
   return params ? ` data-wowhead="${esc(params)}"` : '';
@@ -165,9 +165,10 @@ function renderSlot(st, key, hits) {
   const ench = item.enchant
     ? `<span class="ench">${esc(item.enchant)}</span>`
     : lacksEnchant(st, item) ? '<span class="ench missing">Ingen enchant</span>' : '';
-  const link = `href="${WOWHEAD_URL(item.id)}"${whData(item, st)} target="_blank" rel="noopener"`;
+  // Not a link: pointing at it (or tabbing to it) shows the tooltip, a tap the item sheet,
+  // and a click does nothing, so it's focusable for the keyboard but keeps the arrow
   return `<div class="slot${hit}">
-    <a class="icon q-${item.quality}"${iconStyle(item)} ${link} aria-label="${esc(item.name)}"></a>
+    <span class="icon q-${item.quality}"${iconStyle(item)} data-item="${item.id}"${whData(item, st)} tabindex="0" role="img" aria-label="${esc(item.name)}"></span>
     <span class="slot-text"><span class="t-${item.quality}">${esc(item.name)}</span>${ench}</span>
   </div>`;
 }
@@ -316,36 +317,20 @@ function podium() {
 // a corner it's partly on both and bends round it at its full length. Each strip's light
 // is a transform animation, which the compositor runs without the main thread. The
 // timings depend on the edge's size, so they're set from it, and again whenever it changes
-// (a resize, the gear strip wrapping, every frame of opening or closing). It moves at one
-// speed on every screen and round an open character too, where a lap just takes longer
-// and the line is longer, and it stays on its point of the edge while the size changes.
-// Closed rows keep in step on the page's clock: closing, the light goes at once
-// (.is-rejoining) and fades back in at its place on the clock when it's closed, so it's
-// never seen to jump. Each character's light keeps its place across re-renders (every
-// keystroke in the search) in lightState.
+// (a resize, the gear strip wrapping, every frame of opening or closing).
+// Every light goes round in the same time, on the page's clock: a closed row's at one speed
+// on every screen, an open character's faster and longer by as much as its edge is longer,
+// so it's always at the same point of its lap as the closed ones. Closing just shrinks it
+// back to theirs, in step, and re-renders (every keystroke in the search) never move it.
 
 // The ring: four edge strips, each with its light (a line and its glow)
 const PODIUM_RING = `<span class="podium__ring" aria-hidden="true">${'<span class="podium__edge"><span class="podium__light"></span></span>'.repeat(4)}</span>`;
-// px per ms: round a phone's closed row in about 5 seconds, a desktop one in about 14
+// px per ms round a closed row: a phone's in about 5 seconds, a desktop one in about 14
 const PODIUM_LIGHT_SPEED = 0.16;
 const podiumObserver = new ResizeObserver((entries) => entries.forEach((e) => runPodiumLight(e.target)));
 // Back on screen after scrolling away, it's made anew (from the clock): Safari can leave an
 // animation stopped once its row has been off screen
 const podiumOnScreen = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && runPodiumLight(e.target)));
-// slug → { along, at, w, h, length }: how far round the light's head was (px from the
-// top-left corner, clockwise) at a time, the ring it was on and the line's length
-const lightState = new Map();
-const lightAlong = (st, now) => (st.along + (now - st.at) * PODIUM_LIGHT_SPEED) % (2 * (st.w + st.h));
-
-// Where a light at `was` on the old ring is on a new one of the same width: the same point,
-// on the same side. On the bottom it keeps its place across and moves with the bottom edge;
-// on a side it keeps its height, as far down as the new bottom goes
-function samePoint(was, w, oh, h) {
-  if (was <= w) return was;
-  if (was <= w + oh) return w + Math.min(was - w, h);
-  if (was <= 2 * w + oh) return w + h + (was - w - oh);
-  return 2 * w + h + (h - Math.min(oh - (was - 2 * w - oh), h));
-}
 
 // Where one edge's light is when the head of the line is `d` round from the top-left
 // corner: the line's start on the strip is the head's distance into the edge less the
@@ -373,33 +358,23 @@ function edgeKeyframes(start, len, length, perimeter) {
 function runPodiumLight(ring) {
   const li = ring.parentElement;
   const row = li.querySelector('.row');
-  const slug = row.dataset.slug;
   const w = ring.offsetWidth, h = ring.offsetHeight;
   if (!w || !h) return;
   const rowH = row.offsetHeight;
   const perimeter = 2 * (w + h);
-  const closed = h <= rowH + 1;
-  const now = performance.now();
-  // Where the page's clock has a closed row's light
-  const clock = (now * PODIUM_LIGHT_SPEED) % perimeter;
-  const old = lightState.get(slug);
-  let along;
-  if (!old) along = closed ? clock : 0;
-  else if (old.w !== w) along = (lightAlong(old, now) / (2 * (old.w + old.h))) * perimeter;
-  else along = samePoint(lightAlong(old, now), w, old.h, h);
+  // Closed, the ring is the row's; how many times longer this one is, and its lap's time
+  const scale = perimeter / (2 * (w + rowH));
+  const lap = perimeter / scale / PODIUM_LIGHT_SPEED;
   // The line: twice the closed row's height, less a little; open, as much longer as the
   // edge is, and three times that again, growing with the slide (how far the open view is
   // down: its content's full height even while the slide clips it). Never so long that
   // it's on both ends of an edge at once
   const view = row.nextElementSibling;
   const opened = view ? Math.min(1, (h - rowH) / Math.max(1, view.scrollHeight)) : 0;
-  const length = Math.min((4 * rowH - 16) * (perimeter / (2 * (w + rowH))) * (1 + 2 * opened), perimeter - Math.max(w, h) - 1);
-  // `along` is the line's head, so a longer line would grow only behind it: move the head
-  // on by half the change, so it grows (and shrinks) the same at both ends
-  if (old?.length && !closed) along = (((along + (length - old.length) / 2) % perimeter) + perimeter) % perimeter;
-  const offClock = Math.min(Math.abs(clock - along), perimeter - Math.abs(clock - along)) > 1;
-  if (closed) along = clock;
-  lightState.set(slug, { along, at: now, w, h, length });
+  const length = Math.min((4 * rowH - 16) * scale * (1 + 2 * opened), perimeter - Math.max(w, h) - 1);
+  // The line's head, from the share of the lap the clock is at: its middle is there, so it
+  // grows (and shrinks) the same at both ends
+  const along = (((performance.now() % lap) / lap) * perimeter + length / 2) % perimeter;
 
   // The four edges, clockwise from the top-left corner: where each starts along the way
   // round, its length, and where its strip sits (turned so it runs the same way)
@@ -426,18 +401,9 @@ function runPodiumLight(ring) {
     // this shows (as every frame of opening or closing makes a new one, anywhere else
     // would flicker)
     light.style.transform = `translateX(${edgeAt(start, len, length, perimeter, along)}px)`;
-    const anim = light.animate(edgeKeyframes(start, len, length, perimeter), { duration: perimeter / PODIUM_LIGHT_SPEED, iterations: Infinity });
-    anim.currentTime = along / PODIUM_LIGHT_SPEED;
+    const anim = light.animate(edgeKeyframes(start, len, length, perimeter), { duration: lap, iterations: Infinity });
+    anim.currentTime = (along / perimeter) * lap;
   });
-
-  // Closing: gone at once. Closed: on the clock, and if it was gone or out of step, hidden
-  // in the same frame it moves there, then faded back in. Opening again: back at once
-  if (old?.w === w && h < old.h && !closed) li.classList.add('is-rejoining');
-  else if (old?.w === w && h > old.h) li.classList.remove('is-rejoining');
-  if (closed && (offClock || li.classList.contains('is-rejoining'))) {
-    li.classList.add('is-rejoining');
-    requestAnimationFrame(() => requestAnimationFrame(() => li.classList.remove('is-rejoining')));
-  }
 }
 
 // After each render: the new rings, if any (observing one runs it once)
@@ -678,14 +644,8 @@ async function toggle(slug) {
 // link like that opens the page on them. A path, not a #: link previews (Discord) never see
 // what's after a #, and the server fills in the character's own preview (api/_preview.mjs).
 // Older #henthe links still open. Replaced rather than pushed: opening rows doesn't fill
-// the back button
-const linkedSlug = () => {
-  try {
-    return decodeURIComponent(location.hash.slice(1) || location.pathname.slice(1)).toLowerCase();
-  } catch {
-    return '';
-  }
-};
+// the back button. A first name alone opens them too while it's theirs alone (links.mjs)
+const linkedSlug = () => location.hash.slice(1) || location.pathname.slice(1);
 function syncLink() {
   const path = state.open ? `/${state.open}` : '/';
   if (location.pathname !== path || location.hash) history.replaceState(null, '', path + location.search);
@@ -693,7 +653,7 @@ function syncLink() {
 async function openLinked(slug) {
   // The address cleared by hand: close whoever's open
   if (!slug) return state.open && toggle(state.open);
-  const m = data.members.find((x) => decodeURIComponent(x.slug).toLowerCase() === slug);
+  const m = linkedMember(data.members, slug);
   // Not someone the page lists (gone from the guild, a typo): the plain page
   if (!m || !inView(m)) return syncLink();
   if (state.open === m.slug) return;
@@ -978,14 +938,9 @@ function bind() {
     const parses = e.target.closest('[data-parses]');
     if (parses) return openParseSheet(parses.dataset.parses);
     // Touch screens have no hover for the tooltip: a tap on an item (icon or name) shows it
-    // in a sheet instead of going straight to Wowhead
+    // in a sheet
     const slot = touchOnly.matches && e.target.closest('.detail .slot:not(.is-empty)');
-    if (slot) {
-      e.preventDefault();
-      return openItemSheet(slot.querySelector('a.icon'));
-    }
-    // Gear links in the open view go to Wowhead instead of closing the row
-    if (e.target.closest('a')) return;
+    if (slot) return openItemSheet(slot.querySelector('.icon'));
     const row = e.target.closest('.row[data-slug]');
     if (row) toggle(row.dataset.slug);
   });
@@ -1653,7 +1608,7 @@ function newsInit() {
     sheet.addEventListener('close', () => {
       const slug = row.dataset.slug;
       if (state.open === slug) return rowFor(slug).parentElement.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-      openLinked(decodeURIComponent(slug).toLowerCase());
+      openLinked(slug);
     }, { once: true });
     sheet.close();
   });
@@ -1663,7 +1618,6 @@ function newsInit() {
 // Item tooltips come from Wowhead's tooltip service (what their own tooltip script uses),
 // cleaned and with the worn set pieces marked. Desktop shows one beside the gear slot
 // hovered or focused (itemTipInit); touch screens, which have no hover, a bottom sheet
-// with the link to Wowhead at the bottom
 const touchOnly = matchMedia('(hover: none)');
 const tooltipCache = new Map();
 
@@ -1769,30 +1723,29 @@ function prefetchTooltips(m) {
   for (const item of m?.gear || []) itemTooltip(item.id, itemParams(item, m._stats)).catch(() => {});
 }
 
-// A gear link's item quality, from its q-{QUALITY} class
-const linkQuality = (link) => [...link.classList].find((c) => c.startsWith('q-'))?.slice(2) || 'COMMON';
+// A gear icon's item quality, from its q-{QUALITY} class
+const iconQuality = (icon) => [...icon.classList].find((c) => c.startsWith('q-'))?.slice(2) || 'COMMON';
 
-// A gear link's tooltip: { quality, html }, html being the cleaned body, or a line saying
+// A gear icon's tooltip: { quality, html }, html being the cleaned body, or a line saying
 // it couldn't be fetched. Settles either way
-function linkTooltip(link) {
-  const id = new URL(link.href).pathname.match(/item=(\d+)/)?.[1];
-  const quality = linkQuality(link);
-  const m = data.members.find((x) => x.slug === link.closest('li')?.querySelector('.row')?.dataset.slug);
+function iconTooltip(icon) {
+  const quality = iconQuality(icon);
+  const m = data.members.find((x) => x.slug === icon.closest('li')?.querySelector('.row')?.dataset.slug);
   const worn = new Set((m?.gear || []).map((g) => String(g.id)));
-  return itemTooltip(id, link.dataset.wowhead || '').then(
+  return itemTooltip(icon.dataset.item, icon.dataset.wowhead || '').then(
     (t) => ({ quality, ...tooltipBody(t.tooltip, worn) }),
     () => ({ quality, html: '<p class="item-tip__error">Fikk ikke hentet detaljene.</p>' }),
   );
 }
 
-// The gear link the item sheet shows, so a slow tooltip only fills it if it's still that item's
-let itemSheetLink = null;
+// The gear icon the item sheet shows, so a slow tooltip only fills it if it's still that item's
+let itemSheetIcon = null;
 
-async function openItemSheet(link) {
+async function openItemSheet(icon) {
   const sheet = $('#item-sheet');
-  itemSheetLink = link;
-  const quality = linkQuality(link);
-  const pending = linkTooltip(link);
+  itemSheetIcon = icon;
+  const quality = iconQuality(icon);
+  const pending = iconTooltip(icon);
   // Wait a moment for the tooltip, so the sheet slides up at its full height instead of
   // growing mid-slide; slower than that, it opens with a spinner and fills in after
   const ready = await Promise.race([pending, new Promise((r) => setTimeout(() => r(null), 400))]);
@@ -1800,14 +1753,14 @@ async function openItemSheet(link) {
   // The label has no room beside the sheet's title (the close button is there), so it
   // leads the body, on the right as on Wowhead's name line
   const fill = (res) => { tip.innerHTML = (res.tag ? `<span class="item-tip__tag">${esc(res.tag)}</span>` : '') + res.html; };
-  sheet.querySelector('.sheet__title').innerHTML = `<span class="icon q-${quality}" style="${esc(link.getAttribute('style') || '')}"></span><span class="t-${quality}">${esc(link.getAttribute('aria-label'))}</span>`;
+  sheet.querySelector('.sheet__title').innerHTML = `<span class="icon q-${quality}" style="${esc(icon.getAttribute('style') || '')}"></span><span class="t-${quality}">${esc(icon.getAttribute('aria-label'))}</span>`;
   if (ready) fill(ready);
   else tip.innerHTML = `<div class="item-tip__loading">${SPINNER}</div>`;
   showSheet(sheet);
   if (ready) return;
   const res = await pending;
   // Still this item (not closed, or another opened meanwhile)
-  if (sheet.open && itemSheetLink === link) fill(res);
+  if (sheet.open && itemSheetIcon === icon) fill(res);
 }
 
 // ── Item tooltip (desktop) ─────────────────────────────────────────────────
@@ -1827,7 +1780,7 @@ function itemTipInit() {
   let current = null;
 
   const place = (slot) => {
-    const t = slot.querySelector('a.icon').getBoundingClientRect();
+    const t = slot.querySelector('.icon').getBoundingClientRect();
     const w = pop.offsetWidth;
     const h = pop.offsetHeight;
     let side = slot.closest('.doll-col.right') ? 'left' : 'right';
@@ -1838,29 +1791,29 @@ function itemTipInit() {
     pop.style.top = `${Math.round(Math.max(PAD, Math.min(t.top, innerHeight - h - PAD)))}px`;
   };
   const hide = () => {
-    current?.querySelector('a.icon')?.removeAttribute('aria-describedby');
+    current?.querySelector('.icon')?.removeAttribute('aria-describedby');
     current = null;
     if (pop.matches(':popover-open')) pop.hidePopover();
   };
   const show = async (slot) => {
     if (slot === current) return;
-    current?.querySelector('a.icon')?.removeAttribute('aria-describedby');
+    current?.querySelector('.icon')?.removeAttribute('aria-describedby');
     current = slot;
-    const link = slot.querySelector('a.icon');
-    const res = await linkTooltip(link);
+    const icon = slot.querySelector('.icon');
+    const res = await iconTooltip(icon);
     // Moved on while it was fetching
     if (current !== slot || !slot.isConnected) return;
     // The name with Wowhead's label ("SoD Phase 2") on its line, as on Wowhead
     const tag = res.tag ? `<span class="item-pop__tag">${esc(res.tag)}</span>` : '';
-    body.innerHTML = `<div class="item-pop__head"><b class="item-pop__name t-${res.quality}">${esc(link.getAttribute('aria-label'))}</b>${tag}</div>${res.html}`;
+    body.innerHTML = `<div class="item-pop__head"><b class="item-pop__name t-${res.quality}">${esc(icon.getAttribute('aria-label'))}</b>${tag}</div>${res.html}`;
     // The border in the item's quality colour (styles.css)
     pop.dataset.quality = res.quality;
-    link.setAttribute('aria-describedby', 'item-pop');
+    icon.setAttribute('aria-describedby', 'item-pop');
     if (!pop.matches(':popover-open')) pop.showPopover();
     place(slot);
   };
 
-  const target = (e) => !touchOnly.matches && e.target.closest?.('.detail .slot:not(.is-empty) > a.icon')?.parentElement;
+  const target = (e) => !touchOnly.matches && e.target.closest?.('.detail .slot:not(.is-empty) > .icon')?.parentElement;
   const roster = $('#roster');
   roster.addEventListener('pointerover', (e) => {
     const slot = e.pointerType === 'mouse' && target(e);
@@ -1869,7 +1822,7 @@ function itemTipInit() {
   roster.addEventListener('pointerout', (e) => {
     if (e.pointerType === 'mouse' && target(e)) hide();
   });
-  // Keyboard: tabbing to an item's link shows it, leaving hides it
+  // Keyboard: tabbing to an item's icon shows it, leaving hides it
   roster.addEventListener('focusin', (e) => {
     const slot = target(e);
     if (slot && e.target.matches(':focus-visible')) show(slot);
@@ -1878,7 +1831,7 @@ function itemTipInit() {
     if (target(e)) hide();
   });
   // The panel is fixed, so it would float away from its slot on scroll: dismiss it instead.
-  // A click opens the item on Wowhead (or closes the row), so it goes then too
+  // A click anywhere sends it away too
   addEventListener('scroll', () => current && hide(), { capture: true, passive: true });
   addEventListener('pointerdown', () => current && hide(), true);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && current) hide(); }, true);

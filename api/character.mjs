@@ -13,8 +13,7 @@ export async function GET(request) {
   const url = new URL(request.url);
   const slug = url.searchParams.get('slug') || '';
   const [html, roster, config] = await Promise.all([read('index.html'), read('data/roster.json').then(JSON.parse), read('config.json').then(JSON.parse)]);
-  // The address as shared, without the routing's query
-  const page = characterPreview(html, roster, config, slug, `${url.origin}/${slug}`);
+  const page = characterPreview(html, roster, config, slug, url.origin);
   return new Response(page || html, {
     status: page ? 200 : 404,
     headers: {

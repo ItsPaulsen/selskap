@@ -33,7 +33,7 @@ http.createServer(async (req, res) => {
   const slug = url.pathname.slice(1);
   if (!/^[^/.]+$/.test(slug)) return res.writeHead(404).end('Not found');
   const [html, roster, config] = await Promise.all([read('index.html'), read('data/roster.json').then(JSON.parse), read('config.json').then(JSON.parse)]);
-  const page = characterPreview(html, roster, config, slug, `${url.origin}/${slug}`);
+  const page = characterPreview(html, roster, config, slug, url.origin);
   res.writeHead(page ? 200 : 404, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-cache' });
   res.end(page || html);
 }).listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}`));
