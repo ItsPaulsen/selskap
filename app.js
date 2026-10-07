@@ -1395,9 +1395,11 @@ function infoPopover(trigger, pop) {
   const place = () => {
     const t = trigger.getBoundingClientRect();
     const p = pop.getBoundingClientRect();
+    // Within the page's visible area (clientWidth leaves out the scrollbar, innerWidth doesn't)
+    const { clientWidth: vw, clientHeight: vh } = document.documentElement;
     let top = t.bottom + GAP;
-    if (top + p.height + PAD > innerHeight && t.top - p.height - GAP > 0) top = t.top - p.height - GAP;
-    const left = Math.max(PAD, Math.min(t.left, innerWidth - p.width - PAD));
+    if (top + p.height + PAD > vh && t.top - p.height - GAP > 0) top = t.top - p.height - GAP;
+    const left = Math.max(PAD, Math.min(t.left, vw - p.width - PAD));
     pop.style.left = `${Math.round(left)}px`;
     pop.style.top = `${Math.round(top)}px`;
   };
@@ -1789,17 +1791,21 @@ function itemTipInit() {
     const t = icon.getBoundingClientRect();
     const w = pop.offsetWidth;
     const h = pop.offsetHeight;
-    const clampX = (x) => Math.round(Math.max(PAD, Math.min(x, innerWidth - w - PAD)));
-    const clampY = (y) => Math.round(Math.max(PAD, Math.min(y, innerHeight - h - PAD)));
+    // The page's visible area: without the scrollbar, which innerWidth counts
+    const vw = document.documentElement.clientWidth;
+    const vh = document.documentElement.clientHeight;
+    const clampX = (x) => Math.round(Math.max(PAD, Math.min(x, vw - w - PAD)));
+    const clampY = (y) => Math.round(Math.max(PAD, Math.min(y, vh - h - PAD)));
     if (icon.closest('.strip')) {
-      // Under the icon, left edges level; over it when there's no room below
-      const below = t.bottom + GAP + h <= innerHeight - PAD;
-      pop.style.left = `${clampX(t.left)}px`;
+      // Under the icon, left edges level, or right edges when there's no room to the right;
+      // over it when there's no room below
+      const below = t.bottom + GAP + h <= vh - PAD;
+      pop.style.left = `${clampX(t.left + w <= vw - PAD ? t.left : t.right - w)}px`;
       pop.style.top = `${clampY(below ? t.bottom + GAP : t.top - GAP - h)}px`;
       return;
     }
     let side = icon.closest('.doll-col.right') ? 'left' : 'right';
-    if (side === 'right' && t.right + GAP + w > innerWidth - PAD) side = 'left';
+    if (side === 'right' && t.right + GAP + w > vw - PAD) side = 'left';
     else if (side === 'left' && t.left - GAP - w < PAD) side = 'right';
     pop.style.left = `${clampX(side === 'right' ? t.right + GAP : t.left - GAP - w)}px`;
     pop.style.top = `${clampY(t.top)}px`;
