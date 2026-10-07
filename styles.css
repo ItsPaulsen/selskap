@@ -1278,8 +1278,11 @@ button, input, select { font: inherit; color: inherit; }
 .item-pop { width: 320px; max-height: calc(100vh - 16px); overflow: hidden; pointer-events: none;
   /* Tighter than other popovers (16 and 16), towards Wowhead's own (about 8, and 3-4) */
   padding: 12px; border-radius: 12px;
-  /* See-through near-black (#0e0f11 at 80%) */
-  background: rgb(14 15 17 / 0.8); }
+  /* Frosted, as iOS's dark material: what's behind blurred and its colours lifted, under
+     a thinner near-black (#0e0f11 at 60%), so the text stays as easy to read */
+  background: rgb(14 15 17 / 0.6);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%); }
 /* Its border in the item's quality colour at 50%, as the gear icons' frame but quieter
    than the name inside; common (white) keeps the panel's own line, since white says
    nothing and is the loudest on the dark panel */

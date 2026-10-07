@@ -135,12 +135,13 @@ function filtered() {
 function renderStrip(st, hits) {
   const cell = (slot) => {
     if (!slot) return '<span class="gap"></span>';
-    // A plain picture of the gear: no links or tooltips here, the open view has those
+    // A picture of the gear, with the item's tooltip when the mouse points at it (a click
+    // opens the character); left to the open view for touch and the keyboard
     const item = st.bySlot[slot[0]];
     if (!item) return '<i class="icon is-empty"></i>';
     const warn = lacksEnchant(st, item);
     const hit = hits?.has(item) ? ' is-hit' : '';
-    return `<i class="icon q-${item.quality}${warn ? ' no-ench' : ''}${hit}"${iconStyle(item)}></i>`;
+    return `<i class="icon q-${item.quality}${warn ? ' no-ench' : ''}${hit}"${iconStyle(item)} data-item="${item.id}"${whData(item, st)} data-name="${esc(item.name)}"></i>`;
   };
   const split = SLOTS.indexOf(null);
   const armor = SLOTS.slice(0, split).map(cell).join('');
@@ -1723,6 +1724,9 @@ function prefetchTooltips(m) {
   for (const item of m?.gear || []) itemTooltip(item.id, itemParams(item, m._stats)).catch(() => {});
 }
 
+// A gear icon's item name: the open view's is its label, the row's (hidden from screen
+// readers, as the open view lists the gear) in data-name
+const iconName = (icon) => icon.getAttribute('aria-label') || icon.dataset.name;
 // A gear icon's item quality, from its q-{QUALITY} class
 const iconQuality = (icon) => [...icon.classList].find((c) => c.startsWith('q-'))?.slice(2) || 'COMMON';
 
@@ -1753,7 +1757,7 @@ async function openItemSheet(icon) {
   // The label has no room beside the sheet's title (the close button is there), so it
   // leads the body, on the right as on Wowhead's name line
   const fill = (res) => { tip.innerHTML = (res.tag ? `<span class="item-tip__tag">${esc(res.tag)}</span>` : '') + res.html; };
-  sheet.querySelector('.sheet__title').innerHTML = `<span class="icon q-${quality}" style="${esc(icon.getAttribute('style') || '')}"></span><span class="t-${quality}">${esc(icon.getAttribute('aria-label'))}</span>`;
+  sheet.querySelector('.sheet__title').innerHTML = `<span class="icon q-${quality}" style="${esc(icon.getAttribute('style') || '')}"></span><span class="t-${quality}">${esc(iconName(icon))}</span>`;
   if (ready) fill(ready);
   else tip.innerHTML = `<div class="item-tip__loading">${SPINNER}</div>`;
   showSheet(sheet);
@@ -1764,73 +1768,90 @@ async function openItemSheet(icon) {
 }
 
 // ── Item tooltip (desktop) ─────────────────────────────────────────────────
-// Pointing at a gear slot's icon (or tabbing to it) shows its tooltip right beside the icon,
-// in a Popover panel, placed like the design system's Tooltip: on the preferred side (the
-// left column's to the right, the right column's to the left, over the item's own name as
-// Wowhead's did), flipped when there's no room, top level with the icon and kept in the viewport.
+// Pointing at a gear icon (or tabbing to one in the open view) shows its tooltip right beside
+// it, in a Popover panel, placed like the design system's Tooltip: on the preferred side
+// (the open view's left column's to the right, the right column's to the left, over the
+// item's own name as Wowhead's did; a row's under its strip, so the next icon along stays in
+// sight), flipped when there's no room and kept in the viewport.
 // As with Wowhead's (not the design system's, which can be hovered), it goes the moment the
 // pointer leaves the icon, and the pointer passes through it; scrolling or Esc dismisses it too.
-// Tooltips are prefetched when a character opens (toggle), so it shows at once
+// Tooltips are prefetched when a character opens (toggle) or the mouse reaches a row's
+// strip, so it shows at once
 function itemTipInit() {
   const PAD = 8;
   const GAP = 8;
   const pop = $('#item-pop');
   const body = pop.querySelector('.item-tip');
-  // The slot shown, or being fetched for
+  // The icon shown, or being fetched for
   let current = null;
 
-  const place = (slot) => {
-    const t = slot.querySelector('.icon').getBoundingClientRect();
+  const place = (icon) => {
+    const t = icon.getBoundingClientRect();
     const w = pop.offsetWidth;
     const h = pop.offsetHeight;
-    let side = slot.closest('.doll-col.right') ? 'left' : 'right';
+    const clampX = (x) => Math.round(Math.max(PAD, Math.min(x, innerWidth - w - PAD)));
+    const clampY = (y) => Math.round(Math.max(PAD, Math.min(y, innerHeight - h - PAD)));
+    if (icon.closest('.strip')) {
+      // Under the icon, left edges level; over it when there's no room below
+      const below = t.bottom + GAP + h <= innerHeight - PAD;
+      pop.style.left = `${clampX(t.left)}px`;
+      pop.style.top = `${clampY(below ? t.bottom + GAP : t.top - GAP - h)}px`;
+      return;
+    }
+    let side = icon.closest('.doll-col.right') ? 'left' : 'right';
     if (side === 'right' && t.right + GAP + w > innerWidth - PAD) side = 'left';
     else if (side === 'left' && t.left - GAP - w < PAD) side = 'right';
-    const left = side === 'right' ? t.right + GAP : t.left - GAP - w;
-    pop.style.left = `${Math.round(Math.max(PAD, Math.min(left, innerWidth - w - PAD)))}px`;
-    pop.style.top = `${Math.round(Math.max(PAD, Math.min(t.top, innerHeight - h - PAD)))}px`;
+    pop.style.left = `${clampX(side === 'right' ? t.right + GAP : t.left - GAP - w)}px`;
+    pop.style.top = `${clampY(t.top)}px`;
   };
   const hide = () => {
-    current?.querySelector('.icon')?.removeAttribute('aria-describedby');
+    current?.removeAttribute('aria-describedby');
     current = null;
     if (pop.matches(':popover-open')) pop.hidePopover();
   };
-  const show = async (slot) => {
-    if (slot === current) return;
-    current?.querySelector('.icon')?.removeAttribute('aria-describedby');
-    current = slot;
-    const icon = slot.querySelector('.icon');
+  const show = async (icon) => {
+    if (icon === current) return;
+    current?.removeAttribute('aria-describedby');
+    current = icon;
     const res = await iconTooltip(icon);
     // Moved on while it was fetching
-    if (current !== slot || !slot.isConnected) return;
+    if (current !== icon || !icon.isConnected) return;
     // The name with Wowhead's label ("SoD Phase 2") on its line, as on Wowhead
     const tag = res.tag ? `<span class="item-pop__tag">${esc(res.tag)}</span>` : '';
-    body.innerHTML = `<div class="item-pop__head"><b class="item-pop__name t-${res.quality}">${esc(icon.getAttribute('aria-label'))}</b>${tag}</div>${res.html}`;
+    body.innerHTML = `<div class="item-pop__head"><b class="item-pop__name t-${res.quality}">${esc(iconName(icon))}</b>${tag}</div>${res.html}`;
     // The border in the item's quality colour (styles.css)
     pop.dataset.quality = res.quality;
-    icon.setAttribute('aria-describedby', 'item-pop');
+    // The open view's icons are what screen readers reach; a row's strip is hidden from them
+    if (!icon.closest('.strip')) icon.setAttribute('aria-describedby', 'item-pop');
     if (!pop.matches(':popover-open')) pop.showPopover();
-    place(slot);
+    place(icon);
   };
 
-  const target = (e) => !touchOnly.matches && e.target.closest?.('.detail .slot:not(.is-empty) > .icon')?.parentElement;
+  // An item's icon in the open view, or in a closed row's strip (the mouse only: it's out of
+  // the tab order)
+  const target = (e, strip = false) => !touchOnly.matches
+    && e.target.closest?.(strip ? '.detail .slot:not(.is-empty) > .icon, .strip .icon[data-item]' : '.detail .slot:not(.is-empty) > .icon');
   const roster = $('#roster');
   roster.addEventListener('pointerover', (e) => {
-    const slot = e.pointerType === 'mouse' && target(e);
-    if (slot) show(slot);
+    if (e.pointerType !== 'mouse') return;
+    // Reaching a row's strip: its gear's tooltips, so the first one shows at once
+    const strip = !touchOnly.matches && e.target.closest?.('.row .strip');
+    if (strip) prefetchTooltips(data.members.find((m) => m.slug === strip.closest('.row').dataset.slug));
+    const icon = target(e, true);
+    if (icon) show(icon);
   });
   roster.addEventListener('pointerout', (e) => {
-    if (e.pointerType === 'mouse' && target(e)) hide();
+    if (e.pointerType === 'mouse' && target(e, true)) hide();
   });
   // Keyboard: tabbing to an item's icon shows it, leaving hides it
   roster.addEventListener('focusin', (e) => {
-    const slot = target(e);
-    if (slot && e.target.matches(':focus-visible')) show(slot);
+    const icon = target(e);
+    if (icon && e.target.matches(':focus-visible')) show(icon);
   });
   roster.addEventListener('focusout', (e) => {
     if (target(e)) hide();
   });
-  // The panel is fixed, so it would float away from its slot on scroll: dismiss it instead.
+  // The panel is fixed, so it would float away from its icon on scroll: dismiss it instead.
   // A click anywhere sends it away too
   addEventListener('scroll', () => current && hide(), { capture: true, passive: true });
   addEventListener('pointerdown', () => current && hide(), true);
