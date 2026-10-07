@@ -94,8 +94,9 @@ export function upgrade(loot, weights, worn, slot, targetId) {
 const wornBySlot = (m) => Object.fromEntries((m.gear || []).map((g) => [GEAR_SLOTS.indexOf(g.slot), g.id]).filter(([s]) => s >= 0));
 
 // The whole table for a phase: one row per tracked raider, sorted by name, and who wants
-// each item. A cell's status is 'obtained', 'craft' (never competition), 'competition' (2+
-// still need it), 'open' (only they need it) or 'none' (no target).
+// each item. A cell's status is 'obtained' (raid loot they have), 'craft' (crafted or quest,
+// had or not; never competition), 'competition' (2+ still need it), 'open' (only they need it)
+// or 'none' (no target).
 export function lootTable({ loot, members, seen, overrides = {}, phase, config, now = Date.now() }) {
   const repo = loot.source.repo;
   const group = (id) => itemGroup(repo, id);
@@ -161,7 +162,9 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
   }
   for (const row of rows) {
     for (const c of row.cells) {
-      c.status = !c.item ? 'none' : c.has ? 'obtained' : c.craft ? 'craft' : needs.get(group(c.item)).size > 1 ? 'competition' : 'open';
+      // Crafted or quest items stay 'craft' even once they have them: green means raid loot the
+      // officers gave out ("Tildelt"), which a craft never is
+      c.status = !c.item ? 'none' : c.craft ? 'craft' : c.has ? 'obtained' : needs.get(group(c.item)).size > 1 ? 'competition' : 'open';
       c.upgrade = c.item && !c.has ? upgrade(loot, row.weights, row.worn, c.slot, c.item) : null;
     }
     const targets = row.cells.filter((c) => c.item);

@@ -269,3 +269,12 @@ test('search: a partly typed item name matches that item only, not its words spr
   // A name-only search: no item words, nothing dims
   assert.equal(itemHits(itemSearch(searchTerms('fezwar'), names), [[1, 'Cloak of Draconic Might']]), null);
 });
+
+test('a crafted item they have stays craft: green is raid loot the officers gave out', () => {
+  const a = mage(1, 'Ana', [{ slot: 'NECK', id: 101 }]);
+  const [row] = lootTable({ loot, members: [a], seen: null, phase: 1, config, now: NOW }).rows;
+  assert.equal(row.cells[1].has, true);
+  assert.equal(row.cells[1].status, 'craft');
+  // It still counts as one of their BiS pieces
+  assert.equal(row.bis.have, 1);
+});

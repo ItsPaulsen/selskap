@@ -158,7 +158,9 @@ thead .g-num { font-size: 11px; line-height: 14px; }
 /* A target: the item's icon, framed in its status colour. 28px with the frame inside it, as the
    roster's gear icons have their quality border (box-sizing: border-box): the picture is 24 */
 .cell {
-  --frame: var(--field);
+  /* No competition: a quiet grey frame (the selected chip's), light enough that every target
+     reads as a cell at a glance, still well under the status colours */
+  --frame: var(--active);
   position: relative;
   display: inline-grid;
   place-items: center;
@@ -174,6 +176,9 @@ thead .g-num { font-size: 11px; line-height: 14px; }
 /* The status is what the grid is read for, so it's the frame: no quality border here (the
    tooltip has the item's colour), 2px of status colour instead */
 .cell .icon { width: 28px; height: 28px; border: 2px solid var(--frame); border-radius: 4px; background: var(--q-empty) center / 116% no-repeat; transition: border-color 150ms var(--ease); }
+/* A 20% layer of the frame's colour over the picture too, the grey of no competition included */
+.cell:not(.cell--none) .icon { position: relative; }
+.cell:not(.cell--none) .icon::after { content: ''; position: absolute; inset: 0; border-radius: 2px; background: var(--frame); opacity: 0.2; }
 .cell--obtained { --frame: color-mix(in srgb, var(--good) 70%, transparent); }
 .cell--competition { --frame: var(--compete); }
 .cell--craft { --frame: var(--craft); }
