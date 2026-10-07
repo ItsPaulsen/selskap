@@ -325,8 +325,8 @@ function podium() {
 
 // The ring: four edge strips, each with its light (a line and its glow)
 const PODIUM_RING = `<span class="podium__ring" aria-hidden="true">${'<span class="podium__edge"><span class="podium__light"></span></span>'.repeat(4)}</span>`;
-// px per ms round a closed row: a phone's in about 5 seconds, a desktop one in about 14
-const PODIUM_LIGHT_SPEED = 0.16;
+// px per ms round a closed row: a phone's in about 8 seconds, a desktop one in about 20
+const PODIUM_LIGHT_SPEED = 0.11;
 const podiumObserver = new ResizeObserver((entries) => entries.forEach((e) => runPodiumLight(e.target)));
 // Back on screen after scrolling away, it's made anew (from the clock): Safari can leave an
 // animation stopped once its row has been off screen
@@ -365,13 +365,13 @@ function runPodiumLight(ring) {
   // Closed, the ring is the row's; how many times longer this one is, and its lap's time
   const scale = perimeter / (2 * (w + rowH));
   const lap = perimeter / scale / PODIUM_LIGHT_SPEED;
-  // The line: twice the closed row's height, less a little; open, as much longer as the
+  // The line: about 4.8 times the closed row's height; open, as much longer as the
   // edge is, and three times that again, growing with the slide (how far the open view is
   // down: its content's full height even while the slide clips it). Never so long that
   // it's on both ends of an edge at once
   const view = row.nextElementSibling;
   const opened = view ? Math.min(1, (h - rowH) / Math.max(1, view.scrollHeight)) : 0;
-  const length = Math.min((4 * rowH - 16) * scale * (1 + 2 * opened), perimeter - Math.max(w, h) - 1);
+  const length = Math.min((4 * rowH - 16) * 1.2 * scale * (1 + 2 * opened), perimeter - Math.max(w, h) - 1);
   // The line's head, from the share of the lap the clock is at: its middle is there, so it
   // grows (and shrinks) the same at both ends
   const along = (((performance.now() % lap) / lap) * perimeter + length / 2) % perimeter;
