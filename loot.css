@@ -263,6 +263,8 @@ button.cell--none { cursor: pointer; }
 .awarded { color: var(--good); font-weight: 500; }
 /* Angre, as the logout dialog's Logg ut: the field surface with red text */
 .award-btn.is-undo { background: var(--field); color: var(--warn); }
+/* A target's Fjern takes the place of Marker som tildelt: its size, in Angre's red */
+.pill-button.is-remove { color: var(--warn); }
 }
 /* An awarded row stays readable (it's what was just done), unlike the has-it rows */
 /* Bottom centre, above everything */

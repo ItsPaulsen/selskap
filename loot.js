@@ -633,7 +633,7 @@ function renderSheet() {
   // phase: the facts only
   if (c.has || !currentPhase()) {
     const remove = c.has && c.marked && canEdit(row)
-      ? `<div class="cell-actions"><button class="pill-button award-btn is-undo" type="button" data-remove="${row.key}:${c.item}" popovertarget="confirm-remove">Fjern</button></div>` : '';
+      ? `<div class="cell-actions"><button class="pill-button is-remove" type="button" data-remove="${row.key}:${c.item}" popovertarget="confirm-remove">Fjern</button></div>` : '';
     body.innerHTML = facts + remove + (c.override ? editorHtml(row, c) : '');
     return;
   }
