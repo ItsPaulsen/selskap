@@ -100,17 +100,18 @@ body.loot-page { max-width: 1280px; }
 /* A title with its info button right after it (the button's round hover sits 4px off the text) */
 .loot-card__titled { display: flex; align-items: center; gap: 2px; margin: -6px 0; }
 
-/* This lockout: a pill per raider with what they got (hidden until someone has) */
+/* This lockout: a pill per raider with what they got (hidden until someone has); the class
+   chips' size, 32 tall with 20px icons, 6 from the end as the chips' icon is from the start */
 .loot-lockout[hidden] { display: none; }
 .lockout-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .lockout:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.lockout { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 6px 0 14px; border: 0; border-radius: 999px; background: var(--field); color: var(--bone); font: inherit; cursor: pointer; transition: background 150ms var(--ease); }
+.lockout { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 6px 0 12px; border: 0; border-radius: 999px; background: var(--field); color: var(--bone); font: inherit; cursor: pointer; transition: background 150ms var(--ease); }
 @media (hover: hover) and (pointer: fine) {
   .lockout:hover { background: var(--field-hover); }
 }
 .lockout__name { font-size: 14px; line-height: 18px; font-weight: 500; }
 .lockout__items { display: flex; gap: 4px; }
-.lockout__items .icon { width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 999px; background: var(--q-empty) center / 108% no-repeat; }
+.lockout__items .icon { width: 20px; height: 20px; border: 1px solid var(--q-empty); border-radius: 999px; background: var(--q-empty) center / 108% no-repeat; }
 
 /* Legend: a dot per colour */
 .loot-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; line-height: 16px; }
