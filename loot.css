@@ -225,7 +225,7 @@ button.cell--none { cursor: pointer; }
 .cell:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 
 /* A target's sheet: what it is, then everyone who wants it */
-.facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; padding: 4px 12px 12px; font-size: 14px; line-height: 20px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; margin: 0; padding: 4px 8px 12px; font-size: 14px; line-height: 20px; }
 .fact { display: contents; }
 .fact dt { color: var(--muted); }
 .fact dd { display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; }
@@ -238,9 +238,9 @@ button.cell--none { cursor: pointer; }
 .is-up { color: var(--good); }
 .is-down { color: var(--warn); }
 /* A section's heading: 20 under its line, as there's 20 above it (each section's 12 at the
-   bottom plus this 8), and 8 down to its content. The line runs as wide as the content (12 in,
+   bottom plus this 8), and 8 down to its content. The line runs as wide as the content (8 in,
    as the facts and rows are), not out to the scroll area's edges */
-.cell-sub { display: flex; align-items: baseline; margin: 8px 12px 0; padding: 20px 0 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 16px; font-weight: 500; }
+.cell-sub { display: flex; align-items: baseline; margin: 8px 8px 0; padding: 20px 0 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 16px; font-weight: 500; }
 
 @media (max-width: 639px) {
   .back span { display: none; }
@@ -252,7 +252,7 @@ button.cell--none { cursor: pointer; }
 }
 
 /* Officer actions: under a target's facts, and Tildel in an item's row */
-.cell-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 12px 12px; }
+.cell-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 8px 12px; }
 /* Tildel and Angre: one size, so swapping them moves nothing: the wider word, Angre (39px),
    with 12 a side, rounded to 64 */
 .award-btn { min-width: 64px; height: 24px; gap: 0; padding: 0 12px; background: var(--bar); color: var(--stone); }
@@ -269,7 +269,7 @@ button.cell--none { cursor: pointer; }
 .toast { inset: auto 0 24px; margin: 0 auto; padding: 10px 16px; font-size: 14px; line-height: 18px; }
 
 /* Changing a target: search, then the items (best for the spec first); a pick saves */
-.edit-search { padding: 4px 12px 8px; }
+.edit-search { padding: 4px 8px 8px; }
 .edit-search input {
   width: 100%;
   border: 1px solid transparent;
@@ -283,16 +283,16 @@ button.cell--none { cursor: pointer; }
 .edit-search input { height: 36px; padding: 0 14px; border-radius: 999px; }
 .edit-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .edit-search input:focus-visible { outline: none; background: var(--field-hover); }
-/* 8px in from the sheet's sides, past the search; 2px between items, so a hovered one and the
+/* Out to the scroll area's 8, as the rows; 2px between items, so a hovered one and the
    selected one don't run together */
-.pick-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0 8px 8px; list-style: none; }
+.pick-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0 0 8px; list-style: none; }
 .pick {
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr) 18px;
   align-items: center;
   gap: 10px;
   width: 100%;
-  padding: 6px 12px;
+  padding: 6px 8px;
   border: 0;
   border-radius: 12px;
   background: none;
@@ -315,7 +315,7 @@ button.cell--none { cursor: pointer; }
 .pick__check { width: 18px; height: 18px; color: var(--bar); visibility: hidden; }
 .pick.is-selected { background: var(--field); }
 .pick.is-selected .pick__check { visibility: visible; }
-.pick-empty { padding: 8px 12px; color: var(--muted); font-size: 14px; }
+.pick-empty { padding: 8px 8px; color: var(--muted); font-size: 14px; }
 
 /* The grid's search and armour chips: the roster's controls, its divider running to the
    card's edges, 16 down to the table */
@@ -351,11 +351,11 @@ button.cell--none { cursor: pointer; }
 @media (min-width: 640px) {
   .sheet--wide:not(.sheet--bottom) { width: min(92vw, 480px); }
 }
-.sheet-note { margin: 0; padding: 4px 12px 12px; color: var(--muted); font-size: 14px; line-height: 18px; }
+.sheet-note { margin: 0; padding: 4px 8px 12px; color: var(--muted); font-size: 14px; line-height: 18px; }
 /* Who should get it: one slim line per raider */
 /* 4 at the bottom: the last row's 40px already has 8 under its 24px button, so it's 20 down to
    the next line, as everywhere */
-.want-table { display: grid; grid-template-columns: minmax(0, 1fr) auto auto minmax(56px, max-content); padding: 0 12px 4px; }
+.want-table { display: grid; grid-template-columns: minmax(0, 1fr) auto auto minmax(56px, max-content); padding: 0 8px 4px; }
 .want-row { display: contents; }
 .want-row > * { display: flex; align-items: center; justify-content: flex-end; min-height: 40px; padding: 0 0 0 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .want-row > :first-child { justify-content: flex-start; padding-left: 0; }
@@ -368,7 +368,7 @@ button.cell--none { cursor: pointer; }
    under the header, as the facts would be) */
 .cell-sub--top { margin-top: 0; padding-top: 4px; border-top: 0; }
 /* What they got: the item, and Fjern for an award or mark */
-.got-table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, max-content); padding: 0 12px 4px; }
+.got-table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, max-content); padding: 0 8px 4px; }
 .got-row { display: contents; }
 .got-row > * { display: flex; align-items: center; justify-content: flex-end; min-height: 40px; padding-left: 16px; border-top: 1px solid var(--line); }
 .got-row:first-child > * { border-top: 0; }
@@ -376,3 +376,11 @@ button.cell--none { cursor: pointer; }
 .got-row__item { gap: 10px; min-width: 0; }
 .got-row__item .icon { flex: none; width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
 .got-row__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }
+
+/* Fjern's confirmation: a small bubble at the button, the logout dialog's words and buttons at
+   popover size (12 in, the text 4 further, as the dialog's 16 and 8) */
+.confirm-pop { width: 240px; padding: 12px; }
+.confirm-pop__title { margin: 4px 4px 4px; font-size: 14px; line-height: 18px; font-weight: 500; }
+.confirm-pop__text { margin: 0 4px 16px; color: var(--muted); font-size: 13px; line-height: 16px; }
+.confirm-pop .officer-actions { margin-top: 0; }
+.confirm-pop .officer-actions button { height: 32px; font-size: 13px; }

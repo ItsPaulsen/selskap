@@ -148,18 +148,6 @@
     </form>
   </dialog>
 
-  <!-- Taking an award back from the raider's sheet asks first, as logging out does -->
-  <dialog class="officer-dialog" id="confirm-remove" aria-labelledby="confirm-remove-title" tabindex="-1">
-    <form method="dialog">
-      <h2 id="confirm-remove-title">Fjern tildeling?</h2>
-      <p data-confirm-text></p>
-      <div class="officer-actions">
-        <button type="button" data-cancel>Avbryt</button>
-        <button class="is-danger" type="submit">Fjern</button>
-      </div>
-    </form>
-  </dialog>
-
   <!-- A target or an item: its facts, and who should get it (design system Sheet) -->
   <dialog class="sheet sheet--wide" id="cell-sheet" aria-labelledby="cell-sheet-title">
     <div class="sheet__inner">
@@ -172,6 +160,16 @@
       <div class="sheet__body scroll-area" data-scroll-area>
         <div class="scroll-area__viewport sheet__scroll"><div class="cell-detail"></div></div>
         <div class="scroll-area__bar" aria-hidden="true"><div class="scroll-area__thumb"></div></div>
+      </div>
+    </div>
+    <!-- Fjern asks first, in a bubble at the button (as Apple's confirmation popovers), not a
+         dialog over the sheet. Inside the sheet: outside it, the modal sheet makes it inert -->
+    <div class="popover confirm-pop" id="confirm-remove" popover role="dialog" aria-labelledby="confirm-remove-title">
+      <p class="confirm-pop__title" id="confirm-remove-title">Fjern tildeling?</p>
+      <p class="confirm-pop__text" data-confirm-text></p>
+      <div class="officer-actions">
+        <button type="button" popovertarget="confirm-remove" popovertargetaction="hide">Avbryt</button>
+        <button class="is-danger" type="button" data-confirm>Fjern</button>
       </div>
     </div>
   </dialog>

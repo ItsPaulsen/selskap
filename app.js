@@ -620,11 +620,14 @@ function classChips(classIds) {
   };
   drawChips = draw;
   draw();
+  // A newer roster redraws the chips; the listeners are bound once
+  if (root.dataset.bound) return;
+  root.dataset.bound = '1';
   root.addEventListener('click', (e) => {
     const chip = e.target.closest('.chip');
     if (!chip) return;
     state.classId = chip.dataset.value;
-    draw();
+    drawChips();
     render();
   });
   dragScroll(root);
@@ -698,25 +701,50 @@ async function init() {
   newsInit();
   sheetInit($('#item-sheet'));
   itemTipInit();
+  let next;
   try {
-    // no-cache: always checked with the server, but an unchanged file comes back as a
-    // near-empty 304 (the server's ETag) instead of being downloaded again
-    const [res, cfg] = await Promise.all([
-      fetch('data/roster.json', { cache: 'no-cache' }),
-      // Public site settings (realm, region, Warcraft Logs host); no secrets in it
-      fetch('config.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({})),
-    ]);
-    data = await res.json();
-    config = cfg;
+    next = await loadRoster();
   } catch {
     doneLoading();
     $('.controls').hidden = true;
     $('#roster').innerHTML = '<li class="empty"><strong>Could not load roster data.</strong>Check that data/roster.json exists in the repo.</li>';
     return;
   }
+  if (!next.data.members?.length) return renderEmpty();
+  useRoster(next);
+  // Read before anything renders, which writes the (still closed) list's address (a
+  // remembered officer login renders at once). A reload starts on the plain page: the link
+  // is for opening someone from elsewhere, and a refresh shouldn't keep the last character open
+  const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  const linked = reload ? '' : linkedSlug();
+  refreshOfficer = officerInit(await login);
+  render();
+  drawNews();
+  if (linked) openLinked(linked);
+  // An old #link pasted into the same tab
+  addEventListener('hashchange', () => openLinked(linkedSlug()));
+  refreshOnReturn();
+}
 
-  if (!data.members?.length) return renderEmpty();
+// roster.json and the site settings. no-cache: always checked with the server, but an
+// unchanged file comes back as a near-empty 304 (the server's ETag) instead of being
+// downloaded again
+async function loadRoster() {
+  const [text, cfg] = await Promise.all([
+    fetch('data/roster.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status)))),
+    // Public site settings (realm, region, Warcraft Logs host); no secrets in it
+    fetch('config.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({})),
+  ]);
+  return { text, data: JSON.parse(text), config: cfg };
+}
 
+// Everything drawn from roster.json but the list itself: on the first load, and again when
+// a newer file comes in
+let rosterText = '';
+function useRoster(next) {
+  rosterText = next.text;
+  data = next.data;
+  config = next.config;
   data.members.forEach((m) => (m._stats = stats(m)));
 
   document.title = data.guild.name;
@@ -737,17 +765,35 @@ async function init() {
   // class chips count those
   sortMenu();
   classChips(classIds);
-  officerInit(await login);
-  // Read before the first render, which writes the (still closed) list's address. A reload
-  // starts on the plain page: the link is for opening someone from elsewhere, and a refresh
-  // shouldn't keep the last character open
-  const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
-  const linked = reload ? '' : linkedSlug();
-  render();
-  drawNews();
-  if (linked) openLinked(linked);
-  // An old #link pasted into the same tab
-  addEventListener('hashchange', () => openLinked(linkedSlug()));
+}
+
+// The page is loaded once, but a tab (or the home-screen app, which has no reload) can stay
+// open for days while the fetch updates the data every hour. Coming back to it after a few
+// minutes away checks for a newer file and redraws quietly: the open character, search, sort
+// and filter stay. Not while a sheet or menu is open (it lists the old data); the next
+// return catches up
+const RECHECK_AFTER = 5 * 60e3;
+let refreshOfficer = async () => null;
+function refreshOnReturn() {
+  let checkedAt = Date.now();
+  const check = async () => {
+    if (document.hidden || Date.now() - checkedAt < RECHECK_AFTER) return;
+    checkedAt = Date.now();
+    const busy = () => animating || document.querySelector('dialog[open], :popover-open');
+    const next = await loadRoster().catch(() => null);
+    const fresh = next?.data.members?.length && next.text !== rosterText;
+    // The officer file is fetched hourly too, and is often the only one that changed
+    const showOfficer = await refreshOfficer();
+    if ((!fresh && !showOfficer) || busy()) return;
+    if (fresh) useRoster(next);
+    showOfficer?.();
+    renderOfficerSummary();
+    render();
+    drawNews();
+  };
+  document.addEventListener('visibilitychange', check);
+  // Back to a page kept in memory (Safari's back-forward cache)
+  addEventListener('pageshow', (e) => e.persisted && check());
 }
 
 // The same for everyone; officer insights live in the summary card, not here. It follows
@@ -1299,7 +1345,9 @@ function parseSheetInit() {
 
 function officerInit(login) {
   const btn = $('#officer-btn');
-  const setMode = (payload) => {
+  let current = null;
+  const setMode = (payload, draw = true) => {
+    current = payload;
     officer = payload?.stats || null;
     officerDays = { 7: payload?.days7 ?? 0 };
     officerSeries = payload?.counts || {};
@@ -1307,6 +1355,7 @@ function officerInit(login) {
     // The corner button turns from lock (log in) to logout; CSS swaps the icon
     document.documentElement.classList.toggle('is-unlocked', Boolean(payload));
     btn.setAttribute('aria-label', payload ? 'Logg ut av offisersvisning' : 'Offisersvisning');
+    if (!draw) return;
     renderOfficerSummary();
     render();
   };
@@ -1326,13 +1375,25 @@ function officerInit(login) {
 
   // Remembered from an earlier visit: show the last data before the first render (no
   // jump), then decrypt the current file to pick up a newer fetch
+  // For refreshOnReturn: the officer file decrypted again, and a way to show it once the
+  // page may redraw, or null when it hasn't changed (or the login is gone or expired: the
+  // next page load handles that)
+  const refresh = async () => {
+    if (!current) return null;
+    const remembered = await loadLogin();
+    if (!(remembered?.until > Date.now())) return null;
+    const payload = await decryptOfficer(remembered.key).catch(() => null);
+    if (!payload || JSON.stringify(payload) === JSON.stringify(current)) return null;
+    saveLogin(remembered.key, payload);
+    return () => setMode(payload, false);
+  };
   if (!login || !(login.until > Date.now())) {
     // Expired, or the flag outlived the stored login (site data partly cleared)
     if (login || document.documentElement.classList.contains('is-unlocked')) {
       forgetLogin();
       setMode(null);
     }
-    return;
+    return refresh;
   }
   setMode(login.data);
   decryptOfficer(login.key)
@@ -1347,6 +1408,7 @@ function officerInit(login) {
       forgetLogin();
       setMode(null);
     });
+  return refresh;
 }
 
 init();

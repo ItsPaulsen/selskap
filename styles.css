@@ -70,6 +70,13 @@
 }
 * { box-sizing: border-box; }
 
+/* Between the roster and the Loot Council (and back): a short crossfade instead of a blank
+   page load. Browsers without cross-document view transitions just load the page */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 150ms; animation-timing-function: var(--ease); }
+}
+
 /* Page locked behind the password dialog; app.js pads the right edge by the scrollbar's
    width while it's locked, so the layout doesn't jump sideways */
 html.is-locked { overflow: hidden; }
@@ -155,6 +162,9 @@ a[href] { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .fog i { animation: none; } }
 
 button, input, select { font: inherit; color: inherit; }
+/* A button's label is never text to copy: a double click (or quick Tildel, Angre, Tildel)
+   would otherwise select it */
+button { -webkit-user-select: none; user-select: none; }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* Rows sit in clipped list items (content-visibility), so ring the whole item,
@@ -1153,12 +1163,15 @@ button, input, select { font: inherit; color: inherit; }
      loading in) stays at its full height, so it doesn't grow and shrink under the thumb */
   .sheet--full { height: calc(100vh - 48px); height: calc(100dvh - 48px); }
 }
+/* 64 tall plus its line on every sheet, side or bottom, with a text title or an item's icon
+   (32 with 16 above and below); 8 at least, should a long name wrap */
 .sheet__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 20px 24px;
+  min-height: 65px;
+  padding: 8px 16px;
   border-bottom: 1px solid var(--line);
 }
 .sheet__title { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; }
@@ -1194,9 +1207,10 @@ button, input, select { font: inherit; color: inherit; }
 /* The body is the scroll-area root and the viewport inside it scrolls, so the bar
    has a parent that doesn't scroll under it; min-height: 0 lets both shrink */
 .sheet__body { position: relative; display: flex; flex: 1; min-height: 0; }
-/* 12px, so the rows' own 12px padding lines their content up with the title at 24;
-   the bar sits in this gutter, so showing it never reflows the list */
-.sheet__scroll { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 12px; }
+/* 8 at the sides, so the rows' own 8 lines their content up with the title at 16 (as the
+   roster's gutter on phones); the bar sits in this gutter, so showing it never reflows the list */
+.sheet__scroll { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 12px 8px; }
+.sheet__body > .scroll-area__bar { right: 0; }
 .sheet__scroll:focus-visible { outline: none; }
 
 /* Popover (design system): a floating panel in the top layer, placed by app.js.
@@ -1266,11 +1280,11 @@ button, input, select { font: inherit; color: inherit; }
   align-items: center;
   gap: 12px;
   min-height: 40px;
-  padding: 10px 12px;
+  padding: 10px 8px;
 }
 /* Nytt: a heading per day, then each event on one line, the time on the right */
 .news-day + .news-day { margin-top: 8px; }
-.news-day__title { margin: 0; padding: 8px 12px 4px; color: var(--muted); font-size: 13px; line-height: 16px; font-weight: 500; }
+.news-day__title { margin: 0; padding: 8px 8px 4px; color: var(--muted); font-size: 13px; line-height: 16px; font-weight: 500; }
 .sheet-row--button.news-row { grid-template-columns: 1fr auto; }
 .news-row__line { min-width: 0; font-size: 14px; line-height: 18px; }
 /* In place of the verb, 4px either side (the space before it is the other half) */
@@ -1304,12 +1318,12 @@ button, input, select { font: inherit; color: inherit; }
 .sheet-row--button[aria-expanded="true"] .sheet-row__chevron { rotate: 180deg; }
 /* The details: one item per line, icon and name in its quality colour */
 .sheet-detail { padding: 0; }
-.sheet-detail__list { margin: 0; padding: 4px 12px 12px; list-style: none; }
+.sheet-detail__list { margin: 0; padding: 4px 8px 12px; list-style: none; }
 .sheet-item { display: grid; grid-template-columns: 24px 1fr; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; line-height: 16px; }
 .sheet-item .icon { width: 24px; height: 24px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
 .sheet-item__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Nothing to list: a small cheer where the rows would be, centred in the sheet */
-.sheet-empty { padding: 0 12px; color: var(--muted); font-size: 16px; line-height: 20px; text-align: center; }
+.sheet-empty { padding: 0 8px; color: var(--muted); font-size: 16px; line-height: 20px; text-align: center; }
 .sheet-empty__emoji { display: block; margin-bottom: 8px; font-size: 32px; line-height: 40px; }
 .sheet-empty strong { display: block; margin-bottom: 4px; color: var(--bone); font-size: 18px; line-height: 24px; font-weight: 500; }
 .sheet-row__value { font-size: 14px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -1342,16 +1356,15 @@ button, input, select { font: inherit; color: inherit; }
 .item-pop__tag { flex: none; font-size: 13px; line-height: 19px; color: var(--q-poor); text-shadow: var(--text-halo); }
 
 /* Item sheet (touch screens' item tooltip): a bottom sheet at any width, so it has the
-   bottom sheet's drag handle and cap here too. 16 above and below: the item's 36px icon
-   already makes the header taller than a title */
-.sheet--bottom .sheet__header { padding-block: 16px; touch-action: none; }
+   bottom sheet's drag handle and cap here too */
+.sheet--bottom .sheet__header { touch-action: none; }
 .sheet--bottom .sheet__inner { max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
 /* Title: the item's icon and its name in quality colour */
 .item-sheet__title { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.item-sheet__title .icon { flex: none; width: 36px; height: 36px; border: 1px solid; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
+.item-sheet__title .icon { flex: none; width: 32px; height: 32px; border: 1px solid; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
 /* Wowhead's tooltip, in the site's type and Wowhead's colours (q = their yellow); 24 from
    the sheet's sides and bottom with the scroll area's 12 */
-.item-tip { padding: 4px 12px 12px; font-size: 14px; line-height: 20px; text-shadow: var(--text-halo); }
+.item-tip { padding: 4px 8px 12px; font-size: 14px; line-height: 20px; text-shadow: var(--text-halo); }
 .item-tip table { width: 100%; border-collapse: collapse; }
 .item-tip td, .item-tip th { padding: 0; vertical-align: top; }
 .item-tip th { font-weight: 400; text-align: right; }
@@ -1376,11 +1389,11 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Parse sheet's tier chips: first in the list, so they scroll away with it; as they were
    above it, 16 under the header line, 24 above the summary (12 of it the summary's) and
-   starting at 24 like the title (the scroll area's 12 plus 12) */
-.sheet__chips { padding: 4px 12px 12px; }
+   starting at 16 like the title (the scroll area's 8 plus 8) */
+.sheet__chips { padding: 4px 8px 12px; }
 .sheet__chips[hidden] { display: none; }
-/* Parse sheet: the average first, then a row per boss (12px in, like the rows) */
-.parse-sheet__sum { display: flex; flex-direction: column; padding: 12px 12px 16px; }
+/* Parse sheet: the average first, then a row per boss (8px in, like the rows) */
+.parse-sheet__sum { display: flex; flex-direction: column; padding: 12px 8px 16px; }
 /* The boss's portrait before its name; an empty field square until (or if) it loads */
 .sheet-row__boss { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .boss-icon { flex: none; width: 28px; height: 28px; border-radius: 4px; background: var(--field) center / cover no-repeat; }

@@ -6,7 +6,7 @@
 // draws them. Data: data/roster.json, data/loot.json (WoWSims, scripts/wowsims.mjs) and
 // data/seen.enc.json (when each character first wore each item, scripts/officer.mjs).
 
-import { $, esc, ICON_URL, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll, lockScroll } from './ui.mjs';
+import { $, esc, ICON_URL, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll } from './ui.mjs';
 import { itemTooltip, tooltipBody, itemTips } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 import { lootTable, wantedBy, targetItems, isLoot, isCraft, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
@@ -118,6 +118,7 @@ async function loadEdits() {
 // Saves one edit (value null removes it). The page changes at once; if the save fails it
 // goes back and says so
 async function save(field, value) {
+  saves++;
   const before = edits[field];
   const apply = (v) => {
     if (v == null) delete edits[field];
@@ -542,18 +543,27 @@ const itemTitle = (id) => {
 };
 const fact = (label, value) => (value ? `<div class="fact"><dt>${label}</dt><dd>${value}</dd></div>` : '');
 
-// Fjern in the raider's sheet asks first (#confirm-remove, the logout dialog's look): it takes
-// back an item handed out, maybe days ago, not a misclick just made
+// Fjern asks first (#confirm-remove, a popover at the button): it takes back an item handed out,
+// maybe days ago, not a misclick just made. Every Fjern is the popover's invoker
+// (popovertarget), so a click on the open one's button closes it, another's moves it there
 let removing = null; // [row key, item ID]
+let removeFrom = null; // the Fjern button it opened from
 function confirmRemove(e, key, itemId) {
-  const dialog = $('#confirm-remove');
   removing = [key, itemId];
-  dialog.querySelector('[data-confirm-text]').textContent = `${item(itemId)?.name || 'Itemet'} tas fra ${rowById(key).member.name}.`;
-  lockScroll(dialog);
-  dialog.showModal();
-  // As the logout dialog: opened with a click, focus rests on the dialog (no ring on Avbryt);
-  // from the keyboard Avbryt keeps it, so Enter cancels
-  if (e.detail) dialog.focus();
+  removeFrom = e.target.closest('[data-remove]');
+  $('#confirm-remove [data-confirm-text]').textContent = `${item(itemId)?.name || 'Itemet'} fjernes fra ${rowById(key).member.name}.`;
+}
+
+// Under the button, its right edge level with the button's when there's no room to the right;
+// above it when there's no room below
+function placeConfirm(pop) {
+  const b = removeFrom.getBoundingClientRect();
+  const p = pop.getBoundingClientRect();
+  const { clientWidth: vw, clientHeight: vh } = document.documentElement;
+  const left = b.left + p.width + 8 > vw ? b.right - p.width : b.left;
+  const top = b.bottom + 4 + p.height + 8 > vh ? b.top - 4 - p.height : b.bottom + 4;
+  pop.style.left = `${Math.round(Math.max(8, left))}px`;
+  pop.style.top = `${Math.round(Math.max(8, top))}px`;
 }
 
 // A raider's sheet (from a Denne IDen pill): what they got this lockout. An award or mark can be
@@ -563,7 +573,7 @@ function renderRaiderSheet(row, title, body) {
   const list = row.lockout.map((id) => {
     const it = item(id);
     const button = row.marked?.[id] && canEdit(row)
-      ? `<button class="pill-button award-btn is-undo" type="button" data-remove="${row.key}:${id}" aria-label="Fjern ${esc(it?.name || '')}">Fjern</button>`
+      ? `<button class="pill-button award-btn is-undo" type="button" data-remove="${row.key}:${id}" popovertarget="confirm-remove" aria-label="Fjern ${esc(it?.name || '')}">Fjern</button>`
       : '';
     return `
       <div class="got-row" role="row">
@@ -615,7 +625,7 @@ function renderSheet() {
       ${fact('Status', `<span class="status status--${c.status}">${STATUS[c.status]}</span>`)}
       ${c.has && at ? fact('Tildelt', esc(new Date(at).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }))) : ''}
       ${fact('Fra', esc(sourceText(it) || ''))}
-      ${fact('Mål fra', esc(from))}
+      ${fact('Grunnlag', esc(from))}
     </dl>`;
   // They have it: the facts, nothing to decide (nobody else gets it from here, and the target is
   // reached); an award or mark of ours can be taken back. A target an officer chose keeps its
@@ -623,7 +633,7 @@ function renderSheet() {
   // phase: the facts only
   if (c.has || !currentPhase()) {
     const remove = c.has && c.marked && canEdit(row)
-      ? `<div class="cell-actions"><button class="pill-button award-btn is-undo" type="button" data-remove="${row.key}:${c.item}">Fjern</button></div>` : '';
+      ? `<div class="cell-actions"><button class="pill-button award-btn is-undo" type="button" data-remove="${row.key}:${c.item}" popovertarget="confirm-remove">Fjern</button></div>` : '';
     body.innerHTML = facts + remove + (c.override ? editorHtml(row, c) : '');
     return;
   }
@@ -655,12 +665,74 @@ function render() {
   refreshSheet();
 }
 
+// ── Keeping up ─────────────────────────────────────────────────────────────
+// Officers hand out loot together: each one's edits are fetched again every 30 seconds while
+// the page is in view and the moment it comes back into view, so two of them don't give the
+// same item away. The data files (the roster, WoWSims' lists, the item history) change with
+// the hourly fetch: checked again on coming back after five minutes or more. Never redrawn
+// under an open sheet or dialog (it would move what's about to be clicked): then once it closes
+const POLL_EVERY = 30e3;
+const RECHECK_AFTER = 5 * 60e3;
+let saves = 0; // bumped by every save, so a fetch of the edits that crossed one is dropped
+let redrawLater = false;
+let loginKey = null;
+
+function redraw() {
+  if (document.querySelector('dialog[open]')) {
+    redrawLater = true;
+    return;
+  }
+  redrawLater = false;
+  rebuild();
+  render();
+}
+
+async function pollEdits() {
+  if (!unlocked || !editable || document.hidden) return;
+  const at = saves;
+  const next = await api().then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!next?.edits || at !== saves || !unlocked) return;
+  if (JSON.stringify(next.edits) === JSON.stringify(edits)) return;
+  edits = next.edits;
+  redraw();
+}
+
+const getJson = (path) => fetch(path, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${path}: ${r.status}`))));
+
+async function reloadData() {
+  const files = await Promise.all([getJson('data/roster.json'), getJson('data/loot.json')]).catch(() => null);
+  const history = unlocked && loginKey ? await loadSeen(loginKey).catch(() => seen) : seen;
+  if (!files || !unlocked) return;
+  const [nextRoster, nextLoot] = files;
+  if (JSON.stringify([nextRoster, nextLoot, history]) === JSON.stringify([roster, loot, seen])) return;
+  [roster, loot, seen] = [nextRoster, nextLoot, history];
+  // A new phase in WoWSims' lists: the menu offers it (the chosen one stays while it's there)
+  if (!loot.phases.includes(state.phase)) state.phase = loot.phases.at(-1);
+  phaseMenu();
+  redraw();
+}
+
+function keepUp() {
+  let checkedAt = Date.now();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    pollEdits();
+    if (Date.now() - checkedAt < RECHECK_AFTER) return;
+    checkedAt = Date.now();
+    reloadData();
+  });
+  setInterval(pollEdits, POLL_EVERY);
+  const later = () => redrawLater && redraw();
+  $('#cell-sheet').addEventListener('close', later);
+}
+
 // ── Officer login ──────────────────────────────────────────────────────────
 // on: logged in; history: the item history (null before the fetch has written one); key:
 // the password's key, for the edits' token
 async function setUnlocked(on, history = null, key = null) {
   unlocked = on;
   seen = history;
+  loginKey = on ? key : null;
   edits = {};
   editable = false;
   if (on) {
@@ -718,8 +790,7 @@ async function init() {
   document.addEventListener('visibilitychange', syncFog);
   syncFog();
   try {
-    const get = (path) => fetch(path, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${path}: ${r.status}`))));
-    [roster, config, loot] = await Promise.all([get('data/roster.json'), get('config.json'), get('data/loot.json')]);
+    [roster, config, loot] = await Promise.all([getJson('data/roster.json'), getJson('config.json'), getJson('data/loot.json')]);
   } catch {
     // No data/loot.json: no WoWSims repo set up (config.json's wowsims) for this game yet
     $('#loot-note').hidden = false;
@@ -768,8 +839,14 @@ async function init() {
     if (give) award(...give.dataset.award.split(':'));
   });
   const confirm = $('#confirm-remove');
-  confirm.querySelector('[data-cancel]').addEventListener('click', () => confirm.close());
-  confirm.querySelector('form').addEventListener('submit', () => {
+  confirm.addEventListener('toggle', (e) => {
+    if (e.newState !== 'open') return;
+    placeConfirm(confirm);
+    // From the keyboard, onto Avbryt (Enter then cancels); a click leaves focus on Fjern
+    if (removeFrom.matches(':focus-visible')) confirm.querySelector('button').focus();
+  });
+  confirm.querySelector('[data-confirm]').addEventListener('click', () => {
+    confirm.hidePopover();
     if (removing) unmark(...removing);
     removing = null;
   });
@@ -818,6 +895,7 @@ async function init() {
     describes: () => false,
   });
   loginInit(await login);
+  keepUp();
 }
 
 init();

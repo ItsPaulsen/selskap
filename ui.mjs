@@ -272,6 +272,11 @@ export function sheetInit(sheet, onClick) {
     }
     onClick?.(e);
   });
+  // Quick clicks on a button (Tildel, Angre, Tildel…) count as a double or triple click, which
+  // selects the words beside it: not on buttons (a single click still focuses as usual)
+  sheet.addEventListener('mousedown', (e) => {
+    if (e.detail > 1 && e.target.closest('button')) e.preventDefault();
+  });
   scrollArea(sheet.querySelector('[data-scroll-area]'));
   dragToClose(sheet);
 }
