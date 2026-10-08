@@ -514,7 +514,7 @@ function renderGrid() {
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
       <th class="g-num" scope="col" aria-sort="${state.byBis ? 'descending' : 'none'}"><span class="g-num__head"><button class="g-sort${state.byBis ? ' is-on' : ''}" type="button" data-sort-bis aria-pressed="${state.byBis}" title="${state.byBis ? 'Tilbake til klasse' : 'Flest BiS først'}">${state.byBis ? tabler('sortDescending', 'g-sort__icon') : ''}BiS</button><button class="info-btn info-btn--small" type="button" aria-label="Om BiS-tallet" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
     </tr></thead>
-    ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">${search.words.length ? 'Ingen har et item som heter det som BiS.' : STATUS_EMPTY[state.status]}</td></tr></tbody>`}
+    ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">${search.words.length ? 'Ingen har et item med det navnet som BiS.' : STATUS_EMPTY[state.status]}</td></tr></tbody>`}
     <tbody>${rows.map((r) => gridRow(r, hitsOf(r))).join('')}</tbody>`;
 }
 
