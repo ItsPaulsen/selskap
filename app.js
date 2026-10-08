@@ -938,7 +938,10 @@ function sparkline(key, now) {
 // The chart itself, drawn as Coinbase draws theirs: an SVG at the tile's real size, in pixels,
 // nothing stretched, the dots real circles in a 4px pattern (CSS dots in a stretched chart came
 // out uneven on Windows' scaled screens, a row of them on the line). The dots fill the area from
-// SPARK.gap under the line down to 0, fading downwards; none at 0. Redrawn when the tile resizes
+// SPARK.gap under the line down to 0, fading downwards; none at 0. Redrawn when the tile resizes.
+// The 1px line is moved down half a pixel, so a flat stretch fills one row of pixels on a 100%
+// screen instead of two at half strength (where the curve's pieces met, those showed as dots),
+// with round joins and ends as Coinbase's
 const sparkSizes = new ResizeObserver((entries) => entries.forEach((e) => drawSpark(e.target)));
 function drawSpark(el) {
   const w = Math.round(el.clientWidth);
@@ -961,7 +964,7 @@ function drawSpark(el) {
       <path d="${monotonePath(edge)}L${w},${floor}L0,${floor}Z" fill="url(#${id}-dots)" mask="url(#${id}-mask)"/>`
     : '';
   el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${dots}
-    <path d="${line}" fill="none" stroke="currentColor" stroke-width="1"/>
+    <path d="${line}" transform="translate(0 0.5)" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>`;
 }
 
