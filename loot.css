@@ -98,7 +98,7 @@ body.loot-page { max-width: 1280px; }
 .loot-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
 .loot-card__title { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; }
 /* A title with its info button right after it (the button's round hover sits 4px off the text) */
-.loot-card__titled { display: flex; align-items: center; gap: 4px; margin: -6px 0; }
+.loot-card__titled { display: flex; align-items: center; gap: 2px; margin: -6px 0; }
 
 /* This lockout: a pill per raider with what they got (hidden until someone has) */
 .loot-lockout[hidden] { display: none; }
