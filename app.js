@@ -912,7 +912,7 @@ const monotonePath = (pts) => monotoneCurve(pts).reduce((d, [, c1, c2, p1]) => `
 // a dotted fill fading downwards. 0 sits "bottom" px above the tile's edge, so a line at 0
 // never runs along the border or into the corners, and the dots stop there too, so the
 // fill is the count itself (none at 0). Left out until there are 3 days to draw.
-const SPARK = { h: 48, top: 4, bottom: 8, gap: 3 };
+const SPARK = { h: 48, top: 4, bottom: 8 };
 function sparkline(key, now) {
   const c = weekChange(key, now);
   if (!c) return '';
@@ -938,7 +938,7 @@ function sparkline(key, now) {
 // The chart itself, drawn as Coinbase draws theirs: an SVG at the tile's real size, in pixels,
 // nothing stretched, the dots real circles in a 4px pattern (CSS dots in a stretched chart came
 // out uneven on Windows' scaled screens, a row of them on the line). The dots fill the area from
-// SPARK.gap under the line down to 0, fading downwards; none at 0. Redrawn when the tile resizes.
+// the line (drawn over them) down to 0, fading downwards; none at 0. Redrawn when the tile resizes.
 // The line is 2px with round joins and ends, as Coinbase's: a line of one screen pixel or less
 // Chrome draws as a "hairline" (the curve cut into short pieces drawn one by one), which on a
 // 100% screen showed dots where the pieces met
@@ -947,13 +947,12 @@ function drawSpark(el) {
   const w = Math.round(el.clientWidth);
   if (!w || el.dataset.width === String(w)) return;
   el.dataset.width = w;
-  const { h, bottom, gap } = SPARK;
+  const { h, bottom } = SPARK;
   const floor = h - bottom;
   const xy = JSON.parse(el.dataset.spark).map(([x, y]) => [x * w, y]);
   const line = monotonePath(xy);
-  const edge = xy.map(([x, y]) => [x, Math.min(y + gap, floor)]);
   const id = `spark-${el.dataset.key}`;
-  const dots = edge.some(([, y]) => y < floor - 1)
+  const dots = xy.some(([, y]) => y < floor - 1)
     ? `<defs>
         <pattern id="${id}-dots" patternUnits="userSpaceOnUse" width="4" height="4"><circle cx="2" cy="2" r="1" fill="currentColor"/></pattern>
         <linearGradient id="${id}-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${floor}">
@@ -961,7 +960,7 @@ function drawSpark(el) {
         </linearGradient>
         <mask id="${id}-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="url(#${id}-fade)"/></mask>
       </defs>
-      <path d="${monotonePath(edge)}L${w},${floor}L0,${floor}Z" fill="url(#${id}-dots)" mask="url(#${id}-mask)"/>`
+      <path d="${line}L${w},${floor}L0,${floor}Z" fill="url(#${id}-dots)" mask="url(#${id}-mask)"/>`
     : '';
   el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${dots}
     <path class="stat__line" d="${line}" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
