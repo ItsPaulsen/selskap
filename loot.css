@@ -300,7 +300,9 @@ button.cell--none { cursor: pointer; }
   align-items: center;
   gap: 10px;
   width: 100%;
-  padding: 6px 8px;
+  /* 4 more on the right: the check's own whitespace already sets it in, and by the 12px corner
+     it looked pushed into it */
+  padding: 6px 12px 6px 8px;
   border: 0;
   border-radius: 12px;
   background: none;
