@@ -33,6 +33,8 @@ function upstash(url, token) {
     },
     set: (field, value) => command('HSET', HASH, field, value),
     del: (field) => command('HDEL', HASH, field),
+    // One cheap command, so Upstash sees the database in use (api/keepalive.mjs)
+    touch: () => command('HLEN', HASH),
   };
 }
 
@@ -49,5 +51,6 @@ function fileStore(file) {
     all: read,
     set: (field, value) => change((all) => { all[field] = value; }),
     del: (field) => change((all) => { delete all[field]; }),
+    touch: () => read().then((all) => Object.keys(all).length),
   };
 }

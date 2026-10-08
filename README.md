@@ -16,6 +16,7 @@ Roster and gear overview for a WoW guild, using the Battle.net API.
 - `loot-rules.mjs`: the Loot Council's rules (targets, what someone has, competition, upgrade %), shared by the page and the tests
 - `ui.mjs`, `item-tips.mjs`, `officer-login.mjs`: what both pages share (design system pieces, item tooltips, the officer login)
 - `links.mjs`: who a character's link points to (full slug, or a first name while it's unique), shared by the page and the link preview
+- `api/loot.mjs`, `api/_loot-store.mjs`, `api/keepalive.mjs`: the Loot Council's edits in Upstash, and its daily keep-alive
 - `.github/workflows/fetch.yml`: runs the script every hour and commits new data
 - `.github/workflows/check.yml`: runs the check from the Actions tab ("Check guild")
 - `test/`: tests for the officer stats, what's new and the link preview (`node --test`)
@@ -138,6 +139,19 @@ posted. To see how it looks, post a sample from the roster:
 
     DISCORD_WEBHOOK=https://discord.com/api/webhooks/… node scripts/discord.mjs --test
 
+## Loot Council on Vercel
+
+The officers' edits (awards, changed targets) live in an Upstash Redis database connected to
+the Vercel project (Storage → Upstash for Redis, prefix `KV`, Production and Preview; region
+Frankfurt, as the functions in `vercel.json`). The project's environment variables also need
+`OFFICER_PASSWORD` (the same as the GitHub secret; change both together) and `CRON_SECRET`
+(any long random string).
+
+Upstash archives a free database after 14 days without a command, and between raids nobody
+may open the Loot Council that long. So Vercel calls `api/keepalive.mjs` once a day (`crons`
+in `vercel.json`), which sends the database one cheap command. Vercel sends `CRON_SECRET`
+along, so nobody else can call it. To check it: Vercel → the project → Settings → Cron Jobs.
+
 ## Hourly fetch
 
 GitHub's schedule only runs the fetch every 3 to 7 hours. A Cloudflare Worker
@@ -149,7 +163,7 @@ back to GitHub's own schedule: make a new token and replace the secret.
 ## Changing the officer password
 
 Add the old one as the secret `OFFICER_PASSWORD_PREVIOUS`, then set the new
-`OFFICER_PASSWORD`. After the next run has re-encrypted the officer data, the
+`OFFICER_PASSWORD` (in Vercel's environment variables too, then redeploy). After the next run has re-encrypted the officer data, the
 previous one can be deleted. Without it, the run fails and leaves the history as it is.
 
 ## Run locally

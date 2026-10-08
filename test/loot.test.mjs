@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
 import { lootTable, wantedBy, targetItems, lastReset, upgrade, isCraft, isLoot, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
+import { handle as keepalive } from '../api/keepalive.mjs';
 import { authToken } from '../officer-auth.mjs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -218,6 +219,17 @@ test('the API: the right token reads and writes, anything else is refused', asyn
   assert.deepEqual(await (await handle('GET', req('GET', good), env)).json(), { edits: {} });
   // No password on the server: nothing gets in (only the local server opens it up)
   assert.equal((await handle('GET', req('GET', good), { LOOT_STORE_FILE: env.LOOT_STORE_FILE })).status, 503);
+  await fs.rm(dir, { recursive: true, force: true });
+});
+
+test('the keep-alive: only the cron with its secret gets the database touched', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'loot-keepalive-'));
+  const env = { CRON_SECRET: 's3cret', LOOT_STORE_FILE: path.join(dir, 'store.json') };
+  const req = (auth) => new Request('http://x/api/keepalive', { headers: auth ? { Authorization: auth } : {} });
+  assert.equal((await keepalive(req('Bearer s3cret'), { LOOT_STORE_FILE: env.LOOT_STORE_FILE })).status, 503);
+  assert.equal((await keepalive(req(), env)).status, 401);
+  assert.equal((await keepalive(req('Bearer wrong'), env)).status, 401);
+  assert.deepEqual(await (await keepalive(req('Bearer s3cret'), env)).json(), { ok: true, edits: 0 });
   await fs.rm(dir, { recursive: true, force: true });
 });
 

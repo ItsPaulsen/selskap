@@ -4,6 +4,7 @@
   "functions": {
     "api/character.mjs": { "includeFiles": "{index.html,config.json,data/roster.json}" }
   },
+  "crons": [{ "path": "/api/keepalive", "schedule": "17 6 * * *" }],
   "rewrites": [
     { "source": "/loot", "destination": "/loot.html" },
     { "source": "/:slug([^/.]+)", "destination": "/api/character?slug=:slug" }
