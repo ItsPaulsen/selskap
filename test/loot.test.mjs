@@ -319,6 +319,11 @@ test('search: a partly typed item name matches that item only, not its words spr
   assert.deepEqual([...itemHits(t, [[1, 'Cloak of Draconic Might'], [2, 'Choker of the Fire Lord']])], [2]);
   // A name-only search: no item words, nothing dims
   assert.equal(itemHits(itemSearch(searchTerms('fezwar'), names), [[1, 'Cloak of Draconic Might']]), null);
+  // From the start of a word: "ring" isn't in "Gathering", "eles" isn't in "Fezeles"
+  const r = itemSearch(searchTerms('ring'), [...names, 'Signet Ring of the Bronze Dragonflight']);
+  assert.deepEqual([...itemHits(r, [[1, 'Cloak of the Gathering Storm'], [2, 'Signet Ring of the Bronze Dragonflight']])], [2]);
+  assert.equal(rowMatches(searchTerms('eles'), itemSearch(searchTerms('eles'), names), 'Fezeles Rogue Combat', []), false);
+  assert.equal(rowMatches(searchTerms('fez'), itemSearch(searchTerms('fez'), names), 'Fezeles Rogue Combat', []), true);
 });
 
 test('a crafted item they have stays craft: green is raid loot the officers gave out', () => {

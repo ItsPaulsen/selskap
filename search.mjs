@@ -1,5 +1,12 @@
 // Search rules both pages share (the roster's search, the Loot Council's grid): a row matches
 // when every word is in its text, and words that are in some item's name light those items up.
+// A word counts from the start of a word in the text, so "ring" finds "Signet Ring" but not
+// "Gathering", and "fez" finds "Fezeles" but "eles" doesn't.
+
+// Words split at spaces, dashes, slashes and brackets; "Dragon's" stays one word
+const SPLIT = /[\s\-–/(),:.]+/;
+// Whether a term starts some word of the (lowercase) text
+export const hasWord = (text, term) => text.split(SPLIT).some((w) => w.startsWith(term));
 
 // The words of a search, lowercase
 export const searchTerms = (query) => query.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -11,8 +18,8 @@ export const searchTerms = (query) => query.trim().toLowerCase().split(/\s+/).fi
 // up half the gear, nor can the words be found on different items.
 export function itemSearch(terms, names) {
   const lower = names.map((n) => n.toLowerCase());
-  const words = terms.filter((t) => lower.some((n) => n.includes(t)));
-  const together = words.length > 1 && lower.some((n) => words.every((w) => n.includes(w)));
+  const words = terms.filter((t) => lower.some((n) => hasWord(n, t)));
+  const together = words.length > 1 && lower.some((n) => words.every((w) => hasWord(n, w)));
   return { words, together };
 }
 
@@ -21,8 +28,8 @@ export function itemSearch(terms, names) {
 export function rowMatches(terms, search, text, itemNames) {
   const names = itemNames.map((n) => n.toLowerCase());
   const haystack = [text.toLowerCase(), ...names].join(' ');
-  if (!terms.every((t) => haystack.includes(t))) return false;
-  return !search.together || names.some((n) => search.words.every((w) => n.includes(w)));
+  if (!terms.every((t) => hasWord(haystack, t))) return false;
+  return !search.together || names.some((n) => search.words.every((w) => hasWord(n, w)));
 }
 
 // One row's items to light up. While the item words are one item's name: the items with all
@@ -33,11 +40,11 @@ export function rowMatches(terms, search, text, itemNames) {
 export function itemHits(search, items) {
   if (!search.words.length) return null;
   const named = items.map(([item, name]) => [item, name.toLowerCase()]);
-  const withAll = (words) => named.filter(([, n]) => words.every((w) => n.includes(w)));
+  const withAll = (words) => named.filter(([, n]) => words.every((w) => hasWord(n, w)));
   if (search.together) return new Set(withAll(search.words).map(([item]) => item));
-  const words = search.words.filter((w) => named.some(([, n]) => n.includes(w)));
+  const words = search.words.filter((w) => named.some(([, n]) => hasWord(n, w)));
   if (!words.length) return null;
   const all = withAll(words);
-  const hits = all.length ? all : named.filter(([, n]) => words.some((w) => n.includes(w)));
+  const hits = all.length ? all : named.filter(([, n]) => words.some((w) => hasWord(n, w)));
   return new Set(hits.map(([item]) => item));
 }

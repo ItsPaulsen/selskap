@@ -1478,6 +1478,10 @@ button { -webkit-user-select: none; user-select: none; }
   /* 32 down from the heading, as on desktop; 16 between the boxes */
   .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 8px; margin: 32px 0 16px; }
   .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* Three tiles: Inaktive, the least pressing, is left out on phones, so the other two share a
+     row instead of a third tile taking a row of its own (while levelling there are two, and it
+     stays). The skeletons as many */
+  .stats > .stat:nth-child(3), .stats > .stat--skeleton:nth-child(3) { display: none; }
   .stats:not([hidden]) ~ .card, .is-unlocked .stats[hidden] ~ .card { margin-top: 16px; }
   /* 8 above the tiles, as they're 8 apart here */
   .loot-link { margin-bottom: 8px; border-radius: 16px; }

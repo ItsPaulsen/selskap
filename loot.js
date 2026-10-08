@@ -12,7 +12,7 @@ import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutD
 import { lootTable, wantedBy, targetItems, isCraft, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
 import { raidToken } from './loot-specs.mjs';
-import { searchTerms, itemSearch, rowMatches, itemHits } from './search.mjs';
+import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
 import { CLASSES } from './classes.mjs';
 
 // WoWSims' item qualities by number, as the roster's names (the q-/t- colour classes)
@@ -291,15 +291,15 @@ function setSearch(value) {
   renderGrid();
 }
 
-// The items the list offers for the search (every word in the name): only what someone still
-// needs, the most needed first. Nobody needing it (no one's target, or everyone has it): not
-// offered, there's no one to give it to
+// The items the list offers for the search (every word in the name): only raid loot someone
+// still needs, the most needed first. Nobody needing it (no one's target, or everyone has it),
+// or crafted, quest and vendor items (nothing for officers to hand out): not offered
 const SUGGESTIONS = 8;
 const SUGGEST_FROM = 2;
 function suggestions(query) {
   const words = searchTerms(query);
-  const named = (id) => item(id) && words.every((w) => item(id).name.toLowerCase().includes(w));
-  return targetItems(table).filter((t) => t.need && named(t.item))
+  const named = (id) => item(id) && words.every((w) => hasWord(item(id).name.toLowerCase(), w));
+  return targetItems(table).filter((t) => t.need && named(t.item) && !isCraft(item(t.item), raidToken(loot.source.repo, t.item)))
     .sort((a, b) => b.need - a.need || item(a.item).name.localeCompare(item(b.item).name))
     .slice(0, SUGGESTIONS);
 }
@@ -314,11 +314,18 @@ function renderSuggest() {
     if (list.matches(':popover-open')) list.hidePopover();
     return;
   }
+  // Two items of one name (versions with other stats, as AQ's Signet Ring, or of other phases):
+  // each says who needs it, which tells them apart (their item levels are often the same)
+  const twice = new Set(hits.map((t) => item(t.item).name).filter((n, i, all) => all.indexOf(n) !== i));
+  const who = (id) => {
+    const names = wantedBy(table, loot, id).filter(({ cell }) => !cell.has).map(({ row }) => row.member.name);
+    return names.length > 2 ? `${names.slice(0, 2).join(', ')} +${names.length - 2}` : names.join(', ');
+  };
   list.innerHTML = hits.map((t, i) => {
     const it = item(t.item);
     return `<button class="suggest${i === 0 ? ' is-active' : ''}" type="button" role="option" tabindex="-1" data-suggest="${t.item}">
       <span class="icon q-${quality(it)}"${iconStyle(it.icon)}></span>
-      <span class="suggest__name t-${quality(it)}">${esc(it.name)}</span>
+      <span class="suggest__name t-${quality(it)}">${esc(it.name)}${twice.has(it.name) ? `<span class="suggest__who"> · ${esc(who(t.item))}</span>` : ''}</span>
       <span class="suggest__count" title="${t.need} trenger">${t.need}<span class="sr-only"> trenger</span></span>
     </button>`;
   }).join('');
