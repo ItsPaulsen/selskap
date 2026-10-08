@@ -1101,18 +1101,7 @@ button { -webkit-user-select: none; user-select: none; }
      good news; better or worse is the change's colour above it */
   color: var(--bar);
 }
-.stat__spark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-/* The fill: a 4px grid of dots in the line's colour, cut to the area under the line (a
-   clip-path from app.js) and fading down to the 0 line (--floor above the bottom). Not
-   quite to nothing, so a low count's few rows still show */
-.stat__dots {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, currentColor 0.75px, transparent 1.25px) 0 0 / 4px 4px;
-  opacity: 0.5;
-  -webkit-mask-image: linear-gradient(#000, rgb(0 0 0 / 0.15) calc(100% - var(--floor)));
-  mask-image: linear-gradient(#000, rgb(0 0 0 / 0.15) calc(100% - var(--floor)));
-}
+.stat__spark svg { position: absolute; inset: 0; overflow: visible; }
 
 /* Sheet (design system): edge-anchored native <dialog>, same focus trap, Esc and
    inert backdrop as the password dialog. Slides in fully opaque (only the backdrop

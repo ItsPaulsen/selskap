@@ -905,12 +905,6 @@ function monotoneCurve(pts) {
   });
 }
 const monotonePath = (pts) => monotoneCurve(pts).reduce((d, [, c1, c2, p1]) => `${d}C${c1},${c2},${p1}`, `M${pts[0][0]},${pts[0][1]}`);
-// Points along it, steps per segment, for a polygon that follows the curve
-const curvePoints = (pts, steps) => [pts[0], ...monotoneCurve(pts).flatMap(([p0, c1, c2, p1]) =>
-  Array.from({ length: steps }, (_, k) => {
-    const u = (k + 1) / steps, v = 1 - u;
-    return [0, 1].map((i) => v ** 3 * p0[i] + 3 * v * v * u * c1[i] + 3 * v * u * u * c2[i] + u ** 3 * p1[i]);
-  }))];
 
 // Along the tile's bottom: the same week as the change above it, from the day it's against
 // to today's live number, so the line starts at the old count and ends at the new one.
@@ -918,7 +912,7 @@ const curvePoints = (pts, steps) => [pts[0], ...monotoneCurve(pts).flatMap(([p0,
 // a dotted fill fading downwards. 0 sits "bottom" px above the tile's edge, so a line at 0
 // never runs along the border or into the corners, and the dots stop there too, so the
 // fill is the count itself (none at 0). Left out until there are 3 days to draw.
-const SPARK = { w: 240, h: 48, top: 4, bottom: 8, gap: 3 };
+const SPARK = { h: 48, top: 4, bottom: 8, gap: 3 };
 function sparkline(key, now) {
   const c = weekChange(key, now);
   if (!c) return '';
@@ -928,33 +922,47 @@ function sparkline(key, now) {
     .map((d) => [d, officerSeries[d][key]]);
   points.push([today, now]);
   if (points.length < 3) return '';
-  const { w, h, top, bottom } = SPARK;
+  const { h, top, bottom } = SPARK;
   const t0 = Date.parse(points[0][0]);
   const span = Date.parse(today) - t0;
   // The top is at least 5, so one player coming or going (1 to 0) is a dip, not a cliff
   const max = Math.max(5, ...points.map(([, v]) => v));
+  // x as a share of the width (the tile's, known once it's drawn), y in px down the 48px chart
   const xy = points.map(([d, v]) => [
-    ((Date.parse(d) - t0) / span) * w,
+    (Date.parse(d) - t0) / span,
     top + (1 - v / max) * (h - top - bottom),
   ]);
-  const line = monotonePath(xy);
-  // The fill is a dot grid (as on Coinbase's charts) in CSS, so the dots stay round however
-  // the chart stretches, cut to the area under the line by a clip-path polygon along the
-  // curve: x in % (the width stretches), y in px (the chart is 48px tall). A polygon is cut
-  // sharp at any screen scaling, where an SVG mask is drawn as a picture and stretched, and
-  // its soft edge let dots show on the line on Windows' scaled screens. It starts SPARK.gap
-  // under the line, so no dot touches it; at 0 there's no area and no dots
+  return `<span class="stat__spark" data-key="${key}" data-spark="${JSON.stringify(xy.map(([x, y]) => [+x.toFixed(4), +y.toFixed(2)]))}" aria-hidden="true"></span>`;
+}
+
+// The chart itself, drawn as Coinbase draws theirs: an SVG at the tile's real size, in pixels,
+// nothing stretched, the dots real circles in a 4px pattern (CSS dots in a stretched chart came
+// out uneven on Windows' scaled screens, a row of them on the line). The dots fill the area from
+// SPARK.gap under the line down to 0, fading downwards; none at 0. Redrawn when the tile resizes
+const sparkSizes = new ResizeObserver((entries) => entries.forEach((e) => drawSpark(e.target)));
+function drawSpark(el) {
+  const w = Math.round(el.clientWidth);
+  if (!w || el.dataset.width === String(w)) return;
+  el.dataset.width = w;
+  const { h, bottom, gap } = SPARK;
   const floor = h - bottom;
-  const edge = curvePoints(xy.map(([x, y]) => [x, Math.min(y + SPARK.gap, floor)]), 8);
+  const xy = JSON.parse(el.dataset.spark).map(([x, y]) => [x * w, y]);
+  const line = monotonePath(xy);
+  const edge = xy.map(([x, y]) => [x, Math.min(y + gap, floor)]);
+  const id = `spark-${el.dataset.key}`;
   const dots = edge.some(([, y]) => y < floor - 1)
-    ? `<span class="stat__dots" style="clip-path: polygon(${edge.map(([x, y]) => `${+(x / w * 100).toFixed(2)}% ${+y.toFixed(2)}px`).join(', ')}, 100% ${floor}px, 0% ${floor}px)"></span>`
+    ? `<defs>
+        <pattern id="${id}-dots" patternUnits="userSpaceOnUse" width="4" height="4"><circle cx="2" cy="2" r="1" fill="currentColor"/></pattern>
+        <linearGradient id="${id}-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${floor}">
+          <stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="1" stop-color="#fff" stop-opacity="0.075"/>
+        </linearGradient>
+        <mask id="${id}-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="url(#${id}-fade)"/></mask>
+      </defs>
+      <path d="${monotonePath(edge)}L${w},${floor}L0,${floor}Z" fill="url(#${id}-dots)" mask="url(#${id}-mask)"/>`
     : '';
-  return `<span class="stat__spark" style="--floor: ${bottom}px" aria-hidden="true">
-    ${dots}
-    <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-      <path d="${line}" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
-    </svg>
-  </span>`;
+  el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${dots}
+    <path d="${line}" fill="none" stroke="currentColor" stroke-width="1"/>
+  </svg>`;
 }
 
 // Summary tiles above the roster: who needs a word, for the raid team
@@ -981,6 +989,8 @@ function renderOfficerSummary() {
   // level. Both come back by themselves once a raid's worth is at max level
   const tiles = levelling(data.members, rulesConfig()) ? ['levelling', 'stale'] : ['behind', 'enchants', 'stale'];
   box.innerHTML = tiles.map(tile).join('');
+  sparkSizes.disconnect();
+  box.querySelectorAll('.stat__spark[data-spark]').forEach((el) => sparkSizes.observe(el));
   try { localStorage.setItem(TILES_FLAG, String(tiles.length)); } catch { /* storage blocked */ }
 }
 
