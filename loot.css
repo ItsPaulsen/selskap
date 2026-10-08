@@ -127,10 +127,13 @@ body.loot-page { max-width: 1280px; }
    last columns instead of padding here, so the pinned names cover the left edge too (a
    pinned cell stops at the scroll padding, and the cells would show through beside it) */
 .loot-scroll { --grid-inset: 24px; --name-col: 140px; overflow-x: auto; margin: 0 -24px; scrollbar-width: thin;
-  /* While more is off to the right: the edge fades, as the chips' (dragScroll sets --fade-r);
-     not on the left, where the names are pinned */
+  /* While more is off to the right: the edge fades, as the chips' (dragScroll sets --fade-r).
+     Scrolled sideways, the cells fade in the same way out from under the pinned names
+     (--fade-l from where the names end); the names themselves never fade */
+  --fade-l: 0px;
   --fade-r: 0px;
-  mask-image: linear-gradient(to right, #000 calc(100% - var(--fade-r)), transparent 100%); }
+  --names-end: calc(var(--grid-inset) + var(--name-col));
+  mask-image: linear-gradient(to right, #000 var(--names-end), transparent var(--names-end), #000 calc(var(--names-end) + var(--fade-l)), #000 calc(100% - var(--fade-r)), transparent 100%); }
 .loot-scroll.is-scrollable { cursor: grab; }
 .loot-scroll.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 /* Fixed layout: the names and numbers have their widths, and the 17 slots share the rest
@@ -151,8 +154,9 @@ body.loot-page { max-width: 1280px; }
 .g-name { position: sticky; left: 0; z-index: 1; width: 1%; padding: 0 12px 0 var(--grid-inset); background: var(--surface); text-align: left; transition: box-shadow 150ms var(--ease); }
 .loot-grid tr > :last-child { padding-right: var(--grid-inset); }
 .loot-grid thead .g-name { padding-left: var(--grid-inset); }
-/* Scrolled sideways: a line where the cells go under the names */
-.loot-scroll.is-scrolled .g-name { box-shadow: 1px 0 0 var(--line); }
+/* Scrolled sideways: a line where the cells go under the names (inside the name cell, as the
+   mask's fade starts right after it) */
+.loot-scroll.is-scrolled .g-name { box-shadow: inset -1px 0 0 var(--line); }
 .g-who { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .g-who__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; }
 .g-slot { overflow: hidden; text-overflow: ellipsis; text-align: center; }
