@@ -262,7 +262,9 @@ button { -webkit-user-select: none; user-select: none; }
 .news__pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .news__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* The name and the number (60, 100, the average) carry the line */
-.news .name, .news-item .name, .news-num { font-weight: 500; }
+.news .name, .news-item .name { font-weight: 500; }
+/* The number is what's news: a step heavier than the name (Geist is variable, so 600 is there) */
+.news-num { font-weight: 600; }
 /* 4px from the text, half the pill's gap */
 .news__chevron { flex: none; width: 16px; height: 16px; margin-left: -4px; color: var(--muted); }
 
@@ -1367,8 +1369,6 @@ button { -webkit-user-select: none; user-select: none; }
 .news-item__badge-icon { width: 14px; height: 14px; }
 .news-item__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .news-item__line { font-size: 14px; line-height: 18px; }
-/* The number is what's news: a step heavier than the name (Geist is variable, so 600 is there) */
-.news-item .news-num { font-weight: 600; }
 .news-item__ago { color: var(--muted); font-size: 13px; line-height: 16px; }
 .news-item__dot { width: 8px; height: 8px; border-radius: 999px; background: var(--bar); }
 /* A row that opens to details: hover surface and a chevron, like the dropdowns */
