@@ -72,6 +72,9 @@
   --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 * { box-sizing: border-box; }
+/* Selected text, on the page and in fields: the brand yellow at 20%, the text kept as it is
+   (the browser's grey-white block was hard on the eyes) */
+::selection { background: color-mix(in srgb, var(--bar) 20%, transparent); color: inherit; }
 
 /* Between the roster and the Loot Council (and back): a short crossfade instead of a blank
    page load. Browsers without cross-document view transitions just load the page */
