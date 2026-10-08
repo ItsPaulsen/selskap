@@ -289,7 +289,7 @@ function renderSuggest() {
     return `<button class="suggest${i === 0 ? ' is-active' : ''}" type="button" role="option" tabindex="-1" data-suggest="${t.item}">
       <span class="icon q-${quality(it)}"${iconStyle(it.icon)}></span>
       <span class="suggest__name t-${quality(it)}">${esc(it.name)}</span>
-      <span class="suggest__count">${t.need} trenger</span>
+      <span class="suggest__count" title="${t.need} trenger">${t.need}<span class="sr-only"> trenger</span></span>
     </button>`;
   }).join('');
   if (!list.matches(':popover-open')) list.showPopover();
