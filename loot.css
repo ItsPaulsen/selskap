@@ -139,9 +139,10 @@ body.loot-page { max-width: 1280px; }
 /* Fixed layout: the names and numbers have their widths, and the 17 slots share the rest
    equally (sized by their headings, "Shoulder" got more room than "Neck"). At least 42px a
    slot (14 round a 28px cell); narrower than that the grid scrolls */
-.loot-grid { width: 100%; min-width: calc(2 * var(--grid-inset) + var(--name-col) + 17 * 42px + 64px); table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.loot-grid { width: 100%; min-width: calc(2 * var(--grid-inset) + var(--name-col) + 17 * 42px + 56px); table-layout: fixed; border-collapse: separate; border-spacing: 0; }
 .col-name { width: calc(var(--grid-inset) + var(--name-col)); }
-.col-bis { width: calc(64px + var(--grid-inset)); }
+/* BiS: 12 from the last slot, then room for its widest, 17/17 (40px; the heading is 37) */
+.col-bis { width: calc(56px + var(--grid-inset)); }
 .loot-grid th { font-weight: 500; }
 .loot-grid thead th { padding: 0 2px 8px; color: var(--muted); font-size: 11px; line-height: 14px; white-space: nowrap; }
 .loot-grid tbody tr + tr > * { border-top: 1px solid var(--line); }
