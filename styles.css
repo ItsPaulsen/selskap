@@ -1321,19 +1321,22 @@ button { -webkit-user-select: none; user-select: none; }
    time on the right in secondary ink at regular weight, so the names carry the rows */
 #officer-sheet .who .name, #officer-sheet .sheet-row__level { font-size: 14px; line-height: 18px; }
 #officer-sheet .sheet-row__value { color: var(--muted); font-weight: 400; }
-/* Rows parted by lines, as the Loot Council's sheets, instead of a hover surface: the lines run
-   as wide as the content (8 in), the names and the items under them start at 16 like the title.
-   A row that opens says so by its chevron, lit on hover */
-#officer-sheet .sheet-list > li { margin: 0 8px; }
-#officer-sheet .sheet-list > li + li { border-top: 1px solid var(--line); }
-#officer-sheet .sheet-row { padding-inline: 0; }
-#officer-sheet .sheet-row--button { border-radius: 0; }
-#officer-sheet .sheet-row__chevron { transition: color 150ms var(--ease); }
+/* The officer lists and Nytt: rows parted by lines, as the Loot Council's sheets, instead of a
+   hover surface. The lines run as wide as the content (8 in); the names and the items under
+   them start at 16 like the title. A row that opens says so by its chevron (Nytt's by its
+   arrow), lit on hover */
+:is(#officer-sheet, #news-sheet) .sheet-list > li { margin: 0 8px; }
+:is(#officer-sheet, #news-sheet) .sheet-list > li + li { border-top: 1px solid var(--line); }
+:is(#officer-sheet, #news-sheet) .sheet-row { padding-inline: 0; }
+:is(#officer-sheet, #news-sheet) .sheet-row--button { border-radius: 0; }
+:is(.sheet-row__chevron, .news-arrow) { transition: color 150ms var(--ease); }
 @media (hover: hover) and (pointer: fine) {
-  #officer-sheet .sheet-row--button:hover { background: none; }
-  #officer-sheet .sheet-row--button:hover .sheet-row__chevron { color: var(--bone); }
+  :is(#officer-sheet, #news-sheet) .sheet-row--button:hover { background: none; }
+  .sheet-row--button:hover :is(.sheet-row__chevron, .news-arrow) { color: var(--bone); }
 }
 #officer-sheet .sheet-detail__list { padding-inline: 0; }
+/* One list and nothing above it: 8 to the first row (its own 10 above the name make it 18) */
+#officer-sheet .sheet__scroll { padding-top: 8px; }
 /* A row that opens to details: hover surface and a chevron, like the dropdowns */
 .sheet-row--button {
   grid-template-columns: 1fr auto 16px;
