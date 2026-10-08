@@ -1325,7 +1325,7 @@ button { -webkit-user-select: none; user-select: none; }
 #officer-sheet .sheet-row__value { color: var(--muted); }
 /* A row that opens to details: hover surface and a chevron, like the dropdowns */
 .sheet-row--button {
-  grid-template-columns: 1fr auto 20px;
+  grid-template-columns: 1fr auto 16px;
   width: 100%;
   border: 0;
   border-radius: 16px;
@@ -1340,7 +1340,8 @@ button { -webkit-user-select: none; user-select: none; }
   .sheet-row--button:hover { background: var(--field); }
 }
 .sheet-row--button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-.sheet-row__chevron { width: 20px; height: 20px; color: var(--muted); }
+/* 16, with the rows' 14px text (the roster's and menus' are 20, by 15px text) */
+.sheet-row__chevron { width: 16px; height: 16px; color: var(--muted); }
 .sheet-row--button[aria-expanded="true"] .sheet-row__chevron { rotate: 180deg; }
 /* The details: one item per line, icon and name in its quality colour */
 .sheet-detail { padding: 0; }
