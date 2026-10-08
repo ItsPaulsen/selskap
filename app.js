@@ -1205,20 +1205,19 @@ function ago(ms) {
   return n(Math.floor(min / (7 * 1440)), 'uke', 'uker');
 }
 
-// What happened, after the name in its class colour; the number as heavy as the name. The pill
-// keeps a parse in its colour; the sheet's sentences are plain white (the name's class colour is
-// the row's one colour, as the roster's rows). Neither names the raid: the boss says enough
+// What happened, after the name in its class colour; the number a step heavier, a parse in its
+// colour and a level in the level badge's yellow. Pill and sheet alike; neither names the raid:
+// the boss says enough
 const NEWS_VERBS = { max: 'dinget', first: 'dinget', avg: 'har', boss: 'parset' };
 // The badge on the portrait: a boss parse, a raid average, a level
 const NEWS_BADGES = { boss: 'star', avg: 'trophy', max: 'arrowBigUp', first: 'arrowBigUp' };
-function newsLine(e, { sheet = false } = {}) {
+function newsLine(e) {
   const name = `<span class="name" style="color:${CLASSES[e.m.classId]?.color}">${esc(e.m.name)}</span>`;
   const verb = `${NEWS_VERBS[e.type]} `;
-  const parse = (v) => (sheet ? '' : ` ${parseClass(v)}`);
-  if (e.type === 'max') return `${name} ${verb}<span class="news-num">${maxLevel()}</span>${e.first ? ' først' : ''}`;
-  if (e.type === 'first') return `${name} ${verb}<span class="news-num">${e.level}</span> først`;
-  if (e.type === 'avg') return `${name} ${verb}<span class="news-num${parse(e.value)}">${e.value.toFixed(1)}</span> i snitt`;
-  return `${name} ${verb}<span class="news-num${parse(e.value)}">${e.value}</span> på ${esc(e.bossName)}`;
+  if (e.type === 'max') return `${name} ${verb}<span class="news-num news-num--level">${maxLevel()}</span>${e.first ? ' først' : ''}`;
+  if (e.type === 'first') return `${name} ${verb}<span class="news-num news-num--level">${e.level}</span> først`;
+  if (e.type === 'avg') return `${name} ${verb}<span class="news-num ${parseClass(e.value)}">${e.value.toFixed(1)}</span> i snitt`;
+  return `${name} ${verb}<span class="news-num ${parseClass(e.value)}">${e.value}</span> på ${esc(e.bossName)}`;
 }
 
 function drawNews() {
@@ -1251,7 +1250,7 @@ function openNews() {
     return `<li><button class="news-item" type="button" data-slug="${esc(e.slug)}">
       <span class="news-item__face" style="background-image:url('${face}')"><span class="news-item__badge news-item__badge--${e.type}">${tablerFilled(NEWS_BADGES[e.type], 'news-item__badge-icon')}</span></span>
       <span class="news-item__text">
-        <span class="news-item__line">${e.ms > seen ? '<span class="sr-only">Ny: </span>' : ''}${newsLine(e, { sheet: true })}</span>
+        <span class="news-item__line">${e.ms > seen ? '<span class="sr-only">Ny: </span>' : ''}${newsLine(e)}</span>
         <span class="news-item__ago" title="${esc(at)}">${ago(e.ms)}</span>
       </span>
       ${e.ms > seen ? '<span class="news-item__dot" aria-hidden="true"></span>' : ''}
