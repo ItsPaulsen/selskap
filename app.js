@@ -885,7 +885,8 @@ function trendLine(key, now) {
 
 // Monotone cubic through the points (d3's curveMonotoneX, which Recharts' "monotone" is):
 // smooth, but never above or below the points on either side, so no made-up peaks or dips
-function monotonePath(pts) {
+// The monotone curve through the points, as cubic Bézier segments [p0, c1, c2, p1]
+function monotoneCurve(pts) {
   const n = pts.length;
   const slope = (i) => (pts[i + 1][1] - pts[i][1]) / (pts[i + 1][0] - pts[i][0]);
   const t = pts.map((_, i) => {
@@ -898,13 +899,18 @@ function monotonePath(pts) {
   // The ends: the slope that makes the curve's bend there match its neighbour's
   t[0] = n > 2 ? (3 * slope(0) - t[1]) / 2 : slope(0);
   t[n - 1] = n > 2 ? (3 * slope(n - 2) - t[n - 2]) / 2 : slope(n - 2);
-  let d = `M${pts[0][0]},${pts[0][1]}`;
-  for (let i = 0; i < n - 1; i++) {
-    const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], dx = (x1 - x0) / 3;
-    d += `C${x0 + dx},${y0 + t[i] * dx},${x1 - dx},${y1 - t[i + 1] * dx},${x1},${y1}`;
-  }
-  return d;
+  return pts.slice(0, -1).map(([x0, y0], i) => {
+    const [x1, y1] = pts[i + 1], dx = (x1 - x0) / 3;
+    return [[x0, y0], [x0 + dx, y0 + t[i] * dx], [x1 - dx, y1 - t[i + 1] * dx], [x1, y1]];
+  });
 }
+const monotonePath = (pts) => monotoneCurve(pts).reduce((d, [, c1, c2, p1]) => `${d}C${c1},${c2},${p1}`, `M${pts[0][0]},${pts[0][1]}`);
+// Points along it, steps per segment, for a polygon that follows the curve
+const curvePoints = (pts, steps) => [pts[0], ...monotoneCurve(pts).flatMap(([p0, c1, c2, p1]) =>
+  Array.from({ length: steps }, (_, k) => {
+    const u = (k + 1) / steps, v = 1 - u;
+    return [0, 1].map((i) => v ** 3 * p0[i] + 3 * v * v * u * c1[i] + 3 * v * u * u * c2[i] + u ** 3 * p1[i]);
+  }))];
 
 // Along the tile's bottom: the same week as the change above it, from the day it's against
 // to today's live number, so the line starts at the old count and ends at the new one.
@@ -932,15 +938,19 @@ function sparkline(key, now) {
     top + (1 - v / max) * (h - top - bottom),
   ]);
   const line = monotonePath(xy);
-  // The fill is a dot grid (as on Coinbase's charts) in CSS, so the dots stay round
-  // however the chart stretches; the area under the line masks it to shape. It starts
-  // SPARK.gap below the line (the chart is 48px tall, so the units are pixels down it): flush
-  // with it, the mask's soft edge let a row of dots show on the line itself, most on
-  // Windows' scaled screens, and a count of 0 drew a dotted line along the bottom
-  const below = monotonePath(xy.map(([x, y]) => [x, Math.min(y + SPARK.gap, h - bottom)]));
-  const area = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${below}L${w},${h - bottom}L0,${h - bottom}Z"/></svg>`;
-  return `<span class="stat__spark" style="--area: url('data:image/svg+xml,${encodeURIComponent(area)}'); --floor: ${bottom}px" aria-hidden="true">
-    <span class="stat__dots"></span>
+  // The fill is a dot grid (as on Coinbase's charts) in CSS, so the dots stay round however
+  // the chart stretches, cut to the area under the line by a clip-path polygon along the
+  // curve: x in % (the width stretches), y in px (the chart is 48px tall). A polygon is cut
+  // sharp at any screen scaling, where an SVG mask is drawn as a picture and stretched, and
+  // its soft edge let dots show on the line on Windows' scaled screens. It starts SPARK.gap
+  // under the line, so no dot touches it; at 0 there's no area and no dots
+  const floor = h - bottom;
+  const edge = curvePoints(xy.map(([x, y]) => [x, Math.min(y + SPARK.gap, floor)]), 8);
+  const dots = edge.some(([, y]) => y < floor - 1)
+    ? `<span class="stat__dots" style="clip-path: polygon(${edge.map(([x, y]) => `${+(x / w * 100).toFixed(2)}% ${+y.toFixed(2)}px`).join(', ')}, 100% ${floor}px, 0% ${floor}px)"></span>`
+    : '';
+  return `<span class="stat__spark" style="--floor: ${bottom}px" aria-hidden="true">
+    ${dots}
     <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
       <path d="${line}" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
     </svg>
