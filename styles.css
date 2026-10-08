@@ -36,6 +36,9 @@
   --band-fade: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.85) 20%, rgb(0 0 0 / 0.62) 38%, rgb(0 0 0 / 0.4) 54%, rgb(0 0 0 / 0.22) 68%, rgb(0 0 0 / 0.1) 80%, rgb(0 0 0 / 0.03) 91%, transparent 100%);
   --bone: #ebedf0;
   --muted: #999da5;
+  /* Tertiary ink, a step below --muted (as the design system's --ink-tertiary is below its
+     secondary): marks that only need to be there, such as Nytt's timeline rings */
+  --faint: color-mix(in oklab, var(--bone) 40%, var(--surface));
   /* Bad and good, as a pair */
   --warn: #ec5b57;  /* a red, not a salmon; still 5.2:1 on --surface for small text */
   --good: #4acc68;  /* a green, not a mint: as much colour as --warn */
@@ -1365,7 +1368,7 @@ button { -webkit-user-select: none; user-select: none; }
    it starts at the first dot and ends at the last. The 12px dot is centred on the first line of
    text (its 18px), over the 1px line, in a 12px column (the line is half a pixel left of the
    dot's centre: a 1px line can't sit on an even size's middle, and under the ring it can't be
-   seen). A ring: 2px of grey round an 8px hole in the row's colour (border-box, which * doesn't
+   seen). A ring: 2px of tertiary grey round an 8px hole in the row's colour (border-box, which * doesn't
    give pseudo-elements) */
 .news-item__rail { position: relative; align-self: stretch; }
 /* A step lighter than the dividers (--field-hover's white): it's the one line the list hangs on */
@@ -1373,7 +1376,7 @@ button { -webkit-user-select: none; user-select: none; }
 .news-list > li:first-child .news-item__rail::before { top: 9px; }
 .news-list > li:last-child .news-item__rail::before { bottom: calc(100% - 9px); }
 .news-list > li:only-child .news-item__rail::before { display: none; }
-.news-item__rail::after { content: ''; position: absolute; top: 3px; left: 0; box-sizing: border-box; width: 12px; height: 12px; border: 2px solid var(--muted); border-radius: 999px; background: var(--ring); box-shadow: 0 0 0 2px var(--ring); transition: background 150ms var(--ease), box-shadow 150ms var(--ease); }
+.news-item__rail::after { content: ''; position: absolute; top: 3px; left: 0; box-sizing: border-box; width: 12px; height: 12px; border: 2px solid var(--faint); border-radius: 999px; background: var(--ring); box-shadow: 0 0 0 2px var(--ring); transition: background 150ms var(--ease), box-shadow 150ms var(--ease); }
 .news-item__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .news-item__line { font-size: 14px; line-height: 18px; }
 .news-item__ago { color: var(--muted); font-size: 13px; line-height: 16px; }
