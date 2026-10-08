@@ -1361,9 +1361,7 @@ button { -webkit-user-select: none; user-select: none; }
 /* One colour for every kind, the brand yellow, so a list of them stays calm; the filled icon
    says which: a star for a boss parse, a trophy for an average, an arrow for a level */
 .news-item__badge { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; background: var(--bar); color: var(--stone); box-shadow: 0 0 0 2px var(--ring); transition: box-shadow 150ms var(--ease); }
-.news-item__badge-icon { width: 12px; height: 12px; }
-/* The trophy is narrow at the top and thin at the foot, so it reads smaller: 2px more */
-.news-item__badge--avg .news-item__badge-icon { width: 14px; height: 14px; }
+.news-item__badge-icon { width: 14px; height: 14px; }
 .news-item__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .news-item__line { font-size: 14px; line-height: 18px; }
 .news-item__ago { color: var(--muted); font-size: 13px; line-height: 16px; }
