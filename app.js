@@ -964,7 +964,7 @@ function drawSpark(el) {
       <path d="${monotonePath(edge)}L${w},${floor}L0,${floor}Z" fill="url(#${id}-dots)" mask="url(#${id}-mask)"/>`
     : '';
   el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${dots}
-    <path d="${line}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="stat__line" d="${line}" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>`;
 }
 
