@@ -9,7 +9,7 @@
 import { $, esc, ICON_URL, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll } from './ui.mjs';
 import { itemTooltip, tooltipBody, itemTips } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
-import { lootTable, wantedBy, targetItems, isLoot, isCraft, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, isCraft, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
 import { raidToken } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits } from './search.mjs';
@@ -261,20 +261,17 @@ function setSearch(value) {
   renderGrid();
 }
 
-// The items the list offers for the search (every word in the name): what someone has as a
-// target first, the most needed first, then raid loot nobody wants (a drop can be anything)
+// The items the list offers for the search (every word in the name): only what someone still
+// needs, the most needed first. Nobody needing it (no one's target, or everyone has it): not
+// offered, there's no one to give it to
 const SUGGESTIONS = 8;
 const SUGGEST_FROM = 2;
 function suggestions(query) {
   const words = searchTerms(query);
   const named = (id) => item(id) && words.every((w) => item(id).name.toLowerCase().includes(w));
-  const wanted = targetItems(table).filter((t) => named(t.item))
-    .sort((a, b) => b.need - a.need || item(a.item).name.localeCompare(item(b.item).name));
-  if (!words.length || wanted.length >= SUGGESTIONS) return wanted.slice(0, SUGGESTIONS);
-  const taken = new Set(wanted.map((t) => t.item));
-  const others = Object.keys(loot.items).map(Number).filter((id) => !taken.has(id) && isLoot(item(id), raidToken(loot.source.repo, id)) && named(id))
-    .sort((a, b) => item(a).name.localeCompare(item(b).name)).map((id) => ({ item: id, need: 0, want: 0 }));
-  return [...wanted, ...others].slice(0, SUGGESTIONS);
+  return targetItems(table).filter((t) => t.need && named(t.item))
+    .sort((a, b) => b.need - a.need || item(a.item).name.localeCompare(item(b.item).name))
+    .slice(0, SUGGESTIONS);
 }
 
 function renderSuggest() {
@@ -287,13 +284,12 @@ function renderSuggest() {
     if (list.matches(':popover-open')) list.hidePopover();
     return;
   }
-  const count = (t) => (t.need ? `${t.need} trenger` : t.want ? 'alle har' : 'ingen mål');
   list.innerHTML = hits.map((t, i) => {
     const it = item(t.item);
     return `<button class="suggest${i === 0 ? ' is-active' : ''}" type="button" role="option" tabindex="-1" data-suggest="${t.item}">
       <span class="icon q-${quality(it)}"${iconStyle(it.icon)}></span>
       <span class="suggest__name t-${quality(it)}">${esc(it.name)}</span>
-      <span class="suggest__count">${count(t)}</span>
+      <span class="suggest__count">${t.need} trenger</span>
     </button>`;
   }).join('');
   if (!list.matches(':popover-open')) list.showPopover();
