@@ -1238,14 +1238,14 @@ function drawNews() {
 function openNews() {
   const items = feed();
   if (!items.length) return;
-  // A timeline: a line down the left with a dot per event in the colour of its kind, the
+  // A timeline: a line down the left with a dot per event in its number's colour, the
   // sentence, and how long ago under it; a dot on the right on what's new since the sheet was
   // last opened. The exact time is on hover
   const seen = seenUntil();
   const row = (e) => {
     const at = new Date(e.ms).toLocaleString('nb-NO', { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     return `<li><button class="news-item" type="button" data-slug="${esc(e.slug)}">
-      <span class="news-item__rail news-item__rail--${e.type}" aria-hidden="true"></span>
+      <span class="news-item__rail ${e.type === 'boss' || e.type === 'avg' ? parseClass(e.value) : 'news-item__rail--level'}" aria-hidden="true"></span>
       <span class="news-item__text">
         <span class="news-item__line">${e.ms > seen ? '<span class="sr-only">Ny: </span>' : ''}${newsLine(e)}</span>
         <span class="news-item__ago" title="${esc(at)}">${ago(e.ms)}</span>

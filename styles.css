@@ -1332,8 +1332,8 @@ button { -webkit-user-select: none; user-select: none; }
 /* One list and nothing above it: 8 to the first row (its own 10 above the name make it 18) */
 #officer-sheet .sheet__scroll { padding-top: 8px; }
 
-/* Nytt, as a timeline: a line down the left, a dot on it per event in the colour of its kind
-   (pink a boss parse, blue an average, green a level), the sentence, how long ago under it, and
+/* Nytt, as a timeline: a line down the left, a dot on it per event in its number's colour (a
+   parse's, or the level yellow), the sentence, how long ago under it, and
    a dot on the right on what's new. Each row lights up under the mouse as the Endre mål picks
    do (no gap between them: none is selected). 8 in, so the line starts at 16 like the title;
    one list, 8 above it */
@@ -1365,14 +1365,14 @@ button { -webkit-user-select: none; user-select: none; }
    it starts at the first dot and ends at the last. The 9px dot sits on the first line of text
    (centred on its 18px), over the 1px line, both centred in the 11px column */
 .news-item__rail { position: relative; align-self: stretch; }
-.news-item__rail::before { content: ''; position: absolute; top: -12px; bottom: -12px; left: 5px; width: 1px; background: var(--line); }
+/* A step lighter than the dividers (--field-hover's white): it's the one line the list hangs on */
+.news-item__rail::before { content: ''; position: absolute; top: -12px; bottom: -12px; left: 5px; width: 1px; background: var(--field-hover); }
 .news-list > li:first-child .news-item__rail::before { top: 8px; }
 .news-list > li:last-child .news-item__rail::before { bottom: calc(100% - 8px); }
 .news-list > li:only-child .news-item__rail::before { display: none; }
 .news-item__rail::after { content: ''; position: absolute; top: 4px; left: 1px; width: 9px; height: 9px; border-radius: 999px; background: var(--bar); box-shadow: 0 0 0 2px var(--ring); transition: box-shadow 150ms var(--ease); }
-.news-item__rail--boss::after { background: #f472b6; }
-.news-item__rail--avg::after { background: #60a5fa; }
-:is(.news-item__rail--max, .news-item__rail--first)::after { background: var(--good); }
+.news-item__rail.parse::after { background: var(--parse); }
+.news-item__rail--level::after { background: var(--level); }
 .news-item__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .news-item__line { font-size: 14px; line-height: 18px; }
 .news-item__ago { color: var(--muted); font-size: 13px; line-height: 16px; }
