@@ -113,7 +113,7 @@ body.loot-page { max-width: 1280px; }
 .lockout__items .icon { width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 999px; background: var(--q-empty) center / 108% no-repeat; }
 
 /* Legend: a dot per colour */
-.loot-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; line-height: 16px; }
+.loot-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; line-height: 16px; }
 .loot-legend li { display: flex; align-items: center; gap: 6px; }
 /* Grey (no competition, the default) is in the side panel only; the legend lists the colours */
 .dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 999px; background: var(--field-hover); }
@@ -225,7 +225,7 @@ button.cell--none { cursor: pointer; }
 .cell:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 
 /* A target's sheet: what it is, then everyone who wants it */
-.facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; margin: 0; padding: 4px 8px 12px; font-size: 14px; line-height: 20px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; padding: 4px 8px 12px; font-size: 14px; line-height: 20px; }
 .fact { display: contents; }
 .fact dt { color: var(--muted); }
 .fact dd { display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; }
