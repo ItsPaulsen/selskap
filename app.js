@@ -1210,7 +1210,7 @@ function ago(ms) {
 // the row's one colour, as the roster's rows). Neither names the raid: the boss says enough
 const NEWS_VERBS = { max: 'dinget', first: 'dinget', avg: 'har', boss: 'parset' };
 // The badge on the portrait: a boss parse, a raid average, a level
-const NEWS_BADGES = { boss: 'star', avg: 'trophy', max: 'arrowBigUpLine', first: 'arrowBigUpLine' };
+const NEWS_BADGES = { boss: 'star', avg: 'trophy', max: 'arrowBigUp', first: 'arrowBigUp' };
 function newsLine(e, { sheet = false } = {}) {
   const name = `<span class="name" style="color:${CLASSES[e.m.classId]?.color}">${esc(e.m.name)}</span>`;
   const verb = `${NEWS_VERBS[e.type]} `;
