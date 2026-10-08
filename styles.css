@@ -1332,8 +1332,8 @@ button { -webkit-user-select: none; user-select: none; }
 /* One list and nothing above it: 8 to the first row (its own 10 above the name make it 18) */
 #officer-sheet .sheet__scroll { padding-top: 8px; }
 
-/* Nytt, as a timeline: a line down the left, a dot on it per event in its number's colour (a
-   parse's, or the level yellow), the sentence, how long ago under it, and
+/* Nytt, as a timeline: a line down the left, a grey dot on it per event (the number carries the
+   colour; the yellow dot on the right is what's new), the sentence, how long ago under it, and
    a dot on the right on what's new. Each row lights up under the mouse as the Endre mål picks
    do (no gap between them: none is selected). 8 in, so the line starts at 16 like the title;
    one list, 8 above it */
@@ -1370,9 +1370,7 @@ button { -webkit-user-select: none; user-select: none; }
 .news-list > li:first-child .news-item__rail::before { top: 8px; }
 .news-list > li:last-child .news-item__rail::before { bottom: calc(100% - 8px); }
 .news-list > li:only-child .news-item__rail::before { display: none; }
-.news-item__rail::after { content: ''; position: absolute; top: 4px; left: 1px; width: 9px; height: 9px; border-radius: 999px; background: var(--bar); box-shadow: 0 0 0 2px var(--ring); transition: box-shadow 150ms var(--ease); }
-.news-item__rail.parse::after { background: var(--parse); }
-.news-item__rail--level::after { background: var(--level); }
+.news-item__rail::after { content: ''; position: absolute; top: 4px; left: 1px; width: 9px; height: 9px; border-radius: 999px; background: var(--muted); box-shadow: 0 0 0 2px var(--ring); transition: box-shadow 150ms var(--ease); }
 .news-item__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .news-item__line { font-size: 14px; line-height: 18px; }
 .news-item__ago { color: var(--muted); font-size: 13px; line-height: 16px; }
