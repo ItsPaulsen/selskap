@@ -423,7 +423,11 @@ button.cell--none { cursor: pointer; }
 .suggest.is-active { background: var(--field-hover); }
 .suggest .icon { width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
 .suggest__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }
-.suggest__who { color: var(--muted); font-weight: 400; }
+/* The name and, for items of one name, who needs it: the names are never cut (loot.js shortens
+   them to one and "+N" first), the item's name is */
+.suggest__title { display: flex; gap: 4px; min-width: 0; }
+.suggest__title .suggest__name { flex: 0 1 auto; min-width: 0; }
+.suggest__who { flex: none; white-space: nowrap; color: var(--muted); font-size: 14px; line-height: 18px; font-weight: 400; }
 .suggest__count { color: var(--muted); font-size: 13px; line-height: 16px; font-variant-numeric: tabular-nums; }
 
 /* The sheet is wider here: who should get an item is a five-column table */

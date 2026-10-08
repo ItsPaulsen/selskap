@@ -317,15 +317,14 @@ function renderSuggest() {
   // Two items of one name (versions with other stats, as AQ's Signet Ring, or of other phases):
   // each says who needs it, which tells them apart (their item levels are often the same)
   const twice = new Set(hits.map((t) => item(t.item).name).filter((n, i, all) => all.indexOf(n) !== i));
-  const who = (id) => {
-    const names = wantedBy(table, loot, id).filter(({ cell }) => !cell.has).map(({ row }) => row.member.name);
-    return names.length > 2 ? `${names.slice(0, 2).join(', ')} +${names.length - 2}` : names.join(', ');
-  };
+  // Two names and "+N", or (fitWho, when that doesn't fit) one name and "+N"
+  const needers = (id) => wantedBy(table, loot, id).filter(({ cell }) => !cell.has).map(({ row }) => row.member.name);
+  const who = (names, shown) => (names.length > shown ? `${names.slice(0, shown).join(', ')} +${names.length - shown}` : names.join(', '));
   list.innerHTML = hits.map((t, i) => {
     const it = item(t.item);
     return `<button class="suggest${i === 0 ? ' is-active' : ''}" type="button" role="option" tabindex="-1" data-suggest="${t.item}">
       <span class="icon q-${quality(it)}"${iconStyle(it.icon)}></span>
-      <span class="suggest__name t-${quality(it)}">${esc(it.name)}${twice.has(it.name) ? `<span class="suggest__who"> · ${esc(who(t.item))}</span>` : ''}</span>
+      <span class="suggest__title"><span class="suggest__name t-${quality(it)}">${esc(it.name)}</span>${twice.has(it.name) ? `<span class="suggest__who" data-short="${esc(who(needers(t.item), 1))}">· ${esc(who(needers(t.item), 2))}</span>` : ''}</span>
       <span class="suggest__count" title="${t.need} trenger">${t.need}<span class="sr-only"> trenger</span></span>
     </button>`;
   }).join('');
@@ -334,6 +333,11 @@ function renderSuggest() {
   list.style.left = `${Math.round(r.left)}px`;
   list.style.top = `${Math.round(r.bottom + 4)}px`;
   list.style.width = `${Math.round(r.width)}px`;
+  // At its width now: when the two names would cut the item's name off, one and "+N"
+  list.querySelectorAll('.suggest__who').forEach((el) => {
+    const name = el.previousElementSibling;
+    if (name.scrollWidth > name.clientWidth + 1) el.textContent = `· ${el.dataset.short}`;
+  });
 }
 
 // An item picked from the list: its name in the field (so it's what lights up) and its sheet
