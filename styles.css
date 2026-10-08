@@ -917,6 +917,7 @@ button { -webkit-user-select: none; user-select: none; }
   z-index: 10;
 }
 .officer-btn {
+  position: relative;
   display: grid;
   place-items: center;
   width: 32px;
@@ -931,12 +932,18 @@ button { -webkit-user-select: none; user-select: none; }
   transition: color 150ms var(--ease), background 150ms var(--ease);
 }
 .officer-btn:active { color: var(--bone); background: var(--field); }
+/* 40 to touch around the 32 you see (4 past every edge, still clear of the page's corner);
+   the Loot Council's back button has the same */
+.officer-btn::after, .back::after { content: ''; position: absolute; inset: -4px; border-radius: 999px; }
 @media (hover: hover) and (pointer: fine) {
   .officer-btn:hover { color: var(--bone); background: var(--field); }
 }
 .officer-btn__icon { width: 16px; height: 16px; }
 .officer-btn__icon--logout, .is-unlocked .officer-btn__icon--lock { display: none; }
 .is-unlocked .officer-btn__icon--logout { display: block; }
+/* The door (the heavy part) is on the left and only the thin arrow reaches right, so it looks
+   off-centre: 1px right evens it out */
+.officer-btn__icon--logout { translate: 1px 0; }
 /* 16px padding for the field and buttons; the heading sits 8px further in (24 from the
    edges) with 24 down to the field */
 .officer-dialog {
@@ -1176,10 +1183,13 @@ button { -webkit-user-select: none; user-select: none; }
 }
 .sheet__title { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; }
 .sheet__count { margin-left: 8px; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
-/* Info and close, side by side at the header's end */
-.sheet__actions { display: flex; margin: -10px -8px -10px 0; }
+/* Info and close, side by side at the header's end: 40px to touch, a 32px round surface
+   (as the page's other icon buttons) whose edge lines up with the content at 16 */
+.sheet__actions { display: flex; margin: -10px -4px -10px 0; }
 .sheet__close[hidden] { display: none; }
 .sheet__close {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1188,22 +1198,34 @@ button { -webkit-user-select: none; user-select: none; }
   height: 40px;
   padding: 0;
   border: 0;
-  border-radius: 999px;
-  background: transparent;
+  background: none;
   /* Secondary ink: two icons beside the title, which carries the header */
   color: var(--muted);
   cursor: pointer;
+  transition: color 150ms var(--ease);
+}
+.sheet__close::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px;
+  border-radius: 999px;
   transition: background 150ms var(--ease);
 }
 /* Hover as the back and lock buttons: the field surface, the icon in primary ink */
 @media (hover: hover) and (pointer: fine) {
-  .sheet__close:hover { background: var(--field); color: var(--bone); }
+  .sheet__close:hover { color: var(--bone); }
+  .sheet__close:hover::before { background: var(--field); }
 }
 /* The info button stays lit while its popover is open, in primary ink, like the
    dropdown trigger's icon */
-.sheet__close[aria-expanded="true"] { background: var(--field); color: var(--bone); }
-.sheet__close:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-.sheet__close-icon { width: 20px; height: 20px; }
+.sheet__close[aria-expanded="true"] { color: var(--bone); }
+.sheet__close[aria-expanded="true"]::before { background: var(--field); }
+.sheet__close:focus-visible { outline: none; }
+.sheet__close:focus-visible::before { outline: 2px solid var(--focus); outline-offset: -2px; }
+/* 18, as the info buttons by the titles: the x and the circle fill less of the box than the
+   back and lock icons' shapes do */
+.sheet__close-icon { width: 18px; height: 18px; }
 /* The body is the scroll-area root and the viewport inside it scrolls, so the bar
    has a parent that doesn't scroll under it; min-height: 0 lets both shrink */
 .sheet__body { position: relative; display: flex; flex: 1; min-height: 0; }
