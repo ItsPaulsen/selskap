@@ -1317,12 +1317,10 @@ button { -webkit-user-select: none; user-select: none; }
 .sheet-row__level { min-width: 2ch; margin-right: 8px; color: var(--level); font: 500 15px/20px var(--sans); font-variant-numeric: tabular-nums; text-align: right; }
 /* The name is a block of its own (the roster's line goes under it): side by side here */
 .who:has(> .sheet-row__level) { display: flex; align-items: baseline; }
-/* The name carries the row; a plain time beside it is regular weight (Inaktive) */
-.sheet-row--quiet .sheet-row__value { font-weight: 400; }
-/* The officer lists: names at 14 (the sheet's text size, not the roster's 15) and the number on
-   the right in secondary ink, so the names carry the rows */
+/* The officer lists: names at 14 (the sheet's text size, not the roster's 15) and the number or
+   time on the right in secondary ink at regular weight, so the names carry the rows */
 #officer-sheet .who .name, #officer-sheet .sheet-row__level { font-size: 14px; line-height: 18px; }
-#officer-sheet .sheet-row__value { color: var(--muted); }
+#officer-sheet .sheet-row__value { color: var(--muted); font-weight: 400; }
 /* A row that opens to details: hover surface and a chevron, like the dropdowns */
 .sheet-row--button {
   grid-template-columns: 1fr auto 16px;

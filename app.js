@@ -1033,7 +1033,6 @@ const OFFICER_LISTS = {
     desc: () => `Ikke logget inn på ${STALE_DAYS} dager eller mer.`,
     // Longest gone first
     sort: (a, b) => newestLogin(b, a),
-    quiet: true,
     value: loginValue,
   },
 };
@@ -1065,7 +1064,7 @@ function openOfficerSheet(key) {
       <span class="sheet-row__value">${list.value(m, ctx)}</span>`;
     return list.items
       ? `<li><button class="sheet-row sheet-row--button" type="button" aria-expanded="false" data-slug="${esc(m.slug)}">${inner}${tabler('chevron', 'sheet-row__chevron')}</button></li>`
-      : `<li class="sheet-row${list.quiet ? ' sheet-row--quiet' : ''}">${inner}</li>`;
+      : `<li class="sheet-row">${inner}</li>`;
   };
   sheetList = list;
   sheetCtx = ctx;
