@@ -4,7 +4,8 @@
 // compares. The edits are kept in Upstash on Vercel (api/_loot-store.mjs).
 //
 // Vercel needs OFFICER_PASSWORD in its environment variables too (the same as the GitHub
-// secret), and an Upstash database connected to the project.
+// secret), and an Upstash database connected to the project with the prefix KV, in Frankfurt
+// like the functions (vercel.json "regions"), so each edit isn't a trip across the Atlantic.
 
 import { webcrypto, timingSafeEqual } from 'node:crypto';
 import { lootStore } from './_loot-store.mjs';
