@@ -332,15 +332,21 @@ function renderSuggest() {
     </button>`;
   }).join('');
   if (!list.matches(':popover-open')) list.showPopover();
-  const r = input.getBoundingClientRect();
-  list.style.left = `${Math.round(r.left)}px`;
-  list.style.top = `${Math.round(r.bottom + 4)}px`;
-  list.style.width = `${Math.round(r.width)}px`;
+  placeSuggest();
   // At its width now: when the two names would cut the item's name off, one and "+N"
   list.querySelectorAll('.suggest__who').forEach((el) => {
     const name = el.previousElementSibling;
     if (name.scrollWidth > name.clientWidth + 1) el.firstChild.textContent = el.dataset.short;
   });
+}
+
+// The list under the field, as wide as it (again as the page scrolls)
+function placeSuggest() {
+  const r = $('#grid-search').getBoundingClientRect();
+  const list = $('#grid-suggest');
+  list.style.left = `${Math.round(r.left)}px`;
+  list.style.top = `${Math.round(r.bottom + 4)}px`;
+  list.style.width = `${Math.round(r.width)}px`;
 }
 
 // An item picked from the list: its name in the field (so it's what lights up) and its sheet
@@ -368,6 +374,14 @@ function gridSearchInit() {
   });
   input.addEventListener('focus', renderSuggest);
   input.addEventListener('blur', () => setTimeout(renderSuggest));
+  // Phones: the field goes to the top, so the list has the screen under it rather than one row
+  // above the keyboard (placeSuggest keeps the list under the field as it scrolls)
+  input.addEventListener('focus', () => {
+    if (!phoneLayout.matches) return;
+    const top = input.getBoundingClientRect().top + scrollY - 16;
+    scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  addEventListener('scroll', () => $('#grid-suggest').matches(':popover-open') && placeSuggest(), { passive: true });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();

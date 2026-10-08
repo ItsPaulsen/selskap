@@ -166,8 +166,10 @@ body.loot-page { max-width: 1280px; }
 }
 .status-bar__chip[aria-pressed="true"] { background: var(--field-hover); color: var(--bone); }
 .status-bar__chip:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-/* Phones: tighter, so all four fit at 375 */
+/* Phones: tighter, so all four fit at 375; away while the search is in use (it sat over the
+   list, just above the keyboard) */
 @media (max-width: 639px) {
+  .loot:has(#grid-search:focus) .status-bar { display: none; }
   .status-bar { gap: 0; }
   .status-bar__chip { gap: 6px; padding: 0 8px 0 7px; font-size: 12px; }
   .status-bar__chip .dot { width: 8px; height: 8px; }
