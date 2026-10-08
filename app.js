@@ -6,7 +6,7 @@ import { CLASSES, specIcon } from './classes.mjs';
 import { linkedMember } from './links.mjs';
 import { searchTerms as terms, itemSearch, rowMatches, itemHits as itemHitsIn } from './search.mjs';
 import {
-  $, esc, ICON_URL, reduceMotion, SPINNER, MOTION, phoneLayout, tabler, menu, dragScroll, sheetInit, showSheet, infoPopover,
+  $, esc, ICON_URL, reduceMotion, SPINNER, MOTION, phoneLayout, tabler, tablerFilled, menu, dragScroll, sheetInit, showSheet, infoPopover,
 } from './ui.mjs';
 import { touchOnly, itemTooltip, tooltipBody, itemTips, openSheetFor } from './item-tips.mjs';
 import { decryptFile, TILES_FLAG, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
@@ -1207,20 +1207,18 @@ function ago(ms) {
 
 // What happened, after the name in its class colour; the number as heavy as the name. The pill
 // keeps a parse in its colour; the sheet's sentences are plain white (the name's class colour is
-// the row's one colour, as the roster's rows) and say the raid of an average or a boss parse
-// (two run side by side; the pill has no room for it)
+// the row's one colour, as the roster's rows). Neither names the raid: the boss says enough
 const NEWS_VERBS = { max: 'dinget', first: 'dinget', avg: 'har', boss: 'parset' };
 // The badge on the portrait: a boss parse, a raid average, a level
-const NEWS_BADGES = { boss: 'trophy', avg: 'chartLine', max: 'arrowBigUp', first: 'arrowBigUp' };
+const NEWS_BADGES = { boss: 'star', avg: 'trophy', max: 'arrowBigUpLine', first: 'arrowBigUpLine' };
 function newsLine(e, { sheet = false } = {}) {
   const name = `<span class="name" style="color:${CLASSES[e.m.classId]?.color}">${esc(e.m.name)}</span>`;
   const verb = `${NEWS_VERBS[e.type]} `;
-  const inRaid = sheet ? ` i ${esc(e.raidName)}` : '';
   const parse = (v) => (sheet ? '' : ` ${parseClass(v)}`);
   if (e.type === 'max') return `${name} ${verb}<span class="news-num">${maxLevel()}</span>${e.first ? ' først' : ''}`;
   if (e.type === 'first') return `${name} ${verb}<span class="news-num">${e.level}</span> først`;
-  if (e.type === 'avg') return `${name} ${verb}<span class="news-num${parse(e.value)}">${e.value.toFixed(1)}</span> i snitt${inRaid}`;
-  return `${name} ${verb}<span class="news-num${parse(e.value)}">${e.value}</span> på ${esc(e.bossName)}${inRaid}`;
+  if (e.type === 'avg') return `${name} ${verb}<span class="news-num${parse(e.value)}">${e.value.toFixed(1)}</span> i snitt`;
+  return `${name} ${verb}<span class="news-num${parse(e.value)}">${e.value}</span> på ${esc(e.bossName)}`;
 }
 
 function drawNews() {
@@ -1251,7 +1249,7 @@ function openNews() {
     const face = e.m.avatar || ICON_URL(specIcon(e.m));
     const at = new Date(e.ms).toLocaleString('nb-NO', { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     return `<li><button class="news-item" type="button" data-slug="${esc(e.slug)}">
-      <span class="news-item__face" style="background-image:url('${face}')"><span class="news-item__badge news-item__badge--${e.type}">${tabler(NEWS_BADGES[e.type], 'news-item__badge-icon')}</span></span>
+      <span class="news-item__face" style="background-image:url('${face}')"><span class="news-item__badge news-item__badge--${e.type}">${tablerFilled(NEWS_BADGES[e.type], 'news-item__badge-icon')}</span></span>
       <span class="news-item__text">
         <span class="news-item__line">${e.ms > seen ? '<span class="sr-only">Ny: </span>' : ''}${newsLine(e, { sheet: true })}</span>
         <span class="news-item__ago" title="${esc(at)}">${ago(e.ms)}</span>
