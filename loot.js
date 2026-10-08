@@ -266,9 +266,9 @@ const inStatus = (c) => (state.status === 'override' ? Boolean(c.override) : c.s
 // With a colour picked, only the raiders who have one of it
 const shownRows = () => table.rows.filter((r) => searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)
   && (!state.status || r.cells.some(inStatus))).sort(gridOrder);
-// Class order, or (the BiS heading clicked) fewest BiS first: who's furthest from done. Raiders
-// with no BiS lists (WoWSims has none for SoD's healers) last either way
-const gridOrder = (a, b) => !a.bis.of - !b.bis.of || (state.byBis && a.bis.have - b.bis.have) || byClass(a, b);
+// Class order, or (the BiS heading clicked) most BiS first. Raiders with no BiS lists (WoWSims
+// has none for SoD's healers) last either way
+const gridOrder = (a, b) => !a.bis.of - !b.bis.of || (state.byBis && b.bis.have - a.bis.have) || byClass(a, b);
 
 // The chips: all, then each armour type the search leaves someone in (a type with none drops
 // out, unless it's the one selected)
@@ -475,7 +475,7 @@ function renderGrid() {
     <thead><tr>
       <th class="g-name" scope="col">Raider</th>
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
-      <th class="g-num" scope="col" aria-sort="${state.byBis ? 'ascending' : 'none'}"><span class="g-num__head"><button class="g-sort${state.byBis ? ' is-on' : ''}" type="button" data-sort-bis aria-pressed="${state.byBis}" title="${state.byBis ? 'Tilbake til klasse' : 'Færrest BiS først'}">${state.byBis ? tabler('sortAscending', 'g-sort__icon') : ''}BiS</button><button class="info-btn info-btn--small" type="button" aria-label="Om BiS-tallet" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
+      <th class="g-num" scope="col" aria-sort="${state.byBis ? 'descending' : 'none'}"><span class="g-num__head"><button class="g-sort${state.byBis ? ' is-on' : ''}" type="button" data-sort-bis aria-pressed="${state.byBis}" title="${state.byBis ? 'Tilbake til klasse' : 'Flest BiS først'}">${state.byBis ? tabler('sortDescending', 'g-sort__icon') : ''}BiS</button><button class="info-btn info-btn--small" type="button" aria-label="Om BiS-tallet" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
     </tr></thead>
     ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">${search.words.length ? 'Ingen har et item som heter det som BiS.' : STATUS_EMPTY[state.status]}</td></tr></tbody>`}
     <tbody>${rows.map((r) => gridRow(r, hitsOf(r))).join('')}</tbody>`;
@@ -926,7 +926,7 @@ async function init() {
   // A shorter fade than the chips': over rows of icons 32 looked deep
   gridFade = dragScroll(scroller, { size: 16 });
   $('#loot-grid').addEventListener('click', (e) => {
-    // The BiS heading: fewest BiS first, or back to class order
+    // The BiS heading: most BiS first, or back to class order
     if (e.target.closest('[data-sort-bis]')) {
       state.byBis = !state.byBis;
       renderGrid();

@@ -78,7 +78,7 @@ body.loot-page { max-width: 1280px; }
 .info-btn--small { width: 24px; height: 24px; margin: -6px -6px -6px 0; }
 .info-btn--small .info-btn__icon { width: 14px; height: 14px; }
 .g-num__head { display: inline-flex; align-items: center; gap: 2px; }
-/* The BiS heading sorts (fewest first): the heading's own type, lit with an arrow while on */
+/* The BiS heading sorts (most first): the heading's own type, lit with an arrow while on */
 .g-sort { display: inline-flex; align-items: center; gap: 2px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: color 150ms var(--ease); }
 @media (hover: hover) and (pointer: fine) {
   .g-sort:hover { color: var(--bone); }
