@@ -1306,12 +1306,13 @@ button { -webkit-user-select: none; user-select: none; }
    time on the right in secondary ink at regular weight, so the names carry the rows */
 #officer-sheet .who .name, #officer-sheet .sheet-row__level { font-size: 14px; line-height: 18px; }
 #officer-sheet .sheet-row__value { color: var(--muted); font-weight: 400; }
-/* The officer lists: rows parted by lines, as the Loot Council's sheets, instead of a hover
-   surface. The lines run as wide as the content (8 in); the names and the items under them
-   start at 16 like the title. A row that opens says so by its chevron, lit on hover */
-#officer-sheet .sheet-list > li { margin: 0 8px; }
-#officer-sheet .sheet-list > li + li { border-top: 1px solid var(--line); }
-#officer-sheet .sheet-row { padding-inline: 0; }
+/* The officer lists and the parse sheet's bosses: rows parted by lines, as the Loot Council's
+   sheets, instead of a hover surface. The lines run as wide as the content (8 in); the names
+   and the items under them start at 16 like the title. A row that opens says so by its
+   chevron, lit on hover */
+:is(#officer-sheet, #parse-sheet) .sheet-list > li { margin: 0 8px; }
+:is(#officer-sheet, #parse-sheet) .sheet-list > li + li { border-top: 1px solid var(--line); }
+:is(#officer-sheet, #parse-sheet) .sheet-row { padding-inline: 0; }
 #officer-sheet .sheet-row--button { border-radius: 0; }
 .sheet-row__chevron { transition: color 150ms var(--ease); }
 @media (hover: hover) and (pointer: fine) {

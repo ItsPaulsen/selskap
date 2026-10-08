@@ -185,9 +185,11 @@ function renderParses(m) {
   const parses = hasParses(m) ? m.parses : null;
   const bars = data.raid.bosses.map((b, i) => {
     const v = parses?.best[i];
-    // Unkilled: a low stub and a dash, so the gap shows
+    // The bars go from 50 to 100, where the raid team's parses are, so 95 and 99 look apart
+    // (from 0 they were all nearly full); under 50 a stub, the number says the rest. Unkilled:
+    // an empty track and a dash, so the gap shows
     return `<li class="parses__boss${v == null ? ' is-none' : ''}" data-boss="${esc(b.name)}">
-      <span class="parses__track"><span class="parses__fill" style="height: ${v == null ? 0 : Math.max(v, 2)}%"></span></span>
+      <span class="parses__track"><span class="parses__fill" style="height: ${v == null ? 0 : Math.max((v - 50) * 2, 4)}%"></span></span>
       <span class="parses__num">${v ?? '–'}</span>
     </li>`;
   }).join('');
