@@ -290,9 +290,10 @@ button.cell--none { cursor: pointer; }
 .edit-search input { height: 36px; padding: 0 14px; border-radius: 999px; }
 .edit-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .edit-search input:focus-visible { outline: none; background: var(--field-hover); }
-/* Out to the scroll area's 8, as the rows; 2px between items, so a hovered one and the
-   selected one don't run together */
-.pick-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0 0 8px; list-style: none; }
+/* 8 in from the scroll area's edges, so the picks' surfaces line up with the search field above
+   (not out to the sheet's rows); 2px between items, so a hovered one and the selected one
+   don't run together */
+.pick-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0 8px 8px; list-style: none; }
 .pick {
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr) 18px;
