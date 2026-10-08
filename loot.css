@@ -390,12 +390,20 @@ button.cell--none { cursor: pointer; }
    under the header, as the facts would be) */
 .cell-sub--top { margin-top: 0; padding-top: 4px; border-top: 0; }
 /* What they got: the item, and Fjern for an award or mark */
-.got-table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, max-content); padding: 0 8px 4px; }
+.got-table { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 0 8px 4px; }
 .got-row { display: contents; }
 .got-row > * { display: flex; align-items: center; justify-content: flex-end; min-height: 48px; padding-left: 16px; border-top: 1px solid var(--line); }
 .got-row:first-child > * { border-top: 0; }
 .got-row > :first-child { justify-content: flex-start; padding-left: 0; }
 .got-row__item { gap: 10px; min-width: 0; }
+/* Fjern in a row: a trash icon on the round 32px icon button (a column of red pills shouted),
+   turning red on hover; the text Fjern stays where it replaces Marker som tildelt. 16, as the
+   lock: a squarish shape */
+.remove-btn__icon { width: 16px; height: 16px; }
+@media (hover: hover) and (pointer: fine) {
+  .remove-btn:hover { color: var(--warn); }
+}
+.remove-btn[aria-expanded="true"] { color: var(--warn); }
 .got-row__item .icon { flex: none; width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
 .got-row__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }
 

@@ -574,7 +574,7 @@ function renderRaiderSheet(row, title, body) {
   const list = row.lockout.map((id) => {
     const it = item(id);
     const button = row.marked?.[id] && canEdit(row)
-      ? `<button class="pill-button award-btn is-undo" type="button" data-remove="${row.key}:${id}" popovertarget="confirm-remove" aria-label="Fjern ${esc(it?.name || '')}">Fjern</button>`
+      ? `<button class="info-btn remove-btn" type="button" data-remove="${row.key}:${id}" popovertarget="confirm-remove" aria-label="Fjern ${esc(it?.name || '')}" title="Fjern">${tabler('trash', 'remove-btn__icon')}</button>`
       : '';
     return `
       <div class="got-row" role="row">
@@ -844,6 +844,8 @@ async function init() {
   });
   const confirm = $('#confirm-remove');
   confirm.addEventListener('toggle', (e) => {
+    // A row's trash button stays lit while its question is open, as the info buttons
+    removeFrom?.setAttribute('aria-expanded', String(e.newState === 'open'));
     if (e.newState !== 'open') return;
     placeConfirm(confirm);
     // From the keyboard, onto Avbryt (Enter then cancels); a click leaves focus on Fjern
