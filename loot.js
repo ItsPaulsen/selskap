@@ -349,6 +349,9 @@ function placeSuggest() {
   list.style.width = `${Math.round(r.width)}px`;
 }
 
+// Set while a closed item sheet puts the focus back in the search, so the list stays shut
+let quietFocus = false;
+
 // An item picked from the list: its name in the field (so it's what lights up) and its sheet
 function pick(id) {
   const input = $('#grid-search');
@@ -369,10 +372,16 @@ function gridSearchInit() {
     all[(i + dir + all.length) % all.length]?.classList.add('is-active');
   };
   input.addEventListener('input', () => {
+    quietFocus = false;
     setSearch(input.value);
     renderSuggest();
   });
-  input.addEventListener('focus', renderSuggest);
+  // Focus opens the list, except when a closed sheet hands focus back (quietFocus): then only
+  // typing does
+  input.addEventListener('focus', () => {
+    if (!quietFocus) renderSuggest();
+  });
+  input.addEventListener('blur', () => { quietFocus = false; });
   input.addEventListener('blur', () => setTimeout(renderSuggest));
   // Phones: the field goes to the top, so the list has the screen under it rather than one row
   // above the keyboard (placeSuggest keeps the list under the field as it scrolls)
@@ -944,8 +953,18 @@ async function init() {
     removing = null;
   });
   $('#cell-sheet').addEventListener('close', () => {
+    // An item's sheet from the search: back in the field with its text selected, so the next
+    // drop is typed straight over it (and left alone, the search stays). Not on phones, where
+    // focusing pops the keyboard up
+    const fromSearch = sheetAt?.item != null && !phoneLayout.matches;
     sheetAt = null;
     editing = null;
+    if (fromSearch) setTimeout(() => {
+      const input = $('#grid-search');
+      quietFocus = true;
+      input.focus();
+      input.select();
+    });
   });
   // The line after the pinned names, while the grid is scrolled sideways; the right edge's fade
   // and mouse dragging as the chips have (re-measured whenever the grid is drawn)
