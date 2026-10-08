@@ -1102,8 +1102,8 @@ button { -webkit-user-select: none; user-select: none; }
   color: var(--bar);
 }
 .stat__spark svg { position: absolute; inset: 0; overflow: visible; }
-/* At 2px the full yellow shouted: 70% of it on the tile (solid, so the dots don't show through) */
-.stat__line { stroke: color-mix(in srgb, currentColor 70%, var(--surface)); }
+/* At 2px the full yellow shouted: 80% of it on the tile (solid, so the dots don't show through) */
+.stat__line { stroke: color-mix(in srgb, currentColor 80%, var(--surface)); }
 
 /* Sheet (design system): edge-anchored native <dialog>, same focus trap, Esc and
    inert backdrop as the password dialog. Slides in fully opaque (only the backdrop
