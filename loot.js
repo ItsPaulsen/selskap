@@ -562,7 +562,7 @@ function editorHtml(row, c) {
   editing = { key: row.key, slot: c.slot, query: '' };
   return `
     <section class="target-edit" aria-labelledby="edit-title">
-      <h3 class="cell-sub" id="edit-title">Endre BiS for ${esc(row.member.name)}</h3>
+      <h3 class="cell-sub" id="edit-title">Endre BiS</h3>
       <div class="edit-search">
         <input type="search" data-edit-search placeholder="Søk etter ${esc(SLOT_NAMES[c.slot].toLowerCase())}" aria-label="Søk etter item" autocomplete="off" spellcheck="false">
       </div>
