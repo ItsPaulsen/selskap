@@ -1,0 +1,48 @@
+name: Loot Council keep-alive
+
+# Upstash archives a free database after 14 days without a command, and between raids nobody
+# may open the Loot Council that long. This calls the site's /api/keepalive once a day, which
+# writes a heartbeat to the database (Vercel's own cron calls it too). A plain read isn't
+# relied on: on Supabase (budget) a daily read didn't count and the project got paused anyway.
+# If the call fails it opens a GitHub issue (so an email), so it can't break silently.
+# Needs the repo secret CRON_SECRET, the same as in Vercel's environment variables.
+
+on:
+  schedule:
+    - cron: '43 5 * * *' # every day, 05:43 UTC (GitHub's schedule is best effort; daily leaves margin)
+  workflow_dispatch: {} # run it by hand from the Actions tab
+
+permissions:
+  issues: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write the heartbeat
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          body=$(curl --fail-with-body --silent --show-error --retry 3 --retry-delay 30 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "https://selskap.kristianpaulsen.com/api/keepalive")
+          echo "$body"
+          echo "$body" | grep -q '"ok":true'
+
+      - name: Open an issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # One open issue at a time; later failures add a comment instead
+          existing=$(gh issue list --state open --label keep-alive --json number --jq '.[0].number')
+          run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "Failed again: $run_url"
+          else
+            gh label create keep-alive --color B60205 --force
+            gh issue create --label keep-alive \
+              --title "Loot Council keep-alive is failing" \
+              --body "The daily heartbeat failed: $run_url. Check CRON_SECRET (here and in Vercel) and the Upstash database in Vercel before it gets archived (14 days without a command). Close this issue once it's fixed."
+          fi

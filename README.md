@@ -148,9 +148,11 @@ Frankfurt, as the functions in `vercel.json`). The project's environment variabl
 (any long random string).
 
 Upstash archives a free database after 14 days without a command, and between raids nobody
-may open the Loot Council that long. So Vercel calls `api/keepalive.mjs` once a day (`crons`
-in `vercel.json`), which sends the database one cheap command. Vercel sends `CRON_SECRET`
-along, so nobody else can call it. To check it: Vercel → the project → Settings → Cron Jobs.
+may open the Loot Council that long. So `api/keepalive.mjs` writes a heartbeat to it once a
+day, called both by Vercel's cron (`crons` in `vercel.json`; Settings → Cron Jobs) and by the
+GitHub Action "Loot Council keep-alive" (`.github/workflows/keepalive.yml`), which opens an
+issue if it fails. Both send `CRON_SECRET`, so it's needed as a GitHub secret too (the same
+value); nobody else can call it.
 
 ## Hourly fetch
 

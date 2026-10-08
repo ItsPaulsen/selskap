@@ -33,8 +33,9 @@ function upstash(url, token) {
     },
     set: (field, value) => command('HSET', HASH, field, value),
     del: (field) => command('HDEL', HASH, field),
-    // One cheap command, so Upstash sees the database in use (api/keepalive.mjs)
-    touch: () => command('HLEN', HASH),
+    // A heartbeat, so Upstash sees the database in use (api/keepalive.mjs): a write, its own key
+    // beside the edits, as a read may not count (on Supabase, a daily read didn't)
+    touch: (at) => command('SET', `${HASH}:alive`, at),
   };
 }
 
@@ -51,6 +52,6 @@ function fileStore(file) {
     all: read,
     set: (field, value) => change((all) => { all[field] = value; }),
     del: (field) => change((all) => { delete all[field]; }),
-    touch: () => read().then((all) => Object.keys(all).length),
+    touch: async () => {},
   };
 }

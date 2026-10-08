@@ -229,7 +229,9 @@ test('the keep-alive: only the cron with its secret gets the database touched', 
   assert.equal((await keepalive(req('Bearer s3cret'), { LOOT_STORE_FILE: env.LOOT_STORE_FILE })).status, 503);
   assert.equal((await keepalive(req(), env)).status, 401);
   assert.equal((await keepalive(req('Bearer wrong'), env)).status, 401);
-  assert.deepEqual(await (await keepalive(req('Bearer s3cret'), env)).json(), { ok: true, edits: 0 });
+  const res = await keepalive(req('Bearer s3cret'), env);
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).ok, true);
   await fs.rm(dir, { recursive: true, force: true });
 });
 
