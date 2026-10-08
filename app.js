@@ -912,7 +912,7 @@ function monotonePath(pts) {
 // a dotted fill fading downwards. 0 sits "bottom" px above the tile's edge, so a line at 0
 // never runs along the border or into the corners, and the dots stop there too, so the
 // fill is the count itself (none at 0). Left out until there are 3 days to draw.
-const SPARK = { w: 240, h: 48, top: 4, bottom: 8 };
+const SPARK = { w: 240, h: 48, top: 4, bottom: 8, gap: 3 };
 function sparkline(key, now) {
   const c = weekChange(key, now);
   if (!c) return '';
@@ -927,13 +927,18 @@ function sparkline(key, now) {
   const span = Date.parse(today) - t0;
   // The top is at least 5, so one player coming or going (1 to 0) is a dip, not a cliff
   const max = Math.max(5, ...points.map(([, v]) => v));
-  const line = monotonePath(points.map(([d, v]) => [
+  const xy = points.map(([d, v]) => [
     ((Date.parse(d) - t0) / span) * w,
     top + (1 - v / max) * (h - top - bottom),
-  ]));
+  ]);
+  const line = monotonePath(xy);
   // The fill is a dot grid (as on Coinbase's charts) in CSS, so the dots stay round
-  // however the chart stretches; the area under the line masks it to shape
-  const area = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${line}L${w},${h - bottom}L0,${h - bottom}Z"/></svg>`;
+  // however the chart stretches; the area under the line masks it to shape. It starts
+  // SPARK.gap below the line (the chart is 48px tall, so the units are pixels down it): flush
+  // with it, the mask's soft edge let a row of dots show on the line itself, most on
+  // Windows' scaled screens, and a count of 0 drew a dotted line along the bottom
+  const below = monotonePath(xy.map(([x, y]) => [x, Math.min(y + SPARK.gap, h - bottom)]));
+  const area = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${below}L${w},${h - bottom}L0,${h - bottom}Z"/></svg>`;
   return `<span class="stat__spark" style="--area: url('data:image/svg+xml,${encodeURIComponent(area)}'); --floor: ${bottom}px" aria-hidden="true">
     <span class="stat__dots"></span>
     <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
