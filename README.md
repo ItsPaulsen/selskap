@@ -17,6 +17,7 @@ Roster and gear overview for a WoW guild, using the Battle.net API.
 - `ui.mjs`, `item-tips.mjs`, `officer-login.mjs`: what both pages share (design system pieces, item tooltips, the officer login)
 - `links.mjs`: who a character's link points to (full slug, or a first name while it's unique), shared by the page and the link preview
 - `api/loot.mjs`, `api/_loot-store.mjs`, `api/keepalive.mjs`: the Loot Council's edits in Upstash, and its daily keep-alive
+- `scripts/loot-backup.mjs`, `scripts/loot-restore.mjs`: the edits' encrypted copy in the repo, and putting it back
 - `.github/workflows/fetch.yml`: runs the script every hour and commits new data
 - `.github/workflows/check.yml`: runs the check from the Actions tab ("Check guild")
 - `test/`: tests for the officer stats, what's new and the link preview (`node --test`)
@@ -153,6 +154,13 @@ day, called both by Vercel's cron (`crons` in `vercel.json`; Settings → Cron J
 GitHub Action "Loot Council keep-alive" (`.github/workflows/keepalive.yml`), which opens an
 issue if it fails. Both send `CRON_SECRET`, so it's needed as a GitHub secret too (the same
 value); nobody else can call it.
+
+The edits exist only in that database, so the hourly fetch also keeps a copy in the repo
+(`scripts/loot-backup.mjs`): `data/loot-edits.enc.json`, encrypted with the officer password,
+rewritten only when the edits change, and never replaced by an empty database's nothing. It
+reads with the GitHub secrets `KV_REST_API_URL` and `KV_REST_API_READ_ONLY_TOKEN` (the database's
+page in Vercel: Storage → selskap-loot → .env.local, Show secret). To put it back (a new
+database, or one emptied by mistake), run `scripts/loot-restore.mjs` as its first lines say.
 
 ## Hourly fetch
 

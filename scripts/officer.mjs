@@ -52,7 +52,7 @@ export async function decrypt(password, box) {
 // Read and decrypt a file with the first password that opens it: { value, current }, where
 // current means it was OFFICER_PASSWORD (not the previous one). Null if there's no file yet.
 // Throws when none of them opens it, so the history is never replaced without anyone knowing.
-async function readBox(file, passwords) {
+export async function readBox(file, passwords) {
   let box;
   try {
     box = JSON.parse(await fs.readFile(file, 'utf8'));
@@ -72,7 +72,7 @@ async function readBox(file, passwords) {
 
 // Only rewrite when the content changed: a fresh salt/IV would otherwise make the
 // file differ every run and trigger a commit and redeploy each hour
-async function writeBox(file, password, value, previous) {
+export async function writeBox(file, password, value, previous) {
   if (previous && JSON.stringify(previous) === JSON.stringify(value)) return false;
   await fs.writeFile(file, JSON.stringify(await encrypt(password, value)));
   return true;

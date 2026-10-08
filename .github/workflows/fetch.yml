@@ -35,6 +35,9 @@ jobs:
           # Warcraft Logs API client, for parses (see scripts/parses.mjs)
           WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
           WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
+          # The Loot Council's edits, read-only, for their backup (scripts/loot-backup.mjs)
+          KV_REST_API_URL: ${{ secrets.KV_REST_API_URL }}
+          KV_REST_API_READ_ONLY_TOKEN: ${{ secrets.KV_REST_API_READ_ONLY_TOKEN }}
           # Only while changing the officer password (see scripts/officer.mjs)
           OFFICER_PASSWORD_PREVIOUS: ${{ secrets.OFFICER_PASSWORD_PREVIOUS }}
           # Where it leaves this run's new events for the Discord post

@@ -7,6 +7,9 @@ import { updateSeen } from '../scripts/officer.mjs';
 import { lootTable, wantedBy, targetItems, lastReset, upgrade, isCraft, isLoot, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
+import { backupLootEdits } from '../scripts/loot-backup.mjs';
+import { decrypt } from '../scripts/officer.mjs';
+import { pathToFileURL } from 'node:url';
 import { authToken } from '../officer-auth.mjs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -233,6 +236,34 @@ test('the keep-alive: only the cron with its secret gets the database touched', 
   assert.equal(res.status, 200);
   assert.equal((await res.json()).ok, true);
   await fs.rm(dir, { recursive: true, force: true });
+});
+
+test('the loot backup: encrypted, only rewritten on a change, never emptied', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'loot-backup-'));
+  const dataDir = pathToFileURL(`${dir}/`);
+  const env = { OFFICER_PASSWORD: 'hunter2', KV_REST_API_URL: 'x', KV_REST_API_READ_ONLY_TOKEN: 'y' };
+  const file = path.join(dir, 'loot-edits.enc.json');
+  const one = { 'obtained:7:100': '{"at":"2026-10-07T20:00:00.000Z","award":true}' };
+  const run = (edits, e = env) => backupLootEdits(dataDir, { env: e, readEdits: async () => edits });
+  const log = console.log;
+  console.log = () => {};
+  try {
+    assert.equal(await run(one), true);
+    const box = JSON.parse(await fs.readFile(file, 'utf8'));
+    assert.equal(JSON.stringify(box).includes('obtained'), false);
+    assert.deepEqual(await decrypt('hunter2', box), { edits: one });
+    // Unchanged: left alone (no commit every hour)
+    assert.equal(await run(one), false);
+    // A wiped database doesn't empty the backup
+    assert.equal(await run({}), false);
+    assert.deepEqual(await decrypt('hunter2', JSON.parse(await fs.readFile(file, 'utf8'))), { edits: one });
+    // Upstash failing, or the secrets missing: nothing written, and no throw
+    assert.equal(await backupLootEdits(dataDir, { env, readEdits: async () => { throw new Error('down'); } }), false);
+    assert.equal(await run(one, { OFFICER_PASSWORD: 'hunter2' }), false);
+  } finally {
+    console.log = log;
+    await fs.rm(dir, { recursive: true, force: true });
+  }
 });
 
 test('which items fit a slot for a class', () => {

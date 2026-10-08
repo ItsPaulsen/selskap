@@ -5,6 +5,7 @@
 import fs from 'node:fs/promises';
 import { connect, staticNamespace } from './blizzard.mjs';
 import { updateOfficerData, dataSource } from './officer.mjs';
+import { backupLootEdits } from './loot-backup.mjs';
 import { fetchParses } from './parses.mjs';
 import { newEvents } from './events.mjs';
 import { updateLoot } from './wowsims.mjs';
@@ -241,6 +242,9 @@ members.sort((a, b) => a.name.localeCompare(b.name));
 // Encrypted officer stats (last login, gear over time); runs every time, since logins
 // change even when the public roster doesn't
 await updateOfficerData(members, logins, new URL('data/', root), cfg);
+
+// A copy of the Loot Council's edits, which live only in Upstash (scripts/loot-backup.mjs)
+await backupLootEdits(new URL('data/', root));
 
 // WoWSims' BiS lists and items for the loot council (scripts/wowsims.mjs). Only reads WoWSims
 // when it has a new commit or someone wears an item it hasn't looked up, and keeps the last
