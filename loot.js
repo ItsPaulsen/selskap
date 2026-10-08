@@ -661,13 +661,11 @@ function renderSheet() {
   title.innerHTML = itemTitle(c.item);
   const from = c.override ? 'Offiser' : `WoWSims · ${row.set.file.replace(/[_/.-]+/g, ' ')}`;
   // When it became theirs: first worn, or awarded or marked (none for what they had before)
-  const at = row.got[c.item] ?? (c.marked && Date.parse(c.marked.at));
   const facts = `
     <dl class="facts">
       ${fact('Raider', `<span${nameStyle(row.member)}>${esc(row.member.name)}</span>`)}
       ${fact('Slot', SLOT_NAMES[c.slot])}
       ${fact('Status', `<span class="status status--${c.status}">${STATUS[c.status]}</span>`)}
-      ${c.has && at ? fact('Tildelt', esc(new Date(at).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }))) : ''}
       ${fact('Fra', esc(sourceText(it) || ''))}
       ${fact('Grunnlag', esc(from))}
     </dl>`;
