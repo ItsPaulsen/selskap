@@ -6,7 +6,7 @@
 // draws them. Data: data/roster.json, data/loot.json (WoWSims, scripts/wowsims.mjs) and
 // data/seen.enc.json (when each character first wore each item, scripts/officer.mjs).
 
-import { $, esc, ICON_URL, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll } from './ui.mjs';
+import { $, esc, ICON_URL, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll, phoneLayout } from './ui.mjs';
 import { itemTooltip, tooltipBody, itemTips } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 import { lootTable, wantedBy, targetItems, isCraft, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
@@ -28,7 +28,7 @@ const itemSlot = (it) => (!it ? '' : it.type === 13 ? HAND_SLOT[it.hand] || 'Wea
 const STATUS = { obtained: 'Tildelt', competition: 'Konkurranse', open: 'Ingen konkurranse', craft: 'Craft/Quest', none: 'Ingen BiS' };
 const PHASE_KEY = 'loot-phase';
 
-const state = { phase: null, search: '', armor: '', status: '' };
+const state = { phase: null, search: '', armor: '', status: '', byBis: false, lockoutOpen: false };
 // The armour each class wears at max level: the grid's groups and filter (what raiders compete
 // over), heaviest first
 const ARMOR = { 1: 'Plate', 2: 'Plate', 3: 'Mail', 7: 'Mail', 4: 'Leather', 11: 'Leather', 5: 'Cloth', 8: 'Cloth', 9: 'Cloth' };
@@ -206,6 +206,19 @@ function renderLockout() {
         <span class="lockout__items" aria-hidden="true">${r.lockout.map((id) => `<span class="icon q-${quality(item(id))}"${iconStyle(item(id)?.icon)}></span>`).join('')}</span>
       </button>
     </li>`).join('');
+  clampLockout(rows.length);
+}
+
+// On phones the pills keep to two rows, with "Vis alle" for the rest: thirty raiders took a
+// whole screen before the grid. Measured after drawing, so it only shows when there's more
+function clampLockout(count) {
+  const list = $('#lockout-list');
+  const more = $('#lockout-more');
+  list.classList.toggle('is-clamped', phoneLayout.matches && !state.lockoutOpen);
+  const hidden = list.classList.contains('is-clamped') && list.scrollHeight > list.clientHeight + 1;
+  more.hidden = !phoneLayout.matches || (!hidden && !state.lockoutOpen);
+  more.textContent = state.lockoutOpen ? 'Vis færre' : `Vis alle (${count})`;
+  more.setAttribute('aria-expanded', String(state.lockoutOpen));
 }
 
 // The lockout's info: since when it counts
@@ -252,7 +265,10 @@ const STATUS_EMPTY = {
 const inStatus = (c) => (state.status === 'override' ? Boolean(c.override) : c.status === state.status);
 // With a colour picked, only the raiders who have one of it
 const shownRows = () => table.rows.filter((r) => searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)
-  && (!state.status || r.cells.some(inStatus))).sort(byClass);
+  && (!state.status || r.cells.some(inStatus))).sort(gridOrder);
+// Class order, or (the BiS heading clicked) fewest BiS first: who's furthest from done. Raiders
+// with no BiS lists (WoWSims has none for SoD's healers) last either way
+const gridOrder = (a, b) => !a.bis.of - !b.bis.of || (state.byBis && a.bis.have - b.bis.have) || byClass(a, b);
 
 // The chips: all, then each armour type the search leaves someone in (a type with none drops
 // out, unless it's the one selected)
@@ -459,7 +475,7 @@ function renderGrid() {
     <thead><tr>
       <th class="g-name" scope="col">Raider</th>
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
-      <th class="g-num" scope="col"><span class="g-num__head">BiS<button class="info-btn info-btn--small" type="button" aria-label="Om BiS-tallet" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
+      <th class="g-num" scope="col" aria-sort="${state.byBis ? 'ascending' : 'none'}"><span class="g-num__head"><button class="g-sort${state.byBis ? ' is-on' : ''}" type="button" data-sort-bis aria-pressed="${state.byBis}" title="${state.byBis ? 'Tilbake til klasse' : 'Færrest BiS først'}">${state.byBis ? tabler('sortAscending', 'g-sort__icon') : ''}BiS</button><button class="info-btn info-btn--small" type="button" aria-label="Om BiS-tallet" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
     </tr></thead>
     ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">${search.words.length ? 'Ingen har et item som heter det som BiS.' : STATUS_EMPTY[state.status]}</td></tr></tbody>`}
     <tbody>${rows.map((r) => gridRow(r, hitsOf(r))).join('')}</tbody>`;
@@ -910,6 +926,12 @@ async function init() {
   // A shorter fade than the chips': over rows of icons 32 looked deep
   gridFade = dragScroll(scroller, { size: 16 });
   $('#loot-grid').addEventListener('click', (e) => {
+    // The BiS heading: fewest BiS first, or back to class order
+    if (e.target.closest('[data-sort-bis]')) {
+      state.byBis = !state.byBis;
+      renderGrid();
+      return;
+    }
     const cell = e.target.closest('button.cell[data-slot]');
     if (cell) openCell(cell.closest('tr').dataset.char, Number(cell.dataset.slot));
   });
@@ -945,6 +967,11 @@ async function init() {
     describes: () => false,
   });
   statusBarInit();
+  $('#lockout-more').addEventListener('click', () => {
+    state.lockoutOpen = !state.lockoutOpen;
+    renderLockout();
+  });
+  phoneLayout.addEventListener('change', () => table && renderLockout());
   loginInit(await login);
   keepUp();
 }
