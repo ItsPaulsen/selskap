@@ -94,6 +94,9 @@ body.loot-page { max-width: 1280px; }
 
 /* Cards: the roster card's look, with padding all round (no list running to the edge) */
 .loot .card { margin: 0 0 16px; padding: 24px; }
+/* The grid's rows carry their own 6 under the icons: 10 more under the last one makes 16 to the
+   card's edge, as the header's 16 down to the grid (24 looked like a gap) */
+.loot .loot-grid-card { padding-bottom: 10px; }
 /* The title, and what sits beside it (wrapping under it on narrow screens, 8 below) */
 .loot-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
 .loot-card__title { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; }
@@ -300,6 +303,7 @@ button.cell--none { cursor: pointer; }
   .back span { display: none; }
   .back { padding: 0; width: 32px; justify-content: center; }
   .loot .card { padding: 16px; border-radius: 24px; }
+  .loot .loot-grid-card { padding-bottom: 10px; }
   .loot-controls { margin: 0 -16px 16px; padding: 0 16px 16px; }
   .loot-scroll { --grid-inset: 16px; --name-col: 104px; margin: 0 -16px; }
   .sk-phase { width: 40px; }
