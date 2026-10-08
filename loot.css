@@ -138,7 +138,8 @@ body.loot-page { max-width: 1280px; }
   scrollbar-width: none;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  /* The item tooltip's frosted material: near-black at 60%, what's behind blurred and lifted */
+  background: rgb(14 15 17 / 0.6);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%);
   box-shadow: var(--shadow-card);
