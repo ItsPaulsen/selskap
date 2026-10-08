@@ -207,7 +207,8 @@ body.loot-page { max-width: 1280px; }
 .g-who { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .g-who__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; }
 .g-slot { overflow: hidden; text-overflow: ellipsis; text-align: center; }
-.g-cell { padding: 2px; text-align: center; }
+/* 40 a row: the 28px cell with 6 above and below */
+.g-cell { padding: 6px 2px; text-align: center; }
 .g-num { padding: 0 0 0 12px; font-size: 14px; line-height: 18px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 thead .g-num { font-size: 11px; line-height: 14px; }
 /* BiS: what they have in the name's weight, out of how many in muted */
