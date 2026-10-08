@@ -98,8 +98,8 @@ tier the last run didn't track, so turning it on never floods the list with old 
 are the fetch's, so to the hour.
 
 The page shows the newest of the last 30 days in a pill under the title (with a card or two
-stacked behind it while more are unseen), which opens them all by day; an event opens its
-character. When one run finds several, a 100 leads, then a 99, an average, then a ding to max level, then a
+stacked behind it while more are unseen), which opens them all as a timeline, newest first, with
+how long ago and a dot on what's new since the sheet was last opened. When one run finds several, a 100 leads, then a 99, an average, then a ding to max level, then a
 milestone.
 
 Until parses rank the raid team, the podium lights go to the first three to reach max
