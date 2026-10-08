@@ -1193,31 +1193,34 @@ const seenUntil = () => {
   }
 };
 
-// Calendar days between then and now, in local time (for the sheet's "I går")
-const dayStart = (ms) => new Date(ms).setHours(0, 0, 0, 0);
-const daysAgo = (ms) => Math.round((dayStart(Date.now()) - dayStart(ms)) / 864e5);
-// A day's heading in the sheet: "I dag", "I går", "Mandag 9. nov."
-function dayTitle(ms) {
-  const d = daysAgo(ms);
-  if (d === 0) return 'I dag';
-  if (d === 1) return 'I går';
-  const s = new Date(ms).toLocaleDateString('nb-NO', { weekday: 'long', day: 'numeric', month: 'short' });
-  return s[0].toUpperCase() + s.slice(1);
+// How long ago, as a notification says it: "nå", "30 min", "1 time", "2 timer", "1 dag",
+// "6 dager", "1 uke", "4 uker"
+function ago(ms) {
+  const min = Math.floor((Date.now() - ms) / 6e4);
+  const n = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+  if (min < 1) return 'nå';
+  if (min < 60) return `${min} min`;
+  if (min < 1440) return n(Math.floor(min / 60), 'time', 'timer');
+  if (min < 7 * 1440) return n(Math.floor(min / 1440), 'dag', 'dager');
+  return n(Math.floor(min / (7 * 1440)), 'uke', 'uker');
 }
 
-// What happened, after the name in its class colour; the number as heavy as the name, a parse
-// in its colour. The pill says it in words; the sheet, a list of them, with an arrow in place
-// of the verb (still read out) and the raid of an average or a boss parse (two run side by side; the
-// pill has no room for it)
+// What happened, after the name in its class colour; the number as heavy as the name. The pill
+// keeps a parse in its colour; the sheet's sentences are plain white (the name's class colour is
+// the row's one colour, as the roster's rows) and say the raid of an average or a boss parse
+// (two run side by side; the pill has no room for it)
 const NEWS_VERBS = { max: 'dinget', first: 'dinget', avg: 'har', boss: 'parset' };
+// The badge on the portrait: a boss parse, a raid average, a level
+const NEWS_BADGES = { boss: 'trophy', avg: 'chartLine', max: 'arrowBigUp', first: 'arrowBigUp' };
 function newsLine(e, { sheet = false } = {}) {
   const name = `<span class="name" style="color:${CLASSES[e.m.classId]?.color}">${esc(e.m.name)}</span>`;
-  const verb = sheet ? `${tabler('arrowRight', 'news-arrow')}<span class="sr-only">${NEWS_VERBS[e.type]}</span>` : `${NEWS_VERBS[e.type]} `;
+  const verb = `${NEWS_VERBS[e.type]} `;
   const inRaid = sheet ? ` i ${esc(e.raidName)}` : '';
+  const parse = (v) => (sheet ? '' : ` ${parseClass(v)}`);
   if (e.type === 'max') return `${name} ${verb}<span class="news-num">${maxLevel()}</span>${e.first ? ' først' : ''}`;
   if (e.type === 'first') return `${name} ${verb}<span class="news-num">${e.level}</span> først`;
-  if (e.type === 'avg') return `${name} ${verb}<span class="news-num ${parseClass(e.value)}">${e.value.toFixed(1)}</span> i snitt${inRaid}`;
-  return `${name} ${verb}<span class="news-num ${parseClass(e.value)}">${e.value}</span> på ${esc(e.bossName)}${inRaid}`;
+  if (e.type === 'avg') return `${name} ${verb}<span class="news-num${parse(e.value)}">${e.value.toFixed(1)}</span> i snitt${inRaid}`;
+  return `${name} ${verb}<span class="news-num${parse(e.value)}">${e.value}</span> på ${esc(e.bossName)}${inRaid}`;
 }
 
 function drawNews() {
@@ -1240,17 +1243,23 @@ function drawNews() {
 function openNews() {
   const items = feed();
   if (!items.length) return;
-  const days = Map.groupBy(items, (e) => dayStart(e.ms));
-  const time = (ms) => new Date(ms).toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' });
-  // One line each, the time on the right
-  const row = (e) => `<li><button class="sheet-row sheet-row--button news-row" type="button" data-slug="${esc(e.slug)}">
-      <span class="news-row__line">${newsLine(e, { sheet: true })}</span>
-      <span class="news-row__time">${time(e.ms)}</span>
+  // As a notification list (Facebook's): their portrait with a badge for what kind of news it
+  // is, the sentence, and how long ago under it; a dot on what's new since the sheet was last
+  // opened. The exact time is on hover
+  const seen = seenUntil();
+  const row = (e) => {
+    const face = e.m.avatar || ICON_URL(specIcon(e.m));
+    const at = new Date(e.ms).toLocaleString('nb-NO', { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    return `<li><button class="news-item" type="button" data-slug="${esc(e.slug)}">
+      <span class="news-item__face" style="background-image:url('${face}')"><span class="news-item__badge news-item__badge--${e.type}">${tabler(NEWS_BADGES[e.type], 'news-item__badge-icon')}</span></span>
+      <span class="news-item__text">
+        <span class="news-item__line">${e.ms > seen ? '<span class="sr-only">Ny: </span>' : ''}${newsLine(e, { sheet: true })}</span>
+        <span class="news-item__ago" title="${esc(at)}">${ago(e.ms)}</span>
+      </span>
+      ${e.ms > seen ? '<span class="news-item__dot" aria-hidden="true"></span>' : ''}
     </button></li>`;
-  $('#news-sheet .news-feed').innerHTML = [...days.values()].map((list) => `<section class="news-day">
-      <h3 class="news-day__title">${dayTitle(list[0].ms)}</h3>
-      <ul class="sheet-list">${list.map(row).join('')}</ul>
-    </section>`).join('');
+  };
+  $('#news-sheet .news-feed').innerHTML = `<ul class="news-list">${items.map(row).join('')}</ul>`;
   // Seen: the stack goes until something newer comes
   try { localStorage.setItem(NEWS_SEEN, String(items[0].ms)); } catch { /* storage blocked */ }
   drawNews();
@@ -1262,7 +1271,7 @@ function newsInit() {
   const sheet = $('#news-sheet');
   // An event opens its character, as their link does, once the sheet has let go of the page
   sheetInit(sheet, (e) => {
-    const row = e.target.closest('.news-row');
+    const row = e.target.closest('.news-item');
     if (!row) return;
     sheet.addEventListener('close', () => {
       const slug = row.dataset.slug;

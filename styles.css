@@ -262,7 +262,7 @@ button { -webkit-user-select: none; user-select: none; }
 .news__pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .news__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* The name and the number (60, 100, the average) carry the line */
-.news .name, .news-row .name, .news-num { font-weight: 500; }
+.news .name, .news-item .name, .news-num { font-weight: 500; }
 /* 4px from the text, half the pill's gap */
 .news__chevron { flex: none; width: 16px; height: 16px; margin-left: -4px; color: var(--muted); }
 
@@ -1304,14 +1304,6 @@ button { -webkit-user-select: none; user-select: none; }
   min-height: 40px;
   padding: 10px 8px;
 }
-/* Nytt: a heading per day, then each event on one line, the time on the right */
-.news-day + .news-day { margin-top: 8px; }
-.news-day__title { margin: 0; padding: 8px 8px 4px; color: var(--muted); font-size: 13px; line-height: 16px; font-weight: 500; }
-.sheet-row--button.news-row { grid-template-columns: 1fr auto; }
-.news-row__line { min-width: 0; font-size: 14px; line-height: 18px; }
-/* In place of the verb, 4px either side (the space before it is the other half) */
-.news-arrow { width: 16px; height: 16px; margin: 0 4px 0 0; color: var(--muted); vertical-align: -3px; }
-.news-row__time { color: var(--muted); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; }
 /* The level before the name (Henger etter while levelling), in the level badge's yellow; two
    digits wide, so the names line up from level 1 to 59 */
 .sheet-row__level { min-width: 2ch; margin-right: 8px; color: var(--level); font: 500 15px/20px var(--sans); font-variant-numeric: tabular-nums; text-align: right; }
@@ -1321,22 +1313,60 @@ button { -webkit-user-select: none; user-select: none; }
    time on the right in secondary ink at regular weight, so the names carry the rows */
 #officer-sheet .who .name, #officer-sheet .sheet-row__level { font-size: 14px; line-height: 18px; }
 #officer-sheet .sheet-row__value { color: var(--muted); font-weight: 400; }
-/* The officer lists and Nytt: rows parted by lines, as the Loot Council's sheets, instead of a
-   hover surface. The lines run as wide as the content (8 in); the names and the items under
-   them start at 16 like the title. A row that opens says so by its chevron (Nytt's by its
-   arrow), lit on hover */
-:is(#officer-sheet, #news-sheet) .sheet-list > li { margin: 0 8px; }
-:is(#officer-sheet, #news-sheet) .sheet-list > li + li { border-top: 1px solid var(--line); }
-:is(#officer-sheet, #news-sheet) .sheet-row { padding-inline: 0; }
-:is(#officer-sheet, #news-sheet) .sheet-row--button { border-radius: 0; }
-:is(.sheet-row__chevron, .news-arrow) { transition: color 150ms var(--ease); }
+/* The officer lists: rows parted by lines, as the Loot Council's sheets, instead of a hover
+   surface. The lines run as wide as the content (8 in); the names and the items under them
+   start at 16 like the title. A row that opens says so by its chevron, lit on hover */
+#officer-sheet .sheet-list > li { margin: 0 8px; }
+#officer-sheet .sheet-list > li + li { border-top: 1px solid var(--line); }
+#officer-sheet .sheet-row { padding-inline: 0; }
+#officer-sheet .sheet-row--button { border-radius: 0; }
+.sheet-row__chevron { transition: color 150ms var(--ease); }
 @media (hover: hover) and (pointer: fine) {
-  :is(#officer-sheet, #news-sheet) .sheet-row--button:hover { background: none; }
-  .sheet-row--button:hover :is(.sheet-row__chevron, .news-arrow) { color: var(--bone); }
+  #officer-sheet .sheet-row--button:hover { background: none; }
+  .sheet-row--button:hover .sheet-row__chevron { color: var(--bone); }
 }
 #officer-sheet .sheet-detail__list { padding-inline: 0; }
 /* One list and nothing above it: 8 to the first row (its own 10 above the name make it 18) */
 #officer-sheet .sheet__scroll { padding-top: 8px; }
+
+/* Nytt, as a notification list: the portrait with a badge for the kind of news, the sentence,
+   how long ago under it, and a dot on what's new. Each row lights up under the mouse as the
+   Endre mål picks do (no gap between them: none is selected). 8 in, so the portraits start at
+   16 like the title; one list, 8 above it */
+#news-sheet .sheet__scroll { padding-top: 8px; }
+.news-list { margin: 0; padding: 0; list-style: none; }
+.news-item {
+  /* The badge's ring is the row's colour made solid, so it follows the hover */
+  --ring: var(--surface);
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 8px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--bone);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .news-item:hover { --ring: color-mix(in srgb, #fff 8.4%, var(--surface)); background: var(--field); }
+}
+.news-item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.news-item__face { position: relative; width: 40px; height: 40px; border-radius: 999px; background: var(--field) center / cover no-repeat; }
+.news-item__badge { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; background: color-mix(in srgb, #fff 16%, var(--surface)); color: var(--bone); box-shadow: 0 0 0 2px var(--ring); transition: box-shadow 150ms var(--ease); }
+/* A boss parse in the brand yellow, an average in the parse bars' purple, a level in grey */
+.news-item__badge--boss { background: var(--bar); color: var(--stone); }
+.news-item__badge--avg { background: var(--chart); color: var(--stone); }
+.news-item__badge-icon { width: 12px; height: 12px; }
+.news-item__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.news-item__line { font-size: 14px; line-height: 18px; }
+.news-item__ago { color: var(--muted); font-size: 13px; line-height: 16px; }
+.news-item__dot { width: 8px; height: 8px; border-radius: 999px; background: var(--bar); }
 /* A row that opens to details: hover surface and a chevron, like the dropdowns */
 .sheet-row--button {
   grid-template-columns: 1fr auto 16px;
