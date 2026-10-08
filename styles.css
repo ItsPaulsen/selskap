@@ -1345,7 +1345,7 @@ button { -webkit-user-select: none; user-select: none; }
 /* The details: one item per line, icon and name in its quality colour */
 .sheet-detail { padding: 0; }
 .sheet-detail__list { margin: 0; padding: 4px 8px 12px; list-style: none; }
-.sheet-item { display: grid; grid-template-columns: 24px 1fr; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; line-height: 16px; }
+.sheet-item { display: grid; grid-template-columns: 24px 1fr; align-items: center; gap: 8px; padding: 4px 0; font-size: 14px; line-height: 18px; font-weight: 500; }
 .sheet-item .icon { width: 24px; height: 24px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
 .sheet-item__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Nothing to list: a small cheer where the rows would be, centred in the sheet */
