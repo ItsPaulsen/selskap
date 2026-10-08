@@ -241,6 +241,13 @@ const itemSearchNow = () => {
   return itemSearchCache.search;
 };
 const searchMatch = (r) => rowMatches(searchTerms(state.search), itemSearchNow(), '', targetNames(r));
+// What the grid says when no one has the picked colour
+const STATUS_EMPTY = {
+  obtained: 'Ingenting er tildelt ennå.',
+  competition: 'Ingen konkurrerer om noe.',
+  craft: 'Ingen har craft- eller quest-items som mål.',
+  override: 'Ingen mål er endret ennå.',
+};
 // A cell in the status bar's colour (Endret is the officer's mark, the others a cell's status)
 const inStatus = (c) => (state.status === 'override' ? Boolean(c.override) : c.status === state.status);
 // With a colour picked, only the raiders who have one of it
@@ -454,7 +461,7 @@ function renderGrid() {
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
       <th class="g-num" scope="col"><span class="g-num__head">BiS<button class="info-btn info-btn--small" type="button" aria-label="Om BiS-tallet" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
     </tr></thead>
-    ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">${search.words.length ? 'Ingen har et item som heter det som mål.' : 'Ingen her har den fargen.'}</td></tr></tbody>`}
+    ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">${search.words.length ? 'Ingen har et item som heter det som mål.' : STATUS_EMPTY[state.status]}</td></tr></tbody>`}
     <tbody>${rows.map((r) => gridRow(r, hitsOf(r))).join('')}</tbody>`;
 }
 
