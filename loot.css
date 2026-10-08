@@ -196,7 +196,9 @@ body.loot-page { max-width: 1280px; }
    name too), so it's easy to follow a raider across the 17 slots */
 .loot-grid tbody tr[data-char] > * { transition: background 150ms var(--ease); }
 @media (hover: hover) and (pointer: fine) {
-  .loot-grid tbody tr[data-char]:hover > * { background: var(--panel); }
+  /* A step above the roster's --panel: across 17 columns the faint one got lost. Solid, as the
+     pinned name covers the cells scrolling under it */
+  .loot-grid tbody tr[data-char]:hover > * { background: color-mix(in srgb, #fff 5%, var(--surface)); }
 }
 .g-name { position: sticky; left: 0; z-index: 1; width: 1%; padding: 0 12px 0 var(--grid-inset); background: var(--surface); text-align: left; transition: box-shadow 150ms var(--ease); }
 .loot-grid tr > :last-child { padding-right: var(--grid-inset); }
