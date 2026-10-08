@@ -76,6 +76,9 @@ const upClass = (v) => {
 };
 
 // Where an item comes from, in a few words: the boss and raid, a token's raid, or the craft
+// Under an item's name in a list: where it's from and its item level ("Solistrasza · Scarlet
+// Enclave · ilvl 98")
+const itemMeta = (it) => [sourceText(it), it?.ilvl && `ilvl ${it.ilvl}`].filter(Boolean).join(' · ');
 function sourceText(it) {
   const s = it?.sources?.[0];
   if (!s) return null;
@@ -508,7 +511,7 @@ function pickList() {
       <span class="icon q-${quality(it)}" data-item="${id}"${iconStyle(it.icon)}></span>
       <span class="pick__text">
         <span class="pick__title"><span class="pick__name t-${quality(it)}">${esc(it.name)}</span>${id === c.wowsims ? '<span class="pick__tag">WoWSims</span>' : ''}</span>
-        <span class="pick__meta">${esc([sourceText(it), `ilvl ${it.ilvl}`].filter(Boolean).join(' · '))}</span>
+        <span class="pick__meta">${esc(itemMeta(it))}</span>
       </span>
       ${tabler('check', 'pick__check')}
     </button></li>`).join('');
@@ -575,7 +578,10 @@ function renderRaiderSheet(row, title, body) {
       : '';
     return `
       <div class="got-row" role="row">
-        <span class="got-row__item" role="cell"><span class="icon q-${quality(it)}" data-item="${id}"${iconStyle(it?.icon)}></span><span class="got-row__name t-${quality(it)}">${esc(it?.name || `Item ${id}`)}</span></span>
+        <span class="got-row__item" role="cell">
+          <span class="icon q-${quality(it)}" data-item="${id}"${iconStyle(it?.icon)}></span>
+          <span class="pick__text"><span class="got-row__name t-${quality(it)}">${esc(it?.name || `Item ${id}`)}</span><span class="pick__meta">${esc(itemMeta(it))}</span></span>
+        </span>
         <span role="cell">${button}</span>
       </div>`;
   }).join('');
