@@ -499,11 +499,15 @@ function pickList() {
   const row = rowById(editing.key);
   const c = row.cells[editing.slot];
   // WoWSims' pick first (when the search leaves it), then the rest by how good they are for
-  // the spec; the current target stays in the list wherever it ranks
+  // the spec; the current target stays in the list wherever it ranks. While searching, the
+  // current target leads when it matches (only then: a result that doesn't match would read as
+  // a wrong one; the sheet's title shows it anyway)
   const all = slotCandidates(loot, row, editing.slot, editing.query);
-  const wowsims = all.find((x) => x.id === c.wowsims) || (!editing.query && c.wowsims && item(c.wowsims) ? { id: c.wowsims, item: item(c.wowsims) } : null);
-  const rest = all.filter((x) => x.id !== c.wowsims);
-  const shown = [...(wowsims ? [wowsims] : []), ...rest.slice(0, (editing.query ? PICKS_SEARCH : PICKS) - (wowsims ? 1 : 0))];
+  const current = editing.query ? all.find((x) => x.id === c.item) : null;
+  const wowsims = all.find((x) => x.id === c.wowsims && x !== current) || (!editing.query && c.wowsims && item(c.wowsims) ? { id: c.wowsims, item: item(c.wowsims) } : null);
+  const first = [current, wowsims].filter(Boolean);
+  const rest = all.filter((x) => !first.includes(x) && x.id !== c.wowsims);
+  const shown = [...first, ...rest.slice(0, Math.max(0, (editing.query ? PICKS_SEARCH : PICKS) - first.length))];
   if (!editing.query && c.item && item(c.item) && !shown.some((x) => x.id === c.item)) shown.push({ id: c.item, item: item(c.item) });
   if (!shown.length) return '<li class="pick-empty">Ingen items passer.</li>';
   return shown.map(({ id, item: it }) => `

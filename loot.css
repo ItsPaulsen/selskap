@@ -397,9 +397,9 @@ button.cell--none { cursor: pointer; }
 .got-row > :first-child { justify-content: flex-start; padding-left: 0; }
 .got-row__item { gap: 10px; min-width: 0; }
 /* Fjern in a row: a trash icon on the round 32px icon button (a column of red pills shouted),
-   turning red on hover; the text Fjern stays where it replaces Marker som tildelt. 16, as the
-   lock: a squarish shape */
-.remove-btn__icon { width: 16px; height: 16px; }
+   turning red on hover; the text Fjern stays where it replaces Marker som tildelt. 18, as the
+   info icon beside it in size */
+.remove-btn__icon { width: 18px; height: 18px; }
 @media (hover: hover) and (pointer: fine) {
   .remove-btn:hover { color: var(--warn); }
 }
