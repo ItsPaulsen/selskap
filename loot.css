@@ -389,11 +389,11 @@ button.cell--none { cursor: pointer; }
 /* What they got: the item, and Fjern for an award or mark */
 .got-table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, max-content); padding: 0 8px 4px; }
 .got-row { display: contents; }
-.got-row > * { display: flex; align-items: center; justify-content: flex-end; min-height: 48px; padding-left: 16px; border-top: 1px solid var(--line); }
+.got-row > * { display: flex; align-items: center; justify-content: flex-end; min-height: 40px; padding-left: 16px; border-top: 1px solid var(--line); }
 .got-row:first-child > * { border-top: 0; }
 .got-row > :first-child { justify-content: flex-start; padding-left: 0; }
 .got-row__item { gap: 10px; min-width: 0; }
-.got-row__item .icon { flex: none; width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
+.got-row__item .icon { flex: none; width: 24px; height: 24px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
 .got-row__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }
 
 /* Fjern's confirmation: a small bubble at the button, the logout dialog's words and buttons at
