@@ -28,7 +28,7 @@ const itemSlot = (it) => (!it ? '' : it.type === 13 ? HAND_SLOT[it.hand] || 'Wea
 const STATUS = { obtained: 'Tildelt', competition: 'Konkurranse', open: 'Ingen konkurranse', craft: 'Craft/Quest', none: 'Ingen mål' };
 const PHASE_KEY = 'loot-phase';
 
-const state = { phase: null, search: '', armor: '' };
+const state = { phase: null, search: '', armor: '', status: '' };
 // The armour each class wears at max level: the grid's groups and filter (what raiders compete
 // over), heaviest first
 const ARMOR = { 1: 'Plate', 2: 'Plate', 3: 'Mail', 7: 'Mail', 4: 'Leather', 11: 'Leather', 5: 'Cloth', 8: 'Cloth', 9: 'Cloth' };
@@ -403,6 +403,19 @@ function renderNote() {
   if (none) note.textContent = `WoWSims har ingen BiS-lister for denne guilden ennå.${table.rows.some(canEdit) ? ' Trykk på en rute for å velge mål selv.' : ''}`;
 }
 
+// The status bar: one colour at a time lights its cells and dims the rest (as the search does,
+// and together with it); the same one again shows all
+function statusBarInit() {
+  const bar = $('.status-bar');
+  bar.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-status]');
+    if (!chip) return;
+    state.status = state.status === chip.dataset.status ? '' : chip.dataset.status;
+    bar.querySelectorAll('[data-status]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.status === state.status)));
+    renderGrid();
+  });
+}
+
 // The grid's edge fade (dragScroll's), for after it's drawn: a search can change its width
 let gridFade = () => {};
 
@@ -418,6 +431,8 @@ function renderGrid() {
   const search = itemSearchNow();
   const hitsOf = (r) => itemHits(search, r.cells.filter((c) => item(c.item)).map((c) => [c, item(c.item).name]));
   grid.classList.toggle('is-searching', search.words.length > 0);
+  if (state.status) grid.dataset.status = state.status;
+  else delete grid.dataset.status;
   grid.innerHTML = `
     <colgroup><col class="col-name"><col class="col-slot" span="${SLOT_SHORT.length}"><col class="col-bis"></colgroup>
     <thead><tr>
@@ -904,6 +919,7 @@ async function init() {
     side: () => 'left',
     describes: () => false,
   });
+  statusBarInit();
   loginInit(await login);
   keepUp();
 }

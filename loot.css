@@ -94,7 +94,7 @@ body.loot-page { max-width: 1280px; }
 
 /* Cards: the roster card's look, with padding all round (no list running to the edge) */
 .loot .card { margin: 0 0 16px; padding: 24px; }
-/* 8 between the title and the legend when it wraps under it (narrow screens) */
+/* The title, and what sits beside it (wrapping under it on narrow screens, 8 below) */
 .loot-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
 .loot-card__title { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; }
 /* A title with its info button right after it (the button's round hover sits 4px off the text) */
@@ -121,10 +121,46 @@ body.loot-page { max-width: 1280px; }
 .lockout__items .icon { width: 20px; height: 20px; border: 1px solid var(--q-empty); border-radius: 999px; background: var(--q-empty) center / 108% no-repeat; box-shadow: 0 0 0 2px var(--pill); transition: box-shadow 150ms var(--ease); }
 .lockout__items .icon + .icon { margin-left: -6px; }
 
-/* Legend: a dot per colour */
-.loot-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; line-height: 16px; }
-.loot-legend li { display: flex; align-items: center; gap: 6px; }
-/* Grey (no competition, the default) is in the side panel only; the legend lists the colours */
+/* The colours, floating 16 above the bottom, centred: frosted as the item tooltip, a chip per
+   colour that shows only its cells (loot.js). The page leaves room under the grid for it */
+.loot { padding-bottom: 56px; }
+.status-bar {
+  position: fixed;
+  z-index: 20;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 2px;
+  max-width: calc(100vw - 32px);
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--shadow-card);
+}
+.status-bar::-webkit-scrollbar { display: none; }
+.status-bar__chip { display: inline-flex; flex: none; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 10px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 500 13px/16px var(--sans); white-space: nowrap; cursor: pointer; transition: background 150ms var(--ease), color 150ms var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .status-bar__chip:hover { background: var(--field); color: var(--bone); }
+}
+.status-bar__chip[aria-pressed="true"] { background: var(--field-hover); color: var(--bone); }
+.status-bar__chip:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+/* Phones: tighter, so all four fit at 375 */
+@media (max-width: 639px) {
+  .status-bar { gap: 0; }
+  .status-bar__chip { gap: 6px; padding: 0 8px 0 7px; font-size: 12px; }
+  .status-bar__chip .dot { width: 8px; height: 8px; }
+}
+/* A colour picked: its cells stay, the rest dim as a search dims them */
+.loot-grid[data-status="obtained"] .cell:not(.cell--obtained),
+.loot-grid[data-status="competition"] .cell:not(.cell--competition),
+.loot-grid[data-status="craft"] .cell:not(.cell--craft),
+.loot-grid[data-status="override"] .cell:not(.is-override) { opacity: 0.2; }
 .dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 999px; background: var(--field-hover); }
 .dot--obtained { background: var(--good); }
 .dot--competition { background: var(--compete); }

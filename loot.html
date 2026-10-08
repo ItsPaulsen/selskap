@@ -61,12 +61,6 @@
             <button class="info-btn" type="button" aria-label="Om dataene" popovertarget="sync-info" data-sync-info></button>
             <div class="popover popover--panel sync-info" id="sync-info" popover></div>
           </div>
-          <ul class="loot-legend" aria-label="Fargene">
-            <li><i class="dot dot--obtained"></i>Tildelt</li>
-            <li><i class="dot dot--competition"></i>Konkurranse</li>
-            <li><i class="dot dot--craft"></i>Craft/Quest</li>
-            <li><i class="dot dot--override"></i>Endret</li>
-          </ul>
         </header>
         <!-- Item search: the targets light up as you type and a list of items drops down; picking
              one opens who should get it. The phase beside it; the armour chips filter the rows -->
@@ -111,6 +105,14 @@
             </table>
         </div>
       </section>
+      <!-- The colours, floating at the bottom: each one shows only its cells (the rest dim), a
+           second click shows all again (loot.js, statusBarInit) -->
+      <div class="status-bar" role="toolbar" aria-label="Vis bare">
+        <button class="status-bar__chip" type="button" data-status="obtained" aria-pressed="false"><i class="dot dot--obtained"></i>Tildelt</button>
+        <button class="status-bar__chip" type="button" data-status="competition" aria-pressed="false"><i class="dot dot--competition"></i>Konkurranse</button>
+        <button class="status-bar__chip" type="button" data-status="craft" aria-pressed="false"><i class="dot dot--craft"></i>Craft/Quest</button>
+        <button class="status-bar__chip" type="button" data-status="override" aria-pressed="false"><i class="dot dot--override"></i>Endret</button>
+      </div>
     </div>
   </main>
 
