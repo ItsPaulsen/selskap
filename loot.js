@@ -902,7 +902,8 @@ async function init() {
   // and mouse dragging as the chips have (re-measured whenever the grid is drawn)
   const scroller = $('#loot-scroll');
   scroller.addEventListener('scroll', () => scroller.classList.toggle('is-scrolled', scroller.scrollLeft > 0), { passive: true });
-  gridFade = dragScroll(scroller);
+  // A shorter fade than the chips': over rows of icons 32 looked deep
+  gridFade = dragScroll(scroller, { size: 16 });
   $('#loot-grid').addEventListener('click', (e) => {
     const cell = e.target.closest('button.cell[data-slot]');
     if (cell) openCell(cell.closest('tr').dataset.char, Number(cell.dataset.slot));

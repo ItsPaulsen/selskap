@@ -220,11 +220,12 @@ export function menu(root, { label, value, options, onChange, compactIcon }) {
 
 // Sideways scrolling for a row: touch and trackpads scroll natively; this adds
 // click-and-drag for mice, plus edge fades that show there's more to scroll.
-export function dragScroll(el) {
+// size: how wide the fades are (the chips' 32; the Loot Council's grid has less)
+export function dragScroll(el, { size = 32 } = {}) {
   const fade = () => {
     const max = el.scrollWidth - el.clientWidth;
-    el.style.setProperty('--fade-l', el.scrollLeft > 1 ? '32px' : '0px');
-    el.style.setProperty('--fade-r', el.scrollLeft < max - 1 ? '32px' : '0px');
+    el.style.setProperty('--fade-l', el.scrollLeft > 1 ? `${size}px` : '0px');
+    el.style.setProperty('--fade-r', el.scrollLeft < max - 1 ? `${size}px` : '0px');
     el.classList.toggle('is-scrollable', max > 0);
   };
   el.addEventListener('scroll', fade, { passive: true });
