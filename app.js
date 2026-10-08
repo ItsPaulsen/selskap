@@ -1249,7 +1249,7 @@ function openNews() {
     const face = e.m.avatar || ICON_URL(specIcon(e.m));
     const at = new Date(e.ms).toLocaleString('nb-NO', { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     return `<li><button class="news-item" type="button" data-slug="${esc(e.slug)}">
-      <span class="news-item__face" style="background-image:url('${face}')"><span class="news-item__badge news-item__badge--${e.type}" style="--badge:${CLASSES[e.m.classId]?.color}">${tablerFilled(NEWS_BADGES[e.type], 'news-item__badge-icon')}</span></span>
+      <span class="news-item__face" style="background-image:url('${face}')"><span class="news-item__badge news-item__badge--${e.type}">${tablerFilled(NEWS_BADGES[e.type], 'news-item__badge-icon')}</span></span>
       <span class="news-item__text">
         <span class="news-item__line">${e.ms > seen ? '<span class="sr-only">Ny: </span>' : ''}${newsLine(e, { sheet: true })}</span>
         <span class="news-item__ago" title="${esc(at)}">${ago(e.ms)}</span>
