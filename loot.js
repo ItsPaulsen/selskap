@@ -315,7 +315,8 @@ function renderSuggest() {
     return;
   }
   // Two items of one name (versions with other stats, as AQ's Signet Ring, or of other phases):
-  // each says who needs it, which tells them apart (their item levels are often the same)
+  // each says who needs it in place of how many, which tells them apart (their item levels are
+  // often the same)
   const twice = new Set(hits.map((t) => item(t.item).name).filter((n, i, all) => all.indexOf(n) !== i));
   // Two names and "+N", or (fitWho, when that doesn't fit) one name and "+N"
   const needers = (id) => wantedBy(table, loot, id).filter(({ cell }) => !cell.has).map(({ row }) => row.member.name);
@@ -324,8 +325,10 @@ function renderSuggest() {
     const it = item(t.item);
     return `<button class="suggest${i === 0 ? ' is-active' : ''}" type="button" role="option" tabindex="-1" data-suggest="${t.item}">
       <span class="icon q-${quality(it)}"${iconStyle(it.icon)}></span>
-      <span class="suggest__title"><span class="suggest__name t-${quality(it)}">${esc(it.name)}</span>${twice.has(it.name) ? `<span class="suggest__who" data-short="${esc(who(needers(t.item), 1))}">· ${esc(who(needers(t.item), 2))}</span>` : ''}</span>
-      <span class="suggest__count" title="${t.need} trenger">${t.need}<span class="sr-only"> trenger</span></span>
+      <span class="suggest__name t-${quality(it)}">${esc(it.name)}</span>
+      ${twice.has(it.name)
+    ? `<span class="suggest__count suggest__who" data-short="${esc(who(needers(t.item), 1))}" title="${t.need} trenger">${esc(who(needers(t.item), 2))}<span class="sr-only">: ${t.need} trenger</span></span>`
+    : `<span class="suggest__count" title="${t.need} trenger">${t.need}<span class="sr-only"> trenger</span></span>`}
     </button>`;
   }).join('');
   if (!list.matches(':popover-open')) list.showPopover();
@@ -336,7 +339,7 @@ function renderSuggest() {
   // At its width now: when the two names would cut the item's name off, one and "+N"
   list.querySelectorAll('.suggest__who').forEach((el) => {
     const name = el.previousElementSibling;
-    if (name.scrollWidth > name.clientWidth + 1) el.textContent = `· ${el.dataset.short}`;
+    if (name.scrollWidth > name.clientWidth + 1) el.firstChild.textContent = el.dataset.short;
   });
 }
 
