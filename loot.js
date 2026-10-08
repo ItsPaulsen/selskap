@@ -25,7 +25,7 @@ const TYPE_SLOT = { 1: 'Head', 2: 'Neck', 3: 'Shoulder', 4: 'Back', 5: 'Chest', 
 const HAND_SLOT = { 1: 'Main hand', 2: 'One-hand', 3: 'Off hand', 4: 'Two-hand' };
 const RELICS = new Set([4, 5, 7]); // idol, libram, totem
 const itemSlot = (it) => (!it ? '' : it.type === 13 ? HAND_SLOT[it.hand] || 'Weapon' : it.type === 14 && RELICS.has(it.ranged) ? 'Relic' : TYPE_SLOT[it.type] || '');
-const STATUS = { obtained: 'Tildelt', competition: 'Konkurranse', open: 'Ingen konkurranse', craft: 'Craft/Quest', none: 'Ingen mål' };
+const STATUS = { obtained: 'Tildelt', competition: 'Konkurranse', open: 'Ingen konkurranse', craft: 'Craft/Quest', none: 'Ingen BiS' };
 const PHASE_KEY = 'loot-phase';
 
 const state = { phase: null, search: '', armor: '', status: '' };
@@ -220,8 +220,8 @@ function renderCell(row, c, hit = false) {
   if (!c.item) {
     // Officers can pick a target where WoWSims has none
     return canEdit(row)
-      ? `<td class="g-cell"><button class="cell cell--none" type="button" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ingen mål, velg et`)}"></button></td>`
-      : '<td class="g-cell"><span class="cell cell--none" aria-label="Ingen mål"></span></td>';
+      ? `<td class="g-cell"><button class="cell cell--none" type="button" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ingen BiS, velg en`)}"></button></td>`
+      : '<td class="g-cell"><span class="cell cell--none" aria-label="Ingen BiS"></span></td>';
   }
   const it = item(c.item);
   const name = it?.name || `Item ${c.item}`;
@@ -245,8 +245,8 @@ const searchMatch = (r) => rowMatches(searchTerms(state.search), itemSearchNow()
 const STATUS_EMPTY = {
   obtained: 'Ingenting er tildelt ennå.',
   competition: 'Ingen konkurrerer om noe.',
-  craft: 'Ingen har craft- eller quest-items som mål.',
-  override: 'Ingen mål er endret ennå.',
+  craft: 'Ingen har craft- eller quest-items som BiS.',
+  override: 'Ingen BiS er endret ennå.',
 };
 // A cell in the status bar's colour (Endret is the officer's mark, the others a cell's status)
 const inStatus = (c) => (state.status === 'override' ? Boolean(c.override) : c.status === state.status);
@@ -411,7 +411,7 @@ function renderNote() {
   const none = table.rows.length > 0 && !table.rows.some((r) => r.set);
   const note = $('#loot-note');
   note.hidden = !none;
-  if (none) note.textContent = `WoWSims har ingen BiS-lister for denne guilden ennå.${table.rows.some(canEdit) ? ' Trykk på en rute for å velge mål selv.' : ''}`;
+  if (none) note.textContent = `WoWSims har ingen BiS-lister for denne guilden ennå.${table.rows.some(canEdit) ? ' Trykk på en rute for å velge BiS selv.' : ''}`;
 }
 
 // The status bar: one colour at a time lights its cells and dims the rest (as the search does,
@@ -461,7 +461,7 @@ function renderGrid() {
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
       <th class="g-num" scope="col"><span class="g-num__head">BiS<button class="info-btn info-btn--small" type="button" aria-label="Om BiS-tallet" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
     </tr></thead>
-    ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">${search.words.length ? 'Ingen har et item som heter det som mål.' : STATUS_EMPTY[state.status]}</td></tr></tbody>`}
+    ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">${search.words.length ? 'Ingen har et item som heter det som BiS.' : STATUS_EMPTY[state.status]}</td></tr></tbody>`}
     <tbody>${rows.map((r) => gridRow(r, hitsOf(r))).join('')}</tbody>`;
 }
 
@@ -562,7 +562,7 @@ function editorHtml(row, c) {
   editing = { key: row.key, slot: c.slot, query: '' };
   return `
     <section class="target-edit" aria-labelledby="edit-title">
-      <h3 class="cell-sub" id="edit-title">Endre mål for ${esc(row.member.name)}</h3>
+      <h3 class="cell-sub" id="edit-title">Endre BiS for ${esc(row.member.name)}</h3>
       <div class="edit-search">
         <input type="search" data-edit-search placeholder="Søk etter ${esc(SLOT_NAMES[c.slot].toLowerCase())}" aria-label="Søk etter item" autocomplete="off" spellcheck="false">
       </div>
@@ -654,7 +654,7 @@ function renderSheet() {
   if (!c.item) {
     // No target (a spec WoWSims has no BiS for): only the editor, to pick one
     title.textContent = `${row.member.name} · ${SLOT_NAMES[c.slot]}`;
-    body.innerHTML = canEdit(row) ? editorHtml(row, c) : '<p class="sheet-note">Ingen mål.</p>';
+    body.innerHTML = canEdit(row) ? editorHtml(row, c) : '<p class="sheet-note">Ingen BiS.</p>';
     return;
   }
   const it = item(c.item);
