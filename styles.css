@@ -1367,6 +1367,8 @@ button { -webkit-user-select: none; user-select: none; }
 .news-item__badge-icon { width: 14px; height: 14px; }
 .news-item__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .news-item__line { font-size: 14px; line-height: 18px; }
+/* The number is what's news: a step heavier than the name (Geist is variable, so 600 is there) */
+.news-item .news-num { font-weight: 600; }
 .news-item__ago { color: var(--muted); font-size: 13px; line-height: 16px; }
 .news-item__dot { width: 8px; height: 8px; border-radius: 999px; background: var(--bar); }
 /* A row that opens to details: hover surface and a chevron, like the dropdowns */
