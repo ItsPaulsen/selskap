@@ -110,8 +110,16 @@ body.loot-page { max-width: 1280px; }
   .lockout:hover { background: var(--field-hover); }
 }
 .lockout__name { font-size: 14px; line-height: 18px; font-weight: 500; }
-.lockout__items { display: flex; gap: 4px; }
-.lockout__items .icon { width: 20px; height: 20px; border: 1px solid var(--q-empty); border-radius: 999px; background: var(--q-empty) center / 108% no-repeat; }
+/* Stacked as the design system's avatar group: each overlaps the one before by 30% (its -0.75rem
+   on 40px), later ones on top, parted by a 2px ring in the pill's colour. --field is see-through,
+   so the ring is the same colour made solid on the card's surface (and the hover's, on hover) */
+.lockout { --pill: color-mix(in srgb, #fff 8.4%, var(--surface)); }
+@media (hover: hover) and (pointer: fine) {
+  .lockout:hover { --pill: color-mix(in srgb, #fff 11.6%, var(--surface)); }
+}
+.lockout__items { display: flex; }
+.lockout__items .icon { width: 20px; height: 20px; border: 1px solid var(--q-empty); border-radius: 999px; background: var(--q-empty) center / 108% no-repeat; box-shadow: 0 0 0 2px var(--pill); transition: box-shadow 150ms var(--ease); }
+.lockout__items .icon + .icon { margin-left: -6px; }
 
 /* Legend: a dot per colour */
 .loot-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; line-height: 16px; }
