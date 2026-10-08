@@ -1335,35 +1335,21 @@ button { -webkit-user-select: none; user-select: none; }
 /* One list and nothing above it: 8 to the first row (its own 10 above the name make it 18) */
 #officer-sheet .sheet__scroll { padding-top: 8px; }
 
-/* Nytt, as a timeline: a line down the left, a grey dot on it per event (the number carries the
-   colour; the yellow dot on the right is what's new), the sentence, how long ago under it, and
-   a dot on the right on what's new. Each row lights up under the mouse as the Endre mål picks
-   do (no gap between them: none is selected). 8 in, so the line starts at 16 like the title;
-   one list, 8 above it */
+/* Nytt, as a timeline: a line down the left, a ring on it per event (the number carries the
+   colour; the yellow dot on the right is what's new), the sentence, how long ago under it. A
+   list to read, nothing to click. 8 in, so the line starts at 16 like the title; one list, 8
+   above it */
 #news-sheet .sheet__scroll { padding-top: 8px; }
 .news-list { margin: 0; padding: 0; list-style: none; }
 .news-item {
-  /* The dot's ring is the row's colour made solid, so it cuts the line and follows the hover */
+  /* The ring's hole and its gap in the line: the sheet's surface */
   --ring: var(--surface);
   display: grid;
   grid-template-columns: 12px minmax(0, 1fr) 8px;
   align-items: start;
   gap: 12px;
-  width: 100%;
   padding: 12px 8px;
-  border: 0;
-  border-radius: 12px;
-  background: none;
-  color: var(--bone);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: background 150ms var(--ease);
 }
-@media (hover: hover) and (pointer: fine) {
-  .news-item:hover { --ring: color-mix(in srgb, #fff 8.4%, var(--surface)); background: var(--field); }
-}
-.news-item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 /* The rail runs the row's full height, through its padding, so the rows' lines join into one;
    it starts at the first dot and ends at the last. The 12px dot is centred on the first line of
    text (its 18px), over the 1px line, in a 12px column (the line is half a pixel left of the
@@ -1376,7 +1362,7 @@ button { -webkit-user-select: none; user-select: none; }
 .news-list > li:first-child .news-item__rail::before { top: 9px; }
 .news-list > li:last-child .news-item__rail::before { bottom: calc(100% - 9px); }
 .news-list > li:only-child .news-item__rail::before { display: none; }
-.news-item__rail::after { content: ''; position: absolute; top: 3px; left: 0; box-sizing: border-box; width: 12px; height: 12px; border: 2px solid var(--faint); border-radius: 999px; background: var(--ring); box-shadow: 0 0 0 2px var(--ring); transition: background 150ms var(--ease), box-shadow 150ms var(--ease); }
+.news-item__rail::after { content: ''; position: absolute; top: 3px; left: 0; box-sizing: border-box; width: 12px; height: 12px; border: 2px solid var(--faint); border-radius: 999px; background: var(--ring); box-shadow: 0 0 0 2px var(--ring); }
 .news-item__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .news-item__line { font-size: 14px; line-height: 18px; }
 .news-item__ago { color: var(--muted); font-size: 13px; line-height: 16px; }

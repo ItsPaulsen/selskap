@@ -1244,14 +1244,14 @@ function openNews() {
   const seen = seenUntil();
   const row = (e) => {
     const at = new Date(e.ms).toLocaleString('nb-NO', { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-    return `<li><button class="news-item" type="button" data-slug="${esc(e.slug)}">
+    return `<li class="news-item">
       <span class="news-item__rail" aria-hidden="true"></span>
       <span class="news-item__text">
         <span class="news-item__line">${e.ms > seen ? '<span class="sr-only">Ny: </span>' : ''}${newsLine(e)}</span>
         <span class="news-item__ago" title="${esc(at)}">${ago(e.ms)}</span>
       </span>
       ${e.ms > seen ? '<span class="news-item__dot" aria-hidden="true"></span>' : ''}
-    </button></li>`;
+    </li>`;
   };
   $('#news-sheet .news-feed').innerHTML = `<ul class="news-list">${items.map(row).join('')}</ul>`;
   // Seen: the stack goes until something newer comes
@@ -1262,18 +1262,8 @@ function openNews() {
 
 function newsInit() {
   $('#news-btn').addEventListener('click', openNews);
-  const sheet = $('#news-sheet');
-  // An event opens its character, as their link does, once the sheet has let go of the page
-  sheetInit(sheet, (e) => {
-    const row = e.target.closest('.news-item');
-    if (!row) return;
-    sheet.addEventListener('close', () => {
-      const slug = row.dataset.slug;
-      if (state.open === slug) return rowFor(slug).parentElement.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-      openLinked(slug);
-    }, { once: true });
-    sheet.close();
-  });
+  // A list to read: the events don't open anything
+  sheetInit($('#news-sheet'));
 }
 
 function prefetchTooltips(m) {
