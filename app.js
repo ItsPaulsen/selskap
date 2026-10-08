@@ -6,7 +6,7 @@ import { CLASSES, specIcon } from './classes.mjs';
 import { linkedMember } from './links.mjs';
 import { searchTerms as terms, itemSearch, rowMatches, itemHits as itemHitsIn } from './search.mjs';
 import {
-  $, esc, ICON_URL, reduceMotion, SPINNER, MOTION, phoneLayout, tabler, tablerFilled, menu, dragScroll, sheetInit, showSheet, infoPopover,
+  $, esc, ICON_URL, reduceMotion, SPINNER, MOTION, phoneLayout, tabler, menu, dragScroll, sheetInit, showSheet, infoPopover,
 } from './ui.mjs';
 import { touchOnly, itemTooltip, tooltipBody, itemTips, openSheetFor } from './item-tips.mjs';
 import { decryptFile, TILES_FLAG, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
@@ -1209,8 +1209,6 @@ function ago(ms) {
 // colour and a level in the level badge's yellow. Pill and sheet alike; neither names the raid:
 // the boss says enough
 const NEWS_VERBS = { max: 'dinget', first: 'dinget', avg: 'har', boss: 'parset' };
-// The badge on the portrait: a boss parse, a raid average, a level
-const NEWS_BADGES = { boss: 'star', avg: 'trophy', max: 'arrowBigUp', first: 'arrowBigUp' };
 function newsLine(e) {
   const name = `<span class="name" style="color:${CLASSES[e.m.classId]?.color}">${esc(e.m.name)}</span>`;
   const verb = `${NEWS_VERBS[e.type]} `;
@@ -1240,15 +1238,14 @@ function drawNews() {
 function openNews() {
   const items = feed();
   if (!items.length) return;
-  // As a notification list (Facebook's): their portrait with a badge for what kind of news it
-  // is, the sentence, and how long ago under it; a dot on what's new since the sheet was last
-  // opened. The exact time is on hover
+  // A timeline: a line down the left with a dot per event in the colour of its kind, the
+  // sentence, and how long ago under it; a dot on the right on what's new since the sheet was
+  // last opened. The exact time is on hover
   const seen = seenUntil();
   const row = (e) => {
-    const face = e.m.avatar || ICON_URL(specIcon(e.m));
     const at = new Date(e.ms).toLocaleString('nb-NO', { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     return `<li><button class="news-item" type="button" data-slug="${esc(e.slug)}">
-      <span class="news-item__face" style="background-image:url('${face}')"><span class="news-item__badge news-item__badge--${e.type}">${tablerFilled(NEWS_BADGES[e.type], 'news-item__badge-icon')}</span></span>
+      <span class="news-item__rail news-item__rail--${e.type}" aria-hidden="true"></span>
       <span class="news-item__text">
         <span class="news-item__line">${e.ms > seen ? '<span class="sr-only">Ny: </span>' : ''}${newsLine(e)}</span>
         <span class="news-item__ago" title="${esc(at)}">${ago(e.ms)}</span>

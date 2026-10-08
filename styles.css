@@ -1332,18 +1332,19 @@ button { -webkit-user-select: none; user-select: none; }
 /* One list and nothing above it: 8 to the first row (its own 10 above the name make it 18) */
 #officer-sheet .sheet__scroll { padding-top: 8px; }
 
-/* Nytt, as a notification list: the portrait with a badge for the kind of news, the sentence,
-   how long ago under it, and a dot on what's new. Each row lights up under the mouse as the
-   Endre mål picks do (no gap between them: none is selected). 8 in, so the portraits start at
-   16 like the title; one list, 8 above it */
+/* Nytt, as a timeline: a line down the left, a dot on it per event in the colour of its kind
+   (pink a boss parse, blue an average, green a level), the sentence, how long ago under it, and
+   a dot on the right on what's new. Each row lights up under the mouse as the Endre mål picks
+   do (no gap between them: none is selected). 8 in, so the line starts at 16 like the title;
+   one list, 8 above it */
 #news-sheet .sheet__scroll { padding-top: 8px; }
 .news-list { margin: 0; padding: 0; list-style: none; }
 .news-item {
-  /* The badge's ring is the row's colour made solid, so it follows the hover */
+  /* The dot's ring is the row's colour made solid, so it cuts the line and follows the hover */
   --ring: var(--surface);
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 8px;
-  align-items: center;
+  grid-template-columns: 11px minmax(0, 1fr) 8px;
+  align-items: start;
   gap: 12px;
   width: 100%;
   padding: 12px 8px;
@@ -1360,18 +1361,23 @@ button { -webkit-user-select: none; user-select: none; }
   .news-item:hover { --ring: color-mix(in srgb, #fff 8.4%, var(--surface)); background: var(--field); }
 }
 .news-item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-.news-item__face { position: relative; width: 40px; height: 40px; border-radius: 999px; background: var(--field) center / cover no-repeat; }
-/* A colour per kind of news, with its filled icon: pink and a star for a boss parse, blue and
-   a trophy for an average, green and an arrow for a level */
-.news-item__badge { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; background: var(--bar); color: var(--stone); box-shadow: 0 0 0 2px var(--ring); transition: box-shadow 150ms var(--ease); }
-.news-item__badge--boss { background: #f472b6; }
-.news-item__badge--avg { background: #60a5fa; }
-.news-item__badge--max, .news-item__badge--first { background: var(--good); }
-.news-item__badge-icon { width: 14px; height: 14px; }
+/* The rail runs the row's full height, through its padding, so the rows' lines join into one;
+   it starts at the first dot and ends at the last. The 9px dot sits on the first line of text
+   (centred on its 18px), over the 1px line, both centred in the 11px column */
+.news-item__rail { position: relative; align-self: stretch; }
+.news-item__rail::before { content: ''; position: absolute; top: -12px; bottom: -12px; left: 5px; width: 1px; background: var(--line); }
+.news-list > li:first-child .news-item__rail::before { top: 8px; }
+.news-list > li:last-child .news-item__rail::before { bottom: calc(100% - 8px); }
+.news-list > li:only-child .news-item__rail::before { display: none; }
+.news-item__rail::after { content: ''; position: absolute; top: 4px; left: 1px; width: 9px; height: 9px; border-radius: 999px; background: var(--bar); box-shadow: 0 0 0 2px var(--ring); transition: box-shadow 150ms var(--ease); }
+.news-item__rail--boss::after { background: #f472b6; }
+.news-item__rail--avg::after { background: #60a5fa; }
+:is(.news-item__rail--max, .news-item__rail--first)::after { background: var(--good); }
 .news-item__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .news-item__line { font-size: 14px; line-height: 18px; }
 .news-item__ago { color: var(--muted); font-size: 13px; line-height: 16px; }
-.news-item__dot { width: 8px; height: 8px; border-radius: 999px; background: var(--bar); }
+/* Level with the first line of text, as the timeline's dot */
+.news-item__dot { width: 8px; height: 8px; margin-top: 5px; border-radius: 999px; background: var(--bar); }
 /* A row that opens to details: hover surface and a chevron, like the dropdowns */
 .sheet-row--button {
   grid-template-columns: 1fr auto 16px;
