@@ -193,12 +193,14 @@ function renderLockout() {
   // Only once someone has got something this lockout (and the item history is there)
   $('#loot-lockout').hidden = !rows.length;
   if (!rows.length) return;
-  // A pill opens the raider's sheet: what they got this lockout
+  // A pill opens the raider's sheet: what they got this lockout, with the names and tooltips.
+  // The pill's icons are only a glance, so no tooltip on them (a row of pills under the mouse
+  // would keep popping them up, as the grid's cells would)
   $('#lockout-list').innerHTML = rows.map((r) => `
     <li data-char="${r.key}">
       <button class="lockout" type="button" data-raider="${r.key}">
         <span class="lockout__name"${nameStyle(r.member)}>${esc(r.member.name)}</span>
-        <span class="lockout__items">${r.lockout.map((id) => `<span class="icon q-${quality(item(id))}" data-item="${id}"${iconStyle(item(id)?.icon)}></span>`).join('')}</span>
+        <span class="lockout__items" aria-hidden="true">${r.lockout.map((id) => `<span class="icon q-${quality(item(id))}"${iconStyle(item(id)?.icon)}></span>`).join('')}</span>
       </button>
     </li>`).join('');
 }
