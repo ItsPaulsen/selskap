@@ -610,6 +610,11 @@ function placeConfirm(pop) {
 // A raider's sheet (from a Denne IDen pill): what they got this lockout. An award or mark can be
 // taken back (Fjern); what the fetch saw them wear can't, there's nothing of ours to undo
 function renderRaiderSheet(row, title, body) {
+  // The last one taken back: their pill is gone from Denne IDen, so the sheet goes with it
+  if (!row.lockout.length) {
+    $('#cell-sheet').close();
+    return;
+  }
   title.innerHTML = `<span${nameStyle(row.member)}>${esc(row.member.name)}</span>`;
   const list = row.lockout.map((id) => {
     const it = item(id);
