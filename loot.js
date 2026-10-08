@@ -241,7 +241,11 @@ const itemSearchNow = () => {
   return itemSearchCache.search;
 };
 const searchMatch = (r) => rowMatches(searchTerms(state.search), itemSearchNow(), '', targetNames(r));
-const shownRows = () => table.rows.filter((r) => searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)).sort(byClass);
+// A cell in the status bar's colour (Endret is the officer's mark, the others a cell's status)
+const inStatus = (c) => (state.status === 'override' ? Boolean(c.override) : c.status === state.status);
+// With a colour picked, only the raiders who have one of it
+const shownRows = () => table.rows.filter((r) => searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)
+  && (!state.status || r.cells.some(inStatus))).sort(byClass);
 
 // The chips: all, then each armour type the search leaves someone in (a type with none drops
 // out, unless it's the one selected)
@@ -404,15 +408,25 @@ function renderNote() {
 }
 
 // The status bar: one colour at a time lights its cells and dims the rest (as the search does,
-// and together with it); the same one again shows all
+// and together with it), and leaves out the raiders without any; the same one again, or Esc,
+// shows all
 function statusBarInit() {
   const bar = $('.status-bar');
+  const pick = (status) => {
+    state.status = status;
+    bar.querySelectorAll('[data-status]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.status === status)));
+    renderGrid();
+  };
   bar.addEventListener('click', (e) => {
     const chip = e.target.closest('[data-status]');
-    if (!chip) return;
-    state.status = state.status === chip.dataset.status ? '' : chip.dataset.status;
-    bar.querySelectorAll('[data-status]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.status === state.status)));
-    renderGrid();
+    if (chip) pick(state.status === chip.dataset.status ? '' : chip.dataset.status);
+  });
+  // Esc shows all again, unless it's closing something (a sheet, a menu, a popover) or the
+  // search field (which clears itself)
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !state.status || document.querySelector('dialog[open], :popover-open')) return;
+    if (e.target.closest?.('input, textarea, select')) return;
+    pick('');
   });
 }
 
@@ -440,7 +454,7 @@ function renderGrid() {
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
       <th class="g-num" scope="col"><span class="g-num__head">BiS<button class="info-btn info-btn--small" type="button" aria-label="Om BiS-tallet" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
     </tr></thead>
-    ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">Ingen har et item som heter det som mål.</td></tr></tbody>`}
+    ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">${search.words.length ? 'Ingen har et item som heter det som mål.' : 'Ingen her har den fargen.'}</td></tr></tbody>`}
     <tbody>${rows.map((r) => gridRow(r, hitsOf(r))).join('')}</tbody>`;
 }
 
