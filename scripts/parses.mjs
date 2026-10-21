@@ -148,39 +148,47 @@ async function fetchRankings(url, token, members, cfg, zoneId, size) {
   return { rankings, failures, points, rateLimited };
 }
 
+const totalKills = (p) => (p?.kills || []).reduce((n, k) => n + k, 0);
+
 // One tier's parses per slug, { avg, best: [per boss, null if not killed], kills }, from its
-// rankings. kept: last run's parses for this same tier, for anyone whose lookup failed
-function tierParses(raid, members, rankings, kept) {
+// rankings. kept: last run's parses for this same tier, for anyone whose lookup failed or
+// whose answer shows fewer kills than they had (kills never go down: Warcraft Logs
+// sometimes answers with a character's rankings half or wholly missing, and taking that
+// would make their old 99s news again when the rest comes back; see events.mjs)
+export function tierParses(raid, members, rankings, kept) {
   const parses = {};
   for (const m of members) {
-    const r = rankings[m.slug];
-    if (r === undefined) {
-      if (kept?.[m.slug]) parses[m.slug] = kept[m.slug];
-      continue;
-    }
-    // Another tier's answer (config changed mid-run, say) isn't this tier's parses
-    if (!r || r.zone !== raid.id) continue;
-    const byBoss = new Map((r.rankings || []).map((x) => [x.encounter?.id, x]));
-    // Whole numbers per boss (95.8 shows as 95, as on Warcraft Logs); none without a kill
-    const best = raid.bosses.map((b) => {
-      const x = byBoss.get(b.id);
-      return x?.totalKills && x.rankPercent != null ? Math.floor(x.rankPercent) : null;
-    });
-    if (best.every((v) => v == null)) continue;
-    // Warcraft Logs' own average; if it's missing, the same thing from the bosses here
-    const killed = best.filter((v) => v != null);
-    const avg = r.bestPerformanceAverage ?? killed.reduce((n, v) => n + v, 0) / killed.length;
-    const kills = raid.bosses.map((b) => byBoss.get(b.id)?.totalKills || 0);
-    parses[m.slug] = { avg: Math.round(avg * 10) / 10, best, kills };
+    const now = parsesOf(raid, rankings[m.slug]);
+    const before = kept?.[m.slug];
+    if (before && (rankings[m.slug] === undefined || totalKills(now) < totalKills(before))) parses[m.slug] = before;
+    else if (now) parses[m.slug] = now;
   }
   return parses;
+}
+
+// One character's parses for a tier from Warcraft Logs' answer, or null if it has none
+function parsesOf(raid, r) {
+  // Another tier's answer (config changed mid-run, say) isn't this tier's parses
+  if (!r || r.zone !== raid.id) return null;
+  const byBoss = new Map((r.rankings || []).map((x) => [x.encounter?.id, x]));
+  // Whole numbers per boss (95.8 shows as 95, as on Warcraft Logs); none without a kill
+  const best = raid.bosses.map((b) => {
+    const x = byBoss.get(b.id);
+    return x?.totalKills && x.rankPercent != null ? Math.floor(x.rankPercent) : null;
+  });
+  if (best.every((v) => v == null)) return null;
+  // Warcraft Logs' own average; if it's missing, the same thing from the bosses here
+  const killed = best.filter((v) => v != null);
+  const avg = r.bestPerformanceAverage ?? killed.reduce((n, v) => n + v, 0) / killed.length;
+  const kills = raid.bosses.map((b) => byBoss.get(b.id)?.totalKills || 0);
+  return { avg: Math.round(avg * 10) / 10, best, kills };
 }
 
 // The same tier: zone and size (Naxxramas at 20 isn't Naxxramas at 40)
 const sameTier = (a, b) => a?.id === b?.id && a?.size === b?.size;
 
 // members: the characters to look up (with name, slug, spec); previous: last run's
-// { raid, parses, past: [{ raid, parses }] }, kept for anyone whose lookup fails.
+// { raid, parses, past: [{ raid, parses }] }, kept for anyone whose lookup fails or comes back short.
 // refreshPast: look the older tiers up again (once a day; their parses rarely change, and
 // every tier costs as many points as the current one). Returns the same shape
 export async function fetchParses(members, cfg, previous, { refreshPast = true } = {}) {
