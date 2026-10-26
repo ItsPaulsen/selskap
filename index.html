@@ -34,7 +34,7 @@
   <!-- Logged in and remembered (the flag holds only the expiry): show the logout icon from
        the first paint (app.js takes over), and as many skeleton tiles as last time (two
        while levelling). The news pill's skeleton too, when there was one last time -->
-  <script>try { if (Number(localStorage.getItem('officer-remembered')) > Date.now()) document.documentElement.classList.add('is-unlocked'); if (localStorage.getItem('officer-tiles') === '2') document.documentElement.classList.add('is-two-tiles'); if (localStorage.getItem('news') === '1') document.documentElement.classList.add('has-news'); } catch { /* storage blocked */ }</script>
+  <script>try { const theme = localStorage.getItem('theme'); if (theme) document.documentElement.dataset.theme = theme; if (Number(localStorage.getItem('officer-remembered')) > Date.now()) document.documentElement.classList.add('is-unlocked'); if (localStorage.getItem('officer-tiles') === '2') document.documentElement.classList.add('is-two-tiles'); if (localStorage.getItem('news') === '1') document.documentElement.classList.add('has-news'); } catch { /* storage blocked */ }</script>
 </head>
 <body>
   <!-- The backdrop band: art, slow drifting fog (three texture layers) and a veil, in one
@@ -118,6 +118,8 @@
   </main>
 
   <footer class="foot">
+    <!-- The theme picker (themes.mjs) -->
+    <div class="menu" id="theme-menu"></div>
     <!-- Lock to get in, logout once in; both icons are here so the right one shows from
          the first paint (the head script sets is-unlocked). Tabler lock / logout -->
     <button class="officer-btn" id="officer-btn" type="button" aria-label="Offisersvisning">

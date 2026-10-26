@@ -4,6 +4,7 @@ import {
 } from './officer-rules.mjs';
 import { CLASSES, specIcon } from './classes.mjs';
 import { linkedMember } from './links.mjs';
+import { themeInit } from './themes.mjs';
 import { searchTerms as terms, itemSearch, rowMatches, itemHits as itemHitsIn } from './search.mjs';
 import {
   $, esc, ICON_URL, reduceMotion, SPINNER, MOTION, phoneLayout, tabler, menu, dragScroll, sheetInit, showSheet, infoPopover,
@@ -691,6 +692,7 @@ function bind() {
 }
 
 async function init() {
+  themeInit($('#theme-menu'));
   // A remembered officer login, read while the roster loads
   const login = loadLogin();
   // CSS animations keep their clock running in a background tab; pause the fog there

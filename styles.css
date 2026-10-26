@@ -20,6 +20,18 @@
   --stone: #121316;
   --surface: #17181c;
   --panel: #1b1c21;
+  /* Frosted panels' near-black, at 60% over what's behind (the item tooltip, the Loot
+     Council's status bar) */
+  --glass: rgb(14 15 17 / 0.6);
+  /* The wallpaper in the backdrop band. A theme (below) swaps it and tints the surfaces
+     above, --glass, --active and --q-empty towards it */
+  --backdrop-art: url('assets/backdrop.webp');
+  --backdrop-position: center 65%;  /* which part of it the band shows */
+  --backdrop-size: cover;
+  --backdrop-opacity: 0.4;  /* lighter art needs less, to sit as calmly behind the cards */
+  --veil: 60%;  /* how much of the page's dark the veil lays over the art at the bottom */
+  --veil-top: calc(var(--veil) / 4);  /* and where it fades to, 60% of the way up */
+  --fog: 1;  /* how strong the drifting fog is */
   /* Lines and fields are white laid over whatever is under them, so they keep their contrast
      on every surface (the top three's tinted rows, sheets, menus). The amounts give the
      greys they started as on --surface: #26272c, #2a2b30 and #313238 */
@@ -71,6 +83,68 @@
 
   --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
+/* Themes (themes.mjs): the picker beside the officer button sets data-theme on <html>.
+   Standard is :root above. A theme is a wallpaper and the dark surfaces tinted towards it;
+   lines, fields, the veil and the browser's bars follow the surfaces on their own:
+   :root[data-theme="name"] { --backdrop-art: url('assets/…'); --backdrop-position: …;
+     --backdrop-size: …; --backdrop-opacity: …; --veil: …; --veil-top: …; --fog: …; --stone: …; --surface: …; --panel: …; --glass: …; --active: …;
+     --q-empty: …; }
+   The tints keep each surface's OKLCH lightness and only add hue, so contrast stays as is */
+/* Snø: snow and a fortress in a blizzard. Blue-violet (hue 275) like the snow's lavender
+   shadows, not a pure blue; the art is far lighter than Standard's, so less of it. The
+   user's own crop, the dwarf and the bear on the left, high up in it: shown from its top
+   and 1.6x as tall as the band (never narrower than it; 2000 / 1129 is its shape), which
+   brings them down where the band is least faded. 20% in, so phones keep them too */
+:root[data-theme="snow"] {
+  --backdrop-art: url('assets/backdrop-snow.webp');
+  --backdrop-position: 20% top;
+  --backdrop-size: max(100%, calc(var(--band-height) * 1.6 * 2000 / 1129)) auto;
+  --backdrop-opacity: 0.32;
+  /* Less veil and half the fog, so the scene shows through (it has its own blizzard) */
+  --veil: 35%;
+  --fog: 0.5;
+  --stone: #111319;
+  --surface: #16181f;
+  --panel: #1a1c24;
+  --glass: rgb(13 15 21 / 0.6);
+  --active: #535663;
+  --q-empty: #24262e;
+}
+/* Himmel: an island floating in the clouds. Sky blue (hue 240), from the sky and the
+   clouds' shadows; light like Snø, so as little of it and of the veil, and the island (the
+   lower half) in the band */
+:root[data-theme="sky"] {
+  --backdrop-art: url('assets/backdrop-sky.webp');
+  --backdrop-position: center 75%;
+  --backdrop-opacity: 0.32;
+  --veil: 35%;
+  --fog: 0.5;
+  --stone: #0d1419;
+  --surface: #12191f;
+  --panel: #161d23;
+  --glass: rgb(9 16 21 / 0.6);
+  --active: #4c5862;
+  --q-empty: #1f272d;
+}
+/* Skumring: a glowing river past a giant's skull at dusk. Purple (hue 300), from the dusk
+   sky and the mist. Dark already, so all of it, and the veil turned round: none at the
+   bottom, 40% higher up where the page's text starts. No fog (it has its own mist); low
+   enough for the river and the dwarf and bear */
+:root[data-theme="dusk"] {
+  --backdrop-art: url('assets/backdrop-dusk.webp');
+  --backdrop-position: center 80%;
+  --backdrop-opacity: 1;
+  --veil: 0%;
+  --veil-top: 40%;
+  --stone: #141219;
+  --surface: #19171f;
+  --panel: #1e1b24;
+  --glass: rgb(16 13 21 / 0.6);
+  --active: #585462;
+  --q-empty: #27242e;
+}
+/* Not drawn at all, rather than at --fog 0, so its animations don't run */
+:root[data-theme="dusk"] .fog { display: none; }
 * { box-sizing: border-box; }
 /* Selected text, on the page and in fields: the brand yellow at 30%, the text kept as it is
    (the browser's grey-white block was hard on the eyes) */
@@ -134,15 +208,16 @@ a[href] { cursor: pointer; }
 /* Each layer faded on its own (fading them together blends them differently) */
 .backdrop > * { position: absolute; inset: 0; mask-image: var(--band-fade); }
 .backdrop__art {
-  background: url('assets/backdrop.webp') center 65% / cover no-repeat;
+  background: var(--backdrop-art) var(--backdrop-position) / var(--backdrop-size) no-repeat;
   filter: saturate(0.75);
-  opacity: 0.4;
+  opacity: var(--backdrop-opacity);
 }
 /* Page-colored veil, darkest at the bottom where the grass is greenest; it dims the fog too */
 .backdrop__veil {
-  background: linear-gradient(to top, rgba(18, 19, 22, 0.6), rgba(18, 19, 22, 0.15) 60%);
+  background: linear-gradient(to top, color-mix(in srgb, var(--stone) var(--veil), transparent), color-mix(in srgb, var(--stone) var(--veil-top), transparent) 60%);
 }
 
+.fog { opacity: var(--fog); }
 /* Fog drifting across the art. After the classic CSS fog animation: three fog-texture
    layers, each two viewport widths wide (the texture twice), sliding left forever while
    their opacity pulses on different rhythms. Slowed down here, and moved with transform
@@ -920,6 +995,9 @@ button { -webkit-user-select: none; user-select: none; }
 /* Top-right corner of the page (scrolls away with the heading), out of the layout */
 .foot {
   position: absolute;
+  /* The theme picker, then the officer button; 8 apart, so their 40px touch areas meet */
+  display: flex;
+  gap: 8px;
   top: 8px;
   /* Plus the scrollbar width while the page is locked, so it doesn't shift either */
   right: calc(8px + var(--scrollbar-comp, 0px));
@@ -943,13 +1021,32 @@ button { -webkit-user-select: none; user-select: none; }
 .officer-btn:active { color: var(--bone); background: var(--field); }
 /* 40 to touch around the 32 you see (4 past every edge, still clear of the page's corner);
    the Loot Council's back button has the same */
-.officer-btn::after, .back::after { content: ''; position: absolute; inset: -4px; border-radius: 999px; }
+.officer-btn::after, .back::after, .menu__trigger--icon::after { content: ''; position: absolute; inset: -4px; border-radius: 999px; }
 @media (hover: hover) and (pointer: fine) {
   .officer-btn:hover { color: var(--bone); background: var(--field); }
 }
 .officer-btn__icon { width: 16px; height: 16px; }
 .officer-btn__icon--logout, .is-unlocked .officer-btn__icon--lock { display: none; }
 .is-unlocked .officer-btn__icon--logout { display: block; }
+/* The theme picker (themes.mjs): the officer button's ghost look, with the palette and a
+   chevron. 7 and 5 at the ends, as the glyphs sit unevenly in their boxes: 9 of space
+   either side of what you see */
+.menu__trigger--icon {
+  position: relative;
+  gap: 0;
+  height: 32px;
+  padding: 0 5px 0 7px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  transition: color 150ms var(--ease), background 150ms var(--ease);
+}
+.menu__trigger--icon svg, .menu__trigger--icon .menu__chevron { width: 16px; height: 16px; margin: 0; color: inherit; }
+.menu__trigger--icon:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; background: none; }
+.menu__trigger--icon:active, .menu__trigger--icon[aria-expanded="true"] { color: var(--bone); background: var(--field); }
+@media (hover: hover) and (pointer: fine) {
+  .menu__trigger--icon:hover { color: var(--bone); background: var(--field); }
+}
 /* The door (the heavy part) is on the left and only the thin arrow reaches right, so it looks
    off-centre: 1px right evens it out */
 .officer-btn__icon--logout { translate: 1px 0; }
@@ -1398,8 +1495,8 @@ button { -webkit-user-select: none; user-select: none; }
   /* Tighter than other popovers (16 and 16), towards Wowhead's own (about 8, and 3-4) */
   padding: 12px; border-radius: 12px;
   /* Frosted, as iOS's dark material: what's behind blurred and its colours lifted, under
-     a thinner near-black (#0e0f11 at 60%), so the text stays as easy to read */
-  background: rgb(14 15 17 / 0.6);
+     a thinner near-black (--glass), so the text stays as easy to read */
+  background: var(--glass);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%); }
 /* Its border in the item's quality colour at 50%, as the gear icons' frame but quieter

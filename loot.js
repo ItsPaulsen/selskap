@@ -14,6 +14,7 @@ import { authToken } from './officer-auth.mjs';
 import { raidToken } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
 import { CLASSES } from './classes.mjs';
+import { themeInit } from './themes.mjs';
 
 // WoWSims' item qualities by number, as the roster's names (the q-/t- colour classes)
 const QUALITY = ['POOR', 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'LEGENDARY', 'LEGENDARY'];
@@ -905,6 +906,7 @@ function loginInit(login) {
 
 // ── Start ──────────────────────────────────────────────────────────────────
 async function init() {
+  themeInit($('#theme-menu'));
   const login = loadLogin();
   const fog = $('.fog');
   const syncFog = () => fog?.classList.toggle('is-paused', document.hidden);
