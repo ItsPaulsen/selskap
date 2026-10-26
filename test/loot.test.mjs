@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, targetItems, lastReset, upgrade, isCraft, isLoot, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isCraft, isLoot, isInstanceLoot, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
@@ -336,4 +336,33 @@ test('a crafted item they have stays craft: green is raid loot the officers gave
   // Nor new loot this lockout, worn for the first time today
   const seen = { chars: { 1: { 101: new Date(NOW - 3600e3).toISOString() } } };
   assert.deepEqual(lootTable({ loot, members: [a], seen, phase: 1, config, now: NOW }).rows[0].lockout, []);
+});
+
+test('raid drops no one has as BiS: in Denne IDen, and offered to whoever can use them', () => {
+  const iso = (daysAgo) => new Date(NOW - daysAgo * DAY).toISOString();
+  const plate = { ...item({ armor: 4, stats: { 3: 30 } }) };
+  const lootPlus = { ...loot, zones: { 1: 'Molten Core' }, items: { ...loot.items, 300: plate } };
+  const a = mage(1, 'Ana', [{ slot: 'HEAD', id: 200 }]);
+  const b = mage(2, 'Ben');
+  const c = mage(3, 'Cia');
+  const warrior = { ...mage(4, 'Dag'), classId: 1 };
+  // Ana was given 200 (a drop, no one's BiS) this lockout; Ben got his BiS head
+  const overrides = parseEdits({
+    [editField.obtained(1, 200)]: { at: iso(0.2), award: true },
+    [editField.obtained(2, 100)]: { at: iso(0.2), award: true },
+  });
+  const table = lootTable({ loot: lootPlus, members: [a, b, c, warrior], seen: null, overrides, phase: 1, config, now: NOW });
+  const row = (name) => table.rows.find((r) => r.member.name === name);
+  assert.deepEqual(row('Ana').lockout, [200]);
+  // Cloth head 200: everyone but Ana, who has it (kept, with Angre, as she was given it);
+  // fewest items this lockout first (Cia, Dag), then fewest BiS
+  assert.deepEqual(takers(table, lootPlus, 200).map((t) => [t.row.member.name, t.cell.has]), [['Cia', false], ['Dag', false], ['Ana', true], ['Ben', false]]);
+  // Plate: only the warrior; not the mages, though anyone could put cloth on
+  assert.deepEqual(takers(table, lootPlus, 300).map((t) => t.row.member.name), ['Dag']);
+  // A worn sighting of someone else's ring this lockout counts too (raid loot), a craft doesn't
+  const seen = { chars: { 3: { 210: iso(0.1), 101: iso(0.1) } } };
+  assert.deepEqual(lootTable({ loot: lootPlus, members: [c], seen, phase: 1, config, now: NOW }).rows[0].lockout, [210]);
+  // Outside an instance (a PvP or world vendor's epic): not raid loot
+  assert.equal(isInstanceLoot(item({ sources: [{ kind: 'vendor', zone: 139 }] }), lootPlus.zones), false);
+  assert.equal(isInstanceLoot(item({ sources: [{ kind: 'drop', zone: 1 }] }), lootPlus.zones), true);
 });

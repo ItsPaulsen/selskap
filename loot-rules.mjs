@@ -47,6 +47,11 @@ export function isCraft(item, token = false) {
 // Raid loot (the search's list offers it after the targets): epic or better, from a boss, a
 // raid's token vendor (a vendor out in the world has an NPC, not a zone) or a main raid's token
 export const isLoot = (item, token = false) => Boolean(item) && item.quality >= 4 && (token || (item.sources || []).some((s) => s.kind === 'drop' || (s.kind === 'vendor' && s.zone)));
+// Stricter, for loot that's no one's BiS: dropped or sold inside an instance (zones: the ones
+// WoWSims names, loot.json's), so PvP and world vendors' epics stay out of the search and
+// Denne IDen. A main raid's token counts too
+export const isInstanceLoot = (item, zones, token = false) => Boolean(item) && item.quality >= 4
+  && (token || (item.sources || []).some((s) => (s.kind === 'drop' || s.kind === 'vendor') && zones?.[s.zone]));
 
 // What one item is worth to a spec: its stats times the spec's weights, plus its weapon DPS
 // times the weight for the slot it's in. Null without weights or the item.
@@ -142,16 +147,19 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       const t = Date.parse(mark.at);
       if (!(dates.get(Number(i)) <= t)) dates.set(Number(i), t);
     }
-    // Targets that became theirs since the reset
+    // Raid loot that became theirs since the reset: their targets, and any other raid drop (an
+    // upgrade that's no one's BiS, or before WoWSims has lists). A crafted target isn't the
+    // officers' to hand out, so it's left out, as from the BiS count
     const dated = [...dates];
-    // (raid loot only, as the BiS count: a crafted piece isn't the officers' to hand out)
     const targets = new Set(cells.filter((c) => c.item && !c.craft).map((c) => group(c.item)));
-    const lockout = dated.filter(([i, t]) => t >= reset && targets.has(group(i))).map(([i]) => i);
+    const raidLoot = (i) => targets.has(group(i)) || isInstanceLoot(loot.items[i], loot.zones, raidToken(repo, i));
+    const lockout = dated.filter(([i, t]) => t >= reset && raidLoot(i)).map(([i]) => i);
 
     // key: who the row is on the page (the slug until the roster has IDs)
     // marked: their officer awards and marks, by item ID ({ at, award }); got: when each item
-    // became theirs (ms; none for what they had before we watched)
-    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights: specData?.weights || null, cells, lockout, marked, got: Object.fromEntries(dates) };
+    // became theirs (ms; none for what they had before we watched); owned: the item groups
+    // they have
+    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights: specData?.weights || null, cells, lockout, marked, got: Object.fromEntries(dates), owned };
   });
 
   // Who still needs each item group (the rows themselves: an ID could be missing, from a
@@ -211,6 +219,31 @@ export function targetItems(table) {
   return [...counts.values()];
 }
 
+// Who could take a raid drop that no one still needs as BiS (no lists yet, or it's no one's):
+// raiders whose class can use it, in their own armour type, who don't have it (or were just
+// given it, so Angre stays). The one who got the least this lockout first, then fewest BiS,
+// then the biggest upgrade. Each entry is { row, cell } as wantedBy's, the cell standing in
+// for the slot it would go in: { slot, upgrade, has, marked }
+export function takers(table, loot, itemId) {
+  const it = loot.items[itemId];
+  const g = itemGroup(loot.source.repo, itemId);
+  const out = [];
+  for (const row of table.rows) {
+    const classId = row.member.classId;
+    if (ARMOR_SLOTS.has(it?.type) && it.armor && it.armor !== MAX_ARMOR[classId]) continue;
+    const slot = SLOT_TYPE.findIndex((_, s) => fitsSlot(it, s, classId));
+    if (slot < 0) continue;
+    const has = row.owned.has(g);
+    const marked = row.marked[itemId] || null;
+    if (has && !marked?.award) continue;
+    out.push({ row, cell: { slot, has, marked, upgrade: has ? null : upgrade(loot, row.weights, row.worn, slot, itemId) } });
+  }
+  return out.sort((a, b) => a.row.lockout.length - b.row.lockout.length
+    || a.row.bis.have - b.row.bis.have
+    || (b.cell.upgrade ?? -Infinity) - (a.cell.upgrade ?? -Infinity)
+    || a.row.member.name.localeCompare(b.row.member.name, 'nb'));
+}
+
 // ── Picking a target by hand ───────────────────────────────────────────────
 // Which items can go in a slot for a character: the slot's item type, armour they can wear,
 // their class for class items, and for weapons what their class can hold (shields, dual
@@ -219,6 +252,8 @@ const SLOT_TYPE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11, 12, 12, 13, 13, 14];
 // By Blizzard's class ID: the heaviest armour (cloth 1 … plate 4) and ranged kinds
 const MAX_ARMOR = { 1: 4, 2: 4, 3: 3, 4: 2, 5: 1, 7: 3, 8: 1, 9: 1, 11: 2 };
 const RANGED_KINDS = { 1: [1, 2, 3, 6], 2: [5], 3: [1, 2, 3, 6], 4: [1, 2, 3, 6], 5: [8], 7: [7], 8: [8], 9: [8], 11: [4] };
+// The slots armour comes in, by item type (a cloak is cloth for everyone)
+const ARMOR_SLOTS = new Set([1, 3, 5, 6, 7, 8, 9, 10]);
 const SHIELDS = new Set([1, 2, 7]);
 const DUAL_WIELD = new Set([1, 3, 4, 7]);
 const HAND = { main: 1, one: 2, off: 3, two: 4 };

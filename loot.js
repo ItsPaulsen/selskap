@@ -9,7 +9,7 @@
 import { $, esc, ICON_URL, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll, phoneLayout } from './ui.mjs';
 import { itemTooltip, tooltipBody, itemTips } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
-import { lootTable, wantedBy, targetItems, isCraft, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, isCraft, isInstanceLoot, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
 import { raidToken } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
@@ -225,7 +225,7 @@ function clampLockout(count) {
 function lockoutInfo(pop) {
   const at = new Date(table.reset).toLocaleDateString('nb-NO', { weekday: 'long', day: 'numeric', month: 'short' });
   // The date ends in a full stop already ("7. okt.")
-  pop.textContent = `Nye BiS-items siden reset ${at}`;
+  pop.textContent = `Nye raid-items siden reset ${at}`;
 }
 
 // ── Grid ───────────────────────────────────────────────────────────────────
@@ -291,17 +291,31 @@ function setSearch(value) {
   renderGrid();
 }
 
-// The items the list offers for the search (every word in the name): only raid loot someone
-// still needs, the most needed first. Nobody needing it (no one's target, or everyone has it),
-// or crafted, quest and vendor items (nothing for officers to hand out): not offered
+// The items the list offers for the search (every word in the name): raid loot someone still
+// needs as BiS, the most needed first, then any other epic from an instance (no one's BiS,
+// everyone has it, or no lists yet), the highest item level first. Crafted, quest, PvP and world
+// vendor items (nothing for officers to hand out): not offered
 const SUGGESTIONS = 8;
 const SUGGEST_FROM = 2;
+let raidLootCache = null;
+// Every drop from an instance in the item data, by ID (once per loot.json)
+const raidLoot = () => {
+  if (raidLootCache?.loot !== loot) {
+    raidLootCache = { loot, ids: Object.keys(loot.items).map(Number).filter((id) => isInstanceLoot(item(id), loot.zones, raidToken(loot.source.repo, id))) };
+  }
+  return raidLootCache.ids;
+};
 function suggestions(query) {
   const words = searchTerms(query);
   const named = (id) => item(id) && words.every((w) => hasWord(item(id).name.toLowerCase(), w));
-  return targetItems(table).filter((t) => t.need && named(t.item) && !isCraft(item(t.item), raidToken(loot.source.repo, t.item)))
-    .sort((a, b) => b.need - a.need || item(a.item).name.localeCompare(item(b.item).name))
-    .slice(0, SUGGESTIONS);
+  const handOut = (id) => !isCraft(item(id), raidToken(loot.source.repo, id));
+  const needed = targetItems(table).filter((t) => t.need && named(t.item) && handOut(t.item))
+    .sort((a, b) => b.need - a.need || item(a.item).name.localeCompare(item(b.item).name));
+  const taken = new Set(needed.map((t) => t.item));
+  const other = raidLoot().filter((id) => !taken.has(id) && named(id))
+    .sort((a, b) => item(b).ilvl - item(a).ilvl || item(a).name.localeCompare(item(b).name))
+    .map((id) => ({ item: id, need: 0 }));
+  return [...needed, ...other].slice(0, SUGGESTIONS);
 }
 
 function renderSuggest() {
@@ -317,7 +331,7 @@ function renderSuggest() {
   // Two items of one name (versions with other stats, as AQ's Signet Ring, or of other phases):
   // each says who needs it in place of how many, which tells them apart (their item levels are
   // often the same)
-  const twice = new Set(hits.map((t) => item(t.item).name).filter((n, i, all) => all.indexOf(n) !== i));
+  const twice = new Set(hits.filter((t) => t.need).map((t) => item(t.item).name).filter((n, i, all) => all.indexOf(n) !== i));
   // Two names and "+N", or (fitWho, when that doesn't fit) one name and "+N"
   const needers = (id) => wantedBy(table, loot, id).filter(({ cell }) => !cell.has).map(({ row }) => row.member.name);
   const who = (names, shown) => (names.length > shown ? `${names.slice(0, shown).join(', ')} +${names.length - shown}` : names.join(', '));
@@ -326,9 +340,10 @@ function renderSuggest() {
     return `<button class="suggest${i === 0 ? ' is-active' : ''}" type="button" role="option" tabindex="-1" data-suggest="${t.item}">
       <span class="icon q-${quality(it)}"${iconStyle(it.icon)}></span>
       <span class="suggest__name t-${quality(it)}">${esc(it.name)}</span>
-      ${twice.has(it.name)
-    ? `<span class="suggest__count suggest__who" data-short="${esc(who(needers(t.item), 1))}" title="${t.need} trenger">${esc(who(needers(t.item), 2))}<span class="sr-only">: ${t.need} trenger</span></span>`
-    : `<span class="suggest__count" title="${t.need} trenger">${t.need}<span class="sr-only"> trenger</span></span>`}
+      ${!t.need ? ''
+    : twice.has(it.name)
+      ? `<span class="suggest__count suggest__who" data-short="${esc(who(needers(t.item), 1))}" title="${t.need} trenger">${esc(who(needers(t.item), 2))}<span class="sr-only">: ${t.need} trenger</span></span>`
+      : `<span class="suggest__count" title="${t.need} trenger">${t.need}<span class="sr-only"> trenger</span></span>`}
     </button>`;
   }).join('');
   if (!list.matches(':popover-open')) list.showPopover();
@@ -538,21 +553,27 @@ function wantState(row, cell, itemId) {
 
 // The list's order while the sheet shows an item, so awarding (which changes BiS counts and
 // upgrades) doesn't move anyone; opening it again sorts again
-let wantOrder = null; // { item, keys }
+let wantOrder = null; // { item, bis (which list), keys }
 
-// Everyone who needs the item, the most in need first (byNeed). None for a crafted or quest
-// item: it's theirs to get, not ours to hand out
+// Everyone who needs the item, the most in need first (byNeed). An item no one needs as BiS
+// (no lists yet, or it's no one's): everyone who could use it (takers, the one who got the
+// least this lockout first). None for a crafted or quest item: it's theirs to get, not ours to
+// hand out
 function wantedSection(itemId) {
   if (isCraft(item(itemId), raidToken(loot.source.repo, itemId))) return '';
   // Those who still need it; someone who has it is no candidate, unless it was just awarded
   // to them (they stay, with undo, so a misclick can be taken back)
   let list = wantedBy(table, loot, itemId).filter(({ cell }) => !cell.has || cell.marked?.award);
+  // Which of the two lists is kept while the sheet is open: awarding the last BiS need doesn't
+  // switch it to takers under the officer's hand
+  const bis = wantOrder?.item === itemId ? wantOrder.bis : list.some(({ cell }) => !cell.has);
+  if (!bis) list = takers(table, loot, itemId);
   if (wantOrder?.item === itemId) {
     const at = (x) => { const i = wantOrder.keys.indexOf(x.row.key); return i < 0 ? Infinity : i; };
     list.sort((a, b) => at(a) - at(b));
   } else {
-    list.sort(byNeed);
-    wantOrder = { item: itemId, keys: list.map((x) => x.row.key) };
+    if (bis) list.sort(byNeed);
+    wantOrder = { item: itemId, bis, keys: list.map((x) => x.row.key) };
   }
   const head = '<h3 class="cell-sub">Tildel item</h3>';
   if (!list.length) return `${head}<p class="sheet-note">Ingen trenger den.</p>`;
@@ -561,7 +582,7 @@ function wantedSection(itemId) {
       ${list.map(({ row, cell }) => `
       <div class="want-row" role="row">
         <span class="want-row__who" role="cell"${nameStyle(row.member)}>${esc(row.member.name)}</span>
-        <span role="cell"><b class="g-have">${row.bis.have}</b><span class="g-of">/${row.bis.of}</span></span>
+        <span role="cell">${row.bis.of ? `<b class="g-have">${row.bis.have}</b><span class="g-of">/${row.bis.of}</span>` : '<span class="g-dash" aria-label="Ingen BiS"></span>'}</span>
         <span class="${upClass(cell.has ? 0 : cell.upgrade).trim()}" role="cell">${cell.has ? percent(0) : cell.upgrade == null ? '' : percent(cell.upgrade)}</span>
         <span class="want-row__state" role="cell">${wantState(row, cell, itemId)}</span>
       </div>`).join('')}
