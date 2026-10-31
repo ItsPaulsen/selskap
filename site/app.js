@@ -429,7 +429,7 @@ function render() {
   $('#roster').innerHTML = list.length
     ? list.map((m) => renderRow(m, places)).join('')
     : state.sort === 'enchants'
-      ? '<li class="empty"><strong>No missing enchants.</strong>Everyone here is fully enchanted.</li>'
+      ? '<li class="empty"><strong>Ingen mangler enchant 🎉</strong></li>'
       : state.sort === 'parse' && !state.search
         ? '<li class="empty"><strong>Ingen parses her</strong></li>'
         : '<li class="empty"><strong>Ingen treff 😕</strong></li>';
@@ -447,8 +447,8 @@ function doneLoading() {
 function renderEmpty() {
   doneLoading();
   $('#roster').innerHTML = `<li class="empty">
-    <strong>No roster data yet.</strong>
-    Run the “Fetch roster” workflow in the repo’s Actions tab. The page fills in once it has finished.
+    <strong>Ingen data ennå</strong>
+    Kjør «Fetch roster» under Actions i GitHub. Siden fylles ut når den er ferdig.
   </li>`;
   $('.controls').hidden = true;
 }
@@ -601,7 +601,7 @@ function classChips(classIds) {
   // Chips for every class on the raid team; counts are live (they follow the search)
   const raiders = data.members.filter(inView);
   const chips = [
-    { value: '', icon: 'inv_bannerpvp_01', label: 'All classes' },
+    { value: '', icon: 'inv_bannerpvp_01', label: 'Alle klasser' },
     ...classIds.filter((id) => raiders.some((m) => m.classId === id)).map((id) => ({
       value: String(id), icon: `classicon_${CLASSES[id].name.toLowerCase()}`, label: CLASSES[id].name,
     })),
@@ -711,7 +711,7 @@ async function init() {
   } catch {
     doneLoading();
     $('.controls').hidden = true;
-    $('#roster').innerHTML = '<li class="empty"><strong>Could not load roster data.</strong>Check that data/roster.json exists in the repo.</li>';
+    $('#roster').innerHTML = '<li class="empty"><strong>Fikk ikke hentet medlemmene</strong>Prøv igjen om litt.</li>';
     return;
   }
   if (!next.data.members?.length) return renderEmpty();
