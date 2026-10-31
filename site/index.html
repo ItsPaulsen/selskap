@@ -26,11 +26,30 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#121316">
+  <!-- The backdrop art, the largest thing on the first screen: preloaded for the saved theme
+       (the same files as the themes in styles.css), so it doesn't wait for the stylesheet to
+       name it. Before the stylesheet, as a script after it would wait for it to load -->
+  <script>{ let theme = null; try { theme = localStorage.getItem('theme'); } catch { /* storage blocked */ } const link = document.createElement('link'); link.rel = 'preload'; link.as = 'image'; link.fetchPriority = 'high'; link.href = `assets/${{ snow: 'backdrop-snow', sky: 'backdrop-sky', dusk: 'backdrop-dusk' }[theme] || 'backdrop'}.webp`; document.head.append(link); }</script>
   <!-- Geist from the site itself (assets/fonts, SIL OFL): no waiting on Google's servers before
        the first paint. The Latin file is the one every page needs; preloaded so the text
        doesn't wait for styles.css to ask for it -->
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <!-- The page's script and every module it imports, fetched at once rather than one level
+       of imports after another -->
+  <link rel="modulepreload" href="app.js">
+  <link rel="modulepreload" href="ui.mjs">
+  <link rel="modulepreload" href="classes.mjs">
+  <link rel="modulepreload" href="links.mjs">
+  <link rel="modulepreload" href="themes.mjs">
+  <link rel="modulepreload" href="search.mjs">
+  <link rel="modulepreload" href="item-tips.mjs">
+  <link rel="modulepreload" href="officer-login.mjs">
+  <link rel="modulepreload" href="officer-rules.mjs">
+  <!-- The roster and the site settings, which app.js would otherwise only ask for once it runs.
+       The same requests as its fetches (see loadRoster), so those take these up -->
+  <link rel="preload" href="data/roster.json" as="fetch" crossorigin>
+  <link rel="preload" href="config.json" as="fetch" crossorigin>
   <!-- Logged in and remembered (the flag holds only the expiry): show the logout icon from
        the first paint (app.js takes over), and as many skeleton tiles as last time (two
        while levelling). The news pill's skeleton too, when there was one last time -->

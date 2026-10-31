@@ -10,9 +10,26 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#121316">
+  <!-- The backdrop art, the largest thing on the first screen: preloaded for the saved theme
+       (the same files as the themes in styles.css), so it doesn't wait for the stylesheet to
+       name it. Before the stylesheet, as a script after it would wait for it to load -->
+  <script>{ let theme = null; try { theme = localStorage.getItem('theme'); } catch { /* storage blocked */ } const link = document.createElement('link'); link.rel = 'preload'; link.as = 'image'; link.fetchPriority = 'high'; link.href = `assets/${{ snow: 'backdrop-snow', sky: 'backdrop-sky', dusk: 'backdrop-dusk' }[theme] || 'backdrop'}.webp`; document.head.append(link); }</script>
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="loot.css">
+  <!-- The page's script and every module it imports, fetched at once rather than one level
+       of imports after another -->
+  <link rel="modulepreload" href="loot.js">
+  <link rel="modulepreload" href="ui.mjs">
+  <link rel="modulepreload" href="item-tips.mjs">
+  <link rel="modulepreload" href="officer-login.mjs">
+  <link rel="modulepreload" href="loot-rules.mjs">
+  <link rel="modulepreload" href="officer-auth.mjs">
+  <link rel="modulepreload" href="loot-specs.mjs">
+  <link rel="modulepreload" href="search.mjs">
+  <link rel="modulepreload" href="classes.mjs">
+  <link rel="modulepreload" href="themes.mjs">
+  <link rel="modulepreload" href="officer-rules.mjs">
   <!-- Logged in and remembered (the flag holds only the expiry): the page's skeletons and the
        logout icon from the first paint, instead of the locked card (loot.js takes over) -->
   <script>try { const theme = localStorage.getItem('theme'); if (theme) document.documentElement.dataset.theme = theme; if (Number(localStorage.getItem('officer-remembered')) > Date.now()) document.documentElement.classList.add('is-unlocked'); } catch { /* storage blocked */ }</script>
