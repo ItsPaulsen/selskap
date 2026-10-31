@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="site/assets/icon-192.png" width="96" height="96" alt="">
+  <img src=".github/icon.png" width="96" height="96" alt="">
 </p>
 
 <h1 align="center">Selskap</h1>
