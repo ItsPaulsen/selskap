@@ -944,16 +944,27 @@ button { -webkit-user-select: none; user-select: none; }
   .talent-tree:last-child:nth-child(odd) { grid-column: auto; justify-self: stretch; width: auto; }
 }
 /* The tree's art (--art, set per tree) under a veil of the page's dark, so the talents and
-   their badges stay clear: darkest at the top, under the name */
+   their badges stay clear (the header band shades the name) */
 .talent-tree {
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background:
-    linear-gradient(color-mix(in srgb, var(--stone) 70%, transparent), color-mix(in srgb, var(--stone) 35%, transparent) 30%, color-mix(in srgb, var(--stone) 45%, transparent)),
+    linear-gradient(color-mix(in srgb, var(--stone) 35%, transparent), color-mix(in srgb, var(--stone) 45%, transparent)),
     var(--art) center / cover no-repeat var(--q-empty);
 }
-.talent-tree__head { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 10px; margin-bottom: 16px; }
+/* A header band across the top of the card: a flat shade over the art, edge to edge (the
+   card's padding out, its radius less the 1px border) */
+.talent-tree__head {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin: -16px -16px 16px;
+  padding: 8px 12px;
+  border-radius: 15px 15px 0 0;
+  background: color-mix(in srgb, var(--stone) 60%, transparent);
+}
 .talent-tree__icon { width: 24px; height: 24px; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
 .talent-tree__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }
 .talent-tree__points { font-size: 14px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
