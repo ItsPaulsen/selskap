@@ -1144,10 +1144,11 @@ button { -webkit-user-select: none; user-select: none; }
   gap: 8px;
   height: 48px;
   margin: 32px 0 16px;
-  /* 16 in, as the officer tiles under it (same radius), so their text lines up */
+  /* 16 in, as the officer tiles under it, so their text lines up; a pill at every width, as
+     the page's other buttons (the tiles are cards, this is a way to another page) */
   padding: 0 16px;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: 999px;
   background: var(--surface);
   box-shadow: var(--shadow-card);
   color: var(--bone);
@@ -1591,7 +1592,7 @@ button { -webkit-user-select: none; user-select: none; }
   .stats > .stat:nth-child(3), .stats > .stat--skeleton:nth-child(3) { display: none; }
   .stats:not([hidden]) ~ .card, .is-unlocked .stats[hidden] ~ .card { margin-top: 16px; }
   /* 8 above the tiles, as they're 8 apart here */
-  .loot-link { margin-bottom: 8px; border-radius: 16px; }
+  .loot-link { margin-bottom: 8px; }
   .loot-link:not([hidden]) + .stats, .is-unlocked:not(.is-two-tiles) .loot-link[hidden] + .stats { margin-top: 8px; }
   /* One step below the roster card's 24, as 24 is below its 32 on desktop */
   .stat { border-radius: 16px; }

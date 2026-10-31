@@ -162,16 +162,18 @@ function since(ms) {
   return new Date(ms).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
 }
 
-// Where the page's data comes from, in the info button's popover
-function syncInfo(pop) {
+// Where the page's data comes from, in the BiS heading's info button
+function bisInfo(pop) {
   const day = (ms, time = true) => new Date(ms).toLocaleString('nb-NO', { weekday: time ? 'long' : undefined, day: 'numeric', month: 'short', ...(time && { hour: '2-digit', minute: '2-digit' }) });
   const repo = loot.source.repo;
+  // A date ends with its own full stop ("30. okt."), "for 3 t siden" doesn't
+  const stop = (t) => (t.endsWith('.') ? t : `${t}.`);
   pop.innerHTML = `
     <dl class="info-list">
       <dt>Gear</dt>
-      <dd>Oppdatert ${esc(since(Date.parse(roster.updatedAt)))}. Hentet hver time, og oppdateres når spilleren logger ut.</dd>
+      <dd>Oppdatert ${esc(stop(since(Date.parse(roster.updatedAt))))} Hentes hver time; endres når spilleren logger ut.</dd>
       <dt>BiS</dt>
-      <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a> (${esc(repo)})${loot.source.date ? `, oppdatert ${esc(day(Date.parse(loot.source.date), false))}` : ''}. Oppdateres av seg selv når WoWSims endrer noe. Endrer en offiser noe, blir det stående.</dd>
+      <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a> ${esc(stop(`(${repo})${loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''}`))} Følger WoWSims av seg selv; det offiserer endrer, blir stående.</dd>
     </dl>`;
 }
 
@@ -528,7 +530,7 @@ function renderGrid() {
     <thead><tr>
       <th class="g-name" scope="col">Raider</th>
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
-      <th class="g-num" scope="col" aria-sort="${state.byBis ? 'descending' : 'none'}"><span class="g-num__head"><button class="g-sort${state.byBis ? ' is-on' : ''}" type="button" data-sort-bis aria-pressed="${state.byBis}" title="${state.byBis ? 'Tilbake til klasse' : 'Flest BiS først'}">${state.byBis ? tabler('sortDescending', 'g-sort__icon') : ''}BiS</button><button class="info-btn info-btn--small" type="button" aria-label="Om BiS-tallet" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
+      <th class="g-num" scope="col" aria-sort="${state.byBis ? 'descending' : 'none'}"><span class="g-num__head"><button class="g-sort${state.byBis ? ' is-on' : ''}" type="button" data-sort-bis aria-pressed="${state.byBis}" title="${state.byBis ? 'Tilbake til klasse' : 'Flest BiS først'}">${state.byBis ? tabler('sortDescending', 'g-sort__icon') : ''}BiS</button><button class="info-btn info-btn--small" type="button" aria-label="Om dataene" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
     </tr></thead>
     ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">${search.words.length ? 'Ingen har et item med det navnet som BiS.' : STATUS_EMPTY[state.status]}</td></tr></tbody>`}
     <tbody>${rows.map((r) => gridRow(r, hitsOf(r))).join('')}</tbody>`;
@@ -930,12 +932,7 @@ async function init() {
   gridSearchInit();
   // An old link to the item dropped view (?drop): the page has one view now
   if (location.search === '?drop') history.replaceState(null, '', location.pathname);
-  const info = document.querySelector('[data-sync-info]');
-  info.innerHTML = tabler('info', 'info-btn__icon');
-  infoPopover(info, $('#sync-info'), syncInfo);
-  infoPopover(() => document.querySelector('[popovertarget="bis-info"]'), $('#bis-info'), (pop) => {
-    pop.textContent = 'Teller bare raid-loot, det dere deler ut. Craft- og quest-items er ikke med.';
-  });
+  infoPopover(() => document.querySelector('[popovertarget="bis-info"]'), $('#bis-info'), bisInfo);
   const lockInfo = document.querySelector('[data-lockout-info]');
   lockInfo.innerHTML = tabler('info', 'info-btn__icon');
   infoPopover(lockInfo, $('#lockout-info'), lockoutInfo);

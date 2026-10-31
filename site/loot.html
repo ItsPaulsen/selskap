@@ -54,15 +54,9 @@
         <button class="pill-button lockout-more" id="lockout-more" type="button" aria-controls="lockout-list" hidden></button>
       </section>
 
-      <section class="card loot-grid-card" aria-labelledby="grid-title">
-        <header class="loot-card__head">
-          <!-- The title with an info button: where the gear and BiS come from, and how fresh -->
-          <div class="loot-card__titled">
-            <h2 class="loot-card__title" id="grid-title">Best in Slot</h2>
-            <button class="info-btn" type="button" aria-label="Om dataene" popovertarget="sync-info" data-sync-info></button>
-            <div class="popover popover--panel sync-info" id="sync-info" popover></div>
-          </div>
-        </header>
+      <!-- No title, as the roster's card: the search leads. Where the data comes from is in the
+           BiS heading's info button -->
+      <section class="card loot-grid-card" aria-label="Best in Slot">
         <!-- Item search: the targets light up as you type and a list of items drops down; picking
              one opens who should get it. The phase beside it; the armour chips filter the rows -->
         <div class="controls loot-controls" role="group" aria-label="Søk og filter">
@@ -84,8 +78,9 @@
           <div class="chips" id="armor-chips" role="group" aria-label="Filtrer på armour"></div>
         </div>
         <p class="loot-note" id="loot-note" hidden></p>
-        <!-- What the BiS column counts (its heading's info button; the heading is redrawn, this isn't) -->
-        <div class="popover popover--panel" id="bis-info" popover></div>
+        <!-- Where the gear and BiS come from (the BiS heading's info
+             button; the heading is redrawn, this isn't) -->
+        <div class="popover popover--panel bis-info" id="bis-info" popover></div>
         <div class="loot-scroll" id="loot-scroll">
           <table class="loot-grid" id="loot-grid">
               <!-- Skeleton rows until the data is in (loot.js replaces them), sized as the real grid -->
