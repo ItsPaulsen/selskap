@@ -968,17 +968,29 @@ button { -webkit-user-select: none; user-select: none; }
 .talent-tree__icon { width: 24px; height: 24px; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
 .talent-tree__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }
 .talent-tree__points { font-size: 14px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+/* A tree with no points: its name and points in muted ink, its icon grey as an untaken talent */
+.talent-tree__head.is-empty { color: var(--muted); }
+.talent-tree__head.is-empty .talent-tree__icon { filter: grayscale(1) brightness(0.8); }
 .talent-grid { position: relative; margin: 0 auto; }
+/* The icon in its own layer inside the border, so an untaken talent's grey only takes the
+   icon and its border stays the standard 1px line; a taken one's a 1.5px ring in its colour.
+   The icon's radius the cell's less the border */
 .talent {
   position: absolute;
   width: 40px;
   height: 40px;
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: 8px;
+}
+.talent__icon {
+  display: block;
+  height: 100%;
+  border-radius: 7px;
   background: var(--q-empty) center / 108% no-repeat;
   filter: grayscale(1) brightness(0.8);
 }
-.talent.is-partial, .talent.is-max { filter: none; }
+.talent.is-partial, .talent.is-max { border-width: 1.5px; }
+.talent.is-partial .talent__icon, .talent.is-max .talent__icon { border-radius: 6.5px; filter: none; }
 .talent.is-partial { border-color: var(--good); color: var(--good); }
 .talent.is-max { border-color: var(--level); color: var(--level); }
 .talent__rank {
@@ -994,10 +1006,13 @@ button { -webkit-user-select: none; user-select: none; }
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.talent-arrow { position: absolute; color: var(--field-hover); background: currentColor; }
+/* Untaken: a see-through white, twice the fields' hover so it reads over the art. The line
+   stops where the head starts, so the two don't overlap into a brighter band */
+.talent-arrow { position: absolute; color: rgb(255 255 255 / 0.24); background: linear-gradient(currentColor, currentColor) no-repeat; }
 .talent-arrow.is-taken { color: var(--level); }
-.talent-arrow--down { width: 2px; }
-.talent-arrow:is(.talent-arrow--right, .talent-arrow--left) { height: 2px; }
+.talent-arrow--down { width: 2px; background-size: 100% calc(100% - 5px); }
+.talent-arrow:is(.talent-arrow--right, .talent-arrow--left) { height: 2px; background-size: calc(100% - 5px) 100%; }
+.talent-arrow--left { background-position: right; }
 /* The head: 8 wide and 5 long, its tip on the talent's edge */
 .talent-arrow::after { content: ''; position: absolute; border: 4px solid transparent; }
 .talent-arrow--down::after { left: -3px; bottom: 0; border-top: 5px solid currentColor; border-bottom: 0; }
@@ -1120,6 +1135,8 @@ button { -webkit-user-select: none; user-select: none; }
   transition: background 150ms var(--ease), color 150ms var(--ease);
 }
 .chip__icon { width: 20px; height: 20px; border-radius: 50%; background: var(--q-empty) center / 108% no-repeat; }
+/* Their split, the tab's label, in even-width digits */
+.chip__split { font-variant-numeric: tabular-nums; }
 /* Active chip uses the old tab's active surface with primary ink */
 .chip[aria-pressed="true"] { background: var(--active); color: var(--bone); }
 

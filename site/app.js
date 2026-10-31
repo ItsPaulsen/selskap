@@ -221,6 +221,9 @@ function renderDetail(m, st, figureReady = true) {
   </div>${renderParses(m)}${renderTalents(m)}</div>`;
 }
 
+// A talent group's points per tree, in the game's order
+const talentSplit = (m, g) => (TALENT_TREES[m.classId] || []).map(([tree]) => g.points[tree] || 0);
+
 // The talents under the parses (under the gear while levelling): a card per talent group, as
 // the armory has them, the active first; with no dual spec yet, an empty second card, as an
 // empty gear slot shows. Each opens its trees: the spec's icon, its name under Aktiv or
@@ -231,7 +234,7 @@ function renderTalents(m) {
   if (!groups.length) return '';
   const trees = TALENT_TREES[m.classId] || [];
   const card = (g, i) => {
-    const points = trees.map(([tree]) => g.points[tree] || 0);
+    const points = talentSplit(m, g);
     return `<button class="talent-card" type="button" data-talents="${esc(m.slug)}" data-group="${i}">
       <span class="talent-card__icon" style="background-image:url('${ICON_URL(specIcon(m.classId, g.name))}')"></span>
       <span class="talent-card__text">
@@ -1415,12 +1418,13 @@ function drawTalentTree(tree, taken, icon) {
     const r = rank(t);
     const max = t.text.length;
     const state = r === 0 ? '' : r === max ? ' is-max' : ' is-partial';
-    return `<span class="talent${state}" data-talent="${t.id}" style="left:${t.col * step}px;top:${t.row * step}px;background-image:url('${ICON_URL(t.icon)}')">
+    return `<span class="talent${state}" data-talent="${t.id}" style="left:${t.col * step}px;top:${t.row * step}px">
+      <span class="talent__icon" style="background-image:url('${ICON_URL(t.icon)}')"></span>
       ${r ? `<span class="talent__rank">${r}/${max}</span>` : ''}
     </span>`;
   }).join('');
   return `<section class="talent-tree" aria-label="${esc(tree.name)}: ${points}" style="--art:url('${TALENT_ART(tree)}')">
-    <header class="talent-tree__head">
+    <header class="talent-tree__head${points ? '' : ' is-empty'}">
       <span class="talent-tree__icon" style="background-image:url('${ICON_URL(icon)}')"></span>
       <span class="talent-tree__name">${esc(tree.name)}</span>
       <span class="talent-tree__points">${points}</span>
@@ -1446,12 +1450,18 @@ async function openTalents(slug, index = 0) {
   talentMember = m;
   const sheet = $('#talent-sheet');
   sheet.querySelector('.sheet__title').innerHTML = `<span style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span>`;
-  // A chip per group with dual spec: the spec's icon and name, the one opened pressed
+  // A chip per group with dual spec: the spec's icon and its split (two of a spec tell apart by
+  // it), named in full for screen readers and on hover; the one opened pressed
   const chips = $('#talent-chips');
   chips.parentElement.hidden = groups.length < 2;
-  chips.innerHTML = groups.map((g, i) => `<button class="chip" type="button" data-group="${i}" aria-pressed="${i === index}">
-      <span class="chip__icon" style="background-image:url('${ICON_URL(specIcon(m.classId, g.name))}')"></span>${esc(g.name.replace(' Combat', ''))}
-    </button>`).join('');
+  const trees = TALENT_TREES[m.classId] || [];
+  chips.innerHTML = groups.map((g, i) => {
+    const points = talentSplit(m, g);
+    const label = `${g.name.replace(' Combat', '')}: ${trees.map(([tree], j) => `${tree} ${points[j]}`).join(', ')}`;
+    return `<button class="chip" type="button" data-group="${i}" aria-pressed="${i === index}" aria-label="${esc(label)}" title="${esc(label)}">
+      <span class="chip__icon" style="background-image:url('${ICON_URL(specIcon(m.classId, g.name))}')"></span><span class="chip__split">${points.join('/')}</span>
+    </button>`;
+  }).join('');
   drawTalentGroup(m, groups[index]);
   showSheet(sheet);
 }
