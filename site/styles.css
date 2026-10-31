@@ -45,9 +45,11 @@
   --scrim: rgb(0 0 0 / 0.6);  /* the dim behind a sheet or dialog */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);  /* design system's --motion-default easing, 150ms */
   /* Backdrop band (art, fog, veil): how tall it is and how it fades out upward.
-     An eased curve rather than a straight line, so the top has no visible edge. */
+     An eased curve rather than a straight line, so the top has no visible edge. The last
+     2px are fully clear: the band's top edge sits on a part pixel, and the GPU now and then
+     drew that row of the moving fog unmasked, a white line flickering across the page */
   --band-height: 80vh;
-  --band-fade: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.85) 20%, rgb(0 0 0 / 0.62) 38%, rgb(0 0 0 / 0.4) 54%, rgb(0 0 0 / 0.22) 68%, rgb(0 0 0 / 0.1) 80%, rgb(0 0 0 / 0.03) 91%, transparent 100%);
+  --band-fade: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.85) 20%, rgb(0 0 0 / 0.62) 38%, rgb(0 0 0 / 0.4) 54%, rgb(0 0 0 / 0.22) 68%, rgb(0 0 0 / 0.1) 80%, rgb(0 0 0 / 0.03) 91%, transparent calc(100% - 2px));
   --bone: #ebedf0;
   --muted: #999da5;
   /* Tertiary ink, a step below --muted (as the design system's --ink-tertiary is below its
@@ -148,6 +150,8 @@
 }
 /* Not drawn at all, rather than at --fog 0, so its animations don't run */
 :root[data-theme="dusk"] .fog { display: none; }
+/* The band in whole pixels, so its top edge doesn't fall between two (80vh rarely is) */
+@supports (height: round(1px, 1px)) { :root { --band-height: round(80vh, 1px); } }
 * { box-sizing: border-box; }
 /* Selected text, on the page and in fields: the brand yellow at 30%, the text kept as it is
    (the browser's grey-white block was hard on the eyes) */
