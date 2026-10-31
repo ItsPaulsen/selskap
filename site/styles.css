@@ -1691,12 +1691,12 @@ button { -webkit-user-select: none; user-select: none; }
    lines, 19 for the name) */
 .item-pop .item-tip { padding: 0; font-size: 13px; line-height: 17px; }
 .item-pop__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.item-pop__name { display: block; font-size: 15px; line-height: 19px; font-weight: 500; text-shadow: var(--text-halo); }
+.item-pop__name { display: block; font-size: 15px; line-height: 19px; font-weight: 500; }
 /* A talent's text keeps the game's line breaks; its next rank a line apart from the rank it has */
 .talent-tip__text { white-space: pre-line; }
 .talent-tip__next { margin-top: 8px; }
 /* Wowhead's label on the name's line ("SoD Phase 2"): their grey, not bold */
-.item-pop__tag { flex: none; font-size: 13px; line-height: 19px; color: var(--q-poor); text-shadow: var(--text-halo); }
+.item-pop__tag { flex: none; font-size: 13px; line-height: 19px; color: var(--q-poor); }
 
 /* Item sheet (touch screens' item tooltip): a bottom sheet at any width, so it has the
    bottom sheet's drag handle and cap here too */
@@ -1707,7 +1707,7 @@ button { -webkit-user-select: none; user-select: none; }
 .item-sheet__title .icon { flex: none; width: 32px; height: 32px; border: 1px solid; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
 /* Wowhead's tooltip, in the site's type and Wowhead's colours (q = their yellow); 24 from
    the sheet's sides and bottom with the scroll area's 12 */
-.item-tip { padding: 4px 8px 12px; font-size: 14px; line-height: 20px; text-shadow: var(--text-halo); }
+.item-tip { padding: 4px 8px 12px; font-size: 14px; line-height: 20px; }
 .item-tip table { width: 100%; border-collapse: collapse; }
 .item-tip td, .item-tip th { padding: 0; vertical-align: top; }
 .item-tip th { font-weight: 400; text-align: right; }

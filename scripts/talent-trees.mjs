@@ -38,8 +38,10 @@ async function talentTabs() {
 
 // A rank's text as plain text with line breaks: Wowhead's texts carry its own markup (notes
 // for its calculator in comments, spans, line breaks, now and then a table), and in Classic
-// Season of Discovery's changes in brackets ("[S03 - Tuning ...: ...]"), which only clutter,
-// unless they're all there is
+// Season of Discovery's changes in brackets: "[S03 - Tuning ...: new / old]" where it rewrites
+// a part (the old part is kept), "[S03 - Tuning ...: added]" or "[added]" where it adds one
+// (dropped)
+const sod = /\[(?:<span class='q2'>S03 - [^<]*<\/span>:\s*)?<span class='q9'>[\s\S]*?<\/span>([^[\]]*)\]/g;
 const plain = (html) => {
   const text = (s) => s
     .replace(/<!--[\s\S]*?-->/g, '')
@@ -49,7 +51,7 @@ const plain = (html) => {
     .replace(/[ \t]+/g, ' ')
     .replace(/ *\n */g, '\n')
     .trim();
-  return text(html.replace(/\[<span class='q2'>S03 - [^\]]*\]/g, '')) || text(html);
+  return text(html.replace(sod, (_, rest) => rest.match(/^\s*\/\s*([\s\S]*)$/)?.[1] ?? ''));
 };
 
 const [{ talents, spells }, tabs] = await Promise.all([wowhead(), talentTabs()]);
