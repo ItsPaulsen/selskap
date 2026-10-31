@@ -20,19 +20,8 @@ Warcraft Logs) and commits `site/data/`. Vercel serves `site/` as it is, plus th
 node scripts/serve.mjs
 ```
 
-Open http://localhost:4321. To fetch fresh data yourself:
-
-```bash
-CLIENT_ID=… CLIENT_SECRET=… node scripts/fetch.mjs
-```
-
-## Test
-
-```bash
-node --test
-```
-
-Nothing to install. GitHub runs the tests on every push that changes code.
+Serves the site on port 4321, routed as on Vercel. The data is what the hourly fetch last
+committed, so `git pull` first.
 
 ## Where things are
 
@@ -81,16 +70,20 @@ the next fetch.
 
 ## Switching to WoW Forever
 
-Switch once Blizzard's API has Forever characters.
+Switch once Blizzard's API has Forever characters. Forever has no realms, only rulesets
+(ours: PvP). Blizzard's API addresses a guild by realm slug, so `realm` becomes the slug it
+gives the PvP ruleset (the guild's armory URL shows it).
 
 1. **Check the new values first:** Actions → *Check guild* → Run workflow, with the new
-   namespace, realm, guild and Warcraft Logs site. It changes nothing; a red run says what's wrong.
+   namespace, ruleset slug (the `realm` field), guild and Warcraft Logs site. It changes
+   nothing; a red run says what's wrong.
 2. **Edit `site/config.json`:**
 
    | Key | Now | Forever |
    |---|---|---|
    | `namespace` | `profile-classic1x-eu` | Forever's profile namespace |
-   | `realm` / `guild` | `living-flame` / `selskap` | Slugs from the armory URL |
+   | `realm` | `living-flame` | The PvP ruleset's slug |
+   | `guild` | `selskap` | The new guild's slug |
    | `gearMinLevel` | `60` | `1` |
    | `warcraftlogs` | `https://sod.warcraftlogs.com` | Forever's Warcraft Logs site |
    | `raidZones` | Scarlet Enclave, Naxxramas | Remove it until a raid is logged, then `[{ "name": "Hyjal Summit", "size": 20 }, { "name": "Barrow Deeps", "size": 10, "current": true }]` |
