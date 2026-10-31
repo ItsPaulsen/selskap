@@ -237,6 +237,34 @@
     </div>
   </dialog>
 
+  <!-- A character's talents, from a talent card under the gear: the class's three trees side by
+       side (stacked on phones), a chip per talent group with dual spec (app.js, openTalents) -->
+  <dialog class="sheet sheet--full sheet--dialog" id="talent-sheet" aria-labelledby="talent-sheet-title">
+    <div class="sheet__inner">
+      <header class="sheet__header">
+        <h2 class="sheet__title" id="talent-sheet-title"></h2>
+        <div class="sheet__actions">
+          <button class="sheet__close" type="button" aria-label="Om talentene" popovertarget="talent-info" data-sheet-info></button>
+          <button class="sheet__close" type="button" aria-label="Lukk" data-sheet-close></button>
+        </div>
+      </header>
+      <!-- Where the talents come from (design system Popover); inside the sheet so the modal
+           doesn't make it inert -->
+      <div class="popover popover--panel" id="talent-info" popover></div>
+      <!-- A talent's tooltip, as the gear's (item-pop) -->
+      <div class="popover popover--panel item-pop" id="talent-pop" popover="manual" role="tooltip"><div class="item-tip"></div></div>
+      <div class="sheet__body scroll-area" data-scroll-area>
+        <div class="scroll-area__viewport sheet__scroll">
+          <div class="sheet__chips" hidden>
+            <div class="chips" id="talent-chips" role="group" aria-label="Talentgruppe"></div>
+          </div>
+          <div class="talent-trees"></div>
+        </div>
+        <div class="scroll-area__bar" aria-hidden="true"><div class="scroll-area__thumb"></div></div>
+      </div>
+    </div>
+  </dialog>
+
   <!-- The hall of fame: each raid's best three and the race's first three (scripts/fame.mjs) -->
   <dialog class="sheet" id="fame-sheet" aria-labelledby="fame-sheet-title">
     <div class="sheet__inner">

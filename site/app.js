@@ -2,7 +2,7 @@ import {
   STALE_DAYS, needsEnchant, isRaider, atMaxLevel, behindBy, behindXpShare, teamMedian, teamLevels, levelling,
   officerLists, KIT_DAYS,
 } from './officer-rules.mjs';
-import { CLASSES, classIcon } from './classes.mjs';
+import { CLASSES, classIcon, TALENT_TREES, specIcon } from './classes.mjs';
 import { linkedMember } from './links.mjs';
 import { themeInit } from './themes.mjs';
 import { searchTerms as terms, itemSearch, rowMatches, itemHits as itemHitsIn } from './search.mjs';
@@ -218,7 +218,34 @@ function renderDetail(m, st, figureReady = true) {
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
     <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}${m.ilvl ? `<span class="doll-ilvl"><b>${m.ilvl}</b> ilvl</span>` : ''}</div>
     <div class="doll-col right">${col(PAPERDOLL.right)}<div class="jewellery">${col(PAPERDOLL.jewellery)}</div></div>
-  </div>${renderParses(m)}</div>`;
+  </div>${renderParses(m)}${renderTalents(m)}</div>`;
+}
+
+// The talents under the parses (under the gear while levelling): a card per talent group, as
+// the armory has them, the active first; with no dual spec yet, an empty second card, as an
+// empty gear slot shows. Each opens its trees: the spec's icon, its name under Aktiv or
+// Inaktiv, then on the right the points in the class's three trees in the game's order
+// (0/20/31, as players write it; the trees by name on hover) and a chevron
+function renderTalents(m) {
+  const groups = m.talents || [];
+  if (!groups.length) return '';
+  const trees = TALENT_TREES[m.classId] || [];
+  const card = (g, i) => {
+    const points = trees.map(([tree]) => g.points[tree] || 0);
+    return `<button class="talent-card" type="button" data-talents="${esc(m.slug)}" data-group="${i}">
+      <span class="talent-card__icon" style="background-image:url('${ICON_URL(specIcon(m.classId, g.name))}')"></span>
+      <span class="talent-card__text">
+        <span class="talent-card__state${g.active ? ' is-active' : ''}">${g.active ? 'Aktiv' : 'Inaktiv'}</span>
+        <span class="talent-card__name">${esc(g.name.replace(' Combat', ''))}</span>
+      </span>
+      <span class="talent-card__points" title="${esc(trees.map(([tree], j) => `${tree} ${points[j]}`).join(', '))}">${points.join('/')}</span>
+      ${tabler('chevronRight', 'talent-card__chevron')}
+    </button>`;
+  };
+  return `<section class="talents" aria-label="Talenter">
+    ${groups.map(card).join('')}
+    ${groups.length < 2 ? '<div class="talent-card talent-card--empty">Ingen dual spec ennå</div>' : ''}
+  </section>`;
 }
 
 // The level, in yellow as part of the name ("42 Runaldo"): only while a character is below max
@@ -713,6 +740,8 @@ function bind() {
   $('#roster').addEventListener('click', (e) => {
     const parses = e.target.closest('[data-parses]');
     if (parses) return openParseSheet(parses.dataset.parses);
+    const talents = e.target.closest('[data-talents]');
+    if (talents) return openTalents(talents.dataset.talents, Number(talents.dataset.group));
     // Touch screens have no hover for the tooltip: a tap on an item (icon or name) shows it
     // in a sheet
     const slot = touchOnly.matches && e.target.closest('.detail .slot:not(.is-empty)');
@@ -745,6 +774,7 @@ async function init() {
   parseSheetInit();
   newsInit();
   fameInit();
+  talentsInit();
   sheetInit($('#item-sheet'));
   itemTipInit();
   let next;
@@ -1182,7 +1212,7 @@ async function toggleSheetRow(row) {
 function officerSheetInit() {
   const sheet = $('#officer-sheet');
   sheet.querySelector('[data-sheet-info]').innerHTML = tabler('info', 'sheet__close-icon');
-  infoPopover(sheet.querySelector('[data-sheet-info]'), $('#sheet-info'), (pop) => { pop.textContent = sheetList.desc(sheetCtx); });
+  infoPopover(sheet.querySelector('[data-sheet-info]'), $('#sheet-info'), (pop) => { pop.textContent = sheetList.desc(sheetCtx); }, { align: 'end' });
   $('#officer-summary').addEventListener('click', (e) => {
     const opener = e.target.closest('[data-list]');
     if (opener) openOfficerSheet(opener.dataset.list);
@@ -1339,6 +1369,123 @@ function newsInit() {
   $('#news-btn').addEventListener('click', openNews);
   // A list to read: the events don't open anything
   sheetInit($('#news-sheet'));
+}
+
+// ── Talents ────────────────────────────────────────────────────────────────
+// A talent card under the gear opens its group's trees: the class's three side by side, as
+// the game shows them, each talent where it sits (site/talent-trees.json, from the game's own
+// tables, see scripts/talent-trees.mjs), lit with its rank when taken, grey when not, and an
+// arrow from a talent another needs, over the tree's art (Wowhead's, by the game's tree ID).
+// Hovering a talent (a tap on phones) shows what it does, as the gear's tooltips do. With dual
+// spec a chip per group switches between them.
+// The layout file is loaded the first time, as only some open it
+let talentTrees = null;
+let talentTreesLoad = null;
+const loadTalentTrees = () => (talentTreesLoad ||= fetch('talent-trees.json')
+  .then((r) => r.json())
+  .then((d) => (talentTrees = d.trees))
+  .catch(() => (talentTreesLoad = null)));
+let talentMember = null;
+
+// One tree, in the game's grid (4 columns, rows down): the talents placed in it and the arrows
+// between them. Cells are 40 with 12 between; the arrows run in those 12
+const TALENT_CELL = 40;
+const TALENT_GAP = 12;
+const TALENT_ART = (tree) => `https://wow.zamimg.com/images/wow/talents/backgrounds/classic/${tree.id}.jpg`;
+function drawTalentTree(tree, taken, icon) {
+  const step = TALENT_CELL + TALENT_GAP;
+  const byId = new Map(tree.talents.map((t) => [t.id, t]));
+  const rank = (t) => taken[t.id] || 0;
+  const points = tree.talents.reduce((n, t) => n + rank(t), 0);
+  const rows = Math.max(...tree.talents.map((t) => t.row)) + 1;
+  // An arrow from the talent needed to the one needing it: down a column, or along a row
+  const arrows = tree.talents.filter((t) => byId.has(t.needs)).map((t) => {
+    const from = byId.get(t.needs);
+    const lit = rank(t) > 0 ? ' is-taken' : '';
+    if (from.col === t.col) {
+      const top = from.row * step + TALENT_CELL;
+      return `<span class="talent-arrow talent-arrow--down${lit}" style="left:${t.col * step + TALENT_CELL / 2 - 1}px;top:${top}px;height:${t.row * step - top}px"></span>`;
+    }
+    const right = t.col > from.col;
+    const start = right ? from.col * step + TALENT_CELL : t.col * step + TALENT_CELL;
+    const end = right ? t.col * step : from.col * step;
+    return `<span class="talent-arrow talent-arrow--${right ? 'right' : 'left'}${lit}" style="top:${t.row * step + TALENT_CELL / 2 - 1}px;left:${start}px;width:${end - start}px"></span>`;
+  }).join('');
+  const cells = tree.talents.map((t) => {
+    const r = rank(t);
+    const max = t.text.length;
+    const state = r === 0 ? '' : r === max ? ' is-max' : ' is-partial';
+    return `<span class="talent${state}" data-talent="${t.id}" style="left:${t.col * step}px;top:${t.row * step}px;background-image:url('${ICON_URL(t.icon)}')">
+      ${r ? `<span class="talent__rank">${r}/${max}</span>` : ''}
+    </span>`;
+  }).join('');
+  return `<section class="talent-tree" aria-label="${esc(tree.name)}: ${points}" style="--art:url('${TALENT_ART(tree)}')">
+    <header class="talent-tree__head">
+      <span class="talent-tree__icon" style="background-image:url('${ICON_URL(icon)}')"></span>
+      <span class="talent-tree__name">${esc(tree.name)}</span>
+      <span class="talent-tree__points">${points}</span>
+    </header>
+    <div class="talent-grid" style="width:${4 * step - TALENT_GAP}px;height:${rows * step - TALENT_GAP}px">${arrows}${cells}</div>
+  </section>`;
+}
+
+// The group shown: its talents by ID with their ranks, for the tooltips
+let talentShown = { byId: new Map(), taken: {} };
+function drawTalentGroup(m, group) {
+  const icons = new Map((TALENT_TREES[m.classId] || []).map(([name, icon]) => [name, icon]));
+  talentShown = { byId: new Map((talentTrees[m.classId] || []).flatMap((tree) => tree.talents.map((t) => [String(t.id), t]))), taken: group.taken || {} };
+  $('#talent-sheet .talent-trees').innerHTML = (talentTrees[m.classId] || [])
+    .map((tree) => drawTalentTree(tree, group.taken || {}, icons.get(tree.name) || classIcon(m.classId))).join('');
+}
+
+async function openTalents(slug, index = 0) {
+  const m = data.members.find((x) => x.slug === slug);
+  const groups = m?.talents || [];
+  if (!groups[index]) return;
+  if (!(await loadTalentTrees())) return;
+  talentMember = m;
+  const sheet = $('#talent-sheet');
+  sheet.querySelector('.sheet__title').innerHTML = `<span style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span>`;
+  // A chip per group with dual spec: the spec's icon and name, the one opened pressed
+  const chips = $('#talent-chips');
+  chips.parentElement.hidden = groups.length < 2;
+  chips.innerHTML = groups.map((g, i) => `<button class="chip" type="button" data-group="${i}" aria-pressed="${i === index}">
+      <span class="chip__icon" style="background-image:url('${ICON_URL(specIcon(m.classId, g.name))}')"></span>${esc(g.name.replace(' Combat', ''))}
+    </button>`).join('');
+  drawTalentGroup(m, groups[index]);
+  showSheet(sheet);
+}
+
+function talentsInit() {
+  const sheet = $('#talent-sheet');
+  // Blizzard keeps the talents a character logged out with: said behind the info button
+  const info = sheet.querySelector('[data-sheet-info]');
+  info.innerHTML = tabler('info', 'sheet__close-icon');
+  infoPopover(info, $('#talent-info'), (pop) => { pop.textContent = `Talentene slik de var sist ${talentMember?.name || 'spilleren'} logget ut.`; }, { align: 'end' });
+  // A talent's tooltip, in the gear's panel: its name and rank ("Rank 2/5"), what the rank
+  // taken does (the first's, if none), and the next rank's while there is one, in the game's
+  // talent yellow (the game's own words: Rank, Next rank)
+  itemTips({
+    root: sheet,
+    pop: $('#talent-pop'),
+    target: (e) => e.target.closest?.('.talent'),
+    content: async (cell) => {
+      const t = talentShown.byId.get(cell.dataset.talent);
+      const r = talentShown.taken[t.id] || 0;
+      const text = (s) => `<div class="q talent-tip__text">${esc(s)}</div>`;
+      const next = r > 0 && r < t.text.length ? `<div class="talent-tip__next">Next rank:</div>${text(t.text[r])}` : '';
+      return { quality: 'COMMON', name: t.name, tag: `Rank ${r}/${t.text.length}`, html: text(t.text[Math.max(0, r - 1)]) + next };
+    },
+    side: () => 'right',
+    tap: true,
+  });
+  $('#talent-chips').addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip || !talentMember) return;
+    $('#talent-chips').querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    drawTalentGroup(talentMember, talentMember.talents[chip.dataset.group]);
+  });
+  sheetInit(sheet);
 }
 
 // ── Hall of fame ───────────────────────────────────────────────────────────

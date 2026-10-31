@@ -150,8 +150,9 @@ export async function openSheetFor(sheet, icon, { quality, name, pending }) {
 // event is on (mouse: also icons only the mouse reaches); content(icon): a promise of
 // { quality, name, html, tag }; side(icon): 'below', 'left' or 'right'; describes(icon):
 // whether the icon gets aria-describedby (not for icons hidden from screen readers);
-// onMouseOver: every mouse pointerover, for prefetching
-export function itemTips({ root, pop, target, content, side, describes = () => true, onMouseOver }) {
+// onMouseOver: every mouse pointerover, for prefetching; tap: touch screens show it on a tap
+// too (where there's no sheet for it)
+export function itemTips({ root, pop, target, content, side, describes = () => true, onMouseOver, tap = false }) {
   const PAD = 8;
   const GAP = 8;
   const body = pop.querySelector('.item-tip');
@@ -222,9 +223,17 @@ export function itemTips({ root, pop, target, content, side, describes = () => t
   root.addEventListener('focusout', (e) => {
     if (iconAt(e, false)) hide();
   });
+  // A tap, on a touch screen that has no sheet for these: the same panel (a tap anywhere first
+  // sends the last one away, below)
+  if (tap) {
+    root.addEventListener('click', (e) => {
+      const icon = touchOnly.matches && target(e, false);
+      if (icon) show(icon);
+    });
+  }
   // The panel is fixed, so it would float away from its icon on scroll: dismiss it instead.
-  // A click anywhere sends it away too
+  // A click anywhere else sends it away too; on the icon it's about, it stays
   addEventListener('scroll', () => current && hide(), { capture: true, passive: true });
-  addEventListener('pointerdown', () => current && hide(), true);
+  addEventListener('pointerdown', (e) => current && !current.contains(e.target) && hide(), true);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && current) hide(); }, true);
 }

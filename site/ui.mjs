@@ -356,7 +356,9 @@ function dragToClose(sheet) {
 // and Esc dismissal and focus return; this places it under the button, clamped to the
 // viewport, and keeps aria-expanded in sync). fill(pop) writes its content as it opens. trigger
 // can be a function returning the button, for one that's redrawn (a table's heading)
-export function infoPopover(trigger, pop, fill) {
+// align 'end': the panel's right edge under the button's, for a button at the end of a header
+// (a sheet's info by its close), so the panel opens inward over the sheet, not out past it
+export function infoPopover(trigger, pop, fill, { align = 'start' } = {}) {
   const button = () => (typeof trigger === 'function' ? trigger() : trigger);
   const GAP = 4;
   const PAD = 8;
@@ -367,7 +369,7 @@ export function infoPopover(trigger, pop, fill) {
     const { clientWidth: vw, clientHeight: vh } = document.documentElement;
     let top = t.bottom + GAP;
     if (top + p.height + PAD > vh && t.top - p.height - GAP > 0) top = t.top - p.height - GAP;
-    const left = Math.max(PAD, Math.min(t.left, vw - p.width - PAD));
+    const left = Math.max(PAD, Math.min(align === 'end' ? t.right - p.width : t.left, vw - p.width - PAD));
     pop.style.left = `${Math.round(left)}px`;
     pop.style.top = `${Math.round(top)}px`;
   };

@@ -90,6 +90,8 @@ gives the PvP ruleset (the guild's armory URL shows it).
    | `wowsims` | `wowsims/sod` | Forever's WoWSims repo, plus its specs in `loot-specs.mjs` |
 
    Ranks 0–2 (GM, officer, raider) are the raid team, so keep that order in the new guild.
+   Forever's talents are new, so also run `node scripts/talent-trees.mjs forever` (no keys
+   needed): it rewrites `site/talent-trees.json`, the talent dialog's trees.
 3. **Commit, push, then Actions → *Fetch roster* → Run workflow.** The log should say
    "starting over": nothing from the old guild carries over.
 4. **Check the site.** Until 20 raiders are max level, the roster sorts by level and

@@ -82,22 +82,48 @@ const members = roster.members.map((m) => {
 const geared = members.filter((m) => m.level >= cfg.gearMinLevel);
 console.log(`${members.length} members, fetching gear for ${geared.length}...`);
 
-// Spec = the talent tree with the most points in the active talent group
-function slimSpec(res) {
-  const groups = res?.specialization_groups || [];
-  const group = groups.find((g) => g.is_active) || groups[0];
+// A talent group: its trees with points, the most first (its spec), talent ranks by name
+// (used to tell bear and cat druids apart below) and by the game's talent ID (the talent
+// dialog lays them out with site/talent-trees.json). Null with no points spent
+function slimGroup(group) {
   const trees = (group?.specializations || []).map((t) => ({
     name: t.specialization_name,
     points: t.spent_points || 0,
   }));
   if (!trees.some((t) => t.points > 0)) return null;
-  // Talent ranks by name, used to tell bear and cat druids apart below
   const ranks = {};
+  const taken = {};
   for (const t of group.specializations) {
-    for (const tal of t.talents || []) ranks[tal.spell_tooltip?.spell?.name] = tal.talent_rank || 0;
+    for (const tal of t.talents || []) {
+      ranks[tal.spell_tooltip?.spell?.name] = tal.talent_rank || 0;
+      if (tal.talent?.id) taken[tal.talent.id] = tal.talent_rank || 0;
+    }
   }
   trees.sort((a, b) => b.points - a.points);
-  return { name: trees[0].name, trees: trees.map((t) => `${t.name} ${t.points}`).join(', '), ranks };
+  return { name: trees[0].name, trees, ranks, taken };
+}
+
+// Spec = the talent tree with the most points in the active talent group
+function slimSpec(res) {
+  const groups = res?.specialization_groups || [];
+  const group = slimGroup(groups.find((g) => g.is_active) || groups[0]);
+  return group && { name: group.name, trees: group.trees.map((t) => `${t.name} ${t.points}`).join(', '), ranks: group.ranks };
+}
+
+// Both talent groups with dual spec (one without), the active first: its spec, the points in
+// each tree by name and each talent's rank by ID, for the talent cards under the gear and
+// their dialog (app.js, renderTalents)
+function talentGroups(res, classId) {
+  return (res?.specialization_groups || [])
+    .map((g) => ({ active: Boolean(g.is_active), group: slimGroup(g) }))
+    .filter((g) => g.group)
+    .sort((a, b) => b.active - a.active)
+    .map(({ active, group }) => ({
+      active,
+      name: classId === 11 && group.name === 'Feral Combat' ? druidRole(group).name : group.name,
+      points: Object.fromEntries(group.trees.map((t) => [t.name, t.points])),
+      taken: group.taken,
+    }));
 }
 
 // Bear and cat share the Feral Combat tree in Classic. Talents only worth
@@ -175,8 +201,9 @@ await pool(geared, async (m) => {
     }
     if (spec) delete spec.ranks;
     m.spec = spec;
+    m.talents = talentGroups(sp, m.classId);
   } catch (err) {
-    keep(m, ['spec'], 'Spec', err);
+    keep(m, ['spec', 'talents'], 'Spec', err);
   }
 });
 // Shows on the workflow run in GitHub, without failing it: the next run usually gets them
