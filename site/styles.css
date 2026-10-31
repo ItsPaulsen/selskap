@@ -703,9 +703,11 @@ button { -webkit-user-select: none; user-select: none; }
 /* 2px under the name: the name's 20px line alone leaves the two lines touching */
 .who .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 16px; }
 .who .sub b { color: var(--bone); font-weight: 500; }
-/* The level sort's place, all of it in primary ink: with the coloured arrow after it, a grey
-   unit too made three colours on one short line (the other sorts keep a grey unit) */
-.sub__place { color: var(--bone); }
+/* The level sort's place, all of it in secondary ink: its sorted number (the level) is in the
+   name already, so the place is context, and the coloured arrow after it is the one thing on
+   the line that stands out. One ink plus the arrow, not white, grey and a colour (the other
+   sorts keep a white number and a grey unit) */
+.sub__place, .who .sub .sub__place b { color: var(--muted); }
 /* The level sort's move since a day ago, after the place: a Tabler arrow and the number, in
    the officer tiles' green and red (up is better), at the line's size */
 .move { display: inline-flex; align-items: center; margin-left: 4px; font-weight: 500; font-variant-numeric: tabular-nums; vertical-align: top; }
