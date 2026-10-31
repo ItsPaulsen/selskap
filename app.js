@@ -393,7 +393,7 @@ reduceMotion.addEventListener('change', startPodiumLights);
 function renderRow(m, { places, words }) {
   // Searching for an item: highlight it in the strip and dim the rest
   const hits = itemHits(m);
-  const cls = CLASSES[m.classId] || { name: 'Unknown', color: '#666' };
+  const cls = CLASSES[m.classId] || { name: 'Unknown', color: 'var(--muted)' };
   const st = m._stats;
   const open = state.open === m.slug;
   // Class is left out: the name color and spec icon already say it (still searchable)

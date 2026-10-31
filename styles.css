@@ -41,6 +41,8 @@
   --active: #55565c;  /* selected chip */
   --hairline: rgba(255, 255, 255, 0.12);  /* search button divider, the Loot Council's no-BiS dash */
   --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2), 0 0 12px 0 rgb(0 0 0 / 0.14);  /* cards and popovers */
+  --shadow-overlay: 0 18px 48px 0 rgb(0 0 0 / 0.45);  /* sheets and dialogs, a layer above the cards */
+  --scrim: rgb(0 0 0 / 0.6);  /* the dim behind a sheet or dialog */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);  /* design system's --motion-default easing, 150ms */
   /* Backdrop band (art, fog, veil): how tall it is and how it fades out upward.
      An eased curve rather than a straight line, so the top has no visible edge. */
@@ -63,7 +65,8 @@
   --q-epic: #a335ee;
   --q-legendary: #ff8000;
   --q-empty: #24262c;
-  /* Levels: the badge on the spec icon, and the level before a name in the levelling sheet */
+  /* Levels: the badge on the spec icon, the level before a name in the levelling sheet, and
+     the item tooltip's gold lines (Blizzard's own yellow) */
   --level: #ffd100;
   /* A soft dark halo behind text: keeps gear names readable over the render, and edges
      WoW's bright quality colours crisply (without it, thin green text looks blurry) */
@@ -175,7 +178,7 @@ body {
   padding: 32px clamp(16px, 4vw, 48px) 64px;
   background: var(--stone);
   color: var(--bone);
-  font: 400 15px/1.45 var(--sans);
+  font: 400 15px/22px var(--sans);
   /* Content column caps at Tailwind's lg (1024px); the side padding sits outside it */
   box-sizing: content-box;
   max-width: 1024px;
@@ -443,7 +446,7 @@ button { -webkit-user-select: none; user-select: none; }
 .search__sep { align-self: center; width: 1px; height: 20px; background: var(--hairline); }
 .search__btn:focus-visible { outline-offset: -2px; }
 @media (hover: hover) and (pointer: fine) {
-  .search__btn:hover { background: rgba(255, 255, 255, 0.06); color: var(--bone); }
+  .search__btn:hover { background: var(--field); color: var(--bone); }
 }
 @media (prefers-reduced-motion: reduce) {
   .search::before, .controls .search input, .search__go { transition: none; }
@@ -1059,9 +1062,9 @@ button { -webkit-user-select: none; user-select: none; }
   border-radius: 32px;
   background: var(--surface);
   color: var(--bone);
-  box-shadow: 0 18px 48px 0 rgb(0 0 0 / 0.45);
+  box-shadow: var(--shadow-overlay);
 }
-.officer-dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+.officer-dialog::backdrop { background: var(--scrim); }
 .officer-dialog h2 { margin: 8px 8px 8px; font-size: 16px; line-height: 20px; font-weight: 500; }
 .officer-dialog p { margin: 0 8px 24px; color: var(--muted); font-size: 14px; line-height: 18px; }
 .officer-dialog input {
@@ -1224,7 +1227,7 @@ button { -webkit-user-select: none; user-select: none; }
   border-radius: 16px 16px 0 0;
   background: var(--surface);
   color: var(--bone);
-  box-shadow: 0 18px 48px 0 rgb(0 0 0 / 0.45);
+  box-shadow: var(--shadow-overlay);
   transform: translateY(100%);
   /* Only the body scrolls. A modal dialog scrolls itself by default, so a sheet a pixel
      taller than its box (rounding) let the header be dragged; and a drag there shouldn't
@@ -1247,7 +1250,7 @@ button { -webkit-user-select: none; user-select: none; }
   .sheet:not(.sheet--bottom)[open] { transform: translateX(0); }
   @starting-style { .sheet:not(.sheet--bottom)[open] { transform: translateX(256px); } }
 }
-.sheet::backdrop { background: rgb(0 0 0 / 0.6); opacity: 0; }
+.sheet::backdrop { background: var(--scrim); opacity: 0; }
 .sheet[open]::backdrop { opacity: 1; transition: opacity 0.2s ease-out; }
 @starting-style { .sheet[open]::backdrop { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
@@ -1528,7 +1531,7 @@ button { -webkit-user-select: none; user-select: none; }
 .item-tip table { width: 100%; border-collapse: collapse; }
 .item-tip td, .item-tip th { padding: 0; vertical-align: top; }
 .item-tip th { font-weight: 400; text-align: right; }
-.item-tip .q { color: #ffd100; }
+.item-tip .q { color: var(--level); }
 .item-tip .q0 { color: var(--q-poor); }
 .item-tip .q1 { color: var(--q-common); }
 .item-tip .q2 { color: var(--q-uncommon); }
