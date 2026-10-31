@@ -24,7 +24,7 @@
 // track. Parses are only looked up for the raid team, so a character joining it with a 100
 // from before isn't news either.
 
-import { isRaider } from '../officer-rules.mjs';
+import { isRaider } from '../site/officer-rules.mjs';
 
 export const AVG_EVENT = 95;
 export const MILESTONES = [10, 20, 30, 40, 50];

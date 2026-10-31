@@ -1,5 +1,5 @@
-# Not served: the pages only load their HTML, CSS and JS, the shared .mjs modules,
-# config.json, assets/ and data/, and a character's link goes through api/
+# Only site/ is served (vercel.json's outputDirectory). Left out of the deployment: what
+# neither the pages nor api/ use
 .github/
 scripts/
 test/
@@ -7,4 +7,4 @@ README.md
 cron/
 .loot-store.json
 # The Loot Council's backup: for restoring, not for the pages
-data/loot-edits.enc.json
+site/data/loot-edits.enc.json

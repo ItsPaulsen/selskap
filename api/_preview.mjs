@@ -6,9 +6,9 @@
 // Used by the Vercel function (api/character.mjs) and the local server (scripts/serve.mjs).
 // The leading underscore keeps Vercel from making a function of this file itself.
 
-import { CLASSES } from '../classes.mjs';
-import { isRaider, atMaxLevel } from '../officer-rules.mjs';
-import { linkedMember } from '../links.mjs';
+import { CLASSES } from '../site/classes.mjs';
+import { isRaider, atMaxLevel } from '../site/officer-rules.mjs';
+import { linkedMember } from '../site/links.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

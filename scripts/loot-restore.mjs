@@ -1,4 +1,4 @@
-// Puts the backup (data/loot-edits.enc.json, scripts/loot-backup.mjs) back into the Loot Council's
+// Puts the backup (site/data/loot-edits.enc.json, scripts/loot-backup.mjs) back into the Loot Council's
 // Upstash database: every edit in it is written back; edits made since are left as they are.
 // Run it on your own computer, with the values typed in, never pasted into a chat:
 //
@@ -16,7 +16,7 @@ if (!password || !url || !token) {
   console.error('Set OFFICER_PASSWORD, KV_REST_API_URL and KV_REST_API_TOKEN first (see the top of this file).');
   process.exit(1);
 }
-const box = JSON.parse(await fs.readFile(new URL('../data/loot-edits.enc.json', import.meta.url), 'utf8'));
+const box = JSON.parse(await fs.readFile(new URL('../site/data/loot-edits.enc.json', import.meta.url), 'utf8'));
 const { edits } = await decrypt(password, box);
 const fields = Object.entries(edits);
 console.log(`The backup has ${fields.length} edits.`);

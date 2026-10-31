@@ -1,8 +1,8 @@
 name: Check guild
 
-# Before switching config.json to another guild or game (WoW Forever): checks the new values
+# Before switching site/config.json to another guild or game (WoW Forever): checks the new values
 # against Battle.net and Warcraft Logs and says what the site would show (scripts/check.mjs).
-# Writes and commits nothing. Actions → Check guild → Run workflow; blank fields keep config.json's
+# Writes and commits nothing. Actions → Check guild → Run workflow; blank fields keep site/config.json's
 on:
   workflow_dispatch:
     inputs:

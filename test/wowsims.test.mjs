@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseEnum, parseWeights, slimSources, slimItem, buildLoot, classIds } from '../scripts/wowsims.mjs';
-import { parseSetName, pickSet, wowsimsSpec, WOWSIMS_SPECS } from '../loot-specs.mjs';
+import { parseSetName, pickSet, wowsimsSpec, WOWSIMS_SPECS } from '../site/loot-specs.mjs';
 
 const PROTO = `
 enum Stat {

@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { linkedMember } from '../links.mjs';
+import { linkedMember } from '../site/links.mjs';
 
 const ekta = { name: 'Ekta Stormblade', slug: 'ekta-stormblade' };
 const kuaa = { name: 'Kuåå', slug: 'ku%C3%A5%C3%A5' };

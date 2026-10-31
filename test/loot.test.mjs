@@ -4,18 +4,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isCraft, isLoot, isInstanceLoot, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isCraft, isLoot, isInstanceLoot, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
 import { decrypt } from '../scripts/officer.mjs';
 import { pathToFileURL } from 'node:url';
-import { authToken } from '../officer-auth.mjs';
+import { authToken } from '../site/officer-auth.mjs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { webcrypto } from 'node:crypto';
-import { GEAR_SLOTS } from '../officer-rules.mjs';
+import { GEAR_SLOTS } from '../site/officer-rules.mjs';
 
 const DAY = 864e5;
 const NOW = Date.parse('2026-10-08T12:00:00Z'); // a Thursday
@@ -303,7 +303,7 @@ test('competition without character IDs (a roster from before they were kept)', 
 });
 
 test('search: a partly typed item name matches that item only, not its words spread out', async () => {
-  const { searchTerms, itemSearch, rowMatches, itemHits } = await import('../search.mjs');
+  const { searchTerms, itemSearch, rowMatches, itemHits } = await import('../site/search.mjs');
   const names = ['Cloak of Draconic Might', 'Cloak of the Gathering Storm', 'Choker of the Fire Lord', 'Dragonslayer\'s Signet'];
   const s = itemSearch(searchTerms('cloak of dra'), names);
   assert.deepEqual(s, { words: ['cloak', 'of', 'dra'], together: true });

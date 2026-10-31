@@ -1,7 +1,7 @@
 // A copy of the Loot Council's officer edits (awards, changed targets) in the repo. They live
 // only in the Upstash database (api/_loot-store.mjs); everything else on the site can be fetched
 // again, these can't. So the hourly fetch reads them with Upstash's read-only token and keeps
-// them in data/loot-edits.enc.json, encrypted with the officer password like the other officer
+// them in site/data/loot-edits.enc.json, encrypted with the officer password like the other officer
 // files (the repo is public). Restore with scripts/loot-restore.mjs.
 //
 // Needs the GitHub secrets KV_REST_API_URL and KV_REST_API_READ_ONLY_TOKEN (from the database's

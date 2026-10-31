@@ -11,18 +11,20 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { characterPreview } from '../api/_preview.mjs';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+const repo = fileURLToPath(new URL('../', import.meta.url));
+// What Vercel serves (vercel.json's outputDirectory)
+const root = path.join(repo, 'site/');
 const port = Number(process.argv[2]) || 4321;
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml',
   '.webp': 'image/webp', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json',
 };
-const read = (file) => fs.readFile(path.join(root, file), 'utf8');
+const read = (file, dir = root) => fs.readFile(path.join(dir, file), 'utf8');
 // vercel.json's rewrites to a page, by path ({ '/loot': '/loot.html' }); the character route is below
-process.env.LOOT_STORE_FILE ||= path.join(root, '.loot-store.json');
+process.env.LOOT_STORE_FILE ||= path.join(repo, '.loot-store.json');
 process.env.LOOT_DEV_OPEN = '1';
-const pages = Object.fromEntries(JSON.parse(await read('vercel.json')).rewrites
+const pages = Object.fromEntries(JSON.parse(await read('vercel.json', repo)).rewrites
   .filter((r) => !r.source.includes(':') && !r.destination.startsWith('/api/')).map((r) => [r.source, r.destination]));
 
 // A function in api/ (not _-prefixed, as Vercel), called the way Vercel does: a web Request
@@ -49,7 +51,7 @@ http.createServer(async (req, res) => {
   const api = /^\/api\/([a-z-]+)$/.exec(url.pathname);
   if (api && !api[1].startsWith('_')) return runApi(req, res, api[1]);
   const file = path.join(root, decodeURIComponent(pages[url.pathname] || url.pathname));
-  // Nothing outside the repo
+  // Nothing outside the site
   if (!file.startsWith(root)) return res.writeHead(403).end();
   try {
     const target = (await fs.stat(file)).isDirectory() ? path.join(file, 'index.html') : file;

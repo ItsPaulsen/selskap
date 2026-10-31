@@ -6,8 +6,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { characterPreview } from './_preview.mjs';
 
-// The deployment's files (vercel.json includes them in the function)
-const read = (file) => fs.readFile(path.join(process.cwd(), file), 'utf8');
+// The site's files (vercel.json includes them in the function)
+const read = (file) => fs.readFile(path.join(process.cwd(), 'site', file), 'utf8');
 
 export async function GET(request) {
   const url = new URL(request.url);

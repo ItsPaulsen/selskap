@@ -9,9 +9,9 @@ import { backupLootEdits } from './loot-backup.mjs';
 import { fetchParses } from './parses.mjs';
 import { newEvents } from './events.mjs';
 import { updateLoot } from './wowsims.mjs';
-import { isRaider } from '../officer-rules.mjs';
+import { isRaider } from '../site/officer-rules.mjs';
 
-const root = new URL('../', import.meta.url);
+const root = new URL('../site/', import.meta.url);
 const cfg = JSON.parse(await fs.readFile(new URL('config.json', root), 'utf8'));
 const outFile = new URL('data/roster.json', root);
 

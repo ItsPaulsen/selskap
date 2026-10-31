@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon-192.png" width="96" height="96" alt="">
+  <img src="site/assets/icon-192.png" width="96" height="96" alt="">
 </p>
 
 <h1 align="center">Selskap</h1>
@@ -12,7 +12,7 @@
 ---
 
 Static site, no build step. A GitHub Action fetches the guild every hour (Battle.net +
-Warcraft Logs) and commits `data/`; Vercel serves the pages and a few functions.
+Warcraft Logs) and commits `site/data/`. Vercel serves `site/` as it is, plus the functions in `api/`.
 
 ## Run locally
 
@@ -38,11 +38,12 @@ Nothing to install. GitHub runs the tests on every push that changes code.
 
 | | |
 |---|---|
-| `index.html` `app.js` `styles.css` | The roster |
-| `loot.html` `loot.js` `loot.css` | The Loot Council (`/loot`, officers only) |
-| `ui.mjs` `themes.mjs` `search.mjs` `item-tips.mjs` | Shared by both pages |
-| `*-rules.mjs` | Officer tiles and loot rules, shared by the page, the fetch and the tests |
-| `config.json` | Which guild, realm and raids to track |
+| `site/` | Everything the browser loads, served as it is |
+| `site/index.html` `app.js` `styles.css` | The roster |
+| `site/loot.html` `loot.js` `loot.css` | The Loot Council (`/loot`, officers only) |
+| `site/*.mjs` | Shared modules: UI, themes, search, item tooltips, and the rules the fetch and tests use too |
+| `site/config.json` | Which guild, realm and raids to track |
+| `site/data/` | What the fetch writes (roster, parses, encrypted officer data) |
 | `scripts/` | The hourly fetch and its parts (Blizzard, parses, officer stats, events, Discord, WoWSims) |
 | `api/` | Vercel functions: character link previews, Loot Council edits, keep-alive |
 | `cron/hourly-fetch.js` | Cloudflare Worker that starts the fetch every hour |
@@ -56,10 +57,10 @@ Nothing to install. GitHub runs the tests on every push that changes code.
 - **Character links.** `/henthe` opens that character. Vercel sends the path to
   `api/character.mjs`, which adds their preview card for Discord. Old `#henthe` links still work.
 - **Nytt.** Each run logs what's new (max level, level milestones, parse averages from 95,
-  99s and 100s) in `data/roster.json` and posts it to Discord.
-- **Officer data** is encrypted with `OFFICER_PASSWORD` (`data/*.enc.json`).
+  99s and 100s) in `site/data/roster.json` and posts it to Discord.
+- **Officer data** is encrypted with `OFFICER_PASSWORD` (`site/data/*.enc.json`).
 - **Loot Council edits** live in Upstash Redis (via Vercel), with a daily keep-alive and an
-  encrypted backup in `data/loot-edits.enc.json`. To restore it, follow the comment at the top of
+  encrypted backup in `site/data/loot-edits.enc.json` (not deployed). To restore it, follow the comment at the top of
   `scripts/loot-restore.mjs`.
 
 ## Secrets
@@ -84,7 +85,7 @@ Switch once Blizzard's API has Forever characters.
 
 1. **Check the new values first:** Actions → *Check guild* → Run workflow, with the new
    namespace, realm, guild and Warcraft Logs site. It changes nothing; a red run says what's wrong.
-2. **Edit `config.json`:**
+2. **Edit `site/config.json`:**
 
    | Key | Now | Forever |
    |---|---|---|
@@ -100,6 +101,6 @@ Switch once Blizzard's API has Forever characters.
    "starting over": nothing from the old guild carries over.
 4. **Check the site.** Until 20 raiders are max level, the roster sorts by level and
    "Henger etter" goes by XP instead of gear. Both switch back on their own.
-5. **New `assets/preview.jpg`** (a 1200×630 screenshot) once the new roster is up.
+5. **New `site/assets/preview.jpg`** (a 1200×630 screenshot) once the new roster is up.
 
-To go back, restore `data/history.enc.json` from the last commit before the switch.
+To go back, restore `site/data/history.enc.json` from the last commit before the switch.

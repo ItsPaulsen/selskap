@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { characterPreview } from '../api/_preview.mjs';
 
-const html = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+const html = await fs.readFile(new URL('../site/index.html', import.meta.url), 'utf8');
 const config = { maxLevel: 60 };
 const member = (extra) => ({ name: 'Kuåå', slug: 'ku%C3%A5%C3%A5', level: 60, classId: 11, rank: 2, gear: [], ilvl: 73,
   spec: { name: 'Balance' }, avatar: 'https://render.example/avatar.jpg', ...extra });

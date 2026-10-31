@@ -4,9 +4,9 @@ name: Test
 # data commits don't touch them, so they don't run it
 on:
   push:
-    paths-ignore: ['data/**']
+    paths-ignore: ['site/data/**']
   pull_request:
-    paths-ignore: ['data/**']
+    paths-ignore: ['site/data/**']
   workflow_dispatch:
 
 permissions:

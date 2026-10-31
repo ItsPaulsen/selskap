@@ -9,8 +9,8 @@
 
 import fs from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { CLASSES } from '../classes.mjs';
-import { isRaider } from '../officer-rules.mjs';
+import { CLASSES } from '../site/classes.mjs';
+import { isRaider } from '../site/officer-rules.mjs';
 
 export const SITE = 'https://selskap.kristianpaulsen.com';
 // Discord's limit of embeds in one message
@@ -87,7 +87,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     console.log('No DISCORD_WEBHOOK: nothing posted.');
     process.exit();
   }
-  const root = new URL('../', import.meta.url);
+  const root = new URL('../site/', import.meta.url);
   const roster = JSON.parse(await fs.readFile(new URL('data/roster.json', root), 'utf8'));
   const cfg = JSON.parse(await fs.readFile(new URL('config.json', root), 'utf8'));
   let events;

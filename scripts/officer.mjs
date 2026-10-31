@@ -13,7 +13,7 @@
 
 import fs from 'node:fs/promises';
 import { webcrypto as crypto } from 'node:crypto';
-import { officerCounts, needsEnchant, isRaider, atMaxLevel, GEAR_SLOTS, KIT_DAYS } from '../officer-rules.mjs';
+import { officerCounts, needsEnchant, isRaider, atMaxLevel, GEAR_SLOTS, KIT_DAYS } from '../site/officer-rules.mjs';
 
 const HISTORY_DAYS = 45;
 const ITERATIONS = 250000;

@@ -10,9 +10,9 @@
 import fs from 'node:fs/promises';
 import { connect, staticNamespace, dynamicNamespace } from './blizzard.mjs';
 import { getToken, query, ZONES, resolveTier } from './parses.mjs';
-import { isRaider, atMaxLevel, levelling, RAIDER_MAX_RANK } from '../officer-rules.mjs';
+import { isRaider, atMaxLevel, levelling, RAIDER_MAX_RANK } from '../site/officer-rules.mjs';
 
-const root = new URL('../', import.meta.url);
+const root = new URL('../site/', import.meta.url);
 const current = JSON.parse(await fs.readFile(new URL('config.json', root), 'utf8'));
 // Empty fields (a workflow input left blank) keep config.json's
 const pick = (name, key) => process.env[name]?.trim() || current[key];

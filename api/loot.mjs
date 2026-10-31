@@ -9,8 +9,8 @@
 
 import { webcrypto, timingSafeEqual } from 'node:crypto';
 import { lootStore } from './_loot-store.mjs';
-import { authToken } from '../officer-auth.mjs';
-import { validEdit, validField } from '../loot-rules.mjs';
+import { authToken } from '../site/officer-auth.mjs';
+import { validEdit, validField } from '../site/loot-rules.mjs';
 
 const json = (status, body) => new Response(JSON.stringify(body), {
   status,

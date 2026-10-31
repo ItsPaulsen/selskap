@@ -1,8 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "site",
   "regions": ["fra1"],
   "functions": {
-    "api/character.mjs": { "includeFiles": "{index.html,config.json,data/roster.json}" }
+    "api/character.mjs": { "includeFiles": "{site/index.html,site/config.json,site/data/roster.json}" }
   },
   "crons": [{ "path": "/api/keepalive", "schedule": "17 6 * * *" }],
   "rewrites": [

@@ -24,9 +24,9 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { parseSetName, pickSet, wowsimsSpec } from '../loot-specs.mjs';
-import { isRaider } from '../officer-rules.mjs';
-import { CLASSES } from '../classes.mjs';
+import { parseSetName, pickSet, wowsimsSpec } from '../site/loot-specs.mjs';
+import { isRaider } from '../site/officer-rules.mjs';
+import { CLASSES } from '../site/classes.mjs';
 
 const exec = promisify(execFile);
 
@@ -299,7 +299,7 @@ export function describeMapping(loot, members, cfg) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const root = new URL('../', import.meta.url);
+  const root = new URL('../site/', import.meta.url);
   const cfg = JSON.parse(await fs.readFile(new URL('config.json', root), 'utf8'));
   const loot = await updateLoot(cfg, new URL('data/', root), { force: process.argv.includes('--force') });
   if (loot) {
