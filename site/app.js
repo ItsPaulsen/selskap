@@ -2,7 +2,7 @@ import {
   STALE_DAYS, needsEnchant, isRaider, atMaxLevel, behindBy, behindXpShare, teamMedian, teamLevels, levelling,
   officerLists, KIT_DAYS,
 } from './officer-rules.mjs';
-import { CLASSES, specIcon } from './classes.mjs';
+import { CLASSES, classIcon } from './classes.mjs';
 import { linkedMember } from './links.mjs';
 import { themeInit } from './themes.mjs';
 import { searchTerms as terms, itemSearch, rowMatches, itemHits as itemHitsIn } from './search.mjs';
@@ -221,19 +221,20 @@ function renderDetail(m, st, figureReady = true) {
   </div>${renderParses(m)}</div>`;
 }
 
-// Spec icon, falling back to the class icon when the spec is unknown
-
-// The level on the spec icon, only while a character is below max level (config.json),
-// or for everyone while sorting by level: then it's the number the list goes by
+// The level before the name, only while a character is below max level (config.json), or
+// for everyone while sorting by level: then it's the number the list goes by. While any row
+// has one, the rest keep its space empty, so the names line up
 const maxLevel = () => config.maxLevel || 60;
-const levelBadge = (m) => (m.level < maxLevel() || state.sort === 'level'
-  ? `<span class="level" aria-label="Level ${m.level}">${m.level}</span>` : '');
+const showsLevel = (m) => m.level < maxLevel() || state.sort === 'level';
+const levelLead = (m, levels) => (!levels ? ''
+  : showsLevel(m) ? `<span class="name-level" aria-hidden="true">${m.level}</span><span class="sr-only">Level ${m.level}, </span>`
+    : '<span class="name-level" aria-hidden="true"></span>');
 
 // The spec by name ("Feral Combat" is split into Feral and Guardian by the fetch)
 const specName = (m) => m.spec?.name.replace(' Combat', '') || CLASSES[m.classId]?.name || '';
 
 // A plain number and a muted unit. The parse's colour waits for the open view: the row
-// has the class colour already. By level, the level is on the spec icon, so the line
+// has the class colour already. By level, the level is before the name, so the line
 // says the spec
 function subLine(m) {
   if (state.sort === 'level') return esc(specName(m));
@@ -390,14 +391,14 @@ function startPodiumLights() {
 }
 reduceMotion.addEventListener('change', startPodiumLights);
 
-function renderRow(m, { places, words }) {
+function renderRow(m, { places, words }, levels) {
   // Searching for an item: highlight it in the strip and dim the rest
   const hits = itemHits(m);
   const cls = CLASSES[m.classId] || { name: 'Unknown', color: 'var(--muted)' };
   const st = m._stats;
   const open = state.open === m.slug;
-  // Class is left out: the name color and spec icon already say it (still searchable)
-  // The spec icon says the spec (name and talent points on hover); below the name, the one
+  // Class is left out: the name color already says it (still searchable)
+  // The spec (name and talent points) is on the name's hover; below the name, the one
   // number the list is sorted by: the reason the character is where it is
   const sub = `<span class="sub">${subLine(m)}</span>`;
   const specTitle = m.spec ? `${specName(m)}: ${m.spec.trees}` : cls.name;
@@ -407,8 +408,7 @@ function renderRow(m, { places, words }) {
   return `<li${place ? ` class="podium podium--${place}"` : ''}>
     ${place ? PODIUM_RING : ''}
     <div class="row" data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}">
-      <span class="spec-icon" title="${esc(specTitle)}" style="background-image:url('${ICON_URL(specIcon(m))}')">${levelBadge(m)}</span>
-      <span class="who"><span class="name" style="color:${cls.color}">${esc(m.name)}</span>${place ? `<span class="sr-only">, ${words(place)}</span>` : ''}${sub}</span>
+      <span class="who">${levelLead(m, levels)}<span class="name" title="${esc(specTitle)}" style="color:${cls.color}">${esc(m.name)}</span>${place ? `<span class="sr-only">, ${words(place)}</span>` : ''}${sub}</span>
       <div class="strip-wrap" aria-hidden="true"><div class="strip${hits ? ' is-searching' : ''}">${renderStrip(st, hits)}</div></div>
       ${tabler('chevron', 'row__chevron')}
     </div>
@@ -426,8 +426,9 @@ function render() {
   // The red missing-enchant marks under the gear only show when sorting by them
   $('#roster').classList.toggle('show-enchants', state.sort === 'enchants');
   const places = podium();
+  const levels = list.some(showsLevel);
   $('#roster').innerHTML = list.length
-    ? list.map((m) => renderRow(m, places)).join('')
+    ? list.map((m) => renderRow(m, places, levels)).join('')
     : state.sort === 'enchants'
       ? '<li class="empty"><strong>Ingen mangler enchant 🎉</strong></li>'
       : state.sort === 'parse' && !state.search
@@ -603,7 +604,7 @@ function classChips(classIds) {
   const chips = [
     { value: '', icon: 'inv_bannerpvp_01', label: 'Alle klasser' },
     ...classIds.filter((id) => raiders.some((m) => m.classId === id)).map((id) => ({
-      value: String(id), icon: `classicon_${CLASSES[id].name.toLowerCase()}`, label: CLASSES[id].name,
+      value: String(id), icon: classIcon(id), label: CLASSES[id].name,
     })),
   ];
   const root = $('#class-chips');
@@ -1090,7 +1091,7 @@ function openOfficerSheet(key) {
   // list with details, where a row opens to them
   const row = (m) => {
     // The lead is read out with what it is ("Level 30, Runaldo"), not run into the name
-    const lead = list.lead ? `<span class="sheet-row__level" aria-hidden="true">${list.lead(m)}</span><span class="sr-only">Level ${list.lead(m)}, </span>` : '';
+    const lead = list.lead ? `<span class="name-level" aria-hidden="true">${list.lead(m)}</span><span class="sr-only">Level ${list.lead(m)}, </span>` : '';
     const inner = `<span class="who">${lead}<span class="name" style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span></span>
       <span class="sheet-row__value">${list.value(m, ctx)}</span>`;
     return list.items

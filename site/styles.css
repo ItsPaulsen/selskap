@@ -65,7 +65,7 @@
   --q-epic: #a335ee;
   --q-legendary: #ff8000;
   --q-empty: #24262c;
-  /* Levels: the badge on the spec icon, the level before a name in the levelling sheet, and
+  /* Levels: the level before a name (the roster while levelling, the levelling sheet), and
      the item tooltip's gold lines (Blizzard's own yellow) */
   --level: #ffd100;
   /* A soft dark halo behind text: keeps gear names readable over the render, and edges
@@ -264,7 +264,7 @@ button { -webkit-user-select: none; user-select: none; }
 /* Roster rows: name and item level lines in their 20px and 16px line boxes */
 .skeleton-row .row { cursor: default; }
 .sk-name { width: 96px; height: 12px; margin: 4px 0; border-radius: 999px; }
-.sk-sub { width: 56px; height: 10px; margin: 3px 0; border-radius: 999px; }
+.sk-sub { width: 56px; height: 10px; margin: 5px 0 3px; border-radius: 999px; }
 .strip .icon.skeleton { border-color: transparent; background: var(--field); }
 /* Controls: the sort trigger (a 40px icon button on phones) and the class chips */
 /* The search field too: it can't be used before the roster is there, so it waits hidden
@@ -559,7 +559,7 @@ button { -webkit-user-select: none; user-select: none; }
 .row {
   width: 100%;
   display: grid;
-  grid-template-columns: 36px minmax(150px, 220px) 1fr;
+  grid-template-columns: minmax(150px, 220px) 1fr;
   gap: 8px;
   align-items: center;
   padding: 8px 0;
@@ -573,7 +573,7 @@ button { -webkit-user-select: none; user-select: none; }
   user-select: none;
   -webkit-user-select: none;
 }
-.row .strip-wrap { grid-column: 3; grid-row: 1; }
+.row .strip-wrap { grid-column: 2; grid-row: 1; }
 
 /* The raid team's top three by parse (parsePlaces in app.js): a line of light in gold,
    silver or bronze travelling round the edge of the whole character (its row, and the
@@ -695,34 +695,9 @@ button { -webkit-user-select: none; user-select: none; }
 .row[aria-expanded="true"] .strip-wrap { opacity: 0; visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .strip-wrap { transition: none; } }
 
-/* Zoomed 108% to hide the frame baked into WoW icons, so the rounded corners look clean */
-.spec-icon { position: relative; width: 36px; height: 36px; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
-/* Character level: a gold disc on the spec icon's corner, in WoW's level yellow, ringed
-   in the row's own surface so it looks cut out of the icon (the ring follows the row's
-   hover/open surface) */
-.level {
-  position: absolute;
-  right: -4px;
-  bottom: -4px;
-  display: grid;
-  place-items: center;
-  /* 16px of gold inside the 2px ring */
-  min-width: 20px;
-  height: 20px;
-  padding: 0 4px;
-  border: 2px solid var(--row-surface, var(--surface));
-  border-radius: 999px;
-  background: var(--level);
-  color: var(--stone);
-  font-size: 10px;
-  line-height: 16px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  transition: border-color 150ms var(--ease);
-}
-
 .who .name { font: 500 15px/20px var(--sans); display: block; }
-.who .sub { display: block; color: var(--muted); font-size: 12px; line-height: 16px; }
+/* 2px under the name: the name's 20px line alone leaves the two lines touching */
+.who .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 16px; }
 .who .sub b { color: var(--bone); font-weight: 500; }
 
 /* The gear strip: one icon per slot, bordered by item quality. One line when it fits;
@@ -1391,7 +1366,7 @@ button { -webkit-user-select: none; user-select: none; }
 }
 .scroll-area.is-dragging .scroll-area__thumb { background: rgba(255, 255, 255, 0.4); background-clip: content-box; }
 
-/* Sheet rows: spec icon, name over a detail line, the tile's number on the right */
+/* Sheet rows: name over a detail line, the tile's number on the right */
 .sheet-list { flex: none; margin: 0; padding: 0; list-style: none; }
 /* An empty list fills the sheet and centres its message, a little above the middle
    (optical centre: dead centre looks like it's sinking under the header) */
@@ -1404,14 +1379,15 @@ button { -webkit-user-select: none; user-select: none; }
   min-height: 40px;
   padding: 10px 8px;
 }
-/* The level before the name (Henger etter while levelling), in the level badge's yellow; two
-   digits wide, so the names line up from level 1 to 59 */
-.sheet-row__level { min-width: 2ch; margin-right: 8px; color: var(--level); font: 500 15px/20px var(--sans); font-variant-numeric: tabular-nums; text-align: right; }
-/* The name is a block of its own (the roster's line goes under it): side by side here */
-.who:has(> .sheet-row__level) { display: flex; align-items: baseline; }
+/* The level before the name (the roster while anyone is levelling, Henger etter), in WoW's
+   level yellow; two digits wide, so the names line up from level 1 to 59 */
+.name-level { min-width: 2ch; color: var(--level); font: 500 15px/20px var(--sans); font-variant-numeric: tabular-nums; text-align: right; }
+/* Level and name side by side, the roster's line under the name, not the level */
+.who:has(> .name-level) { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; }
+.who:has(> .name-level) > .sub { grid-column: 2; }
 /* The officer lists: names at 14 (the sheet's text size, not the roster's 15) and the number or
    time on the right in secondary ink at regular weight, so the names carry the rows */
-#officer-sheet .who .name, #officer-sheet .sheet-row__level { font-size: 14px; line-height: 18px; }
+#officer-sheet .who .name, #officer-sheet .name-level { font-size: 14px; line-height: 18px; }
 #officer-sheet .sheet-row__value { color: var(--muted); font-weight: 400; }
 /* The officer lists and the parse sheet's bosses: rows parted by lines, as the Loot Council's
    sheets, instead of a hover surface. The lines run as wide as the content (8 in); the names
@@ -1599,7 +1575,7 @@ button { -webkit-user-select: none; user-select: none; }
   .controls { margin: 0 -16px; padding: 0 16px 16px; }
   .roster > li { --row-bleed: 16px; }
   .row__chevron { display: block; }
-  .row { grid-template-columns: 36px 1fr 20px; row-gap: 10px; min-height: 64px; padding: 8px 0; }
+  .row { grid-template-columns: 1fr 20px; row-gap: 10px; min-height: 64px; padding: 8px 0; }
   /* No gear strip on phones: tap the character to see the gear */
   .row .strip-wrap { display: none; }
   .doll { grid-template-columns: 1fr; }

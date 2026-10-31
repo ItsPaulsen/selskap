@@ -53,7 +53,7 @@ let editable = false;
 
 const item = (id) => loot.items[id] || null;
 const quality = (it) => QUALITY[it?.quality ?? 1];
-// A raider's name in their class colour (as the roster's), in place of a spec icon: the grid
+// A raider's name in their class colour, as the roster's, with no icon: the grid
 // is icons enough
 const nameStyle = (m) => ` style="color:${CLASSES[m.classId]?.color || 'inherit'}"`;
 const iconStyle = (icon) => (icon ? ` style="background-image:url('${ICON_URL(esc(icon))}')"` : '');
