@@ -578,7 +578,7 @@ function wantedSection(itemId) {
     if (bis) list.sort(byNeed);
     wantOrder = { item: itemId, bis, keys: list.map((x) => x.row.key) };
   }
-  const head = '<h3 class="cell-sub">Tildel item</h3>';
+  const head = '<h3 class="sheet-sub">Tildel item</h3>';
   if (!list.length) return `${head}<p class="sheet-note">Ingen trenger den.</p>`;
   return `${head}
     <div class="want-table" role="table" aria-label="Hvem som vil ha det">
@@ -639,7 +639,7 @@ function editorHtml(row, c) {
   editing = { key: row.key, slot: c.slot, query: '' };
   return `
     <section class="target-edit" aria-labelledby="edit-title">
-      <h3 class="cell-sub" id="edit-title">Endre BiS</h3>
+      <h3 class="sheet-sub" id="edit-title">Endre BiS</h3>
       <div class="edit-search">
         <input type="search" data-edit-search placeholder="Søk etter ${esc(SLOT_NAMES[c.slot].toLowerCase())}" aria-label="Søk etter item" autocomplete="off" spellcheck="false">
       </div>
@@ -708,7 +708,7 @@ function renderRaiderSheet(row, title, body) {
       </div>`;
   }).join('');
   body.innerHTML = `
-    <h3 class="cell-sub cell-sub--top">Tildelt denne IDen</h3>
+    <h3 class="sheet-sub sheet-sub--top">Tildelt denne IDen</h3>
     ${list ? `<div class="got-table" role="table" aria-label="Tildelt denne IDen">${list}</div>` : '<p class="sheet-note">Ingenting tildelt denne IDen.</p>'}`;
 }
 

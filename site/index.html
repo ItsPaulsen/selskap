@@ -52,8 +52,8 @@
   <link rel="preload" href="config.json" as="fetch" crossorigin>
   <!-- Logged in and remembered (the flag holds only the expiry): show the logout icon from
        the first paint (app.js takes over), and as many skeleton tiles as last time (two
-       while levelling). The news pill's skeleton too, when there was one last time -->
-  <script>try { const theme = localStorage.getItem('theme'); if (theme) document.documentElement.dataset.theme = theme; if (Number(localStorage.getItem('officer-remembered')) > Date.now()) document.documentElement.classList.add('is-unlocked'); if (localStorage.getItem('officer-tiles') === '2') document.documentElement.classList.add('is-two-tiles'); if (localStorage.getItem('news') === '1') document.documentElement.classList.add('has-news'); } catch { /* storage blocked */ }</script>
+       while levelling). The news pill's skeleton and the trophy too, when there were last time -->
+  <script>try { const theme = localStorage.getItem('theme'); if (theme) document.documentElement.dataset.theme = theme; if (Number(localStorage.getItem('officer-remembered')) > Date.now()) document.documentElement.classList.add('is-unlocked'); if (localStorage.getItem('officer-tiles') === '2') document.documentElement.classList.add('is-two-tiles'); if (localStorage.getItem('news') === '1') document.documentElement.classList.add('has-news'); if (localStorage.getItem('fame') === '1') document.documentElement.classList.add('has-fame'); } catch { /* storage blocked */ }</script>
 </head>
 <body>
   <!-- The backdrop band: art, slow drifting fog (three texture layers) and a veil, in one
@@ -137,6 +137,10 @@
   </main>
 
   <footer class="foot">
+    <!-- The hall of fame (app.js, openFame). Tabler trophy -->
+    <button class="fame-btn" id="fame-btn" type="button" aria-label="Hall of Fame" aria-haspopup="dialog" title="Hall of Fame">
+      <svg class="fame-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21l8 0"/><path d="M12 17l0 4"/><path d="M7 4l10 0"/><path d="M17 4v8a5 5 0 0 1 -10 0v-8"/><path d="M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg>
+    </button>
     <!-- The theme picker (themes.mjs) -->
     <div class="menu" id="theme-menu"></div>
     <!-- Lock to get in, logout once in; both icons are here so the right one shows from
@@ -228,6 +232,22 @@
       </header>
       <div class="sheet__body scroll-area" data-scroll-area>
         <div class="scroll-area__viewport sheet__scroll"><div class="news-feed"></div></div>
+        <div class="scroll-area__bar" aria-hidden="true"><div class="scroll-area__thumb"></div></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- The hall of fame: each raid's best three and the race's first three (scripts/fame.mjs) -->
+  <dialog class="sheet" id="fame-sheet" aria-labelledby="fame-sheet-title">
+    <div class="sheet__inner">
+      <header class="sheet__header">
+        <h2 class="sheet__title" id="fame-sheet-title">Hall of Fame</h2>
+        <div class="sheet__actions">
+          <button class="sheet__close" type="button" aria-label="Lukk" data-sheet-close></button>
+        </div>
+      </header>
+      <div class="sheet__body scroll-area" data-scroll-area>
+        <div class="scroll-area__viewport sheet__scroll"><div class="fame"></div></div>
         <div class="scroll-area__bar" aria-hidden="true"><div class="scroll-area__thumb"></div></div>
       </div>
     </div>

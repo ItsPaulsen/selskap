@@ -221,23 +221,21 @@ function renderDetail(m, st, figureReady = true) {
   </div>${renderParses(m)}</div>`;
 }
 
-// The level before the name, only while a character is below max level (config.json), or
-// for everyone while sorting by level: then it's the number the list goes by. While any row
-// has one, the rest keep its space empty, so the names line up
+// The level, in yellow as part of the name ("42 Runaldo"): only while a character is below max
+// level (config.json), or for everyone while sorting by level, as it's the number the list
+// goes by then
 const maxLevel = () => config.maxLevel || 60;
 const showsLevel = (m) => m.level < maxLevel() || state.sort === 'level';
-const levelLead = (m, levels) => (!levels ? ''
-  : showsLevel(m) ? `<span class="name-level" aria-hidden="true">${m.level}</span><span class="sr-only">Level ${m.level}, </span>`
-    : '<span class="name-level" aria-hidden="true"></span>');
+const levelPart = (m) => (showsLevel(m) ? `<span class="name__level"><span class="sr-only">Level </span>${m.level}</span> ` : '');
 
 // The spec by name ("Feral Combat" is split into Feral and Guardian by the fetch)
 const specName = (m) => m.spec?.name.replace(' Combat', '') || CLASSES[m.classId]?.name || '';
 
 // A plain number and a muted unit. The parse's colour waits for the open view: the row
-// has the class colour already. By level, the level is before the name, so the line
-// says the spec
+// has the class colour already. By level the level is part of the name, so the line says
+// their place ("5. plass", the Norwegian ordinal, number first as the other sorts' lines)
 function subLine(m) {
-  if (state.sort === 'level') return esc(specName(m));
+  if (state.sort === 'level') return `<span class="sub__place"><b>${standings.get(m.slug)}.</b> plass</span>${placeMove(m)}`;
   if (state.sort === 'parse') return `<span title="Beste snitt, ${esc(data.raid.name)}"><b>${parseAvg(m)}</b> parse</span>`;
   // "8 items mangler enchant", "1 item mangler enchant", as the sort is named
   if (state.sort === 'enchants') {
@@ -272,10 +270,50 @@ const PLACE_WORDS = { 1: 'førsteplass', 2: 'andreplass', 3: 'tredjeplass' };
 // first three of the raid team to get there (the fetch's events, see newsEvents), by when the
 // fetch saw it: to the hour, so the same hour shares a place. As with parses, a place is one
 // more than the number who got there sooner
-function racePlaces() {
-  const reached = newsEvents().filter((e) => e.type === 'max');
+function raceOrder(until = Infinity) {
+  const reached = newsEvents().filter((e) => e.type === 'max' && e.ms <= until);
   const times = reached.map((e) => e.ms).sort((a, b) => a - b);
-  return new Map(reached.map((e) => [e.slug, times.indexOf(e.ms) + 1]).filter(([, place]) => place <= 3));
+  return new Map(reached.map((e) => [e.slug, times.indexOf(e.ms) + 1]));
+}
+const racePlaces = () => new Map([...raceOrder()].filter(([, place]) => place <= 3));
+
+// Everyone's place by level, on the whole raid team (a search or class filter doesn't change
+// it), as the level sort has them: higher level ahead; at max level, the race's order, those
+// already there when the site first saw them after it. Equals share a place: the same level
+// below max (the public data has no XP), or the same hour at max. levelOf and until give the
+// places at another time (a day ago, see dayAgo): the levels then, and the race so far
+function levelStandings(levelOf = (m) => m.level, until = Infinity) {
+  const team = data.members.filter((m) => inView(m) && levelOf(m) != null);
+  const race = raceOrder(until);
+  const max = maxLevel();
+  // At max: a race place, or one past the last for those with none
+  const rank = (m) => (levelOf(m) >= max ? race.get(m.slug) ?? Infinity : null);
+  const ahead = (o, m) => levelOf(o) > levelOf(m) || (levelOf(o) >= max && levelOf(m) >= max && rank(o) < rank(m));
+  return new Map(team.map((m) => [m.slug, 1 + team.filter((o) => ahead(o, m)).length]));
+}
+
+// The level sort's places now and a day ago, set by render. A day ago is the fetch's level log
+// (scripts/levels.mjs): the newest levels from at least a day back, with the race as it was
+// then. Null without a day of log yet
+let standings = new Map();
+let dayAgo = null;
+function standingsDayAgo() {
+  const then = (data.levelLog || []).filter((e) => Date.now() - Date.parse(e.at) >= 864e5).at(-1);
+  return then ? { places: levelStandings((m) => then.levels[m.slug], Date.parse(then.at)), levels: then.levels } : null;
+}
+
+// How far a character has moved in the level sort since a day ago: up only when they levelled
+// themselves, down only when someone went past them. Someone leaving or joining the team, or
+// two sharing a place, moves the numbers without anyone doing anything, so that says nothing
+function placeMove(m) {
+  const before = dayAgo?.places.get(m.slug);
+  const now = standings.get(m.slug);
+  if (before == null || before === now) return '';
+  const passed = [...standings].some(([slug, place]) => place < now && dayAgo.places.has(slug) && dayAgo.places.get(slug) >= before);
+  const up = before > now;
+  if (up ? m.level <= dayAgo.levels[m.slug] : !passed) return '';
+  const n = Math.abs(before - now);
+  return `<span class="move ${up ? 'is-better' : 'is-worse'}" title="${up ? 'Opp' : 'Ned'} ${n} siste døgn">${tabler(up ? 'arrowUp' : 'arrowDown', 'move__icon')}${n}<span class="sr-only"> ${up ? 'opp' : 'ned'} siste døgn</span></span>`;
 }
 const RACE_WORDS = { 1: 'først', 2: 'nummer to', 3: 'nummer tre' };
 
@@ -391,7 +429,7 @@ function startPodiumLights() {
 }
 reduceMotion.addEventListener('change', startPodiumLights);
 
-function renderRow(m, { places, words }, levels) {
+function renderRow(m, { places, words }) {
   // Searching for an item: highlight it in the strip and dim the rest
   const hits = itemHits(m);
   const cls = CLASSES[m.classId] || { name: 'Unknown', color: 'var(--muted)' };
@@ -400,7 +438,8 @@ function renderRow(m, { places, words }, levels) {
   // Class is left out: the name color already says it (still searchable)
   // The spec (name and talent points) is on the name's hover; below the name, the one
   // number the list is sorted by: the reason the character is where it is
-  const sub = `<span class="sub">${subLine(m)}</span>`;
+  const line = subLine(m);
+  const sub = line ? `<span class="sub">${line}</span>` : '';
   const specTitle = m.spec ? `${specName(m)}: ${m.spec.trees}` : cls.name;
   const place = places.get(m.slug);
 
@@ -408,7 +447,7 @@ function renderRow(m, { places, words }, levels) {
   return `<li${place ? ` class="podium podium--${place}"` : ''}>
     ${place ? PODIUM_RING : ''}
     <div class="row" data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}">
-      <span class="who">${levelLead(m, levels)}<span class="name" title="${esc(specTitle)}" style="color:${cls.color}">${esc(m.name)}</span>${place ? `<span class="sr-only">, ${words(place)}</span>` : ''}${sub}</span>
+      <span class="who"><span class="name" title="${esc(specTitle)}" style="color:${cls.color}">${levelPart(m)}${esc(m.name)}</span>${place ? `<span class="sr-only">, ${words(place)}</span>` : ''}${sub}</span>
       <div class="strip-wrap" aria-hidden="true"><div class="strip${hits ? ' is-searching' : ''}">${renderStrip(st, hits)}</div></div>
       ${tabler('chevron', 'row__chevron')}
     </div>
@@ -425,10 +464,11 @@ function render() {
   doneLoading();
   // The red missing-enchant marks under the gear only show when sorting by them
   $('#roster').classList.toggle('show-enchants', state.sort === 'enchants');
+  standings = state.sort === 'level' ? levelStandings() : new Map();
+  dayAgo = state.sort === 'level' ? standingsDayAgo() : null;
   const places = podium();
-  const levels = list.some(showsLevel);
   $('#roster').innerHTML = list.length
-    ? list.map((m) => renderRow(m, places, levels)).join('')
+    ? list.map((m) => renderRow(m, places)).join('')
     : state.sort === 'enchants'
       ? '<li class="empty"><strong>Ingen mangler enchant 🎉</strong></li>'
       : state.sort === 'parse' && !state.search
@@ -704,6 +744,7 @@ async function init() {
   bind();
   parseSheetInit();
   newsInit();
+  fameInit();
   sheetInit($('#item-sheet'));
   itemTipInit();
   let next;
@@ -725,6 +766,7 @@ async function init() {
   refreshOfficer = officerInit(await login);
   render();
   drawNews();
+  drawFame();
   if (linked) openLinked(linked);
   // An old #link pasted into the same tab
   addEventListener('hashchange', () => openLinked(linkedSlug()));
@@ -795,6 +837,7 @@ function refreshOnReturn() {
     renderOfficerSummary();
     render();
     drawNews();
+    drawFame();
   };
   document.addEventListener('visibilitychange', check);
   // Back to a page kept in memory (Safari's back-forward cache)
@@ -1296,6 +1339,53 @@ function newsInit() {
   $('#news-btn').addEventListener('click', openNews);
   // A list to read: the events don't open anything
   sheetInit($('#news-sheet'));
+}
+
+// ── Hall of fame ───────────────────────────────────────────────────────────
+// The trophy in the corner opens it: each raid tier's best three by average parse, newest tier
+// first, then the first three to max level. The fetch keeps the places (scripts/fame.mjs), so
+// they stay as they were when someone leaves
+const FAME_FLAG = 'fame'; // a trophy last time: index.html shows it from the first paint
+
+function fameSections() {
+  const fame = data?.fame;
+  if (!fame) return [];
+  const avg = (e) => `<span class="sheet-row__value ${parseClass(e.avg)}">${e.avg.toFixed(1)}</span>`;
+  const dinged = (e) => {
+    const at = new Date(e.at);
+    return `<span class="sheet-row__value fame__date" title="${esc(at.toLocaleString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }))}">${at.toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' })}</span>`;
+  };
+  return [
+    ...fame.raids.filter((r) => r.top.length).map((r) => ({ title: r.name, places: r.top, value: avg })),
+    ...(fame.race.length ? [{ title: `Først til ${maxLevel()}`, places: fame.race, value: dinged }] : []),
+  ];
+}
+
+// The trophy shows only with a place to show
+function drawFame() {
+  const has = fameSections().length > 0;
+  document.documentElement.classList.toggle('has-fame', has);
+  try { localStorage.setItem(FAME_FLAG, has ? '1' : '0'); } catch { /* storage blocked */ }
+}
+
+function openFame() {
+  const sections = fameSections();
+  if (!sections.length) return;
+  const row = (e, value) => `<li class="sheet-row podium--${e.place}">
+      <span class="who"><span class="fame__place" aria-hidden="true">${e.place}</span><span class="sr-only">Nummer ${e.place}, </span><span class="name" style="color:${CLASSES[e.classId]?.color || 'inherit'}">${esc(e.name)}</span></span>
+      ${value(e)}
+    </li>`;
+  $('#fame-sheet .fame').innerHTML = sections.map((s, i) => `<section>
+      <h3 class="sheet-sub${i === 0 ? ' sheet-sub--top' : ''}">${esc(s.title)}</h3>
+      <ul class="sheet-list">${s.places.map((e) => row(e, s.value)).join('')}</ul>
+    </section>`).join('');
+  showSheet($('#fame-sheet'));
+}
+
+function fameInit() {
+  $('#fame-btn').addEventListener('click', openFame);
+  // A list to read: the places don't open anything
+  sheetInit($('#fame-sheet'));
 }
 
 function prefetchTooltips(m) {

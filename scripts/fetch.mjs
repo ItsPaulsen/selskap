@@ -8,6 +8,8 @@ import { updateOfficerData, dataSource } from './officer.mjs';
 import { backupLootEdits } from './loot-backup.mjs';
 import { fetchParses } from './parses.mjs';
 import { newEvents } from './events.mjs';
+import { updateFame } from './fame.mjs';
+import { updateLevelLog } from './levels.mjs';
 import { updateLoot } from './wowsims.mjs';
 import { isRaider } from '../site/officer-rules.mjs';
 
@@ -256,12 +258,18 @@ await updateLoot(cfg, new URL('data/', root), { worn: allItems.map((g) => g.id) 
 const now = new Date().toISOString();
 const added = newEvents(previous, members, raid, cfg, now, pastRaids);
 const events = [...(previous?.events || []), ...added];
+// The hall of fame (scripts/fame.mjs): the race's first three and each raid's best three,
+// kept as they were for those who have left
+const fame = updateFame(previous, members, raid, pastRaids, events, cfg, now);
+// The last day's levels, for the level sort's arrows (scripts/levels.mjs). Not part of the
+// check below: it only gains an entry when a level changes, and members has those already
+const levelLog = updateLevelLog(previous, members, now);
 
 // Only write if something changed, so we don't commit (and redeploy) every hour. Once a
 // day it writes anyway, to move checkedAt: the page uses it to tell a quiet roster from
 // a fetch that has stopped running.
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const unchanged = previous && previous.source === source && same(previous.members, members) && same(previous.raid ?? null, raid) && same(previous.pastRaids || [], pastRaids) && same(previous.rankNames, cfg.rankNames || {}) && same(previous.events || [], events);
+const unchanged = previous && previous.source === source && same(previous.members, members) && same(previous.raid ?? null, raid) && same(previous.pastRaids || [], pastRaids) && same(previous.rankNames, cfg.rankNames || {}) && same(previous.events || [], events) && same(previous.fame ?? null, fame);
 if (unchanged && previous.checkedAt?.slice(0, 10) === now.slice(0, 10)) {
   console.log('No changes since last run.');
   // Not exit(0): officer.mjs may have set a failing exit code
@@ -283,6 +291,10 @@ const out = {
   members,
   // What's new, oldest first (see events.mjs)
   events,
+  // The trophy sheet's places (see fame.mjs)
+  fame,
+  // Levels over the last day, oldest first (see levels.mjs)
+  levelLog,
 };
 
 await fs.writeFile(outFile, JSON.stringify(out, null, 1));

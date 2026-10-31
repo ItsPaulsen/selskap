@@ -703,6 +703,16 @@ button { -webkit-user-select: none; user-select: none; }
 /* 2px under the name: the name's 20px line alone leaves the two lines touching */
 .who .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 16px; }
 .who .sub b { color: var(--bone); font-weight: 500; }
+/* The level sort's place, all of it in primary ink: with the coloured arrow after it, a grey
+   unit too made three colours on one short line (the other sorts keep a grey unit) */
+.sub__place { color: var(--bone); }
+/* The level sort's move since a day ago, after the place: a Tabler arrow and the number, in
+   the officer tiles' green and red (up is better), at the line's size */
+.move { display: inline-flex; align-items: center; margin-left: 4px; font-weight: 500; font-variant-numeric: tabular-nums; vertical-align: top; }
+.move.is-better { color: var(--good); }
+.move.is-worse { color: var(--warn); }
+/* Stroke 3 on the 24 grid: 1.5px at 12, about the digits' weight (Tabler's 2 would be 1px) */
+.move__icon { width: 12px; height: 12px; stroke-width: 3; }
 
 /* The gear strip: one icon per slot, bordered by item quality. One line when it fits;
    otherwise armor on top and rings through ranged/relic below (see the container query).
@@ -979,7 +989,8 @@ button { -webkit-user-select: none; user-select: none; }
 /* Top-right corner of the page (scrolls away with the heading), out of the layout */
 .foot {
   position: absolute;
-  /* The theme picker, then the officer button; 8 apart, so their 40px touch areas meet */
+  /* The hall of fame, the theme picker, then the officer button; 8 apart, so their 40px touch
+     areas meet */
   display: flex;
   gap: 8px;
   top: 8px;
@@ -987,7 +998,7 @@ button { -webkit-user-select: none; user-select: none; }
   right: calc(8px + var(--scrollbar-comp, 0px));
   z-index: 10;
 }
-.officer-btn {
+.officer-btn, .fame-btn {
   position: relative;
   display: grid;
   place-items: center;
@@ -1002,14 +1013,18 @@ button { -webkit-user-select: none; user-select: none; }
   cursor: pointer;
   transition: color 150ms var(--ease), background 150ms var(--ease);
 }
-.officer-btn:active { color: var(--bone); background: var(--field); }
+:is(.officer-btn, .fame-btn):active { color: var(--bone); background: var(--field); }
 /* 40 to touch around the 32 you see (4 past every edge, still clear of the page's corner);
    the Loot Council's back button has the same */
-.officer-btn::after, .back::after, .menu__trigger--icon::after { content: ''; position: absolute; inset: -4px; border-radius: 999px; }
+.officer-btn::after, .fame-btn::after, .back::after, .menu__trigger--icon::after { content: ''; position: absolute; inset: -4px; border-radius: 999px; }
 @media (hover: hover) and (pointer: fine) {
-  .officer-btn:hover { color: var(--bone); background: var(--field); }
+  :is(.officer-btn, .fame-btn):hover { color: var(--bone); background: var(--field); }
 }
-.officer-btn__icon { width: 16px; height: 16px; }
+.officer-btn__icon, .fame-btn__icon { width: 16px; height: 16px; }
+/* Only once there's a place in it; from the first paint when there was last time (has-fame,
+   set in index.html's head script, kept by app.js) */
+.fame-btn { display: none; }
+.has-fame .fame-btn { display: grid; }
 .officer-btn__icon--logout, .is-unlocked .officer-btn__icon--lock { display: none; }
 .is-unlocked .officer-btn__icon--logout { display: block; }
 /* The theme picker (themes.mjs): the officer button's ghost look, with the palette and a
@@ -1383,16 +1398,18 @@ button { -webkit-user-select: none; user-select: none; }
   min-height: 40px;
   padding: 10px 8px;
 }
-/* The level before the name (the roster while anyone is levelling, Henger etter), in WoW's
-   level yellow; two digits wide, so the names line up from level 1 to 59 */
+/* The level before the name in Henger etter, in WoW's level yellow; two digits wide, so the
+   names line up from level 1 to 59 */
 .name-level { min-width: 2ch; color: var(--level); font: 500 15px/20px var(--sans); font-variant-numeric: tabular-nums; text-align: right; }
-/* Level and name side by side, the roster's line under the name, not the level */
+/* Level and name side by side */
 .who:has(> .name-level) { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; }
-.who:has(> .name-level) > .sub { grid-column: 2; }
+/* The roster's level, part of the name ("42 Runaldo"): the name's type, in the level yellow */
+.name__level { color: var(--level); font-variant-numeric: tabular-nums; }
 /* The officer lists: names at 14 (the sheet's text size, not the roster's 15) and the number or
-   time on the right in secondary ink at regular weight, so the names carry the rows */
-#officer-sheet .who .name, #officer-sheet .name-level { font-size: 14px; line-height: 18px; }
-#officer-sheet .sheet-row__value { color: var(--muted); font-weight: 400; }
+   time on the right in secondary ink at regular weight and 13/16 (as Nytt's times), so the
+   names carry the rows */
+#officer-sheet .who .name, #officer-sheet .name-level, #fame-sheet .who .name { font-size: 14px; line-height: 18px; }
+#officer-sheet .sheet-row__value { color: var(--muted); font-size: 13px; line-height: 16px; font-weight: 400; }
 /* The officer lists and the parse sheet's bosses: rows parted by lines, as the Loot Council's
    sheets, instead of a hover surface. The lines run as wide as the content (8 in); the names
    and the items under them start at 16 like the title. A row that opens says so by its
@@ -1409,6 +1426,37 @@ button { -webkit-user-select: none; user-select: none; }
 #officer-sheet .sheet-detail__list { padding-inline: 0; }
 /* One list and nothing above it: 8 to the first row (its own 10 above the name make it 18) */
 #officer-sheet .sheet__scroll { padding-top: 8px; }
+
+/* A section's heading in a sheet (the Loot Council's, the hall of fame's): 20 under its line, as
+   there's 20 above it, and 8 down to its content. The line runs as wide as the content (8 in,
+   as the facts and rows are), not out to the scroll area's edges */
+.sheet-sub { display: flex; align-items: baseline; margin: 8px 8px 0; padding: 20px 0 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 16px; font-weight: 500; }
+/* The first heading starts the sheet, so no line above it (16 under the header) */
+.sheet-sub--top { margin-top: 0; padding-top: 4px; border-top: 0; }
+
+/* Hall of fame: a section per raid tier and one for the race, three places each. Each place
+   is a surface in its podium tint (.podium--N) ringed in its medal: a 1px line all round at a
+   fifth of its strength, no glow.
+   Rounded 8 and 8 apart, from the
+   list's edge (8 in), the text 8 further in, so it starts at 16 like the headings. The place
+   leads as a plain number (the surface and the name have the colour). Headings in primary
+   ink, as this sheet is only places under headings (the Loot Council's are muted), 20 under
+   the section above; the parse average in its bracket's colour, the race's date in secondary
+   ink, as the officer lists' */
+#fame-sheet .sheet-sub { color: var(--bone); }
+#fame-sheet .sheet-sub:not(.sheet-sub--top) { padding-top: 12px; border-top: 0; }
+.fame .sheet-list { display: flex; flex-direction: column; gap: 8px; }
+/* The ring as a shadow inside the row, so it takes no room and follows its corners */
+.fame .sheet-row {
+  border-radius: 8px;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--medal) 20%, transparent);
+}
+.fame .who { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; }
+.fame__place { min-width: 1ch; color: var(--bone); font: 400 14px/18px var(--sans); font-variant-numeric: tabular-nums; text-align: right; }
+/* At 13/16, as Nytt's times and the officer lists' values; above .sheet-row__value's size and
+   weight, which come later */
+.fame .fame__date { color: var(--muted); font-size: 13px; line-height: 16px; font-weight: 400; }
 
 /* Nytt, as a timeline: a line down the left, a ring on it per event (the number carries the
    colour; the yellow dot on the right is what's new), the sentence, how long ago under it. A

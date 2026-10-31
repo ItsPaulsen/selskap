@@ -308,10 +308,6 @@ button.cell--none { cursor: pointer; }
 /* Upgrade % (want list, item dropped, the sheet): better green, worse red, as the officer tiles */
 .is-up { color: var(--good); }
 .is-down { color: var(--warn); }
-/* A section's heading: 20 under its line, as there's 20 above it (each section's 12 at the
-   bottom plus this 8), and 8 down to its content. The line runs as wide as the content (8 in,
-   as the facts and rows are), not out to the scroll area's edges */
-.cell-sub { display: flex; align-items: baseline; margin: 8px 8px 0; padding: 20px 0 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 16px; font-weight: 500; }
 
 @media (max-width: 639px) {
   .back span { display: none; }
@@ -448,9 +444,6 @@ button.cell--none { cursor: pointer; }
 .want-row__who { overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 .want-row__state { color: var(--compete); font-size: 13px; }
 
-/* A raider's sheet (a Denne IDen pill): the heading starts the sheet, so no line above it (16
-   under the header, as the facts would be) */
-.cell-sub--top { margin-top: 0; padding-top: 4px; border-top: 0; }
 /* What they got: the item, and Fjern for an award or mark */
 .got-table { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 0 8px 4px; }
 .got-row { display: contents; }
