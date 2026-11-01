@@ -177,7 +177,7 @@ const tierAvg = (parses) => (parses
   ? `<span class="parses__avg ${parseClass(parses.avg)}">${parses.avg.toFixed(1)}</span>`
   : '<span class="parses__avg is-none">–</span>');
 
-// In the open view, under the gear: the tier and the average, and on desktop one bar per
+// In the open view, under the talents: the tier and the average, and on desktop one bar per
 // boss with its parse under it. The bars are one quiet colour and the numbers plain, so
 // the average is the one parse colour here; hovering a bar names its boss. Detaljer opens the sheet.
 // Always the current tier: with parses only in older ones, a dash and empty bars
@@ -218,13 +218,13 @@ function renderDetail(m, st, figureReady = true) {
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
     <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}${m.ilvl ? `<span class="doll-ilvl"><b>${m.ilvl}</b> ilvl</span>` : ''}</div>
     <div class="doll-col right">${col(PAPERDOLL.right)}<div class="jewellery">${col(PAPERDOLL.jewellery)}</div></div>
-  </div>${renderParses(m)}${renderTalents(m)}</div>`;
+  </div>${renderTalents(m)}${renderParses(m)}</div>`;
 }
 
 // A talent group's points per tree, in the game's order
 const talentSplit = (m, g) => (TALENT_TREES[m.classId] || []).map(([tree]) => g.points[tree] || 0);
 
-// The talents under the parses (under the gear while levelling): a card per talent group, as
+// The talents under the gear, above the parses: a card per talent group, as
 // the armory has them, the active first; with no dual spec yet, an empty second card, as an
 // empty gear slot shows. Each opens its trees: the spec's icon, its name under Aktiv or
 // Inaktiv, then on the right the points in the class's three trees in the game's order

@@ -877,20 +877,20 @@ button { -webkit-user-select: none; user-select: none; }
 .parse--pink { --parse: var(--p-pink); }
 .parse--gold { --parse: var(--p-gold); }
 
-/* Parses under the gear: the tier and best average on the left, then one bar per boss
+/* Parses under the talents: the tier and best average on the left, then one bar per boss
    (0-100, raid order) with its parse under it. Bars in one quiet colour and numbers in
    plain ink, so the average's parse colour stands out */
 .parses { display: grid; grid-template-columns: 200px minmax(0, 1fr); margin: 0 0 24px; border: 1px solid var(--line); border-radius: 16px; }
-/* Talents, under the parses (or the gear): a card per talent group side by side, as the
+/* Talents, under the gear and above the parses: a card per talent group side by side, as the
    armory's dual spec, stacked on phones. The parse panel's line and corners; each card opens
    its trees, so it lights up a step on hover (as a roster row does), its chevron with it. The
    spec's icon 32, a little under the text's two lines (36), "Aktiv" in the good green, the points
    and the chevron in secondary ink on the right. The empty one (no dual spec yet) the same
    size, its note centred */
 .talents { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 24px; }
-/* Under the parse panel, 16 as between the cards: one group of panels (on phones the panel
+/* Over the parse panel, 16 as between the cards: one group of panels (on phones the panel
    moves above the gear, with its own 8) */
-@media (min-width: 640px) { .parses:has(+ .talents) { margin-bottom: 16px; } }
+@media (min-width: 640px) { .talents:has(+ .parses) { margin-bottom: 16px; } }
 .talent-card {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr) auto 16px;
@@ -1008,7 +1008,7 @@ button { -webkit-user-select: none; user-select: none; }
 }
 /* Untaken: a see-through white, twice the fields' hover so it reads over the art. The line
    stops where the head starts, so the two don't overlap into a brighter band */
-.talent-arrow { position: absolute; color: rgb(255 255 255 / 0.24); background: linear-gradient(currentColor, currentColor) no-repeat; }
+.talent-arrow { position: absolute; color: rgb(255 255 255 / 0.4); background: linear-gradient(currentColor, currentColor) no-repeat; }
 .talent-arrow.is-taken { color: var(--level); }
 .talent-arrow--down { width: 2px; background-size: 100% calc(100% - 5px); }
 .talent-arrow:is(.talent-arrow--right, .talent-arrow--left) { height: 2px; background-size: calc(100% - 5px) 100%; }

@@ -169,6 +169,8 @@ export function itemTips({ root, pop, target, content, side, describes = () => t
     const clampX = (x) => Math.round(Math.max(PAD, Math.min(x, vw - w - PAD)));
     const clampY = (y) => Math.round(Math.max(PAD, Math.min(y, vh - h - PAD)));
     let at = side(icon);
+    // No room on either side (a phone): under the icon instead, so the panel never covers it
+    if (at !== 'below' && t.right + GAP + w > vw - PAD && t.left - GAP - w < PAD) at = 'below';
     if (at === 'below') {
       // Under the icon, left edges level, or right edges when there's no room to the right;
       // over it when there's no room below
