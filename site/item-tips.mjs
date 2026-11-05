@@ -14,8 +14,11 @@ const TOOLTIP_JUNK = [/<br>Durability \d+ \/ \d+/g, /Requires Level (<!--rlvl-->
 export const touchOnly = matchMedia('(hover: none)');
 const tooltipCache = new Map();
 
-export async function itemTooltip(id, params) {
-  const url = `https://nether.wowhead.com/classic/tooltip/item/${id}?dataEnv=4&locale=0${params ? `&${params}` : ''}`;
+// game: config.json's wowhead, Wowhead's database for the game ("forever"); none is Classic
+// with Season of Discovery's items (dataEnv 4)
+export async function itemTooltip(id, params, game) {
+  const db = game ? `${game}/tooltip/item/${id}?locale=0` : `classic/tooltip/item/${id}?dataEnv=4&locale=0`;
+  const url = `https://nether.wowhead.com/${db}${params ? `&${params}` : ''}`;
   if (!tooltipCache.has(url)) {
     tooltipCache.set(url, fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status)))));
   }

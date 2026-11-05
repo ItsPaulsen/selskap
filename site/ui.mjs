@@ -6,8 +6,11 @@ export const $ = (sel) => document.querySelector(sel);
 // The reduced-motion setting: no slides, smooth scrolling or moving podium lights
 export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// Wowhead's icon CDN has every icon; Blizzard's is missing some of the newer SoD ones
-export const ICON_URL = (icon) => `https://wow.zamimg.com/images/wow/icons/large/${icon}.jpg`;
+// Wowhead's icon CDN has every icon; Blizzard's is missing some of the newer SoD ones. WoW
+// Forever's API names icons by file number (132719), which only Blizzard's serves
+export const ICON_URL = (icon) => (/^\d+$/.test(icon)
+  ? `https://render.worldofwarcraft.com/eu/icons/56/${icon}.jpg`
+  : `https://wow.zamimg.com/images/wow/icons/large/${icon}.jpg`);
 
 // Spinner (design system): a faint track with an arc that grows and shrinks as it turns
 export const SPINNER = `<svg class="spinner" viewBox="0 0 50 50" aria-hidden="true">

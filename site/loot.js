@@ -1009,7 +1009,7 @@ async function init() {
     const it = item(id);
     const key = el.closest('[data-char]')?.dataset.char ?? (el.closest('#cell-sheet') && sheetAt?.key);
     const worn = new Set(Object.values(rowById(key)?.worn || {}).map(String));
-    return itemTooltip(id, '').then(
+    return itemTooltip(id, '', config.wowhead).then(
       (t) => ({ quality: quality(it), name: it?.name || '', ...tooltipBody(t.tooltip, worn) }),
       () => ({ quality: quality(it), name: it?.name || '', html: '<p class="item-tip__error">Fikk ikke hentet detaljene.</p>' }),
     );

@@ -1547,7 +1547,7 @@ function fameInit() {
 }
 
 function prefetchTooltips(m) {
-  for (const item of m?.gear || []) itemTooltip(item.id, itemParams(item, m._stats)).catch(() => {});
+  for (const item of m?.gear || []) itemTooltip(item.id, itemParams(item, m._stats), config.wowhead).catch(() => {});
 }
 
 // A gear icon's item name: the open view's is its label, the row's (hidden from screen
@@ -1565,7 +1565,7 @@ function iconTooltip(icon) {
   // The same rule as the row's red mark and the open view's "Mangler enchant"
   const item = m?.gear?.find((g) => String(g.id) === icon.dataset.item);
   const missing = !!item && lacksEnchant(m._stats, item);
-  return itemTooltip(icon.dataset.item, icon.dataset.wowhead || '').then(
+  return itemTooltip(icon.dataset.item, icon.dataset.wowhead || '', config.wowhead).then(
     (t) => ({ quality, ...tooltipBody(t.tooltip, worn, missing) }),
     () => ({ quality, html: '<p class="item-tip__error">Fikk ikke hentet detaljene.</p>' }),
   );
