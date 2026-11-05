@@ -3,7 +3,7 @@
 // Run: CLIENT_ID=xxx CLIENT_SECRET=yyy node scripts/fetch.mjs
 
 import fs from 'node:fs/promises';
-import { connect, staticNamespace } from './blizzard.mjs';
+import { connect, staticNamespace, guildPath, characterPath, fullName } from './blizzard.mjs';
 import { updateOfficerData, dataSource } from './officer.mjs';
 import { backupLootEdits } from './loot-backup.mjs';
 import { fetchParses } from './parses.mjs';
@@ -23,7 +23,6 @@ if (!CLIENT_ID || !CLIENT_SECRET) {
   process.exit(1);
 }
 
-const STATIC_NS = staticNamespace(cfg);
 const CONCURRENCY = 8;
 
 const api = await connect(cfg, CLIENT_ID, CLIENT_SECRET);
@@ -59,9 +58,10 @@ function slimItem(it) {
   };
 }
 
-console.log(`Fetching roster for ${cfg.guild} on ${cfg.realm}...`);
-const roster = await api(`/data/wow/guild/${cfg.realm}/${cfg.guild}/roster`);
+console.log(`Fetching roster for ${cfg.guild}${cfg.realm ? ` on ${cfg.realm}` : ''}...`);
+const roster = await api(`${guildPath(cfg)}/roster`);
 if (!roster) throw new Error('Guild not found. Check realm, guild and namespace in config.json.');
+const STATIC_NS = staticNamespace(cfg, roster);
 
 const members = roster.members.map((m) => {
   const c = m.character;
@@ -70,7 +70,7 @@ const members = roster.members.map((m) => {
   return {
     // Blizzard's character ID: stays the same through a rename (the loot council keys by it)
     id: c.id,
-    name: c.name,
+    name: fullName(c),
     slug,
     level: c.level,
     classId: c.playable_class?.id,
@@ -167,13 +167,13 @@ function keep(m, fields, what, err) {
 const logins = {};
 await pool(geared, async (m) => {
   try {
-    const eq = await api(`/profile/wow/character/${cfg.realm}/${m.slug}/equipment`);
+    const eq = await api(`${characterPath(cfg, m.slug)}/equipment`);
     m.gear = eq ? eq.equipped_items.map(slimItem) : null;
   } catch (err) {
     keep(m, ['gear'], 'Gear', err);
   }
   try {
-    const profile = await api(`/profile/wow/character/${cfg.realm}/${m.slug}`);
+    const profile = await api(characterPath(cfg, m.slug));
     m.ilvl = profile?.equipped_item_level ?? null;
     // Officer-only, so kept out of the public roster (see officer.mjs)
     if (profile?.last_login_timestamp) logins[m.slug] = profile.last_login_timestamp;
@@ -183,7 +183,7 @@ await pool(geared, async (m) => {
   }
   try {
     // Character renders (avatar, inset, full body) for the detail view
-    const media = await api(`/profile/wow/character/${cfg.realm}/${m.slug}/character-media`);
+    const media = await api(`${characterPath(cfg, m.slug)}/character-media`);
     const assets = Object.fromEntries((media?.assets || []).map((a) => [a.key, a.value]));
     // Blizzard only has a full-body render for some Classic characters; everyone has an avatar
     m.render = assets['main-raw'] || null;
@@ -192,7 +192,7 @@ await pool(geared, async (m) => {
     keep(m, ['render', 'avatar'], 'Media', err);
   }
   try {
-    const sp = await api(`/profile/wow/character/${cfg.realm}/${m.slug}/specializations`);
+    const sp = await api(`${characterPath(cfg, m.slug)}/specializations`);
     const spec = slimSpec(sp);
     if (spec && m.classId === 11 && spec.name === 'Feral Combat') {
       const role = druidRole(spec);
@@ -308,7 +308,7 @@ const out = {
   checkedAt: now,
   // Which guild this is for (see dataSource)
   source,
-  guild: { name: roster.guild.name, realm: roster.guild.realm.name, faction: roster.guild.faction?.name },
+  guild: { name: roster.guild.name, realm: roster.guild.realm?.name ?? null, faction: roster.guild.faction?.name },
   rankNames: cfg.rankNames || {},
   gearMinLevel: cfg.gearMinLevel,
   // The raid tier the parses are for (null without Warcraft Logs)

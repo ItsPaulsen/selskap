@@ -10,7 +10,7 @@ on:
         description: 'Profile namespace (e.g. profile-classic1x-eu)'
         required: false
       realm:
-        description: 'Realm slug, or the ruleset slug on WoW Forever (lowercase, dashes for spaces)'
+        description: 'Realm slug (lowercase, dashes for spaces), or - for none (WoW Forever)'
         required: false
       guild:
         description: 'Guild slug (lowercase, dashes for spaces)'

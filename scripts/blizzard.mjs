@@ -40,7 +40,21 @@ export async function connect(cfg, clientId, clientSecret) {
   return api;
 }
 
-// The namespace for static game data (items, their icons and levels): profile-x -> static-x
-export const staticNamespace = (cfg) => cfg.namespace.replace(/^profile-/, 'static-');
+// The namespace for static game data (items, their icons and levels): profile-x -> static-x.
+// WoW Forever only answers in a versioned one (static-1.60.1_70399-forever-eu), which the
+// roster's own class links name, so a roster passed in wins over the guess
+export function staticNamespace(cfg, roster) {
+  const href = roster?.members?.[0]?.character?.playable_class?.key?.href;
+  const named = href && new URL(href).searchParams.get('namespace');
+  return named?.startsWith('static-') ? named : cfg.namespace.replace(/^profile-/, 'static-');
+}
+
+// Guild and character paths. WoW Forever has no realms, so its paths have none: config.json
+// leaves `realm` out there
+const realmPart = (cfg) => (cfg.realm ? `${cfg.realm}/` : '');
+export const guildPath = (cfg) => `/data/wow/guild/${realmPart(cfg)}${cfg.guild}`;
+export const characterPath = (cfg, slug) => `/profile/wow/character/${realmPart(cfg)}${slug}`;
+// A character's name as the game shows it: Forever's have a surname too ("Klementin Nen")
+export const fullName = (c) => (c.surname ? `${c.name} ${c.surname}` : c.name);
 // And for realms: profile-x -> dynamic-x
 export const dynamicNamespace = (cfg) => cfg.namespace.replace(/^profile-/, 'dynamic-');

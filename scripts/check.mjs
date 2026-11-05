@@ -8,7 +8,7 @@
 // Exits with a failure when something the site needs doesn't answer, so the run turns red.
 
 import fs from 'node:fs/promises';
-import { connect, staticNamespace, dynamicNamespace } from './blizzard.mjs';
+import { connect, staticNamespace, dynamicNamespace, guildPath, characterPath, fullName } from './blizzard.mjs';
 import { getToken, query, ZONES, resolveTier } from './parses.mjs';
 import { isRaider, atMaxLevel, levelling, RAIDER_MAX_RANK } from '../site/officer-rules.mjs';
 
@@ -19,7 +19,8 @@ const pick = (name, key) => process.env[name]?.trim() || current[key];
 const cfg = {
   ...current,
   namespace: pick('NAMESPACE', 'namespace'),
-  realm: pick('REALM', 'realm'),
+  // "-" for none: WoW Forever has no realms
+  realm: pick('REALM', 'realm')?.replace(/^-$/, ''),
   guild: pick('GUILD', 'guild'),
   warcraftlogs: pick('WARCRAFTLOGS', 'warcraftlogs'),
 };
@@ -32,7 +33,7 @@ const fail = (msg) => {
   console.log(`::error::${msg}`);
 };
 
-console.log(`Checking ${cfg.guild} on ${cfg.realm} (${cfg.region}, ${cfg.namespace})\n`);
+console.log(`Checking ${cfg.guild}${cfg.realm ? ` on ${cfg.realm}` : ''} (${cfg.region}, ${cfg.namespace})\n`);
 
 const { CLIENT_ID, CLIENT_SECRET } = process.env;
 if (!CLIENT_ID || !CLIENT_SECRET) {
@@ -46,8 +47,10 @@ try {
   const api = await connect(cfg, CLIENT_ID, CLIENT_SECRET);
   ok('Battle.net token');
 
-  const roster = await api(`/data/wow/guild/${cfg.realm}/${cfg.guild}/roster`);
-  if (!roster) {
+  const roster = await api(`${guildPath(cfg)}/roster`);
+  if (!roster && !cfg.realm) {
+    fail(`No guild "${cfg.guild}" in ${cfg.namespace}: check the guild's slug and the namespace`);
+  } else if (!roster) {
     // Which half is wrong: a realm that isn't in this namespace, or no such guild on it
     const realm = await api(`/data/wow/realm/${cfg.realm}`, dynamicNamespace(cfg)).catch(() => null);
     fail(realm
@@ -55,13 +58,13 @@ try {
       : `No guild found: realm "${cfg.realm}" isn't in ${cfg.namespace} (or the namespace is wrong)`);
   } else {
     members = roster.members.map((m) => ({
-      name: m.character.name,
+      name: fullName(m.character),
       slug: new URL(m.character.key.href).pathname.split('/').pop(),
       level: m.character.level,
       rank: m.rank,
     }));
     const g = roster.guild;
-    ok(`Guild: ${g.name} on ${g.realm?.name}${g.faction?.name ? `, ${g.faction.name}` : ''}, ${members.length} members`);
+    ok(`Guild: ${g.name}${g.realm ? ` on ${g.realm.name}` : ''}${g.faction?.name ? `, ${g.faction.name}` : ''}, ${members.length} members`);
     const team = members.filter((m) => m.rank <= RAIDER_MAX_RANK);
     const levels = team.map((m) => m.level).sort((a, b) => a - b);
     info(`Raid team (ranks 0 to ${RAIDER_MAX_RANK}): ${team.length}, levels ${levels[0] ?? '–'} to ${levels.at(-1) ?? '–'}, ${team.filter((m) => atMaxLevel(m, cfg)).length} at ${cfg.maxLevel || 60}`);
@@ -72,16 +75,17 @@ try {
     // One character all the way through, as the hourly fetch asks: gear, profile, an item
     const probe = [...team].sort((a, b) => b.level - a.level)[0] || members[0];
     if (probe) {
-      const path = `/profile/wow/character/${cfg.realm}/${probe.slug}`;
+      const path = characterPath(cfg, probe.slug);
       const [equipment, profile] = await Promise.all([api(`${path}/equipment`), api(path)]);
       if (equipment?.equipped_items) ok(`Gear for ${probe.name} (level ${probe.level}): ${equipment.equipped_items.length} items`);
       else fail(`No gear for ${probe.name}: Blizzard has no profile for them yet (they may need to log in once)`);
       if (profile) info(`Item level ${profile.equipped_item_level ?? '–'}, last login ${profile.last_login_timestamp ? new Date(profile.last_login_timestamp).toISOString().slice(0, 10) : '–'}`);
       const itemId = equipment?.equipped_items?.[0]?.item?.id;
       if (itemId) {
-        const item = await api(`/data/wow/item/${itemId}`, staticNamespace(cfg));
-        if (item) ok(`Item data (${staticNamespace(cfg)}): ${item.name}, item level ${item.level}`);
-        else fail(`No item data in ${staticNamespace(cfg)}: icons and item levels would be missing`);
+        const ns = staticNamespace(cfg, roster);
+        const item = await api(`/data/wow/item/${itemId}`, ns);
+        if (item) ok(`Item data (${ns}): ${item.name}, item level ${item.level}`);
+        else fail(`No item data in ${ns}: icons and item levels would be missing`);
       }
     }
   }
@@ -116,7 +120,7 @@ if (!WCL_CLIENT_ID || !WCL_CLIENT_SECRET || !cfg.warcraftlogs) {
     if (!cfg.raidZones?.length) info("raidZones: none, so Warcraft Logs' current raid is used");
     // Whether Warcraft Logs knows the guild's characters by this realm and region
     const raider = members.filter((m) => m.rank <= RAIDER_MAX_RANK).sort((a, b) => b.level - a.level)[0];
-    if (raider) {
+    if (raider && cfg.realm) {
       const data = await query(url, token, `{ characterData { character(name: ${JSON.stringify(raider.name)}, serverSlug: ${JSON.stringify(cfg.realm)}, serverRegion: ${JSON.stringify(cfg.region.toUpperCase())}) { id } } }`);
       if (data.characterData?.character) ok(`Warcraft Logs has ${raider.name} on ${cfg.realm}`);
       else info(`Warcraft Logs has no ${raider.name} on ${cfg.realm} yet (fine before anyone has logged a raid)`);
