@@ -829,11 +829,12 @@ function useRoster(next) {
 
   document.title = data.guild.name;
   $('#guild-name').textContent = data.guild.name;
-  // Norwegian: "Oppdatert 29. sep. kl. 12:31"
+  // Who the list holds (ranks 0 to RAIDER_MAX_RANK, so the rest know why they're missing),
+  // then, in Norwegian, "Oppdatert 29. sep. kl. 12:31"
   const at = new Date(data.updatedAt);
   const day = at.toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
   const time = at.toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' });
-  $('#guild-meta').textContent = `Oppdatert ${day} kl. ${time}`;
+  $('#guild-meta').textContent = `Kun raidere og over · Oppdatert ${day} kl. ${time}`;
   // The fetch runs every hour and marks each day it ran (checkedAt), even when nothing
   // changed. Two days without that means it has stopped, so the data may be out of date:
   // said under the title, not down with the date
