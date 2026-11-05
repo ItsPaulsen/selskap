@@ -84,7 +84,7 @@ try {
       // gear says, else from the item data
       const first = equipment?.equipped_items?.[0];
       if (first?.item?.id) {
-        const ns = staticNamespace(cfg, roster);
+        const ns = staticNamespace(cfg);
         const [media, item] = await Promise.all([
           api(`/data/wow/media/item/${first.item.id}`, ns),
           first.level ? null : api(`/data/wow/item/${first.item.id}`, ns),

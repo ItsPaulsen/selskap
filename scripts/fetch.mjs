@@ -63,7 +63,7 @@ function slimItem(it) {
 console.log(`Fetching roster for ${cfg.guild}${cfg.realm ? ` on ${cfg.realm}` : ''}...`);
 const roster = await api(`${guildPath(cfg)}/roster`);
 if (!roster) throw new Error('Guild not found. Check realm, guild and namespace in config.json.');
-const STATIC_NS = staticNamespace(cfg, roster);
+const STATIC_NS = staticNamespace(cfg);
 
 const members = roster.members.map((m) => {
   const c = m.character;
