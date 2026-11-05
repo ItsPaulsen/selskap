@@ -17,6 +17,8 @@ export const SPINNER = `<svg class="spinner" viewBox="0 0 50 50" aria-hidden="tr
   <circle class="spinner__track" cx="25" cy="25" r="20" fill="none" stroke-width="5"/>
   <circle class="spinner__arc" cx="25" cy="25" r="20" fill="none" stroke-width="5"/>
 </svg>`;
+// Three dots hopping one after another: the open view's character on its way
+export const DOTS = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>';
 
 // Lock page scroll while a modal (the password dialog, the sheet) is open, padding by
 // the scrollbar's width (0 with overlay scrollbars) so the layout stays put

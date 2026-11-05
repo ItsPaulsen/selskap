@@ -7,7 +7,7 @@ import { linkedMember } from './links.mjs';
 import { themeInit } from './themes.mjs';
 import { searchTerms as terms, itemSearch, rowMatches, itemHits as itemHitsIn } from './search.mjs';
 import {
-  $, esc, ICON_URL, reduceMotion, SPINNER, MOTION, phoneLayout, tabler, menu, dragScroll, sheetInit, showSheet, infoPopover,
+  $, esc, ICON_URL, reduceMotion, DOTS, MOTION, phoneLayout, tabler, menu, dragScroll, sheetInit, showSheet, infoPopover,
 } from './ui.mjs';
 import { touchOnly, itemTooltip, tooltipBody, itemTips, openSheetFor } from './item-tips.mjs';
 import { modelOf, loadViewer, showModel, hideModel } from './model3d.mjs';
@@ -210,9 +210,9 @@ const pictureHtml = (m) => (m.render
   ? `<div class="render" style="background-image:url('${esc(m.render)}')"></div>`
   : m.avatar ? `<img class="avatar" src="${esc(m.avatar)}" alt="">` : '');
 
-// figureReady: false while the character picture is still loading, which puts a spinner
+// figureReady: false while the character picture is still loading, which puts hopping dots
 // in its place until it's there. The 3D character (model3d.mjs) takes the picture's place
-// where it can be drawn, with the spinner until its canvas is up (mountModel). Under the
+// where it can be drawn, with the dots until it's drawn (mountModel). Under the
 // picture, the item level: the row's line only says it when sorting by it (phones have no
 // picture, and so no item level here either)
 function renderDetail(m, st, figureReady = true) {
@@ -221,7 +221,7 @@ function renderDetail(m, st, figureReady = true) {
   const col = (keys) => keys.map((k) => renderSlot(st, k, hits)).join('');
   const model = modelFor(m);
   if (model) figureReady = false;
-  const figure = (figureReady ? '' : SPINNER) + (model ? '<div class="model3d"></div>' : pictureHtml(m));
+  const figure = (figureReady ? '' : DOTS) + (model ? '<div class="model3d"></div>' : pictureHtml(m));
   return `<div class="detail"><div class="doll${hits ? ' is-searching' : ''}">
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
     <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}${m.ilvl ? `<span class="doll-ilvl"><b>${m.ilvl}</b> ilvl</span>` : ''}</div>
