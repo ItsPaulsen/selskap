@@ -45,27 +45,30 @@ export function loadViewer(env) {
 // The characters drawn, by slug: the open one, and for a moment the one closing beside it
 const shown = new Map(); // slug -> { el, viewer }
 
-// Resolves once the character in stage (the viewer's element) is drawn: the viewer shows a
-// loading bar under the canvas while it fetches the model and hides it when it's done. With
-// the files in the browser's cache the bar may not show at all, so no bar within a moment
-// means the character is there already
-function whenDrawn(stage) {
+// Resolves once the character is drawn: the viewer's model is loaded (renderer.actors, each
+// with isLoaded()), nothing still downloading (renderer.downloads, what its own loading bar counts) and none of its
+// files has come in for a moment. The files come in waves with gaps between them (the model
+// file names the skeleton and textures it needs), and the bar drops out in each gap, so it
+// alone says "done" too soon. Gives up waiting after 10 seconds
+function whenDrawn(viewer) {
   return new Promise((resolve) => {
-    let seen = false;
-    const done = () => {
-      watch.disconnect();
-      clearTimeout(quiet);
-      resolve();
+    const start = performance.now();
+    let last = start;
+    const files = new PerformanceObserver((list) => {
+      if (list.getEntries().some((e) => e.name.includes('/modelviewer/'))) last = performance.now();
+    });
+    files.observe({ type: 'resource' });
+    const tick = () => {
+      const r = viewer.renderer;
+      const downloading = Object.values(r?.downloads || {}).some((d) => d.total > 0);
+      const busy = !r?.actors?.length || !r.actors.every((a) => a.isLoaded?.() ?? true) || downloading;
+      const now = performance.now();
+      if ((!busy && now - last > 300) || now - start > 10000) {
+        files.disconnect();
+        resolve();
+      } else setTimeout(tick, 100);
     };
-    const check = () => {
-      const bar = stage.querySelector('canvas ~ div');
-      if (bar && bar.style.display !== 'none') seen = true;
-      else if (seen) done();
-    };
-    const watch = new MutationObserver(check);
-    watch.observe(stage, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] });
-    const quiet = setTimeout(() => seen || done(), 400);
-    check();
+    tick();
   });
 }
 
@@ -102,13 +105,7 @@ export async function showModel(el, slug, model) {
   });
   // The wheel scrolls the page; the viewer would zoom on it
   el.addEventListener('wheel', (e) => e.stopPropagation(), { capture: true });
-  if (!el.querySelector('canvas')) {
-    await new Promise((resolve) => {
-      const seen = new MutationObserver(() => el.querySelector('canvas') && (seen.disconnect(), resolve()));
-      seen.observe(el, { childList: true, subtree: true });
-    });
-  }
-  await whenDrawn(stage);
+  await whenDrawn(current.viewer);
 }
 
 // Stops a character's drawing and lets it go: theirs (their row closed), or everyone's but

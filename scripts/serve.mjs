@@ -54,7 +54,11 @@ const proxies = JSON.parse(await read('vercel.json', repo)).rewrites
   .map((r) => [r.source.slice(0, -'/:path*'.length) + '/', r.destination.slice(0, -':path*'.length)]);
 async function proxy(res, target) {
   const upstream = await fetch(target);
-  res.writeHead(upstream.status, { 'Content-Type': upstream.headers.get('content-type') || 'application/octet-stream' });
+  res.writeHead(upstream.status, {
+    'Content-Type': upstream.headers.get('content-type') || 'application/octet-stream',
+    // Wowhead's cache rule, as Vercel passes it on
+    ...(upstream.headers.has('cache-control') && { 'Cache-Control': upstream.headers.get('cache-control') }),
+  });
   res.end(Buffer.from(await upstream.arrayBuffer()));
 }
 

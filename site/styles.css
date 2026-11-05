@@ -858,7 +858,7 @@ button { -webkit-user-select: none; user-select: none; }
 /* It ends 8px above the item level's 32px pill: the viewer puts the feet at the bottom of its
    canvas, so the character stands clear of the pill, centred in the space above it */
 .model3d { position: absolute; top: 0; bottom: 40px; left: -60%; right: -60%; cursor: grab; }
-/* The viewer's own loading bar: the spinner says it instead */
+/* The viewer's own loading bar: the dots say it instead */
 .model3d canvas ~ div { visibility: hidden; }
 .model3d:active { cursor: grabbing; }
 .model3d canvas { display: block; width: 100%; height: 100%; }
