@@ -23,7 +23,11 @@ async function wowhead() {
   const src = await res.text();
   const gatherer = src.indexOf('WH.Gatherer.addData(');
   const data = JSON.parse(src.slice(src.indexOf('",') + 2, src.lastIndexOf('}', gatherer) + 1));
-  const spells = gatherer > 0 ? JSON.parse(src.slice(src.indexOf('{', gatherer), src.lastIndexOf('}') + 1)) : {};
+  // The spells are type 6; Forever's file adds the trees (type 15) in a second call after it
+  const at = src.indexOf('WH.Gatherer.addData(6,');
+  const next = src.indexOf('WH.', at + 1);
+  const call = at < 0 ? '' : src.slice(at, next < 0 ? undefined : next);
+  const spells = call ? JSON.parse(call.slice(call.indexOf('{'), call.lastIndexOf('}') + 1)) : {};
   return { talents: data.talents, spells };
 }
 

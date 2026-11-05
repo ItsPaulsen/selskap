@@ -31,7 +31,7 @@ committed, so `git pull` first.
 | `site/index.html` `app.js` `styles.css` | The roster |
 | `site/loot.html` `loot.js` `loot.css` | The Loot Council (`/loot`, officers only) |
 | `site/*.mjs` | Shared modules: UI, themes, search, item tooltips, and the rules the fetch and tests use too |
-| `site/config.json` | Which guild, realm and raids to track |
+| `site/config.json` | Which guild and raids to track |
 | `site/data/` | What the fetch writes (roster, parses, encrypted officer data) |
 | `scripts/` | The hourly fetch and its parts (Blizzard, parses, officer stats, events, Discord, WoWSims) |
 | `api/` | Vercel functions: character link previews, Loot Council edits, keep-alive |
@@ -68,34 +68,24 @@ committed, so `git pull` first.
 set the new `OFFICER_PASSWORD` in GitHub and Vercel and redeploy. Delete the old one after
 the next fetch.
 
-## Switching to WoW Forever
+## WoW Forever
 
-Switch once Blizzard's API has Forever characters. Forever has no realms, only rulesets
-(ours: PvP). Blizzard's API addresses a guild by realm slug, so `realm` becomes the slug it
-gives the PvP ruleset (the guild's armory URL shows it).
+Switched from Living Flame (Season of Discovery) on 5 Nov 2026. Forever has no realms, so
+`site/config.json` has no `realm` and the API paths have none (`/data/wow/guild/selskap`,
+`/profile/wow/character/klementin-nen`); namespace `profile-forever-eu`. Blizzard's item data
+lacks most Forever items, so item levels come from the gear itself. Characters have a surname,
+shown with the name. *Check guild* takes `-` as the realm for none.
 
-1. **Check the new values first:** Actions → *Check guild* → Run workflow, with the new
-   namespace, ruleset slug (the `realm` field), guild and Warcraft Logs site. It changes
-   nothing; a red run says what's wrong.
-2. **Edit `site/config.json`:**
+Still to do, once each exists:
 
-   | Key | Now | Forever |
-   |---|---|---|
-   | `namespace` | `profile-classic1x-eu` | Forever's profile namespace |
-   | `realm` | `living-flame` | The PvP ruleset's slug |
-   | `guild` | `selskap` | The new guild's slug |
-   | `gearMinLevel` | `60` | `1` |
-   | `warcraftlogs` | `https://sod.warcraftlogs.com` | Forever's Warcraft Logs site |
-   | `raidZones` | Scarlet Enclave, Naxxramas | Remove it until a raid is logged, then `[{ "name": "Hyjal Summit", "size": 20 }, { "name": "Barrow Deeps", "size": 10, "current": true }]` |
-   | `wowsims` | `wowsims/sod` | Forever's WoWSims repo, plus its specs in `loot-specs.mjs` |
+- **Warcraft Logs:** add `warcraftlogs` (Forever's site) and, once a raid is logged,
+  `raidZones`: `[{ "name": "Hyjal Summit", "size": 20 }, { "name": "Barrow Deeps", "size": 10, "current": true }]`.
+  Check both with *Check guild* first.
+- **WoWSims:** add `wowsims` (Forever's repo) and its specs in `loot-specs.mjs`, for the loot
+  council's BiS lists.
+- **`site/assets/preview.jpg`:** a new 1200×630 screenshot of the Forever roster.
 
-   Ranks 0–2 (GM, officer, raider) are the raid team, so keep that order in the new guild.
-   Forever's talents are new, so also run `node scripts/talent-trees.mjs forever` (no keys
-   needed): it rewrites `site/talent-trees.json`, the talent dialog's trees.
-3. **Commit, push, then Actions → *Fetch roster* → Run workflow.** The log should say
-   "starting over": nothing from the old guild carries over.
-4. **Check the site.** Until 20 raiders are max level, the roster sorts by level and
-   "Henger etter" goes by XP instead of gear. Both switch back on their own.
-5. **New `site/assets/preview.jpg`** (a 1200×630 screenshot) once the new roster is up.
+Until 20 raiders are max level, the roster sorts by level and "Henger etter" goes by XP
+instead of gear. Both switch back on their own.
 
-To go back, restore `site/data/history.enc.json` from the last commit before the switch.
+To go back, restore `site/config.json` and `site/data/history.enc.json` from the last commit before the switch.
