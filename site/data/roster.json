@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-05T22:00:42.816Z",
- "checkedAt": "2026-11-05T22:00:42.816Z",
+ "updatedAt": "2026-11-05T22:17:37.554Z",
+ "checkedAt": "2026-11-05T22:17:37.554Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -143,33 +143,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 7326,
-     "name": "Thun'grim's Axe",
-     "quality": "UNCOMMON",
+     "id": 15424,
+     "name": "Axe of Orgrimmar",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
-     "modelSlot": 21,
-     "icon": "132392",
-     "display": 19132
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 3653,
-     "name": "Ceremonial Buckler",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Shield",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 15,
-     "modelSlot": 14,
-     "icon": "134955",
-     "display": 1673
+     "ilvl": 18,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "132395",
+     "display": 3243
     },
     {
      "slot": "RANGED",
@@ -190,16 +176,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 5"
+    "trees": "Arms 8"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 5
+      "Arms": 8
      },
      "taken": {
+      "135483": 2,
+      "135486": 1,
       "135488": 5
      }
     }
@@ -1852,17 +1840,17 @@
    "avatar": null,
    "spec": {
     "name": "Elemental Combat",
-    "trees": "Elemental Combat 7"
+    "trees": "Elemental Combat 8"
    },
    "talents": [
     {
      "active": true,
      "name": "Elemental Combat",
      "points": {
-      "Elemental Combat": 7
+      "Elemental Combat": 8
      },
      "taken": {
-      "134232": 2,
+      "134232": 3,
       "134234": 5
      }
     }
