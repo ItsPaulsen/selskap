@@ -193,7 +193,11 @@ const sameTier = (a, b) => a?.id === b?.id && a?.size === b?.size;
 // every tier costs as many points as the current one). Returns the same shape
 export async function fetchParses(members, cfg, previous, { refreshPast = true } = {}) {
   const { WCL_CLIENT_ID, WCL_CLIENT_SECRET } = process.env;
-  if (!WCL_CLIENT_ID || !WCL_CLIENT_SECRET || !cfg.warcraftlogs) {
+  if (!cfg.warcraftlogs) {
+    console.log('No Warcraft Logs site in config.json, skipping parses.');
+    return null;
+  }
+  if (!WCL_CLIENT_ID || !WCL_CLIENT_SECRET) {
     console.log('WCL_CLIENT_ID/WCL_CLIENT_SECRET not set, skipping parses.');
     return null;
   }
