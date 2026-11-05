@@ -60,6 +60,10 @@ const plain = (html) => {
 
 const [{ talents, spells }, tabs] = await Promise.all([wowhead(), talentTabs()]);
 
+// The ID Blizzard's API gives a taken talent: Forever's is the talent's definition, Classic's
+// its own ID
+const apiId = new Map(Object.values(talents).flatMap((tree) => Object.values(tree)).map((t) => [t.id, t.definition ?? t.id]));
+
 // By class id, the class's trees in the game's order (ClassMask has the class's bit)
 const trees = {};
 for (const tab of tabs.sort((a, b) => a.OrderIndex - b.OrderIndex)) {
@@ -73,7 +77,7 @@ for (const tab of tabs.sort((a, b) => a.OrderIndex - b.OrderIndex)) {
       .map((t) => {
         const spell = spells[t.ranks[0]] || {};
         return {
-          id: t.id,
+          id: apiId.get(t.id),
           row: t.row,
           col: t.col,
           name: t.name || spell.name_enus || '',
@@ -81,7 +85,7 @@ for (const tab of tabs.sort((a, b) => a.OrderIndex - b.OrderIndex)) {
           // What each rank does, first to last
           text: t.ranks.map((id, i) => plain(t.descriptions?.[i + 1] ?? spells[id]?.description_enus ?? '')),
           // The talent it needs (an arrow from it), if any
-          ...(t.requires?.[0] && { needs: t.requires[0].id }),
+          ...(t.requires?.[0] && { needs: apiId.get(t.requires[0].id) }),
         };
       })
       .sort((a, b) => a.row - b.row || a.col - b.col),
