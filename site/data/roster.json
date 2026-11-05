@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-05T21:17:57.863Z",
- "checkedAt": "2026-11-05T21:17:57.863Z",
+ "updatedAt": "2026-11-05T22:00:42.816Z",
+ "checkedAt": "2026-11-05T22:00:42.816Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -16,7 +16,7 @@
    "id": 2398380,
    "name": "Amaokse Kuå",
    "slug": "amaokse-ku%C3%A5",
-   "level": 14,
+   "level": 17,
    "classId": 1,
    "raceId": 6,
    "rank": 2,
@@ -495,10 +495,10 @@
    "id": 5707107,
    "name": "Er At",
    "slug": "er-at",
-   "level": 13,
+   "level": 14,
    "classId": 11,
    "raceId": 6,
-   "rank": 2,
+   "rank": 3,
    "gear": [
     {
      "slot": "CHEST",
@@ -517,18 +517,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 281266,
-     "name": "Furred Belt",
-     "quality": "COMMON",
+     "id": 5275,
+     "name": "Binding Girdle",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 8,
+     "ilvl": 15,
      "modelSlot": 6,
-     "icon": "132492",
-     "display": 4591
+     "icon": "132490",
+     "display": 7545
     },
     {
      "slot": "LEGS",
@@ -607,37 +607,37 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 4566,
-     "name": "Sturdy Quarterstaff of the Falcon",
+     "id": 5340,
+     "name": "Cauldron Stirrer",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 15,
      "twoHand": true,
      "modelSlot": 17,
      "icon": "135145",
-     "display": 20420
+     "display": 20417
     }
    ],
-   "ilvl": 5,
+   "ilvl": 6,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 3"
+    "trees": "Restoration 5"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 3
+      "Restoration": 5
      },
      "taken": {
-      "134418": 3
+      "134418": 5
      }
     }
    ],
@@ -692,7 +692,7 @@
    "id": 2867384,
    "name": "Etirel Eti",
    "slug": "etirel-eti",
-   "level": 9,
+   "level": 13,
    "classId": 11,
    "raceId": 6,
    "rank": 2,
@@ -881,6 +881,244 @@
      [
       803,
       9017
+     ]
+    ]
+   }
+  },
+  {
+   "id": 1288005,
+   "name": "Ex Umbris",
+   "slug": "ex-umbris",
+   "level": 18,
+   "classId": 4,
+   "raceId": 5,
+   "rank": 3,
+   "gear": [
+    {
+     "slot": "SHIRT",
+     "id": 2105,
+     "name": "Thug Shirt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 4,
+     "icon": "135018",
+     "display": 10005
+    },
+    {
+     "slot": "CHEST",
+     "id": 3288,
+     "name": "Tribal Vest",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
+     "set": null,
+     "ilvl": 13,
+     "modelSlot": 5,
+     "icon": "132657",
+     "display": 16874
+    },
+    {
+     "slot": "WAIST",
+     "id": 4237,
+     "name": "Handstitched Leather Belt",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 10,
+     "modelSlot": 6,
+     "icon": "132493",
+     "display": 3253
+    },
+    {
+     "slot": "LEGS",
+     "id": 6267,
+     "name": "Disciple's Pants of Stamina",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
+     "set": null,
+     "ilvl": 12,
+     "modelSlot": 7,
+     "icon": "134586",
+     "display": 8264
+    },
+    {
+     "slot": "FEET",
+     "id": 252425,
+     "name": "Dark Leather Boots",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
+     "set": null,
+     "ilvl": 15,
+     "modelSlot": 8,
+     "icon": "132539",
+     "display": 714395
+    },
+    {
+     "slot": "WRIST",
+     "id": 7281,
+     "name": "Light Leather Bracers",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 14,
+     "modelSlot": 9,
+     "icon": "132603",
+     "display": 14002
+    },
+    {
+     "slot": "HANDS",
+     "id": 4239,
+     "name": "Embossed Leather Gloves",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
+     "set": null,
+     "ilvl": 13,
+     "modelSlot": 10,
+     "icon": "132939",
+     "display": 9503
+    },
+    {
+     "slot": "BACK",
+     "id": 2310,
+     "name": "Embossed Leather Cloak",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 13,
+     "modelSlot": 16,
+     "icon": "133150",
+     "display": 23010
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 7298,
+     "name": "Blade of Cunning",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Dagger",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 13,
+     "modelSlot": 21,
+     "icon": "135662",
+     "display": 20425
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 3445,
+     "name": "Ceremonial Knife",
+     "quality": "COMMON",
+     "itemClass": 2,
+     "subclass": "Dagger",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 12,
+     "modelSlot": 22,
+     "icon": "135646",
+     "display": 6441
+    },
+    {
+     "slot": "RANGED",
+     "id": 2946,
+     "name": "Balanced Throwing Dagger",
+     "quality": "COMMON",
+     "itemClass": 2,
+     "subclass": "Thrown",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 8,
+     "icon": "135641"
+    }
+   ],
+   "ilvl": 7,
+   "render": null,
+   "avatar": null,
+   "spec": {
+    "name": "Combat",
+    "trees": "Combat 5, Assassination 2"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Combat",
+     "points": {
+      "Combat": 5,
+      "Assassination": 2
+     },
+     "taken": {
+      "135238": 3,
+      "135253": 2,
+      "135271": 2
+     }
+    }
+   ],
+   "look": {
+    "race": 5,
+    "female": false,
+    "custom": [
+     [
+      58,
+      913
+     ],
+     [
+      59,
+      920
+     ],
+     [
+      60,
+      944
+     ],
+     [
+      61,
+      957
+     ],
+     [
+      62,
+      971
+     ],
+     [
+      534,
+      5330
+     ],
+     [
+      563,
+      6287
+     ],
+     [
+      567,
+      6527
+     ],
+     [
+      6346,
+      45118
      ]
     ]
    }
@@ -1181,13 +1419,270 @@
    }
   },
   {
+   "id": 7909648,
+   "name": "Flexi Jr",
+   "slug": "flexi-jr",
+   "level": 16,
+   "classId": 11,
+   "raceId": 96,
+   "rank": 3,
+   "gear": [
+    {
+     "slot": "SHIRT",
+     "id": 271668,
+     "name": "Thendal Survivalist's Shirt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 4,
+     "icon": "7813752",
+     "display": 741946
+    },
+    {
+     "slot": "CHEST",
+     "id": 263332,
+     "name": "Elder's Tunic",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 13,
+     "modelSlot": 20,
+     "icon": "7813757",
+     "display": 737475
+    },
+    {
+     "slot": "WAIST",
+     "id": 263335,
+     "name": "Hunter's Cord",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 13,
+     "modelSlot": 6,
+     "icon": "7751144",
+     "display": 8137
+    },
+    {
+     "slot": "LEGS",
+     "id": 263307,
+     "name": "Shadowgale Pants",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 11,
+     "modelSlot": 7,
+     "icon": "7758825",
+     "display": 736778
+    },
+    {
+     "slot": "FEET",
+     "id": 263406,
+     "name": "Empyrean Shoes",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 15,
+     "modelSlot": 8,
+     "icon": "7758819",
+     "display": 736665
+    },
+    {
+     "slot": "WRIST",
+     "id": 263338,
+     "name": "Defender's Bracers",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 13,
+     "modelSlot": 9,
+     "icon": "132606",
+     "display": 736763
+    },
+    {
+     "slot": "HANDS",
+     "id": 273876,
+     "name": "Broken Cultist Gloves",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 13,
+     "modelSlot": 10,
+     "icon": "7734215",
+     "display": 736751
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 264908,
+     "name": "Ancient Heirloom",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "icon": "629694"
+    },
+    {
+     "slot": "BACK",
+     "id": 257943,
+     "name": "Hunter's Simple Cloak",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 8,
+     "modelSlot": 16,
+     "icon": "7731373",
+     "display": 736747
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 257345,
+     "name": "Honed Greathammer",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Mace",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 13,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "7792097",
+     "display": 736438
+    }
+   ],
+   "ilvl": 7,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-avatar.jpg",
+   "spec": {
+    "name": "Feral",
+    "trees": "Feral Combat 4"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Feral",
+     "points": {
+      "Feral Combat": 4
+     },
+     "taken": {
+      "134400": 4
+     }
+    }
+   ],
+   "look": {
+    "race": 96,
+    "female": true,
+    "custom": [
+     [
+      9033,
+      60957
+     ],
+     [
+      9034,
+      62213
+     ],
+     [
+      9035,
+      61005
+     ],
+     [
+      9036,
+      62338
+     ],
+     [
+      9037,
+      61045
+     ],
+     [
+      9038,
+      62419
+     ],
+     [
+      9039,
+      61086
+     ],
+     [
+      9040,
+      61099
+     ],
+     [
+      9041,
+      61103
+     ],
+     [
+      9043,
+      63095
+     ],
+     [
+      9044,
+      63098
+     ],
+     [
+      9046,
+      61137
+     ],
+     [
+      9048,
+      61146
+     ],
+     [
+      9218,
+      62896
+     ],
+     [
+      9219,
+      62905
+     ],
+     [
+      9230,
+      63030
+     ],
+     [
+      9233,
+      63101
+     ],
+     [
+      9234,
+      63105
+     ]
+    ]
+   }
+  },
+  {
    "id": 3707172,
    "name": "Glim Rande",
    "slug": "glim-rande",
-   "level": 15,
+   "level": 16,
    "classId": 7,
    "raceId": 2,
-   "rank": 2,
+   "rank": 3,
    "gear": [
     {
      "slot": "SHIRT",
@@ -1408,10 +1903,26 @@
    }
   },
   {
+   "id": 11111924,
+   "name": "Gul Vik",
+   "slug": "gul-vik",
+   "level": 6,
+   "classId": 9,
+   "raceId": 2,
+   "rank": 3,
+   "gear": null,
+   "ilvl": null,
+   "render": null,
+   "avatar": null,
+   "spec": null,
+   "talents": [],
+   "look": null
+  },
+  {
    "id": 786975,
    "name": "Henth Eh",
    "slug": "henth-eh",
-   "level": 16,
+   "level": 19,
    "classId": 3,
    "raceId": 2,
    "rank": 1,
@@ -1646,7 +2157,7 @@
    "id": 6570057,
    "name": "Iwearcape Irl",
    "slug": "iwearcape-irl",
-   "level": 17,
+   "level": 20,
    "classId": 8,
    "raceId": 2,
    "rank": 2,
@@ -1859,7 +2370,7 @@
    "id": 6896771,
    "name": "Julegris Purseweaver",
    "slug": "julegris-purseweaver",
-   "level": 15,
+   "level": 17,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -2082,7 +2593,7 @@
    "id": 4346719,
    "name": "Kjellelvis Purseweaver",
    "slug": "kjellelvis-purseweaver",
-   "level": 13,
+   "level": 16,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -2280,7 +2791,7 @@
    "id": 812669,
    "name": "Klementin Nen",
    "slug": "klementin-nen",
-   "level": 16,
+   "level": 18,
    "classId": 1,
    "raceId": 5,
    "rank": 0,
@@ -2302,33 +2813,33 @@
     },
     {
      "slot": "CHEST",
-     "id": 10421,
-     "name": "Rough Copper Vest",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
-     "set": null,
-     "ilvl": 10,
-     "modelSlot": 5,
-     "icon": "132624",
-     "display": 977
-    },
-    {
-     "slot": "WAIST",
-     "id": 2857,
-     "name": "Runed Copper Belt",
-     "quality": "UNCOMMON",
+     "id": 271205,
+     "name": "Abomination Bones",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 20,
+     "modelSlot": 5,
+     "icon": "132637",
+     "display": 734728
+    },
+    {
+     "slot": "WAIST",
+     "id": 271201,
+     "name": "Atrophic Girdle",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
      "modelSlot": 6,
-     "icon": "132492",
-     "display": 19499
+     "icon": "132510",
+     "display": 734727
     },
     {
      "slot": "LEGS",
@@ -2362,18 +2873,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 15453,
-     "name": "Savannah Bracers",
+     "id": 279875,
+     "name": "Spare Part Bindings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 24,
      "modelSlot": 9,
      "icon": "132606",
-     "display": 10090
+     "display": 14618
     },
     {
      "slot": "HANDS",
@@ -2391,67 +2902,81 @@
      "display": 25850
     },
     {
+     "slot": "FINGER_1",
+     "id": 279867,
+     "name": "Slain Baron's Signet",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "icon": "133361"
+    },
+    {
      "slot": "BACK",
-     "id": 14123,
-     "name": "Ritual Cape of Nature Protection",
+     "id": 5343,
+     "name": "Barkeeper's Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 17,
+     "ilvl": 18,
      "modelSlot": 16,
-     "icon": "133766",
-     "display": 25916
+     "icon": "133755",
+     "display": 23088
     },
     {
      "slot": "MAIN_HAND",
-     "id": 14145,
-     "name": "Cursed Felblade",
+     "id": 271218,
+     "name": "Vileblood Scimitar",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Weapon Damage +1",
+     "enchantId": 250,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 22,
      "modelSlot": 21,
-     "icon": "135648",
-     "display": 24981
+     "icon": "135314",
+     "display": 739777
     },
     {
      "slot": "OFF_HAND",
-     "id": 2214,
-     "name": "Wooden Buckler",
-     "quality": "POOR",
+     "id": 276889,
+     "name": "Thornwoven Shield",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Shield",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 24,
      "modelSlot": 14,
-     "icon": "134955",
-     "display": 17884
+     "icon": "134960",
+     "display": 742823
     }
    ],
-   "ilvl": 7,
+   "ilvl": 11,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 6"
+    "trees": "Protection 9"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 6
+      "Protection": 9
      },
      "taken": {
-      "135500": 1,
+      "135500": 3,
+      "135503": 1,
       "135507": 5
      }
     }
@@ -2503,7 +3028,7 @@
    "id": 6873801,
    "name": "Lib Nes",
    "slug": "lib-nes",
-   "level": 13,
+   "level": 14,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -2650,18 +3175,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 4"
+    "trees": "Arms 5"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 4
+      "Arms": 5
      },
      "taken": {
       "135487": 3,
-      "135489": 1
+      "135489": 2
      }
     }
    ],
@@ -2716,10 +3241,10 @@
    "id": 5828798,
    "name": "Lib Nis",
    "slug": "lib-nis",
-   "level": 16,
+   "level": 19,
    "classId": 7,
    "raceId": 6,
-   "rank": 3,
+   "rank": 2,
    "gear": [
     {
      "slot": "SHIRT",
@@ -2941,7 +3466,7 @@
    "id": 11371687,
    "name": "Lønne Sirup",
    "slug": "l%C3%B8nne-sirup",
-   "level": 9,
+   "level": 13,
    "classId": 11,
    "raceId": 96,
    "rank": 2,
@@ -3194,7 +3719,7 @@
    "id": 2522593,
    "name": "Lucky Doomhowl",
    "slug": "lucky-doomhowl",
-   "level": 15,
+   "level": 18,
    "classId": 3,
    "raceId": 2,
    "rank": 3,
@@ -3431,23 +3956,213 @@
    "id": 3650102,
    "name": "Ludine Skaar",
    "slug": "ludine-skaar",
-   "level": 1,
+   "level": 9,
    "classId": 5,
    "raceId": 5,
    "rank": 2,
-   "gear": null,
-   "ilvl": null,
+   "gear": [
+    {
+     "slot": "SHIRT",
+     "id": 53,
+     "name": "Neophyte's Shirt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 4,
+     "icon": "135005",
+     "display": 8370
+    },
+    {
+     "slot": "CHEST",
+     "id": 16607,
+     "name": "Acolyte's Sacrificial Robes",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 20,
+     "icon": "132660",
+     "display": 27478
+    },
+    {
+     "slot": "WAIST",
+     "id": 11848,
+     "name": "Flax Belt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 6,
+     "icon": "132492",
+     "display": 9917
+    },
+    {
+     "slot": "LEGS",
+     "id": 1378,
+     "name": "Frayed Pants",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 2,
+     "modelSlot": 7,
+     "icon": "134589",
+     "display": 9187
+    },
+    {
+     "slot": "FEET",
+     "id": 1374,
+     "name": "Frayed Shoes",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 4,
+     "modelSlot": 8,
+     "icon": "132543",
+     "display": 12850
+    },
+    {
+     "slot": "WRIST",
+     "id": 3365,
+     "name": "Frayed Bracers",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 9,
+     "icon": "132609",
+     "display": 10939
+    },
+    {
+     "slot": "HANDS",
+     "id": 3275,
+     "name": "Flax Gloves",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 10,
+     "icon": "132939",
+     "display": 7571
+    },
+    {
+     "slot": "BACK",
+     "id": 3833,
+     "name": "Adept's Cloak",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 8,
+     "modelSlot": 16,
+     "icon": "133763",
+     "display": 23089
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 766,
+     "name": "Flanged Mace",
+     "quality": "COMMON",
+     "itemClass": 2,
+     "subclass": "Mace",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 7,
+     "modelSlot": 21,
+     "icon": "133482",
+     "display": 19621
+    },
+    {
+     "slot": "RANGED",
+     "id": 11287,
+     "name": "Lesser Magic Wand",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Wand",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 15,
+     "icon": "135139"
+    }
+   ],
+   "ilvl": 2,
    "render": null,
    "avatar": null,
    "spec": null,
    "talents": [],
-   "look": null
+   "look": {
+    "race": 5,
+    "female": true,
+    "custom": [
+     [
+      63,
+      986
+     ],
+     [
+      64,
+      996
+     ],
+     [
+      65,
+      1015
+     ],
+     [
+      66,
+      1030
+     ],
+     [
+      67,
+      1043
+     ],
+     [
+      535,
+      5337
+     ],
+     [
+      559,
+      6275
+     ],
+     [
+      568,
+      6524
+     ],
+     [
+      6347,
+      45122
+     ]
+    ]
+   }
   },
   {
    "id": 6814386,
    "name": "Paladin Haugen",
    "slug": "paladin-haugen",
-   "level": 17,
+   "level": 20,
    "classId": 2,
    "raceId": 5,
    "rank": 2,
@@ -3656,7 +4371,7 @@
    "id": 7929418,
    "name": "Ru En",
    "slug": "ru-en",
-   "level": 10,
+   "level": 13,
    "classId": 8,
    "raceId": 5,
    "rank": 2,
@@ -3693,18 +4408,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 3442,
-     "name": "Apprentice Sash",
+     "id": 4684,
+     "name": "Spellbinder Belt",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 12,
+     "ilvl": 13,
      "modelSlot": 6,
-     "icon": "133693",
-     "display": 3576
+     "icon": "132493",
+     "display": 5867
     },
     {
      "slot": "LEGS",
@@ -3738,18 +4453,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 6060,
-     "name": "Flax Bracers",
+     "id": 9744,
+     "name": "Simple Bands",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 5,
+     "ilvl": 12,
      "modelSlot": 9,
      "icon": "132609",
-     "display": 7550
+     "display": 6173
     },
     {
      "slot": "HANDS",
@@ -3783,22 +4498,22 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 767,
-     "name": "Long Bo Staff",
-     "quality": "COMMON",
+     "id": 3446,
+     "name": "Darkwood Staff",
+     "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 8,
+     "ilvl": 13,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135145",
-     "display": 20443
+     "icon": "135153",
+     "display": 11919
     }
    ],
-   "ilvl": 2,
+   "ilvl": 3,
    "render": null,
    "avatar": null,
    "spec": {
@@ -3864,7 +4579,7 @@
    "id": 3802773,
    "name": "Saez Blink",
    "slug": "saez-blink",
-   "level": 12,
+   "level": 14,
    "classId": 8,
    "raceId": 2,
    "rank": 3,
@@ -4088,23 +4803,250 @@
    "id": 11495149,
    "name": "Shrouded Vanish",
    "slug": "shrouded-vanish",
-   "level": 9,
+   "level": 14,
    "classId": 4,
    "raceId": 8,
    "rank": 3,
-   "gear": null,
-   "ilvl": null,
+   "gear": [
+    {
+     "slot": "SHIRT",
+     "id": 6136,
+     "name": "Thug Shirt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 4,
+     "icon": "135018",
+     "display": 9519
+    },
+    {
+     "slot": "CHEST",
+     "id": 1425,
+     "name": "Worn Leather Vest",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 9,
+     "modelSlot": 5,
+     "icon": "135009",
+     "display": 5558
+    },
+    {
+     "slot": "WAIST",
+     "id": 14099,
+     "name": "Native Sash",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 12,
+     "modelSlot": 6,
+     "icon": "132513",
+     "display": 7894
+    },
+    {
+     "slot": "LEGS",
+     "id": 15450,
+     "name": "Dredgemire Leggings",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 18,
+     "modelSlot": 7,
+     "icon": "134587",
+     "display": 3248
+    },
+    {
+     "slot": "FEET",
+     "id": 15012,
+     "name": "Lupine Slippers of Nature Protection",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 16,
+     "modelSlot": 8,
+     "icon": "132539",
+     "display": 3713
+    },
+    {
+     "slot": "WRIST",
+     "id": 4928,
+     "name": "Sandrunner Wristguards",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 8,
+     "modelSlot": 9,
+     "icon": "132611",
+     "display": 6204
+    },
+    {
+     "slot": "HANDS",
+     "id": 4940,
+     "name": "Veiled Grips",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 10,
+     "modelSlot": 10,
+     "icon": "132939",
+     "display": 11066
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 281268,
+     "name": "Depleted Ritual Band",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 9,
+     "icon": "133348"
+    },
+    {
+     "slot": "BACK",
+     "id": 1497,
+     "name": "Calico Cloak",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 14,
+     "modelSlot": 16,
+     "icon": "133754",
+     "display": 23094
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 14145,
+     "name": "Cursed Felblade",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Sword",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 18,
+     "modelSlot": 21,
+     "icon": "135648",
+     "display": 24981
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 14151,
+     "name": "Chanting Blade",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Dagger",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 18,
+     "modelSlot": 22,
+     "icon": "135661",
+     "display": 20607
+    },
+    {
+     "slot": "RANGED",
+     "id": 287060,
+     "name": "Rezlak's Spare Knife",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Thrown",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 11,
+     "icon": "135641"
+    }
+   ],
+   "ilvl": 6,
    "render": null,
    "avatar": null,
-   "spec": null,
-   "talents": [],
-   "look": null
+   "spec": {
+    "name": "Combat",
+    "trees": "Combat 3, Assassination 2"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Combat",
+     "points": {
+      "Combat": 3,
+      "Assassination": 2
+     },
+     "taken": {
+      "135238": 1,
+      "135253": 2,
+      "135271": 2
+     }
+    }
+   ],
+   "look": {
+    "race": 8,
+    "female": true,
+    "custom": [
+     [
+      95,
+      1366
+     ],
+     [
+      96,
+      1384
+     ],
+     [
+      97,
+      1400
+     ],
+     [
+      98,
+      1413
+     ],
+     [
+      99,
+      1421
+     ],
+     [
+      757,
+      8453
+     ],
+     [
+      766,
+      8510
+     ]
+    ]
+   }
   },
   {
    "id": 582442,
    "name": "Tore Pang",
    "slug": "tore-pang",
-   "level": 15,
+   "level": 18,
    "classId": 1,
    "raceId": 2,
    "rank": 1,
@@ -4310,10 +5252,26 @@
    }
   },
   {
+   "id": 2586025,
+   "name": "Wayover Time",
+   "slug": "wayover-time",
+   "level": 12,
+   "classId": 5,
+   "raceId": 5,
+   "rank": 3,
+   "gear": null,
+   "ilvl": null,
+   "render": null,
+   "avatar": null,
+   "spec": null,
+   "talents": [],
+   "look": null
+  },
+  {
    "id": 10922171,
    "name": "Went Raw",
    "slug": "went-raw",
-   "level": 10,
+   "level": 11,
    "classId": 9,
    "raceId": 5,
    "rank": 3,
@@ -4532,6 +5490,37 @@
     "shrouded-vanish": 9,
     "tore-pang": 15,
     "went-raw": 10
+   }
+  },
+  {
+   "at": "2026-11-05T22:00:42.816Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 17,
+    "ekta-ekta": 13,
+    "er-at": 14,
+    "etirel-eti": 13,
+    "ex-umbris": 18,
+    "fezeles-il": 23,
+    "flexi-jr": 16,
+    "glim-rande": 16,
+    "gul-vik": 6,
+    "henth-eh": 19,
+    "iwearcape-irl": 20,
+    "julegris-purseweaver": 17,
+    "kjellelvis-purseweaver": 16,
+    "klementin-nen": 18,
+    "lib-nes": 14,
+    "lib-nis": 19,
+    "l%C3%B8nne-sirup": 13,
+    "lucky-doomhowl": 18,
+    "ludine-skaar": 9,
+    "paladin-haugen": 20,
+    "ru-en": 13,
+    "saez-blink": 14,
+    "shrouded-vanish": 14,
+    "tore-pang": 18,
+    "wayover-time": 12,
+    "went-raw": 11
    }
   }
  ]
