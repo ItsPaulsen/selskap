@@ -80,12 +80,20 @@ try {
       if (equipment?.equipped_items) ok(`Gear for ${probe.name} (level ${probe.level}): ${equipment.equipped_items.length} items`);
       else fail(`No gear for ${probe.name}: Blizzard has no profile for them yet (they may need to log in once)`);
       if (profile) info(`Item level ${profile.equipped_item_level ?? '–'}, last login ${profile.last_login_timestamp ? new Date(profile.last_login_timestamp).toISOString().slice(0, 10) : '–'}`);
-      const itemId = equipment?.equipped_items?.[0]?.item?.id;
-      if (itemId) {
+      // As the fetch does: the icon from the item's media, its level from the gear when the
+      // gear says, else from the item data
+      const first = equipment?.equipped_items?.[0];
+      if (first?.item?.id) {
         const ns = staticNamespace(cfg, roster);
-        const item = await api(`/data/wow/item/${itemId}`, ns);
-        if (item) ok(`Item data (${ns}): ${item.name}, item level ${item.level}`);
-        else fail(`No item data in ${ns}: icons and item levels would be missing`);
+        const [media, item] = await Promise.all([
+          api(`/data/wow/media/item/${first.item.id}`, ns),
+          first.level ? null : api(`/data/wow/item/${first.item.id}`, ns),
+        ]);
+        const level = first.level?.value ?? item?.level;
+        if (media?.assets?.length) ok(`Item icon (${ns}): ${first.name}`);
+        else fail(`No item icon in ${ns}: gear would show without icons`);
+        if (level != null) ok(`Item level for ${first.name}: ${level}`);
+        else fail(`No item level for ${first.name}: item level sorting and gear stats would be missing`);
       }
     }
   }

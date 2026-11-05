@@ -53,6 +53,8 @@ function slimItem(it) {
     enchant: permanent ? (permanent.display_string || 'Enchanted').replace(/^Enchanted:\s*/, '') : null,
     enchantId: permanent?.enchantment_id || null,
     set: it.set?.display_string || null,
+    // The gear answer carries the item level; WoW Forever's item data doesn't have every item yet
+    ilvl: it.level?.value ?? null,
     // A two-hander fills the off hand too, which counts toward average item level
     ...(it.inventory_type?.type === 'TWOHWEAPON' && { twoHand: true }),
   };
@@ -218,6 +220,7 @@ for (const m of previous?.members || []) {
 const allItems = members.flatMap((m) => m.gear || []);
 const missing = [...new Set(allItems.map((g) => g.id))].filter((id) => !known.has(id));
 console.log(`Looking up ${missing.length} new items...`);
+const levels = new Map(allItems.filter((g) => g.ilvl != null).map((g) => [g.id, g.ilvl]));
 await pool(missing, async (id) => {
   const info = { icon: null, ilvl: null };
   try {
@@ -229,8 +232,9 @@ await pool(missing, async (id) => {
     console.warn(`No icon for item ${id}: ${err.message}`);
   }
   try {
-    // Item level, for counting gear upgrades in the officer stats
-    info.ilvl = (await api(`/data/wow/item/${id}`, STATIC_NS))?.level ?? null;
+    // Item level, for counting gear upgrades in the officer stats: from the gear itself when
+    // it says, else from the item data
+    info.ilvl = levels.get(id) ?? (await api(`/data/wow/item/${id}`, STATIC_NS))?.level ?? null;
   } catch (err) {
     console.warn(`No item level for item ${id}: ${err.message}`);
   }
@@ -238,7 +242,7 @@ await pool(missing, async (id) => {
 });
 for (const g of allItems) {
   g.icon = known.get(g.id)?.icon || null;
-  g.ilvl = known.get(g.id)?.ilvl ?? null;
+  g.ilvl = g.ilvl ?? known.get(g.id)?.ilvl ?? null;
 }
 const withIlvl = allItems.filter((g) => g.ilvl != null).length;
 console.log(`Item levels known for ${withIlvl} of ${allItems.length} equipped items.`);
