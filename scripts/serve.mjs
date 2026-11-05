@@ -1,9 +1,10 @@
 // The site locally, as Vercel serves it: the files as they are, a page's own path (vercel.json's
 // rewrites to a file, /loot for loot.html), and a character's path (/ekta) as the page with
-// their link preview (api/_preview.mjs, as vercel.json routes it), and the API's functions
-// (/api/loot runs api/loot.mjs). The Loot Council's edits go to .loot-store.json here, and
+// their link preview (api/_preview.mjs, as vercel.json routes it), the API's functions
+// (/api/loot runs api/loot.mjs), and Wowhead's model viewer files under /modelviewer. The Loot Council's edits go to .loot-store.json here, and
 // without OFFICER_PASSWORD set anyone on this computer may make them.
-// Run: node scripts/serve.mjs [port], then open http://localhost:4321
+// Run: node scripts/serve.mjs [port] [folder], then open http://localhost:4321. The folder (site/
+// by default) can be a copy with other data, for a preview
 
 import http from 'node:http';
 import fs from 'node:fs/promises';
@@ -13,7 +14,7 @@ import { characterPreview } from '../api/_preview.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
 // What Vercel serves (vercel.json's outputDirectory)
-const root = path.join(repo, 'site/');
+const root = process.argv[3] ? path.resolve(process.argv[3]) + path.sep : path.join(repo, 'site/');
 const port = Number(process.argv[2]) || 4321;
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
@@ -46,8 +47,21 @@ async function runApi(req, res, name) {
   res.end(Buffer.from(await response.arrayBuffer()));
 }
 
+// vercel.json's rewrites to another site ({ source: '/modelviewer/:path*', destination: 'https://…/:path*' }),
+// passed through as Vercel does
+const proxies = JSON.parse(await read('vercel.json', repo)).rewrites
+  .filter((r) => /^https?:/.test(r.destination) && r.source.endsWith('/:path*'))
+  .map((r) => [r.source.slice(0, -'/:path*'.length) + '/', r.destination.slice(0, -':path*'.length)]);
+async function proxy(res, target) {
+  const upstream = await fetch(target);
+  res.writeHead(upstream.status, { 'Content-Type': upstream.headers.get('content-type') || 'application/octet-stream' });
+  res.end(Buffer.from(await upstream.arrayBuffer()));
+}
+
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
+  const passed = proxies.find(([prefix]) => url.pathname.startsWith(prefix));
+  if (passed) return proxy(res, passed[1] + url.pathname.slice(passed[0].length) + url.search);
   const api = /^\/api\/([a-z-]+)$/.exec(url.pathname);
   if (api && !api[1].startsWith('_')) return runApi(req, res, api[1]);
   const file = path.join(root, decodeURIComponent(pages[url.pathname] || url.pathname));

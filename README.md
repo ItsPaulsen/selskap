@@ -51,6 +51,12 @@ committed, so `git pull` first.
 - **Loot Council edits** live in Upstash Redis (via Vercel), with a daily keep-alive and an
   encrypted backup in `site/data/loot-edits.enc.json` (not deployed). To restore it, follow the comment at the top of
   `scripts/loot-restore.mjs`.
+- **3D characters.** With `modelviewer` in `site/config.json`, the open view shows the
+  character in 3D (`site/model3d.mjs`, Wowhead's model viewer) instead of Blizzard's picture,
+  on desktop, for races 1–9. The fetch stores each character's look (Blizzard's appearance)
+  and each item's display ID (Wowhead's item XML, at most 60 new items a run, slowly, as
+  Wowhead turns away quick runs). Wowhead's viewer files come through `/modelviewer`
+  (a rewrite in `vercel.json`; `scripts/serve.mjs` does the same locally).
 
 ## Secrets
 

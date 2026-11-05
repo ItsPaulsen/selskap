@@ -10,6 +10,7 @@ import {
   $, esc, ICON_URL, reduceMotion, SPINNER, MOTION, phoneLayout, tabler, menu, dragScroll, sheetInit, showSheet, infoPopover,
 } from './ui.mjs';
 import { touchOnly, itemTooltip, tooltipBody, itemTips, openSheetFor } from './item-tips.mjs';
+import { modelOf, loadViewer, showModel, hideModel } from './model3d.mjs';
 import { decryptFile, TILES_FLAG, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 
 // Slot order in the gear strip. null = small visual gap between groups.
@@ -204,16 +205,23 @@ function renderParses(m) {
   </section>`;
 }
 
+// The character picture: Blizzard's render, else their avatar
+const pictureHtml = (m) => (m.render
+  ? `<div class="render" style="background-image:url('${esc(m.render)}')"></div>`
+  : m.avatar ? `<img class="avatar" src="${esc(m.avatar)}" alt="">` : '');
+
 // figureReady: false while the character picture is still loading, which puts a spinner
-// in its place until it's there. Under the picture, the item level: the row's line only says
-// it when sorting by it (phones have no picture, and so no item level here either)
+// in its place until it's there. The 3D character (model3d.mjs) takes the picture's place
+// where it can be drawn, with the spinner until its canvas is up (mountModel). Under the
+// picture, the item level: the row's line only says it when sorting by it (phones have no
+// picture, and so no item level here either)
 function renderDetail(m, st, figureReady = true) {
   // Searching for an item: the gear view lights it up and dims the rest, like the strip
   const hits = itemHits(m);
   const col = (keys) => keys.map((k) => renderSlot(st, k, hits)).join('');
-  const figure = (figureReady ? '' : SPINNER) + (m.render
-    ? `<div class="render" style="background-image:url('${esc(m.render)}')"></div>`
-    : m.avatar ? `<img class="avatar" src="${esc(m.avatar)}" alt="">` : '');
+  const model = modelFor(m);
+  if (model) figureReady = false;
+  const figure = (figureReady ? '' : SPINNER) + (model ? '<div class="model3d"></div>' : pictureHtml(m));
   return `<div class="detail"><div class="doll${hits ? ' is-searching' : ''}">
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
     <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}${m.ilvl ? `<span class="doll-ilvl"><b>${m.ilvl}</b> ilvl</span>` : ''}</div>
@@ -504,6 +512,9 @@ function render() {
       : state.sort === 'parse' && !state.search
         ? '<li class="empty"><strong>Ingen parses her</strong></li>'
         : '<li class="empty"><strong>Ingen treff 😕</strong></li>';
+  // The open character's 3D figure carries over into the redrawn list; anyone else's goes
+  hideModel(null, { keep: state.open });
+  if (state.open) mountModel(rowFor(state.open).nextElementSibling);
   startPodiumLights();
 }
 
@@ -533,6 +544,25 @@ async function collapse(slug) {
   const detail = row.nextElementSibling;
   await slide(detail, 'close');
   detail?.remove();
+  hideModel(slug);
+}
+
+// The 3D character, where the open view shows a picture (not on phones) and the viewer has
+// the character's race (model3d.mjs)
+const modelFor = (m) => !phoneLayout.matches && modelOf(m, config.modelviewer);
+// Draws the open character in their open view (detail), once it's in the page; the picture
+// instead if the viewer can't load
+function mountModel(detail) {
+  const el = detail?.querySelector('.model3d');
+  const m = el && data.members.find((x) => x.slug === state.open);
+  if (!m) return;
+  const figure = el.parentElement;
+  showModel(el, m.slug, modelFor(m))
+    .catch(() => {
+      el.insertAdjacentHTML('afterend', pictureHtml(m));
+      el.remove();
+    })
+    .finally(() => figure.classList.remove('is-loading'));
 }
 
 // Character pictures, loaded and decoded ahead of time: on hover or focus of a row, so it's
@@ -550,6 +580,7 @@ function loadPicture(src) {
 }
 function preloadPicture(row) {
   const m = row && data?.members.find((x) => x.slug === row.dataset.slug);
+  if (m && modelFor(m)) return void loadViewer(config.modelviewer).catch(() => {});
   const src = m && pictureOf(m);
   if (src) loadPicture(src);
 }
@@ -567,7 +598,8 @@ async function expand(slug, { instant = false } = {}) {
   row.setAttribute('aria-expanded', 'true');
   row.insertAdjacentHTML('afterend', renderDetail(m, m._stats, ready));
   const detail = row.nextElementSibling;
-  if (!ready) loadPicture(src).then(() => detail.querySelector('.doll-figure')?.classList.remove('is-loading'));
+  if (modelFor(m)) mountModel(detail);
+  else if (!ready) loadPicture(src).then(() => detail.querySelector('.doll-figure')?.classList.remove('is-loading'));
   if (instant) return;
   // The hover surface covers the whole section as it opens and fades out alongside the
   // slide: set it without a transition, commit that style, then let it go

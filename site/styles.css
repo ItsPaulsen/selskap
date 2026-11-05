@@ -846,15 +846,21 @@ button { -webkit-user-select: none; user-select: none; }
   left: -60%; right: -60%;
   background: no-repeat 50% 67% / auto 180%;
   pointer-events: none;
-  /* The render spans past the middle column (-60% to +60%); fade it towards both sides
-     so the parts behind the gear names (weapons, shoulders) dim and the body stays full */
-  mask-image: linear-gradient(to right, transparent 4%, rgb(0 0 0 / 0.35) 22%, #000 40%, #000 60%, rgb(0 0 0 / 0.35) 78%, transparent 96%);
 }
+/* The render and the 3D character span past the middle column (-60% to +60%); faded towards
+   both sides so the parts behind the gear names (weapons, shoulders) dim and the body stays full */
+.render, .model3d { mask-image: linear-gradient(to right, transparent 4%, rgb(0 0 0 / 0.35) 22%, #000 40%, #000 60%, rgb(0 0 0 / 0.35) 78%, transparent 96%); }
 .doll-col { position: relative; z-index: 1; }
 .avatar { width: 84px; height: 84px; border-radius: 50%; opacity: 0.9; }
+/* The 3D character (model3d.mjs): as wide as a render, behind the gear, with its fade (a
+   weapon held out isn't cut off at the column's edge), turned by dragging the middle. The
+   viewer's canvas is transparent, so the card shows behind it */
+.model3d { position: absolute; top: 0; bottom: 0; left: -60%; right: -60%; cursor: grab; }
+.model3d:active { cursor: grabbing; }
+.model3d canvas { display: block; width: 100%; height: 100%; }
 /* Picture still loading: a spinner in its place, and the picture fades in once it's there */
-.render, .avatar { transition: opacity 150ms var(--ease); }
-.doll-figure.is-loading .render, .doll-figure.is-loading .avatar { opacity: 0; }
+.render, .avatar, .model3d { transition: opacity 150ms var(--ease); }
+.doll-figure.is-loading .render, .doll-figure.is-loading .avatar, .doll-figure.is-loading .model3d { opacity: 0; }
 .doll-figure .spinner { position: absolute; color: var(--muted); }
 /* The item level at the foot of the picture, as the row's line has it (number and a muted
    unit), on a pill of the row's own surface (the top three's tints too), solid so a render's

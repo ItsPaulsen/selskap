@@ -12,6 +12,7 @@ import { updateFame } from './fame.mjs';
 import { updateLevelLog } from './levels.mjs';
 import { updateLoot } from './wowsims.mjs';
 import { isRaider } from '../site/officer-rules.mjs';
+import { modelSlot, slimLook, displayId } from './model.mjs';
 
 const root = new URL('../site/', import.meta.url);
 const cfg = JSON.parse(await fs.readFile(new URL('config.json', root), 'utf8'));
@@ -57,6 +58,8 @@ function slimItem(it) {
     ilvl: it.level?.value ?? null,
     // A two-hander fills the off hand too, which counts toward average item level
     ...(it.inventory_type?.type === 'TWOHWEAPON' && { twoHand: true }),
+    // Where the 3D character wears it (scripts/model.mjs), for what it draws
+    ...(cfg.modelviewer && modelSlot(it) && { modelSlot: modelSlot(it) }),
   };
 }
 
@@ -207,6 +210,14 @@ await pool(geared, async (m) => {
   } catch (err) {
     keep(m, ['spec', 'talents'], 'Spec', err);
   }
+  if (cfg.modelviewer) {
+    try {
+      // The 3D character's race, gender, face, hair... (scripts/model.mjs)
+      m.look = slimLook(await api(`${characterPath(cfg, m.slug)}/appearance`));
+    } catch (err) {
+      keep(m, ['look'], 'Appearance', err);
+    }
+  }
 });
 // Shows on the workflow run in GitHub, without failing it: the next run usually gets them
 if (failures) console.log(`::warning::${failures} character lookup(s) failed; the last run's data was kept for those.`);
@@ -246,6 +257,28 @@ for (const g of allItems) {
 }
 const withIlvl = allItems.filter((g) => g.ilvl != null).length;
 console.log(`Item levels known for ${withIlvl} of ${allItems.length} equipped items.`);
+
+// Display IDs for the 3D character (scripts/model.mjs), from Wowhead, which turns away quick
+// runs of requests: one at a time with a pause, at most 60 a run, stopping at the first
+// refusal; the rest come on later runs. Every answer is kept (0: Wowhead has none), so each
+// item is asked about once
+if (cfg.modelviewer) {
+  const displays = new Map();
+  for (const m of previous?.members || []) for (const g of m.gear || []) if (g.display != null) displays.set(g.id, g.display);
+  const shown = allItems.filter((g) => g.modelSlot);
+  const unknown = [...new Set(shown.map((g) => g.id))].filter((id) => !displays.has(id)).slice(0, 60);
+  for (const id of unknown) {
+    try {
+      displays.set(id, (await displayId(id, cfg.wowhead)) ?? 0);
+    } catch (err) {
+      console.log(`Wowhead stopped answering (${err.message}): the other display IDs wait for the next run.`);
+      break;
+    }
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  for (const g of shown) g.display = displays.get(g.id) ?? null;
+  console.log(`Display IDs known for ${shown.filter((g) => g.display != null).length} of ${shown.length} items the 3D characters wear.`);
+}
 
 // Best parses from Warcraft Logs (scripts/parses.mjs), for the raid team only: the site
 // shows no one else, and every character costs Warcraft Logs points (3600 an hour, and
