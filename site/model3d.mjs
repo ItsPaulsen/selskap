@@ -24,8 +24,8 @@ const loadScript = (src) => new Promise((resolve, reject) => {
   document.head.append(Object.assign(document.createElement('script'), { src, onload: resolve, onerror: reject }));
 });
 
-// The viewer and the jQuery it's built on, once: on the first hover of a row that has a
-// character to draw, so it's usually there by the click
+// The viewer and the jQuery it's built on, once: when the page is idle after its first draw
+// (app.js), or else on the first open view with a character
 let ready = null;
 export function loadViewer(env) {
   ready ??= (async () => {
@@ -45,9 +45,33 @@ export function loadViewer(env) {
 // The characters drawn, by slug: the open one, and for a moment the one closing beside it
 const shown = new Map(); // slug -> { el, viewer }
 
+// Resolves once the character in stage (the viewer's element) is drawn: the viewer shows a
+// loading bar under the canvas while it fetches the model and hides it when it's done. With
+// the files in the browser's cache the bar may not show at all, so no bar within a moment
+// means the character is there already
+function whenDrawn(stage) {
+  return new Promise((resolve) => {
+    let seen = false;
+    const done = () => {
+      watch.disconnect();
+      clearTimeout(quiet);
+      resolve();
+    };
+    const check = () => {
+      const bar = stage.querySelector('canvas ~ div');
+      if (bar && bar.style.display !== 'none') seen = true;
+      else if (seen) done();
+    };
+    const watch = new MutationObserver(check);
+    watch.observe(stage, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] });
+    const quiet = setTimeout(() => seen || done(), 400);
+    check();
+  });
+}
+
 // Draws the character in el (an empty .model3d), or moves the one already drawn for them
-// there (the list redrawn around an open character: no reload). Resolves once the canvas is
-// up; rejects when the viewer can't load (no WebGL, Wowhead down)
+// there (the list redrawn around an open character: no reload). Resolves once they're drawn;
+// rejects when the viewer can't load (no WebGL, Wowhead down)
 export async function showModel(el, slug, model) {
   const drawn = shown.get(slug);
   if (drawn) {
@@ -84,6 +108,7 @@ export async function showModel(el, slug, model) {
       seen.observe(el, { childList: true, subtree: true });
     });
   }
+  await whenDrawn(stage);
 }
 
 // Stops a character's drawing and lets it go: theirs (their row closed), or everyone's but

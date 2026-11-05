@@ -515,7 +515,17 @@ function render() {
   // The open character's 3D figure carries over into the redrawn list; anyone else's goes
   hideModel(null, { keep: state.open });
   if (state.open) mountModel(rowFor(state.open).nextElementSibling);
+  preloadViewer();
   startPodiumLights();
+}
+
+// The 3D viewer's script, fetched while the page is idle once the list is up, so the first
+// open view with a character only waits for the character (not on phones, which don't draw one)
+function preloadViewer() {
+  if (!data.members.some(modelFor)) return;
+  const load = () => loadViewer(config.modelviewer).catch(() => {});
+  if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 3000 });
+  else setTimeout(load, 1000);
 }
 
 // The loading skeletons go on the first render, or when there's nothing to render
@@ -580,7 +590,7 @@ function loadPicture(src) {
 }
 function preloadPicture(row) {
   const m = row && data?.members.find((x) => x.slug === row.dataset.slug);
-  if (m && modelFor(m)) return void loadViewer(config.modelviewer).catch(() => {});
+  if (m && modelFor(m)) return;
   const src = m && pictureOf(m);
   if (src) loadPicture(src);
 }
