@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-05T20:18:45.626Z",
- "checkedAt": "2026-11-05T20:18:45.626Z",
+ "updatedAt": "2026-11-05T21:17:57.863Z",
+ "checkedAt": "2026-11-05T21:17:57.863Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -68,48 +68,48 @@
     },
     {
      "slot": "LEGS",
-     "id": 4909,
-     "name": "Kodo Hunter's Leggings",
+     "id": 15451,
+     "name": "Gargoyle Leggings",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 18,
+     "modelSlot": 7,
+     "icon": "134583",
+     "display": 2922
+    },
+    {
+     "slot": "FEET",
+     "id": 5320,
+     "name": "Padded Lamellar Boots",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 16,
+     "modelSlot": 8,
+     "icon": "132535",
+     "display": 4336
+    },
+    {
+     "slot": "WRIST",
+     "id": 15453,
+     "name": "Savannah Bracers",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
-     "modelSlot": 7,
-     "icon": "134582",
-     "display": 6202
-    },
-    {
-     "slot": "FEET",
-     "id": 3279,
-     "name": "Battle Chain Boots",
-     "quality": "COMMON",
-     "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 12,
-     "modelSlot": 8,
-     "icon": "132539",
-     "display": 26927
-    },
-    {
-     "slot": "WRIST",
-     "id": 4969,
-     "name": "Fortified Bindings",
-     "quality": "COMMON",
-     "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 10,
+     "ilvl": 18,
      "modelSlot": 9,
-     "icon": "132602",
-     "display": 5425
+     "icon": "132606",
+     "display": 10090
     },
     {
      "slot": "HANDS",
@@ -128,52 +128,79 @@
     },
     {
      "slot": "BACK",
-     "id": 4958,
-     "name": "Sun-beaten Cloak",
-     "quality": "COMMON",
+     "id": 14365,
+     "name": "Mystic's Cape",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 8,
+     "ilvl": 15,
      "modelSlot": 16,
-     "icon": "133762",
-     "display": 15244
+     "icon": "133768",
+     "display": 25884
     },
     {
      "slot": "MAIN_HAND",
-     "id": 4964,
-     "name": "Goblin Smasher",
+     "id": 7326,
+     "name": "Thun'grim's Axe",
      "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 12,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "133052",
-     "display": 19544
+     "ilvl": 15,
+     "modelSlot": 21,
+     "icon": "132392",
+     "display": 19132
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 3653,
+     "name": "Ceremonial Buckler",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 15,
+     "modelSlot": 14,
+     "icon": "134955",
+     "display": 1673
+    },
+    {
+     "slot": "RANGED",
+     "id": 3036,
+     "name": "Heavy Shortbow",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Bow",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 15,
+     "icon": "135500"
     }
    ],
-   "ilvl": 4,
+   "ilvl": 7,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 4"
+    "trees": "Arms 5"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 4
+      "Arms": 5
      },
      "taken": {
-      "135488": 4
+      "135488": 5
      }
     }
    ],
@@ -669,13 +696,194 @@
    "classId": 11,
    "raceId": 6,
    "rank": 2,
-   "gear": null,
-   "ilvl": null,
+   "gear": [
+    {
+     "slot": "CHEST",
+     "id": 15010,
+     "name": "Primal Wraps of the Monkey",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
+     "set": null,
+     "ilvl": 11,
+     "modelSlot": 5,
+     "icon": "132719",
+     "display": 9536
+    },
+    {
+     "slot": "WAIST",
+     "id": 4237,
+     "name": "Handstitched Leather Belt",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 10,
+     "modelSlot": 6,
+     "icon": "132493",
+     "display": 3253
+    },
+    {
+     "slot": "LEGS",
+     "id": 4909,
+     "name": "Kodo Hunter's Leggings",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
+     "set": null,
+     "ilvl": 15,
+     "modelSlot": 7,
+     "icon": "134582",
+     "display": 6202
+    },
+    {
+     "slot": "FEET",
+     "id": 4906,
+     "name": "Rainwalker Boots",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
+     "set": null,
+     "ilvl": 7,
+     "modelSlot": 8,
+     "icon": "132537",
+     "display": 8308
+    },
+    {
+     "slot": "WRIST",
+     "id": 4973,
+     "name": "Plains Hunter Wristguards",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 10,
+     "modelSlot": 9,
+     "icon": "132606",
+     "display": 10971
+    },
+    {
+     "slot": "HANDS",
+     "id": 4962,
+     "name": "Double-layered Gloves",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
+     "set": null,
+     "ilvl": 8,
+     "modelSlot": 10,
+     "icon": "132939",
+     "display": 5418
+    },
+    {
+     "slot": "BACK",
+     "id": 14098,
+     "name": "Native Cloak",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 10,
+     "modelSlot": 16,
+     "icon": "133762",
+     "display": 23102
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 4964,
+     "name": "Goblin Smasher",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Mace",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 12,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "133052",
+     "display": 19544
+    }
+   ],
+   "ilvl": 5,
    "render": null,
    "avatar": null,
-   "spec": null,
-   "talents": [],
-   "look": null
+   "spec": {
+    "name": "Feral",
+    "trees": "Feral Combat 4"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Feral",
+     "points": {
+      "Feral Combat": 4
+     },
+     "taken": {
+      "134399": 4
+     }
+    }
+   ],
+   "look": {
+    "race": 6,
+    "female": false,
+    "custom": [
+     [
+      68,
+      1045
+     ],
+     [
+      71,
+      1084
+     ],
+     [
+      72,
+      1101
+     ],
+     [
+      73,
+      1108
+     ],
+     [
+      378,
+      1074
+     ],
+     [
+      646,
+      7274
+     ],
+     [
+      661,
+      7344
+     ],
+     [
+      671,
+      7409
+     ],
+     [
+      672,
+      7425
+     ],
+     [
+      803,
+      9017
+     ]
+    ]
+   }
   },
   {
    "id": 2716046,
@@ -1101,9 +1309,9 @@
     },
     {
      "slot": "BACK",
-     "id": 1733,
-     "name": "Worn Cloak",
-     "quality": "POOR",
+     "id": 15309,
+     "name": "Feral Cloak of the Falcon",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
@@ -1111,8 +1319,8 @@
      "set": null,
      "ilvl": 15,
      "modelSlot": 16,
-     "icon": "133760",
-     "display": 15272
+     "icon": "133770",
+     "display": 23071
     },
     {
      "slot": "MAIN_HAND",
@@ -1144,7 +1352,7 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 6,
+   "ilvl": 7,
    "render": null,
    "avatar": null,
    "spec": {
@@ -1744,7 +1952,7 @@
      "ilvl": 15,
      "modelSlot": 9,
      "icon": "132611",
-     "display": null
+     "display": 3767
     },
     {
      "slot": "HANDS",
@@ -1774,7 +1982,7 @@
      "ilvl": 18,
      "modelSlot": 16,
      "icon": "133770",
-     "display": null
+     "display": 23071
     },
     {
      "slot": "MAIN_HAND",
@@ -1789,7 +1997,7 @@
      "ilvl": 18,
      "modelSlot": 21,
      "icon": "133060",
-     "display": null
+     "display": 23253
     },
     {
      "slot": "OFF_HAND",
@@ -1804,7 +2012,7 @@
      "ilvl": 14,
      "modelSlot": 14,
      "icon": "134957",
-     "display": null
+     "display": 5422
     }
    ],
    "ilvl": 8,
@@ -1982,7 +2190,7 @@
      "ilvl": 17,
      "modelSlot": 16,
      "icon": "133765",
-     "display": null
+     "display": 26991
     },
     {
      "slot": "MAIN_HAND",
@@ -2440,8 +2648,23 @@
    "ilvl": 6,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-avatar.jpg",
-   "spec": null,
-   "talents": [],
+   "spec": {
+    "name": "Arms",
+    "trees": "Arms 4"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Arms",
+     "points": {
+      "Arms": 4
+     },
+     "taken": {
+      "135487": 3,
+      "135489": 1
+     }
+    }
+   ],
    "look": {
     "race": 6,
     "female": false,
@@ -2785,18 +3008,18 @@
     },
     {
      "slot": "FEET",
-     "id": 1419,
-     "name": "Worn Leather Boots",
-     "quality": "POOR",
+     "id": 263309,
+     "name": "Freedom Walkers",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +1 and Armor +8",
      "enchantId": 15,
      "set": null,
-     "ilvl": 8,
+     "ilvl": 11,
      "modelSlot": 8,
-     "icon": "132540",
-     "display": 4472
+     "icon": "132542",
+     "display": 736672
     },
     {
      "slot": "WRIST",
@@ -2815,18 +3038,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 263414,
-     "name": "Traveler's Wraps",
-     "quality": "COMMON",
+     "id": 263306,
+     "name": "Nightclaw Gloves",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +1 and Armor +8",
      "enchantId": 15,
      "set": null,
-     "ilvl": 8,
+     "ilvl": 11,
      "modelSlot": 10,
-     "icon": "7758823",
-     "display": 736754
+     "icon": "7734215",
+     "display": 736670
     },
     {
      "slot": "FINGER_1",
@@ -2858,36 +3081,37 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 263329,
-     "name": "Flutterfly Swatter",
-     "quality": "UNCOMMON",
+     "id": 6256,
+     "name": "Fishing Pole",
+     "quality": "COMMON",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Fishing Pole",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 9,
-     "modelSlot": 21,
-     "icon": "7791298",
-     "display": 736433
+     "ilvl": 1,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "132932",
+     "display": 20730
     }
    ],
-   "ilvl": 3,
+   "ilvl": 4,
    "render": null,
    "avatar": null,
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 1"
+    "trees": "Feral Combat 4"
    },
    "talents": [
     {
      "active": true,
      "name": "Feral",
      "points": {
-      "Feral Combat": 1
+      "Feral Combat": 4
      },
      "taken": {
-      "134399": 1
+      "134399": 4
      }
     }
    ],
@@ -2992,18 +3216,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 5957,
-     "name": "Handstitched Leather Vest",
+     "id": 3288,
+     "name": "Tribal Vest",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 13,
      "modelSlot": 5,
-     "icon": "132760",
-     "display": 2104
+     "icon": "132657",
+     "display": 16874
     },
     {
      "slot": "WAIST",
@@ -3095,46 +3319,47 @@
     },
     {
      "slot": "BACK",
-     "id": 2310,
-     "name": "Embossed Leather Cloak",
+     "id": 14724,
+     "name": "War Paint Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 16,
      "modelSlot": 16,
-     "icon": "133150",
-     "display": 23010
+     "icon": "133770",
+     "display": 26958
     },
     {
      "slot": "MAIN_HAND",
-     "id": 286730,
-     "name": "Pristine Orcish Dagger",
-     "quality": "UNCOMMON",
+     "id": 15444,
+     "name": "Staff of Orgrimmar",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Dagger",
+     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 12,
-     "modelSlot": 21,
-     "icon": "135650",
-     "display": 13848
+     "ilvl": 18,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135225",
+     "display": 28228
     },
     {
      "slot": "RANGED",
-     "id": 4931,
-     "name": "Hickory Shortbow",
-     "quality": "COMMON",
+     "id": 3036,
+     "name": "Heavy Shortbow",
+     "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Bow",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 11,
-     "icon": "135493"
+     "ilvl": 15,
+     "icon": "135500"
     },
     {
      "slot": "AMMO",
@@ -3150,22 +3375,23 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 7,
+   "ilvl": 8,
    "render": null,
    "avatar": null,
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 4"
+    "trees": "Beast Mastery 8"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 4
+      "Beast Mastery": 8
      },
      "taken": {
-      "134422": 1,
+      "134422": 3,
+      "134437": 2,
       "134438": 3
      }
     }
