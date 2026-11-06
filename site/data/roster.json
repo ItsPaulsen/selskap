@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-05T23:18:15.665Z",
- "checkedAt": "2026-11-05T23:18:15.665Z",
+ "updatedAt": "2026-11-06T00:17:44.872Z",
+ "checkedAt": "2026-11-06T00:17:44.872Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -884,18 +884,18 @@
    "gear": [
     {
      "slot": "SHIRT",
-     "id": 2105,
-     "name": "Thug Shirt",
+     "id": 4344,
+     "name": "Brown Linen Shirt",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
+     "ilvl": 7,
      "modelSlot": 4,
-     "icon": "135018",
-     "display": 10005
+     "icon": "135006",
+     "display": 10837
     },
     {
      "slot": "CHEST",
@@ -959,33 +959,59 @@
     },
     {
      "slot": "WRIST",
-     "id": 7281,
-     "name": "Light Leather Bracers",
+     "id": 279875,
+     "name": "Spare Part Bindings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 14,
+     "ilvl": 24,
      "modelSlot": 9,
-     "icon": "132603",
-     "display": 14002
+     "icon": "132606",
+     "display": 14618
     },
     {
      "slot": "HANDS",
-     "id": 4239,
-     "name": "Embossed Leather Gloves",
+     "id": 2976,
+     "name": "Hunting Gloves",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +1 and Armor +8",
      "enchantId": 15,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 15,
      "modelSlot": 10,
      "icon": "132939",
-     "display": 9503
+     "display": 8087
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 279867,
+     "name": "Slain Baron's Signet",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "icon": "133361"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 3235,
+     "name": "Ring of Scorn",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "icon": "133357"
     },
     {
      "slot": "BACK",
@@ -1004,33 +1030,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 7298,
-     "name": "Blade of Cunning",
+     "id": 15445,
+     "name": "Hammer of Orgrimmar",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Mace",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 18,
+     "modelSlot": 21,
+     "icon": "133060",
+     "display": 23253
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 251485,
+     "name": "Edward's Knife",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
-     "modelSlot": 21,
-     "icon": "135662",
-     "display": 20425
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 3445,
-     "name": "Ceremonial Knife",
-     "quality": "COMMON",
-     "itemClass": 2,
-     "subclass": "Dagger",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 12,
+     "ilvl": 24,
      "modelSlot": 22,
-     "icon": "135646",
-     "display": 6441
+     "icon": "135650",
+     "display": 741036
     },
     {
      "slot": "RANGED",
@@ -1046,24 +1072,26 @@
      "icon": "135641"
     }
    ],
-   "ilvl": 7,
-   "render": null,
-   "avatar": null,
+   "ilvl": 11,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 5, Assassination 2"
+    "trees": "Combat 9, Assassination 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 5,
+      "Combat": 9,
       "Assassination": 2
      },
      "taken": {
       "135238": 3,
       "135253": 2,
+      "135267": 2,
+      "135268": 2,
       "135271": 2
      }
     }
@@ -5406,18 +5434,18 @@
    "gear": [
     {
      "slot": "CHEST",
-     "id": 3270,
-     "name": "Flax Vest",
-     "quality": "COMMON",
+     "id": 6528,
+     "name": "Spellbinder Robe",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 5,
-     "modelSlot": 5,
-     "icon": "135009",
-     "display": 10996
+     "ilvl": 17,
+     "modelSlot": 20,
+     "icon": "132663",
+     "display": 8856
     },
     {
      "slot": "WAIST",
@@ -5496,53 +5524,82 @@
     },
     {
      "slot": "BACK",
-     "id": 1421,
-     "name": "Worn Hide Cloak",
-     "quality": "POOR",
+     "id": 9754,
+     "name": "Nomad Cloak",
+     "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 11,
      "modelSlot": 16,
-     "icon": "133766",
-     "display": 23058
+     "icon": "133769",
+     "display": 23034
     },
     {
      "slot": "MAIN_HAND",
-     "id": 3268,
-     "name": "Forsaken Dagger",
-     "quality": "COMMON",
+     "id": 2078,
+     "name": "Northern Shortsword of Magic",
+     "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Dagger",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 5,
+     "ilvl": 18,
      "modelSlot": 21,
-     "icon": "135641",
-     "display": 2738
+     "icon": "135321",
+     "display": 20157
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 15926,
+     "name": "Spellbinder Orb",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 17,
+     "modelSlot": 23,
+     "icon": "134333",
+     "display": 27556
     },
     {
      "slot": "RANGED",
-     "id": 11287,
-     "name": "Lesser Magic Wand",
+     "id": 11288,
+     "name": "Greater Magic Wand",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
-     "icon": "135139"
+     "ilvl": 23,
+     "icon": "135144"
     }
    ],
-   "ilvl": 3,
+   "ilvl": 5,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/187/10922171-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/187/10922171-avatar.jpg",
-   "spec": null,
-   "talents": [],
+   "spec": {
+    "name": "Demonology",
+    "trees": "Demonology 3"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Demonology",
+     "points": {
+      "Demonology": 3
+     },
+     "taken": {
+      "135437": 3
+     }
+    }
+   ],
    "look": {
     "race": 5,
     "female": false,
