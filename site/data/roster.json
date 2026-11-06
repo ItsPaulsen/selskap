@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-06T06:17:41.941Z",
- "checkedAt": "2026-11-06T06:17:41.941Z",
+ "updatedAt": "2026-11-06T07:17:44.881Z",
+ "checkedAt": "2026-11-06T07:17:44.881Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -565,18 +565,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 4962,
-     "name": "Double-layered Gloves",
-     "quality": "COMMON",
+     "id": 5337,
+     "name": "Wayfaring Gloves",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 8,
+     "ilvl": 16,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 5418
+     "icon": "132940",
+     "display": 11119
     },
     {
      "slot": "BACK",
@@ -615,16 +615,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 5"
+    "trees": "Restoration 6"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 5
+      "Restoration": 6
      },
      "taken": {
+      "134381": 1,
       "134418": 5
      }
     }
@@ -1438,11 +1439,26 @@
    "id": 7909648,
    "name": "Flexi Jr",
    "slug": "flexi-jr",
-   "level": 19,
+   "level": 22,
    "classId": 11,
    "raceId": 96,
    "rank": 3,
    "gear": [
+    {
+     "slot": "SHOULDER",
+     "id": 10657,
+     "name": "Talbar Mantle",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 26,
+     "modelSlot": 3,
+     "icon": "135040",
+     "display": 19991
+    },
     {
      "slot": "SHIRT",
      "id": 271668,
@@ -1460,48 +1476,48 @@
     },
     {
      "slot": "CHEST",
-     "id": 263332,
-     "name": "Elder's Tunic",
-     "quality": "UNCOMMON",
+     "id": 286978,
+     "name": "Rotmender's Garb",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 13,
-     "modelSlot": 20,
-     "icon": "7813757",
-     "display": 737475
+     "set": "Rotmender's Raiment (2/5)",
+     "ilvl": 23,
+     "modelSlot": 5,
+     "icon": "135008",
+     "display": 10094
     },
     {
      "slot": "WAIST",
-     "id": 263335,
-     "name": "Hunter's Cord",
-     "quality": "UNCOMMON",
+     "id": 271210,
+     "name": "Tuskwrap Belt",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 21,
      "modelSlot": 6,
-     "icon": "7751144",
-     "display": 8137
+     "icon": "132515",
+     "display": 734650
     },
     {
      "slot": "LEGS",
-     "id": 263307,
-     "name": "Shadowgale Pants",
+     "id": 14125,
+     "name": "Ritual Leggings of the Eagle",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 11,
+     "ilvl": 21,
      "modelSlot": 7,
-     "icon": "7758825",
-     "display": 736778
+     "icon": "134589",
+     "display": 9187
     },
     {
      "slot": "FEET",
@@ -1520,95 +1536,112 @@
     },
     {
      "slot": "WRIST",
-     "id": 263338,
-     "name": "Defender's Bracers",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 13,
-     "modelSlot": 9,
-     "icon": "132606",
-     "display": 736763
-    },
-    {
-     "slot": "HANDS",
-     "id": 273876,
-     "name": "Broken Cultist Gloves",
+     "id": 251486,
+     "name": "Tabitha's Cuffs",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 24,
+     "modelSlot": 9,
+     "icon": "132609",
+     "display": 11905
+    },
+    {
+     "slot": "HANDS",
+     "id": 286979,
+     "name": "Rotmender's Gloves",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Rotmender's Raiment (2/5)",
+     "ilvl": 22,
      "modelSlot": 10,
-     "icon": "7734215",
-     "display": 736751
+     "icon": "132956",
+     "display": 12615
     },
     {
      "slot": "FINGER_1",
-     "id": 264908,
-     "name": "Ancient Heirloom",
-     "quality": "COMMON",
+     "id": 6463,
+     "name": "Deep Fathom Ring",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
-     "icon": "629694"
+     "ilvl": 24,
+     "icon": "133357"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 279867,
+     "name": "Slain Baron's Signet",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "icon": "133361"
     },
     {
      "slot": "BACK",
-     "id": 257943,
-     "name": "Hunter's Simple Cloak",
-     "quality": "UNCOMMON",
+     "id": 14149,
+     "name": "Subterranean Cape",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 8,
+     "ilvl": 18,
      "modelSlot": 16,
-     "icon": "7731373",
-     "display": 736747
+     "icon": "133770",
+     "display": 23071
     },
     {
      "slot": "MAIN_HAND",
-     "id": 257345,
-     "name": "Honed Greathammer",
-     "quality": "UNCOMMON",
+     "id": 6505,
+     "name": "Crescent Staff",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "7792097",
-     "display": 736438
+     "icon": "135141",
+     "display": 12286
     }
    ],
-   "ilvl": 7,
+   "ilvl": 16,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-avatar.jpg",
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 4"
+    "trees": "Feral Combat 7, Restoration 6"
    },
    "talents": [
     {
      "active": true,
      "name": "Feral",
      "points": {
-      "Feral Combat": 4
+      "Feral Combat": 7,
+      "Restoration": 6
      },
      "taken": {
-      "134400": 4
+      "134383": 1,
+      "134400": 5,
+      "134404": 2,
+      "134419": 5
      }
     }
    ],
@@ -2478,7 +2511,7 @@
    "id": 6896771,
    "name": "Julegris Purseweaver",
    "slug": "julegris-purseweaver",
-   "level": 20,
+   "level": 21,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -2717,7 +2750,7 @@
    "id": 4346719,
    "name": "Kjellelvis Purseweaver",
    "slug": "kjellelvis-purseweaver",
-   "level": 19,
+   "level": 20,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -3214,7 +3247,7 @@
    "id": 6873801,
    "name": "Lib Nes",
    "slug": "lib-nes",
-   "level": 14,
+   "level": 15,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -3311,33 +3344,33 @@
     },
     {
      "slot": "HANDS",
-     "id": 4910,
-     "name": "Painted Chain Gloves",
-     "quality": "COMMON",
+     "id": 14564,
+     "name": "Prospector's Mitts",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 5,
+     "ilvl": 19,
      "modelSlot": 10,
-     "icon": "132938",
-     "display": 5313
+     "icon": "132952",
+     "display": 27519
     },
     {
      "slot": "BACK",
-     "id": 2308,
-     "name": "Fine Leather Cloak",
+     "id": 5343,
+     "name": "Barkeeper's Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 18,
      "modelSlot": 16,
-     "icon": "133762",
-     "display": 23028
+     "icon": "133755",
+     "display": 23088
     },
     {
      "slot": "MAIN_HAND",
@@ -3356,21 +3389,22 @@
      "display": 19544
     }
    ],
-   "ilvl": 6,
+   "ilvl": 7,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 5"
+    "trees": "Arms 6"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 5
+      "Arms": 6
      },
      "taken": {
+      "135483": 1,
       "135487": 3,
       "135489": 2
      }
@@ -3949,7 +3983,7 @@
    "id": 2522593,
    "name": "Lucky Doomhowl",
    "slug": "lucky-doomhowl",
-   "level": 20,
+   "level": 22,
    "classId": 3,
    "raceId": 2,
    "rank": 3,
@@ -4385,8 +4419,8 @@
     }
    ],
    "ilvl": 2,
-   "render": null,
-   "avatar": null,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-avatar.jpg",
    "spec": null,
    "talents": [],
    "look": {
@@ -5263,8 +5297,8 @@
     }
    ],
    "ilvl": 6,
-   "render": null,
-   "avatar": null,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-avatar.jpg",
    "spec": {
     "name": "Combat",
     "trees": "Combat 3, Assassination 2"
@@ -6072,6 +6106,37 @@
     "lib-nis": 19,
     "l%C3%B8nne-sirup": 13,
     "lucky-doomhowl": 20,
+    "ludine-skaar": 10,
+    "paladin-haugen": 21,
+    "ru-en": 13,
+    "saez-blink": 15,
+    "shrouded-vanish": 14,
+    "tore-pang": 19,
+    "wayover-time": 12,
+    "went-raw": 13
+   }
+  },
+  {
+   "at": "2026-11-06T07:17:44.881Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 17,
+    "ekta-ekta": 13,
+    "er-at": 15,
+    "etirel-eti": 13,
+    "ex-umbris": 20,
+    "fezeles-il": 23,
+    "flexi-jr": 22,
+    "glim-rande": 17,
+    "gul-vik": 6,
+    "henth-eh": 20,
+    "iwearcape-irl": 20,
+    "julegris-purseweaver": 21,
+    "kjellelvis-purseweaver": 20,
+    "klementin-nen": 19,
+    "lib-nes": 15,
+    "lib-nis": 19,
+    "l%C3%B8nne-sirup": 13,
+    "lucky-doomhowl": 22,
     "ludine-skaar": 10,
     "paladin-haugen": 21,
     "ru-en": 13,
