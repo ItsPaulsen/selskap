@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-06T03:17:40.173Z",
- "checkedAt": "2026-11-06T03:17:40.173Z",
+ "updatedAt": "2026-11-06T04:18:06.603Z",
+ "checkedAt": "2026-11-06T04:18:06.603Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2484,6 +2484,21 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "SHOULDER",
+     "id": 10657,
+     "name": "Talbar Mantle",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 26,
+     "modelSlot": 3,
+     "icon": "135040",
+     "display": 19991
+    },
+    {
      "slot": "SHIRT",
      "id": 6125,
      "name": "Brawler's Harness",
@@ -2500,99 +2515,112 @@
     },
     {
      "slot": "CHEST",
-     "id": 6511,
-     "name": "Journeyman's Robe",
+     "id": 6268,
+     "name": "Pioneer Tunic of the Bear",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 11,
-     "modelSlot": 20,
-     "icon": "135012",
-     "display": 16697
+     "ilvl": 13,
+     "modelSlot": 5,
+     "icon": "135010",
+     "display": 16894
     },
     {
      "slot": "WAIST",
-     "id": 14113,
-     "name": "Aboriginal Sash of the Sorcerer",
+     "id": 15497,
+     "name": "Outrunner's Cord of the Gorilla",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 19,
      "modelSlot": 6,
-     "icon": "132494",
-     "display": 7820
+     "icon": "132518",
+     "display": 13699
     },
     {
      "slot": "LEGS",
-     "id": 15451,
-     "name": "Gargoyle Leggings",
+     "id": 14727,
+     "name": "War Paint Legguards",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 19,
      "modelSlot": 7,
-     "icon": "134583",
-     "display": 2922
+     "icon": "134585",
+     "display": 22807
     },
     {
      "slot": "FEET",
-     "id": 14114,
-     "name": "Aboriginal Footwraps of the Owl",
+     "id": 270009,
+     "name": "Safety Boots",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 16,
+     "ilvl": 20,
      "modelSlot": 8,
-     "icon": "132592",
-     "display": 7750
+     "icon": "132535",
+     "display": 2928
     },
     {
      "slot": "WRIST",
-     "id": 6550,
-     "name": "Soldier's Wristguards of the Tiger",
+     "id": 279875,
+     "name": "Spare Part Bindings",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 24,
+     "modelSlot": 9,
+     "icon": "132606",
+     "display": 14618
+    },
+    {
+     "slot": "HANDS",
+     "id": 6481,
+     "name": "Dagmire Gauntlets",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
-     "modelSlot": 9,
-     "icon": "132611",
-     "display": 3767
+     "ilvl": 23,
+     "modelSlot": 10,
+     "icon": "132939",
+     "display": 12068
     },
     {
-     "slot": "HANDS",
-     "id": 6063,
-     "name": "Cold Steel Gauntlets",
-     "quality": "COMMON",
+     "slot": "FINGER_1",
+     "id": 5351,
+     "name": "Bounty Hunter's Ring",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 8,
-     "modelSlot": 10,
-     "icon": "132938",
-     "display": 2231
+     "ilvl": 20,
+     "icon": "133343"
     },
     {
      "slot": "BACK",
-     "id": 273005,
-     "name": "Satyrskin Cloak",
-     "quality": "RARE",
+     "id": 14161,
+     "name": "Pagan Cape of the Bear",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
@@ -2600,56 +2628,44 @@
      "set": null,
      "ilvl": 18,
      "modelSlot": 16,
-     "icon": "133770",
-     "display": 23071
+     "icon": "133762",
+     "display": 23101
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15445,
-     "name": "Hammer of Orgrimmar",
+     "id": 270018,
+     "name": "Hammerbone",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
-     "modelSlot": 21,
-     "icon": "133060",
-     "display": 23253
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 246265,
-     "name": "Salvaged Wooden Tower Shield",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Shield",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 14,
-     "modelSlot": 14,
-     "icon": "134957",
-     "display": 5422
+     "ilvl": 24,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "133052",
+     "display": 19545
     }
    ],
-   "ilvl": 8,
+   "ilvl": 14,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 7"
+    "trees": "Retribution 12"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 7
+      "Retribution": 12
      },
      "taken": {
-      "135233": 2,
+      "135229": 2,
+      "135233": 3,
+      "135235": 2,
       "135237": 5
      }
     }
@@ -3774,8 +3790,8 @@
     }
    ],
    "ilvl": 4,
-   "render": null,
-   "avatar": null,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
     "name": "Feral",
     "trees": "Feral Combat 4"
@@ -3877,6 +3893,36 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 252504,
+     "name": "Brawler's Leather Hood",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 25,
+     "modelSlot": 1,
+     "icon": "133133",
+     "display": 714381
+    },
+    {
+     "slot": "SHOULDER",
+     "id": 5404,
+     "name": "Serpent's Shoulders",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 3,
+     "icon": "135039",
+     "display": 4594
+    },
+    {
      "slot": "SHIRT",
      "id": 127,
      "name": "Trapper's Shirt",
@@ -3893,18 +3939,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 3288,
-     "name": "Tribal Vest",
-     "quality": "UNCOMMON",
+     "id": 271212,
+     "name": "Bloodied Chestwraps",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 22,
      "modelSlot": 5,
-     "icon": "132657",
-     "display": 16874
+     "icon": "133684",
+     "display": 752387
     },
     {
      "slot": "WAIST",
@@ -3923,18 +3969,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 15009,
-     "name": "Primal Leggings of Agility",
+     "id": 2974,
+     "name": "Hunting Pants",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 11,
+     "ilvl": 16,
      "modelSlot": 7,
-     "icon": "134585",
-     "display": 6202
+     "icon": "134706",
+     "display": 10450
     },
     {
      "slot": "FEET",
@@ -3953,33 +3999,33 @@
     },
     {
      "slot": "WRIST",
-     "id": 7281,
-     "name": "Light Leather Bracers",
+     "id": 279875,
+     "name": "Spare Part Bindings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 14,
+     "ilvl": 24,
      "modelSlot": 9,
-     "icon": "132603",
-     "display": 14002
+     "icon": "132606",
+     "display": 14618
     },
     {
      "slot": "HANDS",
-     "id": 4239,
-     "name": "Embossed Leather Gloves",
+     "id": 270008,
+     "name": "Heat Resistant Mitts",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 20,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 9503
+     "icon": "132949",
+     "display": 14843
     },
     {
      "slot": "FINGER_1",
@@ -3993,6 +4039,19 @@
      "set": null,
      "ilvl": 9,
      "icon": "133348"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 5351,
+     "name": "Bounty Hunter's Ring",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "icon": "133343"
     },
     {
      "slot": "BACK",
@@ -4011,19 +4070,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15444,
-     "name": "Staff of Orgrimmar",
+     "id": 6505,
+     "name": "Crescent Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135225",
-     "display": 28228
+     "icon": "135141",
+     "display": 12286
     },
     {
      "slot": "RANGED",
@@ -4052,24 +4111,25 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 8,
+   "ilvl": 15,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 8"
+    "trees": "Beast Mastery 12"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 8
+      "Beast Mastery": 12
      },
      "taken": {
-      "134422": 3,
+      "134422": 4,
+      "134431": 2,
       "134437": 2,
-      "134438": 3
+      "134438": 4
      }
     }
    ],
