@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-06T00:17:44.872Z",
- "checkedAt": "2026-11-06T00:17:44.872Z",
+ "updatedAt": "2026-11-06T01:17:45.350Z",
+ "checkedAt": "2026-11-06T01:17:45.350Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5415,13 +5415,234 @@
    "classId": 5,
    "raceId": 5,
    "rank": 3,
-   "gear": null,
-   "ilvl": null,
+   "gear": [
+    {
+     "slot": "SHIRT",
+     "id": 4344,
+     "name": "Brown Linen Shirt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 7,
+     "modelSlot": 4,
+     "icon": "135006",
+     "display": 10837
+    },
+    {
+     "slot": "CHEST",
+     "id": 16607,
+     "name": "Acolyte's Sacrificial Robes",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": "Stamina +2",
+     "enchantId": 41,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 20,
+     "icon": "132660",
+     "display": 27478
+    },
+    {
+     "slot": "WAIST",
+     "id": 253885,
+     "name": "Novice Arcanist's Sash",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 15,
+     "modelSlot": 6,
+     "icon": "236919",
+     "display": 715236
+    },
+    {
+     "slot": "LEGS",
+     "id": 2970,
+     "name": "Spellbinder Pants",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 16,
+     "modelSlot": 7,
+     "icon": "134590",
+     "display": 7950
+    },
+    {
+     "slot": "FEET",
+     "id": 7351,
+     "name": "Disciple's Boots",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 11,
+     "modelSlot": 8,
+     "icon": "132543",
+     "display": 5846
+    },
+    {
+     "slot": "WRIST",
+     "id": 3641,
+     "name": "Journeyman's Bracers",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": "Stamina +2",
+     "enchantId": 41,
+     "set": null,
+     "ilvl": 8,
+     "modelSlot": 9,
+     "icon": "132602",
+     "display": 10344
+    },
+    {
+     "slot": "HANDS",
+     "id": 6541,
+     "name": "Willow Gloves of the Whale",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 16,
+     "modelSlot": 10,
+     "icon": "132957",
+     "display": 12443
+    },
+    {
+     "slot": "BACK",
+     "id": 2580,
+     "name": "Reinforced Linen Cape",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 12,
+     "modelSlot": 16,
+     "icon": "133759",
+     "display": 23105
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 2075,
+     "name": "Priest's Mace of Healing",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Mace",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 12,
+     "modelSlot": 21,
+     "icon": "133481",
+     "display": 5218
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 15970,
+     "name": "Native Branch of Intellect",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 15,
+     "modelSlot": 23,
+     "icon": "135465",
+     "display": 752974
+    },
+    {
+     "slot": "RANGED",
+     "id": 286743,
+     "name": "Riptear's Spare Arm",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Wand",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 13,
+     "icon": "136157"
+    }
+   ],
+   "ilvl": 5,
    "render": null,
    "avatar": null,
-   "spec": null,
-   "talents": [],
-   "look": null
+   "spec": {
+    "name": "Shadow Magic",
+    "trees": "Shadow Magic 2, Discipline 1"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Shadow Magic",
+     "points": {
+      "Shadow Magic": 2,
+      "Discipline": 1
+     },
+     "taken": {
+      "135363": 2,
+      "135380": 1
+     }
+    }
+   ],
+   "look": {
+    "race": 5,
+    "female": false,
+    "custom": [
+     [
+      58,
+      916
+     ],
+     [
+      59,
+      920
+     ],
+     [
+      60,
+      945
+     ],
+     [
+      61,
+      958
+     ],
+     [
+      62,
+      976
+     ],
+     [
+      534,
+      5330
+     ],
+     [
+      563,
+      6287
+     ],
+     [
+      567,
+      6527
+     ],
+     [
+      6346,
+      45118
+     ]
+    ]
+   }
   },
   {
    "id": 10922171,
