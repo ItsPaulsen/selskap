@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-06T11:17:38.575Z",
- "checkedAt": "2026-11-06T11:17:38.575Z",
+ "updatedAt": "2026-11-06T13:17:42.001Z",
+ "checkedAt": "2026-11-06T13:17:42.001Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -900,33 +900,33 @@
     },
     {
      "slot": "CHEST",
-     "id": 3288,
-     "name": "Tribal Vest",
+     "id": 3313,
+     "name": "Ceremonial Leather Harness",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "enchant": "Stamina +3",
+     "enchantId": 242,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 18,
      "modelSlot": 5,
-     "icon": "132657",
-     "display": 16874
+     "icon": "132719",
+     "display": 10018
     },
     {
      "slot": "WAIST",
-     "id": 4237,
-     "name": "Handstitched Leather Belt",
+     "id": 4246,
+     "name": "Fine Leather Belt",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 16,
      "modelSlot": 6,
      "icon": "132493",
-     "display": 3253
+     "display": 4099
     },
     {
      "slot": "LEGS",
@@ -965,8 +965,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +2",
+     "enchantId": 41,
      "set": null,
      "ilvl": 24,
      "modelSlot": 9,
@@ -1016,33 +1016,33 @@
     },
     {
      "slot": "BACK",
-     "id": 2310,
-     "name": "Embossed Leather Cloak",
+     "id": 5314,
+     "name": "Boar Hunter's Cape",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 20,
      "modelSlot": 16,
-     "icon": "133150",
-     "display": 23010
+     "icon": "133762",
+     "display": 23012
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15445,
-     "name": "Hammer of Orgrimmar",
-     "quality": "RARE",
+     "id": 276886,
+     "name": "Chol'aruk's Trophy Sword",
+     "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 24,
      "modelSlot": 21,
-     "icon": "133060",
-     "display": 23253
+     "icon": "135274",
+     "display": 859
     },
     {
      "slot": "OFF_HAND",
@@ -1061,38 +1061,52 @@
     },
     {
      "slot": "RANGED",
-     "id": 2946,
-     "name": "Balanced Throwing Dagger",
-     "quality": "COMMON",
+     "id": 269742,
+     "name": "Walton's Second-Favorite Gun",
+     "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Thrown",
+     "subclass": "Gun",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 8,
-     "icon": "135641"
+     "ilvl": 18,
+     "icon": "135614"
+    },
+    {
+     "slot": "AMMO",
+     "id": 2519,
+     "name": "Heavy Shot",
+     "quality": "COMMON",
+     "itemClass": 6,
+     "subclass": "Bullet",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 15,
+     "icon": "132384"
     }
    ],
-   "ilvl": 11,
+   "ilvl": 13,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 9, Assassination 2"
+    "trees": "Combat 11, Assassination 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 9,
+      "Combat": 11,
       "Assassination": 2
      },
      "taken": {
       "135238": 3,
       "135253": 2,
+      "135265": 1,
       "135267": 2,
-      "135268": 2,
+      "135268": 3,
       "135271": 2
      }
     }
