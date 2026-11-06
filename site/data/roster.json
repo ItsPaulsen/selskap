@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-06T04:18:06.603Z",
- "checkedAt": "2026-11-06T04:18:06.603Z",
+ "updatedAt": "2026-11-06T06:17:41.941Z",
+ "checkedAt": "2026-11-06T06:17:41.941Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2723,6 +2723,36 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 252504,
+     "name": "Brawler's Leather Hood",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 25,
+     "modelSlot": 1,
+     "icon": "133133",
+     "display": 714381
+    },
+    {
+     "slot": "SHOULDER",
+     "id": 10657,
+     "name": "Talbar Mantle",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 26,
+     "modelSlot": 3,
+     "icon": "135040",
+     "display": 19991
+    },
+    {
      "slot": "CHEST",
      "id": 5957,
      "name": "Handstitched Leather Vest",
@@ -2739,78 +2769,104 @@
     },
     {
      "slot": "WAIST",
-     "id": 281266,
-     "name": "Furred Belt",
-     "quality": "COMMON",
+     "id": 4249,
+     "name": "Dark Leather Belt",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 8,
+     "ilvl": 25,
      "modelSlot": 6,
      "icon": "132492",
      "display": 4591
     },
     {
      "slot": "LEGS",
-     "id": 4909,
-     "name": "Kodo Hunter's Leggings",
-     "quality": "UNCOMMON",
+     "id": 10410,
+     "name": "Leggings of the Fang",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 15,
+     "set": "Embrace of the Viper (2/5)",
+     "ilvl": 22,
      "modelSlot": 7,
-     "icon": "134582",
-     "display": 6202
+     "icon": "134591",
+     "display": 11838
     },
     {
      "slot": "FEET",
-     "id": 4906,
-     "name": "Rainwalker Boots",
-     "quality": "COMMON",
+     "id": 10411,
+     "name": "Footpads of the Fang",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 7,
+     "set": "Embrace of the Viper (2/5)",
+     "ilvl": 22,
      "modelSlot": 8,
-     "icon": "132537",
-     "display": 8308
+     "icon": "132538",
+     "display": 11839
     },
     {
      "slot": "WRIST",
-     "id": 7281,
-     "name": "Light Leather Bracers",
+     "id": 279875,
+     "name": "Spare Part Bindings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 14,
+     "ilvl": 24,
      "modelSlot": 9,
-     "icon": "132603",
-     "display": 14002
+     "icon": "132606",
+     "display": 14618
     },
     {
      "slot": "HANDS",
-     "id": 4239,
-     "name": "Embossed Leather Gloves",
+     "id": 270008,
+     "name": "Heat Resistant Mitts",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 20,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 9503
+     "icon": "132949",
+     "display": 14843
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 279867,
+     "name": "Slain Baron's Signet",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "icon": "133361"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 11993,
+     "name": "Clay Ring of the Monkey",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 22,
+     "icon": "133356"
     },
     {
      "slot": "BACK",
@@ -2829,38 +2885,40 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15444,
-     "name": "Staff of Orgrimmar",
+     "id": 270018,
+     "name": "Hammerbone",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Staff",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135225",
-     "display": 28228
+     "icon": "133052",
+     "display": 19545
     }
    ],
-   "ilvl": 7,
-   "render": null,
-   "avatar": null,
+   "ilvl": 17,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/95/4346719-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/95/4346719-avatar.jpg",
    "spec": {
-    "name": "Feral",
-    "trees": "Feral Combat 6"
+    "name": "Guardian",
+    "trees": "Feral Combat 11"
    },
    "talents": [
     {
      "active": true,
-     "name": "Feral",
+     "name": "Guardian",
      "points": {
-      "Feral Combat": 6
+      "Feral Combat": 11
      },
      "taken": {
       "134399": 5,
-      "134404": 1
+      "134403": 3,
+      "134404": 2,
+      "134406": 1
      }
     }
    ],
@@ -2907,6 +2965,10 @@
      [
       803,
       9017
+     ],
+     [
+      911,
+      10000
      ]
     ]
    }
