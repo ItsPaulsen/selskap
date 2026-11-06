@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-06T20:17:48.344Z",
- "checkedAt": "2026-11-06T20:17:48.344Z",
+ "updatedAt": "2026-11-06T21:17:53.455Z",
+ "checkedAt": "2026-11-06T21:17:53.455Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -897,6 +897,21 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "SHOULDER",
+     "id": 5404,
+     "name": "Serpent's Shoulders",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 3,
+     "icon": "135039",
+     "display": 4594
+    },
+    {
      "slot": "SHIRT",
      "id": 4344,
      "name": "Brown Linen Shirt",
@@ -943,18 +958,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 6267,
-     "name": "Disciple's Pants of Stamina",
-     "quality": "UNCOMMON",
+     "id": 10410,
+     "name": "Leggings of the Fang",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": "Stamina +1 and Armor +8",
      "enchantId": 15,
-     "set": null,
-     "ilvl": 12,
+     "set": "Embrace of the Viper (1/5)",
+     "ilvl": 22,
      "modelSlot": 7,
-     "icon": "134586",
-     "display": 8264
+     "icon": "134591",
+     "display": 11838
     },
     {
      "slot": "FEET",
@@ -988,18 +1003,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 2976,
-     "name": "Hunting Gloves",
+     "id": 5299,
+     "name": "Gloves of the Moon",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +1 and Armor +8",
      "enchantId": 15,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 20,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 8087
+     "icon": "132952",
+     "display": 12761
     },
     {
      "slot": "FINGER_1",
@@ -1029,18 +1044,18 @@
     },
     {
      "slot": "BACK",
-     "id": 5314,
-     "name": "Boar Hunter's Cape",
-     "quality": "UNCOMMON",
+     "id": 6449,
+     "name": "Glowing Lizardscale Cloak",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 23,
      "modelSlot": 16,
-     "icon": "133762",
-     "display": 23012
+     "icon": "132656",
+     "display": 23001
     },
     {
      "slot": "MAIN_HAND",
@@ -1099,26 +1114,26 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 13,
+   "ilvl": 15,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 11, Assassination 2"
+    "trees": "Combat 12, Assassination 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 11,
+      "Combat": 12,
       "Assassination": 2
      },
      "taken": {
       "135238": 3,
       "135253": 2,
       "135265": 1,
-      "135267": 2,
+      "135267": 3,
       "135268": 3,
       "135271": 2
      }
@@ -2113,18 +2128,18 @@
     },
     {
      "slot": "FEET",
-     "id": 252425,
-     "name": "Dark Leather Boots",
-     "quality": "RARE",
+     "id": 14568,
+     "name": "Bristlebark Boots",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Attack Power +4 and Armor +16",
-     "enchantId": 8483,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 23,
      "modelSlot": 8,
-     "icon": "132539",
-     "display": 714395
+     "icon": "132542",
+     "display": 11229
     },
     {
      "slot": "WRIST",
@@ -2215,28 +2230,28 @@
     },
     {
      "slot": "RANGED",
-     "id": 272999,
-     "name": "Barbaric Crossbow",
+     "id": 273843,
+     "name": "Fallenroot Longbow",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Crossbow",
+     "subclass": "Bow",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
-     "icon": "135531"
+     "ilvl": 28,
+     "icon": "135491"
     },
     {
      "slot": "AMMO",
-     "id": 2515,
-     "name": "Sharp Arrow",
+     "id": 3030,
+     "name": "Razor Arrow",
      "quality": "COMMON",
      "itemClass": 6,
      "subclass": "Arrow",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 30,
      "icon": "132382"
     }
    ],
@@ -2245,18 +2260,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 15"
+    "trees": "Beast Mastery 17"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 15
+      "Beast Mastery": 17
      },
      "taken": {
       "134422": 5,
-      "134431": 4,
+      "134428": 1,
+      "134431": 5,
       "134432": 1,
       "134434": 2,
       "134437": 2,
@@ -4118,48 +4134,48 @@
     },
     {
      "slot": "CHEST",
-     "id": 5957,
-     "name": "Handstitched Leather Vest",
+     "id": 3288,
+     "name": "Tribal Vest",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +1 and Armor +8",
      "enchantId": 15,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 13,
      "modelSlot": 5,
-     "icon": "132760",
-     "display": 2104
+     "icon": "132657",
+     "display": 16874
     },
     {
      "slot": "WAIST",
-     "id": 263424,
-     "name": "Wolfhide Belt",
-     "quality": "COMMON",
+     "id": 263405,
+     "name": "Belt of Blades",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 15,
      "modelSlot": 6,
-     "icon": "7751144",
-     "display": 736666
+     "icon": "132495",
+     "display": 736671
     },
     {
      "slot": "LEGS",
-     "id": 14090,
-     "name": "Beaded Britches of Fire Protection",
+     "id": 263330,
+     "name": "Tracker's Pants",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": "Stamina +1 and Armor +8",
      "enchantId": 15,
      "set": null,
-     "ilvl": 11,
+     "ilvl": 13,
      "modelSlot": 7,
-     "icon": "134582",
-     "display": 7533
+     "icon": "7731377",
+     "display": 736780
     },
     {
      "slot": "FEET",
@@ -4178,18 +4194,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 257280,
-     "name": "Vuldren Hide Bracers",
-     "quality": "COMMON",
+     "id": 15453,
+     "name": "Savannah Bracers",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 5,
+     "ilvl": 18,
      "modelSlot": 9,
-     "icon": "132604",
-     "display": 1028
+     "icon": "132606",
+     "display": 10090
     },
     {
      "slot": "HANDS",
@@ -4221,52 +4237,53 @@
     },
     {
      "slot": "BACK",
-     "id": 257943,
-     "name": "Hunter's Simple Cloak",
+     "id": 14563,
+     "name": "Prospector's Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 8,
+     "ilvl": 17,
      "modelSlot": 16,
-     "icon": "7731373",
-     "display": 736747
+     "icon": "133763",
+     "display": 27525
     },
     {
      "slot": "MAIN_HAND",
-     "id": 263312,
-     "name": "Planting Shovel",
-     "quality": "UNCOMMON",
+     "id": 15444,
+     "name": "Staff of Orgrimmar",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 18,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "134435",
-     "display": 7495
+     "icon": "135225",
+     "display": 28228
     }
    ],
-   "ilvl": 5,
+   "ilvl": 8,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
-    "name": "Feral",
-    "trees": "Feral Combat 4"
+    "name": "Guardian",
+    "trees": "Feral Combat 6"
    },
    "talents": [
     {
      "active": true,
-     "name": "Feral",
+     "name": "Guardian",
      "points": {
-      "Feral Combat": 4
+      "Feral Combat": 6
      },
      "taken": {
-      "134399": 4
+      "134399": 5,
+      "134401": 1
      }
     }
    ],
@@ -5162,18 +5179,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 11849,
-     "name": "Rustmetal Bracers",
+     "id": 9760,
+     "name": "Cadet Bracers",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 5,
+     "ilvl": 12,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 6057
+     "icon": "132611",
+     "display": 13039
     },
     {
      "slot": "HANDS",
@@ -5222,11 +5239,25 @@
      "display": 22121
     }
    ],
-   "ilvl": 3,
+   "ilvl": 2,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-avatar.jpg",
-   "spec": null,
-   "talents": [],
+   "spec": {
+    "name": "Retribution",
+    "trees": "Retribution 2"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Retribution",
+     "points": {
+      "Retribution": 2
+     },
+     "taken": {
+      "135236": 2
+     }
+    }
+   ],
    "look": {
     "race": 5,
     "female": false,
@@ -5296,18 +5327,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 3328,
-     "name": "Spider Web Robe",
-     "quality": "COMMON",
+     "id": 7510,
+     "name": "Lesser Spellfire Robes",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 9,
+     "ilvl": 20,
      "modelSlot": 20,
-     "icon": "132675",
-     "display": 16655
+     "icon": "132659",
+     "display": 15201
     },
     {
      "slot": "WAIST",
@@ -5356,18 +5387,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 281269,
-     "name": "Mogra's Friendship Bracelet",
+     "id": 15452,
+     "name": "Featherbead Bracers",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 18,
      "modelSlot": 9,
-     "icon": "132603",
-     "display": 2992
+     "icon": "132607",
+     "display": 7812
     },
     {
      "slot": "HANDS",
@@ -5429,21 +5460,22 @@
      "icon": "135144"
     }
    ],
-   "ilvl": 5,
+   "ilvl": 7,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 5"
+    "trees": "Frost 6"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 5
+      "Frost": 6
      },
      "taken": {
+      "135308": 1,
       "135309": 5
      }
     }
@@ -5727,6 +5759,21 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "SHOULDER",
+     "id": 1793,
+     "name": "Patched Leather Shoulderpads",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "modelSlot": 3,
+     "icon": "135037",
+     "display": 1058
+    },
+    {
      "slot": "SHIRT",
      "id": 6136,
      "name": "Thug Shirt",
@@ -5773,8 +5820,23 @@
     },
     {
      "slot": "LEGS",
-     "id": 15450,
-     "name": "Dredgemire Leggings",
+     "id": 9756,
+     "name": "Nomad Trousers of Power",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
+     "set": null,
+     "ilvl": 14,
+     "modelSlot": 7,
+     "icon": "134585",
+     "display": 9671
+    },
+    {
+     "slot": "FEET",
+     "id": 11853,
+     "name": "Rambling Boots",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
@@ -5782,39 +5844,24 @@
      "enchantId": 15,
      "set": null,
      "ilvl": 18,
-     "modelSlot": 7,
-     "icon": "134587",
-     "display": 3248
-    },
-    {
-     "slot": "FEET",
-     "id": 15012,
-     "name": "Lupine Slippers of Nature Protection",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
-     "set": null,
-     "ilvl": 16,
      "modelSlot": 8,
-     "icon": "132539",
-     "display": 3713
+     "icon": "132537",
+     "display": 10115
     },
     {
      "slot": "WRIST",
-     "id": 15453,
-     "name": "Savannah Bracers",
+     "id": 279875,
+     "name": "Spare Part Bindings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 24,
      "modelSlot": 9,
      "icon": "132606",
-     "display": 10090
+     "display": 14618
     },
     {
      "slot": "HANDS",
@@ -5843,6 +5890,19 @@
      "set": null,
      "ilvl": 9,
      "icon": "133348"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 279867,
+     "name": "Slain Baron's Signet",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "icon": "133361"
     },
     {
      "slot": "BACK",
@@ -5876,18 +5936,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 14151,
-     "name": "Chanting Blade",
+     "id": 271218,
+     "name": "Vileblood Scimitar",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Dagger",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 22,
      "modelSlot": 22,
-     "icon": "135661",
-     "display": 20607
+     "icon": "135314",
+     "display": 739777
     },
     {
      "slot": "RANGED",
@@ -5903,24 +5963,26 @@
      "icon": "135641"
     }
    ],
-   "ilvl": 9,
+   "ilvl": 11,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 5, Assassination 2"
+    "trees": "Combat 8, Assassination 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 5,
+      "Combat": 8,
       "Assassination": 2
      },
      "taken": {
       "135238": 3,
       "135253": 2,
+      "135267": 1,
+      "135268": 2,
       "135271": 2
      }
     }
