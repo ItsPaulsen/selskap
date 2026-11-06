@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-06T09:17:44.503Z",
- "checkedAt": "2026-11-06T09:17:44.503Z",
+ "updatedAt": "2026-11-06T10:17:43.631Z",
+ "checkedAt": "2026-11-06T10:17:43.631Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3469,18 +3469,18 @@
    "gear": [
     {
      "slot": "SHOULDER",
-     "id": 4314,
-     "name": "Double-Stitched Woolen Shoulders",
+     "id": 10657,
+     "name": "Talbar Mantle",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 22,
+     "ilvl": 26,
      "modelSlot": 3,
-     "icon": "135037",
-     "display": 5494
+     "icon": "135040",
+     "display": 19991
     },
     {
      "slot": "SHIRT",
@@ -3544,18 +3544,18 @@
     },
     {
      "slot": "FEET",
-     "id": 3307,
-     "name": "Barbaric Cloth Boots",
+     "id": 14560,
+     "name": "Prospector's Boots",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 19,
      "modelSlot": 8,
      "icon": "132539",
-     "display": 11060
+     "display": 15485
     },
     {
      "slot": "WRIST",
@@ -3632,9 +3632,9 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 276889,
-     "name": "Thornwoven Shield",
-     "quality": "UNCOMMON",
+     "id": 6630,
+     "name": "Seedcloud Buckler",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Shield",
      "enchant": null,
@@ -3642,8 +3642,8 @@
      "set": null,
      "ilvl": 24,
      "modelSlot": 14,
-     "icon": "134960",
-     "display": 742823
+     "icon": "134956",
+     "display": 2210
     },
     {
      "slot": "RANGED",
@@ -3659,22 +3659,24 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 14,
+   "ilvl": 15,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/190/5828798-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/190/5828798-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 10"
+    "trees": "Restoration 12"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 10
+      "Restoration": 12
      },
      "taken": {
       "134190": 2,
+      "134192": 1,
+      "134193": 1,
       "134195": 3,
       "134200": 5
      }
