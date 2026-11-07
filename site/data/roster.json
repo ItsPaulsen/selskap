@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-07T13:17:59.563Z",
- "checkedAt": "2026-11-07T13:17:59.563Z",
+ "updatedAt": "2026-11-07T14:17:54.721Z",
+ "checkedAt": "2026-11-07T14:17:54.721Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -367,33 +367,33 @@
     },
     {
      "slot": "LEGS",
-     "id": 4309,
-     "name": "Handstitched Linen Britches",
+     "id": 270011,
+     "name": "Embroidered Leggings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 14,
+     "ilvl": 21,
      "modelSlot": 7,
-     "icon": "134587",
-     "display": 2656
+     "icon": "134586",
+     "display": 4310
     },
     {
      "slot": "FEET",
-     "id": 2987,
-     "name": "Inscribed Leather Boots",
+     "id": 3065,
+     "name": "Bright Boots",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 23,
      "modelSlot": 8,
-     "icon": "132539",
-     "display": 8443
+     "icon": "132541",
+     "display": 8268
     },
     {
      "slot": "WRIST",
@@ -501,7 +501,7 @@
    "avatar": null,
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 11, Elemental Combat 2"
+    "trees": "Restoration 11, Elemental Combat 4"
    },
    "talents": [
     {
@@ -509,14 +509,14 @@
      "name": "Restoration",
      "points": {
       "Restoration": 11,
-      "Elemental Combat": 2
+      "Elemental Combat": 4
      },
      "taken": {
       "134190": 5,
       "134193": 1,
       "134195": 3,
       "134196": 2,
-      "134234": 2
+      "134234": 4
      }
     }
    ],
@@ -2421,18 +2421,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 252491,
-     "name": "Trapper's Leather Armor",
+     "id": 273026,
+     "name": "Garb of Florid Feathers",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Attack Power +4 and Armor +16",
      "enchantId": 8483,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 31,
      "modelSlot": 5,
-     "icon": "132723",
-     "display": 740635
+     "icon": "133684",
+     "display": 10018
     },
     {
      "slot": "WAIST",
@@ -2466,18 +2466,18 @@
     },
     {
      "slot": "FEET",
-     "id": 14568,
-     "name": "Bristlebark Boots",
+     "id": 3741,
+     "name": "Stomping Boots",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +2 and Armor +16",
+     "enchantId": 8481,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 24,
      "modelSlot": 8,
      "icon": "132542",
-     "display": 11229
+     "display": 17164
     },
     {
      "slot": "WRIST",
@@ -2486,8 +2486,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +3",
+     "enchantId": 247,
      "set": null,
      "ilvl": 29,
      "modelSlot": 9,
@@ -2536,6 +2536,19 @@
      "icon": "133344"
     },
     {
+     "slot": "TRINKET_1",
+     "id": 276895,
+     "name": "Transformative Cocoon",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "icon": "237431"
+    },
+    {
      "slot": "BACK",
      "id": 6449,
      "name": "Glowing Lizardscale Cloak",
@@ -2552,18 +2565,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6504,
-     "name": "Wingblade",
-     "quality": "RARE",
+     "id": 280805,
+     "name": "Serrated Raptor Claw",
+     "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Sword",
+     "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 33,
      "modelSlot": 21,
-     "icon": "135314",
-     "display": 20116
+     "icon": "135652",
+     "display": 741037
     },
     {
      "slot": "OFF_HAND",
@@ -2607,24 +2620,25 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 20,
+   "ilvl": 23,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 18"
+    "trees": "Beast Mastery 21"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 18
+      "Beast Mastery": 21
      },
      "taken": {
       "134422": 5,
+      "134425": 1,
       "134428": 1,
-      "134429": 1,
+      "134429": 3,
       "134431": 5,
       "134432": 1,
       "134434": 2,
@@ -3722,18 +3736,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 3480,
-     "name": "Rough Bronze Shoulders",
-     "quality": "UNCOMMON",
+     "id": 273028,
+     "name": "Reliquary Mantle",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 22,
+     "ilvl": 33,
      "modelSlot": 3,
-     "icon": "135036",
-     "display": 23531
+     "icon": "135058",
+     "display": 8399
     },
     {
      "slot": "SHIRT",
@@ -3757,8 +3771,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 20,
      "modelSlot": 5,
@@ -3782,18 +3796,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 3473,
-     "name": "Runed Copper Pants",
+     "id": 3751,
+     "name": "Mercenary Leggings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 30,
      "modelSlot": 7,
      "icon": "134583",
-     "display": 22459
+     "display": 3083
     },
     {
      "slot": "FEET",
@@ -3832,8 +3846,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 24,
      "modelSlot": 10,
@@ -3880,19 +3894,32 @@
      "icon": "133633"
     },
     {
+     "slot": "TRINKET_2",
+     "id": 276895,
+     "name": "Transformative Cocoon",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "icon": "237431"
+    },
+    {
      "slot": "BACK",
-     "id": 2316,
-     "name": "Dark Leather Cloak",
+     "id": 273654,
+     "name": "Crystal Thread Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 22,
+     "ilvl": 29,
      "modelSlot": 16,
-     "icon": "133762",
-     "display": 23021
+     "icon": "133759",
+     "display": 737433
     },
     {
      "slot": "MAIN_HAND",
@@ -3925,26 +3952,27 @@
      "display": 741450
     }
    ],
-   "ilvl": 21,
+   "ilvl": 25,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 18"
+    "trees": "Protection 20"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 18
+      "Protection": 20
      },
      "taken": {
       "135497": 1,
       "135500": 3,
+      "135501": 1,
       "135502": 2,
       "135503": 3,
-      "135506": 1,
+      "135506": 2,
       "135507": 5,
       "142602": 3
      }
@@ -6094,18 +6122,18 @@
     },
     {
      "slot": "FEET",
-     "id": 281285,
-     "name": "Finscale Soles",
-     "quality": "UNCOMMON",
+     "id": 15473,
+     "name": "Charger's Boots",
+     "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 11,
+     "ilvl": 10,
      "modelSlot": 8,
-     "icon": "132535",
-     "display": 3334
+     "icon": "132541",
+     "display": 26939
     },
     {
      "slot": "WRIST",
@@ -6139,34 +6167,48 @@
     },
     {
      "slot": "BACK",
-     "id": 4677,
-     "name": "Veteran Cloak",
-     "quality": "COMMON",
+     "id": 4701,
+     "name": "Inscribed Cloak",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 12,
+     "ilvl": 16,
      "modelSlot": 16,
-     "icon": "133759",
-     "display": 25950
+     "icon": "133763",
+     "display": 23044
     },
     {
      "slot": "MAIN_HAND",
-     "id": 246165,
-     "name": "Driftwood Smasher",
+     "id": 277247,
+     "name": "Mug of Muddled Memories",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "133052",
-     "display": 8298
+     "ilvl": 12,
+     "modelSlot": 21,
+     "icon": "132790",
+     "display": 753043
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 246265,
+     "name": "Salvaged Wooden Tower Shield",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 14,
+     "modelSlot": 14,
+     "icon": "134957",
+     "display": 5422
     }
    ],
    "ilvl": 4,
@@ -6174,17 +6216,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 4"
+    "trees": "Retribution 6"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 4
+      "Retribution": 6
      },
      "taken": {
-      "135236": 4
+      "135235": 1,
+      "135236": 5
      }
     }
    ],
@@ -7708,18 +7751,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
     "name": "Fury",
-    "trees": "Fury 17"
+    "trees": "Fury 18"
    },
    "talents": [
     {
      "active": true,
      "name": "Fury",
      "points": {
-      "Fury": 17
+      "Fury": 18
      },
      "taken": {
       "135462": 2,
-      "135464": 1,
+      "135464": 2,
       "135468": 5,
       "135470": 5,
       "135484": 3,
@@ -8246,6 +8289,21 @@
      "display": 4651
     },
     {
+     "slot": "SHOULDER",
+     "id": 10657,
+     "name": "Talbar Mantle",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 26,
+     "modelSlot": 3,
+     "icon": "135040",
+     "display": 19991
+    },
+    {
      "slot": "SHIRT",
      "id": 6096,
      "name": "Apprentice's Shirt",
@@ -8322,18 +8380,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 15452,
-     "name": "Featherbead Bracers",
+     "id": 251486,
+     "name": "Tabitha's Cuffs",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +3",
-     "enchantId": 66,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 24,
      "modelSlot": 9,
-     "icon": "132607",
-     "display": 7812
+     "icon": "132609",
+     "display": 11905
     },
     {
      "slot": "HANDS",
@@ -8352,16 +8410,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 281268,
-     "name": "Depleted Ritual Band",
-     "quality": "COMMON",
+     "id": 6463,
+     "name": "Deep Fathom Ring",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 9,
-     "icon": "133348"
+     "ilvl": 24,
+     "icon": "133357"
     },
     {
      "slot": "FINGER_2",
@@ -8378,23 +8436,23 @@
     },
     {
      "slot": "BACK",
-     "id": 4701,
-     "name": "Inscribed Cloak",
+     "id": 4695,
+     "name": "Burnished Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 16,
+     "ilvl": 18,
      "modelSlot": 16,
-     "icon": "133763",
-     "display": 23044
+     "icon": "133758",
+     "display": 26048
     },
     {
      "slot": "MAIN_HAND",
-     "id": 251534,
-     "name": "Gnarled Necromancer's Staff",
+     "id": 6505,
+     "name": "Crescent Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
@@ -8404,13 +8462,13 @@
      "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135153",
-     "display": 741073
+     "icon": "135141",
+     "display": 12286
     },
     {
      "slot": "RANGED",
-     "id": 11288,
-     "name": "Greater Magic Wand",
+     "id": 8071,
+     "name": "Sizzle Stick",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
@@ -8418,26 +8476,28 @@
      "enchantId": null,
      "set": null,
      "ilvl": 23,
-     "icon": "135144"
+     "icon": "135139"
     }
    ],
-   "ilvl": 14,
+   "ilvl": 17,
    "render": null,
    "avatar": null,
    "spec": {
     "name": "Frost",
-    "trees": "Frost 10"
+    "trees": "Frost 13"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 10
+      "Frost": 13
      },
      "taken": {
+      "135297": 1,
       "135304": 3,
       "135305": 2,
+      "135307": 2,
       "135309": 5
      }
     }
