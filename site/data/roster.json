@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-07T18:17:49.702Z",
- "checkedAt": "2026-11-07T18:17:49.702Z",
+ "updatedAt": "2026-11-07T19:17:50.822Z",
+ "checkedAt": "2026-11-07T19:17:50.822Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2644,21 +2644,6 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 280805,
-     "name": "Serrated Raptor Claw",
-     "quality": "UNCOMMON",
-     "itemClass": 2,
-     "subclass": "Dagger",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 33,
-     "modelSlot": 21,
-     "icon": "135652",
-     "display": 741037
-    },
-    {
-     "slot": "OFF_HAND",
      "id": 16886,
      "name": "Outlaw Sabre",
      "quality": "RARE",
@@ -2668,9 +2653,24 @@
      "enchantId": null,
      "set": null,
      "ilvl": 32,
-     "modelSlot": 22,
+     "modelSlot": 21,
      "icon": "135343",
      "display": 28586
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 280805,
+     "name": "Serrated Raptor Claw",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Dagger",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 33,
+     "modelSlot": 22,
+     "icon": "135652",
+     "display": 741037
     },
     {
      "slot": "RANGED",
@@ -2704,18 +2704,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 21"
+    "trees": "Beast Mastery 22"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 21
+      "Beast Mastery": 22
      },
      "taken": {
       "134422": 5,
-      "134425": 1,
+      "134425": 2,
       "134428": 1,
       "134429": 3,
       "134431": 5,
@@ -2728,31 +2728,35 @@
    ],
    "look": {
     "race": 2,
-    "female": true,
+    "female": false,
     "custom": [
      [
-      25,
-      442
+      19,
+      355
      ],
      [
-      26,
-      476
+      20,
+      384
      ],
      [
-      27,
-      490
+      21,
+      402
      ],
      [
-      28,
-      510
+      22,
+      422
      ],
      [
-      825,
-      9299
+      824,
+      9275
      ],
      [
-      9495,
-      78945
+      877,
+      9826
+     ],
+     [
+      9493,
+      78925
      ]
     ]
    }
@@ -2831,8 +2835,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +4",
-     "enchantId": 254,
+     "enchant": "Intellect +4",
+     "enchantId": 843,
      "set": null,
      "ilvl": 20,
      "modelSlot": 5,
@@ -2886,24 +2890,24 @@
     },
     {
      "slot": "WRIST",
-     "id": 251486,
-     "name": "Tabitha's Cuffs",
+     "id": 271740,
+     "name": "Knife-Polishing Rag",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": "Strength +4",
      "enchantId": 823,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 33,
      "modelSlot": 9,
      "icon": "132609",
-     "display": 11905
+     "display": 22593
     },
     {
      "slot": "HANDS",
-     "id": 14124,
-     "name": "Ritual Gloves of the Sorcerer",
-     "quality": "UNCOMMON",
+     "id": 253921,
+     "name": "Pearly Gloves",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
@@ -2911,8 +2915,8 @@
      "set": null,
      "ilvl": 20,
      "modelSlot": 10,
-     "icon": "132952",
-     "display": 11051
+     "icon": "132954",
+     "display": 715284
     },
     {
      "slot": "FINGER_1",
@@ -2929,31 +2933,57 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 5313,
-     "name": "Totemic Clan Ring",
+     "id": 3760,
+     "name": "Band of the Undercity",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 25,
-     "icon": "134413"
+     "ilvl": 32,
+     "icon": "133345"
+    },
+    {
+     "slot": "TRINKET_1",
+     "id": 280766,
+     "name": "Satchel of Potions",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 33,
+     "icon": "133633"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 276895,
+     "name": "Transformative Cocoon",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "icon": "237431"
     },
     {
      "slot": "BACK",
-     "id": 5542,
-     "name": "Pearl-clasped Cloak",
+     "id": 3719,
+     "name": "Hillman's Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Armor +20",
-     "enchantId": 744,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 19,
+     "ilvl": 30,
      "modelSlot": 16,
-     "icon": "133763",
-     "display": 23131
+     "icon": "133759",
+     "display": 23040
     },
     {
      "slot": "MAIN_HAND",
@@ -2985,24 +3015,25 @@
      "icon": "135466"
     }
    ],
-   "ilvl": 21,
+   "ilvl": 26,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/73/6570057-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/73/6570057-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 18"
+    "trees": "Arcane 22"
    },
    "talents": [
     {
      "active": true,
      "name": "Arcane",
      "points": {
-      "Arcane": 18
+      "Arcane": 22
      },
      "taken": {
-      "135333": 2,
+      "135330": 2,
+      "135333": 3,
       "135336": 1,
-      "135337": 2,
+      "135337": 3,
       "135339": 2,
       "135340": 5,
       "135343": 3,
@@ -4140,18 +4171,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 10657,
-     "name": "Talbar Mantle",
+     "id": 17695,
+     "name": "Chestnut Mantle",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 28,
      "modelSlot": 3,
      "icon": "135040",
-     "display": 19991
+     "display": 12713
     },
     {
      "slot": "CHEST",
@@ -4170,33 +4201,33 @@
     },
     {
      "slot": "WAIST",
-     "id": 271210,
-     "name": "Tuskwrap Belt",
+     "id": 16975,
+     "name": "Warsong Sash",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 21,
+     "ilvl": 27,
      "modelSlot": 6,
-     "icon": "132515",
-     "display": 734650
+     "icon": "132491",
+     "display": 9401
     },
     {
      "slot": "LEGS",
-     "id": 15449,
-     "name": "Ghastly Trousers",
-     "quality": "UNCOMMON",
+     "id": 6903,
+     "name": "Gaze Dreamer Pants",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 28,
      "modelSlot": 7,
-     "icon": "134594",
-     "display": 8956
+     "icon": "134582",
+     "display": 7587
     },
     {
      "slot": "FEET",
@@ -4271,34 +4302,34 @@
     },
     {
      "slot": "BACK",
-     "id": 4710,
-     "name": "Forest Cloak",
+     "id": 16661,
+     "name": "Soft Willow Cape",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 22,
+     "ilvl": 27,
      "modelSlot": 16,
-     "icon": "133761",
-     "display": 23029
+     "icon": "133767",
+     "display": 27521
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6505,
-     "name": "Crescent Staff",
+     "id": 15109,
+     "name": "Staff of Soran'ruk",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 25,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135141",
-     "display": 12286
+     "icon": "135146",
+     "display": 28225
     },
     {
      "slot": "RANGED",
@@ -4314,25 +4345,26 @@
      "icon": "135139"
     }
    ],
-   "ilvl": 21,
+   "ilvl": 22,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/94/6720862-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/94/6720862-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 16, Demonology 2"
+    "trees": "Affliction 19, Demonology 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 16,
+      "Affliction": 19,
       "Demonology": 2
      },
      "taken": {
       "135437": 2,
+      "135449": 2,
       "135450": 2,
-      "135451": 2,
+      "135451": 3,
       "135454": 2,
       "135455": 5,
       "135456": 5
@@ -7965,9 +7997,9 @@
     },
     {
      "slot": "HANDS",
-     "id": 3483,
-     "name": "Silvered Bronze Gauntlets",
-     "quality": "UNCOMMON",
+     "id": 16978,
+     "name": "Warsong Gauntlets",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": "Attack Power +4 and Armor +16",
@@ -7975,8 +8007,8 @@
      "set": null,
      "ilvl": 27,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 4413
+     "icon": "132949",
+     "display": 25333
     },
     {
      "slot": "FINGER_1",
@@ -8081,18 +8113,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
     "name": "Fury",
-    "trees": "Fury 18"
+    "trees": "Fury 19"
    },
    "talents": [
     {
      "active": true,
      "name": "Fury",
      "points": {
-      "Fury": 18
+      "Fury": 19
      },
      "taken": {
       "135462": 2,
-      "135464": 2,
+      "135464": 3,
       "135468": 5,
       "135470": 5,
       "135484": 3,
