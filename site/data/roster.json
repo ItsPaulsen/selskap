@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-07T16:29:32.274Z",
- "checkedAt": "2026-11-07T16:29:32.274Z",
+ "updatedAt": "2026-11-07T17:17:39.348Z",
+ "checkedAt": "2026-11-07T17:17:39.348Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -641,18 +641,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 15297,
-     "name": "Grizzly Bracers",
-     "quality": "COMMON",
+     "id": 14561,
+     "name": "Prospector's Cuffs",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 11,
+     "ilvl": 17,
      "modelSlot": 9,
-     "icon": "132601",
-     "display": 10976
+     "icon": "132606",
+     "display": 10971
     },
     {
      "slot": "HANDS",
@@ -701,7 +701,7 @@
      "display": 20417
     }
    ],
-   "ilvl": 8,
+   "ilvl": 9,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-avatar.jpg",
    "spec": {
@@ -4476,18 +4476,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 9"
+    "trees": "Arms 10"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 9
+      "Arms": 10
      },
      "taken": {
       "135483": 2,
-      "135486": 1,
+      "135486": 2,
       "135487": 3,
       "135489": 3
      }
@@ -5727,18 +5727,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 2852,
-     "name": "Copper Chain Pants",
+     "id": 15485,
+     "name": "War Torn Pants of the Monkey",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 14,
      "modelSlot": 7,
-     "icon": "134583",
-     "display": 13095
+     "icon": "134586",
+     "display": 23390
     },
     {
      "slot": "FEET",
@@ -5757,18 +5757,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 4969,
-     "name": "Fortified Bindings",
-     "quality": "COMMON",
+     "id": 14147,
+     "name": "Cavedweller Bracers",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 18,
      "modelSlot": 9,
-     "icon": "132602",
-     "display": 5425
+     "icon": "132606",
+     "display": 23392
     },
     {
      "slot": "HANDS",
@@ -5787,52 +5787,53 @@
     },
     {
      "slot": "BACK",
-     "id": 1421,
-     "name": "Worn Hide Cloak",
-     "quality": "POOR",
+     "id": 14365,
+     "name": "Mystic's Cape",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 15,
      "modelSlot": 16,
-     "icon": "133766",
-     "display": 23058
+     "icon": "133768",
+     "display": 25884
     },
     {
      "slot": "MAIN_HAND",
-     "id": 4564,
-     "name": "Spiked Club of the Wolf",
-     "quality": "UNCOMMON",
+     "id": 15424,
+     "name": "Axe of Orgrimmar",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 18,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133489",
-     "display": 6813
+     "icon": "132395",
+     "display": 3243
     }
    ],
-   "ilvl": 6,
+   "ilvl": 8,
    "render": null,
    "avatar": null,
    "spec": {
     "name": "Protection",
-    "trees": "Protection 2"
+    "trees": "Protection 5"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 2
+      "Protection": 5
      },
      "taken": {
-      "135507": 2
+      "135507": 4,
+      "145864": 1
      }
     }
    ],
@@ -8328,6 +8329,34 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "NECK",
+     "id": 281265,
+     "name": "Roadwatcher's Confidence",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "icon": "133288"
+    },
+    {
+     "slot": "SHOULDER",
+     "id": 6461,
+     "name": "Slime-encrusted Pads",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 25,
+     "modelSlot": 3,
+     "icon": "135036",
+     "display": 11946
+    },
+    {
      "slot": "CHEST",
      "id": 286978,
      "name": "Rotmender's Garb",
@@ -8418,6 +8447,32 @@
      "display": 12615
     },
     {
+     "slot": "FINGER_1",
+     "id": 281673,
+     "name": "Loop of Sacrifice",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 28,
+     "icon": "133368"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 6414,
+     "name": "Seal of Sylvanas",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 29,
+     "icon": "133357"
+    },
+    {
      "slot": "BACK",
      "id": 3582,
      "name": "Acidproof Cloak",
@@ -8450,35 +8505,36 @@
     },
     {
      "slot": "RANGED",
-     "id": 11288,
-     "name": "Greater Magic Wand",
-     "quality": "UNCOMMON",
+     "id": 5243,
+     "name": "Firebelcher",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 23,
-     "icon": "135144"
+     "icon": "135473"
     }
    ],
-   "ilvl": 11,
+   "ilvl": 17,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/187/10922171-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/187/10922171-avatar.jpg",
    "spec": {
     "name": "Demonology",
-    "trees": "Demonology 9"
+    "trees": "Demonology 12"
    },
    "talents": [
     {
      "active": true,
      "name": "Demonology",
      "points": {
-      "Demonology": 9
+      "Demonology": 12
      },
      "taken": {
+      "135429": 2,
       "135430": 2,
-      "135434": 2,
+      "135434": 3,
       "135437": 5
      }
     }
