@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-07T19:17:50.822Z",
- "checkedAt": "2026-11-07T19:17:50.822Z",
+ "updatedAt": "2026-11-07T20:17:50.483Z",
+ "checkedAt": "2026-11-07T20:17:50.483Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3877,18 +3877,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 271205,
-     "name": "Abomination Bones",
+     "id": 2870,
+     "name": "Shining Silver Breastplate",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 29,
      "modelSlot": 5,
-     "icon": "132637",
-     "display": 734728
+     "icon": "132750",
+     "display": 9695
     },
     {
      "slot": "WAIST",
@@ -4063,21 +4063,22 @@
      "display": 741450
     }
    ],
-   "ilvl": 25,
+   "ilvl": 26,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 20"
+    "trees": "Protection 21"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 20
+      "Protection": 21
      },
      "taken": {
+      "135492": 1,
       "135497": 1,
       "135500": 3,
       "135501": 1,
@@ -5526,6 +5527,34 @@
    "rank": 2,
    "gear": [
     {
+     "slot": "NECK",
+     "id": 273088,
+     "name": "Snake Eye Kaleidoscope",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 22,
+     "icon": "133884"
+    },
+    {
+     "slot": "SHOULDER",
+     "id": 3324,
+     "name": "Ghostly Mantle",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 27,
+     "modelSlot": 3,
+     "icon": "135040",
+     "display": 21457
+    },
+    {
      "slot": "SHIRT",
      "id": 53,
      "name": "Neophyte's Shirt",
@@ -5542,18 +5571,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 16607,
-     "name": "Acolyte's Sacrificial Robes",
+     "id": 2969,
+     "name": "Spellbinder Vest",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 5,
-     "modelSlot": 20,
-     "icon": "132660",
-     "display": 27478
+     "ilvl": 17,
+     "modelSlot": 5,
+     "icon": "132647",
+     "display": 5866
     },
     {
      "slot": "WAIST",
@@ -5644,6 +5673,19 @@
      "icon": "133361"
     },
     {
+     "slot": "FINGER_2",
+     "id": 281673,
+     "name": "Loop of Sacrifice",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 28,
+     "icon": "133368"
+    },
+    {
      "slot": "BACK",
      "id": 3449,
      "name": "Mystic Shawl",
@@ -5660,24 +5702,24 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 251534,
-     "name": "Gnarled Necromancer's Staff",
+     "id": 6318,
+     "name": "Odo's Ley Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 26,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135153",
-     "display": 741073
+     "icon": "135164",
+     "display": 20335
     },
     {
      "slot": "RANGED",
-     "id": 11288,
-     "name": "Greater Magic Wand",
+     "id": 8071,
+     "name": "Sizzle Stick",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
@@ -5685,27 +5727,31 @@
      "enchantId": null,
      "set": null,
      "ilvl": 23,
-     "icon": "135144"
+     "icon": "135139"
     }
    ],
-   "ilvl": 12,
+   "ilvl": 18,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 5, Discipline 2"
+    "trees": "Shadow Magic 12, Discipline 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 5,
+      "Shadow Magic": 12,
       "Discipline": 2
      },
      "taken": {
+      "135356": 1,
+      "135359": 2,
+      "135360": 2,
       "135363": 5,
-      "135380": 2
+      "135380": 2,
+      "142597": 2
      }
     }
    ],
@@ -7246,18 +7292,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 9756,
-     "name": "Nomad Trousers of Power",
-     "quality": "UNCOMMON",
+     "id": 10410,
+     "name": "Leggings of the Fang",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
-     "set": null,
-     "ilvl": 14,
+     "enchant": null,
+     "enchantId": null,
+     "set": "Embrace of the Viper (1/5)",
+     "ilvl": 22,
      "modelSlot": 7,
-     "icon": "134585",
-     "display": 9671
+     "icon": "134591",
+     "display": 11838
     },
     {
      "slot": "FEET",
@@ -7291,31 +7337,31 @@
     },
     {
      "slot": "HANDS",
-     "id": 3286,
-     "name": "Tribal Gloves",
-     "quality": "COMMON",
+     "id": 15310,
+     "name": "Feral Gloves of Arcane Protection",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 12,
+     "ilvl": 18,
      "modelSlot": 10,
-     "icon": "132953",
-     "display": 16067
+     "icon": "132939",
+     "display": 28046
     },
     {
      "slot": "FINGER_1",
-     "id": 281268,
-     "name": "Depleted Ritual Band",
-     "quality": "COMMON",
+     "id": 285330,
+     "name": "Signet of the Zhevra",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 9,
-     "icon": "133348"
+     "set": "Blessing of Kalimdor (1/3)",
+     "ilvl": 23,
+     "icon": "133345"
     },
     {
      "slot": "FINGER_2",
@@ -7332,33 +7378,33 @@
     },
     {
      "slot": "BACK",
-     "id": 15309,
-     "name": "Feral Cloak of the Falcon",
+     "id": 9770,
+     "name": "Greenweave Cloak of Agility",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 20,
      "modelSlot": 16,
-     "icon": "133770",
-     "display": 23071
+     "icon": "133769",
+     "display": 23106
     },
     {
      "slot": "MAIN_HAND",
-     "id": 14145,
-     "name": "Cursed Felblade",
-     "quality": "RARE",
+     "id": 276886,
+     "name": "Chol'aruk's Trophy Sword",
+     "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 24,
      "modelSlot": 21,
-     "icon": "135648",
-     "display": 24981
+     "icon": "135274",
+     "display": 859
     },
     {
      "slot": "OFF_HAND",
@@ -7389,26 +7435,26 @@
      "icon": "135641"
     }
    ],
-   "ilvl": 11,
+   "ilvl": 14,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 8, Assassination 2"
+    "trees": "Combat 10, Assassination 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 8,
+      "Combat": 10,
       "Assassination": 2
      },
      "taken": {
       "135238": 3,
       "135253": 2,
-      "135267": 1,
-      "135268": 2,
+      "135267": 2,
+      "135268": 3,
       "135271": 2
      }
     }
@@ -8986,39 +9032,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-06T15:17:49.231Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 17,
-    "ekta-ekta": 13,
-    "er-at": 15,
-    "etirel-eti": 13,
-    "ex-umbris": 22,
-    "fezeles-il": 28,
-    "flexi-jr": 22,
-    "glim-rande": 19,
-    "gul-vik": 7,
-    "henth-eh": 24,
-    "iwearcape-irl": 25,
-    "julegris-purseweaver": 23,
-    "kala-lala": 12,
-    "kjellelvis-purseweaver": 20,
-    "klementin-nen": 23,
-    "lib-nes": 15,
-    "lib-nis": 23,
-    "l%C3%B8nne-sirup": 13,
-    "lucky-doomhowl": 23,
-    "ludine-skaar": 12,
-    "paladin-haugen": 21,
-    "ravi-%C3%A5li": 5,
-    "ru-en": 14,
-    "saez-blink": 19,
-    "shrouded-vanish": 17,
-    "tore-pang": 23,
-    "wayover-time": 16,
-    "went-raw": 15
-   }
-  },
   {
    "at": "2026-11-06T19:17:58.815Z",
    "levels": {
