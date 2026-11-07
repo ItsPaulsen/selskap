@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-07T17:17:39.348Z",
- "checkedAt": "2026-11-07T17:17:39.348Z",
+ "updatedAt": "2026-11-07T18:17:49.702Z",
+ "checkedAt": "2026-11-07T18:17:49.702Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -779,14 +779,29 @@
    "rank": 2,
    "gear": [
     {
+     "slot": "SHOULDER",
+     "id": 270023,
+     "name": "Tanned Shoulderpads",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 27,
+     "modelSlot": 3,
+     "icon": "135058",
+     "display": 10567
+    },
+    {
      "slot": "CHEST",
      "id": 271212,
      "name": "Bloodied Chestwraps",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +2 and Armor +16",
+     "enchantId": 8481,
      "set": null,
      "ilvl": 22,
      "modelSlot": 5,
@@ -810,33 +825,33 @@
     },
     {
      "slot": "LEGS",
-     "id": 2818,
-     "name": "Stretched Leather Trousers",
+     "id": 270020,
+     "name": "Gnollhide Pants",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +1 and Armor +8",
      "enchantId": 15,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 24,
      "modelSlot": 7,
      "icon": "134582",
-     "display": 1963
+     "display": 2018
     },
     {
      "slot": "FEET",
-     "id": 252425,
-     "name": "Dark Leather Boots",
+     "id": 10411,
+     "name": "Footpads of the Fang",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +1 and Armor +8",
      "enchantId": 15,
-     "set": null,
-     "ilvl": 15,
+     "set": "Embrace of the Viper (2/5)",
+     "ilvl": 22,
      "modelSlot": 8,
-     "icon": "132539",
-     "display": 714395
+     "icon": "132538",
+     "display": 11839
     },
     {
      "slot": "WRIST",
@@ -855,18 +870,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 3314,
-     "name": "Ceremonial Leather Gloves",
-     "quality": "UNCOMMON",
+     "id": 10413,
+     "name": "Gloves of the Fang",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +1 and Armor +8",
      "enchantId": 15,
-     "set": null,
-     "ilvl": 15,
+     "set": "Embrace of the Viper (2/5)",
+     "ilvl": 19,
      "modelSlot": 10,
      "icon": "132952",
-     "display": 10598
+     "display": 11844
     },
     {
      "slot": "FINGER_1",
@@ -882,56 +897,85 @@
      "icon": "133361"
     },
     {
+     "slot": "FINGER_2",
+     "id": 6414,
+     "name": "Seal of Sylvanas",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 29,
+     "icon": "133357"
+    },
+    {
      "slot": "BACK",
-     "id": 14365,
-     "name": "Mystic's Cape",
+     "id": 14571,
+     "name": "Bristlebark Cape",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 21,
      "modelSlot": 16,
-     "icon": "133768",
-     "display": 25884
+     "icon": "133761",
+     "display": 27673
     },
     {
      "slot": "MAIN_HAND",
-     "id": 251534,
-     "name": "Gnarled Necromancer's Staff",
+     "id": 270018,
+     "name": "Hammerbone",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Staff",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135153",
-     "display": 741073
+     "icon": "133052",
+     "display": 19545
+    },
+    {
+     "slot": "RANGED",
+     "id": 263411,
+     "name": "Idol of Shifting Tides",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Idol",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 16,
+     "icon": "134914"
     }
    ],
-   "ilvl": 12,
+   "ilvl": 17,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-avatar.jpg",
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 11"
+    "trees": "Feral Combat 16"
    },
    "talents": [
     {
      "active": true,
      "name": "Feral",
      "points": {
-      "Feral Combat": 11
+      "Feral Combat": 16
      },
      "taken": {
       "134399": 5,
       "134400": 3,
       "134404": 2,
-      "134405": 1
+      "134405": 1,
+      "134407": 2,
+      "134409": 2,
+      "134412": 1
      }
     }
    ],
@@ -981,7 +1025,11 @@
      ],
      [
       901,
-      9944
+      9948
+     ],
+     [
+      911,
+      9998
      ]
     ]
    }
@@ -3671,20 +3719,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/95/4346719-avatar.jpg",
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 16"
+    "trees": "Feral Combat 17"
    },
    "talents": [
     {
      "active": true,
      "name": "Feral",
      "points": {
-      "Feral Combat": 16
+      "Feral Combat": 17
      },
      "taken": {
       "134399": 5,
       "134400": 5,
       "134404": 2,
       "134405": 1,
+      "134407": 1,
       "134409": 2,
       "134412": 1
      }
@@ -6329,6 +6378,21 @@
    "rank": 2,
    "gear": [
     {
+     "slot": "SHIRT",
+     "id": 5107,
+     "name": "Deckhand's Shirt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 14,
+     "modelSlot": 4,
+     "icon": "135016",
+     "display": 5345
+    },
+    {
      "slot": "CHEST",
      "id": 7510,
      "name": "Lesser Spellfire Robes",
@@ -6468,17 +6532,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 6"
+    "trees": "Frost 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 6
+      "Frost": 7
      },
      "taken": {
-      "135308": 1,
+      "135308": 2,
       "135309": 5
      }
     }
@@ -7408,18 +7472,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 1431,
-     "name": "Patchwork Pants",
-     "quality": "POOR",
+     "id": 15449,
+     "name": "Ghastly Trousers",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 8,
+     "ilvl": 18,
      "modelSlot": 7,
-     "icon": "134591",
-     "display": 8265
+     "icon": "134594",
+     "display": 8956
     },
     {
      "slot": "FEET",
@@ -7438,18 +7502,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 281269,
-     "name": "Mogra's Friendship Bracelet",
+     "id": 15452,
+     "name": "Featherbead Bracers",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 18,
      "modelSlot": 9,
-     "icon": "132603",
-     "display": 2992
+     "icon": "132607",
+     "display": 7812
     },
     {
      "slot": "HANDS",
@@ -7524,11 +7588,27 @@
      "icon": "135139"
     }
    ],
-   "ilvl": 4,
+   "ilvl": 6,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
-   "spec": null,
-   "talents": [],
+   "spec": {
+    "name": "Frost",
+    "trees": "Frost 7"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Frost",
+     "points": {
+      "Frost": 7
+     },
+     "taken": {
+      "135304": 2,
+      "135308": 2,
+      "135309": 3
+     }
+    }
+   ],
    "look": {
     "race": 8,
     "female": true,
