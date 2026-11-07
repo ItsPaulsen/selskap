@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-07T22:17:49.724Z",
- "checkedAt": "2026-11-07T22:17:49.724Z",
+ "updatedAt": "2026-11-07T23:17:52.376Z",
+ "checkedAt": "2026-11-07T23:17:52.376Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -808,6 +808,19 @@
    "rank": 2,
    "gear": [
     {
+     "slot": "NECK",
+     "id": 281265,
+     "name": "Roadwatcher's Confidence",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "icon": "133288"
+    },
+    {
      "slot": "SHOULDER",
      "id": 270023,
      "name": "Tanned Shoulderpads",
@@ -824,18 +837,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 271212,
-     "name": "Bloodied Chestwraps",
+     "id": 270043,
+     "name": "Dreamer's Chestguard",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 22,
+     "ilvl": 32,
      "modelSlot": 5,
-     "icon": "133684",
-     "display": 752387
+     "icon": "132716",
+     "display": 6298
     },
     {
      "slot": "WAIST",
@@ -884,18 +897,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 279875,
-     "name": "Spare Part Bindings",
-     "quality": "UNCOMMON",
+     "id": 6902,
+     "name": "Bands of Serra'kis",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 27,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 14618
+     "icon": "132607",
+     "display": 10949
     },
     {
      "slot": "HANDS",
@@ -914,16 +927,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 279867,
-     "name": "Slain Baron's Signet",
+     "id": 17694,
+     "name": "Band of the Fist",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
-     "icon": "133361"
+     "ilvl": 28,
+     "icon": "133344"
     },
     {
      "slot": "FINGER_2",
@@ -940,34 +953,34 @@
     },
     {
      "slot": "BACK",
-     "id": 14571,
-     "name": "Bristlebark Cape",
-     "quality": "UNCOMMON",
+     "id": 6314,
+     "name": "Wolfmaster Cape",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 21,
+     "ilvl": 27,
      "modelSlot": 16,
-     "icon": "133761",
-     "display": 27673
+     "icon": "133762",
+     "display": 23002
     },
     {
      "slot": "MAIN_HAND",
-     "id": 270018,
-     "name": "Hammerbone",
+     "id": 273841,
+     "name": "Twilight Maul",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 28,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133052",
-     "display": 19545
+     "icon": "133046",
+     "display": 2775
     },
     {
      "slot": "RANGED",
@@ -983,19 +996,19 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 17,
+   "ilvl": 20,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-avatar.jpg",
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 16"
+    "trees": "Feral Combat 17"
    },
    "talents": [
     {
      "active": true,
      "name": "Feral",
      "points": {
-      "Feral Combat": 16
+      "Feral Combat": 17
      },
      "taken": {
       "134399": 5,
@@ -1003,6 +1016,7 @@
       "134404": 2,
       "134405": 1,
       "134407": 2,
+      "134408": 1,
       "134409": 2,
       "134412": 1
      }
@@ -2762,18 +2776,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 22"
+    "trees": "Beast Mastery 23"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 22
+      "Beast Mastery": 23
      },
      "taken": {
       "134422": 5,
       "134425": 2,
+      "134426": 1,
       "134428": 1,
       "134429": 3,
       "134431": 5,
@@ -6318,13 +6333,205 @@
    "classId": 2,
    "raceId": 5,
    "rank": 3,
-   "gear": null,
-   "ilvl": null,
+   "gear": [
+    {
+     "slot": "SHIRT",
+     "id": 6125,
+     "name": "Brawler's Harness",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 4,
+     "icon": "132719",
+     "display": 9182
+    },
+    {
+     "slot": "CHEST",
+     "id": 3273,
+     "name": "Rugged Mail Vest",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 5,
+     "icon": "132624",
+     "display": 2967
+    },
+    {
+     "slot": "WAIST",
+     "id": 3437,
+     "name": "Clasped Belt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 8,
+     "modelSlot": 6,
+     "icon": "132492",
+     "display": 3247
+    },
+    {
+     "slot": "LEGS",
+     "id": 2966,
+     "name": "Warrior's Pants",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 10,
+     "modelSlot": 7,
+     "icon": "134583",
+     "display": 7193
+    },
+    {
+     "slot": "FEET",
+     "id": 281285,
+     "name": "Finscale Soles",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 11,
+     "modelSlot": 8,
+     "icon": "132535",
+     "display": 3334
+    },
+    {
+     "slot": "WRIST",
+     "id": 11849,
+     "name": "Rustmetal Bracers",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 9,
+     "icon": "132606",
+     "display": 6057
+    },
+    {
+     "slot": "HANDS",
+     "id": 6063,
+     "name": "Cold Steel Gauntlets",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 8,
+     "modelSlot": 10,
+     "icon": "132938",
+     "display": 2231
+    },
+    {
+     "slot": "BACK",
+     "id": 3833,
+     "name": "Adept's Cloak",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 8,
+     "modelSlot": 16,
+     "icon": "133763",
+     "display": 23089
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 2493,
+     "name": "Wooden Mallet",
+     "quality": "COMMON",
+     "itemClass": 2,
+     "subclass": "Mace",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 9,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "133053",
+     "display": 22121
+    }
+   ],
+   "ilvl": 3,
    "render": null,
    "avatar": null,
-   "spec": null,
-   "talents": [],
-   "look": null
+   "spec": {
+    "name": "Retribution",
+    "trees": "Retribution 2"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Retribution",
+     "points": {
+      "Retribution": 2
+     },
+     "taken": {
+      "135237": 2
+     }
+    }
+   ],
+   "look": {
+    "race": 5,
+    "female": true,
+    "custom": [
+     [
+      63,
+      986
+     ],
+     [
+      64,
+      1000
+     ],
+     [
+      65,
+      1021
+     ],
+     [
+      66,
+      1033
+     ],
+     [
+      67,
+      1037
+     ],
+     [
+      535,
+      5337
+     ],
+     [
+      559,
+      6275
+     ],
+     [
+      568,
+      6524
+     ],
+     [
+      6347,
+      45122
+     ]
+    ]
+   }
   },
   {
    "id": 3705659,
@@ -7090,19 +7297,32 @@
      "display": 744819
     },
     {
-     "slot": "SHOULDER",
-     "id": 10657,
-     "name": "Talbar Mantle",
+     "slot": "NECK",
+     "id": 281265,
+     "name": "Roadwatcher's Confidence",
      "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "icon": "133288"
+    },
+    {
+     "slot": "SHOULDER",
+     "id": 3748,
+     "name": "Feline Mantle",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 28,
      "modelSlot": 3,
-     "icon": "135040",
-     "display": 19991
+     "icon": "135036",
+     "display": 10169
     },
     {
      "slot": "SHIRT",
@@ -7121,18 +7341,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 5420,
-     "name": "Banshee Armor",
+     "id": 7510,
+     "name": "Lesser Spellfire Robes",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Minor Absorption",
-     "enchantId": 44,
+     "enchant": "Stamina +3",
+     "enchantId": 242,
      "set": null,
-     "ilvl": 14,
-     "modelSlot": 5,
-     "icon": "135011",
-     "display": 7898
+     "ilvl": 20,
+     "modelSlot": 20,
+     "icon": "132659",
+     "display": 15201
     },
     {
      "slot": "WAIST",
@@ -7224,16 +7444,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 279867,
-     "name": "Slain Baron's Signet",
+     "id": 281673,
+     "name": "Loop of Sacrifice",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
-     "icon": "133361"
+     "ilvl": 28,
+     "icon": "133368"
     },
     {
      "slot": "BACK",
@@ -7280,26 +7500,26 @@
      "icon": "135144"
     }
    ],
-   "ilvl": 17,
+   "ilvl": 19,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/149/3802773-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/149/3802773-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 13, Arcane 2"
+    "trees": "Frost 15, Arcane 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 13,
+      "Frost": 15,
       "Arcane": 2
      },
      "taken": {
       "135297": 1,
       "135301": 1,
       "135304": 3,
-      "135307": 1,
+      "135307": 3,
       "135308": 2,
       "135309": 5,
       "135345": 2
@@ -7453,18 +7673,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 15310,
-     "name": "Feral Gloves of Arcane Protection",
+     "id": 270008,
+     "name": "Heat Resistant Mitts",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 20,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 28046
+     "icon": "132949",
+     "display": 14843
     },
     {
      "slot": "FINGER_1",
@@ -7509,9 +7729,9 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 276886,
-     "name": "Chol'aruk's Trophy Sword",
-     "quality": "UNCOMMON",
+     "id": 6504,
+     "name": "Wingblade",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
      "enchant": null,
@@ -7519,8 +7739,8 @@
      "set": null,
      "ilvl": 24,
      "modelSlot": 21,
-     "icon": "135274",
-     "display": 859
+     "icon": "135314",
+     "display": 20116
     },
     {
      "slot": "OFF_HAND",
@@ -7556,19 +7776,20 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 10, Assassination 2"
+    "trees": "Combat 11, Assassination 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 10,
+      "Combat": 11,
       "Assassination": 2
      },
      "taken": {
       "135238": 3,
       "135253": 2,
+      "135265": 1,
       "135267": 2,
       "135268": 3,
       "135271": 2
@@ -8275,18 +8496,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
     "name": "Fury",
-    "trees": "Fury 19"
+    "trees": "Fury 20"
    },
    "talents": [
     {
      "active": true,
      "name": "Fury",
      "points": {
-      "Fury": 19
+      "Fury": 20
      },
      "taken": {
       "135462": 2,
-      "135464": 3,
+      "135464": 4,
       "135468": 5,
       "135470": 5,
       "135484": 3,
@@ -9148,40 +9369,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-06T19:17:58.815Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 17,
-    "ekta-ekta": 17,
-    "er-at": 15,
-    "etirel-eti": 15,
-    "ex-umbris": 22,
-    "fezeles-il": 31,
-    "flexi-jr": 23,
-    "glim-rande": 19,
-    "gul-vik": 8,
-    "henth-eh": 25,
-    "iwearcape-irl": 26,
-    "julegris-purseweaver": 24,
-    "kala-lala": 15,
-    "kjellelvis-purseweaver": 22,
-    "klementin-nen": 24,
-    "lib-nes": 17,
-    "lib-nis": 24,
-    "l%C3%B8nne-sirup": 14,
-    "lucky-doomhowl": 25,
-    "ludine-skaar": 15,
-    "paladin-haugen": 21,
-    "ravi-%C3%A5li": 10,
-    "ru-en": 16,
-    "saez-blink": 19,
-    "shrouded-vanish": 17,
-    "tore-pang": 24,
-    "wayover-time": 17,
-    "went-raw": 16,
-    "wonko-mojo": 15
-   }
-  },
   {
    "at": "2026-11-06T23:11:25.056Z",
    "levels": {
