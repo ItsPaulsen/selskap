@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-07T21:17:45.852Z",
- "checkedAt": "2026-11-07T21:17:45.852Z",
+ "updatedAt": "2026-11-07T22:17:49.724Z",
+ "checkedAt": "2026-11-07T22:17:49.724Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -21,6 +21,21 @@
    "raceId": 6,
    "rank": 2,
    "gear": [
+    {
+     "slot": "HEAD",
+     "id": 279391,
+     "name": "Taurajo Headband",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 1,
+     "icon": "133693",
+     "display": 744819
+    },
     {
      "slot": "SHOULDER",
      "id": 5404,
@@ -155,6 +170,19 @@
      "icon": "133361"
     },
     {
+     "slot": "FINGER_2",
+     "id": 6414,
+     "name": "Seal of Sylvanas",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 29,
+     "icon": "133357"
+    },
+    {
      "slot": "BACK",
      "id": 6449,
      "name": "Glowing Lizardscale Cloak",
@@ -186,18 +214,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 271213,
-     "name": "Mirror of Rath'mael",
+     "id": 6320,
+     "name": "Commander's Crest",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Shield",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 26,
      "modelSlot": 14,
-     "icon": "134948",
-     "display": 741450
+     "icon": "134949",
+     "display": 18700
     },
     {
      "slot": "RANGED",
@@ -226,25 +254,26 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 15,
+   "ilvl": 18,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 13"
+    "trees": "Arms 15"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 13
+      "Arms": 15
      },
      "taken": {
       "135482": 1,
       "135483": 2,
       "135485": 3,
       "135486": 2,
+      "135487": 2,
       "135488": 5
      }
     }
@@ -2304,18 +2333,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 6713,
-     "name": "Ripped Pants",
-     "quality": "COMMON",
+     "id": 3291,
+     "name": "Ancestral Woollies",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 5,
+     "ilvl": 13,
      "modelSlot": 7,
-     "icon": "134587",
-     "display": 10079
+     "icon": "134706",
+     "display": 11008
     },
     {
      "slot": "FEET",
@@ -2334,18 +2363,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 6062,
-     "name": "Heavy Cord Bracers",
-     "quality": "COMMON",
+     "id": 14148,
+     "name": "Crystalline Cuffs",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 18,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 12743
+     "icon": "132612",
+     "display": 11501
     },
     {
      "slot": "HANDS",
@@ -2405,25 +2434,54 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 4925,
-     "name": "Primitive Hand Blade",
-     "quality": "COMMON",
+     "id": 15443,
+     "name": "Kris of Orgrimmar",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 5,
+     "ilvl": 18,
      "modelSlot": 21,
      "icon": "135641",
-     "display": 2699
+     "display": 28199
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 6292,
+     "name": "10 Pound Mud Snapper",
+     "quality": "COMMON",
+     "itemClass": 15,
+     "subclass": "Junk",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 15,
+     "modelSlot": 23,
+     "icon": "133919",
+     "display": 10816
     }
    ],
-   "ilvl": 5,
+   "ilvl": 7,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/244/11111924-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/244/11111924-avatar.jpg",
-   "spec": null,
-   "talents": [],
+   "spec": {
+    "name": "Affliction",
+    "trees": "Affliction 5"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Affliction",
+     "points": {
+      "Affliction": 5
+     },
+     "taken": {
+      "135455": 5
+     }
+    }
+   ],
    "look": {
     "race": 2,
     "female": false,
@@ -6501,21 +6559,6 @@
    "rank": 2,
    "gear": [
     {
-     "slot": "SHIRT",
-     "id": 5107,
-     "name": "Deckhand's Shirt",
-     "quality": "COMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 14,
-     "modelSlot": 4,
-     "icon": "135016",
-     "display": 5345
-    },
-    {
      "slot": "CHEST",
      "id": 7510,
      "name": "Lesser Spellfire Robes",
@@ -6532,18 +6575,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 4684,
-     "name": "Spellbinder Belt",
-     "quality": "COMMON",
+     "id": 6539,
+     "name": "Willow Belt of Spirit",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 16,
      "modelSlot": 6,
-     "icon": "132493",
-     "display": 5867
+     "icon": "132494",
+     "display": 8347
     },
     {
      "slot": "LEGS",
@@ -6606,6 +6649,19 @@
      "display": 11144
     },
     {
+     "slot": "FINGER_1",
+     "id": 279867,
+     "name": "Slain Baron's Signet",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "icon": "133361"
+    },
+    {
      "slot": "BACK",
      "id": 15309,
      "name": "Feral Cloak of the Whale",
@@ -6622,19 +6678,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15444,
-     "name": "Staff of Orgrimmar",
+     "id": 251534,
+     "name": "Gnarled Necromancer's Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135225",
-     "display": 28228
+     "icon": "135153",
+     "display": 741073
     },
     {
      "slot": "RANGED",
@@ -6648,24 +6704,39 @@
      "set": null,
      "ilvl": 23,
      "icon": "135144"
+    },
+    {
+     "slot": "TABARD",
+     "id": 5976,
+     "name": "Guild Tabard",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 19,
+     "icon": "135026",
+     "display": 736793
     }
    ],
-   "ilvl": 7,
+   "ilvl": 10,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 7"
+    "trees": "Frost 8"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 7
+      "Frost": 8
      },
      "taken": {
-      "135308": 2,
+      "135308": 3,
       "135309": 5
      }
     }
