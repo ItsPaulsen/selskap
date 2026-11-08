@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-08T01:18:08.531Z",
- "checkedAt": "2026-11-08T01:18:08.531Z",
+ "updatedAt": "2026-11-08T02:18:08.312Z",
+ "checkedAt": "2026-11-08T02:18:08.312Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -622,18 +622,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 10657,
-     "name": "Talbar Mantle",
+     "id": 17695,
+     "name": "Chestnut Mantle",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 28,
      "modelSlot": 3,
      "icon": "135040",
-     "display": 19991
+     "display": 12713
     },
     {
      "slot": "SHIRT",
@@ -682,18 +682,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 270011,
-     "name": "Embroidered Leggings",
-     "quality": "UNCOMMON",
+     "id": 270031,
+     "name": "Dark Ritual Leggings",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 21,
+     "ilvl": 29,
      "modelSlot": 7,
-     "icon": "134586",
-     "display": 4310
+     "icon": "134582",
+     "display": 691
     },
     {
      "slot": "FEET",
@@ -816,7 +816,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/35/3700003-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 11, Elemental Combat 5"
+    "trees": "Restoration 11, Elemental Combat 6"
    },
    "talents": [
     {
@@ -824,13 +824,14 @@
      "name": "Restoration",
      "points": {
       "Restoration": 11,
-      "Elemental Combat": 5
+      "Elemental Combat": 6
      },
      "taken": {
       "134190": 5,
       "134193": 1,
       "134195": 3,
       "134196": 2,
+      "134231": 1,
       "134234": 5
      }
     }
@@ -8329,8 +8330,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +2",
+     "enchantId": 41,
      "set": null,
      "ilvl": 18,
      "modelSlot": 9,
@@ -8339,18 +8340,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 1498,
-     "name": "Calico Gloves",
-     "quality": "POOR",
+     "id": 5337,
+     "name": "Wayfaring Gloves",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 16,
      "modelSlot": 10,
-     "icon": "132952",
-     "display": 2193
+     "icon": "132940",
+     "display": 11119
     },
     {
      "slot": "FINGER_1",
@@ -8382,19 +8383,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 281274,
-     "name": "Makeshift Stormcaller",
+     "id": 276888,
+     "name": "Quilboar Toothpick",
      "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Staff",
+     "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 11,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "135151",
-     "display": 20389
+     "ilvl": 24,
+     "modelSlot": 21,
+     "icon": "135637",
+     "display": 28568
     },
     {
      "slot": "RANGED",
@@ -8410,7 +8410,7 @@
      "icon": "135139"
     }
    ],
-   "ilvl": 6,
+   "ilvl": 7,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
@@ -8492,18 +8492,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 4237,
-     "name": "Handstitched Leather Belt",
-     "quality": "UNCOMMON",
+     "id": 286980,
+     "name": "Rotmender's Sash",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 10,
+     "set": "Rotmender's Raiment (2/5)",
+     "ilvl": 22,
      "modelSlot": 6,
-     "icon": "132493",
-     "display": 3253
+     "icon": "132500",
+     "display": 10083
     },
     {
      "slot": "LEGS",
@@ -8537,33 +8537,46 @@
     },
     {
      "slot": "WRIST",
-     "id": 15453,
-     "name": "Savannah Bracers",
-     "quality": "UNCOMMON",
+     "id": 271202,
+     "name": "Witherbite Bracers",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 20,
      "modelSlot": 9,
      "icon": "132606",
-     "display": 10090
+     "display": 734653
     },
     {
      "slot": "HANDS",
-     "id": 4239,
-     "name": "Embossed Leather Gloves",
-     "quality": "UNCOMMON",
+     "id": 286979,
+     "name": "Rotmender's Gloves",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": "Stamina +1 and Armor +8",
      "enchantId": 15,
-     "set": null,
-     "ilvl": 13,
+     "set": "Rotmender's Raiment (2/5)",
+     "ilvl": 22,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 9503
+     "icon": "132956",
+     "display": 12615
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 279867,
+     "name": "Slain Baron's Signet",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "icon": "133361"
     },
     {
      "slot": "BACK",
@@ -8582,38 +8595,39 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15444,
-     "name": "Staff of Orgrimmar",
+     "id": 251534,
+     "name": "Gnarled Necromancer's Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135225",
-     "display": 28228
+     "icon": "135153",
+     "display": 741073
     }
    ],
-   "ilvl": 8,
+   "ilvl": 12,
    "render": null,
    "avatar": null,
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 7"
+    "trees": "Feral Combat 9"
    },
    "talents": [
     {
      "active": true,
      "name": "Feral",
      "points": {
-      "Feral Combat": 7
+      "Feral Combat": 9
      },
      "taken": {
       "134399": 5,
-      "134400": 2
+      "134400": 3,
+      "134404": 1
      }
     }
    ],
@@ -9007,33 +9021,33 @@
     },
     {
      "slot": "CHEST",
-     "id": 14150,
-     "name": "Robe of Evocation",
+     "id": 286978,
+     "name": "Rotmender's Garb",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": "Intellect +2",
      "enchantId": 24,
-     "set": null,
-     "ilvl": 18,
-     "modelSlot": 20,
-     "icon": "132665",
-     "display": 15201
+     "set": "Rotmender's Raiment (4/5)",
+     "ilvl": 23,
+     "modelSlot": 5,
+     "icon": "135008",
+     "display": 10094
     },
     {
      "slot": "WAIST",
-     "id": 271210,
-     "name": "Tuskwrap Belt",
+     "id": 286980,
+     "name": "Rotmender's Sash",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 21,
+     "set": "Rotmender's Raiment (4/5)",
+     "ilvl": 22,
      "modelSlot": 6,
-     "icon": "132515",
-     "display": 734650
+     "icon": "132500",
+     "display": 10083
     },
     {
      "slot": "LEGS",
@@ -9052,18 +9066,18 @@
     },
     {
      "slot": "FEET",
-     "id": 2583,
-     "name": "Woolen Boots",
-     "quality": "UNCOMMON",
+     "id": 271214,
+     "name": "Rotmender's Treads",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 19,
+     "set": "Rotmender's Raiment (4/5)",
+     "ilvl": 24,
      "modelSlot": 8,
-     "icon": "132543",
-     "display": 5380
+     "icon": "132539",
+     "display": 734651
     },
     {
      "slot": "WRIST",
@@ -9089,7 +9103,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Rotmender's Raiment (1/5)",
+     "set": "Rotmender's Raiment (4/5)",
      "ilvl": 22,
      "modelSlot": 10,
      "icon": "132956",
@@ -9115,8 +9129,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Armor +10",
+     "enchantId": 783,
      "set": null,
      "ilvl": 17,
      "modelSlot": 16,
@@ -9125,19 +9139,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 251534,
-     "name": "Gnarled Necromancer's Staff",
+     "id": 6631,
+     "name": "Living Root",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Beastslaying +2",
+     "enchantId": 249,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 23,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135153",
-     "display": 741073
+     "icon": "135162",
+     "display": 20336
     },
     {
      "slot": "RANGED",
@@ -9153,19 +9167,19 @@
      "icon": "135473"
     }
    ],
-   "ilvl": 15,
+   "ilvl": 16,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-avatar.jpg",
    "spec": {
     "name": "Holy",
-    "trees": "Holy 7, Discipline 2, Shadow Magic 2"
+    "trees": "Holy 9, Discipline 2, Shadow Magic 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Holy",
      "points": {
-      "Holy": 7,
+      "Holy": 9,
       "Discipline": 2,
       "Shadow Magic": 2
      },
@@ -9174,7 +9188,7 @@
       "135380": 2,
       "135393": 2,
       "135397": 2,
-      "142601": 3
+      "142601": 5
      }
     }
    ],
