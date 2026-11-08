@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-08T22:18:07.350Z",
- "checkedAt": "2026-11-08T22:18:07.350Z",
+ "updatedAt": "2026-11-08T23:18:09.436Z",
+ "checkedAt": "2026-11-08T23:18:09.436Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3125,18 +3125,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 27"
+    "trees": "Beast Mastery 28"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 27
+      "Beast Mastery": 28
      },
      "taken": {
       "134422": 5,
-      "134424": 2,
+      "134424": 3,
       "134425": 2,
       "134426": 1,
       "134428": 1,
@@ -4772,18 +4772,18 @@
     },
     {
      "slot": "FEET",
-     "id": 273024,
-     "name": "Glinteye Slippers",
+     "id": 279843,
+     "name": "Enchanted Sandals",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 31,
+     "ilvl": 36,
      "modelSlot": 8,
      "icon": "132539",
-     "display": 734651
+     "display": 3755
     },
     {
      "slot": "WRIST",
@@ -4817,16 +4817,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 6414,
-     "name": "Seal of Sylvanas",
-     "quality": "RARE",
+     "id": 279845,
+     "name": "Solid Gold Band",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "icon": "133357"
+     "ilvl": 36,
+     "icon": "133345"
     },
     {
      "slot": "FINGER_2",
@@ -4913,23 +4913,25 @@
      "icon": "135139"
     }
    ],
-   "ilvl": 28,
+   "ilvl": 29,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/94/6720862-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/94/6720862-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 21, Demonology 2"
+    "trees": "Affliction 23, Demonology 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 21,
+      "Affliction": 23,
       "Demonology": 2
      },
      "taken": {
       "135437": 2,
+      "135442": 1,
+      "135443": 1,
       "135445": 1,
       "135449": 3,
       "135450": 2,
@@ -7857,18 +7859,18 @@
     },
     {
      "slot": "BACK",
-     "id": 14161,
-     "name": "Pagan Cape of Frozen Wrath",
+     "id": 6667,
+     "name": "Engineer's Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 27,
      "modelSlot": 16,
-     "icon": "133762",
-     "display": 23101
+     "icon": "133765",
+     "display": 23110
     },
     {
      "slot": "MAIN_HAND",
@@ -7975,6 +7977,21 @@
    "raceId": 5,
    "rank": 3,
    "gear": [
+    {
+     "slot": "HEAD",
+     "id": 3732,
+     "name": "Hooded Cowl",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "modelSlot": 1,
+     "icon": "133136",
+     "display": 15339
+    },
     {
      "slot": "SHOULDER",
      "id": 4251,
@@ -8180,23 +8197,24 @@
      "icon": "135641"
     }
    ],
-   "ilvl": 18,
+   "ilvl": 20,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/211/7332819-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/211/7332819-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 18"
+    "trees": "Combat 20"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 18
+      "Combat": 20
      },
      "taken": {
       "135238": 3,
       "135256": 2,
+      "135260": 2,
       "135262": 2,
       "135265": 1,
       "135266": 2,
@@ -8318,18 +8336,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 7510,
-     "name": "Lesser Spellfire Robes",
-     "quality": "UNCOMMON",
+     "id": 1486,
+     "name": "Tree Bark Jacket",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +3",
-     "enchantId": 242,
+     "enchant": "Intellect +2",
+     "enchantId": 24,
      "set": null,
-     "ilvl": 20,
-     "modelSlot": 20,
-     "icon": "132659",
-     "display": 15201
+     "ilvl": 26,
+     "modelSlot": 5,
+     "icon": "135006",
+     "display": 8267
     },
     {
      "slot": "WAIST",
@@ -8465,16 +8483,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 11288,
-     "name": "Greater Magic Wand",
-     "quality": "UNCOMMON",
+     "id": 7001,
+     "name": "Gravestone Scepter",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
-     "icon": "135144"
+     "ilvl": 29,
+     "icon": "135466"
     }
    ],
    "ilvl": 19,
@@ -8482,18 +8500,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/149/3802773-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 16, Frost 1"
+    "trees": "Arcane 17, Frost 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Arcane",
      "points": {
-      "Arcane": 16,
+      "Arcane": 17,
       "Frost": 1
      },
      "taken": {
       "135308": 1,
+      "135333": 1,
       "135336": 1,
       "135339": 2,
       "135340": 5,
@@ -9521,14 +9540,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-avatar.jpg",
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 14"
+    "trees": "Feral Combat 15"
    },
    "talents": [
     {
      "active": true,
      "name": "Feral",
      "points": {
-      "Feral Combat": 14
+      "Feral Combat": 15
      },
      "taken": {
       "134399": 5,
@@ -9536,7 +9555,7 @@
       "134404": 2,
       "134405": 1,
       "134406": 2,
-      "134409": 1
+      "134409": 2
      }
     }
    ],
@@ -10217,18 +10236,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 271210,
-     "name": "Tuskwrap Belt",
+     "id": 6908,
+     "name": "Ghamoo-ra's Bind",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 21,
+     "ilvl": 27,
      "modelSlot": 6,
-     "icon": "132515",
-     "display": 734650
+     "icon": "132513",
+     "display": 9401
     },
     {
      "slot": "LEGS",
@@ -10333,19 +10352,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 251534,
-     "name": "Gnarled Necromancer's Staff",
+     "id": 1155,
+     "name": "Rod of the Sleepwalker",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 29,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135153",
-     "display": 741073
+     "icon": "135143",
+     "display": 20327
     },
     {
      "slot": "RANGED",
@@ -10361,21 +10380,22 @@
      "icon": "135139"
     }
    ],
-   "ilvl": 20,
+   "ilvl": 21,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/187/10922171-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/187/10922171-avatar.jpg",
    "spec": {
     "name": "Demonology",
-    "trees": "Demonology 15"
+    "trees": "Demonology 16"
    },
    "talents": [
     {
      "active": true,
      "name": "Demonology",
      "points": {
-      "Demonology": 15
+      "Demonology": 16
      },
      "taken": {
+      "135426": 1,
       "135429": 2,
       "135430": 2,
       "135432": 3,
