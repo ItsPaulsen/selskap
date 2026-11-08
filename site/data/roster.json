@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-08T11:18:02.281Z",
- "checkedAt": "2026-11-08T11:18:02.281Z",
+ "updatedAt": "2026-11-08T12:18:06.241Z",
+ "checkedAt": "2026-11-08T12:18:06.241Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -530,18 +530,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/219/7079387-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 12, Marksmanship 2"
+    "trees": "Beast Mastery 13, Marksmanship 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 12,
+      "Beast Mastery": 13,
       "Marksmanship": 2
      },
      "taken": {
       "134422": 5,
+      "134432": 1,
       "134434": 2,
       "134435": 2,
       "134437": 2,
@@ -6049,6 +6050,21 @@
    "rank": 2,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 279391,
+     "name": "Taurajo Headband",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 1,
+     "icon": "133693",
+     "display": 744819
+    },
+    {
      "slot": "NECK",
      "id": 273088,
      "name": "Snake Eye Kaleidoscope",
@@ -6224,19 +6240,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6318,
-     "name": "Odo's Ley Staff",
+     "id": 6505,
+     "name": "Crescent Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": "Intellect +5",
      "enchantId": 723,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135164",
-     "display": 20335
+     "icon": "135141",
+     "display": 12286
     },
     {
      "slot": "RANGED",
@@ -6252,7 +6268,7 @@
      "icon": "135466"
     }
    ],
-   "ilvl": 18,
+   "ilvl": 19,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-avatar.jpg",
    "spec": {
@@ -9022,18 +9038,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 3732,
-     "name": "Hooded Cowl",
-     "quality": "COMMON",
+     "id": 250528,
+     "name": "Veteran's Silvered Chain Helm",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
+     "ilvl": 25,
      "modelSlot": 1,
-     "icon": "133136",
-     "display": 15339
+     "icon": "133141",
+     "display": 712829
     },
     {
      "slot": "SHOULDER",
@@ -9067,18 +9083,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 3733,
-     "name": "Orcish War Chain",
-     "quality": "UNCOMMON",
+     "id": 273035,
+     "name": "Mana-Warped Chain Shirt",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Attack Power +4 and Armor +16",
+     "enchantId": 8483,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 32,
      "modelSlot": 5,
-     "icon": "132624",
-     "display": 4085
+     "icon": "132626",
+     "display": 737489
     },
     {
      "slot": "WAIST",
@@ -9097,18 +9113,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 273647,
-     "name": "Worgpelt Leggings",
+     "id": 273048,
+     "name": "Refractory Scaleguards",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": "Attack Power +4 and Armor +16",
      "enchantId": 8483,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 33,
      "modelSlot": 7,
-     "icon": "134592",
-     "display": 5441
+     "icon": "134664",
+     "display": 737538
     },
     {
      "slot": "FEET",
@@ -9127,18 +9143,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 2868,
-     "name": "Patterned Bronze Bracers",
+     "id": 15459,
+     "name": "Grimtoll Wristguards",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Strength +3",
-     "enchantId": 248,
+     "enchant": "Strength +4",
+     "enchantId": 823,
      "set": null,
-     "ilvl": 25,
+     "ilvl": 28,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 19677
+     "icon": "132601",
+     "display": 23366
     },
     {
      "slot": "HANDS",
@@ -9170,16 +9186,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 12054,
-     "name": "Demon Band",
+     "id": 6749,
+     "name": "Tiger Band",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
-     "icon": "133346"
+     "ilvl": 32,
+     "icon": "133355"
     },
     {
      "slot": "TRINKET_1",
@@ -9196,84 +9212,74 @@
     },
     {
      "slot": "BACK",
-     "id": 2316,
-     "name": "Dark Leather Cloak",
+     "id": 9847,
+     "name": "Conjurer's Cloak of Power",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 22,
+     "ilvl": 33,
      "modelSlot": 16,
-     "icon": "133762",
-     "display": 23021
+     "icon": "133769",
+     "display": 15218
     },
     {
      "slot": "MAIN_HAND",
-     "id": 16886,
-     "name": "Outlaw Sabre",
+     "id": 6687,
+     "name": "Corpsemaker",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Axe",
+     "enchant": "Weapon Damage +5",
+     "enchantId": 1897,
      "set": null,
-     "ilvl": 32,
-     "modelSlot": 21,
-     "icon": "135343",
-     "display": 28586
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 6472,
-     "name": "Stinging Viper",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Mace",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 24,
-     "modelSlot": 22,
-     "icon": "135472",
-     "display": 737005
+     "ilvl": 34,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135562",
+     "display": 22217
     },
     {
      "slot": "RANGED",
-     "id": 3036,
-     "name": "Heavy Shortbow",
-     "quality": "UNCOMMON",
+     "id": 274084,
+     "name": "Quilboar Blaster",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Bow",
+     "subclass": "Gun",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
-     "icon": "135500"
+     "ilvl": 36,
+     "icon": "135614"
     }
    ],
-   "ilvl": 22,
+   "ilvl": 25,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
-    "name": "Fury",
-    "trees": "Fury 20"
+    "name": "Arms",
+    "trees": "Arms 21"
    },
    "talents": [
     {
      "active": true,
-     "name": "Fury",
+     "name": "Arms",
      "points": {
-      "Fury": 20
+      "Arms": 21
      },
      "taken": {
-      "135462": 2,
-      "135464": 4,
-      "135468": 5,
-      "135470": 5,
-      "135484": 3,
-      "145966": 1
+      "135476": 1,
+      "135478": 2,
+      "135479": 2,
+      "135480": 1,
+      "135481": 3,
+      "135482": 1,
+      "135483": 2,
+      "135485": 3,
+      "135487": 3,
+      "135489": 3
      }
     }
    ],
