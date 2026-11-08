@@ -94,7 +94,7 @@ function filtered() {
   let list = data.members.filter((m) => matches(m) && (!state.classId || String(m.classId) === state.classId));
 
   const s = (m) => m._stats || { missing: 0 };
-  // At max level, who got there first (the race, see racePlaces), so first place is on top;
+  // At max level, who got there first (the race, see raceOrder), so first place is on top;
   // those without a time (already there when the site first saw them) after
   const reached = new Map(newsEvents().filter((e) => e.type === 'max').map((e) => [e.slug, e.ms]));
   const reachedAt = (m) => reached.get(m.slug) ?? Number.MAX_SAFE_INTEGER;
@@ -313,7 +313,6 @@ function raceOrder(until = Infinity) {
   const times = reached.map((e) => e.ms).sort((a, b) => a - b);
   return new Map(reached.map((e) => [e.slug, times.indexOf(e.ms) + 1]));
 }
-const racePlaces = () => new Map([...raceOrder()].filter(([, place]) => place <= 3));
 
 // Everyone's place by level, on the whole raid team (a search or class filter doesn't change
 // it), as the level sort has them: higher level ahead; at max level, the race's order, those
@@ -355,11 +354,17 @@ function placeMove(m) {
 }
 const RACE_WORDS = { 1: 'først', 2: 'nummer to', 3: 'nummer tre' };
 
-// Who has the gold, silver and bronze lights, and what a screen reader says about it
+// Who has the gold, silver and bronze lights, and what a screen reader says about it. By
+// parse once parses rank the team; before that (levelling, then the first raids) the level
+// sort's top three, with those first to max level ahead of everyone (levelStandings), so
+// it's the race while it runs and its winners once it's done. Ties share a place, as there
 function podium() {
-  return parsesReady()
-    ? { places: parsePlaces(), words: (place) => `${PLACE_WORDS[place]} på parse i raidteamet` }
-    : { places: racePlaces(), words: (place) => `${RACE_WORDS[place]} til level ${maxLevel()} i raidteamet` };
+  if (parsesReady()) return { places: parsePlaces(), words: (place) => `${PLACE_WORDS[place]} på parse i raidteamet` };
+  const max = maxLevel();
+  return {
+    places: new Map([...levelStandings()].filter(([, place]) => place <= 3)),
+    words: (place, m) => (m.level >= max ? `${RACE_WORDS[place]} til level ${max} i raidteamet` : `${PLACE_WORDS[place]} på level i raidteamet`),
+  };
 }
 
 // The top three's light (.podium__ring in styles.css) runs round the character's edge: a
@@ -485,7 +490,7 @@ function renderRow(m, { places, words }) {
   return `<li${place ? ` class="podium podium--${place}"` : ''}>
     ${place ? PODIUM_RING : ''}
     <div class="row" data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}">
-      <span class="who"><span class="name" title="${esc(specTitle)}" style="color:${cls.color}">${levelPart(m)}${esc(m.name)}</span>${place ? `<span class="sr-only">, ${words(place)}</span>` : ''}${sub}</span>
+      <span class="who"><span class="name" title="${esc(specTitle)}" style="color:${cls.color}">${levelPart(m)}${esc(m.name)}</span>${place ? `<span class="sr-only">, ${words(place, m)}</span>` : ''}${sub}</span>
       <div class="strip-wrap" aria-hidden="true"><div class="strip${hits ? ' is-searching' : ''}">${renderStrip(st, hits)}</div></div>
       ${tabler('chevron', 'row__chevron')}
     </div>
