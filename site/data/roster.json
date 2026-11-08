@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-08T09:17:59.630Z",
- "checkedAt": "2026-11-08T09:17:59.630Z",
+ "updatedAt": "2026-11-08T09:28:26.854Z",
+ "checkedAt": "2026-11-08T09:28:26.854Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2889,9 +2889,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 25,
-     "modelSlot": 1,
-     "icon": "133133",
-     "display": 714381
+     "icon": "133133"
     },
     {
      "slot": "SHOULDER",
@@ -2904,9 +2902,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 35,
-     "modelSlot": 3,
-     "icon": "135039",
-     "display": 9544
+     "icon": "135039"
     },
     {
      "slot": "CHEST",
@@ -2919,9 +2915,7 @@
      "enchantId": 8483,
      "set": null,
      "ilvl": 31,
-     "modelSlot": 5,
-     "icon": "133684",
-     "display": 10018
+     "icon": "133684"
     },
     {
      "slot": "WAIST",
@@ -2934,9 +2928,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 35,
-     "modelSlot": 6,
-     "icon": "236918",
-     "display": 714466
+     "icon": "236918"
     },
     {
      "slot": "LEGS",
@@ -2950,6 +2942,7 @@
      "set": null,
      "ilvl": 23,
      "modelSlot": 7,
+     "modelItem": 5961,
      "icon": "134589",
      "display": 9018
     },
@@ -2965,8 +2958,9 @@
      "set": null,
      "ilvl": 24,
      "modelSlot": 8,
+     "modelItem": 252425,
      "icon": "132542",
-     "display": 17164
+     "display": 714395
     },
     {
      "slot": "WRIST",
@@ -2980,8 +2974,9 @@
      "set": null,
      "ilvl": 29,
      "modelSlot": 9,
+     "modelItem": 279177,
      "icon": "132611",
-     "display": 11343
+     "display": 744641
     },
     {
      "slot": "HANDS",
@@ -2994,9 +2989,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 30,
-     "modelSlot": 10,
-     "icon": "132939",
-     "display": 9543
+     "icon": "132939"
     },
     {
      "slot": "FINGER_1",
@@ -3048,9 +3041,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 23,
-     "modelSlot": 16,
-     "icon": "132656",
-     "display": 23001
+     "icon": "132656"
     },
     {
      "slot": "MAIN_HAND",
@@ -3064,8 +3055,9 @@
      "set": null,
      "ilvl": 32,
      "modelSlot": 21,
+     "modelItem": 1829,
      "icon": "135343",
-     "display": 28586
+     "display": 15591
     },
     {
      "slot": "OFF_HAND",
@@ -3079,8 +3071,9 @@
      "set": null,
      "ilvl": 33,
      "modelSlot": 22,
+     "modelItem": 1829,
      "icon": "135652",
-     "display": 741037
+     "display": 15591
     },
     {
      "slot": "RANGED",
@@ -7133,18 +7126,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 11849,
-     "name": "Rustmetal Bracers",
-     "quality": "COMMON",
+     "id": 2854,
+     "name": "Runed Copper Bracers",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 5,
+     "ilvl": 19,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 6057
+     "icon": "132602",
+     "display": 17518
     },
     {
      "slot": "HANDS",
@@ -7193,22 +7186,22 @@
      "display": 8298
     }
    ],
-   "ilvl": 6,
+   "ilvl": 7,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 4"
+    "trees": "Retribution 5"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 4
+      "Retribution": 5
      },
      "taken": {
-      "135237": 4
+      "135237": 5
      }
     }
    ],
