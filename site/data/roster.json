@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-08T14:18:15.240Z",
- "checkedAt": "2026-11-08T14:18:15.240Z",
+ "updatedAt": "2026-11-08T15:14:26.427Z",
+ "checkedAt": "2026-11-08T15:14:26.427Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -898,19 +898,34 @@
      "display": 744819
     },
     {
-     "slot": "CHEST",
-     "id": 2300,
-     "name": "Embossed Leather Vest",
+     "slot": "SHOULDER",
+     "id": 4251,
+     "name": "Hillman's Shoulders",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 12,
-     "modelSlot": 5,
-     "icon": "132724",
-     "display": 9502
+     "ilvl": 26,
+     "modelSlot": 3,
+     "icon": "135039",
+     "display": 11274
+    },
+    {
+     "slot": "CHEST",
+     "id": 6503,
+     "name": "Harlequin Robes",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 22,
+     "modelSlot": 20,
+     "icon": "132642",
+     "display": 12283
     },
     {
      "slot": "WAIST",
@@ -944,18 +959,18 @@
     },
     {
      "slot": "FEET",
-     "id": 11853,
-     "name": "Rambling Boots",
+     "id": 9767,
+     "name": "Greenweave Sandals of the Sorcerer",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 23,
      "modelSlot": 8,
      "icon": "132537",
-     "display": 10115
+     "display": 10111
     },
     {
      "slot": "WRIST",
@@ -989,18 +1004,18 @@
     },
     {
      "slot": "BACK",
-     "id": 5343,
-     "name": "Barkeeper's Cloak",
+     "id": 277289,
+     "name": "Traveler's Shawl",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 23,
      "modelSlot": 16,
-     "icon": "133755",
-     "display": 23088
+     "icon": "133767",
+     "display": 15061
     },
     {
      "slot": "MAIN_HAND",
@@ -1019,21 +1034,22 @@
      "display": 2840
     }
    ],
-   "ilvl": 11,
+   "ilvl": 14,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 11"
+    "trees": "Restoration 12"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 11
+      "Restoration": 12
      },
      "taken": {
+      "134377": 1,
       "134379": 1,
       "134381": 3,
       "134383": 2,
@@ -4660,18 +4676,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 17695,
-     "name": "Chestnut Mantle",
-     "quality": "UNCOMMON",
+     "id": 4197,
+     "name": "Berylline Pads",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
+     "ilvl": 36,
      "modelSlot": 3,
-     "icon": "135040",
-     "display": 12713
+     "icon": "135036",
+     "display": 12980
     },
     {
      "slot": "CHEST",
@@ -4778,16 +4794,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 11994,
-     "name": "Coral Band of Concentration",
+     "id": 6750,
+     "name": "Snake Hoop",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 25,
-     "icon": "133352"
+     "ilvl": 32,
+     "icon": "133348"
     },
     {
      "slot": "TRINKET_1",
@@ -4819,19 +4835,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15109,
-     "name": "Staff of Soran'ruk",
+     "id": 6691,
+     "name": "Swinetusk Shank",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Staff",
+     "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 25,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "135146",
-     "display": 28225
+     "ilvl": 35,
+     "modelSlot": 21,
+     "icon": "133723",
+     "display": 12880
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 16887,
+     "name": "Witch's Finger",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 32,
+     "modelSlot": 23,
+     "icon": "135474",
+     "display": 28588
     },
     {
      "slot": "RANGED",
@@ -4847,25 +4877,25 @@
      "icon": "135139"
     }
    ],
-   "ilvl": 26,
+   "ilvl": 28,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/94/6720862-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/94/6720862-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 20, Demonology 2"
+    "trees": "Affliction 21, Demonology 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 20,
+      "Affliction": 21,
       "Demonology": 2
      },
      "taken": {
       "135437": 2,
       "135445": 1,
-      "135449": 2,
+      "135449": 3,
       "135450": 2,
       "135451": 3,
       "135454": 2,
@@ -6336,19 +6366,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6505,
-     "name": "Crescent Staff",
+     "id": 6318,
+     "name": "Odo's Ley Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": "Intellect +5",
      "enchantId": 723,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 26,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135141",
-     "display": 12286
+     "icon": "135164",
+     "display": 20335
     },
     {
      "slot": "RANGED",
@@ -6364,7 +6394,7 @@
      "icon": "135466"
     }
    ],
-   "ilvl": 19,
+   "ilvl": 20,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-avatar.jpg",
    "spec": {
@@ -6592,19 +6622,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 251534,
-     "name": "Gnarled Necromancer's Staff",
-     "quality": "RARE",
+     "id": 6365,
+     "name": "Strong Fishing Pole",
+     "quality": "COMMON",
      "itemClass": 2,
-     "subclass": "Staff",
+     "subclass": "Fishing Pole",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 10,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135153",
-     "display": 741073
+     "icon": "132932",
+     "display": 7453
     },
     {
      "slot": "RANGED",
@@ -6620,7 +6650,7 @@
      "icon": "135144"
     }
    ],
-   "ilvl": 15,
+   "ilvl": 13,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/17/17495825-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/17/17495825-avatar.jpg",
    "spec": {
@@ -7373,6 +7403,21 @@
      "icon": "133288"
     },
     {
+     "slot": "SHOULDER",
+     "id": 6461,
+     "name": "Slime-encrusted Pads",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 25,
+     "modelSlot": 3,
+     "icon": "135036",
+     "display": 11946
+    },
+    {
      "slot": "SHIRT",
      "id": 6125,
      "name": "Brawler's Harness",
@@ -7389,33 +7434,33 @@
     },
     {
      "slot": "CHEST",
-     "id": 3283,
-     "name": "Battle Chain Tunic",
+     "id": 3306,
+     "name": "Brackwater Vest",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 18,
      "modelSlot": 5,
-     "icon": "132719",
-     "display": 25272
+     "icon": "132647",
+     "display": 25238
     },
     {
      "slot": "WAIST",
-     "id": 3437,
-     "name": "Clasped Belt",
-     "quality": "COMMON",
+     "id": 6548,
+     "name": "Soldier's Girdle of the Wolf",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 8,
+     "ilvl": 16,
      "modelSlot": 6,
-     "icon": "132492",
-     "display": 3247
+     "icon": "132514",
+     "display": 12053
     },
     {
      "slot": "LEGS",
@@ -7434,18 +7479,18 @@
     },
     {
      "slot": "FEET",
-     "id": 5320,
-     "name": "Padded Lamellar Boots",
+     "id": 270009,
+     "name": "Safety Boots",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 16,
+     "ilvl": 20,
      "modelSlot": 8,
      "icon": "132535",
-     "display": 4336
+     "display": 2928
     },
     {
      "slot": "WRIST",
@@ -7464,18 +7509,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 15491,
-     "name": "Bloodspattered Gloves of Stamina",
+     "id": 6481,
+     "name": "Dagmire Gauntlets",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 23,
      "modelSlot": 10,
-     "icon": "132949",
-     "display": 27000
+     "icon": "132939",
+     "display": 12068
     },
     {
      "slot": "FINGER_1",
@@ -7535,24 +7580,25 @@
      "display": 741014
     }
    ],
-   "ilvl": 13,
+   "ilvl": 16,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 13"
+    "trees": "Retribution 14"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 13
+      "Retribution": 14
      },
      "taken": {
       "135226": 1,
       "135229": 2,
       "135231": 3,
+      "135233": 1,
       "135235": 2,
       "135236": 5
      }
