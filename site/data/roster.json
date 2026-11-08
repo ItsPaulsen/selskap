@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-08T05:18:05.949Z",
- "checkedAt": "2026-11-08T05:18:05.949Z",
+ "updatedAt": "2026-11-08T06:18:01.736Z",
+ "checkedAt": "2026-11-08T06:18:01.736Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -23,18 +23,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 279391,
-     "name": "Taurajo Headband",
-     "quality": "COMMON",
+     "id": 250528,
+     "name": "Veteran's Silvered Chain Helm",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 25,
      "modelSlot": 1,
-     "icon": "133693",
-     "display": 744819
+     "icon": "133141",
+     "display": 712829
     },
     {
      "slot": "SHOULDER",
@@ -68,18 +68,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 2977,
-     "name": "Veteran Armor",
+     "id": 9818,
+     "name": "Fortified Chain of the Tiger",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +3",
-     "enchantId": 242,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
-     "ilvl": 16,
+     "ilvl": 25,
      "modelSlot": 5,
-     "icon": "132631",
-     "display": 1727
+     "icon": "132624",
+     "display": 1019
     },
     {
      "slot": "WAIST",
@@ -103,8 +103,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": "Embrace of the Viper (1/5)",
      "ilvl": 22,
      "modelSlot": 7,
@@ -118,8 +118,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 20,
      "modelSlot": 8,
@@ -240,21 +240,22 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 18,
+   "ilvl": 19,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 15"
+    "trees": "Arms 16"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 15
+      "Arms": 16
      },
      "taken": {
+      "135479": 1,
       "135482": 1,
       "135483": 2,
       "135485": 3,
@@ -7147,8 +7148,8 @@
     }
    ],
    "ilvl": 6,
-   "render": null,
-   "avatar": null,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
     "trees": "Retribution 4"
@@ -8348,18 +8349,18 @@
     },
     {
      "slot": "FEET",
-     "id": 11853,
-     "name": "Rambling Boots",
-     "quality": "UNCOMMON",
+     "id": 16977,
+     "name": "Warsong Boots",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 27,
      "modelSlot": 8,
-     "icon": "132537",
-     "display": 10115
+     "icon": "132539",
+     "display": 12541
     },
     {
      "slot": "WRIST",
@@ -8476,7 +8477,7 @@
      "icon": "135646"
     }
    ],
-   "ilvl": 16,
+   "ilvl": 17,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-avatar.jpg",
    "spec": {
