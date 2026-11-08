@@ -105,6 +105,15 @@ export async function showModel(el, slug, model) {
   });
   // The wheel scrolls the page; the viewer would zoom on it
   el.addEventListener('wheel', (e) => e.stopPropagation(), { capture: true });
+  // Turning the character with a drag: until the button's let go, the page marks it
+  // (is-turning-model), so the gear names it passes over aren't selected or hovered
+  el.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    document.documentElement.classList.add('is-turning-model');
+    const end = () => document.documentElement.classList.remove('is-turning-model');
+    addEventListener('pointerup', end, { once: true });
+    addEventListener('pointercancel', end, { once: true });
+  });
   await whenDrawn(current.viewer);
 }
 

@@ -861,6 +861,10 @@ button { -webkit-user-select: none; user-select: none; }
 /* The viewer's own loading bar: the dots say it instead */
 .model3d canvas ~ div { visibility: hidden; }
 .model3d:active { cursor: grabbing; }
+/* While turning it (model3d.mjs): no text selected and no gear hovered or opened on the way,
+   and the grabbing hand wherever the pointer goes */
+.is-turning-model { user-select: none; cursor: grabbing; }
+.is-turning-model .doll-col { pointer-events: none; }
 .model3d canvas { display: block; width: 100%; height: 100%; }
 /* Picture still loading: hopping dots in its place, crossfading with the picture once it's
    there. Over a 3D character they sit in the middle of where it stands (above the pill) */
