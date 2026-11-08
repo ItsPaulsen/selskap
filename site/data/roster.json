@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-08T06:18:01.736Z",
- "checkedAt": "2026-11-08T06:18:01.736Z",
+ "updatedAt": "2026-11-08T08:18:05.163Z",
+ "checkedAt": "2026-11-08T08:18:05.163Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -882,6 +882,21 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 279391,
+     "name": "Taurajo Headband",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 1,
+     "icon": "133693",
+     "display": 744819
+    },
+    {
      "slot": "CHEST",
      "id": 2300,
      "name": "Embossed Leather Vest",
@@ -988,36 +1003,37 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 16894,
-     "name": "Clear Crystal Rod",
+     "id": 5306,
+     "name": "Wind Rider Staff",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 21,
+     "ilvl": 20,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135469",
-     "display": 28610
+     "icon": "135225",
+     "display": 2840
     }
    ],
-   "ilvl": 9,
+   "ilvl": 11,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 10"
+    "trees": "Restoration 11"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 10
+      "Restoration": 11
      },
      "taken": {
+      "134379": 1,
       "134381": 3,
       "134383": 2,
       "134418": 5
@@ -4856,6 +4872,36 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 279391,
+     "name": "Taurajo Headband",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 1,
+     "icon": "133693",
+     "display": 744819
+    },
+    {
+     "slot": "SHOULDER",
+     "id": 4251,
+     "name": "Hillman's Shoulders",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 26,
+     "modelSlot": 3,
+     "icon": "135039",
+     "display": 11274
+    },
+    {
      "slot": "SHIRT",
      "id": 6125,
      "name": "Brawler's Harness",
@@ -4992,22 +5038,22 @@
      "display": 3243
     }
    ],
-   "ilvl": 10,
+   "ilvl": 13,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 11"
+    "trees": "Arms 12"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 11
+      "Arms": 12
      },
      "taken": {
-      "135481": 1,
+      "135481": 2,
       "135483": 2,
       "135486": 2,
       "135487": 3,
@@ -6468,8 +6514,8 @@
     }
    ],
    "ilvl": 15,
-   "render": null,
-   "avatar": null,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/17/17495825-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/17/17495825-avatar.jpg",
    "spec": {
     "name": "Frost",
     "trees": "Frost 11"
