@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-08T19:44:10.368Z",
- "checkedAt": "2026-11-08T19:44:10.368Z",
+ "updatedAt": "2026-11-08T20:18:05.333Z",
+ "checkedAt": "2026-11-08T20:18:05.333Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -199,46 +199,32 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 1292,
-     "name": "Butcher's Cleaver",
+     "id": 6909,
+     "name": "Strike of the Hydra",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 25,
-     "modelSlot": 21,
-     "icon": "132417",
-     "display": 2767
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 6320,
-     "name": "Commander's Crest",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Shield",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 26,
-     "modelSlot": 14,
-     "icon": "134949",
-     "display": 18700
+     "ilvl": 31,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135352",
+     "display": 20185
     },
     {
      "slot": "RANGED",
-     "id": 3036,
-     "name": "Heavy Shortbow",
+     "id": 3742,
+     "name": "Bow of Plunder",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Bow",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
-     "icon": "135500"
+     "ilvl": 28,
+     "icon": "135490"
     },
     {
      "slot": "AMMO",
@@ -254,27 +240,27 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 19,
+   "ilvl": 20,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 17"
+    "trees": "Arms 19"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 17
+      "Arms": 19
      },
      "taken": {
-      "135479": 2,
+      "135479": 3,
       "135482": 1,
       "135483": 2,
       "135485": 3,
       "135486": 2,
-      "135487": 2,
+      "135487": 3,
       "135488": 5
      }
     }
@@ -784,18 +770,18 @@
     },
     {
      "slot": "BACK",
-     "id": 15124,
-     "name": "Robust Cloak of Spirit",
+     "id": 16661,
+     "name": "Soft Willow Cape",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 25,
+     "ilvl": 27,
      "modelSlot": 16,
-     "icon": "133755",
-     "display": 23040
+     "icon": "133767",
+     "display": 27521
     },
     {
      "slot": "MAIN_HAND",
@@ -832,7 +818,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/35/3700003-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 11, Elemental Combat 8"
+    "trees": "Restoration 11, Elemental Combat 9"
    },
    "talents": [
     {
@@ -840,7 +826,7 @@
      "name": "Restoration",
      "points": {
       "Restoration": 11,
-      "Elemental Combat": 8
+      "Elemental Combat": 9
      },
      "taken": {
       "134190": 5,
@@ -848,7 +834,7 @@
       "134195": 3,
       "134196": 2,
       "134231": 2,
-      "134232": 1,
+      "134232": 2,
       "134234": 5
      }
     }
@@ -9060,33 +9046,33 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 10657,
-     "name": "Talbar Mantle",
+     "id": 270023,
+     "name": "Tanned Shoulderpads",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 27,
+     "modelSlot": 3,
+     "icon": "135058",
+     "display": 10567
+    },
+    {
+     "slot": "CHEST",
+     "id": 15118,
+     "name": "Rigid Tunic of the Eagle",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 26,
-     "modelSlot": 3,
-     "icon": "135040",
-     "display": 19991
-    },
-    {
-     "slot": "CHEST",
-     "id": 3288,
-     "name": "Tribal Vest",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
-     "set": null,
-     "ilvl": 13,
      "modelSlot": 5,
-     "icon": "132657",
-     "display": 16874
+     "icon": "132725",
+     "display": 18225
     },
     {
      "slot": "WAIST",
@@ -9110,8 +9096,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "enchant": "Stamina +2 and Armor +16",
+     "enchantId": 8481,
      "set": "Embrace of the Viper (3/5)",
      "ilvl": 22,
      "modelSlot": 7,
@@ -9125,8 +9111,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "enchant": "Stamina +2 and Armor +16",
+     "enchantId": 8481,
      "set": "Embrace of the Viper (3/5)",
      "ilvl": 22,
      "modelSlot": 8,
@@ -9155,8 +9141,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "enchant": "Stamina +2 and Armor +16",
+     "enchantId": 8481,
      "set": "Embrace of the Viper (3/5)",
      "ilvl": 19,
      "modelSlot": 10,
@@ -9178,15 +9164,15 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 6463,
-     "name": "Deep Fathom Ring",
+     "id": 6414,
+     "name": "Seal of Sylvanas",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 29,
      "icon": "133357"
     },
     {
@@ -9221,25 +9207,26 @@
      "display": 12286
     }
    ],
-   "ilvl": 17,
+   "ilvl": 18,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-avatar.jpg",
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 11"
+    "trees": "Feral Combat 13"
    },
    "talents": [
     {
      "active": true,
      "name": "Feral",
      "points": {
-      "Feral Combat": 11
+      "Feral Combat": 13
      },
      "taken": {
       "134399": 5,
       "134400": 3,
       "134404": 2,
-      "134406": 1
+      "134405": 1,
+      "134406": 2
      }
     }
    ],
