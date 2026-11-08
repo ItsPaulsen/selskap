@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-08T04:18:11.263Z",
- "checkedAt": "2026-11-08T04:18:11.263Z",
+ "updatedAt": "2026-11-08T05:18:05.949Z",
+ "checkedAt": "2026-11-08T05:18:05.949Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -16,7 +16,7 @@
    "id": 2398380,
    "name": "Amaokse Kuå",
    "slug": "amaokse-ku%C3%A5",
-   "level": 24,
+   "level": 25,
    "classId": 1,
    "raceId": 6,
    "rank": 2,
@@ -600,7 +600,7 @@
    "id": 3700003,
    "name": "Ekta Ekta",
    "slug": "ekta-ekta",
-   "level": 25,
+   "level": 26,
    "classId": 7,
    "raceId": 2,
    "rank": 2,
@@ -2012,7 +2012,7 @@
    "id": 7909648,
    "name": "Flexi Jr",
    "slug": "flexi-jr",
-   "level": 30,
+   "level": 32,
    "classId": 11,
    "raceId": 96,
    "rank": 3,
@@ -3958,7 +3958,7 @@
    "id": 4346719,
    "name": "Kjellelvis Purseweaver",
    "slug": "kjellelvis-purseweaver",
-   "level": 28,
+   "level": 30,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -3980,18 +3980,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 15116,
-     "name": "Rigid Shoulders of the Falcon",
+     "id": 5964,
+     "name": "Barbaric Shoulders",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 35,
      "modelSlot": 3,
      "icon": "135039",
-     "display": 11274
+     "display": 9544
     },
     {
      "slot": "CHEST",
@@ -4000,8 +4000,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 32,
      "modelSlot": 5,
@@ -4030,8 +4030,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": "Embrace of the Viper (2/5)",
      "ilvl": 22,
      "modelSlot": 7,
@@ -4045,8 +4045,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": "Embrace of the Viper (2/5)",
      "ilvl": 22,
      "modelSlot": 8,
@@ -4075,8 +4075,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 20,
      "modelSlot": 10,
@@ -4172,14 +4172,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/95/4346719-avatar.jpg",
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 19"
+    "trees": "Feral Combat 21"
    },
    "talents": [
     {
      "active": true,
      "name": "Feral",
      "points": {
-      "Feral Combat": 19
+      "Feral Combat": 21
      },
      "taken": {
       "134399": 5,
@@ -4187,8 +4187,9 @@
       "134404": 2,
       "134405": 1,
       "134407": 2,
-      "134408": 1,
+      "134408": 2,
       "134409": 2,
+      "134411": 1,
       "134412": 1
      }
     }
@@ -5679,7 +5680,7 @@
    "id": 2522593,
    "name": "Lucky Doomhowl",
    "slug": "lucky-doomhowl",
-   "level": 30,
+   "level": 31,
    "classId": 3,
    "raceId": 2,
    "rank": 3,
@@ -6258,6 +6259,259 @@
      [
       67,
       1043
+     ],
+     [
+      535,
+      5337
+     ],
+     [
+      559,
+      6275
+     ],
+     [
+      568,
+      6524
+     ],
+     [
+      6347,
+      45122
+     ]
+    ]
+   }
+  },
+  {
+   "id": 17495825,
+   "name": "Melkebart Purseweaver",
+   "slug": "melkebart-purseweaver",
+   "level": 20,
+   "classId": 8,
+   "raceId": 5,
+   "rank": 3,
+   "gear": [
+    {
+     "slot": "HEAD",
+     "id": 279391,
+     "name": "Taurajo Headband",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 1,
+     "icon": "133693",
+     "display": 744819
+    },
+    {
+     "slot": "SHIRT",
+     "id": 6096,
+     "name": "Apprentice's Shirt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 4,
+     "icon": "135005",
+     "display": 2163
+    },
+    {
+     "slot": "CHEST",
+     "id": 6503,
+     "name": "Harlequin Robes",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 22,
+     "modelSlot": 20,
+     "icon": "132642",
+     "display": 12283
+    },
+    {
+     "slot": "WAIST",
+     "id": 286980,
+     "name": "Rotmender's Sash",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Rotmender's Raiment (1/5)",
+     "ilvl": 22,
+     "modelSlot": 6,
+     "icon": "132500",
+     "display": 10083
+    },
+    {
+     "slot": "LEGS",
+     "id": 15449,
+     "name": "Ghastly Trousers",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 18,
+     "modelSlot": 7,
+     "icon": "134594",
+     "display": 8956
+    },
+    {
+     "slot": "FEET",
+     "id": 9767,
+     "name": "Greenweave Sandals of the Owl",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 8,
+     "icon": "132537",
+     "display": 10111
+    },
+    {
+     "slot": "WRIST",
+     "id": 251486,
+     "name": "Tabitha's Cuffs",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 24,
+     "modelSlot": 9,
+     "icon": "132609",
+     "display": 11905
+    },
+    {
+     "slot": "HANDS",
+     "id": 9771,
+     "name": "Greenweave Gloves of the Whale",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 25,
+     "modelSlot": 10,
+     "icon": "132952",
+     "display": 11393
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 279867,
+     "name": "Slain Baron's Signet",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "icon": "133361"
+    },
+    {
+     "slot": "BACK",
+     "id": 6378,
+     "name": "Seer's Cape",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 17,
+     "modelSlot": 16,
+     "icon": "133757",
+     "display": 23110
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 251534,
+     "name": "Gnarled Necromancer's Staff",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Staff",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 24,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135153",
+     "display": 741073
+    },
+    {
+     "slot": "RANGED",
+     "id": 11288,
+     "name": "Greater Magic Wand",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Wand",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "icon": "135144"
+    }
+   ],
+   "ilvl": 15,
+   "render": null,
+   "avatar": null,
+   "spec": {
+    "name": "Frost",
+    "trees": "Frost 11"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Frost",
+     "points": {
+      "Frost": 11
+     },
+     "taken": {
+      "135301": 1,
+      "135305": 2,
+      "135306": 3,
+      "135308": 3,
+      "135310": 2
+     }
+    }
+   ],
+   "look": {
+    "race": 5,
+    "female": true,
+    "custom": [
+     [
+      63,
+      986
+     ],
+     [
+      64,
+      995
+     ],
+     [
+      65,
+      1015
+     ],
+     [
+      66,
+      1033
+     ],
+     [
+      67,
+      1042
      ],
      [
       535,
@@ -7231,33 +7485,33 @@
     },
     {
      "slot": "WAIST",
-     "id": 6539,
-     "name": "Willow Belt of Spirit",
+     "id": 6477,
+     "name": "Grassland Sash",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 16,
+     "ilvl": 20,
      "modelSlot": 6,
-     "icon": "132494",
-     "display": 8347
+     "icon": "132491",
+     "display": 10091
     },
     {
      "slot": "LEGS",
-     "id": 15449,
-     "name": "Ghastly Trousers",
+     "id": 270011,
+     "name": "Embroidered Leggings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 21,
      "modelSlot": 7,
-     "icon": "134594",
-     "display": 8956
+     "icon": "134586",
+     "display": 4310
     },
     {
      "slot": "FEET",
@@ -7306,6 +7560,19 @@
     },
     {
      "slot": "FINGER_1",
+     "id": 5351,
+     "name": "Bounty Hunter's Ring",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "icon": "133343"
+    },
+    {
+     "slot": "FINGER_2",
      "id": 279867,
      "name": "Slain Baron's Signet",
      "quality": "UNCOMMON",
@@ -7319,18 +7586,18 @@
     },
     {
      "slot": "BACK",
-     "id": 15309,
-     "name": "Feral Cloak of the Whale",
+     "id": 14161,
+     "name": "Pagan Cape of Frozen Wrath",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 18,
      "modelSlot": 16,
-     "icon": "133770",
-     "display": 23071
+     "icon": "133762",
+     "display": 23101
     },
     {
      "slot": "MAIN_HAND",
@@ -7360,24 +7627,9 @@
      "set": null,
      "ilvl": 23,
      "icon": "135144"
-    },
-    {
-     "slot": "TABARD",
-     "id": 5976,
-     "name": "Guild Tabard",
-     "quality": "COMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 1,
-     "modelSlot": 19,
-     "icon": "135026",
-     "display": 736793
     }
    ],
-   "ilvl": 10,
+   "ilvl": 12,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-avatar.jpg",
    "spec": {
@@ -7446,7 +7698,7 @@
    "id": 7332819,
    "name": "Ryota Oni",
    "slug": "ryota-oni",
-   "level": 25,
+   "level": 26,
    "classId": 4,
    "raceId": 5,
    "rank": 3,
@@ -8014,7 +8266,7 @@
    "id": 11495149,
    "name": "Shrouded Vanish",
    "slug": "shrouded-vanish",
-   "level": 22,
+   "level": 25,
    "classId": 4,
    "raceId": 8,
    "rank": 3,
@@ -8290,7 +8542,7 @@
    "id": 6660414,
    "name": "Thomas Andre",
    "slug": "thomas-andre",
-   "level": 19,
+   "level": 20,
    "classId": 8,
    "raceId": 8,
    "rank": 3,
@@ -8517,7 +8769,7 @@
    "id": 15391569,
    "name": "Tine Meieri",
    "slug": "tine-meieri",
-   "level": 16,
+   "level": 18,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -10075,6 +10327,48 @@
     "shrouded-vanish": 22,
     "thomas-andre": 19,
     "tine-meieri": 16,
+    "tore-pang": 29,
+    "wayover-time": 22,
+    "went-raw": 24,
+    "wonko-mojo": 23
+   }
+  },
+  {
+   "at": "2026-11-08T05:18:05.949Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 25,
+    "digg-oxe": 23,
+    "ekta-ekta": 26,
+    "er-at": 19,
+    "etirel-eti": 26,
+    "ex-umbris": 29,
+    "fezeles-il": 38,
+    "flexi-jr": 32,
+    "glim-rande": 22,
+    "gul-vik": 14,
+    "henth-eh": 32,
+    "iwearcape-irl": 33,
+    "julegris-purseweaver": 26,
+    "kala-lala": 18,
+    "kjellelvis-purseweaver": 30,
+    "klementin-nen": 30,
+    "larc-vader": 31,
+    "lib-nes": 20,
+    "lib-nis": 30,
+    "l%C3%B8nne-sirup": 25,
+    "lucky-doomhowl": 31,
+    "ludine-skaar": 25,
+    "melkebart-purseweaver": 20,
+    "moonkyd-luffy": 18,
+    "paladin-haugen": 21,
+    "quarion-blessyou": 13,
+    "ravi-%C3%A5li": 22,
+    "ru-en": 20,
+    "ryota-oni": 26,
+    "saez-blink": 26,
+    "shrouded-vanish": 25,
+    "thomas-andre": 20,
+    "tine-meieri": 18,
     "tore-pang": 29,
     "wayover-time": 22,
     "went-raw": 24,
