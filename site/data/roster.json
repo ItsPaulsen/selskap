@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-08T03:18:01.317Z",
- "checkedAt": "2026-11-08T03:18:01.317Z",
+ "updatedAt": "2026-11-08T04:18:11.263Z",
+ "checkedAt": "2026-11-08T04:18:11.263Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2018,6 +2018,21 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 4724,
+     "name": "Humbert's Helm",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "modelSlot": 1,
+     "icon": "133122",
+     "display": 21302
+    },
+    {
      "slot": "SHOULDER",
      "id": 3324,
      "name": "Ghostly Mantle",
@@ -2099,8 +2114,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 31,
      "modelSlot": 8,
@@ -2129,8 +2144,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": "Rotmender's Raiment (2/5)",
      "ilvl": 22,
      "modelSlot": 10,
@@ -2139,29 +2154,29 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 281252,
-     "name": "Harpy Claw Ring",
+     "id": 279845,
+     "name": "Solid Gold Band",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 36,
      "icon": "133345"
     },
     {
      "slot": "FINGER_2",
-     "id": 6414,
-     "name": "Seal of Sylvanas",
+     "id": 273032,
+     "name": "Bonebinder's Signet",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "icon": "133357"
+     "ilvl": 31,
+     "icon": "133370"
     },
     {
      "slot": "TRINKET_1",
@@ -2175,6 +2190,19 @@
      "set": null,
      "ilvl": 29,
      "icon": "136155"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 280766,
+     "name": "Satchel of Potions",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 33,
+     "icon": "133633"
     },
     {
      "slot": "BACK",
@@ -2221,23 +2249,26 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 23,
+   "ilvl": 27,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 11, Feral Combat 7"
+    "trees": "Restoration 16, Feral Combat 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 11,
+      "Restoration": 16,
       "Feral Combat": 7
      },
      "taken": {
+      "134373": 1,
       "134379": 1,
+      "134380": 1,
+      "134381": 3,
       "134383": 5,
       "134400": 5,
       "134404": 2,
@@ -5669,19 +5700,32 @@
      "display": 714381
     },
     {
+     "slot": "NECK",
+     "id": 12019,
+     "name": "Cerulean Talisman of the Champion",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 32,
+     "icon": "133288"
+    },
+    {
      "slot": "SHOULDER",
-     "id": 5404,
-     "name": "Serpent's Shoulders",
+     "id": 273047,
+     "name": "Unstable Crystalline Shoulderpads",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 33,
      "modelSlot": 3,
-     "icon": "135039",
-     "display": 4594
+     "icon": "135038",
+     "display": 737503
     },
     {
      "slot": "SHIRT",
@@ -5715,18 +5759,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 4246,
-     "name": "Fine Leather Belt",
+     "id": 279846,
+     "name": "Larcenist's Belt",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 16,
+     "ilvl": 36,
      "modelSlot": 6,
      "icon": "132493",
-     "display": 4099
+     "display": 6062
     },
     {
      "slot": "LEGS",
@@ -5745,18 +5789,18 @@
     },
     {
      "slot": "FEET",
-     "id": 6582,
-     "name": "Scouting Boots of the Monkey",
+     "id": 251963,
+     "name": "Gravewalker Boots",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 22,
+     "ilvl": 36,
      "modelSlot": 8,
-     "icon": "132539",
-     "display": 4027
+     "icon": "132542",
+     "display": 737788
     },
     {
      "slot": "WRIST",
@@ -5857,19 +5901,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6505,
-     "name": "Crescent Staff",
+     "id": 273037,
+     "name": "Felbough Arm",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Staff",
+     "subclass": "Polearm",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 34,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135141",
-     "display": 12286
+     "icon": "135131",
+     "display": 759062
     },
     {
      "slot": "RANGED",
@@ -5898,24 +5942,25 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 24,
+   "ilvl": 29,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 20"
+    "trees": "Beast Mastery 22"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 20
+      "Beast Mastery": 22
      },
      "taken": {
       "134422": 4,
+      "134425": 1,
       "134429": 5,
-      "134431": 4,
+      "134431": 5,
       "134437": 2,
       "134438": 5
      }
