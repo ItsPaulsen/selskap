@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-08T23:44:45.981Z",
- "checkedAt": "2026-11-08T23:44:45.981Z",
+ "updatedAt": "2026-11-09T00:18:07.492Z",
+ "checkedAt": "2026-11-09T00:18:07.492Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -7071,6 +7071,21 @@
    "rank": 2,
    "gear": [
     {
+     "slot": "SHOULDER",
+     "id": 276720,
+     "name": "Criminal's Pauldrons",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 22,
+     "modelSlot": 3,
+     "icon": "135045",
+     "display": 742564
+    },
+    {
      "slot": "SHIRT",
      "id": 6125,
      "name": "Brawler's Harness",
@@ -7087,33 +7102,33 @@
     },
     {
      "slot": "CHEST",
-     "id": 3313,
-     "name": "Ceremonial Leather Harness",
+     "id": 3733,
+     "name": "Orcish War Chain",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 23,
      "modelSlot": 5,
-     "icon": "132719",
-     "display": 10018
+     "icon": "132624",
+     "display": 4085
     },
     {
      "slot": "WAIST",
-     "id": 271201,
-     "name": "Atrophic Girdle",
+     "id": 6460,
+     "name": "Cobrahn's Grasp",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 22,
      "modelSlot": 6,
-     "icon": "132510",
-     "display": 734727
+     "icon": "132492",
+     "display": 11623
     },
     {
      "slot": "LEGS",
@@ -7132,18 +7147,18 @@
     },
     {
      "slot": "FEET",
-     "id": 3279,
-     "name": "Battle Chain Boots",
-     "quality": "COMMON",
+     "id": 270009,
+     "name": "Safety Boots",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 12,
+     "ilvl": 20,
      "modelSlot": 8,
-     "icon": "132539",
-     "display": 26927
+     "icon": "132535",
+     "display": 2928
     },
     {
      "slot": "WRIST",
@@ -7176,6 +7191,32 @@
      "display": 734729
     },
     {
+     "slot": "FINGER_1",
+     "id": 281673,
+     "name": "Loop of Sacrifice",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 28,
+     "icon": "133368"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 11965,
+     "name": "Quartz Ring of the Gorilla",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "icon": "133347"
+    },
+    {
      "slot": "BACK",
      "id": 279865,
      "name": "Grave Shroud",
@@ -7192,38 +7233,53 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 251533,
-     "name": "Forsaken Greataxe",
+     "id": 6472,
+     "name": "Stinging Viper",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 24,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "132409",
-     "display": 741014
+     "modelSlot": 21,
+     "icon": "135472",
+     "display": 737005
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 13245,
+     "name": "Kresh's Back",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 14,
+     "icon": "134964",
+     "display": 23835
     }
    ],
-   "ilvl": 10,
+   "ilvl": 16,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/178/6814386-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/178/6814386-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 12"
+    "trees": "Retribution 14"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 12
+      "Retribution": 14
      },
      "taken": {
       "135226": 1,
-      "135229": 1,
+      "135229": 2,
+      "135231": 1,
       "135233": 3,
       "135235": 2,
       "135237": 5
@@ -8872,33 +8928,33 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 3732,
-     "name": "Hooded Cowl",
-     "quality": "COMMON",
+     "id": 14401,
+     "name": "Resilient Cap",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
+     "ilvl": 33,
      "modelSlot": 1,
      "icon": "133136",
-     "display": 15339
+     "display": 15278
     },
     {
      "slot": "SHOULDER",
-     "id": 270023,
-     "name": "Tanned Shoulderpads",
-     "quality": "UNCOMMON",
+     "id": 6685,
+     "name": "Death Speaker Mantle",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 32,
      "modelSlot": 3,
-     "icon": "135058",
-     "display": 10567
+     "icon": "135040",
+     "display": 11473
     },
     {
      "slot": "SHIRT",
@@ -8947,18 +9003,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 252445,
-     "name": "Defender's Leather Pants",
+     "id": 6690,
+     "name": "Ferine Leggings",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Attack Power +4 and Armor +16",
-     "enchantId": 8483,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 25,
+     "ilvl": 34,
      "modelSlot": 7,
-     "icon": "134626",
-     "display": 714403
+     "icon": "134594",
+     "display": 9540
     },
     {
      "slot": "FEET",
@@ -8977,18 +9033,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 15462,
-     "name": "Loamflake Bracers",
-     "quality": "UNCOMMON",
+     "id": 270032,
+     "name": "Cultist's Armguards",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 25,
+     "ilvl": 29,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 10075
+     "icon": "132611",
+     "display": 11343
     },
     {
      "slot": "HANDS",
@@ -9030,6 +9086,19 @@
      "set": null,
      "ilvl": 29,
      "icon": "133357"
+    },
+    {
+     "slot": "TRINKET_1",
+     "id": 274152,
+     "name": "Roogug's Severed Head",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "icon": "134172"
     },
     {
      "slot": "BACK",
@@ -9076,22 +9145,24 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 20,
+   "ilvl": 23,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 20"
+    "trees": "Enhancement 23"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 20
+      "Enhancement": 23
      },
      "taken": {
+      "134203": 2,
       "134204": 1,
+      "134206": 1,
       "134208": 2,
       "134210": 1,
       "134211": 3,
