@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-09T11:18:07.325Z",
- "checkedAt": "2026-11-09T11:18:07.325Z",
+ "updatedAt": "2026-11-09T12:18:07.240Z",
+ "checkedAt": "2026-11-09T12:18:07.240Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -928,48 +928,48 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 4251,
-     "name": "Hillman's Shoulders",
+     "id": 270023,
+     "name": "Tanned Shoulderpads",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 27,
      "modelSlot": 3,
-     "icon": "135039",
-     "display": 11274
+     "icon": "135058",
+     "display": 10567
     },
     {
      "slot": "CHEST",
-     "id": 6465,
-     "name": "Robe of the Moccasin",
+     "id": 286978,
+     "name": "Rotmender's Garb",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 22,
-     "modelSlot": 20,
-     "icon": "132677",
-     "display": 11949
+     "set": "Rotmender's Raiment (3/5)",
+     "ilvl": 23,
+     "modelSlot": 5,
+     "icon": "135008",
+     "display": 10094
     },
     {
      "slot": "WAIST",
-     "id": 6477,
-     "name": "Grassland Sash",
-     "quality": "UNCOMMON",
+     "id": 286980,
+     "name": "Rotmender's Sash",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 20,
+     "set": "Rotmender's Raiment (3/5)",
+     "ilvl": 22,
      "modelSlot": 6,
-     "icon": "132491",
-     "display": 10091
+     "icon": "132500",
+     "display": 10083
     },
     {
      "slot": "LEGS",
@@ -1018,18 +1018,44 @@
     },
     {
      "slot": "HANDS",
-     "id": 14367,
-     "name": "Mystic's Gloves",
-     "quality": "UNCOMMON",
+     "id": 286979,
+     "name": "Rotmender's Gloves",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 19,
+     "set": "Rotmender's Raiment (3/5)",
+     "ilvl": 22,
      "modelSlot": 10,
-     "icon": "132952",
-     "display": 10882
+     "icon": "132956",
+     "display": 12615
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 279867,
+     "name": "Slain Baron's Signet",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "icon": "133361"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 6414,
+     "name": "Seal of Sylvanas",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 29,
+     "icon": "133357"
     },
     {
      "slot": "BACK",
@@ -1077,22 +1103,24 @@
      "display": 753020
     }
    ],
-   "ilvl": 14,
+   "ilvl": 18,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 14"
+    "trees": "Restoration 18"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 14
+      "Restoration": 18
      },
      "taken": {
-      "134377": 3,
+      "134373": 1,
+      "134375": 2,
+      "134377": 4,
       "134379": 1,
       "134381": 3,
       "134383": 2,
@@ -5388,18 +5416,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 279391,
-     "name": "Taurajo Headband",
-     "quality": "COMMON",
+     "id": 273645,
+     "name": "Blindwatcher's Sight",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 26,
      "modelSlot": 1,
      "icon": "133693",
-     "display": 744819
+     "display": 737427
     },
     {
      "slot": "NECK",
@@ -5461,33 +5489,33 @@
     },
     {
      "slot": "WAIST",
-     "id": 2857,
-     "name": "Runed Copper Belt",
-     "quality": "UNCOMMON",
+     "id": 271201,
+     "name": "Atrophic Girdle",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 20,
      "modelSlot": 6,
-     "icon": "132492",
-     "display": 19499
+     "icon": "132510",
+     "display": 734727
     },
     {
      "slot": "LEGS",
-     "id": 2865,
-     "name": "Rough Bronze Leggings",
-     "quality": "UNCOMMON",
+     "id": 273647,
+     "name": "Worgpelt Leggings",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 21,
+     "ilvl": 26,
      "modelSlot": 7,
-     "icon": "134583",
-     "display": 4333
+     "icon": "134592",
+     "display": 5441
     },
     {
      "slot": "FEET",
@@ -5506,18 +5534,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 14147,
-     "name": "Cavedweller Bracers",
+     "id": 3230,
+     "name": "Black Wolf Bracers",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 27,
      "modelSlot": 9,
      "icon": "132606",
-     "display": 23392
+     "display": 8210
     },
     {
      "slot": "HANDS",
@@ -5533,6 +5561,32 @@
      "modelSlot": 10,
      "icon": "132939",
      "display": 12068
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 6414,
+     "name": "Seal of Sylvanas",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 29,
+     "icon": "133357"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 6321,
+     "name": "Silverlaine's Family Seal",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 26,
+     "icon": "132518"
     },
     {
      "slot": "BACK",
@@ -5566,24 +5620,26 @@
      "display": 19545
     }
    ],
-   "ilvl": 16,
+   "ilvl": 20,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 14"
+    "trees": "Arms 18"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 14
+      "Arms": 18
      },
      "taken": {
+      "135478": 2,
+      "135479": 1,
       "135481": 3,
       "135483": 2,
-      "135485": 1,
+      "135485": 2,
       "135486": 2,
       "135487": 3,
       "135489": 3
@@ -5896,16 +5952,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/190/5828798-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 26"
+    "trees": "Enhancement 28"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 26
+      "Enhancement": 28
      },
      "taken": {
+      "134202": 2,
       "134203": 2,
       "134204": 1,
       "134205": 2,
@@ -8005,18 +8062,18 @@
     },
     {
      "slot": "FEET",
-     "id": 270009,
-     "name": "Safety Boots",
+     "id": 14742,
+     "name": "Hulking Boots",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 24,
      "modelSlot": 8,
-     "icon": "132535",
-     "display": 2928
+     "icon": "132541",
+     "display": 27009
     },
     {
      "slot": "WRIST",
@@ -8111,18 +8168,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 17"
+    "trees": "Retribution 19"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 17
+      "Retribution": 19
      },
      "taken": {
       "135226": 1,
-      "135227": 1,
+      "135227": 3,
       "135229": 2,
       "135230": 1,
       "135231": 3,
@@ -10575,8 +10632,8 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6505,
-     "name": "Crescent Staff",
+     "id": 251534,
+     "name": "Gnarled Necromancer's Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
@@ -10586,8 +10643,8 @@
      "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135141",
-     "display": 12286
+     "icon": "135153",
+     "display": 741073
     },
     {
      "slot": "RANGED",
@@ -10608,20 +10665,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-avatar.jpg",
    "spec": {
     "name": "Holy",
-    "trees": "Holy 10, Discipline 2, Shadow Magic 2"
+    "trees": "Holy 11, Discipline 2, Shadow Magic 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Holy",
      "points": {
-      "Holy": 10,
+      "Holy": 11,
       "Discipline": 2,
       "Shadow Magic": 2
      },
      "taken": {
       "135363": 2,
       "135380": 2,
+      "135392": 1,
       "135393": 3,
       "135397": 2,
       "142601": 5
@@ -10785,18 +10843,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 15452,
-     "name": "Featherbead Bracers",
+     "id": 270028,
+     "name": "Harpy Bangles",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 27,
      "modelSlot": 9,
-     "icon": "132607",
-     "display": 7812
+     "icon": "132610",
+     "display": 4376
     },
     {
      "slot": "HANDS",
@@ -10841,34 +10899,34 @@
     },
     {
      "slot": "BACK",
-     "id": 3582,
-     "name": "Acidproof Cloak",
+     "id": 14376,
+     "name": "Sanguine Cape",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 22,
      "modelSlot": 16,
-     "icon": "133753",
-     "display": 23085
+     "icon": "133770",
+     "display": 25958
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6256,
-     "name": "Fishing Pole",
-     "quality": "COMMON",
+     "id": 1155,
+     "name": "Rod of the Sleepwalker",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Fishing Pole",
+     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
+     "ilvl": 29,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "132932",
-     "display": 20730
+     "icon": "135143",
+     "display": 20327
     },
     {
      "slot": "RANGED",
@@ -10884,7 +10942,7 @@
      "icon": "135466"
     }
    ],
-   "ilvl": 20,
+   "ilvl": 22,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/187/10922171-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/187/10922171-avatar.jpg",
    "spec": {
