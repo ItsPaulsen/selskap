@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-09T02:18:12.756Z",
- "checkedAt": "2026-11-09T02:18:12.756Z",
+ "updatedAt": "2026-11-09T03:18:00.176Z",
+ "checkedAt": "2026-11-09T03:18:00.176Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5304,19 +5304,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/94/6720862-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 23, Demonology 2"
+    "trees": "Affliction 24, Demonology 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 23,
+      "Affliction": 24,
       "Demonology": 2
      },
      "taken": {
       "135437": 2,
-      "135442": 1,
+      "135442": 2,
       "135443": 1,
       "135445": 1,
       "135449": 3,
@@ -8173,18 +8173,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 6503,
-     "name": "Harlequin Robes",
-     "quality": "UNCOMMON",
+     "id": 6324,
+     "name": "Robes of Arugal",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Minor Absorption",
-     "enchantId": 44,
+     "enchant": "Stamina +2",
+     "enchantId": 41,
      "set": null,
-     "ilvl": 22,
+     "ilvl": 28,
      "modelSlot": 20,
-     "icon": "132642",
-     "display": 12283
+     "icon": "132672",
+     "display": 11528
     },
     {
      "slot": "WAIST",
@@ -8238,8 +8238,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +3",
+     "enchantId": 247,
      "set": null,
      "ilvl": 18,
      "modelSlot": 9,
@@ -8248,34 +8248,21 @@
     },
     {
      "slot": "HANDS",
-     "id": 10919,
-     "name": "Apothecary Gloves",
+     "id": 270030,
+     "name": "Tattered Mittens",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 28,
      "modelSlot": 10,
-     "icon": "132940",
-     "display": 20476
+     "icon": "132961",
+     "display": 27753
     },
     {
      "slot": "FINGER_1",
-     "id": 281252,
-     "name": "Harpy Claw Ring",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 26,
-     "icon": "133345"
-    },
-    {
-     "slot": "FINGER_2",
      "id": 6463,
      "name": "Deep Fathom Ring",
      "quality": "RARE",
@@ -8285,6 +8272,19 @@
      "enchantId": null,
      "set": null,
      "ilvl": 24,
+     "icon": "133357"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 6414,
+     "name": "Seal of Sylvanas",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 29,
      "icon": "133357"
     },
     {
@@ -8332,7 +8332,7 @@
      "icon": "135139"
     }
    ],
-   "ilvl": 17,
+   "ilvl": 18,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-avatar.jpg",
    "spec": {
@@ -9509,18 +9509,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 23"
+    "trees": "Enhancement 24"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 23
+      "Enhancement": 24
      },
      "taken": {
       "134203": 2,
       "134204": 1,
+      "134205": 1,
       "134206": 1,
       "134208": 2,
       "134210": 1,
@@ -10504,6 +10505,19 @@
      "display": 12615
     },
     {
+     "slot": "FINGER_1",
+     "id": 281252,
+     "name": "Harpy Claw Ring",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 26,
+     "icon": "133345"
+    },
+    {
      "slot": "FINGER_2",
      "id": 279867,
      "name": "Slain Baron's Signet",
@@ -10533,19 +10547,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6631,
-     "name": "Living Root",
+     "id": 6505,
+     "name": "Crescent Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
-     "enchant": "Beastslaying +2",
-     "enchantId": 249,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135162",
-     "display": 20336
+     "icon": "135141",
+     "display": 12286
     },
     {
      "slot": "RANGED",
@@ -10561,26 +10575,26 @@
      "icon": "135473"
     }
    ],
-   "ilvl": 16,
+   "ilvl": 17,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-avatar.jpg",
    "spec": {
     "name": "Holy",
-    "trees": "Holy 9, Discipline 2, Shadow Magic 2"
+    "trees": "Holy 10, Discipline 2, Shadow Magic 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Holy",
      "points": {
-      "Holy": 9,
+      "Holy": 10,
       "Discipline": 2,
       "Shadow Magic": 2
      },
      "taken": {
       "135363": 2,
       "135380": 2,
-      "135393": 2,
+      "135393": 3,
       "135397": 2,
       "142601": 5
      }
