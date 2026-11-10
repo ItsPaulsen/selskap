@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-10T05:18:00.397Z",
- "checkedAt": "2026-11-10T05:18:00.397Z",
+ "updatedAt": "2026-11-10T07:18:09.110Z",
+ "checkedAt": "2026-11-10T07:18:09.110Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3391,16 +3391,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 5964,
-     "name": "Barbaric Shoulders",
+     "id": 9872,
+     "name": "Renegade Pauldrons of the Beast",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
-     "icon": "135039"
+     "ilvl": 37,
+     "modelSlot": 3,
+     "icon": "135040",
+     "display": 25790
     },
     {
      "slot": "CHEST",
@@ -3430,9 +3432,9 @@
     },
     {
      "slot": "LEGS",
-     "id": 4108,
-     "name": "Panther Hunter Leggings",
-     "quality": "UNCOMMON",
+     "id": 274602,
+     "name": "Brinebelly Leggings",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
@@ -3441,7 +3443,7 @@
      "ilvl": 40,
      "modelSlot": 7,
      "modelItem": 5961,
-     "icon": "134582",
+     "icon": "134636",
      "display": 9018
     },
     {
@@ -3462,15 +3464,15 @@
     },
     {
      "slot": "WRIST",
-     "id": 270032,
-     "name": "Cultist's Armguards",
+     "id": 274599,
+     "name": "Oathbound Bracers",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Agility +3",
-     "enchantId": 247,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 29,
+     "ilvl": 39,
      "modelSlot": 9,
      "modelItem": 279177,
      "icon": "132611",
@@ -3559,44 +3561,45 @@
     },
     {
      "slot": "RANGED",
-     "id": 274084,
-     "name": "Quilboar Blaster",
+     "id": 274604,
+     "name": "Frosty Blunderbuss",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Gun",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
-     "icon": "135614"
+     "ilvl": 40,
+     "icon": "135612"
     },
     {
      "slot": "AMMO",
-     "id": 3033,
-     "name": "Solid Shot",
+     "id": 11284,
+     "name": "Accurate Slugs",
      "quality": "COMMON",
      "itemClass": 6,
      "subclass": "Bullet",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
-     "icon": "132384"
+     "ilvl": 45,
+     "icon": "132383"
     }
    ],
-   "ilvl": 31,
+   "ilvl": 32,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 31"
+    "trees": "Beast Mastery 31, Marksmanship 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 31
+      "Beast Mastery": 31,
+      "Marksmanship": 1
      },
      "taken": {
       "134422": 5,
@@ -3610,41 +3613,38 @@
       "134432": 1,
       "134434": 2,
       "134437": 2,
-      "134438": 1
+      "134438": 1,
+      "134476": 1
      }
     }
    ],
    "look": {
     "race": 2,
-    "female": false,
+    "female": true,
     "custom": [
      [
-      19,
-      355
+      25,
+      442
      ],
      [
-      20,
-      384
+      26,
+      472
      ],
      [
-      21,
-      402
+      27,
+      490
      ],
      [
-      22,
-      422
+      28,
+      512
      ],
      [
-      824,
-      9275
+      825,
+      9299
      ],
      [
-      877,
-      9826
-     ],
-     [
-      9493,
-      78925
+      9495,
+      78945
      ]
     ]
    }
@@ -11552,50 +11552,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-09T01:18:12.090Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 29,
-    "digg-oxe": 26,
-    "ekta-ekta": 30,
-    "er-at": 21,
-    "etirel-eti": 29,
-    "ex-umbris": 33,
-    "fezeles-il": 41,
-    "flexi-jr": 33,
-    "funeral-planner": 28,
-    "glim-rande": 22,
-    "gul-vik": 17,
-    "henth-eh": 37,
-    "iwearcape-irl": 37,
-    "julegris-purseweaver": 26,
-    "kala-lala": 23,
-    "kjellelvis-purseweaver": 30,
-    "klementin-nen": 33,
-    "larc-vader": 34,
-    "lib-nes": 22,
-    "lib-nis": 35,
-    "l%C3%B8nne-sirup": 29,
-    "lucky-doomhowl": 31,
-    "ludine-skaar": 29,
-    "melkebart-purseweaver": 20,
-    "moonkyd-luffy": 21,
-    "paladin-haugen": 23,
-    "quarion-blessyou": 17,
-    "ravi-%C3%A5li": 26,
-    "ru-en": 24,
-    "ryota-oni": 29,
-    "saez-blink": 27,
-    "shrouded-vanish": 29,
-    "the%C3%9Figcheese-eternal": 32,
-    "thomas-andre": 21,
-    "tine-meieri": 24,
-    "tore-pang": 33,
-    "wayover-time": 22,
-    "went-raw": 26,
-    "wonko-mojo": 29
-   }
-  },
   {
    "at": "2026-11-09T05:18:06.858Z",
    "levels": {
