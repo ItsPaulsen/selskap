@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-09T23:18:05.358Z",
- "checkedAt": "2026-11-09T23:18:05.358Z",
+ "updatedAt": "2026-11-10T00:18:04.237Z",
+ "checkedAt": "2026-11-10T00:18:04.237Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3659,18 +3659,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 4197,
-     "name": "Berylline Pads",
+     "id": 19507,
+     "name": "Inquisitor's Shawl",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
+     "ilvl": 42,
      "modelSlot": 3,
-     "icon": "135036",
-     "display": 12980
+     "icon": "135058",
+     "display": 28409
     },
     {
      "slot": "SHIRT",
@@ -3779,16 +3779,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 11985,
-     "name": "Cerulean Ring of the Sorcerer",
-     "quality": "UNCOMMON",
+     "id": 270081,
+     "name": "Purified Ring",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
-     "icon": "133350"
+     "ilvl": 44,
+     "icon": "133343"
     },
     {
      "slot": "FINGER_2",
@@ -3846,46 +3846,32 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 7714,
-     "name": "Hypnotic Blade",
+     "id": 274381,
+     "name": "Coldbringer Spine",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Dagger",
-     "enchant": "Beastslaying +6",
-     "enchantId": 853,
+     "subclass": "Staff",
+     "enchant": "Intellect +5",
+     "enchantId": 723,
      "set": null,
-     "ilvl": 39,
-     "modelSlot": 21,
-     "icon": "135643",
-     "display": 20318
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 7749,
-     "name": "Omega Orb",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 40,
-     "modelSlot": 23,
-     "icon": "134335",
-     "display": 15884
+     "ilvl": 43,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "3386335",
+     "display": 3727
     },
     {
      "slot": "RANGED",
-     "id": 273043,
-     "name": "Wand of Mana Concentration",
+     "id": 10766,
+     "name": "Plaguerot Sprig",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
-     "icon": "135468"
+     "ilvl": 42,
+     "icon": "135465"
     },
     {
      "slot": "TABARD",
@@ -3903,28 +3889,30 @@
      "display": 736793
     }
    ],
-   "ilvl": 32,
+   "ilvl": 33,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/73/6570057-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/73/6570057-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 28"
+    "trees": "Arcane 30"
    },
    "talents": [
     {
      "active": true,
      "name": "Arcane",
      "points": {
-      "Arcane": 28
+      "Arcane": 30
      },
      "taken": {
       "135329": 3,
       "135330": 5,
+      "135331": 1,
       "135333": 3,
       "135336": 1,
       "135337": 3,
       "135339": 2,
       "135340": 5,
+      "135342": 1,
       "135343": 3,
       "135345": 2,
       "145958": 1
@@ -9817,8 +9805,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
      "set": null,
      "ilvl": 18,
      "modelSlot": 7,
@@ -9832,8 +9820,8 @@
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
      "set": null,
      "ilvl": 14,
      "modelSlot": 8,
@@ -9842,18 +9830,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 15452,
-     "name": "Featherbead Bracers",
+     "id": 251486,
+     "name": "Tabitha's Cuffs",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +2",
-     "enchantId": 41,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 24,
      "modelSlot": 9,
-     "icon": "132607",
-     "display": 7812
+     "icon": "132609",
+     "display": 11905
     },
     {
      "slot": "HANDS",
@@ -9862,8 +9850,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
      "set": null,
      "ilvl": 16,
      "modelSlot": 10,
@@ -9941,7 +9929,7 @@
      "icon": "135139"
     }
    ],
-   "ilvl": 11,
+   "ilvl": 12,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
