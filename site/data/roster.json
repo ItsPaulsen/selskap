@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-10T07:18:09.110Z",
- "checkedAt": "2026-11-10T07:18:09.110Z",
+ "updatedAt": "2026-11-10T09:18:10.411Z",
+ "checkedAt": "2026-11-10T09:18:10.411Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2554,18 +2554,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 3732,
-     "name": "Hooded Cowl",
-     "quality": "COMMON",
+     "id": 10289,
+     "name": "Durable Hat of the Channeler",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
+     "ilvl": 32,
      "modelSlot": 1,
-     "icon": "133136",
-     "display": 15339
+     "icon": "133117",
+     "display": 27862
     },
     {
      "slot": "NECK",
@@ -2672,18 +2672,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 14177,
-     "name": "Watcher's Cuffs of the Owl",
+     "id": 271740,
+     "name": "Knife-Polishing Rag",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Defense +3",
-     "enchantId": 924,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 33,
      "modelSlot": 9,
-     "icon": "132605",
-     "display": 11188
+     "icon": "132609",
+     "display": 22593
     },
     {
      "slot": "HANDS",
@@ -2743,33 +2743,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 2816,
-     "name": "Death Speaker Scepter",
+     "id": 1155,
+     "name": "Rod of the Sleepwalker",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
-     "modelSlot": 21,
-     "icon": "133482",
-     "display": 19669
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 273137,
-     "name": "Skum's Bucket",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 22,
-     "modelSlot": 23,
-     "icon": "1063033",
-     "display": 753020
+     "ilvl": 29,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135143",
+     "display": 20327
     },
     {
      "slot": "RANGED",
@@ -2785,24 +2771,24 @@
      "icon": "135466"
     }
    ],
-   "ilvl": 22,
+   "ilvl": 23,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 18, Discipline 2"
+    "trees": "Shadow Magic 19, Discipline 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 18,
+      "Shadow Magic": 19,
       "Discipline": 2
      },
      "taken": {
       "135350": 1,
-      "135351": 2,
+      "135351": 3,
       "135355": 2,
       "135356": 1,
       "135359": 2,
