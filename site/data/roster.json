@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-10T04:18:05.015Z",
- "checkedAt": "2026-11-10T04:18:05.015Z",
+ "updatedAt": "2026-11-10T05:18:00.397Z",
+ "checkedAt": "2026-11-10T05:18:00.397Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -6193,8 +6193,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 35,
      "modelSlot": 5,
@@ -6218,18 +6218,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 7282,
-     "name": "Light Leather Pants",
-     "quality": "UNCOMMON",
+     "id": 9624,
+     "name": "Triprunner Dungarees",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +3 and Armor +24",
      "enchantId": 8484,
      "set": null,
-     "ilvl": 19,
+     "ilvl": 37,
      "modelSlot": 7,
-     "icon": "134582",
-     "display": 3248
+     "icon": "134588",
+     "display": 5469
     },
     {
      "slot": "FEET",
@@ -6253,8 +6253,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +3",
+     "enchantId": 247,
      "set": null,
      "ilvl": 29,
      "modelSlot": 9,
@@ -6386,26 +6386,29 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 31,
+   "ilvl": 32,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 24"
+    "trees": "Beast Mastery 27"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 24
+      "Beast Mastery": 27
      },
      "taken": {
       "134422": 4,
+      "134424": 1,
       "134425": 2,
       "134427": 1,
       "134429": 5,
       "134431": 5,
+      "134432": 1,
+      "134435": 1,
       "134437": 2,
       "134438": 5
      }
