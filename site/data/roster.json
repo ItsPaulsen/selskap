@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-10T13:18:15.480Z",
- "checkedAt": "2026-11-10T13:18:15.480Z",
+ "updatedAt": "2026-11-10T14:18:29.835Z",
+ "checkedAt": "2026-11-10T14:18:29.835Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -359,7 +359,7 @@
    "id": 7079387,
    "name": "Digg Oxe",
    "slug": "digg-oxe",
-   "level": 27,
+   "level": 28,
    "classId": 3,
    "raceId": 6,
    "rank": 3,
@@ -648,7 +648,7 @@
    "id": 3700003,
    "name": "Ekta Ekta",
    "slug": "ekta-ekta",
-   "level": 34,
+   "level": 36,
    "classId": 7,
    "raceId": 2,
    "rank": 2,
@@ -966,7 +966,7 @@
    "id": 5707107,
    "name": "Er At",
    "slug": "er-at",
-   "level": 29,
+   "level": 30,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -1048,18 +1048,18 @@
     },
     {
      "slot": "FEET",
-     "id": 15458,
-     "name": "Tundra Boots",
+     "id": 3764,
+     "name": "Mantis Boots",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
+     "ilvl": 40,
      "modelSlot": 8,
-     "icon": "132537",
-     "display": 13137
+     "icon": "132539",
+     "display": 3750
     },
     {
      "slot": "WRIST",
@@ -1119,18 +1119,18 @@
     },
     {
      "slot": "BACK",
-     "id": 273005,
-     "name": "Satyrskin Cloak",
-     "quality": "RARE",
+     "id": 277206,
+     "name": "Brilliant Cloak",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 41,
      "modelSlot": 16,
-     "icon": "133770",
-     "display": 23071
+     "icon": "133768",
+     "display": 15181
     },
     {
      "slot": "MAIN_HAND",
@@ -1163,22 +1163,22 @@
      "display": 753020
     }
    ],
-   "ilvl": 19,
+   "ilvl": 21,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 21"
+    "trees": "Restoration 23"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 21
+      "Restoration": 23
      },
      "taken": {
-      "134372": 1,
+      "134372": 3,
       "134373": 1,
       "134375": 3,
       "134377": 4,
@@ -1562,7 +1562,7 @@
    "id": 1288005,
    "name": "Ex Umbris",
    "slug": "ex-umbris",
-   "level": 36,
+   "level": 37,
    "classId": 4,
    "raceId": 5,
    "rank": 3,
@@ -1905,6 +1905,216 @@
    }
   },
   {
+   "id": 19968627,
+   "name": "Faxe Kandi",
+   "slug": "faxe-kandi",
+   "level": 14,
+   "classId": 9,
+   "raceId": 2,
+   "rank": 3,
+   "gear": [
+    {
+     "slot": "CHEST",
+     "id": 5420,
+     "name": "Banshee Armor",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": "Stamina +2",
+     "enchantId": 41,
+     "set": null,
+     "ilvl": 14,
+     "modelSlot": 5,
+     "icon": "135011",
+     "display": 7898
+    },
+    {
+     "slot": "WAIST",
+     "id": 253885,
+     "name": "Novice Arcanist's Sash",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 15,
+     "modelSlot": 6,
+     "icon": "236919",
+     "display": 715236
+    },
+    {
+     "slot": "LEGS",
+     "id": 14090,
+     "name": "Beaded Britches of the Eagle",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 11,
+     "modelSlot": 7,
+     "icon": "134582",
+     "display": 7533
+    },
+    {
+     "slot": "FEET",
+     "id": 14110,
+     "name": "Native Sandals",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 13,
+     "modelSlot": 8,
+     "icon": "132543",
+     "display": 12132
+    },
+    {
+     "slot": "WRIST",
+     "id": 281269,
+     "name": "Mogra's Friendship Bracelet",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": "Stamina +2",
+     "enchantId": 41,
+     "set": null,
+     "ilvl": 10,
+     "modelSlot": 9,
+     "icon": "132603",
+     "display": 2992
+    },
+    {
+     "slot": "HANDS",
+     "id": 1377,
+     "name": "Frayed Gloves",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 3,
+     "modelSlot": 10,
+     "icon": "132952",
+     "display": 11051
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 281268,
+     "name": "Depleted Ritual Band",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 9,
+     "icon": "133348"
+    },
+    {
+     "slot": "BACK",
+     "id": 2580,
+     "name": "Reinforced Linen Cape",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 12,
+     "modelSlot": 16,
+     "icon": "133759",
+     "display": 23105
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 286730,
+     "name": "Pristine Orcish Dagger",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Dagger",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 12,
+     "modelSlot": 21,
+     "icon": "135650",
+     "display": 13848
+    },
+    {
+     "slot": "RANGED",
+     "id": 11287,
+     "name": "Lesser Magic Wand",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Wand",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 15,
+     "icon": "135139"
+    }
+   ],
+   "ilvl": 5,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/115/19968627-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/115/19968627-avatar.jpg",
+   "spec": {
+    "name": "Affliction",
+    "trees": "Affliction 5"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Affliction",
+     "points": {
+      "Affliction": 5
+     },
+     "taken": {
+      "135455": 5
+     }
+    }
+   ],
+   "look": {
+    "race": 2,
+    "female": false,
+    "custom": [
+     [
+      19,
+      357
+     ],
+     [
+      20,
+      387
+     ],
+     [
+      21,
+      413
+     ],
+     [
+      22,
+      421
+     ],
+     [
+      824,
+      15782
+     ],
+     [
+      877,
+      9826
+     ],
+     [
+      9493,
+      78932
+     ]
+    ]
+   }
+  },
+  {
    "id": 2716046,
    "name": "Fezeles Il",
    "slug": "fezeles-il",
@@ -2242,7 +2452,7 @@
    "id": 7909648,
    "name": "Flexi Jr",
    "slug": "flexi-jr",
-   "level": 35,
+   "level": 36,
    "classId": 11,
    "raceId": 96,
    "rank": 3,
@@ -2590,7 +2800,7 @@
    "id": 2401182,
    "name": "Funeral Planner",
    "slug": "funeral-planner",
-   "level": 30,
+   "level": 31,
    "classId": 5,
    "raceId": 5,
    "rank": 3,
@@ -3388,7 +3598,7 @@
    "id": 786975,
    "name": "Henth Eh",
    "slug": "henth-eh",
-   "level": 41,
+   "level": 42,
    "classId": 3,
    "raceId": 2,
    "rank": 1,
@@ -4017,7 +4227,7 @@
    "id": 6896771,
    "name": "Julegris Purseweaver",
    "slug": "julegris-purseweaver",
-   "level": 30,
+   "level": 31,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -5189,7 +5399,7 @@
    "id": 6873801,
    "name": "Lib Nes",
    "slug": "lib-nes",
-   "level": 29,
+   "level": 30,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -5224,18 +5434,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 4251,
-     "name": "Hillman's Shoulders",
+     "id": 3765,
+     "name": "Brigand's Pauldrons",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 40,
      "modelSlot": 3,
-     "icon": "135039",
-     "display": 11274
+     "icon": "135034",
+     "display": 4109
     },
     {
      "slot": "SHIRT",
@@ -5413,21 +5623,22 @@
      "icon": "135490"
     }
    ],
-   "ilvl": 21,
+   "ilvl": 22,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 21"
+    "trees": "Arms 23"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 21
+      "Arms": 23
      },
      "taken": {
+      "135475": 2,
       "135476": 1,
       "135478": 2,
       "135479": 3,
@@ -5491,7 +5702,7 @@
    "id": 5828798,
    "name": "Lib Nis",
    "slug": "lib-nis",
-   "level": 36,
+   "level": 37,
    "classId": 7,
    "raceId": 6,
    "rank": 2,
@@ -8107,7 +8318,7 @@
    "id": 3705659,
    "name": "Ravi Åli",
    "slug": "ravi-%C3%A5li",
-   "level": 28,
+   "level": 29,
    "classId": 2,
    "raceId": 5,
    "rank": 2,
@@ -9214,7 +9425,7 @@
    "id": 11495149,
    "name": "Shrouded Vanish",
    "slug": "shrouded-vanish",
-   "level": 33,
+   "level": 34,
    "classId": 4,
    "raceId": 8,
    "rank": 3,
@@ -9843,7 +10054,7 @@
    "id": 6660414,
    "name": "Thomas Andre",
    "slug": "thomas-andre",
-   "level": 24,
+   "level": 25,
    "classId": 8,
    "raceId": 8,
    "rank": 3,
@@ -11795,6 +12006,51 @@
     "shrouded-vanish": 33,
     "the%C3%9Figcheese-eternal": 37,
     "thomas-andre": 24,
+    "tine-meieri": 27,
+    "tore-pang": 33,
+    "wayover-time": 26,
+    "went-raw": 29,
+    "wonko-mojo": 30
+   }
+  },
+  {
+   "at": "2026-11-10T14:18:29.835Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 32,
+    "digg-oxe": 28,
+    "ekta-ekta": 36,
+    "er-at": 30,
+    "etirel-eti": 30,
+    "ex-umbris": 37,
+    "faxe-kandi": 14,
+    "fezeles-il": 44,
+    "flexi-jr": 36,
+    "funeral-planner": 31,
+    "glim-rande": 22,
+    "gul-vik": 18,
+    "henth-eh": 42,
+    "iwearcape-irl": 39,
+    "julegris-purseweaver": 31,
+    "kala-lala": 23,
+    "kjellelvis-purseweaver": 31,
+    "klementin-nen": 33,
+    "lib-nes": 30,
+    "lib-nis": 37,
+    "l%C3%B8nne-sirup": 31,
+    "lucky-doomhowl": 36,
+    "ludine-skaar": 30,
+    "melkebart-purseweaver": 22,
+    "memento-morbis": 27,
+    "moonkyd-luffy": 23,
+    "paladin-haugen": 26,
+    "quarion-blessyou": 18,
+    "ravi-%C3%A5li": 29,
+    "ru-en": 28,
+    "ryota-oni": 29,
+    "saez-blink": 27,
+    "shrouded-vanish": 34,
+    "the%C3%9Figcheese-eternal": 37,
+    "thomas-andre": 25,
     "tine-meieri": 27,
     "tore-pang": 33,
     "wayover-time": 26,
