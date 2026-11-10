@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-10T15:18:28.804Z",
- "checkedAt": "2026-11-10T15:18:28.804Z",
+ "updatedAt": "2026-11-10T16:18:27.299Z",
+ "checkedAt": "2026-11-10T16:18:27.299Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -573,21 +573,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/219/7079387-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 17, Marksmanship 2"
+    "trees": "Beast Mastery 18, Marksmanship 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 17,
+      "Beast Mastery": 18,
       "Marksmanship": 2
      },
      "taken": {
       "134422": 5,
       "134428": 1,
       "134429": 1,
-      "134431": 2,
+      "134431": 3,
       "134432": 1,
       "134434": 2,
       "134435": 2,
@@ -2200,18 +2200,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 16659,
-     "name": "Deftkin Belt",
+     "id": 15178,
+     "name": "Potent Belt of Power",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 47,
      "modelSlot": 6,
-     "icon": "132498",
-     "display": 22432
+     "icon": "132505",
+     "display": 8196
     },
     {
      "slot": "LEGS",
@@ -2371,7 +2371,7 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 34,
+   "ilvl": 35,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
    "spec": {
@@ -3774,6 +3774,19 @@
      "icon": "237431"
     },
     {
+     "slot": "TRINKET_2",
+     "id": 2820,
+     "name": "Nifty Stopwatch",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 50,
+     "icon": "134376"
+    },
+    {
      "slot": "BACK",
      "id": 6745,
      "name": "Swiftrunner Cape",
@@ -3829,7 +3842,7 @@
      "icon": "132383"
     }
    ],
-   "ilvl": 32,
+   "ilvl": 36,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
@@ -6384,8 +6397,9 @@
      "set": null,
      "ilvl": 25,
      "modelSlot": 1,
+     "modelItem": 271751,
      "icon": "133133",
-     "display": 714381
+     "display": 757757
     },
     {
      "slot": "NECK",
@@ -6412,8 +6426,9 @@
      "set": null,
      "ilvl": 33,
      "modelSlot": 3,
+     "modelItem": 271754,
      "icon": "135038",
-     "display": 737503
+     "display": 735658
     },
     {
      "slot": "SHIRT",
@@ -6442,8 +6457,9 @@
      "set": null,
      "ilvl": 35,
      "modelSlot": 5,
+     "modelItem": 271753,
      "icon": "132718",
-     "display": 8071
+     "display": 735665
     },
     {
      "slot": "WAIST",
@@ -6457,8 +6473,9 @@
      "set": null,
      "ilvl": 35,
      "modelSlot": 6,
+     "modelItem": 271746,
      "icon": "236896",
-     "display": 714486
+     "display": 755502
     },
     {
      "slot": "LEGS",
@@ -6472,8 +6489,9 @@
      "set": null,
      "ilvl": 37,
      "modelSlot": 7,
+     "modelItem": 271752,
      "icon": "134588",
-     "display": 5469
+     "display": 735661
     },
     {
      "slot": "FEET",
@@ -6487,8 +6505,9 @@
      "set": null,
      "ilvl": 36,
      "modelSlot": 8,
+     "modelItem": 271747,
      "icon": "132542",
-     "display": 737788
+     "display": 735675
     },
     {
      "slot": "WRIST",
@@ -6517,8 +6536,9 @@
      "set": null,
      "ilvl": 37,
      "modelSlot": 10,
+     "modelItem": 271750,
      "icon": "132938",
-     "display": 4438
+     "display": 735663
     },
     {
      "slot": "FINGER_1",
@@ -6584,8 +6604,9 @@
      "set": null,
      "ilvl": 27,
      "modelSlot": 16,
+     "modelItem": 271748,
      "icon": "133762",
-     "display": 23002
+     "display": 735664
     },
     {
      "slot": "MAIN_HAND",
@@ -6600,8 +6621,9 @@
      "ilvl": 34,
      "twoHand": true,
      "modelSlot": 17,
+     "modelItem": 6679,
      "icon": "135131",
-     "display": 759062
+     "display": 1733
     },
     {
      "slot": "RANGED",
@@ -6615,6 +6637,22 @@
      "set": null,
      "ilvl": 36,
      "icon": "135614"
+    },
+    {
+     "slot": "TABARD",
+     "id": 5976,
+     "name": "Guild Tabard",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 19,
+     "modelItem": 280729,
+     "icon": "135026",
+     "display": 746013
     },
     {
      "slot": "AMMO",
@@ -6635,19 +6673,20 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 27"
+    "trees": "Beast Mastery 28"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 27
+      "Beast Mastery": 28
      },
      "taken": {
       "134422": 4,
       "134424": 1,
       "134425": 2,
+      "134426": 1,
       "134427": 1,
       "134429": 5,
       "134431": 5,
@@ -8401,18 +8440,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 15451,
-     "name": "Gargoyle Leggings",
+     "id": 15470,
+     "name": "Plainsguard Leggings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 29,
      "modelSlot": 7,
      "icon": "134583",
-     "display": 2922
+     "display": 28290
     },
     {
      "slot": "FEET",
@@ -8431,18 +8470,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 270003,
-     "name": "Garrison Cuffs",
+     "id": 15459,
+     "name": "Grimtoll Wristguards",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 28,
      "modelSlot": 9,
-     "icon": "132612",
-     "display": 14890
+     "icon": "132601",
+     "display": 23366
     },
     {
      "slot": "HANDS",
@@ -8517,21 +8556,22 @@
      "display": 730054
     }
    ],
-   "ilvl": 20,
+   "ilvl": 22,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 20"
+    "trees": "Retribution 21"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 20
+      "Retribution": 21
      },
      "taken": {
+      "135223": 1,
       "135226": 1,
       "135227": 3,
       "135229": 2,
@@ -11109,20 +11149,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-avatar.jpg",
    "spec": {
     "name": "Holy",
-    "trees": "Holy 11, Shadow Magic 4, Discipline 2"
+    "trees": "Holy 12, Shadow Magic 4, Discipline 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Holy",
      "points": {
-      "Holy": 11,
+      "Holy": 12,
       "Shadow Magic": 4,
       "Discipline": 2
      },
      "taken": {
       "135363": 4,
       "135380": 2,
+      "135390": 1,
       "135392": 1,
       "135393": 3,
       "135397": 2,
