@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-10T23:24:24.096Z",
- "checkedAt": "2026-11-10T23:24:24.096Z",
+ "updatedAt": "2026-11-11T00:18:17.889Z",
+ "checkedAt": "2026-11-11T00:18:17.889Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1787,18 +1787,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6681,
-     "name": "Thornspike",
+     "id": 6802,
+     "name": "Sword of Omen",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Dagger",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
+     "ilvl": 44,
      "modelSlot": 21,
-     "icon": "135646",
-     "display": 20534
+     "icon": "135317",
+     "display": 20010
     },
     {
      "slot": "OFF_HAND",
@@ -1817,16 +1817,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 287066,
-     "name": "Wizlo's Tuning Wrench",
-     "quality": "UNCOMMON",
+     "id": 274292,
+     "name": "Houndmaster Boomerang",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Thrown",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
-     "icon": "134520"
+     "ilvl": 36,
+     "icon": "135646"
     },
     {
      "slot": "TABARD",
@@ -1857,19 +1857,19 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 25,
+   "ilvl": 26,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 26, Assassination 2"
+    "trees": "Combat 27, Assassination 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 26,
+      "Combat": 27,
       "Assassination": 2
      },
      "taken": {
@@ -1883,7 +1883,7 @@
       "135266": 1,
       "135267": 3,
       "135268": 3,
-      "135270": 1,
+      "135270": 2,
       "135271": 2,
       "135289": 2,
       "138268": 1,
@@ -3806,6 +3806,19 @@
     },
     {
      "slot": "FINGER_1",
+     "id": 275044,
+     "name": "Bloodsport Band",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 45,
+     "icon": "133346"
+    },
+    {
+     "slot": "FINGER_2",
      "id": 6748,
      "name": "Monkey Ring",
      "quality": "UNCOMMON",
@@ -3816,19 +3829,6 @@
      "set": null,
      "ilvl": 32,
      "icon": "133356"
-    },
-    {
-     "slot": "FINGER_2",
-     "id": 17694,
-     "name": "Band of the Fist",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 28,
-     "icon": "133344"
     },
     {
      "slot": "TRINKET_1",
@@ -3900,24 +3900,24 @@
     },
     {
      "slot": "AMMO",
-     "id": 11284,
-     "name": "Accurate Slugs",
+     "id": 3033,
+     "name": "Solid Shot",
      "quality": "COMMON",
      "itemClass": 6,
      "subclass": "Bullet",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
-     "icon": "132383"
+     "ilvl": 30,
+     "icon": "132384"
     }
    ],
-   "ilvl": 36,
+   "ilvl": 37,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 31, Marksmanship 2"
+    "trees": "Beast Mastery 31, Marksmanship 4"
    },
    "talents": [
     {
@@ -3925,7 +3925,7 @@
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 31,
-      "Marksmanship": 2
+      "Marksmanship": 4
      },
      "taken": {
       "134422": 5,
@@ -3940,7 +3940,7 @@
       "134434": 2,
       "134437": 2,
       "134438": 1,
-      "134476": 2
+      "134476": 4
      }
     }
    ],
@@ -8507,6 +8507,21 @@
    "rank": 2,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 8748,
+     "name": "Double Mail Coif",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "modelSlot": 1,
+     "icon": "133141",
+     "display": 15282
+    },
+    {
      "slot": "NECK",
      "id": 281265,
      "name": "Roadwatcher's Confidence",
@@ -8566,18 +8581,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 10403,
-     "name": "Blackened Defias Belt",
+     "id": 6742,
+     "name": "Stonefist Girdle",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Defias Leather (1/5)",
-     "ilvl": 22,
+     "set": null,
+     "ilvl": 36,
      "modelSlot": 6,
-     "icon": "132515",
-     "display": 3251
+     "icon": "132524",
+     "display": 12821
     },
     {
      "slot": "LEGS",
@@ -8626,18 +8641,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 6481,
-     "name": "Dagmire Gauntlets",
+     "id": 6605,
+     "name": "Dervish Gloves of the Monkey",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 28,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 12068
+     "icon": "132958",
+     "display": 11110
     },
     {
      "slot": "FINGER_1",
@@ -8654,16 +8669,29 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 279867,
-     "name": "Slain Baron's Signet",
+     "id": 6693,
+     "name": "Agamaggan's Clutch",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 35,
+     "icon": "133722"
+    },
+    {
+     "slot": "TRINKET_1",
+     "id": 280766,
+     "name": "Satchel of Potions",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
-     "icon": "133361"
+     "ilvl": 33,
+     "icon": "133633"
     },
     {
      "slot": "BACK",
@@ -8697,22 +8725,22 @@
      "display": 730054
     }
    ],
-   "ilvl": 22,
+   "ilvl": 26,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 21"
+    "trees": "Retribution 22"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 21
+      "Retribution": 22
      },
      "taken": {
-      "135223": 1,
+      "135223": 2,
       "135226": 1,
       "135227": 3,
       "135229": 2,
