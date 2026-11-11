@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-11T05:18:21.613Z",
- "checkedAt": "2026-11-11T05:18:21.613Z",
+ "updatedAt": "2026-11-11T07:18:15.619Z",
+ "checkedAt": "2026-11-11T07:18:15.619Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -6058,19 +6058,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 279844,
-     "name": "Striking Staff",
-     "quality": "RARE",
+     "id": 275011,
+     "name": "Thud Hammer",
+     "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Staff",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
+     "ilvl": 46,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135165",
-     "display": 20259
+     "icon": "133046",
+     "display": 25139
     },
     {
      "slot": "RANGED",
@@ -6086,39 +6086,16 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 33,
+   "ilvl": 34,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/190/5828798-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/190/5828798-avatar.jpg",
    "spec": {
-    "name": "Restoration",
-    "trees": "Restoration 34, Enhancement 1"
+    "name": "Enhancement",
+    "trees": "Enhancement 34, Elemental Combat 1"
    },
    "talents": [
     {
      "active": true,
-     "name": "Restoration",
-     "points": {
-      "Restoration": 34,
-      "Enhancement": 1
-     },
-     "taken": {
-      "134185": 1,
-      "134186": 5,
-      "134187": 1,
-      "134188": 3,
-      "134189": 1,
-      "134190": 3,
-      "134192": 3,
-      "134193": 1,
-      "134194": 3,
-      "134195": 3,
-      "134199": 5,
-      "134200": 5,
-      "134217": 1
-     }
-    },
-    {
-     "active": false,
      "name": "Enhancement",
      "points": {
       "Enhancement": 34,
@@ -6139,6 +6116,29 @@
       "134216": 3,
       "134217": 3,
       "134233": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Restoration",
+     "points": {
+      "Restoration": 34,
+      "Enhancement": 1
+     },
+     "taken": {
+      "134185": 1,
+      "134186": 5,
+      "134187": 1,
+      "134188": 3,
+      "134189": 1,
+      "134190": 3,
+      "134192": 3,
+      "134193": 1,
+      "134194": 3,
+      "134195": 3,
+      "134199": 5,
+      "134200": 5,
+      "134217": 1
      }
     }
    ],
