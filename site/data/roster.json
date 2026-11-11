@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-11T12:18:22.645Z",
- "checkedAt": "2026-11-11T12:18:22.645Z",
+ "updatedAt": "2026-11-11T13:18:18.674Z",
+ "checkedAt": "2026-11-11T13:18:18.674Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1198,14 +1198,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 24"
+    "trees": "Restoration 26"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 24
+      "Restoration": 26
      },
      "taken": {
       "134372": 3,
@@ -1214,7 +1214,8 @@
       "134377": 4,
       "134379": 1,
       "134381": 3,
-      "134383": 4,
+      "134382": 1,
+      "134383": 5,
       "134418": 5
      }
     }
@@ -1976,18 +1977,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 14090,
-     "name": "Beaded Britches of the Eagle",
+     "id": 15449,
+     "name": "Ghastly Trousers",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 11,
+     "ilvl": 18,
      "modelSlot": 7,
-     "icon": "134582",
-     "display": 7533
+     "icon": "134594",
+     "display": 8956
     },
     {
      "slot": "FEET",
@@ -2006,33 +2007,33 @@
     },
     {
      "slot": "WRIST",
-     "id": 281269,
-     "name": "Mogra's Friendship Bracelet",
+     "id": 15452,
+     "name": "Featherbead Bracers",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +2",
-     "enchantId": 41,
+     "enchant": "Stamina +3",
+     "enchantId": 66,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 18,
      "modelSlot": 9,
-     "icon": "132603",
-     "display": 2992
+     "icon": "132607",
+     "display": 7812
     },
     {
      "slot": "HANDS",
-     "id": 1377,
-     "name": "Frayed Gloves",
-     "quality": "POOR",
+     "id": 4307,
+     "name": "Heavy Linen Gloves",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 3,
+     "ilvl": 10,
      "modelSlot": 10,
-     "icon": "132952",
-     "display": 11051
+     "icon": "132939",
+     "display": 2202
     },
     {
      "slot": "FINGER_1",
@@ -2054,8 +2055,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+2 All Resistances",
+     "enchantId": 65,
      "set": null,
      "ilvl": 12,
      "modelSlot": 16,
@@ -2064,50 +2065,51 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 286730,
-     "name": "Pristine Orcish Dagger",
-     "quality": "UNCOMMON",
+     "id": 15444,
+     "name": "Staff of Orgrimmar",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Dagger",
+     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 12,
-     "modelSlot": 21,
-     "icon": "135650",
-     "display": 13848
+     "ilvl": 18,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135225",
+     "display": 28228
     },
     {
      "slot": "RANGED",
-     "id": 11287,
-     "name": "Lesser Magic Wand",
+     "id": 11288,
+     "name": "Greater Magic Wand",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
-     "icon": "135139"
+     "ilvl": 23,
+     "icon": "135144"
     }
    ],
-   "ilvl": 6,
+   "ilvl": 9,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/115/19968627-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/115/19968627-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 6"
+    "trees": "Affliction 8"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 6
+      "Affliction": 8
      },
      "taken": {
       "135455": 5,
-      "135456": 1
+      "135456": 3
      }
     }
    ],
@@ -3041,16 +3043,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 6693,
-     "name": "Agamaggan's Clutch",
-     "quality": "RARE",
+     "id": 279845,
+     "name": "Solid Gold Band",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
-     "icon": "133722"
+     "ilvl": 36,
+     "icon": "133345"
     },
     {
      "slot": "TRINKET_1",
@@ -3913,32 +3915,32 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 273037,
-     "name": "Felbough Arm",
+     "id": 9418,
+     "name": "Stoneslayer",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Polearm",
-     "enchant": "Weapon Damage +5",
-     "enchantId": 1897,
+     "subclass": "Sword",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 34,
+     "ilvl": 49,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135131",
-     "display": 759062
+     "icon": "135357",
+     "display": 20193
     },
     {
      "slot": "RANGED",
-     "id": 274604,
-     "name": "Frosty Blunderbuss",
+     "id": 9412,
+     "name": "Galgann's Fireblaster",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Gun",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 40,
-     "icon": "135612"
+     "ilvl": 47,
+     "icon": "135616"
     },
     {
      "slot": "AMMO",
@@ -3954,12 +3956,12 @@
      "icon": "132383"
     }
    ],
-   "ilvl": 37,
+   "ilvl": 38,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 31, Marksmanship 4"
+    "trees": "Beast Mastery 31, Marksmanship 5"
    },
    "talents": [
     {
@@ -3967,7 +3969,7 @@
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 31,
-      "Marksmanship": 4
+      "Marksmanship": 5
      },
      "taken": {
       "134422": 5,
@@ -3982,7 +3984,7 @@
       "134434": 2,
       "134437": 2,
       "134438": 1,
-      "134476": 4
+      "134476": 5
      }
     }
    ],
@@ -5776,17 +5778,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 24"
+    "trees": "Arms 26"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 24
+      "Arms": 26
      },
      "taken": {
-      "135475": 3,
+      "135475": 4,
       "135476": 1,
       "135478": 2,
       "135479": 3,
@@ -5795,7 +5797,8 @@
       "135485": 2,
       "135486": 2,
       "135487": 3,
-      "135489": 3
+      "135489": 3,
+      "142604": 1
      }
     }
    ],
@@ -11583,18 +11586,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 7048,
-     "name": "Azure Silk Hood",
+     "id": 7050,
+     "name": "Silk Headband",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
+     "ilvl": 32,
      "modelSlot": 1,
-     "icon": "133131",
-     "display": 15283
+     "icon": "133693",
+     "display": 15863
     },
     {
      "slot": "NECK",
@@ -11731,16 +11734,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 281252,
-     "name": "Harpy Claw Ring",
+     "id": 15467,
+     "name": "Inventor's League Ring",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 26,
-     "icon": "133345"
+     "ilvl": 31,
+     "icon": "133364"
     },
     {
      "slot": "FINGER_2",
@@ -11757,47 +11760,47 @@
     },
     {
      "slot": "BACK",
-     "id": 3719,
-     "name": "Hillman's Cloak",
+     "id": 15468,
+     "name": "Windsong Drape",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": "Armor +10",
      "enchantId": 783,
      "set": null,
-     "ilvl": 30,
+     "ilvl": 29,
      "modelSlot": 16,
-     "icon": "133759",
-     "display": 23040
+     "icon": "133757",
+     "display": 28303
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6631,
-     "name": "Living Root",
+     "id": 3415,
+     "name": "Staff of the Friar",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": "Spirit +5",
      "enchantId": 851,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 26,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135162",
-     "display": 20336
+     "icon": "135169",
+     "display": 20339
     },
     {
      "slot": "RANGED",
-     "id": 5243,
-     "name": "Firebelcher",
+     "id": 7001,
+     "name": "Gravestone Scepter",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
-     "icon": "135473"
+     "ilvl": 29,
+     "icon": "135466"
     }
    ],
    "ilvl": 22,
@@ -11805,7 +11808,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-avatar.jpg",
    "spec": {
     "name": "Holy",
-    "trees": "Holy 12, Shadow Magic 4, Discipline 2"
+    "trees": "Holy 12, Shadow Magic 6, Discipline 2"
    },
    "talents": [
     {
@@ -11813,16 +11816,18 @@
      "name": "Holy",
      "points": {
       "Holy": 12,
-      "Shadow Magic": 4,
+      "Shadow Magic": 6,
       "Discipline": 2
      },
      "taken": {
+      "135360": 1,
       "135363": 4,
       "135380": 2,
       "135390": 1,
       "135392": 1,
       "135393": 3,
       "135397": 2,
+      "142597": 1,
       "142601": 5
      }
     }
