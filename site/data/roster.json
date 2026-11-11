@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-11T16:17:17.617Z",
- "checkedAt": "2026-11-11T16:17:17.617Z",
+ "updatedAt": "2026-11-11T17:17:19.405Z",
+ "checkedAt": "2026-11-11T17:17:19.405Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -4528,34 +4528,21 @@
     },
     {
      "slot": "HANDS",
-     "id": 7457,
-     "name": "Knight's Gauntlets of the Defender",
+     "id": 4107,
+     "name": "Tiger Hunter Gloves",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 37,
      "modelSlot": 10,
-     "icon": "132962",
-     "display": 25865
+     "icon": "132938",
+     "display": 4438
     },
     {
      "slot": "FINGER_1",
-     "id": 6750,
-     "name": "Snake Hoop",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 32,
-     "icon": "133348"
-    },
-    {
-     "slot": "FINGER_2",
      "id": 6414,
      "name": "Seal of Sylvanas",
      "quality": "RARE",
@@ -4566,6 +4553,19 @@
      "set": null,
      "ilvl": 29,
      "icon": "133357"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 6750,
+     "name": "Snake Hoop",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 32,
+     "icon": "133348"
     },
     {
      "slot": "TRINKET_1",
@@ -4617,14 +4617,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 25"
+    "trees": "Retribution 26"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 25
+      "Retribution": 26
      },
      "taken": {
       "134826": 1,
@@ -4637,7 +4637,8 @@
       "135231": 3,
       "135233": 3,
       "135235": 2,
-      "135236": 5
+      "135236": 5,
+      "142634": 1
      }
     }
    ],
@@ -6813,20 +6814,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 273037,
-     "name": "Felbough Arm",
+     "id": 16886,
+     "name": "Outlaw Sabre",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Polearm",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
-     "twoHand": true,
-     "modelSlot": 17,
-     "modelItem": 6679,
-     "icon": "135131",
-     "display": 1733
+     "ilvl": 32,
+     "modelSlot": 21,
+     "icon": "135343",
+     "display": 28586
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 9520,
+     "name": "Silent Hunter",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Dagger",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 41,
+     "modelSlot": 22,
+     "icon": "135654",
+     "display": 20574
     },
     {
      "slot": "RANGED",
@@ -6876,17 +6890,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 30"
+    "trees": "Beast Mastery 31"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 30
+      "Beast Mastery": 31
      },
      "taken": {
       "134422": 4,
+      "134423": 1,
       "134424": 3,
       "134425": 2,
       "134426": 1,
@@ -11560,14 +11575,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 25"
+    "trees": "Arms 26"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 25
+      "Arms": 26
      },
      "taken": {
       "135475": 1,
@@ -11581,7 +11596,8 @@
       "135485": 3,
       "135487": 3,
       "135489": 3,
-      "141974": 2
+      "141974": 2,
+      "142604": 1
      }
     }
    ],
