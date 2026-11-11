@@ -31,7 +31,7 @@ export async function itemTooltip(id, params, game) {
 }
 
 // The tooltip's body: no name (the sheet's title has it; the desktop tooltip adds its own), durability,
-// level requirement or sell price, and no links inside (they'd go nowhere here).
+// level requirement, sell price or drop source and chance, and no links inside (they'd go nowhere here).
 // worn: the character's item IDs, for the set (Wowhead's service leaves that to the page).
 // Returns { html, tag }: tag is the grey label Wowhead puts on the name's line ("SoD Phase 2"),
 // or null, for whoever draws the name to put beside it
@@ -48,7 +48,8 @@ export function tooltipBody(html, worn, missing = false) {
   const nameTable = name?.closest('table[style*="inline-table"]');
   const tag = nameTable?.querySelector('th')?.textContent.trim() || null;
   (nameTable || name)?.remove();
-  root.querySelectorAll('.whtt-sellprice').forEach((el) => el.remove());
+  // Sell price and Wowhead's extras (Dropped by, Drop Chance) go: not what the gear is about here
+  root.querySelectorAll('.whtt-sellprice, .whtt-extra').forEach((el) => el.remove());
   // The flavour text (the yellow quote at the bottom) goes too; the service has no setting
   // for it. It's the one yellow line in quotes (Item Level shares the class), with its line break
   root.querySelectorAll('span.q').forEach((el) => {

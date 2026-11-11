@@ -294,11 +294,23 @@ export function sheetInit(sheet, onClick) {
   dragToClose(sheet);
 }
 
+// Whether the last input was a pointer (touch, mouse) rather than a key
+let pointerInput = false;
+addEventListener('pointerdown', () => { pointerInput = true; }, true);
+addEventListener('keydown', () => { pointerInput = false; }, true);
+
 export function showSheet(sheet) {
   const viewport = sheet.querySelector('.sheet__scroll');
   viewport.scrollTop = 0;
   lockScroll(sheet);
   sheet.showModal();
+  // Closing hands focus back to what opened the sheet, which Safari on phones draws with a
+  // focus ring. Closed by touch or mouse, let it go; closed by keyboard, it stays where it was.
+  // Not when another dialog opened meanwhile (the focus is that one's)
+  sheet.addEventListener('close', () => {
+    if (!pointerInput || document.querySelector('dialog[open]')) return;
+    if (document.activeElement !== document.body) document.activeElement?.blur();
+  }, { once: true });
   // As in the design system: park focus on the scrolling viewport, so no button shows a
   // stray ring on open and the arrow keys scroll the list
   viewport.tabIndex = -1;
