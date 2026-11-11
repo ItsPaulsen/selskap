@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-11T20:17:21.899Z",
- "checkedAt": "2026-11-11T20:17:21.899Z",
+ "updatedAt": "2026-11-11T21:17:32.668Z",
+ "checkedAt": "2026-11-11T21:17:32.668Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3667,16 +3667,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/244/11111924-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 10"
+    "trees": "Affliction 11"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 10
+      "Affliction": 11
      },
      "taken": {
+      "135451": 1,
       "135455": 5,
       "135456": 5
      }
@@ -3728,16 +3729,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 20643,
-     "name": "Undercity Reservist's Cap",
-     "quality": "UNCOMMON",
+     "id": 274644,
+     "name": "Undying Headdress",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
-     "icon": "133117"
+     "ilvl": 48,
+     "modelSlot": 1,
+     "icon": "133119",
+     "display": 739067
     },
     {
      "slot": "NECK",
@@ -3885,16 +3888,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 12011,
-     "name": "Forest Hoop of the Beast",
-     "quality": "UNCOMMON",
+     "id": 9533,
+     "name": "Masons Fraternity Ring",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 41,
-     "icon": "133354"
+     "ilvl": 49,
+     "icon": "133345"
     },
     {
      "slot": "TRINKET_1",
@@ -3937,19 +3940,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 9418,
-     "name": "Stoneslayer",
+     "id": 9475,
+     "name": "Diabolic Skiver",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": "Weapon Damage +5",
-     "enchantId": 1897,
+     "subclass": "Polearm",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
      "ilvl": 49,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135357",
-     "display": 20193
+     "icon": "135124",
+     "display": 7437
     },
     {
      "slot": "RANGED",
@@ -3983,7 +3986,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 31, Marksmanship 6"
+    "trees": "Beast Mastery 31, Marksmanship 7"
    },
    "talents": [
     {
@@ -3991,7 +3994,7 @@
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 31,
-      "Marksmanship": 6
+      "Marksmanship": 7
      },
      "taken": {
       "134422": 5,
@@ -4006,7 +4009,7 @@
       "134434": 2,
       "134437": 2,
       "134438": 1,
-      "134473": 1,
+      "134473": 2,
       "134476": 5
      }
     },
@@ -9571,6 +9574,19 @@
      "display": 15339
     },
     {
+     "slot": "NECK",
+     "id": 274068,
+     "name": "Thermaplugg Medal of Honor",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 34,
+     "icon": "133278"
+    },
+    {
      "slot": "SHOULDER",
      "id": 4251,
      "name": "Hillman's Shoulders",
@@ -9801,24 +9817,25 @@
      "icon": "135641"
     }
    ],
-   "ilvl": 24,
+   "ilvl": 26,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/211/7332819-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/211/7332819-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 20"
+    "trees": "Combat 22"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 20
+      "Combat": 22
      },
      "taken": {
       "135238": 3,
       "135256": 2,
-      "135260": 2,
+      "135258": 1,
+      "135260": 3,
       "135262": 2,
       "135265": 1,
       "135266": 2,
@@ -10850,6 +10867,21 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 279391,
+     "name": "Taurajo Headband",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 1,
+     "icon": "133693",
+     "display": 744819
+    },
+    {
      "slot": "NECK",
      "id": 281265,
      "name": "Roadwatcher's Confidence",
@@ -10879,18 +10911,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 4916,
-     "name": "Soft Wool Vest",
-     "quality": "COMMON",
+     "id": 6503,
+     "name": "Harlequin Robes",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 5,
-     "modelSlot": 5,
-     "icon": "135018",
-     "display": 12544
+     "ilvl": 22,
+     "modelSlot": 20,
+     "icon": "132642",
+     "display": 12283
     },
     {
      "slot": "WAIST",
@@ -10982,31 +11014,31 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 17692,
-     "name": "Horn Ring",
+     "id": 5313,
+     "name": "Totemic Clan Ring",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
-     "icon": "133344"
+     "ilvl": 25,
+     "icon": "134413"
     },
     {
      "slot": "BACK",
-     "id": 5343,
-     "name": "Barkeeper's Cloak",
+     "id": 277289,
+     "name": "Traveler's Shawl",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 23,
      "modelSlot": 16,
-     "icon": "133755",
-     "display": 23088
+     "icon": "133767",
+     "display": 15061
     },
     {
      "slot": "MAIN_HAND",
@@ -11024,20 +11056,35 @@
      "display": 28568
     },
     {
+     "slot": "OFF_HAND",
+     "id": 5323,
+     "name": "Everglow Lantern",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 25,
+     "modelSlot": 23,
+     "icon": "134249",
+     "display": 753033
+    },
+    {
      "slot": "RANGED",
-     "id": 11287,
-     "name": "Lesser Magic Wand",
+     "id": 5356,
+     "name": "Branding Rod",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
-     "icon": "135139"
+     "ilvl": 27,
+     "icon": "135124"
     }
    ],
-   "ilvl": 13,
+   "ilvl": 18,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
