@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-12T22:19:51.406Z",
- "checkedAt": "2026-11-12T22:19:51.406Z",
+ "updatedAt": "2026-11-12T23:17:22.999Z",
+ "checkedAt": "2026-11-12T23:17:22.999Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -4253,8 +4253,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 32,
      "modelSlot": 5,
@@ -4283,8 +4283,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 34,
      "modelSlot": 7,
@@ -4323,18 +4323,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 14572,
-     "name": "Bristlebark Gloves",
+     "id": 14403,
+     "name": "Resilient Handgrips",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 31,
      "modelSlot": 10,
      "icon": "132955",
-     "display": 5418
+     "display": 11002
     },
     {
      "slot": "FINGER_1",
@@ -6340,14 +6340,15 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 31"
+    "trees": "Retribution 31, Holy 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 31
+      "Retribution": 31,
+      "Holy": 1
      },
      "taken": {
       "134826": 1,
@@ -6362,7 +6363,8 @@
       "135233": 3,
       "135235": 2,
       "135236": 5,
-      "142634": 5
+      "142634": 5,
+      "145961": 1
      }
     }
    ],
@@ -6692,6 +6694,19 @@
      "display": 714381
     },
     {
+     "slot": "NECK",
+     "id": 12020,
+     "name": "Thallium Choker of Power",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 36,
+     "icon": "133296"
+    },
+    {
      "slot": "SHOULDER",
      "id": 5964,
      "name": "Barbaric Shoulders",
@@ -6783,21 +6798,34 @@
     },
     {
      "slot": "HANDS",
-     "id": 270008,
-     "name": "Heat Resistant Mitts",
+     "id": 7443,
+     "name": "Sentinel Gloves of the Bandit",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 37,
      "modelSlot": 10,
-     "icon": "132949",
-     "display": 14843
+     "icon": "132939",
+     "display": 9197
     },
     {
      "slot": "FINGER_1",
+     "id": 2951,
+     "name": "Ring of the Underwood",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 36,
+     "icon": "133354"
+    },
+    {
+     "slot": "FINGER_2",
      "id": 6414,
      "name": "Seal of Sylvanas",
      "quality": "RARE",
@@ -6808,19 +6836,6 @@
      "set": null,
      "ilvl": 29,
      "icon": "133357"
-    },
-    {
-     "slot": "FINGER_2",
-     "id": 11993,
-     "name": "Clay Ring of the Monkey",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 22,
-     "icon": "133356"
     },
     {
      "slot": "TRINKET_1",
@@ -6850,49 +6865,49 @@
     },
     {
      "slot": "BACK",
-     "id": 16658,
-     "name": "Wildhunter Cloak",
+     "id": 279848,
+     "name": "Construct Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
+     "ilvl": 36,
      "modelSlot": 16,
-     "icon": "133762",
-     "display": 25910
+     "icon": "133754",
+     "display": 23137
     },
     {
      "slot": "MAIN_HAND",
-     "id": 271766,
-     "name": "Heavehammer",
+     "id": 273037,
+     "name": "Felbough Arm",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Polearm",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
+     "ilvl": 34,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133046",
-     "display": 735727
+     "icon": "135131",
+     "display": 759062
     }
    ],
-   "ilvl": 26,
+   "ilvl": 31,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/95/4346719-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/95/4346719-avatar.jpg",
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 21"
+    "trees": "Feral Combat 23"
    },
    "talents": [
     {
      "active": true,
      "name": "Feral",
      "points": {
-      "Feral Combat": 21
+      "Feral Combat": 23
      },
      "taken": {
       "134399": 5,
@@ -6902,8 +6917,9 @@
       "134407": 2,
       "134408": 2,
       "134409": 2,
-      "134411": 1,
-      "134412": 1
+      "134411": 2,
+      "134412": 1,
+      "134416": 1
      }
     }
    ],
@@ -12413,8 +12429,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 18,
      "modelSlot": 7,
@@ -12428,8 +12444,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 25,
      "modelSlot": 8,
@@ -14219,6 +14235,21 @@
    "rank": 2,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 3732,
+     "name": "Hooded Cowl",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "modelSlot": 1,
+     "icon": "133136",
+     "display": 15339
+    },
+    {
      "slot": "NECK",
      "id": 273088,
      "name": "Snake Eye Kaleidoscope",
@@ -14233,18 +14264,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 270024,
-     "name": "Bronzed Shoulderguards",
+     "id": 6388,
+     "name": "Glimmering Mail Pauldrons",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 30,
      "modelSlot": 3,
-     "icon": "135058",
-     "display": 8399
+     "icon": "135051",
+     "display": 25806
     },
     {
      "slot": "SHIRT",
@@ -14263,33 +14294,33 @@
     },
     {
      "slot": "CHEST",
-     "id": 14730,
-     "name": "War Paint Chestpiece",
+     "id": 3053,
+     "name": "Humbert's Chestpiece",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 28,
      "modelSlot": 5,
      "icon": "132624",
-     "display": 22786
+     "display": 3293
     },
     {
      "slot": "WAIST",
-     "id": 4697,
-     "name": "Burnished Girdle",
+     "id": 4712,
+     "name": "Glimmering Mail Girdle",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 29,
      "modelSlot": 6,
-     "icon": "132523",
-     "display": 12086
+     "icon": "132521",
+     "display": 25803
     },
     {
      "slot": "LEGS",
@@ -14298,8 +14329,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 29,
      "modelSlot": 7,
@@ -14409,21 +14440,22 @@
      "display": 730054
     }
    ],
-   "ilvl": 21,
+   "ilvl": 24,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/49/2755633-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/49/2755633-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 20"
+    "trees": "Retribution 23"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 20
+      "Retribution": 23
      },
      "taken": {
+      "135223": 3,
       "135226": 1,
       "135227": 3,
       "135229": 2,
