@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-12T00:17:37.906Z",
- "checkedAt": "2026-11-12T00:17:37.906Z",
+ "updatedAt": "2026-11-12T01:17:27.831Z",
+ "checkedAt": "2026-11-12T01:17:27.831Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2527,18 +2527,31 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 9492,
-     "name": "Electromagnetic Gigaflux Reactivator",
+     "id": 7720,
+     "name": "Whitemane's Chapeau",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
+     "ilvl": 44,
      "modelSlot": 1,
-     "icon": "132995",
-     "display": 15371
+     "icon": "133101",
+     "display": 16224
+    },
+    {
+     "slot": "NECK",
+     "id": 12040,
+     "name": "Forest Pendant of the Sorcerer",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 38,
+     "icon": "133288"
     },
     {
      "slot": "SHOULDER",
@@ -2577,8 +2590,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 37,
      "modelSlot": 20,
@@ -2622,8 +2635,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 36,
      "modelSlot": 8,
@@ -2647,18 +2660,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 286979,
-     "name": "Rotmender's Gloves",
+     "id": 274610,
+     "name": "Ritual-Binder's Gloves",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
-     "set": "Rotmender's Raiment (1/5)",
-     "ilvl": 22,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 42,
      "modelSlot": 10,
-     "icon": "132956",
-     "display": 12615
+     "icon": "132949",
+     "display": 740790
     },
     {
      "slot": "FINGER_1",
@@ -2688,16 +2701,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 273840,
-     "name": "Cursed Murloc Eye",
+     "id": 3456,
+     "name": "Dog Whistle",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "icon": "136155"
+     "ilvl": 30,
+     "icon": "132161"
     },
     {
      "slot": "TRINKET_2",
@@ -2757,12 +2770,12 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 31,
+   "ilvl": 35,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 16, Feral Combat 13"
+    "trees": "Restoration 16, Feral Combat 15"
    },
    "talents": [
     {
@@ -2770,7 +2783,7 @@
      "name": "Restoration",
      "points": {
       "Restoration": 16,
-      "Feral Combat": 13
+      "Feral Combat": 15
      },
      "taken": {
       "134373": 1,
@@ -2781,8 +2794,9 @@
       "134399": 3,
       "134400": 5,
       "134404": 2,
+      "134405": 1,
       "134407": 2,
-      "134409": 1,
+      "134409": 2,
       "134419": 5
      }
     }
@@ -2791,6 +2805,18 @@
     "race": 96,
     "female": true,
     "custom": [
+     [
+      901,
+      63115
+     ],
+     [
+      911,
+      63119
+     ],
+     [
+      956,
+      63124
+     ],
      [
       9033,
       60957
@@ -2862,18 +2888,6 @@
      [
       9234,
       63105
-     ],
-     [
-      901,
-      63115
-     ],
-     [
-      911,
-      63119
-     ],
-     [
-      956,
-      63124
      ]
     ]
    }
@@ -4430,18 +4444,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 250532,
-     "name": "Crusader's Silvered Chain Helm",
+     "id": 7719,
+     "name": "Raging Berserker's Helm",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 25,
+     "ilvl": 42,
      "modelSlot": 1,
-     "icon": "133139",
-     "display": 712815
+     "icon": "133127",
+     "display": 15562
     },
     {
      "slot": "SHOULDER",
@@ -4490,18 +4504,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 273023,
-     "name": "Saltscale Girdle",
+     "id": 286658,
+     "name": "Umbral Scaled Belt",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 31,
+     "ilvl": 40,
      "modelSlot": 6,
-     "icon": "132510",
-     "display": 734727
+     "icon": "132519",
+     "display": 11078
     },
     {
      "slot": "LEGS",
@@ -4520,18 +4534,18 @@
     },
     {
      "slot": "FEET",
-     "id": 273646,
-     "name": "Half-Eaten Boots",
-     "quality": "RARE",
+     "id": 9895,
+     "name": "Jazeraint Boots of the Knight",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 40,
      "modelSlot": 8,
-     "icon": "132535",
-     "display": 233
+     "icon": "132589",
+     "display": 25004
     },
     {
      "slot": "WRIST",
@@ -4555,8 +4569,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 37,
      "modelSlot": 10,
@@ -4578,16 +4592,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 6750,
-     "name": "Snake Hoop",
-     "quality": "UNCOMMON",
+     "id": 7686,
+     "name": "Ironspine's Eye",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
-     "icon": "133348"
+     "ilvl": 35,
+     "icon": "133346"
     },
     {
      "slot": "TRINKET_1",
@@ -4619,34 +4633,34 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 9449,
-     "name": "Manual Crowd Pummeler",
+     "id": 279885,
+     "name": "Ceremonial Mallet",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
+     "ilvl": 42,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133489",
-     "display": 19645
+     "icon": "133043",
+     "display": 19617
     }
    ],
-   "ilvl": 27,
+   "ilvl": 31,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 26"
+    "trees": "Retribution 28"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 26
+      "Retribution": 28
      },
      "taken": {
       "134826": 1,
@@ -4660,7 +4674,7 @@
       "135233": 3,
       "135235": 2,
       "135236": 5,
-      "142634": 1
+      "142634": 3
      }
     }
    ],
@@ -6793,16 +6807,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 276895,
-     "name": "Transformative Cocoon",
-     "quality": "UNCOMMON",
+     "id": 286646,
+     "name": "Gill's Gills",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
-     "icon": "237431"
+     "ilvl": 40,
+     "icon": "133966"
     },
     {
      "slot": "BACK",
@@ -6822,6 +6836,21 @@
     },
     {
      "slot": "MAIN_HAND",
+     "id": 6802,
+     "name": "Sword of Omen",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Sword",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 44,
+     "modelSlot": 21,
+     "icon": "135317",
+     "display": 20010
+    },
+    {
+     "slot": "OFF_HAND",
      "id": 16886,
      "name": "Outlaw Sabre",
      "quality": "RARE",
@@ -6831,42 +6860,27 @@
      "enchantId": null,
      "set": null,
      "ilvl": 32,
-     "modelSlot": 21,
+     "modelSlot": 22,
      "icon": "135343",
      "display": 28586
     },
     {
-     "slot": "OFF_HAND",
-     "id": 9520,
-     "name": "Silent Hunter",
-     "quality": "UNCOMMON",
-     "itemClass": 2,
-     "subclass": "Dagger",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 41,
-     "modelSlot": 22,
-     "icon": "135654",
-     "display": 20574
-    },
-    {
      "slot": "RANGED",
-     "id": 274084,
-     "name": "Quilboar Blaster",
+     "id": 274604,
+     "name": "Frosty Blunderbuss",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Gun",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
-     "icon": "135614"
+     "ilvl": 40,
+     "icon": "135612"
     },
     {
      "slot": "TABARD",
-     "id": 5976,
-     "name": "Guild Tabard",
+     "id": 23192,
+     "name": "Tabard of the Scarlet Crusade",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -6876,41 +6890,41 @@
      "ilvl": 1,
      "modelSlot": 19,
      "modelItem": 280729,
-     "icon": "135026",
+     "icon": "133770",
      "display": 746013
     },
     {
      "slot": "AMMO",
-     "id": 3033,
-     "name": "Solid Shot",
+     "id": 11284,
+     "name": "Accurate Slugs",
      "quality": "COMMON",
      "itemClass": 6,
      "subclass": "Bullet",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
-     "icon": "132384"
+     "ilvl": 45,
+     "icon": "132383"
     }
    ],
-   "ilvl": 34,
+   "ilvl": 35,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 31"
+    "trees": "Beast Mastery 32"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 31
+      "Beast Mastery": 32
      },
      "taken": {
       "134422": 4,
       "134423": 1,
-      "134424": 3,
+      "134424": 4,
       "134425": 2,
       "134426": 1,
       "134427": 1,
@@ -10294,18 +10308,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 270032,
-     "name": "Cultist's Armguards",
+     "id": 274599,
+     "name": "Oathbound Bracers",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
+     "ilvl": 39,
      "modelSlot": 9,
      "icon": "132611",
-     "display": 11343
+     "display": 740788
     },
     {
      "slot": "HANDS",
@@ -10391,33 +10405,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 16886,
-     "name": "Outlaw Sabre",
+     "id": 279887,
+     "name": "I'lalai Flayer",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Axe",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 42,
+     "modelSlot": 21,
+     "icon": "132397",
+     "display": 741010
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 6802,
+     "name": "Sword of Omen",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
-     "modelSlot": 21,
-     "icon": "135343",
-     "display": 28586
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 6681,
-     "name": "Thornspike",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Dagger",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 32,
+     "ilvl": 44,
      "modelSlot": 22,
-     "icon": "135646",
-     "display": 20534
+     "icon": "135317",
+     "display": 20010
     },
     {
      "slot": "RANGED",
@@ -10446,26 +10460,26 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 29,
+   "ilvl": 31,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 25, Assassination 2"
+    "trees": "Combat 27, Assassination 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 25,
+      "Combat": 27,
       "Assassination": 2
      },
      "taken": {
       "135238": 3,
       "135253": 2,
       "135256": 2,
-      "135257": 4,
+      "135257": 5,
       "135258": 1,
       "135260": 3,
       "135265": 1,
@@ -10473,7 +10487,8 @@
       "135267": 3,
       "135268": 3,
       "135271": 2,
-      "145370": 1
+      "145370": 1,
+      "145965": 1
      }
     }
    ],
@@ -10551,18 +10566,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 10774,
-     "name": "Fleshhide Shoulders",
+     "id": 274607,
+     "name": "Viscera Spaulders",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 41,
      "modelSlot": 3,
-     "icon": "135059",
-     "display": 28744
+     "icon": "135047",
+     "display": 740803
     },
     {
      "slot": "SHIRT",
@@ -10616,8 +10631,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Spell Power +4 and Armor +24",
+     "enchantId": 8485,
      "set": "Chain of the Scarlet Crusade (2/6)",
      "ilvl": 44,
      "modelSlot": 7,
@@ -10786,7 +10801,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 25, Restoration 7"
+    "trees": "Enhancement 25, Restoration 9"
    },
    "talents": [
     {
@@ -10794,11 +10809,12 @@
      "name": "Enhancement",
      "points": {
       "Enhancement": 25,
-      "Restoration": 7
+      "Restoration": 9
      },
      "taken": {
       "134190": 5,
-      "134195": 2,
+      "134195": 3,
+      "134196": 1,
       "134203": 2,
       "134204": 1,
       "134205": 2,
