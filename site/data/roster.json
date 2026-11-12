@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-12T13:17:24.882Z",
- "checkedAt": "2026-11-12T13:17:24.882Z",
+ "updatedAt": "2026-11-12T14:17:23.061Z",
+ "checkedAt": "2026-11-12T14:17:23.061Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -376,7 +376,7 @@
    "id": 7079387,
    "name": "Digg Oxe",
    "slug": "digg-oxe",
-   "level": 30,
+   "level": 31,
    "classId": 3,
    "raceId": 6,
    "rank": 3,
@@ -1018,7 +1018,7 @@
    "id": 5707107,
    "name": "Er At",
    "slug": "er-at",
-   "level": 35,
+   "level": 36,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -1625,18 +1625,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 4724,
-     "name": "Humbert's Helm",
+     "id": 8176,
+     "name": "Nightscape Headband",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
+     "ilvl": 41,
      "modelSlot": 1,
-     "icon": "133122",
-     "display": 21302
+     "icon": "132513",
+     "display": 15321
     },
     {
      "slot": "NECK",
@@ -1808,9 +1808,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 42,
-     "modelSlot": 16,
-     "icon": "133758",
-     "display": 15110
+     "icon": "133758"
     },
     {
      "slot": "MAIN_HAND",
@@ -1889,19 +1887,20 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 30, Assassination 2"
+    "trees": "Combat 31, Assassination 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 30,
+      "Combat": 31,
       "Assassination": 2
      },
      "taken": {
       "135238": 3,
       "135253": 2,
+      "135254": 1,
       "135256": 2,
       "135257": 1,
       "135258": 1,
@@ -2542,7 +2541,7 @@
    "id": 7909648,
    "name": "Flexi Jr",
    "slug": "flexi-jr",
-   "level": 40,
+   "level": 41,
    "classId": 11,
    "raceId": 96,
    "rank": 3,
@@ -2764,19 +2763,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 274606,
-     "name": "Bloodspine Staff",
+     "id": 279885,
+     "name": "Ceremonial Mallet",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Staff",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 41,
+     "ilvl": 42,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135468",
-     "display": 752301
+     "icon": "133043",
+     "display": 19617
     },
     {
      "slot": "RANGED",
@@ -2792,20 +2791,20 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 35,
+   "ilvl": 36,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-avatar.jpg",
    "spec": {
-    "name": "Restoration",
-    "trees": "Restoration 16, Feral Combat 15"
+    "name": "Feral",
+    "trees": "Feral Combat 16, Restoration 16"
    },
    "talents": [
     {
      "active": true,
-     "name": "Restoration",
+     "name": "Feral",
      "points": {
-      "Restoration": 16,
-      "Feral Combat": 15
+      "Feral Combat": 16,
+      "Restoration": 16
      },
      "taken": {
       "134373": 1,
@@ -2818,6 +2817,7 @@
       "134404": 2,
       "134405": 1,
       "134407": 2,
+      "134408": 1,
       "134409": 2,
       "134419": 5
      }
@@ -3759,7 +3759,7 @@
    "id": 786975,
    "name": "Henth Eh",
    "slug": "henth-eh",
-   "level": 48,
+   "level": 49,
    "classId": 3,
    "raceId": 2,
    "rank": 1,
@@ -4459,7 +4459,7 @@
    "id": 6896771,
    "name": "Julegris Purseweaver",
    "slug": "julegris-purseweaver",
-   "level": 37,
+   "level": 38,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -5635,7 +5635,7 @@
    "id": 6873801,
    "name": "Lib Nes",
    "slug": "lib-nes",
-   "level": 35,
+   "level": 36,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -6630,7 +6630,7 @@
    "id": 2522593,
    "name": "Lucky Doomhowl",
    "slug": "lucky-doomhowl",
-   "level": 41,
+   "level": 42,
    "classId": 3,
    "raceId": 2,
    "rank": 3,
@@ -6936,19 +6936,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 32"
+    "trees": "Beast Mastery 33"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 32
+      "Beast Mastery": 33
      },
      "taken": {
       "134422": 4,
       "134423": 1,
-      "134424": 4,
+      "134424": 5,
       "134425": 2,
       "134426": 1,
       "134427": 1,
@@ -7902,7 +7902,7 @@
    "id": 13493263,
    "name": "Metoprolol Sandoz",
    "slug": "metoprolol-sandoz",
-   "level": 34,
+   "level": 35,
    "classId": 4,
    "raceId": 5,
    "rank": 3,
@@ -8042,18 +8042,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 4253,
-     "name": "Toughened Leather Gloves",
+     "id": 7690,
+     "name": "Ebon Vise",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +3 and Armor +24",
      "enchantId": 8484,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 35,
      "modelSlot": 10,
      "modelItem": 4914,
-     "icon": "132958",
+     "icon": "132966",
      "display": 16319
     },
     {
@@ -8162,20 +8162,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/15/13493263-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 20, Assassination 5"
+    "trees": "Combat 21, Assassination 5"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 20,
+      "Combat": 21,
       "Assassination": 5
      },
      "taken": {
       "135238": 3,
       "135252": 5,
       "135256": 2,
+      "135258": 1,
       "135260": 3,
       "135265": 1,
       "135266": 2,
@@ -9003,7 +9004,7 @@
    "id": 3705659,
    "name": "Ravi Åli",
    "slug": "ravi-%C3%A5li",
-   "level": 34,
+   "level": 35,
    "classId": 2,
    "raceId": 5,
    "rank": 2,
@@ -10251,7 +10252,7 @@
    "id": 11495149,
    "name": "Shrouded Vanish",
    "slug": "shrouded-vanish",
-   "level": 38,
+   "level": 39,
    "classId": 4,
    "raceId": 8,
    "rank": 3,
@@ -10586,7 +10587,7 @@
    "id": 5902390,
    "name": "Theßigcheese Eternal",
    "slug": "the%C3%9Figcheese-eternal",
-   "level": 43,
+   "level": 45,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -11504,7 +11505,7 @@
    "id": 582442,
    "name": "Tore Pang",
    "slug": "tore-pang",
-   "level": 36,
+   "level": 37,
    "classId": 1,
    "raceId": 2,
    "rank": 1,
@@ -12146,7 +12147,7 @@
    "id": 10922171,
    "name": "Went Raw",
    "slug": "went-raw",
-   "level": 33,
+   "level": 34,
    "classId": 9,
    "raceId": 5,
    "rank": 3,
@@ -13046,6 +13047,52 @@
     "tore-pang": 36,
     "wayover-time": 32,
     "went-raw": 33,
+    "wonko-mojo": 32
+   }
+  },
+  {
+   "at": "2026-11-12T14:17:23.061Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 39,
+    "digg-oxe": 31,
+    "ekta-ekta": 41,
+    "er-at": 36,
+    "etirel-eti": 33,
+    "ex-umbris": 42,
+    "faxe-kandi": 18,
+    "fezeles-il": 51,
+    "flexi-jr": 41,
+    "funeral-planner": 34,
+    "glim-rande": 22,
+    "gul-vik": 20,
+    "henth-eh": 49,
+    "iwearcape-irl": 46,
+    "julegris-purseweaver": 38,
+    "kala-lala": 23,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 34,
+    "lib-nes": 36,
+    "lib-nis": 43,
+    "l%C3%B8nne-sirup": 36,
+    "lucky-doomhowl": 42,
+    "ludine-skaar": 33,
+    "melkebart-purseweaver": 22,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 35,
+    "moonkyd-luffy": 27,
+    "paladin-haugen": 31,
+    "quarion-blessyou": 19,
+    "ravi-%C3%A5li": 35,
+    "ru-en": 33,
+    "ryota-oni": 32,
+    "saez-blink": 29,
+    "shrouded-vanish": 39,
+    "the%C3%9Figcheese-eternal": 45,
+    "thomas-andre": 26,
+    "tine-meieri": 33,
+    "tore-pang": 37,
+    "wayover-time": 32,
+    "went-raw": 34,
     "wonko-mojo": 32
    }
   }
