@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-12T07:17:18.303Z",
- "checkedAt": "2026-11-12T07:17:18.303Z",
+ "updatedAt": "2026-11-12T08:17:17.113Z",
+ "checkedAt": "2026-11-12T08:17:17.113Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3028,18 +3028,18 @@
     },
     {
      "slot": "FEET",
-     "id": 271214,
-     "name": "Rotmender's Treads",
+     "id": 279843,
+     "name": "Enchanted Sandals",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
-     "set": "Rotmender's Raiment (1/5)",
-     "ilvl": 24,
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 36,
      "modelSlot": 8,
      "icon": "132539",
-     "display": 734651
+     "display": 3755
     },
     {
      "slot": "WRIST",
@@ -3058,18 +3058,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 4318,
-     "name": "Gloves of Meditation",
-     "quality": "UNCOMMON",
+     "id": 273034,
+     "name": "Ephemeral Grips",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 32,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 4620
+     "icon": "132958",
+     "display": 737496
     },
     {
      "slot": "FINGER_1",
@@ -3127,18 +3127,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 2816,
-     "name": "Death Speaker Scepter",
+     "id": 6691,
+     "name": "Swinetusk Shank",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
+     "ilvl": 35,
      "modelSlot": 21,
-     "icon": "133482",
-     "display": 19669
+     "icon": "133723",
+     "display": 12880
     },
     {
      "slot": "OFF_HAND",
@@ -3169,7 +3169,7 @@
      "icon": "135466"
     }
    ],
-   "ilvl": 27,
+   "ilvl": 28,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-avatar.jpg",
    "spec": {
@@ -5775,18 +5775,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 6481,
-     "name": "Dagmire Gauntlets",
+     "id": 4107,
+     "name": "Tiger Hunter Gloves",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 37,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 12068
+     "icon": "132938",
+     "display": 4438
     },
     {
      "slot": "FINGER_1",
@@ -5831,18 +5831,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 7683,
-     "name": "Bloody Brass Knuckles",
+     "id": 270018,
+     "name": "Hammerbone",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Fist Weapon",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
-     "modelSlot": 21,
-     "icon": "132945",
-     "display": 15720
+     "ilvl": 24,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "133052",
+     "display": 19545
     },
     {
      "slot": "RANGED",
@@ -6192,35 +6193,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/190/5828798-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/190/5828798-avatar.jpg",
    "spec": {
-    "name": "Restoration",
-    "trees": "Restoration 34, Enhancement 3"
+    "name": "Enhancement",
+    "trees": "Enhancement 34, Elemental Combat 3"
    },
    "talents": [
     {
      "active": true,
-     "name": "Restoration",
-     "points": {
-      "Restoration": 34,
-      "Enhancement": 3
-     },
-     "taken": {
-      "134185": 1,
-      "134186": 5,
-      "134187": 1,
-      "134188": 3,
-      "134189": 1,
-      "134190": 3,
-      "134192": 3,
-      "134193": 1,
-      "134194": 3,
-      "134195": 3,
-      "134199": 5,
-      "134200": 5,
-      "134217": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Enhancement",
      "points": {
       "Enhancement": 34,
@@ -6241,6 +6219,29 @@
       "134216": 3,
       "134217": 3,
       "134233": 3
+     }
+    },
+    {
+     "active": false,
+     "name": "Restoration",
+     "points": {
+      "Restoration": 34,
+      "Enhancement": 3
+     },
+     "taken": {
+      "134185": 1,
+      "134186": 5,
+      "134187": 1,
+      "134188": 3,
+      "134189": 1,
+      "134190": 3,
+      "134192": 3,
+      "134193": 1,
+      "134194": 3,
+      "134195": 3,
+      "134199": 5,
+      "134200": 5,
+      "134217": 3
      }
     }
    ],
