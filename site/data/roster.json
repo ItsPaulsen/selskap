@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-12T16:20:19.681Z",
- "checkedAt": "2026-11-12T16:20:19.681Z",
+ "updatedAt": "2026-11-12T17:17:25.669Z",
+ "checkedAt": "2026-11-12T17:17:25.669Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1040,10 +1040,23 @@
      "display": 744819
     },
     {
+     "slot": "NECK",
+     "id": 6695,
+     "name": "Stygian Bone Amulet",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 34,
+     "icon": "133291"
+    },
+    {
      "slot": "SHOULDER",
-     "id": 9850,
-     "name": "Conjurer's Mantle of the Prophet",
-     "quality": "UNCOMMON",
+     "id": 4197,
+     "name": "Berylline Pads",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
@@ -1187,18 +1200,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15443,
-     "name": "Kris of Orgrimmar",
+     "id": 6691,
+     "name": "Swinetusk Shank",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 35,
      "modelSlot": 21,
-     "icon": "135641",
-     "display": 28199
+     "icon": "133723",
+     "display": 12880
     },
     {
      "slot": "OFF_HAND",
@@ -1214,26 +1227,42 @@
      "modelSlot": 23,
      "icon": "1063033",
      "display": 753020
+    },
+    {
+     "slot": "TABARD",
+     "id": 23192,
+     "name": "Tabard of the Scarlet Crusade",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 19,
+     "icon": "133770",
+     "display": 700415
     }
    ],
-   "ilvl": 22,
+   "ilvl": 25,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 28"
+    "trees": "Restoration 31"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 28
+      "Restoration": 31
      },
      "taken": {
+      "134371": 1,
       "134372": 3,
       "134373": 1,
-      "134374": 2,
+      "134374": 4,
       "134375": 3,
       "134377": 4,
       "134379": 1,
@@ -5701,18 +5730,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 250489,
-     "name": "Guard's Chain Shirt",
-     "quality": "RARE",
+     "id": 4119,
+     "name": "Raptor Hunter Tunic",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 43,
      "modelSlot": 5,
-     "icon": "132631",
-     "display": 712818
+     "icon": "132722",
+     "display": 4451
     },
     {
      "slot": "WAIST",
@@ -5746,18 +5775,18 @@
     },
     {
      "slot": "FEET",
-     "id": 250620,
-     "name": "Gemmed Copper Boots",
-     "quality": "RARE",
+     "id": 7751,
+     "name": "Vorrel's Boots",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 35,
      "modelSlot": 8,
-     "icon": "132554",
-     "display": 712956
+     "icon": "132537",
+     "display": 9169
     },
     {
      "slot": "WRIST",
@@ -5832,56 +5861,73 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 270018,
-     "name": "Hammerbone",
+     "id": 7717,
+     "name": "Ravager",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 42,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133052",
-     "display": 19545
+     "icon": "135575",
+     "display": 15576
     },
     {
      "slot": "RANGED",
-     "id": 3742,
-     "name": "Bow of Plunder",
-     "quality": "UNCOMMON",
+     "id": 274084,
+     "name": "Quilboar Blaster",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Bow",
+     "subclass": "Gun",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
-     "icon": "135490"
+     "ilvl": 36,
+     "icon": "135614"
+    },
+    {
+     "slot": "TABARD",
+     "id": 23192,
+     "name": "Tabard of the Scarlet Crusade",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 19,
+     "icon": "133770",
+     "display": 700415
     }
    ],
-   "ilvl": 22,
+   "ilvl": 27,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 28"
+    "trees": "Arms 31"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 28
+      "Arms": 31
      },
      "taken": {
+      "135472": 1,
       "135475": 5,
       "135476": 1,
       "135478": 2,
       "135479": 3,
       "135481": 3,
+      "135482": 1,
       "135483": 2,
-      "135485": 2,
+      "135485": 3,
       "135486": 2,
       "135487": 3,
       "135489": 3,
@@ -8437,24 +8483,24 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/70/14113094-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 13, Fury 5"
+    "trees": "Protection 18"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 13,
-      "Fury": 5
+      "Protection": 18
      },
      "taken": {
-      "135470": 5,
+      "135497": 1,
+      "135499": 2,
       "135500": 3,
+      "135501": 1,
       "135502": 2,
-      "135503": 1,
-      "135506": 1,
+      "135503": 3,
       "135507": 5,
-      "145864": 1
+      "142602": 1
      }
     }
    ],
@@ -12288,18 +12334,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 286979,
-     "name": "Rotmender's Gloves",
-     "quality": "RARE",
+     "id": 7366,
+     "name": "Elder's Gloves of Shadow Wrath",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Rotmender's Raiment (1/5)",
-     "ilvl": 22,
+     "set": null,
+     "ilvl": 32,
      "modelSlot": 10,
-     "icon": "132956",
-     "display": 12615
+     "icon": "132951",
+     "display": 16601
     },
     {
      "slot": "FINGER_1",
@@ -12372,7 +12418,7 @@
      "icon": "135466"
     }
    ],
-   "ilvl": 26,
+   "ilvl": 27,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/187/10922171-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/187/10922171-avatar.jpg",
    "spec": {
