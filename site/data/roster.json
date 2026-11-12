@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-12T14:17:23.061Z",
- "checkedAt": "2026-11-12T14:17:23.061Z",
+ "updatedAt": "2026-11-12T15:17:22.025Z",
+ "checkedAt": "2026-11-12T15:17:22.025Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2122,7 +2122,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/115/19968627-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 8, Demonology 1"
+    "trees": "Affliction 8, Demonology 3"
    },
    "talents": [
     {
@@ -2130,10 +2130,10 @@
      "name": "Affliction",
      "points": {
       "Affliction": 8,
-      "Demonology": 1
+      "Demonology": 3
      },
      "taken": {
-      "135437": 1,
+      "135437": 3,
       "135455": 5,
       "135456": 3
      }
@@ -11512,18 +11512,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 250528,
-     "name": "Veteran's Silvered Chain Helm",
+     "id": 7719,
+     "name": "Raging Berserker's Helm",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 25,
+     "ilvl": 42,
      "modelSlot": 1,
-     "icon": "133141",
-     "display": 712829
+     "icon": "133127",
+     "display": 15562
     },
     {
      "slot": "NECK",
@@ -11540,18 +11540,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 15698,
-     "name": "Wrangling Spaulders",
-     "quality": "UNCOMMON",
+     "id": 7718,
+     "name": "Herod's Shoulder",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 38,
+     "ilvl": 42,
      "modelSlot": 3,
-     "icon": "135045",
-     "display": 26419
+     "icon": "135032",
+     "display": 15575
     },
     {
      "slot": "SHIRT",
@@ -11727,50 +11727,65 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6687,
-     "name": "Corpsemaker",
+     "id": 7717,
+     "name": "Ravager",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Axe",
-     "enchant": "Weapon Damage +5",
-     "enchantId": 1897,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 34,
+     "ilvl": 42,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135562",
-     "display": 22217
+     "icon": "135575",
+     "display": 15576
     },
     {
      "slot": "RANGED",
-     "id": 274084,
-     "name": "Quilboar Blaster",
-     "quality": "RARE",
+     "id": 17042,
+     "name": "Nail Spitter",
+     "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Gun",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
-     "icon": "135614"
+     "ilvl": 38,
+     "icon": "135610"
+    },
+    {
+     "slot": "TABARD",
+     "id": 23192,
+     "name": "Tabard of the Scarlet Crusade",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 19,
+     "icon": "133770",
+     "display": 700415
     }
    ],
-   "ilvl": 32,
+   "ilvl": 34,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 27"
+    "trees": "Arms 28"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 27
+      "Arms": 28
      },
      "taken": {
-      "135475": 1,
+      "135475": 2,
       "135476": 1,
       "135478": 2,
       "135479": 3,
@@ -12361,20 +12376,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/187/10922171-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 24"
+    "trees": "Affliction 25"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 24
+      "Affliction": 25
      },
      "taken": {
       "135442": 3,
       "135443": 1,
       "135445": 2,
       "135449": 3,
+      "135450": 1,
       "135451": 3,
       "135454": 2,
       "135455": 5,
@@ -12774,52 +12790,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-11T10:18:16.879Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 35,
-    "digg-oxe": 30,
-    "ekta-ekta": 38,
-    "er-at": 31,
-    "etirel-eti": 30,
-    "ex-umbris": 39,
-    "faxe-kandi": 16,
-    "fezeles-il": 48,
-    "flexi-jr": 38,
-    "funeral-planner": 33,
-    "glim-rande": 22,
-    "gul-vik": 19,
-    "henth-eh": 45,
-    "iwearcape-irl": 43,
-    "julegris-purseweaver": 34,
-    "kala-lala": 23,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 34,
-    "lib-nes": 31,
-    "lib-nis": 41,
-    "l%C3%B8nne-sirup": 32,
-    "lucky-doomhowl": 38,
-    "ludine-skaar": 32,
-    "melkebart-purseweaver": 22,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 33,
-    "moonkyd-luffy": 25,
-    "paladin-haugen": 29,
-    "quarion-blessyou": 19,
-    "ravi-%C3%A5li": 31,
-    "ru-en": 31,
-    "ryota-oni": 30,
-    "saez-blink": 29,
-    "shrouded-vanish": 36,
-    "the%C3%9Figcheese-eternal": 40,
-    "thomas-andre": 26,
-    "tine-meieri": 30,
-    "tore-pang": 34,
-    "wayover-time": 29,
-    "went-raw": 31,
-    "wonko-mojo": 32
-   }
-  },
   {
    "at": "2026-11-11T14:18:27.456Z",
    "levels": {
