@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-12T10:17:20.585Z",
- "checkedAt": "2026-11-12T10:17:20.585Z",
+ "updatedAt": "2026-11-12T13:17:24.882Z",
+ "checkedAt": "2026-11-12T13:17:24.882Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3823,45 +3823,46 @@
     },
     {
      "slot": "CHEST",
-     "id": 273026,
-     "name": "Garb of Florid Feathers",
-     "quality": "RARE",
+     "id": 17777,
+     "name": "Relentless Chain",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Attack Power +4 and Armor +16",
-     "enchantId": 8483,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 31,
-     "icon": "133684"
+     "ilvl": 49,
+     "modelSlot": 5,
+     "icon": "132629",
+     "display": 24402
     },
     {
      "slot": "WAIST",
-     "id": 252459,
-     "name": "Prowler's Leather Belt",
-     "quality": "RARE",
+     "id": 17778,
+     "name": "Sagebrush Girdle",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
-     "icon": "236918"
+     "ilvl": 49,
+     "icon": "132514"
     },
     {
      "slot": "LEGS",
-     "id": 274602,
-     "name": "Brinebelly Leggings",
+     "id": 17754,
+     "name": "Infernal Trickster Leggings",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Spell Power +4 and Armor +24",
-     "enchantId": 8485,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 40,
+     "ilvl": 50,
      "modelSlot": 7,
-     "modelItem": 5961,
-     "icon": "134636",
-     "display": 9018
+     "icon": "134706",
+     "display": 4475
     },
     {
      "slot": "FEET",
@@ -3881,19 +3882,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 274599,
-     "name": "Oathbound Bracers",
+     "id": 17714,
+     "name": "Bracers of the Stone Princess",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 39,
+     "ilvl": 54,
      "modelSlot": 9,
-     "modelItem": 279177,
-     "icon": "132611",
-     "display": 744641
+     "icon": "132613",
+     "display": 22938
     },
     {
      "slot": "HANDS",
@@ -3991,37 +3991,37 @@
     },
     {
      "slot": "RANGED",
-     "id": 9412,
-     "name": "Galgann's Fireblaster",
+     "id": 17753,
+     "name": "Verdant Keeper's Aim",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Gun",
+     "subclass": "Bow",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
-     "icon": "135616"
+     "ilvl": 53,
+     "icon": "135491"
     },
     {
      "slot": "AMMO",
-     "id": 11284,
-     "name": "Accurate Slugs",
+     "id": 11285,
+     "name": "Jagged Arrow",
      "quality": "COMMON",
      "itemClass": 6,
-     "subclass": "Bullet",
+     "subclass": "Arrow",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 45,
-     "icon": "132383"
+     "icon": "135661"
     }
    ],
-   "ilvl": 42,
+   "ilvl": 46,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 31, Marksmanship 8"
+    "trees": "Beast Mastery 31, Marksmanship 9"
    },
    "talents": [
     {
@@ -4029,7 +4029,7 @@
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 31,
-      "Marksmanship": 8
+      "Marksmanship": 9
      },
      "taken": {
       "134422": 5,
@@ -4044,7 +4044,7 @@
       "134434": 2,
       "134437": 2,
       "134438": 1,
-      "134473": 3,
+      "134473": 4,
       "134476": 5
      }
     },
@@ -10520,14 +10520,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 27, Assassination 2"
+    "trees": "Combat 28, Assassination 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 27,
+      "Combat": 28,
       "Assassination": 2
      },
      "taken": {
@@ -10543,7 +10543,7 @@
       "135268": 3,
       "135271": 2,
       "145370": 1,
-      "145965": 1
+      "145965": 2
      }
     }
    ],
@@ -12773,52 +12773,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-11T02:18:18.516Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 34,
-    "digg-oxe": 30,
-    "ekta-ekta": 38,
-    "er-at": 30,
-    "etirel-eti": 30,
-    "ex-umbris": 38,
-    "faxe-kandi": 15,
-    "fezeles-il": 48,
-    "flexi-jr": 37,
-    "funeral-planner": 32,
-    "glim-rande": 22,
-    "gul-vik": 19,
-    "henth-eh": 44,
-    "iwearcape-irl": 43,
-    "julegris-purseweaver": 34,
-    "kala-lala": 23,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 34,
-    "lib-nes": 30,
-    "lib-nis": 41,
-    "l%C3%B8nne-sirup": 32,
-    "lucky-doomhowl": 38,
-    "ludine-skaar": 32,
-    "melkebart-purseweaver": 22,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 33,
-    "moonkyd-luffy": 25,
-    "paladin-haugen": 29,
-    "quarion-blessyou": 19,
-    "ravi-%C3%A5li": 31,
-    "ru-en": 31,
-    "ryota-oni": 29,
-    "saez-blink": 29,
-    "shrouded-vanish": 36,
-    "the%C3%9Figcheese-eternal": 40,
-    "thomas-andre": 26,
-    "tine-meieri": 30,
-    "tore-pang": 34,
-    "wayover-time": 29,
-    "went-raw": 31,
-    "wonko-mojo": 32
-   }
-  },
   {
    "at": "2026-11-11T10:18:16.879Z",
    "levels": {
