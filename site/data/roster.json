@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-13T17:17:43.661Z",
- "checkedAt": "2026-11-13T17:17:43.661Z",
+ "updatedAt": "2026-11-13T18:17:41.104Z",
+ "checkedAt": "2026-11-13T18:17:41.104Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2226,14 +2226,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-avatar.jpg",
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 24"
+    "trees": "Feral Combat 25"
    },
    "talents": [
     {
      "active": true,
      "name": "Feral",
      "points": {
-      "Feral Combat": 24
+      "Feral Combat": 25
      },
      "taken": {
       "134399": 5,
@@ -2246,7 +2246,7 @@
       "134410": 1,
       "134411": 2,
       "134412": 1,
-      "134413": 2,
+      "134413": 3,
       "134416": 1
      }
     }
@@ -3080,6 +3080,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 11122,
+     "name": "Carrot on a Stick",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 50,
+     "icon": "134010"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 10455,
      "name": "Chained Essence of Eranikus",
      "quality": "UNCOMMON",
@@ -3090,19 +3103,6 @@
      "set": null,
      "ilvl": 60,
      "icon": "135229"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 17774,
-     "name": "Mark of the Chosen",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 48,
-     "icon": "133441"
     },
     {
      "slot": "BACK",
@@ -3181,7 +3181,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 31, Assassination 13"
+    "trees": "Combat 31, Assassination 14"
    },
    "talents": [
     {
@@ -3189,11 +3189,12 @@
      "name": "Combat",
      "points": {
       "Combat": 31,
-      "Assassination": 13
+      "Assassination": 14
      },
      "taken": {
       "135238": 3,
       "135246": 2,
+      "135248": 1,
       "135251": 3,
       "135252": 5,
       "135254": 1,
@@ -3218,10 +3219,11 @@
      "name": "Subtlety",
      "points": {
       "Subtlety": 30,
-      "Combat": 13
+      "Combat": 15
      },
      "taken": {
       "135238": 3,
+      "135262": 2,
       "135265": 1,
       "135267": 2,
       "135268": 3,
@@ -6328,31 +6330,31 @@
     },
     {
      "slot": "HANDS",
-     "id": 4107,
-     "name": "Tiger Hunter Gloves",
+     "id": 270075,
+     "name": "Fists of Impending Doom",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 37,
+     "ilvl": 42,
      "modelSlot": 10,
-     "icon": "132938",
-     "display": 4438
+     "icon": "132946",
+     "display": 16681
     },
     {
      "slot": "FINGER_1",
-     "id": 270081,
-     "name": "Purified Ring",
+     "id": 11118,
+     "name": "Archaedic Stone of Strength",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
-     "icon": "133343"
+     "ilvl": 47,
+     "icon": "135241"
     },
     {
      "slot": "FINGER_2",
@@ -6412,12 +6414,12 @@
      "display": 19617
     }
    ],
-   "ilvl": 35,
+   "ilvl": 36,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 31, Holy 3"
+    "trees": "Retribution 31, Holy 4"
    },
    "talents": [
     {
@@ -6425,7 +6427,7 @@
      "name": "Retribution",
      "points": {
       "Retribution": 31,
-      "Holy": 3
+      "Holy": 4
      },
      "taken": {
       "134826": 1,
@@ -6441,7 +6443,7 @@
       "135235": 2,
       "135236": 5,
       "142634": 5,
-      "145961": 3
+      "145961": 4
      }
     }
    ],
@@ -8525,18 +8527,19 @@
     },
     {
      "slot": "FEET",
-     "id": 6423,
-     "name": "Blackforge Greaves",
-     "quality": "UNCOMMON",
+     "id": 9398,
+     "name": "Worn Running Boots",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
+     "ilvl": 42,
      "modelSlot": 8,
-     "icon": "132539",
-     "display": 4734
+     "modelItem": 271747,
+     "icon": "132536",
+     "display": 735675
     },
     {
      "slot": "WRIST",
@@ -8715,7 +8718,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 33, Marksmanship 3"
+    "trees": "Beast Mastery 33, Marksmanship 4"
    },
    "talents": [
     {
@@ -8723,7 +8726,7 @@
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 33,
-      "Marksmanship": 3
+      "Marksmanship": 4
      },
      "taken": {
       "134422": 4,
@@ -8738,7 +8741,7 @@
       "134435": 1,
       "134437": 2,
       "134438": 5,
-      "134476": 3
+      "134476": 4
      }
     }
    ],
@@ -14097,18 +14100,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 6460,
-     "name": "Cobrahn's Grasp",
-     "quality": "RARE",
+     "id": 270087,
+     "name": "Thick Ogre's Belt",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 22,
+     "ilvl": 43,
      "modelSlot": 6,
-     "icon": "132492",
-     "display": 11623
+     "icon": "132500",
+     "display": 14868
     },
     {
      "slot": "LEGS",
@@ -14127,18 +14130,18 @@
     },
     {
      "slot": "FEET",
-     "id": 4109,
-     "name": "Excelsior Boots",
+     "id": 15599,
+     "name": "Ancient Greaves of the Tiger",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Attack Power +4 and Armor +16",
-     "enchantId": 8483,
+     "subclass": "Mail",
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
-     "ilvl": 41,
+     "ilvl": 44,
      "modelSlot": 8,
-     "icon": "132541",
-     "display": 5480
+     "icon": "132585",
+     "display": 17928
     },
     {
      "slot": "WRIST",
@@ -14282,21 +14285,23 @@
      "display": 700415
     }
    ],
-   "ilvl": 36,
+   "ilvl": 37,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 31"
+    "trees": "Arms 31, Fury 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 31
+      "Arms": 31,
+      "Fury": 1
      },
      "taken": {
+      "135470": 1,
       "135472": 1,
       "135475": 4,
       "135476": 1,
