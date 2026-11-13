@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-13T15:17:36.864Z",
- "checkedAt": "2026-11-13T15:17:36.864Z",
+ "updatedAt": "2026-11-13T16:17:39.109Z",
+ "checkedAt": "2026-11-13T16:17:39.109Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1408,19 +1408,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 9623,
-     "name": "Civinad Robes",
+     "id": 10764,
+     "name": "Deathchill Armor",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 37,
-     "modelSlot": 20,
-     "modelItem": 271749,
-     "icon": "132659",
-     "display": 735659
+     "ilvl": 43,
+     "modelSlot": 5,
+     "icon": "132747",
+     "display": 28710
     },
     {
      "slot": "WAIST",
@@ -1614,14 +1613,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/35/3700003-avatar.jpg",
    "spec": {
     "name": "Elemental Combat",
-    "trees": "Elemental Combat 22, Restoration 11"
+    "trees": "Elemental Combat 23, Restoration 11"
    },
    "talents": [
     {
      "active": true,
      "name": "Elemental Combat",
      "points": {
-      "Elemental Combat": 22,
+      "Elemental Combat": 23,
       "Restoration": 11
      },
      "taken": {
@@ -1629,7 +1628,7 @@
       "134193": 1,
       "134195": 3,
       "134196": 2,
-      "134220": 1,
+      "134220": 2,
       "134221": 1,
       "134224": 3,
       "134225": 2,
@@ -1687,31 +1686,31 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 279930,
-     "name": "Saltseer's Helm",
-     "quality": "UNCOMMON",
+     "id": 271812,
+     "name": "Discarded Circlet",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 43,
      "modelSlot": 1,
-     "icon": "133117",
-     "display": 15307
+     "icon": "132767",
+     "display": 21152
     },
     {
      "slot": "NECK",
-     "id": 6695,
-     "name": "Stygian Bone Amulet",
+     "id": 10824,
+     "name": "Amberglow Talisman",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
-     "icon": "133291"
+     "ilvl": 44,
+     "icon": "133294"
     },
     {
      "slot": "SHOULDER",
@@ -1730,18 +1729,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 286978,
-     "name": "Rotmender's Garb",
+     "id": 9623,
+     "name": "Civinad Robes",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Rotmender's Raiment (3/5)",
-     "ilvl": 23,
-     "modelSlot": 5,
-     "icon": "135008",
-     "display": 10094
+     "set": null,
+     "ilvl": 37,
+     "modelSlot": 20,
+     "icon": "132659",
+     "display": 14760
     },
     {
      "slot": "WAIST",
@@ -1752,7 +1751,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Rotmender's Raiment (3/5)",
+     "set": "Rotmender's Raiment (2/5)",
      "ilvl": 22,
      "modelSlot": 6,
      "icon": "132500",
@@ -1760,18 +1759,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 6616,
-     "name": "Sage's Pants of the Owl",
+     "id": 4976,
+     "name": "Mistspray Kilt",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
+     "ilvl": 41,
      "modelSlot": 7,
-     "icon": "134581",
-     "display": 4377
+     "icon": "134593",
+     "display": 8163
     },
     {
      "slot": "FEET",
@@ -1812,7 +1811,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Rotmender's Raiment (3/5)",
+     "set": "Rotmender's Raiment (2/5)",
      "ilvl": 22,
      "modelSlot": 10,
      "icon": "132956",
@@ -1876,18 +1875,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 273137,
-     "name": "Skum's Bucket",
+     "id": 6803,
+     "name": "Prophetic Cane",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 22,
+     "ilvl": 44,
      "modelSlot": 23,
-     "icon": "1063033",
-     "display": 753020
+     "icon": "135138",
+     "display": 15430
     },
     {
      "slot": "TABARD",
@@ -1905,19 +1904,20 @@
      "display": 700415
     }
    ],
-   "ilvl": 27,
+   "ilvl": 30,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 31"
+    "trees": "Restoration 31, Balance 4"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 31
+      "Restoration": 31,
+      "Balance": 4
      },
      "taken": {
       "134371": 1,
@@ -1930,6 +1930,7 @@
       "134381": 3,
       "134382": 1,
       "134383": 5,
+      "134385": 4,
       "134418": 5
      }
     }
@@ -7416,16 +7417,16 @@
     },
     {
      "slot": "NECK",
-     "id": 273088,
-     "name": "Snake Eye Kaleidoscope",
+     "id": 10824,
+     "name": "Amberglow Talisman",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 22,
-     "icon": "133884"
+     "ilvl": 44,
+     "icon": "133294"
     },
     {
      "slot": "SHOULDER",
@@ -7633,21 +7634,23 @@
      "display": 700415
     }
    ],
-   "ilvl": 28,
+   "ilvl": 29,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 31"
+    "trees": "Arms 31, Fury 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 31
+      "Arms": 31,
+      "Fury": 2
      },
      "taken": {
+      "135470": 2,
       "135472": 1,
       "135475": 5,
       "135476": 1,
@@ -7737,16 +7740,16 @@
     },
     {
      "slot": "NECK",
-     "id": 281302,
-     "name": "Whelpscale Necklace",
-     "quality": "UNCOMMON",
+     "id": 10824,
+     "name": "Amberglow Talisman",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 44,
-     "icon": "133280"
+     "icon": "133294"
     },
     {
      "slot": "SHOULDER",
@@ -7795,33 +7798,33 @@
     },
     {
      "slot": "WAIST",
-     "id": 8129,
-     "name": "Myrmidon's Girdle",
+     "id": 279882,
+     "name": "Rusted Troll War Belt",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 42,
      "modelSlot": 6,
-     "icon": "132495",
-     "display": 18994
+     "icon": "132498",
+     "display": 740599
     },
     {
      "slot": "LEGS",
-     "id": 274962,
-     "name": "Crocskin Waders",
-     "quality": "UNCOMMON",
+     "id": 274602,
+     "name": "Brinebelly Leggings",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 40,
      "modelSlot": 7,
-     "icon": "134593",
-     "display": 22426
+     "icon": "134636",
+     "display": 740789
     },
     {
      "slot": "FEET",
@@ -7965,12 +7968,12 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 40,
+   "ilvl": 39,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/190/5828798-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/190/5828798-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 34, Elemental Combat 4"
+    "trees": "Enhancement 34, Elemental Combat 6"
    },
    "talents": [
     {
@@ -7978,7 +7981,7 @@
      "name": "Enhancement",
      "points": {
       "Enhancement": 34,
-      "Elemental Combat": 4
+      "Elemental Combat": 6
      },
      "taken": {
       "134201": 1,
@@ -7994,7 +7997,8 @@
       "134214": 5,
       "134216": 3,
       "134217": 3,
-      "134233": 4
+      "134230": 1,
+      "134233": 5
      }
     },
     {
@@ -12145,8 +12149,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 28,
      "modelSlot": 5,
@@ -12175,8 +12179,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 37,
      "modelSlot": 7,
@@ -12190,8 +12194,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 27,
      "modelSlot": 8,
@@ -12220,8 +12224,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 27,
      "modelSlot": 10,
