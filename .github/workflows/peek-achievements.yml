@@ -25,17 +25,10 @@ jobs:
           import { connect, characterPath } from './scripts/blizzard.mjs';
           const cfg = JSON.parse(await fs.readFile('site/config.json', 'utf8'));
           const api = await connect(cfg, process.env.CLIENT_ID, process.env.CLIENT_SECRET);
-          for (const slug of ['henth-eh', 'fezeles-il']) {
-            const a = await api(`${characterPath(cfg, slug)}/achievements`);
-            console.log('==', slug, a ? Object.keys(a) : 'none (404)', 'total', a?.total_quantity, 'count', a?.achievements?.length);
-            for (const x of a?.achievements || []) {
-              console.log('ACH', slug, '|', x.id, x.achievement?.name, '|', x.completed_timestamp ? new Date(x.completed_timestamp).toISOString() : '-', '|', JSON.stringify(x.criteria ?? null).slice(0, 160));
-            }
-            if (slug === 'henth-eh') for (const x of (a?.achievements || []).slice(0, 2)) {
-              const d = await api(`/data/wow/achievement/${x.id}`, cfg.namespace.replace('profile', 'static'));
-              console.log('DESC', x.id, JSON.stringify({ name: d?.name, description: d?.description, criteria: d?.criteria?.description }));
-            }
-            console.log(slug, 'first 5 any:', JSON.stringify((a?.achievements || []).slice(0, 5).map((x) => [x.achievement?.name, x.completed_timestamp])));
+          const ns = cfg.namespace.replace('profile', 'static');
+          for (let id = 61980; id <= 62012; id++) {
+            const d = await api(`/data/wow/achievement/${id}`, ns);
+            if (d) console.log('DESC', id, d.name, '|', d.description);
           }
           EOF
           node peek.mjs
