@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-13T11:17:42.161Z",
- "checkedAt": "2026-11-13T11:17:42.161Z",
+ "updatedAt": "2026-11-13T12:17:45.227Z",
+ "checkedAt": "2026-11-13T12:17:45.227Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2647,14 +2647,29 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "SHOULDER",
+     "id": 6461,
+     "name": "Slime-encrusted Pads",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 25,
+     "modelSlot": 3,
+     "icon": "135036",
+     "display": 11946
+    },
+    {
      "slot": "CHEST",
      "id": 5420,
      "name": "Banshee Armor",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +2",
-     "enchantId": 41,
+     "enchant": "Stamina +3",
+     "enchantId": 242,
      "set": null,
      "ilvl": 14,
      "modelSlot": 5,
@@ -2678,18 +2693,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 15449,
-     "name": "Ghastly Trousers",
+     "id": 14125,
+     "name": "Ritual Leggings of the Owl",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 21,
      "modelSlot": 7,
-     "icon": "134594",
-     "display": 8956
+     "icon": "134589",
+     "display": 9187
     },
     {
      "slot": "FEET",
@@ -2698,8 +2713,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3",
+     "enchantId": 66,
      "set": null,
      "ilvl": 15,
      "modelSlot": 8,
@@ -2713,8 +2728,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +3",
-     "enchantId": 66,
+     "enchant": "Strength +3",
+     "enchantId": 248,
      "set": null,
      "ilvl": 18,
      "modelSlot": 9,
@@ -2723,18 +2738,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 4307,
-     "name": "Heavy Linen Gloves",
-     "quality": "UNCOMMON",
+     "id": 5970,
+     "name": "Serpent Gloves",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 23,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 2202
+     "icon": "132953",
+     "display": 17689
     },
     {
      "slot": "FINGER_1",
@@ -2750,19 +2765,32 @@
      "icon": "133348"
     },
     {
+     "slot": "FINGER_2",
+     "id": 5351,
+     "name": "Bounty Hunter's Ring",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "icon": "133343"
+    },
+    {
      "slot": "BACK",
-     "id": 2580,
-     "name": "Reinforced Linen Cape",
+     "id": 2584,
+     "name": "Woolen Cape",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "+2 All Resistances",
-     "enchantId": 65,
+     "enchant": "Armor +10",
+     "enchantId": 783,
      "set": null,
-     "ilvl": 12,
+     "ilvl": 16,
      "modelSlot": 16,
-     "icon": "133759",
-     "display": 23105
+     "icon": "133762",
+     "display": 23144
     },
     {
      "slot": "MAIN_HAND",
@@ -2771,8 +2799,8 @@
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Intellect +5",
+     "enchantId": 723,
      "set": null,
      "ilvl": 18,
      "twoHand": true,
@@ -2794,12 +2822,12 @@
      "icon": "135144"
     }
    ],
-   "ilvl": 9,
+   "ilvl": 13,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/115/19968627-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/115/19968627-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 8, Demonology 3"
+    "trees": "Affliction 8, Demonology 5"
    },
    "talents": [
     {
@@ -2807,10 +2835,10 @@
      "name": "Affliction",
      "points": {
       "Affliction": 8,
-      "Demonology": 3
+      "Demonology": 5
      },
      "taken": {
-      "135437": 3,
+      "135437": 5,
       "135455": 5,
       "135456": 3
      }
@@ -3880,14 +3908,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 24, Discipline 2"
+    "trees": "Shadow Magic 25, Discipline 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 24,
+      "Shadow Magic": 25,
       "Discipline": 2
      },
      "taken": {
@@ -3900,7 +3928,7 @@
       "135356": 1,
       "135359": 2,
       "135360": 2,
-      "135362": 2,
+      "135362": 3,
       "135363": 5,
       "135380": 2,
       "142597": 3
@@ -14292,18 +14320,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 3732,
-     "name": "Hooded Cowl",
-     "quality": "COMMON",
+     "id": 7420,
+     "name": "Phalanx Headguard of Arcane Protection",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
+     "ilvl": 33,
      "modelSlot": 1,
-     "icon": "133136",
-     "display": 15339
+     "icon": "132767",
+     "display": 30091
     },
     {
      "slot": "NECK",
