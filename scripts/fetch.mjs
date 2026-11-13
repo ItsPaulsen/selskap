@@ -12,7 +12,7 @@ import { updateFame } from './fame.mjs';
 import { updateLevelLog } from './levels.mjs';
 import { updateLoot } from './wowsims.mjs';
 import { isRaider } from '../site/officer-rules.mjs';
-import { modelSlot, hiddenByTransmog, slimLook, displayId } from './model.mjs';
+import { modelSlot, slimLook, displayId } from './model.mjs';
 
 const root = new URL('../site/', import.meta.url);
 const cfg = JSON.parse(await fs.readFile(new URL('config.json', root), 'utf8'));
@@ -58,12 +58,9 @@ function slimItem(it) {
     ilvl: it.level?.value ?? null,
     // A two-hander fills the off hand too, which counts toward average item level
     ...(it.inventory_type?.type === 'TWOHWEAPON' && { twoHand: true }),
-    // How the 3D character wears it (scripts/model.mjs): where, for what it draws, and what it
-    // looks like when transmogged to another item (modelItem); not at all when hidden
-    ...(cfg.modelviewer && modelSlot(it) && !hiddenByTransmog(it) && {
-      modelSlot: modelSlot(it),
-      ...(it.transmog?.item && { modelItem: it.transmog.item.id }),
-    }),
+    // Where the 3D character wears it (scripts/model.mjs), for what it draws. The real item, not
+    // its transmog: Forever's API doesn't report every transmog (sets showed as Hidden)
+    ...(cfg.modelviewer && modelSlot(it) && { modelSlot: modelSlot(it) }),
   };
 }
 
@@ -267,12 +264,12 @@ console.log(`Item levels known for ${withIlvl} of ${allItems.length} equipped it
 // refusal; the rest come on later runs. Every answer is kept (0: Wowhead has none), so each
 // item is asked about once
 if (cfg.modelviewer) {
-  // The item whose look is drawn: what it's transmogged to, else itself
-  const drawn = (g) => g.modelItem ?? g.id;
+  // Last run's display IDs, by the item they belong to (older data drew some items as their
+  // transmog, modelItem: those belong to that item, not the worn one)
   const displays = new Map();
-  for (const m of previous?.members || []) for (const g of m.gear || []) if (g.display != null) displays.set(drawn(g), g.display);
+  for (const m of previous?.members || []) for (const g of m.gear || []) if (g.display != null) displays.set(g.modelItem ?? g.id, g.display);
   const shown = allItems.filter((g) => g.modelSlot);
-  const unknown = [...new Set(shown.map(drawn))].filter((id) => !displays.has(id)).slice(0, 60);
+  const unknown = [...new Set(shown.map((g) => g.id))].filter((id) => !displays.has(id)).slice(0, 60);
   for (const id of unknown) {
     try {
       displays.set(id, (await displayId(id, cfg.wowhead)) ?? 0);
@@ -282,7 +279,7 @@ if (cfg.modelviewer) {
     }
     await new Promise((r) => setTimeout(r, 1000));
   }
-  for (const g of shown) g.display = displays.get(drawn(g)) ?? null;
+  for (const g of shown) g.display = displays.get(g.id) ?? null;
   console.log(`Display IDs known for ${shown.filter((g) => g.display != null).length} of ${shown.length} items the 3D characters wear.`);
 }
 
