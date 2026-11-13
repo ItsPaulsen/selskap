@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-13T20:17:39.807Z",
- "checkedAt": "2026-11-13T20:17:39.807Z",
+ "updatedAt": "2026-11-13T21:17:38.716Z",
+ "checkedAt": "2026-11-13T21:17:38.716Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -448,8 +448,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": "Embrace of the Viper (4/5)",
      "ilvl": 23,
      "modelSlot": 5,
@@ -478,8 +478,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": "Embrace of the Viper (4/5)",
      "ilvl": 22,
      "modelSlot": 7,
@@ -546,16 +546,29 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 5351,
-     "name": "Bounty Hunter's Ring",
+     "id": 5313,
+     "name": "Totemic Clan Ring",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
-     "icon": "133343"
+     "ilvl": 25,
+     "icon": "134413"
+    },
+    {
+     "slot": "TRINKET_1",
+     "id": 276895,
+     "name": "Transformative Cocoon",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "icon": "237431"
     },
     {
      "slot": "BACK",
@@ -617,7 +630,7 @@
      "display": 736793
     }
    ],
-   "ilvl": 20,
+   "ilvl": 22,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/29/12810525-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/29/12810525-avatar.jpg",
    "spec": {
@@ -6754,18 +6767,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 15018,
-     "name": "Lupine Vest of Power",
+     "id": 5317,
+     "name": "Dry Moss Tunic",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 25,
      "modelSlot": 5,
-     "icon": "132715",
-     "display": 3040
+     "icon": "135010",
+     "display": 7552
     },
     {
      "slot": "WAIST",
@@ -6799,33 +6812,33 @@
     },
     {
      "slot": "FEET",
-     "id": 11853,
-     "name": "Rambling Boots",
+     "id": 6668,
+     "name": "Draftsman Boots",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 27,
      "modelSlot": 8,
      "icon": "132537",
-     "display": 10115
+     "display": 6301
     },
     {
      "slot": "WRIST",
-     "id": 14366,
-     "name": "Mystic's Bracelets",
+     "id": 274742,
+     "name": "Ratchet Wristwraps",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 17,
+     "ilvl": 25,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 12743
+     "icon": "236958",
+     "display": 739980
     },
     {
      "slot": "HANDS",
@@ -6913,21 +6926,23 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 14,
+   "ilvl": 15,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 14"
+    "trees": "Enhancement 16"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 14
+      "Enhancement": 16
      },
      "taken": {
+      "134204": 1,
+      "134209": 1,
       "134210": 1,
       "134211": 3,
       "134214": 5,
@@ -8530,14 +8545,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 28"
+    "trees": "Feral Combat 30"
    },
    "talents": [
     {
      "active": true,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 28
+      "Feral Combat": 30
      },
      "taken": {
       "134399": 5,
@@ -8551,7 +8566,7 @@
       "134411": 2,
       "134412": 1,
       "134413": 3,
-      "134414": 3,
+      "134414": 5,
       "134416": 1
      }
     }
