@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-13T22:17:45.431Z",
- "checkedAt": "2026-11-13T22:17:45.431Z",
+ "updatedAt": "2026-11-13T22:39:30.334Z",
+ "checkedAt": "2026-11-13T22:39:30.334Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1636,14 +1636,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/35/3700003-avatar.jpg",
    "spec": {
     "name": "Elemental Combat",
-    "trees": "Elemental Combat 23, Restoration 11"
+    "trees": "Elemental Combat 25, Restoration 11"
    },
    "talents": [
     {
      "active": true,
      "name": "Elemental Combat",
      "points": {
-      "Elemental Combat": 23,
+      "Elemental Combat": 25,
       "Restoration": 11
      },
      "taken": {
@@ -1651,8 +1651,9 @@
       "134193": 1,
       "134195": 3,
       "134196": 2,
-      "134220": 2,
+      "134220": 3,
       "134221": 1,
+      "134223": 1,
       "134224": 3,
       "134225": 2,
       "134229": 1,
@@ -4821,18 +4822,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 274644,
-     "name": "Undying Headdress",
+     "id": 11124,
+     "name": "Helm of Exile",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 55,
      "modelSlot": 1,
-     "icon": "133119",
-     "display": 739067
+     "icon": "133123",
+     "display": 28196
     },
     {
      "slot": "NECK",
@@ -4894,18 +4895,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 17778,
-     "name": "Sagebrush Girdle",
-     "quality": "UNCOMMON",
+     "id": 16680,
+     "name": "Beaststalker's Belt",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 49,
+     "set": "Beaststalker Armor (2/8)",
+     "ilvl": 58,
      "modelSlot": 6,
-     "icon": "132514",
-     "display": 8344
+     "icon": "132517",
+     "display": 31404
     },
     {
      "slot": "LEGS",
@@ -4954,18 +4955,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 6727,
-     "name": "Razzeric's Racing Grips",
-     "quality": "UNCOMMON",
+     "id": 16676,
+     "name": "Beaststalker's Gloves",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Spell Power +4 and Armor +24",
-     "enchantId": 8485,
-     "set": null,
-     "ilvl": 41,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Beaststalker Armor (2/8)",
+     "ilvl": 59,
      "modelSlot": 10,
-     "icon": "132958",
-     "display": 11175
+     "icon": "132944",
+     "display": 31406
     },
     {
      "slot": "FINGER_1",
@@ -4995,6 +4996,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 19992,
+     "name": "Devilsaur Tooth",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 52,
+     "icon": "133724"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 19120,
      "name": "Rune of the Guard Captain",
      "quality": "UNCOMMON",
@@ -5005,19 +5019,6 @@
      "set": null,
      "ilvl": 51,
      "icon": "134420"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 51,
-     "icon": "134891"
     },
     {
      "slot": "BACK",
@@ -5091,12 +5092,12 @@
      "icon": "135661"
     }
    ],
-   "ilvl": 50,
+   "ilvl": 53,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 31, Marksmanship 13"
+    "trees": "Beast Mastery 31, Marksmanship 14"
    },
    "talents": [
     {
@@ -5104,7 +5105,7 @@
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 31,
-      "Marksmanship": 13
+      "Marksmanship": 14
      },
      "taken": {
       "134422": 5,
@@ -5119,6 +5120,7 @@
       "134434": 2,
       "134437": 2,
       "134438": 1,
+      "134470": 1,
       "134473": 5,
       "134476": 5,
       "134478": 3
@@ -5531,6 +5533,21 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "SHOULDER",
+     "id": 1769,
+     "name": "Canvas Shoulderpads",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "modelSlot": 3,
+     "icon": "135040",
+     "display": 16786
+    },
+    {
      "slot": "SHIRT",
      "id": 53,
      "name": "Neophyte's Shirt",
@@ -5622,18 +5639,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 4307,
-     "name": "Heavy Linen Gloves",
+     "id": 10637,
+     "name": "Brewer's Gloves",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 15,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 2202
+     "icon": "132940",
+     "display": 11144
     },
     {
      "slot": "BACK",
@@ -5667,19 +5684,19 @@
     },
     {
      "slot": "RANGED",
-     "id": 286743,
-     "name": "Riptear's Spare Arm",
+     "id": 5242,
+     "name": "Cinder Wand",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
-     "icon": "136157"
+     "ilvl": 16,
+     "icon": "135139"
     }
    ],
-   "ilvl": 6,
+   "ilvl": 7,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/217/15378137-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/217/15378137-avatar.jpg",
    "spec": {
@@ -12296,16 +12313,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 25"
+    "trees": "Frost 26"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 25
+      "Frost": 26
      },
      "taken": {
+      "135293": 1,
       "135294": 2,
       "135295": 2,
       "135296": 1,
@@ -14989,18 +15007,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 7065,
-     "name": "Green Silk Armor",
-     "quality": "UNCOMMON",
+     "id": 7054,
+     "name": "Robe of Power",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Intellect +2",
-     "enchantId": 24,
+     "enchant": "Stamina +3",
+     "enchantId": 242,
      "set": null,
-     "ilvl": 33,
-     "modelSlot": 5,
-     "icon": "132647",
-     "display": 13684
+     "ilvl": 38,
+     "modelSlot": 20,
+     "icon": "132643",
+     "display": 17133
     },
     {
      "slot": "WAIST",
@@ -15034,18 +15052,18 @@
     },
     {
      "slot": "FEET",
-     "id": 271214,
-     "name": "Rotmender's Treads",
+     "id": 254001,
+     "name": "Gilded Slippers",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Rotmender's Raiment (1/5)",
-     "ilvl": 24,
+     "set": null,
+     "ilvl": 35,
      "modelSlot": 8,
-     "icon": "132539",
-     "display": 734651
+     "icon": "132565",
+     "display": 715316
     },
     {
      "slot": "WRIST",
@@ -15174,7 +15192,7 @@
      "icon": "135468"
     }
    ],
-   "ilvl": 30,
+   "ilvl": 31,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-avatar.jpg",
    "spec": {
@@ -15908,60 +15926,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-12T18:18:01.944Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 39,
-    "baal-roch": 26,
-    "bikso-corpserun": 33,
-    "digg-oxe": 32,
-    "ekta-ekta": 42,
-    "er-at": 37,
-    "etirel-eti": 33,
-    "ex-umbris": 42,
-    "faxe-kandi": 20,
-    "fezeles-il": 51,
-    "flexi-jr": 41,
-    "funeral-planner": 35,
-    "glim-rande": 22,
-    "gul-vik": 20,
-    "henth-eh": 49,
-    "holy-xx": 41,
-    "iwearcape-irl": 47,
-    "jax-hero": 40,
-    "julegris-purseweaver": 39,
-    "kala-lala": 23,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 34,
-    "lib-nes": 37,
-    "lib-nis": 44,
-    "l%C3%B8nne-sirup": 37,
-    "lucky-doomhowl": 42,
-    "ludine-skaar": 33,
-    "melkebart-purseweaver": 22,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 35,
-    "moonkyd-luffy": 27,
-    "morgana-skullflame": 39,
-    "paladin-haugen": 31,
-    "penth-eh": 3,
-    "progg-ironhorn": 37,
-    "quarion-blessyou": 19,
-    "ravi-%C3%A5li": 36,
-    "ru-en": 33,
-    "ryota-oni": 33,
-    "saez-blink": 29,
-    "shrouded-vanish": 39,
-    "the%C3%9Figcheese-eternal": 46,
-    "thomas-andre": 26,
-    "tine-meieri": 33,
-    "tore-pang": 37,
-    "tsar-il": 29,
-    "wayover-time": 32,
-    "went-raw": 34,
-    "wonko-mojo": 33
-   }
-  },
   {
    "at": "2026-11-12T22:19:51.406Z",
    "levels": {
