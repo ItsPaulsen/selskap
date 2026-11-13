@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-13T22:39:30.334Z",
- "checkedAt": "2026-11-13T22:39:30.334Z",
+ "updatedAt": "2026-11-13T23:17:37.450Z",
+ "checkedAt": "2026-11-13T23:17:37.450Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -238,33 +238,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6802,
-     "name": "Sword of Omen",
+     "id": 6975,
+     "name": "Whirlwind Axe",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Axe",
+     "enchant": "Weapon Damage +5",
+     "enchantId": 1897,
      "set": null,
-     "ilvl": 44,
-     "modelSlot": 21,
-     "icon": "135317",
-     "display": 20010
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 10823,
-     "name": "Vanquisher's Sword",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 44,
-     "modelSlot": 22,
-     "icon": "135345",
-     "display": 1930
+     "ilvl": 40,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "132403",
+     "display": 22734
     },
     {
      "slot": "RANGED",
@@ -313,18 +299,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 31"
+    "trees": "Arms 32"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 31
+      "Arms": 32
      },
      "taken": {
       "135472": 1,
-      "135475": 2,
+      "135475": 3,
       "135476": 1,
       "135479": 3,
       "135480": 1,
@@ -4304,6 +4290,19 @@
      "display": 15287
     },
     {
+     "slot": "NECK",
+     "id": 15690,
+     "name": "Kodobone Necklace",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 41,
+     "icon": "133296"
+    },
+    {
      "slot": "SHOULDER",
      "id": 4197,
      "name": "Berylline Pads",
@@ -4410,18 +4409,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 14403,
-     "name": "Resilient Handgrips",
+     "id": 6744,
+     "name": "Gloves of Kapelan",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 31,
+     "ilvl": 33,
      "modelSlot": 10,
-     "icon": "132955",
-     "display": 11002
+     "icon": "132937",
+     "display": 9402
     },
     {
      "slot": "FINGER_1",
@@ -4448,6 +4447,19 @@
      "set": null,
      "ilvl": 29,
      "icon": "133357"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 276895,
+     "name": "Transformative Cocoon",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "icon": "237431"
     },
     {
      "slot": "BACK",
@@ -4492,24 +4504,39 @@
      "set": null,
      "ilvl": 10,
      "icon": "134919"
+    },
+    {
+     "slot": "TABARD",
+     "id": 23192,
+     "name": "Tabard of the Scarlet Crusade",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 19,
+     "icon": "133770",
+     "display": 700415
     }
    ],
-   "ilvl": 27,
+   "ilvl": 32,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/229/12168933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/229/12168933-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 27"
+    "trees": "Enhancement 29"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 27
+      "Enhancement": 29
      },
      "taken": {
-      "134202": 2,
+      "134202": 4,
       "134203": 2,
       "134204": 1,
       "134205": 2,
@@ -6887,29 +6914,29 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 281268,
-     "name": "Depleted Ritual Band",
-     "quality": "COMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 9,
-     "icon": "133348"
-    },
-    {
-     "slot": "FINGER_2",
-     "id": 5351,
-     "name": "Bounty Hunter's Ring",
+     "id": 5313,
+     "name": "Totemic Clan Ring",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
-     "icon": "133343"
+     "ilvl": 25,
+     "icon": "134413"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 17692,
+     "name": "Horn Ring",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "icon": "133344"
     },
     {
      "slot": "BACK",
@@ -6956,25 +6983,26 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 15,
+   "ilvl": 16,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 16"
+    "trees": "Enhancement 17"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 16
+      "Enhancement": 17
      },
      "taken": {
       "134204": 1,
       "134209": 1,
       "134210": 1,
       "134211": 3,
+      "134213": 1,
       "134214": 5,
       "134216": 3,
       "134217": 2
@@ -11642,19 +11670,32 @@
      "icon": "133361"
     },
     {
+     "slot": "FINGER_2",
+     "id": 6463,
+     "name": "Deep Fathom Ring",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 24,
+     "icon": "133357"
+    },
+    {
      "slot": "BACK",
-     "id": 14149,
-     "name": "Subterranean Cape",
+     "id": 6629,
+     "name": "Sporid Cape",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 22,
      "modelSlot": 16,
-     "icon": "133770",
-     "display": 23071
+     "icon": "133769",
+     "display": 23109
     },
     {
      "slot": "MAIN_HAND",
@@ -11673,23 +11714,24 @@
      "display": 741014
     }
    ],
-   "ilvl": 13,
+   "ilvl": 14,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 13"
+    "trees": "Retribution 14"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 13
+      "Retribution": 14
      },
      "taken": {
       "135226": 1,
       "135229": 2,
+      "135232": 1,
       "135233": 3,
       "135236": 2,
       "135237": 5
@@ -15573,18 +15615,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 4385,
-     "name": "Green Tinted Goggles",
+     "id": 7048,
+     "name": "Azure Silk Hood",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
+     "ilvl": 29,
      "modelSlot": 1,
-     "icon": "133149",
-     "display": 13374
+     "icon": "133131",
+     "display": 15283
     },
     {
      "slot": "NECK",
@@ -15773,18 +15815,18 @@
     },
     {
      "slot": "BACK",
-     "id": 15468,
-     "name": "Windsong Drape",
+     "id": 277206,
+     "name": "Brilliant Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Armor +10",
-     "enchantId": 783,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 29,
+     "ilvl": 41,
      "modelSlot": 16,
-     "icon": "133757",
-     "display": 28303
+     "icon": "133768",
+     "display": 15181
     },
     {
      "slot": "MAIN_HAND",
@@ -15803,18 +15845,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 273052,
-     "name": "Ponderous Orb",
+     "id": 7685,
+     "name": "Orb of the Forgotten Seer",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
+     "ilvl": 37,
      "modelSlot": 23,
-     "icon": "134336",
-     "display": 737809
+     "icon": "134334",
+     "display": 15725
     },
     {
      "slot": "RANGED",
@@ -15830,19 +15872,19 @@
      "icon": "135143"
     }
    ],
-   "ilvl": 30,
+   "ilvl": 31,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/147/11135891-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/147/11135891-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 25"
+    "trees": "Frost 26"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 25
+      "Frost": 26
      },
      "taken": {
       "135294": 2,
@@ -15850,7 +15892,7 @@
       "135297": 1,
       "135298": 3,
       "135299": 1,
-      "135302": 2,
+      "135302": 3,
       "135304": 3,
       "135305": 2,
       "135307": 5,
