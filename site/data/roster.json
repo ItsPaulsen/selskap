@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-13T19:18:02.041Z",
- "checkedAt": "2026-11-13T19:18:02.041Z",
+ "updatedAt": "2026-11-13T20:17:39.807Z",
+ "checkedAt": "2026-11-13T20:17:39.807Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -9139,8 +9139,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 37,
      "modelSlot": 10,
@@ -9249,20 +9249,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 22, Discipline 2"
+    "trees": "Shadow Magic 24, Discipline 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 22,
+      "Shadow Magic": 24,
       "Discipline": 2
      },
      "taken": {
-      "135349": 1,
+      "135349": 2,
       "135350": 1,
       "135351": 3,
+      "135353": 1,
       "135354": 1,
       "135355": 2,
       "135356": 1,
@@ -10509,17 +10510,32 @@
    "rank": 2,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 14252,
+     "name": "Lunar Coronet of the Elder",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 45,
+     "modelSlot": 1,
+     "icon": "132511",
+     "display": 8806
+    },
+    {
      "slot": "NECK",
-     "id": 273088,
-     "name": "Snake Eye Kaleidoscope",
+     "id": 10824,
+     "name": "Amberglow Talisman",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 22,
-     "icon": "133884"
+     "ilvl": 44,
+     "icon": "133294"
     },
     {
      "slot": "SHOULDER",
@@ -10538,18 +10554,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 9623,
-     "name": "Civinad Robes",
-     "quality": "RARE",
+     "id": 17043,
+     "name": "Zealot's Robe",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 37,
+     "ilvl": 38,
      "modelSlot": 20,
-     "icon": "132659",
-     "display": 14760
+     "icon": "132647",
+     "display": 15820
     },
     {
      "slot": "WAIST",
@@ -10598,18 +10614,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 271740,
-     "name": "Knife-Polishing Rag",
+     "id": 279883,
+     "name": "Mutinous Cuffs",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
+     "ilvl": 42,
      "modelSlot": 9,
-     "icon": "132609",
-     "display": 22593
+     "icon": "132606",
+     "display": 14652
     },
     {
      "slot": "HANDS",
@@ -10725,40 +10741,41 @@
     },
     {
      "slot": "RANGED",
-     "id": 7001,
-     "name": "Gravestone Scepter",
+     "id": 10766,
+     "name": "Plaguerot Sprig",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "icon": "135466"
+     "ilvl": 42,
+     "icon": "135465"
     }
    ],
-   "ilvl": 30,
+   "ilvl": 36,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 31"
+    "trees": "Affliction 34"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 31
+      "Affliction": 34
      },
      "taken": {
       "135440": 1,
-      "135441": 4,
+      "135441": 5,
       "135442": 1,
       "135443": 1,
       "135444": 1,
       "135445": 2,
       "135447": 1,
+      "135449": 2,
       "135450": 2,
       "135451": 3,
       "135452": 2,
