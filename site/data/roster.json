@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-13T13:17:40.315Z",
- "checkedAt": "2026-11-13T13:17:40.315Z",
+ "updatedAt": "2026-11-13T14:17:49.375Z",
+ "checkedAt": "2026-11-13T14:17:49.375Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -689,18 +689,31 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 3392,
-     "name": "Ringed Helm",
-     "quality": "UNCOMMON",
+     "id": 274291,
+     "name": "Polished Skullcap",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 31,
+     "ilvl": 36,
      "modelSlot": 1,
-     "icon": "133077",
-     "display": 21302
+     "icon": "133118",
+     "display": 23197
+    },
+    {
+     "slot": "NECK",
+     "id": 274068,
+     "name": "Thermaplugg Medal of Honor",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 34,
+     "icon": "133278"
     },
     {
      "slot": "SHOULDER",
@@ -764,18 +777,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 15470,
-     "name": "Plainsguard Leggings",
-     "quality": "UNCOMMON",
+     "id": 9625,
+     "name": "Dual Reinforced Leggings",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
+     "ilvl": 37,
      "modelSlot": 7,
      "icon": "134583",
-     "display": 28290
+     "display": 25868
     },
     {
      "slot": "FEET",
@@ -837,16 +850,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 6414,
-     "name": "Seal of Sylvanas",
+     "id": 9588,
+     "name": "Nogg's Gold Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "icon": "133357"
+     "ilvl": 37,
+     "icon": "133345"
     },
     {
      "slot": "TRINKET_1",
@@ -946,21 +959,22 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 28,
+   "ilvl": 31,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 25"
+    "trees": "Protection 26"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 25
+      "Protection": 26
      },
      "taken": {
+      "135493": 1,
       "135494": 2,
       "135495": 2,
       "135496": 1,
@@ -4807,16 +4821,16 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 281276,
-     "name": "Pauldrons of Scaleslaying",
-     "quality": "UNCOMMON",
+     "id": 276741,
+     "name": "Defias Enforcer's Shoulderpads",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 50,
-     "icon": "135037"
+     "set": "Defias Enforcer's Garb (2/5)",
+     "ilvl": 53,
+     "icon": "135039"
     },
     {
      "slot": "SHIRT",
@@ -4836,18 +4850,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 17777,
-     "name": "Relentless Chain",
-     "quality": "UNCOMMON",
+     "id": 276739,
+     "name": "Cutthroat Chestguard",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 54,
      "modelSlot": 5,
-     "icon": "132629",
-     "display": 24402
+     "icon": "132747",
+     "display": 2968
     },
     {
      "slot": "WAIST",
@@ -4879,15 +4893,15 @@
     },
     {
      "slot": "FEET",
-     "id": 9633,
-     "name": "Jangdor's Handcrafted Boots",
-     "quality": "UNCOMMON",
+     "id": 287021,
+     "name": "Defias Enforcer's Prowlers",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 45,
+     "set": "Defias Enforcer's Garb (2/5)",
+     "ilvl": 53,
      "modelSlot": 8,
      "modelItem": 252425,
      "icon": "132539",
@@ -4923,16 +4937,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 275044,
-     "name": "Bloodsport Band",
+     "id": 276734,
+     "name": "Wrex's Pinky Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
-     "icon": "133346"
+     "ilvl": 52,
+     "icon": "133406"
     },
     {
      "slot": "FINGER_2",
@@ -4975,32 +4989,48 @@
     },
     {
      "slot": "BACK",
-     "id": 6745,
-     "name": "Swiftrunner Cape",
-     "quality": "UNCOMMON",
+     "id": 276737,
+     "name": "Cloak of the Tidemistress",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
-     "icon": "133765"
+     "ilvl": 52,
+     "icon": "133757"
     },
     {
      "slot": "MAIN_HAND",
-     "id": 9418,
-     "name": "Stoneslayer",
+     "id": 10823,
+     "name": "Vanquisher's Sword",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
-     "enchant": "Weapon Damage +5",
-     "enchantId": 1897,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 49,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "135357",
-     "display": 20193
+     "ilvl": 44,
+     "modelSlot": 21,
+     "modelItem": 1829,
+     "icon": "135345",
+     "display": 15591
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 279474,
+     "name": "Dustwallow Dirk",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Dagger",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 55,
+     "modelSlot": 22,
+     "modelItem": 1829,
+     "icon": "135311",
+     "display": 15591
     },
     {
      "slot": "RANGED",
@@ -5029,12 +5059,12 @@
      "icon": "135661"
     }
    ],
-   "ilvl": 48,
+   "ilvl": 50,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 31, Marksmanship 12"
+    "trees": "Beast Mastery 31, Marksmanship 13"
    },
    "talents": [
     {
@@ -5042,7 +5072,7 @@
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 31,
-      "Marksmanship": 12
+      "Marksmanship": 13
      },
      "taken": {
       "134422": 5,
@@ -5059,7 +5089,7 @@
       "134438": 1,
       "134473": 5,
       "134476": 5,
-      "134478": 2
+      "134478": 3
      }
     },
     {
@@ -14018,18 +14048,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 7718,
-     "name": "Herod's Shoulder",
+     "id": 10774,
+     "name": "Fleshhide Shoulders",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 42,
      "modelSlot": 3,
-     "icon": "135032",
-     "display": 15575
+     "icon": "135059",
+     "display": 28744
     },
     {
      "slot": "SHIRT",
@@ -14078,18 +14108,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 273048,
-     "name": "Refractory Scaleguards",
+     "id": 9625,
+     "name": "Dual Reinforced Leggings",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Attack Power +4 and Armor +16",
-     "enchantId": 8483,
+     "enchant": "Spell Power +4 and Armor +24",
+     "enchantId": 8485,
      "set": null,
-     "ilvl": 33,
+     "ilvl": 37,
      "modelSlot": 7,
-     "icon": "134664",
-     "display": 737538
+     "icon": "134583",
+     "display": 25868
     },
     {
      "slot": "FEET",
@@ -14123,18 +14153,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 16978,
-     "name": "Warsong Gauntlets",
+     "id": 7724,
+     "name": "Gauntlets of Divinity",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Attack Power +4 and Armor +16",
-     "enchantId": 8483,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 44,
      "modelSlot": 10,
-     "icon": "132949",
-     "display": 25333
+     "icon": "132953",
+     "display": 15758
     },
     {
      "slot": "FINGER_1",
@@ -14190,18 +14220,18 @@
     },
     {
      "slot": "BACK",
-     "id": 9847,
-     "name": "Conjurer's Cloak of Power",
-     "quality": "UNCOMMON",
+     "id": 271810,
+     "name": "Corpsefeeder's Shedding",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
+     "ilvl": 43,
      "modelSlot": 16,
-     "icon": "133769",
-     "display": 15218
+     "icon": "133763",
+     "display": 25948
     },
     {
      "slot": "MAIN_HAND",
@@ -14248,22 +14278,23 @@
      "display": 700415
     }
    ],
-   "ilvl": 34,
+   "ilvl": 36,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 29"
+    "trees": "Arms 31"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 29
+      "Arms": 31
      },
      "taken": {
-      "135475": 3,
+      "135472": 1,
+      "135475": 4,
       "135476": 1,
       "135478": 2,
       "135479": 3,
@@ -15583,52 +15614,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-12T10:17:20.585Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 39,
-    "digg-oxe": 30,
-    "ekta-ekta": 41,
-    "er-at": 35,
-    "etirel-eti": 33,
-    "ex-umbris": 42,
-    "faxe-kandi": 18,
-    "fezeles-il": 51,
-    "flexi-jr": 40,
-    "funeral-planner": 34,
-    "glim-rande": 22,
-    "gul-vik": 20,
-    "henth-eh": 48,
-    "iwearcape-irl": 46,
-    "julegris-purseweaver": 37,
-    "kala-lala": 23,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 34,
-    "lib-nes": 35,
-    "lib-nis": 43,
-    "l%C3%B8nne-sirup": 36,
-    "lucky-doomhowl": 41,
-    "ludine-skaar": 33,
-    "melkebart-purseweaver": 22,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 34,
-    "moonkyd-luffy": 27,
-    "paladin-haugen": 31,
-    "quarion-blessyou": 19,
-    "ravi-%C3%A5li": 34,
-    "ru-en": 33,
-    "ryota-oni": 32,
-    "saez-blink": 29,
-    "shrouded-vanish": 38,
-    "the%C3%9Figcheese-eternal": 43,
-    "thomas-andre": 26,
-    "tine-meieri": 33,
-    "tore-pang": 36,
-    "wayover-time": 32,
-    "went-raw": 33,
-    "wonko-mojo": 32
-   }
-  },
   {
    "at": "2026-11-12T14:17:23.061Z",
    "levels": {
