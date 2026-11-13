@@ -7,7 +7,8 @@ import { connect, staticNamespace, guildPath, characterPath, fullName } from './
 import { updateOfficerData, dataSource } from './officer.mjs';
 import { backupLootEdits } from './loot-backup.mjs';
 import { fetchParses } from './parses.mjs';
-import { newEvents } from './events.mjs';
+import { newEvents, masterTime } from './events.mjs';
+import { CLASSES } from '../site/classes.mjs';
 import { updateFame } from './fame.mjs';
 import { updateLevelLog } from './levels.mjs';
 import { updateLoot } from './wowsims.mjs';
@@ -323,7 +324,20 @@ await updateLoot(cfg, new URL('data/', root), { worn: allItems.map((g) => g.id) 
 // What's new since the last run (scripts/events.mjs): the log keeps every event, for the
 // race to max level and so nothing is said twice
 const now = new Date().toISOString();
-const added = newEvents(previous, members, raid, cfg, now, pastRaids);
+// Those who reached max level this run: the minute they did, from the game's achievement for
+// it (events.mjs, masterTime), so the race isn't left to the hour. Without one, the run's time
+const maxLevel = cfg.maxLevel || 60;
+const lastLevel = new Map((previous?.members || []).map((m) => [m.slug, m.level]));
+const reached = {};
+await pool(members.filter((m) => lastLevel.get(m.slug) < maxLevel && m.level >= maxLevel), async (m) => {
+  try {
+    const time = masterTime(await api(`${characterPath(cfg, m.slug)}/achievements`), CLASSES[m.classId]?.name, now);
+    if (time) reached[m.slug] = time;
+  } catch (err) {
+    console.warn(`Achievements failed for ${m.name}, so the run's time counts: ${err.message}`);
+  }
+});
+const added = newEvents(previous, members, raid, cfg, now, pastRaids, reached);
 const events = [...(previous?.events || []), ...added];
 // The hall of fame (scripts/fame.mjs): the race's first three and each raid's best three,
 // kept as they were for those who have left

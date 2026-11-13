@@ -96,7 +96,7 @@ function filtered() {
   const s = (m) => m._stats || { missing: 0 };
   // At max level, who got there first (the race, see raceOrder), so first place is on top;
   // those without a time (already there when the site first saw them) after
-  const reached = new Map(newsEvents().filter((e) => e.type === 'max').map((e) => [e.slug, e.ms]));
+  const reached = new Map(newsEvents().filter((e) => e.type === 'max').map((e) => [e.slug, e.reachedMs]));
   const reachedAt = (m) => reached.get(m.slug) ?? Number.MAX_SAFE_INTEGER;
   const sorters = {
     ilvl: (a, b) => (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
@@ -305,13 +305,14 @@ function parsePlaces() {
 const PLACE_WORDS = { 1: 'førsteplass', 2: 'andreplass', 3: 'tredjeplass' };
 
 // Before parses rank anyone (levelling, then the first raids): the race to max level. The
-// first three of the raid team to get there (the fetch's events, see newsEvents), by when the
-// fetch saw it: to the hour, so the same hour shares a place. As with parses, a place is one
-// more than the number who got there sooner
+// first three of the raid team to get there (the fetch's events, see newsEvents), by when they
+// did: the game's achievement minute, else the hour the fetch saw it, so the same time shares
+// a place. As with parses, a place is one more than the number who got there sooner. until:
+// the race as the site knew it then (by when the fetch saw each)
 function raceOrder(until = Infinity) {
   const reached = newsEvents().filter((e) => e.type === 'max' && e.ms <= until);
-  const times = reached.map((e) => e.ms).sort((a, b) => a - b);
-  return new Map(reached.map((e) => [e.slug, times.indexOf(e.ms) + 1]));
+  const times = reached.map((e) => e.reachedMs).sort((a, b) => a - b);
+  return new Map(reached.map((e) => [e.slug, times.indexOf(e.reachedMs) + 1]));
 }
 
 // Everyone's place by level, on the whole raid team (a search or class filter doesn't change
@@ -1332,7 +1333,7 @@ const NEWS_SEEN = 'news-seen'; // the newest event when the sheet was last opene
 // The raid team's events, each with its character (m) and time (ms)
 function newsEvents() {
   const team = new Map(data.members.filter(inView).map((m) => [m.slug, m]));
-  return (data.events || []).filter((e) => team.has(e.slug)).map((e) => ({ ...e, m: team.get(e.slug), ms: Date.parse(e.at) }));
+  return (data.events || []).filter((e) => team.has(e.slug)).map((e) => ({ ...e, m: team.get(e.slug), ms: Date.parse(e.at), reachedMs: Date.parse(e.reached ?? e.at) }));
 }
 // The last FEED_DAYS days', newest first. One run often finds several (a raid night's 100s),
 // all at its time: then a 100 leads, then a 99, an average, a ding, so the pill shows the best

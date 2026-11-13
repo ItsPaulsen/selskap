@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { newEvents } from '../scripts/events.mjs';
+import { newEvents, masterTime } from '../scripts/events.mjs';
 
 const cfg = { maxLevel: 60, gearMinLevel: 1 };
 const raid = { id: 1, name: 'Hyjal Summit', bosses: [{ id: 10, name: 'Rage Winterchill' }, { id: 11, name: 'Archimonde' }] };
@@ -148,4 +148,33 @@ test('a percentile that moves on its own, without a kill, is not news', () => {
   // Parses stored before kills were: nothing is news until the next run has them
   const old = roster([member({ parses: { avg: 90, best: [98, 80] } })]);
   assert.deepEqual(newEvents(old, [member({ parses: { avg: 99, best: [100, 100], kills: [9, 9] } })], raid, cfg, at), []);
+});
+
+test("max level's minute: the Master <Class> achievement, only within the last day", () => {
+  const ach = (name, ms) => ({ achievements: [{ achievement: { name: 'Novice Hunter' }, completed_timestamp: 1 }, { achievement: { name }, completed_timestamp: ms }] });
+  const ms = Date.parse(at) - 40 * 6e4;
+  assert.equal(masterTime(ach('Master Hunter', ms), 'Hunter', at), new Date(ms).toISOString());
+  // Another class's, not earned, an alt's from days ago, or no answer: none
+  assert.equal(masterTime(ach('Master Rogue', ms), 'Hunter', at), null);
+  assert.equal(masterTime(ach('Master Hunter', null), 'Hunter', at), null);
+  assert.equal(masterTime(ach('Master Hunter', Date.parse(at) - 3 * 864e5), 'Hunter', at), null);
+  assert.equal(masterTime(null, 'Hunter', at), null);
+});
+
+test('max level in the same run: the earlier minute is first, and the time is kept', () => {
+  const bjarn = (level) => member({ name: 'Bjarn', slug: 'bjarn', level });
+  const before = roster([member({ level: 59 }), bjarn(59)]);
+  const reached = { ekta: '2026-11-10T17:50:00.000Z', bjarn: '2026-11-10T17:31:00.000Z' };
+  assert.deepEqual(newEvents(before, [member(), bjarn(60)], raid, cfg, at, [], reached), [
+    { at, type: 'max', slug: 'ekta', name: 'Ekta', reached: reached.ekta },
+    { at, type: 'max', slug: 'bjarn', name: 'Bjarn', reached: reached.bjarn, first: true },
+  ]);
+  // Without a time, one with a time is ahead
+  assert.deepEqual(newEvents(before, [member(), bjarn(60)], raid, cfg, at, [], { bjarn: reached.bjarn }).map((e) => e.first), [undefined, true]);
+});
+
+test("max level's minute never goes before someone already logged (that race is told)", () => {
+  const logged = roster([member({ name: 'Bjarn', slug: 'bjarn', level: 59 })], { events: [{ at: '2026-11-10T17:17:00.000Z', type: 'max', slug: 'ekta', name: 'Ekta', first: true }] });
+  const [e] = newEvents(logged, [member({ name: 'Bjarn', slug: 'bjarn' })], raid, cfg, at, [], { bjarn: '2026-11-10T16:59:00.000Z' });
+  assert.equal(e.reached, '2026-11-10T17:17:00.000Z');
 });

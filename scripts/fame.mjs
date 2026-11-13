@@ -16,6 +16,7 @@
 // After moving to another guild the fetch starts over (previous is null), so does this.
 
 import { isRaider } from '../site/officer-rules.mjs';
+import { reachedAt } from './events.mjs';
 
 export const PLACES = 3;
 
@@ -43,7 +44,7 @@ export function updateFame(previous, members, raid, pastRaids, events, cfg, at) 
     && bySlug.has(e.slug) && isRaider(bySlug.get(e.slug), cfg.gearMinLevel)
     && !before.race.some((r) => r.slug === e.slug));
   const race = placed(
-    [...before.race.map((r) => ({ ...r, ...who(r.slug, r) })), ...dinged.map((e) => ({ ...who(e.slug, e), at: e.at }))],
+    [...before.race.map((r) => ({ ...r, ...who(r.slug, r) })), ...dinged.map((e) => ({ ...who(e.slug, e), at: reachedAt(e) }))],
     (a, b) => a.at < b.at,
   );
 

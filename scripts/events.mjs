@@ -12,7 +12,9 @@
 // raidZones (Hyjal Summit and Barrow Deeps run side by side). Each happens once per character
 // (and raid, and boss, and step): a key that's in the log already isn't added again, and an
 // average only counts above the highest step logged, so dips and climbs back say nothing new.
-// Times are the fetch's, so to the hour.
+// Times are the fetch's, so to the hour. A max event also has reached: the minute the game's
+// "Master <Class>" achievement was earned (masterTime), so two who ding in the same hour don't
+// share a place in the race.
 //
 // Only a new kill makes a parse news. Warcraft Logs' percentiles move by themselves (the
 // "today" ranking is redone daily as more logs come in), so a 98 can become a 99 overnight:
@@ -31,14 +33,30 @@ export const MILESTONES = [10, 20, 30, 40, 50];
 // The boss parses that are news: rare enough to tell everyone
 export const BOSS_EVENT = 99;
 
+// The game's achievement for reaching 60 on a class ("Master Hunter": "Reach level 60 for the
+// first time on a Hunter"), from a character's /achievements. The game may count it for the
+// whole account, so an alt's older one could show up: only a time within the last day before
+// this run counts (now: the run's ISO time). Null without one
+const DAY = 864e5;
+export function masterTime(achievements, className, now) {
+  const done = (achievements?.achievements || []).find((a) => a.achievement?.name === `Master ${className}`)?.completed_timestamp;
+  if (!done) return null;
+  const end = Date.parse(now);
+  return done <= end && done > end - DAY ? new Date(done).toISOString() : null;
+}
+
+// When a max event's character got there: the achievement's minute, else the run's time
+export const reachedAt = (e) => e.reached ?? e.at;
+
 const keyOf = (e) => [e.type, e.slug, e.raid, e.boss, e.level, e.step, e.value].join(':');
 // The whole number an average counts as, 0 under AVG_EVENT. Events logged before steps
 // existed were for reaching AVG_EVENT
 const stepOf = (avg) => (avg >= AVG_EVENT ? Math.floor(avg) : 0);
 
 // The events to add after this run, oldest first: previous is the last run's roster.json
-// (null on the first run), members, raid and pastRaids this run's
-export function newEvents(previous, members, raid, cfg, at, pastRaids = []) {
+// (null on the first run), members, raid and pastRaids this run's; reached the max-level
+// achievement's time by slug (masterTime) for those who got there this run
+export function newEvents(previous, members, raid, cfg, at, pastRaids = [], reached = {}) {
   if (!previous) return [];
   const before = new Map(previous.members.map((m) => [m.slug, m]));
   const seen = new Set((previous.events || []).map(keyOf));
@@ -71,11 +89,25 @@ export function newEvents(previous, members, raid, cfg, at, pastRaids = []) {
   const taken = new Set((previous.events || []).filter((e) => e.type === 'first').map((e) => e.level));
   const open = MILESTONES.filter((level) => level > lastTop && !taken.has(level));
   const maxOpen = lastTop < max && !(previous.events || []).some((e) => e.type === 'max' && e.first);
+  // Max level this run, when: the achievement's minute, never before anyone already logged
+  // (that race is told, on the page and in Discord, and stays as told)
+  const lastMax = (previous.events || []).filter((e) => e.type === 'max').map(reachedAt).sort().at(-1) ?? '';
+  const when = (slug) => {
+    const t = reached[slug];
+    return t ? (t < lastMax ? lastMax : t) : null;
+  };
+  // With times, only the earliest of this run's raiders at max is first (equals both)
+  const crossing = members.filter((m) => before.get(m.slug)?.level < max && m.level >= max && isRaider(m, cfg.gearMinLevel));
+  const earliest = crossing.map((m) => when(m.slug) ?? at).sort()[0];
   for (const m of members) {
     const was = before.get(m.slug);
     if (!was) continue;
     const who = { slug: m.slug, name: m.name };
-    if (was.level < max && m.level >= max) add({ type: 'max', ...who, ...(maxOpen && isRaider(m, cfg.gearMinLevel) && { first: true }) });
+    if (was.level < max && m.level >= max) {
+      const t = when(m.slug);
+      const first = maxOpen && isRaider(m, cfg.gearMinLevel) && (t ?? at) === earliest;
+      add({ type: 'max', ...who, ...(t && { reached: t }), ...(first && { first: true }) });
+    }
     // Crossed in this run, so someone joining the raid team at 35 doesn't take 10 to 30
     if (isRaider(m, cfg.gearMinLevel)) for (const level of open) if (was.level < level && m.level >= level) add({ type: 'first', ...who, level });
     if (!isRaider(was, cfg.gearMinLevel)) continue;

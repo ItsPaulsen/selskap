@@ -69,3 +69,11 @@ test('an older tier marked current stays open', () => {
 test('nothing yet: no places', () => {
   assert.deepEqual(updateFame(null, [member('Ekta', 1)], hyjal, [], [], cfg, at), { race: [], raids: [{ id: 1, name: 'Hyjal Summit', top: [] }] });
 });
+
+test('the race goes by the minute they reached max level when the event has it', () => {
+  const members = ['Ekta', 'Bjarn'].map((n) => member(n, 1));
+  const events = [{ ...ding('Ekta', at), reached: '2026-11-10T17:50:00.000Z' }, { ...ding('Bjarn', at), reached: '2026-11-10T17:31:00.000Z' }];
+  const fame = updateFame({ members }, members, null, [], events, cfg, at);
+  assert.deepEqual(names(fame.race), ['1 Bjarn', '2 Ekta']);
+  assert.equal(fame.race[0].at, '2026-11-10T17:31:00.000Z');
+});
