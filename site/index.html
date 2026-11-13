@@ -64,7 +64,8 @@
     <div class="backdrop__veil"></div>
   </div>
   <header class="top">
-    <h1 id="guild-name">Selskap</h1>
+    <!-- The name works as a logo: back to the plain front page, fresh (a character's /slug closes) -->
+    <h1><a id="guild-name" class="top__home" href="/">Selskap</a></h1>
     <!-- Only when the hourly fetch has stopped (app.js): up here, where it's seen -->
     <p id="guild-stale" class="stale" hidden>Henting har stoppet</p>
     <!-- What's new: the newest event, opening the Nytt sheet (app.js, drawNews) -->
