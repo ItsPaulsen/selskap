@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-13T21:17:38.716Z",
- "checkedAt": "2026-11-13T21:17:38.716Z",
+ "updatedAt": "2026-11-13T22:17:45.431Z",
+ "checkedAt": "2026-11-13T22:17:45.431Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -902,18 +902,18 @@
     },
     {
      "slot": "BACK",
-     "id": 6604,
-     "name": "Dervish Cape of the Bear",
+     "id": 4643,
+     "name": "Grimsteel Cape",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 35,
      "modelSlot": 16,
-     "icon": "133759",
-     "display": 23002
+     "icon": "133754",
+     "display": 15068
     },
     {
      "slot": "MAIN_HAND",
@@ -972,22 +972,22 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 31,
+   "ilvl": 32,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 26"
+    "trees": "Protection 27"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 26
+      "Protection": 27
      },
      "taken": {
-      "135493": 1,
+      "135493": 2,
       "135494": 2,
       "135495": 2,
       "135496": 1,
@@ -1070,18 +1070,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 4197,
-     "name": "Berylline Pads",
+     "id": 273047,
+     "name": "Unstable Crystalline Shoulderpads",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
+     "ilvl": 33,
      "modelSlot": 3,
-     "icon": "135036",
-     "display": 12980
+     "icon": "135038",
+     "display": 737503
     },
     {
      "slot": "SHIRT",
@@ -1100,18 +1100,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 273026,
-     "name": "Garb of Florid Feathers",
+     "id": 273038,
+     "name": "Garb of Fallen Felbark",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 31,
+     "ilvl": 34,
      "modelSlot": 5,
-     "icon": "133684",
-     "display": 10018
+     "icon": "135013",
+     "display": 752131
     },
     {
      "slot": "WAIST",
@@ -1130,18 +1130,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 7282,
-     "name": "Light Leather Pants",
-     "quality": "UNCOMMON",
+     "id": 9624,
+     "name": "Triprunner Dungarees",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 19,
+     "ilvl": 37,
      "modelSlot": 7,
-     "icon": "134582",
-     "display": 3248
+     "icon": "134588",
+     "display": 5469
     },
     {
      "slot": "FEET",
@@ -1215,35 +1215,48 @@
      "icon": "133357"
     },
     {
+     "slot": "TRINKET_1",
+     "id": 276895,
+     "name": "Transformative Cocoon",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "icon": "237431"
+    },
+    {
      "slot": "BACK",
-     "id": 2059,
-     "name": "Sentry Cloak",
+     "id": 271719,
+     "name": "Furs of the Earthen Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 33,
      "modelSlot": 16,
      "icon": "133756",
-     "display": 22991
+     "display": 27088
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6505,
-     "name": "Crescent Staff",
+     "id": 279844,
+     "name": "Striking Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 36,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135141",
-     "display": 12286
+     "icon": "135165",
+     "display": 20259
     },
     {
      "slot": "RANGED",
@@ -1272,7 +1285,7 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 23,
+   "ilvl": 27,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/219/7079387-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/219/7079387-avatar.jpg",
    "spec": {
@@ -1309,11 +1322,11 @@
     "custom": [
      [
       68,
-      1048
+      1045
      ],
      [
       71,
-      1096
+      1085
      ],
      [
       72,
@@ -1321,7 +1334,7 @@
      ],
      [
       73,
-      1112
+      1107
      ],
      [
       378,
@@ -1329,7 +1342,7 @@
      ],
      [
       646,
-      7274
+      7275
      ],
      [
       661,
@@ -1337,7 +1350,7 @@
      ],
      [
       671,
-      7410
+      7409
      ],
      [
       672,
@@ -2031,18 +2044,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 4252,
-     "name": "Dark Leather Shoulders",
-     "quality": "UNCOMMON",
+     "id": 273047,
+     "name": "Unstable Crystalline Shoulderpads",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
+     "ilvl": 33,
      "modelSlot": 3,
-     "icon": "135043",
-     "display": 9528
+     "icon": "135038",
+     "display": 737503
     },
     {
      "slot": "CHEST",
@@ -2061,18 +2074,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 252428,
-     "name": "Brawler's Leather Belt",
+     "id": 252459,
+     "name": "Prowler's Leather Belt",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 17,
+     "ilvl": 35,
      "modelSlot": 6,
-     "icon": "132493",
-     "display": 714378
+     "icon": "236918",
+     "display": 714466
     },
     {
      "slot": "LEGS",
@@ -2231,7 +2244,7 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 28,
+   "ilvl": 30,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-avatar.jpg",
    "spec": {
@@ -2307,11 +2320,11 @@
      ],
      [
       901,
-      9945
+      9948
      ],
      [
       911,
-      9998
+      9999
      ]
     ]
    }
@@ -8373,8 +8386,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
      "ilvl": 32,
      "modelSlot": 5,
@@ -8403,8 +8416,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
      "ilvl": 37,
      "modelSlot": 7,
@@ -10251,6 +10264,21 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 279391,
+     "name": "Taurajo Headband",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 1,
+     "icon": "133693",
+     "display": 744819
+    },
+    {
      "slot": "SHOULDER",
      "id": 270024,
      "name": "Bronzed Shoulderguards",
@@ -10312,18 +10340,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 17006,
-     "name": "Cobalt Legguards",
+     "id": 15470,
+     "name": "Plainsguard Leggings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 29,
      "modelSlot": 7,
      "icon": "134583",
-     "display": 24311
+     "display": 28290
     },
     {
      "slot": "FEET",
@@ -10440,25 +10468,38 @@
      "modelSlot": 14,
      "icon": "134948",
      "display": 4108
+    },
+    {
+     "slot": "RANGED",
+     "id": 281660,
+     "name": "Iron Star",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Thrown",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 27,
+     "icon": "132330"
     }
    ],
-   "ilvl": 21,
+   "ilvl": 22,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/70/14113094-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/70/14113094-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 19"
+    "trees": "Protection 20"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 19
+      "Protection": 20
      },
      "taken": {
       "135497": 1,
-      "135499": 2,
+      "135499": 3,
       "135500": 3,
       "135501": 1,
       "135502": 2,
@@ -13338,18 +13379,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 7719,
-     "name": "Raging Berserker's Helm",
+     "id": 9479,
+     "name": "Embrace of the Lycan",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 49,
      "modelSlot": 1,
-     "icon": "133127",
-     "display": 15562
+     "icon": "132266",
+     "display": 18392
     },
     {
      "slot": "NECK",
@@ -13396,18 +13437,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 281303,
-     "name": "Bleached Scale Vest",
-     "quality": "UNCOMMON",
+     "id": 274639,
+     "name": "Sacrificial Chain Vest",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
+     "ilvl": 47,
      "modelSlot": 5,
-     "icon": "132634",
-     "display": 8908
+     "icon": "132747",
+     "display": 739063
     },
     {
      "slot": "WAIST",
@@ -13601,14 +13642,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 27, Restoration 11"
+    "trees": "Enhancement 28, Restoration 11"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 27,
+      "Enhancement": 28,
       "Restoration": 11
      },
      "taken": {
@@ -13616,7 +13657,7 @@
       "134193": 1,
       "134195": 3,
       "134196": 2,
-      "134202": 2,
+      "134202": 3,
       "134203": 2,
       "134204": 1,
       "134205": 2,
@@ -15437,20 +15478,20 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/187/10922171-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 27"
+    "trees": "Affliction 28"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 27
+      "Affliction": 28
      },
      "taken": {
       "135442": 3,
       "135443": 1,
       "135445": 2,
-      "135448": 1,
+      "135448": 2,
       "135449": 3,
       "135450": 2,
       "135451": 3,
