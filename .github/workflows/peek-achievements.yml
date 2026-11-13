@@ -1,0 +1,40 @@
+name: Peek achievements (temporary)
+
+# One-off, read-only: prints two characters' level achievements from Battle.net, to see whether
+# they carry the exact time a level was reached. Writes and commits nothing. Removed right after.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: |
+          cat > peek.mjs <<'EOF'
+          import fs from 'node:fs/promises';
+          import { connect, characterPath } from './scripts/blizzard.mjs';
+          const cfg = JSON.parse(await fs.readFile('site/config.json', 'utf8'));
+          const api = await connect(cfg, process.env.CLIENT_ID, process.env.CLIENT_SECRET);
+          for (const slug of ['henth-eh', 'fezeles-il']) {
+            const a = await api(`${characterPath(cfg, slug)}/achievements`);
+            console.log('==', slug, a ? Object.keys(a) : 'none (404)', 'total', a?.total_quantity, 'count', a?.achievements?.length);
+            for (const x of a?.achievements || []) {
+              if (/level/i.test(x.achievement?.name || '')) console.log(slug, '|', x.id, x.achievement?.name, '|', x.completed_timestamp, x.completed_timestamp ? new Date(x.completed_timestamp).toISOString() : '', '|', JSON.stringify(x.criteria ?? null).slice(0, 200));
+            }
+            console.log(slug, 'first 5 any:', JSON.stringify((a?.achievements || []).slice(0, 5).map((x) => [x.achievement?.name, x.completed_timestamp])));
+          }
+          EOF
+          node peek.mjs
+        env:
+          CLIENT_ID: ${{ secrets.BNET_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.BNET_CLIENT_SECRET }}
