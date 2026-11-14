@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-14T11:29:55.218Z",
- "checkedAt": "2026-11-14T11:29:55.218Z",
+ "updatedAt": "2026-11-14T12:17:46.399Z",
+ "checkedAt": "2026-11-14T12:17:46.399Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5703,18 +5703,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 277247,
-     "name": "Mug of Muddled Memories",
-     "quality": "UNCOMMON",
+     "id": 6256,
+     "name": "Fishing Pole",
+     "quality": "COMMON",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Fishing Pole",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 12,
-     "modelSlot": 21,
-     "icon": "132790",
-     "display": 753043
+     "ilvl": 1,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "132932",
+     "display": 20730
     },
     {
      "slot": "RANGED",
@@ -5735,16 +5736,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/217/15378137-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 4"
+    "trees": "Discipline 8"
    },
    "talents": [
     {
      "active": true,
      "name": "Discipline",
      "points": {
-      "Discipline": 4
+      "Discipline": 8
      },
      "taken": {
+      "135367": 2,
+      "135380": 2,
       "142599": 4
      }
     }
@@ -13979,18 +13982,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 5337,
-     "name": "Wayfaring Gloves",
+     "id": 14162,
+     "name": "Pagan Mitts of the Owl",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 16,
+     "ilvl": 23,
      "modelSlot": 10,
-     "icon": "132940",
-     "display": 11119
+     "icon": "132939",
+     "display": 11144
     },
     {
      "slot": "FINGER_1",
@@ -14020,18 +14023,18 @@
     },
     {
      "slot": "BACK",
-     "id": 277289,
-     "name": "Traveler's Shawl",
+     "id": 6667,
+     "name": "Engineer's Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 27,
      "modelSlot": 16,
-     "icon": "133767",
-     "display": 15061
+     "icon": "133765",
+     "display": 23110
     },
     {
      "slot": "MAIN_HAND",
@@ -14077,7 +14080,7 @@
      "icon": "135124"
     }
    ],
-   "ilvl": 18,
+   "ilvl": 19,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
