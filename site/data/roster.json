@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-14T22:17:43.222Z",
- "checkedAt": "2026-11-14T22:17:43.222Z",
+ "updatedAt": "2026-11-14T23:17:48.610Z",
+ "checkedAt": "2026-11-14T23:17:48.610Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1870,16 +1870,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 6414,
-     "name": "Seal of Sylvanas",
-     "quality": "RARE",
+     "id": 19038,
+     "name": "Ring of Subtlety",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "icon": "133357"
+     "ilvl": 48,
+     "icon": "133345"
     },
     {
      "slot": "BACK",
@@ -1942,12 +1942,12 @@
      "display": 700415
     }
    ],
-   "ilvl": 35,
+   "ilvl": 37,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 31, Balance 10"
+    "trees": "Restoration 31, Balance 11"
    },
    "talents": [
     {
@@ -1955,7 +1955,7 @@
      "name": "Restoration",
      "points": {
       "Restoration": 31,
-      "Balance": 10
+      "Balance": 11
      },
      "taken": {
       "134371": 1,
@@ -1970,6 +1970,7 @@
       "134383": 5,
       "134384": 5,
       "134385": 5,
+      "134388": 1,
       "134418": 5
      }
     }
@@ -8217,18 +8218,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 281299,
-     "name": "Profane Ritual Robes",
+     "id": 277221,
+     "name": "Grimtotem Naturalist's Tunic",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 45,
      "modelSlot": 5,
-     "icon": "132646",
-     "display": 14928
+     "icon": "132721",
+     "display": 743317
     },
     {
      "slot": "WAIST",
@@ -8546,18 +8547,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 4731,
-     "name": "Glyphed Epaulets",
-     "quality": "UNCOMMON",
+     "id": 10774,
+     "name": "Fleshhide Shoulders",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 39,
+     "ilvl": 42,
      "modelSlot": 3,
-     "icon": "135056",
-     "display": 11769
+     "icon": "135059",
+     "display": 28744
     },
     {
      "slot": "SHIRT",
@@ -8656,8 +8657,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
      "ilvl": 42,
      "modelSlot": 10,
@@ -8753,7 +8754,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 32, Restoration 1"
+    "trees": "Feral Combat 32, Restoration 2"
    },
    "talents": [
     {
@@ -8761,7 +8762,7 @@
      "name": "Guardian",
      "points": {
       "Feral Combat": 32,
-      "Restoration": 1
+      "Restoration": 2
      },
      "taken": {
       "134399": 5,
@@ -8778,7 +8779,7 @@
       "134414": 5,
       "134416": 1,
       "134417": 1,
-      "134419": 1,
+      "134419": 2,
       "145859": 1
      }
     }
@@ -12016,6 +12017,21 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 279391,
+     "name": "Taurajo Headband",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 1,
+     "icon": "133693",
+     "display": 744819
+    },
+    {
      "slot": "SHIRT",
      "id": 6125,
      "name": "Brawler's Harness",
@@ -12163,51 +12179,38 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 271216,
-     "name": "Scepter of the Abandoned",
+     "id": 251533,
+     "name": "Forsaken Greataxe",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 22,
-     "modelSlot": 21,
-     "icon": "133728",
-     "display": 735533
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 6320,
-     "name": "Commander's Crest",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Shield",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 26,
-     "modelSlot": 14,
-     "icon": "134949",
-     "display": 18700
+     "ilvl": 24,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "132409",
+     "display": 741014
     }
    ],
-   "ilvl": 16,
+   "ilvl": 18,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 17"
+    "trees": "Retribution 18"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 17
+      "Retribution": 18
      },
      "taken": {
       "135226": 1,
+      "135227": 1,
       "135229": 2,
       "135230": 1,
       "135232": 3,
