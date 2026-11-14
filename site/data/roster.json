@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-14T13:17:40.901Z",
- "checkedAt": "2026-11-14T13:17:40.901Z",
+ "updatedAt": "2026-11-14T14:17:42.641Z",
+ "checkedAt": "2026-11-14T14:17:42.641Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5614,7 +5614,7 @@
     {
      "slot": "WAIST",
      "id": 14113,
-     "name": "Aboriginal Sash of Shadow Wrath",
+     "name": "Aboriginal Sash of Spirit",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
@@ -5703,19 +5703,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6256,
-     "name": "Fishing Pole",
-     "quality": "COMMON",
+     "id": 15445,
+     "name": "Hammer of Orgrimmar",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Fishing Pole",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "132932",
-     "display": 20730
+     "ilvl": 18,
+     "modelSlot": 21,
+     "icon": "133060",
+     "display": 23253
     },
     {
      "slot": "RANGED",
@@ -13891,6 +13890,21 @@
      "icon": "133288"
     },
     {
+     "slot": "SHOULDER",
+     "id": 6664,
+     "name": "Voodoo Mantle",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 26,
+     "modelSlot": 3,
+     "icon": "135036",
+     "display": 12782
+    },
+    {
      "slot": "SHIRT",
      "id": 6096,
      "name": "Apprentice's Shirt",
@@ -14080,7 +14094,7 @@
      "icon": "135124"
     }
    ],
-   "ilvl": 19,
+   "ilvl": 20,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
@@ -15980,17 +15994,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/147/11135891-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 26"
+    "trees": "Frost 29"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 26
+      "Frost": 29
      },
      "taken": {
       "135294": 2,
+      "135295": 3,
       "135296": 1,
       "135297": 1,
       "135298": 3,
