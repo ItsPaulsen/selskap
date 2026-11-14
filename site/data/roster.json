@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-14T02:17:37.066Z",
- "checkedAt": "2026-11-14T02:17:37.066Z",
+ "updatedAt": "2026-11-14T03:17:48.474Z",
+ "checkedAt": "2026-11-14T03:17:48.474Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5294,33 +5294,33 @@
     },
     {
      "slot": "WAIST",
-     "id": 7438,
-     "name": "Twilight Belt of the Channeler",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 36,
-     "modelSlot": 6,
-     "icon": "132499",
-     "display": 12020
-    },
-    {
-     "slot": "LEGS",
-     "id": 7709,
-     "name": "Blighted Leggings",
+     "id": 286429,
+     "name": "Big-Belly Belt",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
+     "ilvl": 45,
+     "modelSlot": 6,
+     "icon": "132494",
+     "display": 6299
+    },
+    {
+     "slot": "LEGS",
+     "id": 274999,
+     "name": "Shadecaster's Leggings",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": "Spell Power +4 and Armor +24",
+     "enchantId": 8485,
+     "set": null,
+     "ilvl": 45,
      "modelSlot": 7,
-     "icon": "134587",
-     "display": 5870
+     "icon": "134590",
+     "display": 743300
     },
     {
      "slot": "FEET",
@@ -5441,8 +5441,8 @@
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Mace",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Insight",
+     "enchantId": 8216,
      "set": null,
      "ilvl": 44,
      "modelSlot": 21,
@@ -5478,19 +5478,19 @@
      "icon": "135463"
     }
    ],
-   "ilvl": 38,
+   "ilvl": 39,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 27, Shadow Magic 7"
+    "trees": "Discipline 30, Shadow Magic 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Discipline",
      "points": {
-      "Discipline": 27,
+      "Discipline": 30,
       "Shadow Magic": 7
      },
      "taken": {
@@ -5500,6 +5500,7 @@
       "135365": 5,
       "135367": 3,
       "135369": 1,
+      "135370": 3,
       "135372": 3,
       "135373": 3,
       "135374": 1,
@@ -6213,8 +6214,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "All Stats +1",
-     "enchantId": 847,
+     "enchant": "Spell Power +4 and Armor +24",
+     "enchantId": 8485,
      "set": "Violet Sorcerer's Vestments (2/5)",
      "ilvl": 32,
      "modelSlot": 20,
@@ -6365,18 +6366,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 7714,
-     "name": "Hypnotic Blade",
+     "id": 274998,
+     "name": "Shadowlight Athame",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Dagger",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Revelation",
+     "enchantId": 8217,
      "set": null,
-     "ilvl": 39,
+     "ilvl": 45,
      "modelSlot": 21,
-     "icon": "135643",
-     "display": 20318
+     "icon": "135656",
+     "display": 743314
     },
     {
      "slot": "OFF_HAND",
@@ -6412,23 +6413,24 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/125/10510205-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 31, Frost 2"
+    "trees": "Arcane 33, Frost 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Arcane",
      "points": {
-      "Arcane": 31,
+      "Arcane": 33,
       "Frost": 2
      },
      "taken": {
       "135308": 2,
       "135329": 3,
       "135330": 5,
+      "135331": 1,
       "135333": 3,
       "135336": 1,
-      "135337": 2,
+      "135337": 3,
       "135339": 2,
       "135340": 5,
       "135342": 2,
@@ -6520,18 +6522,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 279842,
-     "name": "Battle Spaulders",
+     "id": 287014,
+     "name": "Krol'dok Warplate Pauldrons",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 36,
+     "set": "Krol'dok Battlegear (2/5)",
+     "ilvl": 46,
      "modelSlot": 3,
-     "icon": "135054",
-     "display": 27003
+     "icon": "135053",
+     "display": 25546
     },
     {
      "slot": "SHIRT",
@@ -6550,18 +6552,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 250522,
-     "name": "Crusader's Silvered Chain Shirt",
+     "id": 275005,
+     "name": "Krol'dok Warplate Chest",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
-     "set": null,
-     "ilvl": 27,
+     "subclass": "Plate",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Krol'dok Battlegear (2/5)",
+     "ilvl": 46,
      "modelSlot": 5,
-     "icon": "132631",
-     "display": 712763
+     "icon": "132736",
+     "display": 740963
     },
     {
      "slot": "WAIST",
@@ -6694,51 +6696,91 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 279885,
-     "name": "Ceremonial Mallet",
+     "id": 274995,
+     "name": "Slavecrusher Scepter",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "133043",
-     "display": 19617
+     "ilvl": 44,
+     "modelSlot": 21,
+     "icon": "133487",
+     "display": 743313
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 14912,
+     "name": "Brutish Shield of Holy Wrath",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": "Mithril Spike (16-20)",
+     "enchantId": 463,
+     "set": null,
+     "ilvl": 50,
+     "modelSlot": 14,
+     "icon": "134948",
+     "display": 3127
     }
    ],
-   "ilvl": 36,
+   "ilvl": 38,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-avatar.jpg",
    "spec": {
-    "name": "Retribution",
-    "trees": "Retribution 31, Holy 4"
+    "name": "Holy",
+    "trees": "Holy 21, Protection 15"
    },
    "talents": [
     {
      "active": true,
-     "name": "Retribution",
+     "name": "Holy",
      "points": {
-      "Retribution": 31,
-      "Holy": 4
+      "Holy": 21,
+      "Protection": 15
      },
      "taken": {
-      "134826": 1,
-      "135222": 1,
-      "135223": 3,
-      "135224": 1,
+      "134818": 1,
+      "134819": 2,
+      "134820": 1,
+      "134829": 5,
+      "134830": 3,
+      "135150": 1,
+      "135151": 5,
+      "135155": 2,
+      "135157": 2,
+      "135163": 3,
+      "135234": 2,
+      "142623": 2,
+      "142626": 2,
+      "145961": 5
+     }
+    },
+    {
+     "active": false,
+     "name": "Holy",
+     "points": {
+      "Holy": 21,
+      "Retribution": 15
+     },
+     "taken": {
+      "134818": 1,
+      "134819": 2,
+      "134820": 1,
+      "134822": 2,
+      "134825": 1,
+      "134829": 5,
       "135226": 1,
-      "135227": 3,
       "135229": 2,
-      "135230": 1,
-      "135231": 3,
+      "135231": 1,
+      "135232": 1,
       "135233": 3,
+      "135234": 2,
       "135235": 2,
       "135236": 5,
-      "142634": 5,
-      "145961": 4
+      "142623": 2,
+      "145961": 5
      }
     }
    ],
@@ -14769,18 +14811,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 6388,
-     "name": "Glimmering Mail Pauldrons",
-     "quality": "UNCOMMON",
+     "id": 273028,
+     "name": "Reliquary Mantle",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
+     "ilvl": 33,
      "modelSlot": 3,
-     "icon": "135051",
-     "display": 25806
+     "icon": "135058",
+     "display": 8399
     },
     {
      "slot": "SHIRT",
@@ -14814,48 +14856,48 @@
     },
     {
      "slot": "WAIST",
-     "id": 4712,
-     "name": "Glimmering Mail Girdle",
+     "id": 15588,
+     "name": "Bracesteel Belt",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
+     "ilvl": 35,
      "modelSlot": 6,
-     "icon": "132521",
-     "display": 25803
+     "icon": "132510",
+     "display": 13437
     },
     {
      "slot": "LEGS",
-     "id": 15470,
-     "name": "Plainsguard Leggings",
+     "id": 3751,
+     "name": "Mercenary Leggings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
-     "set": null,
-     "ilvl": 29,
-     "modelSlot": 7,
-     "icon": "134583",
-     "display": 28290
-    },
-    {
-     "slot": "FEET",
-     "id": 6668,
-     "name": "Draftsman Boots",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 30,
+     "modelSlot": 7,
+     "icon": "134583",
+     "display": 3083
+    },
+    {
+     "slot": "FEET",
+     "id": 276727,
+     "name": "Glistening Stompers",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
      "modelSlot": 8,
-     "icon": "132537",
-     "display": 6301
+     "icon": "132549",
+     "display": 746826
     },
     {
      "slot": "WRIST",
@@ -14914,6 +14956,19 @@
      "icon": "132518"
     },
     {
+     "slot": "TRINKET_1",
+     "id": 280766,
+     "name": "Satchel of Potions",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 33,
+     "icon": "133633"
+    },
+    {
      "slot": "BACK",
      "id": 15468,
      "name": "Windsong Drape",
@@ -14945,30 +15000,32 @@
      "display": 730054
     }
    ],
-   "ilvl": 24,
+   "ilvl": 27,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/49/2755633-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/49/2755633-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 23"
+    "trees": "Retribution 26"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 23
+      "Retribution": 26
      },
      "taken": {
       "135223": 3,
       "135226": 1,
       "135227": 3,
+      "135228": 2,
       "135229": 2,
       "135230": 1,
       "135231": 3,
       "135233": 3,
       "135235": 2,
-      "135236": 5
+      "135236": 5,
+      "142634": 1
      }
     }
    ],
@@ -16004,61 +16061,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-12T22:19:51.406Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 40,
-    "baal-roch": 28,
-    "bikso-corpserun": 33,
-    "digg-oxe": 32,
-    "ekta-ekta": 42,
-    "er-at": 37,
-    "etirel-eti": 33,
-    "ex-umbris": 43,
-    "faxe-kandi": 20,
-    "fezeles-il": 52,
-    "flexi-jr": 41,
-    "funeral-planner": 35,
-    "glim-rande": 22,
-    "grisner-lifestomper": 36,
-    "gul-vik": 20,
-    "henth-eh": 50,
-    "holy-xx": 42,
-    "iwearcape-irl": 48,
-    "jax-hero": 41,
-    "julegris-purseweaver": 41,
-    "kala-lala": 23,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 35,
-    "lib-nes": 37,
-    "lib-nis": 44,
-    "l%C3%B8nne-sirup": 38,
-    "lucky-doomhowl": 44,
-    "ludine-skaar": 34,
-    "melkebart-purseweaver": 22,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 36,
-    "moonkyd-luffy": 28,
-    "morgana-skullflame": 40,
-    "paladin-haugen": 31,
-    "penth-eh": 3,
-    "progg-ironhorn": 38,
-    "quarion-blessyou": 21,
-    "ravi-%C3%A5li": 36,
-    "ru-en": 33,
-    "ryota-oni": 34,
-    "saez-blink": 31,
-    "shrouded-vanish": 40,
-    "the%C3%9Figcheese-eternal": 47,
-    "thomas-andre": 27,
-    "tine-meieri": 33,
-    "tore-pang": 38,
-    "tsar-il": 31,
-    "wayover-time": 33,
-    "went-raw": 34,
-    "wonko-mojo": 34
-   }
-  },
   {
    "at": "2026-11-13T02:17:50.346Z",
    "levels": {
