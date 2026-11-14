@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-14T17:17:48.312Z",
- "checkedAt": "2026-11-14T17:17:48.312Z",
+ "updatedAt": "2026-11-14T18:05:37.288Z",
+ "checkedAt": "2026-11-14T18:05:37.288Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1378,16 +1378,16 @@
     },
     {
      "slot": "NECK",
-     "id": 12047,
-     "name": "Spectral Necklace of the Beast",
+     "id": 267090,
+     "name": "Semblance of Twilight",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
-     "icon": "133291"
+     "ilvl": 44,
+     "icon": "133854"
     },
     {
      "slot": "SHOULDER",
@@ -1481,18 +1481,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 9448,
-     "name": "Spidertank Oilrag",
-     "quality": "RARE",
+     "id": 279860,
+     "name": "Convert's Bindings",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
+     "ilvl": 46,
      "modelSlot": 9,
-     "icon": "133679",
-     "display": 11204
+     "icon": "132606",
+     "display": 12743
     },
     {
      "slot": "HANDS",
@@ -1578,18 +1578,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 279887,
-     "name": "I'lalai Flayer",
+     "id": 280605,
+     "name": "Tidebringer's Claw",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Fist Weapon",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 40,
      "modelSlot": 21,
-     "icon": "132397",
-     "display": 741010
+     "icon": "135606",
+     "display": 741039
     },
     {
      "slot": "OFF_HAND",
@@ -1620,19 +1620,19 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 37,
+   "ilvl": 39,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/35/3700003-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/35/3700003-avatar.jpg",
    "spec": {
     "name": "Elemental Combat",
-    "trees": "Elemental Combat 26, Restoration 11"
+    "trees": "Elemental Combat 27, Restoration 11"
    },
    "talents": [
     {
      "active": true,
      "name": "Elemental Combat",
      "points": {
-      "Elemental Combat": 26,
+      "Elemental Combat": 27,
       "Restoration": 11
      },
      "taken": {
@@ -1645,12 +1645,36 @@
       "134223": 1,
       "134224": 3,
       "134225": 2,
-      "134227": 1,
+      "134227": 2,
       "134229": 1,
       "134231": 3,
       "134232": 3,
       "134233": 3,
       "134234": 5
+     }
+    },
+    {
+     "active": false,
+     "name": "Restoration",
+     "points": {
+      "Restoration": 31,
+      "Enhancement": 7
+     },
+     "taken": {
+      "134185": 1,
+      "134186": 3,
+      "134187": 1,
+      "134188": 3,
+      "134189": 1,
+      "134190": 2,
+      "134192": 3,
+      "134193": 1,
+      "134194": 3,
+      "134195": 3,
+      "134199": 5,
+      "134200": 5,
+      "134216": 2,
+      "134217": 5
      }
     }
    ],
@@ -2480,16 +2504,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 6748,
-     "name": "Monkey Ring",
-     "quality": "UNCOMMON",
+     "id": 275044,
+     "name": "Bloodsport Band",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
-     "icon": "133356"
+     "ilvl": 45,
+     "icon": "133346"
     },
     {
      "slot": "FINGER_2",
@@ -2521,6 +2545,21 @@
     },
     {
      "slot": "MAIN_HAND",
+     "id": 275008,
+     "name": "Mugg's Crosser",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Fist Weapon",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 47,
+     "modelSlot": 21,
+     "icon": "135593",
+     "display": 741040
+    },
+    {
+     "slot": "OFF_HAND",
      "id": 10823,
      "name": "Vanquisher's Sword",
      "quality": "RARE",
@@ -2530,24 +2569,9 @@
      "enchantId": null,
      "set": null,
      "ilvl": 44,
-     "modelSlot": 21,
+     "modelSlot": 22,
      "icon": "135345",
      "display": 1930
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 6802,
-     "name": "Sword of Omen",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 44,
-     "modelSlot": 22,
-     "icon": "135317",
-     "display": 20010
     },
     {
      "slot": "RANGED",
@@ -2591,12 +2615,12 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 33,
+   "ilvl": 34,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 31, Assassination 5"
+    "trees": "Combat 31, Assassination 6"
    },
    "talents": [
     {
@@ -2604,7 +2628,7 @@
      "name": "Combat",
      "points": {
       "Combat": 31,
-      "Assassination": 5
+      "Assassination": 6
      },
      "taken": {
       "135238": 3,
@@ -2619,6 +2643,7 @@
       "135266": 1,
       "135267": 3,
       "135268": 3,
+      "135269": 1,
       "135270": 5,
       "135271": 2,
       "135289": 2,
@@ -8163,18 +8188,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 270043,
-     "name": "Dreamer's Chestguard",
-     "quality": "RARE",
+     "id": 281299,
+     "name": "Profane Ritual Robes",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
+     "ilvl": 49,
      "modelSlot": 5,
-     "icon": "132716",
-     "display": 6298
+     "icon": "132646",
+     "display": 14928
     },
     {
      "slot": "WAIST",
@@ -8348,12 +8373,12 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 39,
+   "ilvl": 40,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/190/5828798-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/190/5828798-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 34, Elemental Combat 8"
+    "trees": "Enhancement 34, Elemental Combat 10"
    },
    "talents": [
     {
@@ -8361,7 +8386,7 @@
      "name": "Enhancement",
      "points": {
       "Enhancement": 34,
-      "Elemental Combat": 8
+      "Elemental Combat": 10
      },
      "taken": {
       "134201": 1,
@@ -8378,6 +8403,7 @@
       "134216": 3,
       "134217": 3,
       "134230": 3,
+      "134231": 2,
       "134233": 5
      }
     },
@@ -8842,18 +8868,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 273047,
-     "name": "Unstable Crystalline Shoulderpads",
-     "quality": "RARE",
+     "id": 281276,
+     "name": "Pauldrons of Scaleslaying",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
+     "ilvl": 50,
      "modelSlot": 3,
-     "icon": "135038",
-     "display": 737503
+     "icon": "135037",
+     "display": 29928
     },
     {
      "slot": "SHIRT",
@@ -8872,33 +8898,33 @@
     },
     {
      "slot": "CHEST",
-     "id": 7374,
-     "name": "Dusky Leather Armor",
+     "id": 17777,
+     "name": "Relentless Chain",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "subclass": "Mail",
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
-     "ilvl": 35,
+     "ilvl": 49,
      "modelSlot": 5,
-     "icon": "132718",
-     "display": 8071
+     "icon": "132629",
+     "display": 24402
     },
     {
      "slot": "WAIST",
-     "id": 252520,
-     "name": "Skulker's Leather Belt",
-     "quality": "RARE",
+     "id": 17778,
+     "name": "Sagebrush Girdle",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
+     "ilvl": 49,
      "modelSlot": 6,
-     "icon": "236896",
-     "display": 714486
+     "icon": "132514",
+     "display": 8344
     },
     {
      "slot": "LEGS",
@@ -8922,8 +8948,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
      "ilvl": 42,
      "modelSlot": 8,
@@ -8932,18 +8958,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 274599,
-     "name": "Oathbound Bracers",
+     "id": 17714,
+     "name": "Bracers of the Stone Princess",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 39,
+     "ilvl": 54,
      "modelSlot": 9,
-     "icon": "132611",
-     "display": 740788
+     "icon": "132613",
+     "display": 22938
     },
     {
      "slot": "HANDS",
@@ -9099,12 +9125,12 @@
      "icon": "132383"
     }
    ],
-   "ilvl": 40,
+   "ilvl": 44,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 33, Marksmanship 6"
+    "trees": "Beast Mastery 33, Marksmanship 7"
    },
    "talents": [
     {
@@ -9112,7 +9138,7 @@
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 33,
-      "Marksmanship": 6
+      "Marksmanship": 7
      },
      "taken": {
       "134422": 4,
@@ -9127,7 +9153,7 @@
       "134435": 1,
       "134437": 2,
       "134438": 5,
-      "134473": 1,
+      "134473": 2,
       "134476": 5
      }
     }
@@ -12779,17 +12805,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 26"
+    "trees": "Frost 28"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 26
+      "Frost": 28
      },
      "taken": {
-      "135293": 1,
+      "135293": 3,
       "135294": 2,
       "135295": 2,
       "135296": 1,
@@ -13087,18 +13113,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 7682,
-     "name": "Torturing Poker",
-     "quality": "RARE",
+     "id": 1465,
+     "name": "Tigerbane",
+     "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
+     "ilvl": 38,
      "modelSlot": 22,
-     "icon": "135124",
-     "display": 737821
+     "icon": "135651",
+     "display": 6475
     },
     {
      "slot": "RANGED",
@@ -13114,26 +13140,26 @@
      "icon": "134520"
     }
    ],
-   "ilvl": 30,
+   "ilvl": 31,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/211/7332819-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/211/7332819-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 27, Assassination 2"
+    "trees": "Combat 28, Assassination 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 27,
+      "Combat": 28,
       "Assassination": 2
      },
      "taken": {
       "135238": 3,
       "135253": 2,
       "135256": 2,
-      "135257": 3,
+      "135257": 4,
       "135258": 1,
       "135260": 3,
       "135262": 2,
