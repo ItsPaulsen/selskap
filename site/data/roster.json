@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-14T20:17:40.693Z",
- "checkedAt": "2026-11-14T20:17:40.693Z",
+ "updatedAt": "2026-11-14T21:17:48.723Z",
+ "checkedAt": "2026-11-14T21:17:48.723Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5640,18 +5640,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 14091,
-     "name": "Beaded Robe of Spirit",
-     "quality": "UNCOMMON",
+     "id": 286978,
+     "name": "Rotmender's Garb",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 11,
-     "modelSlot": 20,
-     "icon": "132663",
-     "display": 25869
+     "set": "Rotmender's Raiment (2/5)",
+     "ilvl": 23,
+     "modelSlot": 5,
+     "icon": "135008",
+     "display": 10094
     },
     {
      "slot": "WAIST",
@@ -5670,18 +5670,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 2958,
-     "name": "Journeyman's Pants",
+     "id": 15449,
+     "name": "Ghastly Trousers",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 18,
      "modelSlot": 7,
-     "icon": "134590",
-     "display": 8263
+     "icon": "134594",
+     "display": 8956
     },
     {
      "slot": "FEET",
@@ -5715,18 +5715,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 10637,
-     "name": "Brewer's Gloves",
-     "quality": "UNCOMMON",
+     "id": 286979,
+     "name": "Rotmender's Gloves",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 15,
+     "set": "Rotmender's Raiment (2/5)",
+     "ilvl": 22,
      "modelSlot": 10,
-     "icon": "132940",
-     "display": 11144
+     "icon": "132956",
+     "display": 12615
     },
     {
      "slot": "BACK",
@@ -5759,6 +5759,21 @@
      "display": 23253
     },
     {
+     "slot": "OFF_HAND",
+     "id": 3451,
+     "name": "Nightglow Concoction",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 18,
+     "modelSlot": 23,
+     "icon": "134799",
+     "display": 752962
+    },
+    {
      "slot": "RANGED",
      "id": 5242,
      "name": "Cinder Wand",
@@ -5772,7 +5787,7 @@
      "icon": "135139"
     }
    ],
-   "ilvl": 7,
+   "ilvl": 9,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/217/15378137-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/217/15378137-avatar.jpg",
    "spec": {
@@ -12047,18 +12062,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 271209,
-     "name": "Bonerust Leggings",
+     "id": 273647,
+     "name": "Worgpelt Leggings",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 21,
+     "ilvl": 26,
      "modelSlot": 7,
-     "icon": "134653",
-     "display": 734730
+     "icon": "134592",
+     "display": 5441
     },
     {
      "slot": "FEET",
@@ -12092,18 +12107,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 6481,
-     "name": "Dagmire Gauntlets",
+     "id": 270030,
+     "name": "Tattered Mittens",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 28,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 12068
+     "icon": "132961",
+     "display": 27753
     },
     {
      "slot": "FINGER_1",
@@ -12120,15 +12135,15 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 6463,
-     "name": "Deep Fathom Ring",
+     "id": 6414,
+     "name": "Seal of Sylvanas",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 29,
      "icon": "133357"
     },
     {
@@ -12148,40 +12163,54 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 251533,
-     "name": "Forsaken Greataxe",
+     "id": 271216,
+     "name": "Scepter of the Abandoned",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "132409",
-     "display": 741014
+     "ilvl": 22,
+     "modelSlot": 21,
+     "icon": "133728",
+     "display": 735533
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 6320,
+     "name": "Commander's Crest",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 26,
+     "modelSlot": 14,
+     "icon": "134949",
+     "display": 18700
     }
    ],
-   "ilvl": 15,
+   "ilvl": 16,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 16"
+    "trees": "Retribution 17"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 16
+      "Retribution": 17
      },
      "taken": {
       "135226": 1,
       "135229": 2,
       "135230": 1,
-      "135232": 2,
+      "135232": 3,
       "135233": 3,
       "135236": 2,
       "135237": 5
