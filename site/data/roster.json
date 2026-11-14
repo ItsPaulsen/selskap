@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-14T16:17:48.957Z",
- "checkedAt": "2026-11-14T16:17:48.957Z",
+ "updatedAt": "2026-11-14T17:17:48.312Z",
+ "checkedAt": "2026-11-14T17:17:48.312Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -223,34 +223,34 @@
     },
     {
      "slot": "BACK",
-     "id": 279848,
-     "name": "Construct Cloak",
+     "id": 9929,
+     "name": "Brigade Cloak of the Beast",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
+     "ilvl": 41,
      "modelSlot": 16,
-     "icon": "133754",
-     "display": 23137
+     "icon": "133770",
+     "display": 25938
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6975,
-     "name": "Whirlwind Axe",
+     "id": 279480,
+     "name": "Bigger Rock on Bigger Stick",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
-     "enchant": "Weapon Damage +5",
-     "enchantId": 1897,
+     "subclass": "Mace",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 40,
+     "ilvl": 47,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "132403",
-     "display": 22734
+     "icon": "133479",
+     "display": 746294
     },
     {
      "slot": "RANGED",
@@ -294,21 +294,23 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 38,
+   "ilvl": 39,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 34"
+    "trees": "Arms 34, Fury 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 34
+      "Arms": 34,
+      "Fury": 1
      },
      "taken": {
+      "135470": 1,
       "135472": 1,
       "135475": 5,
       "135476": 1,
@@ -6635,18 +6637,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 270075,
-     "name": "Fists of Impending Doom",
-     "quality": "UNCOMMON",
+     "id": 9640,
+     "name": "Vice Grips of the Whale",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 50,
      "modelSlot": 10,
-     "icon": "132946",
-     "display": 16681
+     "icon": "132960",
+     "display": 17416
     },
     {
      "slot": "FINGER_1",
@@ -6688,6 +6690,19 @@
      "icon": "237431"
     },
     {
+     "slot": "TRINKET_2",
+     "id": 274648,
+     "name": "The Desert Rose",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 47,
+     "icon": "134128"
+    },
+    {
      "slot": "BACK",
      "id": 15594,
      "name": "Steadfast Cloak of the Champion",
@@ -6704,18 +6719,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 274995,
-     "name": "Slavecrusher Scepter",
+     "id": 274658,
+     "name": "Dune Hacker",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
+     "ilvl": 47,
      "modelSlot": 21,
-     "icon": "133487",
-     "display": 743313
+     "icon": "132404",
+     "display": 7427
     },
     {
      "slot": "OFF_HAND",
@@ -6733,12 +6748,12 @@
      "display": 3127
     }
    ],
-   "ilvl": 38,
+   "ilvl": 42,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-avatar.jpg",
    "spec": {
     "name": "Holy",
-    "trees": "Holy 21, Protection 15"
+    "trees": "Holy 21, Protection 16"
    },
    "talents": [
     {
@@ -6746,7 +6761,7 @@
      "name": "Holy",
      "points": {
       "Holy": 21,
-      "Protection": 15
+      "Protection": 16
      },
      "taken": {
       "134818": 1,
@@ -6758,6 +6773,7 @@
       "135151": 5,
       "135155": 2,
       "135157": 2,
+      "135159": 1,
       "135163": 3,
       "135234": 2,
       "142623": 2,
@@ -8682,14 +8698,15 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 32"
+    "trees": "Feral Combat 32, Restoration 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 32
+      "Feral Combat": 32,
+      "Restoration": 1
      },
      "taken": {
       "134399": 5,
@@ -8706,6 +8723,7 @@
       "134414": 5,
       "134416": 1,
       "134417": 1,
+      "134419": 1,
       "145859": 1
      }
     }
@@ -11958,18 +11976,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 271205,
-     "name": "Abomination Bones",
-     "quality": "RARE",
+     "id": 3733,
+     "name": "Orcish War Chain",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 23,
      "modelSlot": 5,
-     "icon": "132637",
-     "display": 734728
+     "icon": "132624",
+     "display": 4085
     },
     {
      "slot": "WAIST",
@@ -12109,18 +12127,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 15"
+    "trees": "Retribution 16"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 15
+      "Retribution": 16
      },
      "taken": {
       "135226": 1,
       "135229": 2,
+      "135230": 1,
       "135232": 2,
       "135233": 3,
       "135236": 2,
