@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-15T18:18:06.652Z",
- "checkedAt": "2026-11-15T18:18:06.652Z",
+ "updatedAt": "2026-11-15T19:18:04.013Z",
+ "checkedAt": "2026-11-15T19:18:04.013Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1281,14 +1281,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/219/7079387-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 25, Marksmanship 2"
+    "trees": "Beast Mastery 26, Marksmanship 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 25,
+      "Beast Mastery": 26,
       "Marksmanship": 2
      },
      "taken": {
@@ -1296,7 +1296,7 @@
       "134425": 2,
       "134426": 1,
       "134428": 1,
-      "134429": 3,
+      "134429": 4,
       "134431": 5,
       "134432": 1,
       "134434": 2,
@@ -4002,18 +4002,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 26, Discipline 2"
+    "trees": "Shadow Magic 27, Discipline 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 26,
+      "Shadow Magic": 27,
       "Discipline": 2
      },
      "taken": {
-      "135348": 1,
+      "135348": 2,
       "135349": 1,
       "135350": 1,
       "135351": 3,
@@ -5682,8 +5682,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +2 and Armor +16",
+     "enchantId": 8481,
      "set": "Rotmender's Raiment (2/5)",
      "ilvl": 23,
      "modelSlot": 5,
@@ -5692,18 +5692,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 14113,
-     "name": "Aboriginal Sash of Spirit",
+     "id": 14164,
+     "name": "Pagan Belt of the Whale",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 21,
      "modelSlot": 6,
-     "icon": "132494",
-     "display": 7820
+     "icon": "132513",
+     "display": 7894
     },
     {
      "slot": "LEGS",
@@ -5812,15 +5812,15 @@
     },
     {
      "slot": "RANGED",
-     "id": 5242,
-     "name": "Cinder Wand",
+     "id": 8071,
+     "name": "Sizzle Stick",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 16,
+     "ilvl": 23,
      "icon": "135139"
     }
    ],
@@ -5829,18 +5829,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/217/15378137-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 8, Holy 3"
+    "trees": "Discipline 9, Holy 3"
    },
    "talents": [
     {
      "active": true,
      "name": "Discipline",
      "points": {
-      "Discipline": 8,
+      "Discipline": 9,
       "Holy": 3
      },
      "taken": {
-      "135367": 2,
+      "135367": 3,
       "135380": 2,
       "142599": 4,
       "142601": 3
@@ -9215,16 +9215,16 @@
     },
     {
      "slot": "NECK",
-     "id": 10824,
-     "name": "Amberglow Talisman",
-     "quality": "RARE",
+     "id": 279859,
+     "name": "Indoctrinated Choker",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
-     "icon": "133294"
+     "ilvl": 46,
+     "icon": "133298"
     },
     {
      "slot": "SHOULDER",
@@ -9387,34 +9387,34 @@
     },
     {
      "slot": "BACK",
-     "id": 273045,
-     "name": "Drape of Shifting Energy",
-     "quality": "RARE",
+     "id": 9929,
+     "name": "Brigade Cloak of Strength",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
+     "ilvl": 41,
      "modelSlot": 16,
      "icon": "133770",
-     "display": 23085
+     "display": 25938
     },
     {
      "slot": "MAIN_HAND",
-     "id": 7723,
-     "name": "Mograine's Might",
+     "id": 9416,
+     "name": "Grimlok's Charge",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Polearm",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
+     "ilvl": 47,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133488",
-     "display": 21252
+     "icon": "135131",
+     "display": 22233
     },
     {
      "slot": "RANGED",
@@ -9430,12 +9430,12 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 34,
+   "ilvl": 35,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 32, Restoration 2"
+    "trees": "Feral Combat 32, Restoration 4"
    },
    "talents": [
     {
@@ -9443,7 +9443,7 @@
      "name": "Guardian",
      "points": {
       "Feral Combat": 32,
-      "Restoration": 2
+      "Restoration": 4
      },
      "taken": {
       "134399": 5,
@@ -9460,7 +9460,7 @@
       "134414": 5,
       "134416": 1,
       "134417": 1,
-      "134419": 2,
+      "134419": 4,
       "145859": 1
      }
     }
