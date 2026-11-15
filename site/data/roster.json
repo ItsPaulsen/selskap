@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-15T10:56:44.801Z",
- "checkedAt": "2026-11-15T10:56:44.801Z",
+ "updatedAt": "2026-11-15T11:17:47.871Z",
+ "checkedAt": "2026-11-15T11:17:47.871Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -706,16 +706,16 @@
     },
     {
      "slot": "NECK",
-     "id": 274068,
-     "name": "Thermaplugg Medal of Honor",
+     "id": 10711,
+     "name": "Dragon's Blood Necklace",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
-     "icon": "133278"
+     "ilvl": 44,
+     "icon": "133289"
     },
     {
      "slot": "SHOULDER",
@@ -764,33 +764,33 @@
     },
     {
      "slot": "WAIST",
-     "id": 6742,
-     "name": "Stonefist Girdle",
+     "id": 10329,
+     "name": "Scarlet Belt",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 36,
+     "set": "Chain of the Scarlet Crusade (4/6)",
+     "ilvl": 37,
      "modelSlot": 6,
-     "icon": "132524",
-     "display": 12821
+     "icon": "132495",
+     "display": 8827
     },
     {
      "slot": "LEGS",
-     "id": 287002,
-     "name": "Risen Sentry's Links",
+     "id": 10330,
+     "name": "Scarlet Leggings",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 40,
+     "set": "Chain of the Scarlet Crusade (4/6)",
+     "ilvl": 44,
      "modelSlot": 7,
      "icon": "134583",
-     "display": 4418
+     "display": 3441
     },
     {
      "slot": "FEET",
@@ -809,33 +809,33 @@
     },
     {
      "slot": "WRIST",
-     "id": 270032,
-     "name": "Cultist's Armguards",
+     "id": 10333,
+     "name": "Scarlet Wristguards",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 29,
+     "set": "Chain of the Scarlet Crusade (4/6)",
+     "ilvl": 36,
      "modelSlot": 9,
-     "icon": "132611",
-     "display": 11343
+     "icon": "132602",
+     "display": 5322
     },
     {
      "slot": "HANDS",
-     "id": 4253,
-     "name": "Toughened Leather Gloves",
+     "id": 10331,
+     "name": "Scarlet Gauntlets",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
-     "set": null,
-     "ilvl": 27,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Chain of the Scarlet Crusade (4/6)",
+     "ilvl": 38,
      "modelSlot": 10,
-     "icon": "132958",
-     "display": 2361
+     "icon": "132953",
+     "display": 7732
     },
     {
      "slot": "FINGER_1",
@@ -961,21 +961,22 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 35,
+   "ilvl": 37,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 30"
+    "trees": "Protection 31"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 30
+      "Protection": 31
      },
      "taken": {
+      "135490": 1,
       "135493": 5,
       "135494": 2,
       "135495": 2,
