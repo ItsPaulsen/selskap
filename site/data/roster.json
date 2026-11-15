@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-15T20:18:17.082Z",
- "checkedAt": "2026-11-15T20:18:17.082Z",
+ "updatedAt": "2026-11-15T21:18:11.071Z",
+ "checkedAt": "2026-11-15T21:18:11.071Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2150,33 +2150,33 @@
     },
     {
      "slot": "FEET",
-     "id": 10411,
-     "name": "Footpads of the Fang",
-     "quality": "RARE",
+     "id": 9885,
+     "name": "Huntsman's Boots of the Bear",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +3 and Armor +24",
      "enchantId": 8484,
-     "set": "Embrace of the Viper (1/5)",
-     "ilvl": 22,
+     "set": null,
+     "ilvl": 40,
      "modelSlot": 8,
-     "icon": "132538",
-     "display": 11839
+     "icon": "132541",
+     "display": 3172
     },
     {
      "slot": "WRIST",
-     "id": 6902,
-     "name": "Bands of Serra'kis",
+     "id": 274599,
+     "name": "Oathbound Bracers",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +4",
-     "enchantId": 254,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 39,
      "modelSlot": 9,
-     "icon": "132607",
-     "display": 10949
+     "icon": "132611",
+     "display": 740788
     },
     {
      "slot": "HANDS",
@@ -2262,19 +2262,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 273037,
-     "name": "Felbough Arm",
+     "id": 279885,
+     "name": "Ceremonial Mallet",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Polearm",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
+     "ilvl": 42,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135131",
-     "display": 759062
+     "icon": "133043",
+     "display": 19617
     },
     {
      "slot": "RANGED",
@@ -2290,19 +2290,19 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 31,
+   "ilvl": 34,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-avatar.jpg",
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 28"
+    "trees": "Feral Combat 29"
    },
    "talents": [
     {
      "active": true,
      "name": "Feral",
      "points": {
-      "Feral Combat": 28
+      "Feral Combat": 29
      },
      "taken": {
       "134399": 5,
@@ -2316,7 +2316,7 @@
       "134411": 2,
       "134412": 1,
       "134413": 3,
-      "134414": 3,
+      "134414": 4,
       "134416": 1
      }
     }
@@ -3152,16 +3152,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11122,
-     "name": "Carrot on a Stick",
-     "quality": "UNCOMMON",
+     "id": 280074,
+     "name": "Scalding Flamehoof",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "134010"
+     "ilvl": 62,
+     "icon": "134060"
     },
     {
      "slot": "TRINKET_2",
@@ -3208,18 +3208,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 279474,
-     "name": "Dustwallow Dirk",
+     "id": 280021,
+     "name": "Tooth of the Matriarch",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
+     "ilvl": 63,
      "modelSlot": 22,
-     "icon": "135311",
-     "display": 741036
+     "icon": "136231",
+     "display": 741037
     },
     {
      "slot": "RANGED",
@@ -3248,16 +3248,52 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 53,
+   "ilvl": 55,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
    "spec": {
-    "name": "Combat",
-    "trees": "Combat 35, Assassination 16"
+    "name": "Subtlety",
+    "trees": "Subtlety 32, Combat 19"
    },
    "talents": [
     {
      "active": true,
+     "name": "Subtlety",
+     "points": {
+      "Subtlety": 32,
+      "Combat": 19
+     },
+     "taken": {
+      "135238": 3,
+      "135260": 1,
+      "135262": 2,
+      "135265": 1,
+      "135266": 2,
+      "135267": 2,
+      "135268": 3,
+      "135271": 2,
+      "135273": 1,
+      "135275": 2,
+      "135276": 1,
+      "135277": 2,
+      "135278": 1,
+      "135280": 5,
+      "135282": 3,
+      "135283": 2,
+      "135284": 1,
+      "135285": 1,
+      "135286": 3,
+      "135287": 2,
+      "135289": 2,
+      "135290": 3,
+      "135291": 3,
+      "138268": 1,
+      "142618": 1,
+      "142619": 1
+     }
+    },
+    {
+     "active": false,
      "name": "Combat",
      "points": {
       "Combat": 35,
@@ -3286,41 +3322,6 @@
       "135289": 2,
       "138268": 1,
       "145965": 2
-     }
-    },
-    {
-     "active": false,
-     "name": "Subtlety",
-     "points": {
-      "Subtlety": 32,
-      "Combat": 18
-     },
-     "taken": {
-      "135238": 3,
-      "135262": 2,
-      "135265": 1,
-      "135266": 2,
-      "135267": 2,
-      "135268": 3,
-      "135271": 2,
-      "135273": 1,
-      "135275": 2,
-      "135276": 1,
-      "135277": 2,
-      "135278": 1,
-      "135280": 5,
-      "135282": 3,
-      "135283": 2,
-      "135284": 1,
-      "135285": 1,
-      "135286": 3,
-      "135287": 2,
-      "135289": 2,
-      "135290": 3,
-      "135291": 3,
-      "138268": 1,
-      "142618": 1,
-      "142619": 1
      }
     }
    ],
@@ -4499,18 +4500,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 16794,
-     "name": "Gripsteel Wristguards",
+     "id": 270100,
+     "name": "Freebooter's Armband",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 38,
+     "ilvl": 47,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 23729
+     "icon": "132615",
+     "display": 17886
     },
     {
      "slot": "HANDS",
@@ -4581,18 +4582,18 @@
     },
     {
      "slot": "BACK",
-     "id": 273045,
-     "name": "Drape of Shifting Energy",
-     "quality": "RARE",
+     "id": 4114,
+     "name": "Darktide Cape",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
+     "ilvl": 42,
      "modelSlot": 16,
-     "icon": "133770",
-     "display": 23085
+     "icon": "133758",
+     "display": 15110
     },
     {
      "slot": "MAIN_HAND",
@@ -4639,12 +4640,12 @@
      "display": 700415
     }
    ],
-   "ilvl": 36,
+   "ilvl": 38,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/229/12168933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/229/12168933-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 31, Restoration 1"
+    "trees": "Enhancement 31, Restoration 2"
    },
    "talents": [
     {
@@ -4652,10 +4653,10 @@
      "name": "Enhancement",
      "points": {
       "Enhancement": 31,
-      "Restoration": 1
+      "Restoration": 2
      },
      "taken": {
-      "134190": 1,
+      "134190": 2,
       "134201": 1,
       "134202": 5,
       "134203": 2,
@@ -12928,16 +12929,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 20"
+    "trees": "Retribution 21"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 20
+      "Retribution": 21
      },
      "taken": {
+      "135224": 1,
       "135226": 1,
       "135227": 3,
       "135229": 2,
@@ -15124,16 +15126,16 @@
     },
     {
      "slot": "NECK",
-     "id": 19159,
-     "name": "Woven Ivy Necklace",
+     "id": 279833,
+     "name": "Courier's Clasp",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134196"
+     "ilvl": 55,
+     "icon": "133302"
     },
     {
      "slot": "SHOULDER",
@@ -15217,8 +15219,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Attack Power +6 and Armor +24",
-     "enchantId": 8486,
+     "enchant": "Minor Speed Increase",
+     "enchantId": 911,
      "set": null,
      "ilvl": 45,
      "modelSlot": 8,
@@ -15242,18 +15244,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 9704,
-     "name": "Rustler Gloves",
-     "quality": "UNCOMMON",
+     "id": 252586,
+     "name": "Skirmisher's Mail Gauntlets",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
+     "subclass": "Mail",
+     "enchant": "Strength +7",
+     "enchantId": 927,
      "set": null,
-     "ilvl": 43,
+     "ilvl": 55,
      "modelSlot": 10,
-     "icon": "132957",
-     "display": 10696
+     "icon": "132953",
+     "display": 714483
     },
     {
      "slot": "FINGER_1",
@@ -15296,16 +15298,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
-     "quality": "UNCOMMON",
+     "id": 12846,
+     "name": "Argent Dawn Commission",
+     "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134891"
+     "ilvl": 1,
+     "icon": "133440"
     },
     {
      "slot": "BACK",
@@ -15367,20 +15369,21 @@
      "display": 700415
     }
    ],
-   "ilvl": 43,
+   "ilvl": 41,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 31, Restoration 11"
+    "trees": "Enhancement 32, Restoration 11, Elemental Combat 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 31,
-      "Restoration": 11
+      "Enhancement": 32,
+      "Restoration": 11,
+      "Elemental Combat": 1
      },
      "taken": {
       "134190": 5,
@@ -15393,13 +15396,14 @@
       "134204": 1,
       "134205": 2,
       "134206": 1,
-      "134208": 4,
+      "134208": 5,
       "134210": 1,
       "134211": 3,
       "134213": 2,
       "134214": 3,
       "134216": 3,
-      "134217": 5
+      "134217": 5,
+      "134233": 1
      }
     }
    ],
@@ -15449,18 +15453,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 279391,
-     "name": "Taurajo Headband",
-     "quality": "COMMON",
+     "id": 4039,
+     "name": "Nightsky Cowl",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 35,
      "modelSlot": 1,
-     "icon": "133693",
-     "display": 744819
+     "icon": "133132",
+     "display": 15298
     },
     {
      "slot": "NECK",
@@ -15651,19 +15655,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 16889,
-     "name": "Polished Walking Staff",
-     "quality": "UNCOMMON",
+     "id": 271767,
+     "name": "Healer's Staff",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 33,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135157",
-     "display": 28592
+     "icon": "135147",
+     "display": 5554
     },
     {
      "slot": "RANGED",
@@ -15679,7 +15683,7 @@
      "icon": "135124"
     }
    ],
-   "ilvl": 23,
+   "ilvl": 25,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
