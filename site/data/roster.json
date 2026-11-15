@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-15T01:17:40.262Z",
- "checkedAt": "2026-11-15T01:17:40.262Z",
+ "updatedAt": "2026-11-15T02:17:49.427Z",
+ "checkedAt": "2026-11-15T02:17:49.427Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5346,8 +5346,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Intellect +6",
-     "enchantId": 857,
+     "enchant": "Stamina +8",
+     "enchantId": 908,
      "set": null,
      "ilvl": 37,
      "modelSlot": 20,
@@ -5371,18 +5371,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 274999,
-     "name": "Shadecaster's Leggings",
+     "id": 9407,
+     "name": "Stoneweaver Leggings",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Spell Power +4 and Armor +24",
-     "enchantId": 8485,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 45,
+     "ilvl": 42,
      "modelSlot": 7,
-     "icon": "134590",
-     "display": 743300
+     "icon": "134581",
+     "display": 12345
     },
     {
      "slot": "FEET",
@@ -5391,8 +5391,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +5",
+     "enchantId": 852,
      "set": null,
      "ilvl": 38,
      "modelSlot": 8,
@@ -5416,18 +5416,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 286979,
-     "name": "Rotmender's Gloves",
+     "id": 18083,
+     "name": "Jumanza Grips",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Agility +7",
-     "enchantId": 1887,
-     "set": "Rotmender's Raiment (1/5)",
-     "ilvl": 22,
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 48,
      "modelSlot": 10,
-     "icon": "132956",
-     "display": 12615
+     "icon": "132943",
+     "display": 30474
     },
     {
      "slot": "FINGER_1",
@@ -5457,8 +5457,21 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 2820,
-     "name": "Nifty Stopwatch",
+     "id": 274648,
+     "name": "The Desert Rose",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 47,
+     "icon": "134128"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 11122,
+     "name": "Carrot on a Stick",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -5466,20 +5479,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 50,
-     "icon": "134376"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 280766,
-     "name": "Satchel of Potions",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 33,
-     "icon": "133633"
+     "icon": "134010"
     },
     {
      "slot": "BACK",
@@ -5528,31 +5528,31 @@
     },
     {
      "slot": "RANGED",
-     "id": 277256,
-     "name": "Dudd's Second-Favorite Wand",
-     "quality": "UNCOMMON",
+     "id": 274425,
+     "name": "White Obsidian Wand",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
-     "icon": "135463"
+     "ilvl": 44,
+     "icon": "135469"
     }
    ],
-   "ilvl": 39,
+   "ilvl": 42,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 30, Shadow Magic 7"
+    "trees": "Discipline 34, Shadow Magic 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Discipline",
      "points": {
-      "Discipline": 30,
+      "Discipline": 34,
       "Shadow Magic": 7
      },
      "taken": {
@@ -5560,13 +5560,15 @@
       "135363": 5,
       "135364": 1,
       "135365": 5,
-      "135367": 3,
+      "135366": 1,
+      "135367": 5,
       "135369": 1,
       "135370": 3,
       "135372": 3,
       "135373": 3,
       "135374": 1,
       "135376": 3,
+      "135378": 1,
       "135379": 5,
       "135380": 2
      }
@@ -10880,18 +10882,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 10410,
-     "name": "Leggings of the Fang",
+     "id": 1718,
+     "name": "Basilisk Hide Pants",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
-     "set": "Embrace of the Viper (1/5)",
-     "ilvl": 22,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
+     "set": null,
+     "ilvl": 43,
      "modelSlot": 7,
-     "icon": "134591",
-     "display": 11838
+     "icon": "134586",
+     "display": 3826
     },
     {
      "slot": "FEET",
@@ -10994,18 +10996,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 277246,
-     "name": "Ruby-Adorned Blade",
+     "id": 10823,
+     "name": "Vanquisher's Sword",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
+     "ilvl": 44,
      "modelSlot": 21,
-     "icon": "135277",
-     "display": 19835
+     "icon": "135345",
+     "display": 1930
     },
     {
      "slot": "OFF_HAND",
@@ -11036,26 +11038,26 @@
      "icon": "132330"
     }
    ],
-   "ilvl": 29,
+   "ilvl": 31,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/15/13493263-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/15/13493263-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 24, Assassination 5"
+    "trees": "Combat 25, Assassination 5"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 24,
+      "Combat": 25,
       "Assassination": 5
      },
      "taken": {
       "135238": 3,
       "135252": 5,
       "135256": 2,
-      "135257": 1,
+      "135257": 2,
       "135258": 1,
       "135260": 3,
       "135265": 1,
@@ -12333,18 +12335,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 252512,
-     "name": "Brawler's Leather Helm",
+     "id": 9479,
+     "name": "Embrace of the Lycan",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
+     "ilvl": 49,
      "modelSlot": 1,
-     "icon": "133117",
-     "display": 752139
+     "icon": "132266",
+     "display": 18392
     },
     {
      "slot": "NECK",
@@ -12576,19 +12578,19 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 36,
+   "ilvl": 38,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/45/2725933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/45/2725933-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 35"
+    "trees": "Feral Combat 37"
    },
    "talents": [
     {
      "active": true,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 35
+      "Feral Combat": 37
      },
      "taken": {
       "134399": 5,
@@ -12601,7 +12603,7 @@
       "134410": 1,
       "134411": 2,
       "134413": 3,
-      "134414": 2,
+      "134414": 4,
       "134415": 5,
       "134416": 1,
       "134417": 1
@@ -14933,18 +14935,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 6664,
-     "name": "Voodoo Mantle",
+     "id": 15457,
+     "name": "Desert Shoulders",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 28,
      "modelSlot": 3,
      "icon": "135036",
-     "display": 12782
+     "display": 8554
     },
     {
      "slot": "SHIRT",
@@ -14968,8 +14970,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 22,
      "modelSlot": 20,
@@ -15043,8 +15045,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 23,
      "modelSlot": 10,
@@ -15079,18 +15081,18 @@
     },
     {
      "slot": "BACK",
-     "id": 6667,
-     "name": "Engineer's Cloak",
+     "id": 15468,
+     "name": "Windsong Drape",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 29,
      "modelSlot": 16,
-     "icon": "133765",
-     "display": 23110
+     "icon": "133757",
+     "display": 28303
     },
     {
      "slot": "MAIN_HAND",
@@ -15127,19 +15129,20 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 18, Frost 2"
+    "trees": "Arcane 19, Frost 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Arcane",
      "points": {
-      "Arcane": 18,
+      "Arcane": 19,
       "Frost": 2
      },
      "taken": {
       "135308": 2,
       "135336": 1,
+      "135337": 1,
       "135339": 2,
       "135340": 5,
       "135342": 2,
@@ -15380,34 +15383,34 @@
     },
     {
      "slot": "BACK",
-     "id": 6449,
-     "name": "Glowing Lizardscale Cloak",
-     "quality": "RARE",
+     "id": 9877,
+     "name": "Sorcerer Cloak of the Bandit",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 38,
      "modelSlot": 16,
-     "icon": "132656",
-     "display": 23001
+     "icon": "133765",
+     "display": 28065
     },
     {
      "slot": "MAIN_HAND",
-     "id": 273037,
-     "name": "Felbough Arm",
+     "id": 279885,
+     "name": "Ceremonial Mallet",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Polearm",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
+     "ilvl": 42,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135131",
-     "display": 759062
+     "icon": "133043",
+     "display": 19617
     },
     {
      "slot": "RANGED",
@@ -15423,19 +15426,19 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 32,
+   "ilvl": 34,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-avatar.jpg",
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 29"
+    "trees": "Feral Combat 32"
    },
    "talents": [
     {
      "active": true,
      "name": "Feral",
      "points": {
-      "Feral Combat": 29
+      "Feral Combat": 32
      },
      "taken": {
       "134399": 5,
@@ -15448,8 +15451,30 @@
       "134411": 2,
       "134412": 1,
       "134413": 3,
-      "134414": 4,
-      "134416": 1
+      "134414": 5,
+      "134416": 1,
+      "134417": 1,
+      "145859": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Restoration",
+     "points": {
+      "Restoration": 32
+     },
+     "taken": {
+      "134371": 1,
+      "134372": 3,
+      "134373": 1,
+      "134374": 4,
+      "134375": 3,
+      "134377": 5,
+      "134379": 1,
+      "134381": 3,
+      "134382": 1,
+      "134383": 5,
+      "134419": 5
      }
     }
    ],
