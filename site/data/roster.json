@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-15T09:17:44.335Z",
- "checkedAt": "2026-11-15T09:17:44.335Z",
+ "updatedAt": "2026-11-15T10:17:44.374Z",
+ "checkedAt": "2026-11-15T10:17:44.374Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3988,17 +3988,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 25, Discipline 2"
+    "trees": "Shadow Magic 26, Discipline 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 25,
+      "Shadow Magic": 26,
       "Discipline": 2
      },
      "taken": {
+      "135348": 1,
       "135349": 1,
       "135350": 1,
       "135351": 3,
@@ -4474,19 +4475,6 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 6749,
-     "name": "Tiger Band",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 32,
-     "icon": "133355"
-    },
-    {
-     "slot": "FINGER_2",
      "id": 6414,
      "name": "Seal of Sylvanas",
      "quality": "RARE",
@@ -4496,6 +4484,19 @@
      "enchantId": null,
      "set": null,
      "ilvl": 29,
+     "icon": "133357"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 1996,
+     "name": "Voodoo Band",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 37,
      "icon": "133357"
     },
     {
@@ -4584,21 +4585,23 @@
      "display": 700415
     }
    ],
-   "ilvl": 35,
+   "ilvl": 36,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/229/12168933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/229/12168933-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 31"
+    "trees": "Enhancement 31, Restoration 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 31
+      "Enhancement": 31,
+      "Restoration": 1
      },
      "taken": {
+      "134190": 1,
       "134201": 1,
       "134202": 5,
       "134203": 2,
@@ -5765,18 +5768,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15445,
-     "name": "Hammer of Orgrimmar",
-     "quality": "RARE",
+     "id": 279874,
+     "name": "The Stitcher",
+     "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 24,
      "modelSlot": 21,
-     "icon": "133060",
-     "display": 23253
+     "icon": "133483",
+     "display": 741028
     },
     {
      "slot": "OFF_HAND",
@@ -5807,24 +5810,26 @@
      "icon": "135139"
     }
    ],
-   "ilvl": 9,
+   "ilvl": 10,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/217/15378137-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/217/15378137-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 8"
+    "trees": "Discipline 8, Holy 3"
    },
    "talents": [
     {
      "active": true,
      "name": "Discipline",
      "points": {
-      "Discipline": 8
+      "Discipline": 8,
+      "Holy": 3
      },
      "taken": {
       "135367": 2,
       "135380": 2,
-      "142599": 4
+      "142599": 4,
+      "142601": 3
      }
     }
    ],
@@ -13795,6 +13800,21 @@
     },
     {
      "slot": "MAIN_HAND",
+     "id": 277246,
+     "name": "Ruby-Adorned Blade",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Sword",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 36,
+     "modelSlot": 21,
+     "icon": "135277",
+     "display": 19835
+    },
+    {
+     "slot": "OFF_HAND",
      "id": 6802,
      "name": "Sword of Omen",
      "quality": "RARE",
@@ -13804,24 +13824,9 @@
      "enchantId": null,
      "set": null,
      "ilvl": 44,
-     "modelSlot": 21,
+     "modelSlot": 22,
      "icon": "135317",
      "display": 20010
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 1465,
-     "name": "Tigerbane",
-     "quality": "UNCOMMON",
-     "itemClass": 2,
-     "subclass": "Dagger",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 38,
-     "modelSlot": 22,
-     "icon": "135651",
-     "display": 6475
     },
     {
      "slot": "RANGED",
