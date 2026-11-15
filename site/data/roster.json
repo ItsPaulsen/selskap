@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-15T12:17:50.770Z",
- "checkedAt": "2026-11-15T12:17:50.770Z",
+ "updatedAt": "2026-11-15T13:18:04.095Z",
+ "checkedAt": "2026-11-15T13:18:04.095Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3512,19 +3512,6 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 9447,
-     "name": "Electrocutioner Lagnut",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 34,
-     "icon": "134066"
-    },
-    {
-     "slot": "FINGER_2",
      "id": 273031,
      "name": "Runemender's Seal",
      "quality": "RARE",
@@ -3535,6 +3522,19 @@
      "set": null,
      "ilvl": 32,
      "icon": "133370"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 275043,
+     "name": "Bloodmaster's Ring",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 45,
+     "icon": "133367"
     },
     {
      "slot": "TRINKET_1",
@@ -3579,19 +3579,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 279885,
-     "name": "Ceremonial Mallet",
+     "id": 274606,
+     "name": "Bloodspine Staff",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 41,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133043",
-     "display": 19617
+     "icon": "135468",
+     "display": 752301
     },
     {
      "slot": "RANGED",
@@ -3611,15 +3611,38 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-avatar.jpg",
    "spec": {
-    "name": "Feral",
-    "trees": "Feral Combat 17, Restoration 16"
+    "name": "Balance",
+    "trees": "Balance 31, Restoration 3"
    },
    "talents": [
     {
      "active": true,
+     "name": "Balance",
+     "points": {
+      "Balance": 31,
+      "Restoration": 3
+     },
+     "taken": {
+      "134384": 5,
+      "134386": 3,
+      "134388": 2,
+      "134389": 1,
+      "134390": 2,
+      "134391": 1,
+      "134392": 2,
+      "134393": 5,
+      "134394": 5,
+      "134395": 1,
+      "134396": 3,
+      "134398": 1,
+      "134418": 3
+     }
+    },
+    {
+     "active": false,
      "name": "Feral",
      "points": {
-      "Feral Combat": 17,
+      "Feral Combat": 18,
       "Restoration": 16
      },
      "taken": {
@@ -3635,6 +3658,7 @@
       "134407": 2,
       "134408": 2,
       "134409": 2,
+      "134413": 1,
       "134419": 5
      }
     }
@@ -9076,7 +9100,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/190/5828798-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 34, Elemental Combat 10"
+    "trees": "Enhancement 34, Elemental Combat 11"
    },
    "talents": [
     {
@@ -9084,7 +9108,7 @@
      "name": "Enhancement",
      "points": {
       "Enhancement": 34,
-      "Elemental Combat": 10
+      "Elemental Combat": 11
      },
      "taken": {
       "134201": 1,
@@ -9100,6 +9124,7 @@
       "134214": 5,
       "134216": 3,
       "134217": 3,
+      "134229": 1,
       "134230": 3,
       "134231": 2,
       "134233": 5
@@ -12564,19 +12589,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6256,
-     "name": "Fishing Pole",
-     "quality": "COMMON",
+     "id": 274601,
+     "name": "Harpoon of Command",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Fishing Pole",
+     "subclass": "Polearm",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
+     "ilvl": 40,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "132932",
-     "display": 20730
+     "icon": "135127",
+     "display": 741043
     },
     {
      "slot": "RANGED",
@@ -12592,7 +12617,7 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 33,
+   "ilvl": 38,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/45/2725933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/45/2725933-avatar.jpg",
    "spec": {
@@ -15386,18 +15411,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 19, Frost 2"
+    "trees": "Arcane 20, Frost 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Arcane",
      "points": {
-      "Arcane": 19,
+      "Arcane": 20,
       "Frost": 2
      },
      "taken": {
       "135308": 2,
+      "135333": 1,
       "135336": 1,
       "135337": 1,
       "135339": 2,
