@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-16T15:18:08.656Z",
- "checkedAt": "2026-11-16T15:18:08.656Z",
+ "updatedAt": "2026-11-16T16:18:05.614Z",
+ "checkedAt": "2026-11-16T16:18:05.614Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1358,7 +1358,7 @@
    "id": 3700003,
    "name": "Ekta Ekta",
    "slug": "ekta-ekta",
-   "level": 51,
+   "level": 52,
    "classId": 7,
    "raceId": 2,
    "rank": 2,
@@ -1380,8 +1380,8 @@
     },
     {
      "slot": "NECK",
-     "id": 4112,
-     "name": "Choker of the High Shaman",
+     "id": 17773,
+     "name": "Prodigious Shadowshard Pendant",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -1389,7 +1389,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 44,
-     "icon": "133291"
+     "icon": "133293"
     },
     {
      "slot": "SHOULDER",
@@ -1453,18 +1453,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 7469,
-     "name": "Regal Leggings of the Elder",
-     "quality": "UNCOMMON",
+     "id": 17751,
+     "name": "Brusslehide Leggings",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
+     "ilvl": 51,
      "modelSlot": 7,
-     "icon": "134593",
-     "display": 5874
+     "icon": "134585",
+     "display": 6865
     },
     {
      "slot": "FEET",
@@ -1539,19 +1539,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 51,
-     "icon": "134891"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 19120,
      "name": "Rune of the Guard Captain",
      "quality": "UNCOMMON",
@@ -1562,6 +1549,19 @@
      "set": null,
      "ilvl": 51,
      "icon": "134420"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 51,
+     "icon": "134891"
     },
     {
      "slot": "BACK",
@@ -1622,16 +1622,41 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 45,
+   "ilvl": 46,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/35/3700003-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/35/3700003-avatar.jpg",
    "spec": {
-    "name": "Elemental Combat",
-    "trees": "Elemental Combat 31, Restoration 11"
+    "name": "Restoration",
+    "trees": "Restoration 33, Enhancement 10"
    },
    "talents": [
     {
      "active": true,
+     "name": "Restoration",
+     "points": {
+      "Restoration": 33,
+      "Enhancement": 10
+     },
+     "taken": {
+      "134185": 1,
+      "134186": 5,
+      "134187": 1,
+      "134188": 3,
+      "134189": 1,
+      "134190": 2,
+      "134192": 3,
+      "134193": 1,
+      "134194": 3,
+      "134195": 3,
+      "134199": 5,
+      "134200": 5,
+      "134214": 2,
+      "134216": 3,
+      "134217": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Elemental Combat",
      "points": {
       "Elemental Combat": 31,
@@ -1654,31 +1679,6 @@
       "134232": 3,
       "134233": 3,
       "134234": 5
-     }
-    },
-    {
-     "active": false,
-     "name": "Restoration",
-     "points": {
-      "Restoration": 32,
-      "Enhancement": 10
-     },
-     "taken": {
-      "134185": 1,
-      "134186": 4,
-      "134187": 1,
-      "134188": 3,
-      "134189": 1,
-      "134190": 2,
-      "134192": 3,
-      "134193": 1,
-      "134194": 3,
-      "134195": 3,
-      "134199": 5,
-      "134200": 5,
-      "134214": 2,
-      "134216": 3,
-      "134217": 5
      }
     }
    ],
@@ -2381,7 +2381,7 @@
    "id": 1288005,
    "name": "Ex Umbris",
    "slug": "ex-umbris",
-   "level": 50,
+   "level": 51,
    "classId": 4,
    "raceId": 5,
    "rank": 3,
@@ -2758,7 +2758,7 @@
    "id": 19968627,
    "name": "Faxe Kandi",
    "slug": "faxe-kandi",
-   "level": 22,
+   "level": 23,
    "classId": 9,
    "raceId": 2,
    "rank": 3,
@@ -3834,7 +3834,7 @@
    "id": 2401182,
    "name": "Funeral Planner",
    "slug": "funeral-planner",
-   "level": 39,
+   "level": 40,
    "classId": 5,
    "raceId": 5,
    "rank": 3,
@@ -9299,7 +9299,7 @@
    "id": 11371687,
    "name": "Lønne Sirup",
    "slug": "l%C3%B8nne-sirup",
-   "level": 48,
+   "level": 49,
    "classId": 11,
    "raceId": 96,
    "rank": 2,
@@ -10011,7 +10011,7 @@
    "id": 3650102,
    "name": "Ludine Skaar",
    "slug": "ludine-skaar",
-   "level": 43,
+   "level": 44,
    "classId": 5,
    "raceId": 5,
    "rank": 2,
@@ -14362,7 +14362,7 @@
    "id": 3802773,
    "name": "Saez Blink",
    "slug": "saez-blink",
-   "level": 34,
+   "level": 35,
    "classId": 8,
    "raceId": 2,
    "rank": 3,
@@ -16235,7 +16235,7 @@
    "id": 582442,
    "name": "Tore Pang",
    "slug": "tore-pang",
-   "level": 49,
+   "level": 50,
    "classId": 1,
    "raceId": 2,
    "rank": 1,
@@ -17996,6 +17996,67 @@
     "thomas-andre": 33,
     "tine-meieri": 46,
     "tore-pang": 49,
+    "tsar-il": 37,
+    "wayover-time": 37,
+    "went-raw": 40
+   }
+  },
+  {
+   "at": "2026-11-16T16:18:05.614Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 47,
+    "baal-roch": 32,
+    "bikso-corpserun": 40,
+    "digg-oxe": 37,
+    "ekta-ekta": 52,
+    "er-at": 47,
+    "etirel-eti": 38,
+    "ex-umbris": 51,
+    "faxe-kandi": 23,
+    "fez-kriger": 4,
+    "fezeles-il": 60,
+    "flexi-jr": 45,
+    "funeral-planner": 40,
+    "glim-rande": 22,
+    "grisner-lifestomper": 42,
+    "gul-vik": 20,
+    "henth-eh": 60,
+    "holy-xx": 50,
+    "hvetemel-gibson": 22,
+    "iwearcape-irl": 56,
+    "jax-hero": 47,
+    "julegris-purseweaver": 47,
+    "kala-lala": 30,
+    "kefir-peon": 35,
+    "kefir-warrior": 35,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 41,
+    "lib-nes": 39,
+    "lib-nis": 50,
+    "l%C3%B8nne-sirup": 49,
+    "lucky-doomhowl": 50,
+    "ludine-skaar": 44,
+    "melkebart-purseweaver": 22,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 41,
+    "miza-morgoth": 39,
+    "moonkyd-luffy": 32,
+    "morgana-skullflame": 50,
+    "paladin-haugen": 32,
+    "penth-eh": 5,
+    "progg-ironhorn": 46,
+    "quarion-blessyou": 31,
+    "ravi-%C3%A5li": 44,
+    "ru-en": 40,
+    "rykkinn-berger": 21,
+    "ryota-oni": 41,
+    "saez-blink": 35,
+    "senpraks-hammer": 13,
+    "shrouded-vanish": 44,
+    "the%C3%9Figcheese-eternal": 53,
+    "thomas-andre": 33,
+    "tine-meieri": 46,
+    "tore-pang": 50,
     "tsar-il": 37,
     "wayover-time": 37,
     "went-raw": 40
