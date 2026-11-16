@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-16T04:18:09.992Z",
- "checkedAt": "2026-11-16T04:18:09.992Z",
+ "updatedAt": "2026-11-16T05:18:05.197Z",
+ "checkedAt": "2026-11-16T05:18:05.197Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5415,16 +5415,16 @@
     },
     {
      "slot": "NECK",
-     "id": 7722,
-     "name": "Triune Amulet",
+     "id": 279833,
+     "name": "Courier's Clasp",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
-     "icon": "133276"
+     "ilvl": 55,
+     "icon": "133302"
     },
     {
      "slot": "SHOULDER",
@@ -5493,8 +5493,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +2 and Armor +16",
+     "enchantId": 8481,
      "set": null,
      "ilvl": 42,
      "modelSlot": 7,
@@ -5503,18 +5503,18 @@
     },
     {
      "slot": "FEET",
-     "id": 15697,
-     "name": "Kodo Rustler Boots",
-     "quality": "UNCOMMON",
+     "id": 254001,
+     "name": "Gilded Slippers",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +5",
-     "enchantId": 852,
+     "enchant": "Mithril Spurs",
+     "enchantId": 464,
      "set": null,
-     "ilvl": 38,
+     "ilvl": 35,
      "modelSlot": 8,
-     "icon": "132543",
-     "display": 25459
+     "icon": "132565",
+     "display": 715316
     },
     {
      "slot": "WRIST",
@@ -5574,19 +5574,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 274641,
-     "name": "Theka's Last Breath",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 47,
-     "icon": "134457"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 11122,
      "name": "Carrot on a Stick",
      "quality": "UNCOMMON",
@@ -5599,34 +5586,47 @@
      "icon": "134010"
     },
     {
+     "slot": "TRINKET_2",
+     "id": 274648,
+     "name": "The Desert Rose",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 47,
+     "icon": "134128"
+    },
+    {
      "slot": "BACK",
-     "id": 277206,
-     "name": "Brilliant Cloak",
+     "id": 14313,
+     "name": "Celestial Cape of the Prophet",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 41,
+     "ilvl": 54,
      "modelSlot": 16,
-     "icon": "133768",
-     "display": 15181
+     "icon": "133757",
+     "display": 23066
     },
     {
      "slot": "MAIN_HAND",
-     "id": 7721,
-     "name": "Hand of Righteousness",
+     "id": 17710,
+     "name": "Charstone Dirk",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
-     "enchant": "Insight",
-     "enchantId": 8216,
+     "subclass": "Dagger",
+     "enchant": "Revelation",
+     "enchantId": 8217,
      "set": null,
-     "ilvl": 44,
+     "ilvl": 54,
      "modelSlot": 21,
-     "icon": "133039",
-     "display": 19735
+     "icon": "135650",
+     "display": 29872
     },
     {
      "slot": "OFF_HAND",
@@ -5645,31 +5645,31 @@
     },
     {
      "slot": "RANGED",
-     "id": 274425,
-     "name": "White Obsidian Wand",
+     "id": 276735,
+     "name": "Tidesong Wand",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
-     "icon": "135469"
+     "ilvl": 52,
+     "icon": "135463"
     }
    ],
-   "ilvl": 42,
+   "ilvl": 44,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 34, Shadow Magic 7"
+    "trees": "Discipline 36, Shadow Magic 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Discipline",
      "points": {
-      "Discipline": 34,
+      "Discipline": 36,
       "Shadow Magic": 7
      },
      "taken": {
@@ -5685,7 +5685,7 @@
       "135373": 3,
       "135374": 1,
       "135376": 3,
-      "135378": 1,
+      "135378": 3,
       "135379": 5,
       "135380": 2
      }
