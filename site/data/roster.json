@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-16T20:18:13.525Z",
- "checkedAt": "2026-11-16T20:18:13.525Z",
+ "updatedAt": "2026-11-16T21:18:14.741Z",
+ "checkedAt": "2026-11-16T21:18:14.741Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -38,16 +38,16 @@
     },
     {
      "slot": "NECK",
-     "id": 274068,
-     "name": "Thermaplugg Medal of Honor",
+     "id": 19159,
+     "name": "Woven Ivy Necklace",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
-     "icon": "133278"
+     "ilvl": 51,
+     "icon": "134196"
     },
     {
      "slot": "SHOULDER",
@@ -197,6 +197,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 51,
+     "icon": "134420"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 280766,
      "name": "Satchel of Potions",
      "quality": "UNCOMMON",
@@ -207,19 +220,6 @@
      "set": null,
      "ilvl": 33,
      "icon": "133633"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 276895,
-     "name": "Transformative Cocoon",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 30,
-     "icon": "237431"
     },
     {
      "slot": "BACK",
@@ -294,7 +294,7 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 39,
+   "ilvl": 42,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
@@ -398,6 +398,19 @@
      "modelSlot": 1,
      "icon": "133117",
      "display": 21292
+    },
+    {
+     "slot": "NECK",
+     "id": 5003,
+     "name": "Crystal Starfire Medallion",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 31,
+     "icon": "133289"
     },
     {
      "slot": "SHOULDER",
@@ -618,25 +631,27 @@
      "display": 736793
     }
    ],
-   "ilvl": 26,
+   "ilvl": 28,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/29/12810525-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/29/12810525-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 23"
+    "trees": "Enhancement 24, Restoration 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 23
+      "Enhancement": 24,
+      "Restoration": 1
      },
      "taken": {
+      "134190": 1,
       "134203": 2,
       "134204": 1,
       "134206": 1,
-      "134208": 2,
+      "134208": 3,
       "134210": 1,
       "134211": 3,
       "134213": 2,
@@ -1060,6 +1075,19 @@
      "display": 15315
     },
     {
+     "slot": "NECK",
+     "id": 12020,
+     "name": "Thallium Choker of the Bandit",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 36,
+     "icon": "133296"
+    },
+    {
      "slot": "SHOULDER",
      "id": 273047,
      "name": "Unstable Crystalline Shoulderpads",
@@ -1166,18 +1194,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 7285,
-     "name": "Nimble Leather Gloves",
+     "id": 4107,
+     "name": "Tiger Hunter Gloves",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 37,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 4685
+     "icon": "132938",
+     "display": 4438
     },
     {
      "slot": "FINGER_1",
@@ -1219,6 +1247,19 @@
      "icon": "237431"
     },
     {
+     "slot": "TRINKET_2",
+     "id": 3456,
+     "name": "Dog Whistle",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "icon": "132161"
+    },
+    {
      "slot": "BACK",
      "id": 271719,
      "name": "Furs of the Earthen Ring",
@@ -1251,44 +1292,44 @@
     },
     {
      "slot": "RANGED",
-     "id": 274084,
-     "name": "Quilboar Blaster",
+     "id": 274293,
+     "name": "Spellsever Crossbow",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Gun",
+     "subclass": "Crossbow",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
-     "icon": "135614"
+     "ilvl": 39,
+     "icon": "135536"
     },
     {
      "slot": "AMMO",
-     "id": 3033,
-     "name": "Solid Shot",
+     "id": 3030,
+     "name": "Razor Arrow",
      "quality": "COMMON",
      "itemClass": 6,
-     "subclass": "Bullet",
+     "subclass": "Arrow",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 30,
-     "icon": "132384"
+     "icon": "132382"
     }
    ],
-   "ilvl": 27,
+   "ilvl": 33,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/219/7079387-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/219/7079387-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 26, Marksmanship 2"
+    "trees": "Beast Mastery 27, Marksmanship 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 26,
+      "Beast Mastery": 27,
       "Marksmanship": 2
      },
      "taken": {
@@ -1296,7 +1337,7 @@
       "134425": 2,
       "134426": 1,
       "134428": 1,
-      "134429": 4,
+      "134429": 5,
       "134431": 5,
       "134432": 1,
       "134434": 2,
@@ -1365,18 +1406,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 9534,
-     "name": "Engineer's Guild Headpiece",
+     "id": 17715,
+     "name": "Eye of Theradras",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 54,
      "modelSlot": 1,
-     "icon": "133135",
-     "display": 18498
+     "icon": "132767",
+     "display": 17364
     },
     {
      "slot": "NECK",
@@ -1438,18 +1479,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 274605,
-     "name": "Briny Sash",
+     "id": 10771,
+     "name": "Deathmage Sash",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 40,
+     "ilvl": 41,
      "modelSlot": 6,
-     "icon": "132496",
-     "display": 740811
+     "icon": "132513",
+     "display": 13389
     },
     {
      "slot": "LEGS",
@@ -1626,12 +1667,40 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/35/3700003-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/35/3700003-avatar.jpg",
    "spec": {
-    "name": "Restoration",
-    "trees": "Restoration 33, Enhancement 10"
+    "name": "Elemental Combat",
+    "trees": "Elemental Combat 31, Restoration 11, Enhancement 1"
    },
    "talents": [
     {
      "active": true,
+     "name": "Elemental Combat",
+     "points": {
+      "Elemental Combat": 31,
+      "Restoration": 11,
+      "Enhancement": 1
+     },
+     "taken": {
+      "134190": 5,
+      "134193": 1,
+      "134195": 3,
+      "134196": 2,
+      "134217": 1,
+      "134219": 1,
+      "134220": 3,
+      "134221": 1,
+      "134223": 1,
+      "134224": 3,
+      "134225": 2,
+      "134227": 5,
+      "134229": 1,
+      "134231": 3,
+      "134232": 3,
+      "134233": 3,
+      "134234": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Restoration",
      "points": {
       "Restoration": 33,
@@ -1653,32 +1722,6 @@
       "134214": 2,
       "134216": 3,
       "134217": 5
-     }
-    },
-    {
-     "active": false,
-     "name": "Elemental Combat",
-     "points": {
-      "Elemental Combat": 31,
-      "Restoration": 11
-     },
-     "taken": {
-      "134190": 5,
-      "134193": 1,
-      "134195": 3,
-      "134196": 2,
-      "134219": 1,
-      "134220": 3,
-      "134221": 1,
-      "134223": 1,
-      "134224": 3,
-      "134225": 2,
-      "134227": 5,
-      "134229": 1,
-      "134231": 3,
-      "134232": 3,
-      "134233": 3,
-      "134234": 5
      }
     }
    ],
@@ -4090,14 +4133,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 31"
+    "trees": "Shadow Magic 32"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 31
+      "Shadow Magic": 32
      },
      "taken": {
       "135347": 1,
@@ -4111,6 +4154,7 @@
       "135359": 2,
       "135360": 2,
       "135361": 1,
+      "135362": 1,
       "135363": 5,
       "142597": 5
      }
@@ -7032,19 +7076,34 @@
    "rank": 2,
    "gear": [
     {
-     "slot": "SHOULDER",
-     "id": 15457,
-     "name": "Desert Shoulders",
-     "quality": "UNCOMMON",
+     "slot": "HEAD",
+     "id": 3732,
+     "name": "Hooded Cowl",
+     "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
+     "ilvl": 30,
+     "modelSlot": 1,
+     "icon": "133136",
+     "display": 15339
+    },
+    {
+     "slot": "SHOULDER",
+     "id": 4197,
+     "name": "Berylline Pads",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 36,
      "modelSlot": 3,
      "icon": "135036",
-     "display": 8554
+     "display": 12980
     },
     {
      "slot": "SHIRT",
@@ -7153,6 +7212,19 @@
     },
     {
      "slot": "FINGER_1",
+     "id": 6749,
+     "name": "Tiger Band",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 32,
+     "icon": "133355"
+    },
+    {
+     "slot": "FINGER_2",
      "id": 5313,
      "name": "Totemic Clan Ring",
      "quality": "UNCOMMON",
@@ -7165,17 +7237,17 @@
      "icon": "134413"
     },
     {
-     "slot": "FINGER_2",
-     "id": 15467,
-     "name": "Inventor's League Ring",
-     "quality": "UNCOMMON",
+     "slot": "TRINKET_1",
+     "id": 274152,
+     "name": "Roogug's Severed Head",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 31,
-     "icon": "133364"
+     "ilvl": 30,
+     "icon": "134172"
     },
     {
      "slot": "BACK",
@@ -7222,22 +7294,22 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 20,
+   "ilvl": 24,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 21"
+    "trees": "Enhancement 22"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 21
+      "Enhancement": 22
      },
      "taken": {
-      "134203": 1,
+      "134203": 2,
       "134204": 1,
       "134209": 3,
       "134210": 1,
@@ -9412,18 +9484,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 270032,
-     "name": "Cultist's Armguards",
-     "quality": "RARE",
+     "id": 15387,
+     "name": "Jadefire Bracelets of the Tiger",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +4",
-     "enchantId": 254,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 29,
+     "ilvl": 50,
      "modelSlot": 9,
-     "icon": "132611",
-     "display": 11343
+     "icon": "132605",
+     "display": 18146
     },
     {
      "slot": "HANDS",
@@ -9442,6 +9514,19 @@
     },
     {
      "slot": "FINGER_1",
+     "id": 17713,
+     "name": "Blackstone Ring",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 54,
+     "icon": "133359"
+    },
+    {
+     "slot": "FINGER_2",
      "id": 6414,
      "name": "Seal of Sylvanas",
      "quality": "RARE",
@@ -9452,19 +9537,6 @@
      "set": null,
      "ilvl": 29,
      "icon": "133357"
-    },
-    {
-     "slot": "FINGER_2",
-     "id": 9588,
-     "name": "Nogg's Gold Ring",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 37,
-     "icon": "133345"
     },
     {
      "slot": "TRINKET_1",
@@ -9478,6 +9550,19 @@
      "set": null,
      "ilvl": 30,
      "icon": "237431"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 17744,
+     "name": "Heart of Noxxion",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 51,
+     "icon": "134125"
     },
     {
      "slot": "BACK",
@@ -9524,12 +9609,12 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 38,
+   "ilvl": 44,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 32, Restoration 8"
+    "trees": "Feral Combat 32, Restoration 9"
    },
    "talents": [
     {
@@ -9537,10 +9622,10 @@
      "name": "Guardian",
      "points": {
       "Feral Combat": 32,
-      "Restoration": 8
+      "Restoration": 9
      },
      "taken": {
-      "134383": 3,
+      "134383": 4,
       "134399": 5,
       "134401": 3,
       "134404": 2,
@@ -10268,7 +10353,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 31, Discipline 3"
+    "trees": "Shadow Magic 31, Discipline 5"
    },
    "talents": [
     {
@@ -10276,7 +10361,7 @@
      "name": "Shadow Magic",
      "points": {
       "Shadow Magic": 31,
-      "Discipline": 3
+      "Discipline": 5
      },
      "taken": {
       "135347": 1,
@@ -10291,7 +10376,7 @@
       "135359": 2,
       "135360": 2,
       "135363": 5,
-      "135379": 1,
+      "135379": 3,
       "135380": 2,
       "142597": 4
      }
@@ -12829,6 +12914,34 @@
      "display": 15492
     },
     {
+     "slot": "NECK",
+     "id": 274068,
+     "name": "Thermaplugg Medal of Honor",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 34,
+     "icon": "133278"
+    },
+    {
+     "slot": "SHOULDER",
+     "id": 14566,
+     "name": "Prospector's Pads",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 25,
+     "modelSlot": 3,
+     "icon": "135039",
+     "display": 27523
+    },
+    {
      "slot": "SHIRT",
      "id": 6125,
      "name": "Brawler's Harness",
@@ -12905,33 +13018,33 @@
     },
     {
      "slot": "WRIST",
-     "id": 15459,
-     "name": "Grimtoll Wristguards",
+     "id": 15535,
+     "name": "Wicked Chain Bracers of the Knight",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
+     "ilvl": 29,
      "modelSlot": 9,
-     "icon": "132601",
+     "icon": "132606",
      "display": 23366
     },
     {
      "slot": "HANDS",
-     "id": 15463,
-     "name": "Palestrider Gloves",
-     "quality": "UNCOMMON",
+     "id": 9445,
+     "name": "Grubbis Paws",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 25,
+     "ilvl": 34,
      "modelSlot": 10,
-     "icon": "132943",
-     "display": 28288
+     "icon": "132951",
+     "display": 16687
     },
     {
      "slot": "FINGER_1",
@@ -13005,22 +13118,22 @@
      "display": 4108
     }
    ],
-   "ilvl": 20,
+   "ilvl": 24,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 22"
+    "trees": "Retribution 23"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 22
+      "Retribution": 23
      },
      "taken": {
-      "135223": 1,
+      "135223": 2,
       "135224": 1,
       "135226": 1,
       "135227": 3,
@@ -14732,18 +14845,18 @@
     },
     {
      "slot": "FEET",
-     "id": 1427,
-     "name": "Patchwork Shoes",
-     "quality": "POOR",
+     "id": 3307,
+     "name": "Barbaric Cloth Boots",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 15,
      "modelSlot": 8,
-     "icon": "132543",
-     "display": 6019
+     "icon": "132539",
+     "display": 11060
     },
     {
      "slot": "WRIST",
@@ -14790,9 +14903,9 @@
     },
     {
      "slot": "BACK",
-     "id": 4944,
-     "name": "Handsewn Cloak",
-     "quality": "COMMON",
+     "id": 2580,
+     "name": "Reinforced Linen Cape",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
@@ -14800,8 +14913,8 @@
      "set": null,
      "ilvl": 12,
      "modelSlot": 16,
-     "icon": "133763",
-     "display": 23104
+     "icon": "133759",
+     "display": 23105
     },
     {
      "slot": "MAIN_HAND",
@@ -14833,7 +14946,7 @@
      "icon": "135139"
     }
    ],
-   "ilvl": 5,
+   "ilvl": 6,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/51/14052659-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/51/14052659-avatar.jpg",
    "spec": {
@@ -17554,65 +17667,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-15T16:18:10.931Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 46,
-    "baal-roch": 32,
-    "bikso-corpserun": 40,
-    "digg-oxe": 36,
-    "ekta-ekta": 49,
-    "er-at": 47,
-    "etirel-eti": 36,
-    "ex-umbris": 48,
-    "faxe-kandi": 22,
-    "fezeles-il": 60,
-    "flexi-jr": 43,
-    "funeral-planner": 37,
-    "glim-rande": 22,
-    "grisner-lifestomper": 41,
-    "gul-vik": 20,
-    "henth-eh": 59,
-    "holy-xx": 48,
-    "hvetemel-gibson": 21,
-    "iwearcape-irl": 53,
-    "jax-hero": 47,
-    "julegris-purseweaver": 47,
-    "kala-lala": 26,
-    "kefir-peon": 35,
-    "kefir-warrior": 35,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 40,
-    "lib-nes": 39,
-    "lib-nis": 49,
-    "l%C3%B8nne-sirup": 44,
-    "lucky-doomhowl": 50,
-    "ludine-skaar": 43,
-    "melkebart-purseweaver": 22,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 40,
-    "miza-morgoth": 37,
-    "moonkyd-luffy": 32,
-    "morgana-skullflame": 49,
-    "paladin-haugen": 31,
-    "penth-eh": 3,
-    "progg-ironhorn": 46,
-    "quarion-blessyou": 29,
-    "ravi-%C3%A5li": 42,
-    "ru-en": 39,
-    "rykkinn-berger": 20,
-    "ryota-oni": 40,
-    "saez-blink": 33,
-    "shrouded-vanish": 42,
-    "the%C3%9Figcheese-eternal": 51,
-    "thomas-andre": 32,
-    "tine-meieri": 43,
-    "tore-pang": 46,
-    "tsar-il": 36,
-    "wayover-time": 35,
-    "went-raw": 39
-   }
-  },
   {
    "at": "2026-11-15T20:18:17.082Z",
    "levels": {
