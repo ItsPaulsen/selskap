@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-16T01:18:05.537Z",
- "checkedAt": "2026-11-16T01:18:05.537Z",
+ "updatedAt": "2026-11-16T02:18:11.234Z",
+ "checkedAt": "2026-11-16T02:18:11.234Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3036,16 +3036,16 @@
     },
     {
      "slot": "NECK",
-     "id": 10824,
-     "name": "Amberglow Talisman",
+     "id": 15411,
+     "name": "Mark of Fordring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
-     "icon": "133294"
+     "ilvl": 63,
+     "icon": "133440"
     },
     {
      "slot": "SHOULDER",
@@ -3195,16 +3195,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 280074,
-     "name": "Scalding Flamehoof",
-     "quality": "RARE",
+     "id": 11122,
+     "name": "Carrot on a Stick",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 62,
-     "icon": "134060"
+     "ilvl": 50,
+     "icon": "134010"
     },
     {
      "slot": "TRINKET_2",
@@ -3295,12 +3295,44 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
    "spec": {
-    "name": "Subtlety",
-    "trees": "Subtlety 32, Combat 19"
+    "name": "Combat",
+    "trees": "Combat 35, Assassination 16"
    },
    "talents": [
     {
      "active": true,
+     "name": "Combat",
+     "points": {
+      "Combat": 35,
+      "Assassination": 16
+     },
+     "taken": {
+      "135238": 3,
+      "135245": 1,
+      "135246": 2,
+      "135248": 1,
+      "135250": 1,
+      "135251": 3,
+      "135252": 5,
+      "135254": 1,
+      "135256": 2,
+      "135257": 5,
+      "135258": 1,
+      "135260": 3,
+      "135265": 1,
+      "135266": 1,
+      "135267": 3,
+      "135268": 3,
+      "135269": 3,
+      "135270": 5,
+      "135271": 2,
+      "135289": 2,
+      "138268": 1,
+      "145965": 2
+     }
+    },
+    {
+     "active": false,
      "name": "Subtlety",
      "points": {
       "Subtlety": 32,
@@ -3333,38 +3365,6 @@
       "138268": 1,
       "142618": 1,
       "142619": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Combat",
-     "points": {
-      "Combat": 35,
-      "Assassination": 16
-     },
-     "taken": {
-      "135238": 3,
-      "135245": 1,
-      "135246": 2,
-      "135248": 1,
-      "135250": 1,
-      "135251": 3,
-      "135252": 5,
-      "135254": 1,
-      "135256": 2,
-      "135257": 5,
-      "135258": 1,
-      "135260": 3,
-      "135265": 1,
-      "135266": 1,
-      "135267": 3,
-      "135268": 3,
-      "135269": 3,
-      "135270": 5,
-      "135271": 2,
-      "135289": 2,
-      "138268": 1,
-      "145965": 2
      }
     }
    ],
@@ -16782,14 +16782,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/49/2755633-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 27"
+    "trees": "Retribution 28"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 27
+      "Retribution": 28
      },
      "taken": {
       "135223": 3,
@@ -16802,7 +16802,7 @@
       "135233": 3,
       "135235": 2,
       "135236": 5,
-      "142634": 2
+      "142634": 3
      }
     }
    ],
