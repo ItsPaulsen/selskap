@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-16T14:18:06.953Z",
- "checkedAt": "2026-11-16T14:18:06.953Z",
+ "updatedAt": "2026-11-16T15:18:08.656Z",
+ "checkedAt": "2026-11-16T15:18:08.656Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2911,19 +2911,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15444,
-     "name": "Staff of Orgrimmar",
+     "id": 6505,
+     "name": "Crescent Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
-     "enchant": "Intellect +5",
-     "enchantId": 723,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135225",
-     "display": 28228
+     "icon": "135141",
+     "display": 12286
     },
     {
      "slot": "RANGED",
@@ -2939,12 +2939,12 @@
      "icon": "135144"
     }
    ],
-   "ilvl": 13,
+   "ilvl": 14,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/115/19968627-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/115/19968627-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 8, Demonology 5"
+    "trees": "Affliction 8, Demonology 6"
    },
    "talents": [
     {
@@ -2952,9 +2952,10 @@
      "name": "Affliction",
      "points": {
       "Affliction": 8,
-      "Demonology": 5
+      "Demonology": 6
      },
      "taken": {
+      "135430": 1,
       "135437": 5,
       "135455": 5,
       "135456": 3
@@ -5043,16 +5044,16 @@
     },
     {
      "slot": "NECK",
-     "id": 19159,
-     "name": "Woven Ivy Necklace",
+     "id": 12103,
+     "name": "Star of Mystaria",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134196"
+     "ilvl": 63,
+     "icon": "133441"
     },
     {
      "slot": "SHOULDER",
@@ -5108,7 +5109,7 @@
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Beaststalker Armor (2/8)",
+     "set": "Beaststalker Armor (1/8)",
      "ilvl": 58,
      "modelSlot": 6,
      "icon": "132517",
@@ -5161,18 +5162,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 16676,
-     "name": "Beaststalker's Gloves",
+     "id": 22410,
+     "name": "Gauntlets of Deftness",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Beaststalker Armor (2/8)",
-     "ilvl": 59,
+     "set": null,
+     "ilvl": 63,
      "modelSlot": 10,
-     "icon": "132944",
-     "display": 31406
+     "icon": "132945",
+     "display": 34901
     },
     {
      "slot": "FINGER_1",
@@ -5273,32 +5274,32 @@
     },
     {
      "slot": "RANGED",
-     "id": 17753,
-     "name": "Verdant Keeper's Aim",
+     "id": 13380,
+     "name": "Willey's Portable Howitzer",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Bow",
+     "subclass": "Gun",
      "enchant": "Scope (+7 Damage)",
      "enchantId": 664,
      "set": null,
-     "ilvl": 53,
-     "icon": "135491"
+     "ilvl": 61,
+     "icon": "135616"
     },
     {
      "slot": "AMMO",
-     "id": 11285,
-     "name": "Jagged Arrow",
+     "id": 11284,
+     "name": "Accurate Slugs",
      "quality": "COMMON",
      "itemClass": 6,
-     "subclass": "Arrow",
+     "subclass": "Bullet",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 45,
-     "icon": "135661"
+     "icon": "132383"
     }
    ],
-   "ilvl": 54,
+   "ilvl": 56,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
@@ -9305,18 +9306,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 6720,
-     "name": "Spirit Hunter Headdress",
+     "id": 20643,
+     "name": "Undercity Reservist's Cap",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 37,
+     "ilvl": 47,
      "modelSlot": 1,
-     "icon": "133119",
-     "display": 15315
+     "icon": "133117",
+     "display": 15343
     },
     {
      "slot": "NECK",
@@ -9368,8 +9369,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
      "ilvl": 45,
      "modelSlot": 5,
@@ -9413,8 +9414,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
      "ilvl": 47,
      "modelSlot": 8,
@@ -9492,18 +9493,18 @@
     },
     {
      "slot": "BACK",
-     "id": 9929,
-     "name": "Brigade Cloak of Strength",
+     "id": 8266,
+     "name": "Ebonhold Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 41,
+     "ilvl": 51,
      "modelSlot": 16,
-     "icon": "133770",
-     "display": 25938
+     "icon": "133757",
+     "display": 26228
     },
     {
      "slot": "MAIN_HAND",
@@ -9535,12 +9536,12 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 37,
+   "ilvl": 38,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 32, Restoration 7"
+    "trees": "Feral Combat 32, Restoration 8"
    },
    "talents": [
     {
@@ -9548,10 +9549,10 @@
      "name": "Guardian",
      "points": {
       "Feral Combat": 32,
-      "Restoration": 7
+      "Restoration": 8
      },
      "taken": {
-      "134383": 2,
+      "134383": 3,
       "134399": 5,
       "134401": 3,
       "134404": 2,
@@ -16359,18 +16360,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 15459,
-     "name": "Grimtoll Wristguards",
-     "quality": "UNCOMMON",
+     "id": 17714,
+     "name": "Bracers of the Stone Princess",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Strength +4",
-     "enchantId": 823,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 28,
+     "ilvl": 54,
      "modelSlot": 9,
-     "icon": "132601",
-     "display": 23366
+     "icon": "132613",
+     "display": 22938
     },
     {
      "slot": "HANDS",
@@ -16456,19 +16457,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 9418,
-     "name": "Stoneslayer",
+     "id": 17705,
+     "name": "Thrash Blade",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
-     "enchant": "Weapon Damage +6",
-     "enchantId": 8205,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 49,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "135357",
-     "display": 20193
+     "ilvl": 53,
+     "modelSlot": 21,
+     "icon": "135346",
+     "display": 29769
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 17738,
+     "name": "Claw of Celebras",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Fist Weapon",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 52,
+     "modelSlot": 22,
+     "icon": "132369",
+     "display": 743528
     },
     {
      "slot": "RANGED",
@@ -16512,12 +16527,12 @@
      "icon": "132381"
     }
    ],
-   "ilvl": 46,
+   "ilvl": 48,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 32, Fury 8"
+    "trees": "Arms 32, Fury 9"
    },
    "talents": [
     {
@@ -16525,10 +16540,10 @@
      "name": "Arms",
      "points": {
       "Arms": 32,
-      "Fury": 8
+      "Fury": 9
      },
      "taken": {
-      "135468": 3,
+      "135468": 4,
       "135470": 5,
       "135472": 1,
       "135475": 5,
@@ -16889,18 +16904,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 7050,
-     "name": "Silk Headband",
+     "id": 4039,
+     "name": "Nightsky Cowl",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
+     "ilvl": 35,
      "modelSlot": 1,
-     "icon": "133693",
-     "display": 15863
+     "icon": "133132",
+     "display": 15298
     },
     {
      "slot": "NECK",
@@ -17104,19 +17119,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 273040,
-     "name": "Spine of the Devourer",
+     "id": 271767,
+     "name": "Healer's Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Spirit +5",
+     "enchantId": 851,
      "set": null,
      "ilvl": 33,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135144",
-     "display": 752138
+     "icon": "135147",
+     "display": 5554
     },
     {
      "slot": "RANGED",
