@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-16T16:18:05.614Z",
- "checkedAt": "2026-11-16T16:18:05.614Z",
+ "updatedAt": "2026-11-16T17:18:11.152Z",
+ "checkedAt": "2026-11-16T17:18:11.152Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1831,18 +1831,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 2032,
-     "name": "Gallan Cuffs",
+     "id": 279860,
+     "name": "Convert's Bindings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
+     "ilvl": 46,
      "modelSlot": 9,
-     "icon": "132609",
-     "display": 11905
+     "icon": "132606",
+     "display": 12743
     },
     {
      "slot": "HANDS",
@@ -1928,33 +1928,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 3187,
-     "name": "Sacrificial Kris of the Physician",
-     "quality": "UNCOMMON",
-     "itemClass": 2,
-     "subclass": "Dagger",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 44,
-     "modelSlot": 21,
-     "icon": "135639",
-     "display": 19557
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 6803,
-     "name": "Prophetic Cane",
+     "id": 279853,
+     "name": "Stick No Rock",
      "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
+     "itemClass": 2,
+     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
-     "modelSlot": 23,
-     "icon": "135138",
-     "display": 15430
+     "ilvl": 47,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135159",
+     "display": 741073
     },
     {
      "slot": "TABARD",
@@ -1972,12 +1958,12 @@
      "display": 700415
     }
    ],
-   "ilvl": 44,
+   "ilvl": 45,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 31, Balance 12"
+    "trees": "Restoration 31, Balance 13"
    },
    "talents": [
     {
@@ -1985,7 +1971,7 @@
      "name": "Restoration",
      "points": {
       "Restoration": 31,
-      "Balance": 12
+      "Balance": 13
      },
      "taken": {
       "134371": 1,
@@ -2001,6 +1987,7 @@
       "134384": 5,
       "134385": 5,
       "134388": 2,
+      "134389": 1,
       "134418": 5
      }
     }
@@ -11592,9 +11579,9 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 4443,
-     "name": "Grim Pauldrons",
-     "quality": "UNCOMMON",
+     "id": 279842,
+     "name": "Battle Spaulders",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
@@ -11602,8 +11589,8 @@
      "set": null,
      "ilvl": 36,
      "modelSlot": 3,
-     "icon": "135038",
-     "display": 11327
+     "icon": "135054",
+     "display": 27003
     },
     {
      "slot": "SHIRT",
@@ -11652,48 +11639,48 @@
     },
     {
      "slot": "LEGS",
-     "id": 15470,
-     "name": "Plainsguard Leggings",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 29,
-     "modelSlot": 7,
-     "icon": "134583",
-     "display": 28290
-    },
-    {
-     "slot": "FEET",
-     "id": 273646,
-     "name": "Half-Eaten Boots",
+     "id": 273048,
+     "name": "Refractory Scaleguards",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 33,
+     "modelSlot": 7,
+     "icon": "134664",
+     "display": 737538
+    },
+    {
+     "slot": "FEET",
+     "id": 273042,
+     "name": "Manascale Treads",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 33,
      "modelSlot": 8,
-     "icon": "132535",
-     "display": 233
+     "icon": "132551",
+     "display": 737519
     },
     {
      "slot": "WRIST",
-     "id": 14750,
-     "name": "Slayer's Cuffs",
+     "id": 251965,
+     "name": "Undead Knight's Bracers",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
+     "ilvl": 36,
      "modelSlot": 9,
-     "icon": "132610",
-     "display": 27026
+     "icon": "132615",
+     "display": 737789
     },
     {
      "slot": "HANDS",
@@ -11781,22 +11768,22 @@
      "icon": "135489"
     }
    ],
-   "ilvl": 26,
+   "ilvl": 27,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/70/14113094-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/70/14113094-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 23"
+    "trees": "Protection 24"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 23
+      "Protection": 24
      },
      "taken": {
-      "135492": 2,
+      "135492": 3,
       "135496": 1,
       "135497": 1,
       "135499": 3,
@@ -12054,16 +12041,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 11122,
-     "name": "Carrot on a Stick",
-     "quality": "UNCOMMON",
+     "id": 274641,
+     "name": "Theka's Last Breath",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "134010"
+     "ilvl": 47,
+     "icon": "134457"
     },
     {
      "slot": "BACK",
@@ -14113,18 +14100,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 9624,
-     "name": "Triprunner Dungarees",
-     "quality": "RARE",
+     "id": 279888,
+     "name": "Tidesoaked Leggings",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 37,
+     "ilvl": 40,
      "modelSlot": 7,
-     "icon": "134588",
-     "display": 5469
+     "icon": "134593",
+     "display": 687
     },
     {
      "slot": "FEET",
@@ -14173,16 +14160,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 6414,
-     "name": "Seal of Sylvanas",
-     "quality": "RARE",
+     "id": 11970,
+     "name": "Spinel Ring of Power",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "icon": "133357"
+     "ilvl": 34,
+     "icon": "133353"
     },
     {
      "slot": "FINGER_2",
@@ -14282,7 +14269,7 @@
      "icon": "134520"
     }
    ],
-   "ilvl": 32,
+   "ilvl": 33,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/211/7332819-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/211/7332819-avatar.jpg",
    "spec": {
@@ -16140,12 +16127,34 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-avatar.jpg",
    "spec": {
-    "name": "Feral",
-    "trees": "Feral Combat 32, Restoration 5"
+    "name": "Restoration",
+    "trees": "Restoration 33, Balance 4"
    },
    "talents": [
     {
      "active": true,
+     "name": "Restoration",
+     "points": {
+      "Restoration": 33,
+      "Balance": 4
+     },
+     "taken": {
+      "134371": 1,
+      "134372": 3,
+      "134373": 1,
+      "134374": 5,
+      "134375": 3,
+      "134377": 5,
+      "134379": 1,
+      "134381": 3,
+      "134382": 1,
+      "134383": 5,
+      "134385": 4,
+      "134419": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Feral",
      "points": {
       "Feral Combat": 32,
@@ -16167,28 +16176,6 @@
       "134417": 1,
       "134419": 5,
       "145859": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Restoration",
-     "points": {
-      "Restoration": 33,
-      "Balance": 4
-     },
-     "taken": {
-      "134371": 1,
-      "134372": 3,
-      "134373": 1,
-      "134374": 5,
-      "134375": 3,
-      "134377": 5,
-      "134379": 1,
-      "134381": 3,
-      "134382": 1,
-      "134383": 5,
-      "134385": 4,
-      "134419": 5
      }
     }
    ],
@@ -17579,65 +17566,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-15T12:17:50.770Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 45,
-    "baal-roch": 31,
-    "bikso-corpserun": 40,
-    "digg-oxe": 36,
-    "ekta-ekta": 48,
-    "er-at": 46,
-    "etirel-eti": 35,
-    "ex-umbris": 48,
-    "faxe-kandi": 22,
-    "fezeles-il": 60,
-    "flexi-jr": 43,
-    "funeral-planner": 37,
-    "glim-rande": 22,
-    "grisner-lifestomper": 41,
-    "gul-vik": 20,
-    "henth-eh": 58,
-    "holy-xx": 48,
-    "hvetemel-gibson": 20,
-    "iwearcape-irl": 52,
-    "jax-hero": 47,
-    "julegris-purseweaver": 46,
-    "kala-lala": 26,
-    "kefir-peon": 35,
-    "kefir-warrior": 35,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 40,
-    "lib-nes": 39,
-    "lib-nis": 49,
-    "l%C3%B8nne-sirup": 43,
-    "lucky-doomhowl": 49,
-    "ludine-skaar": 42,
-    "melkebart-purseweaver": 22,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 39,
-    "miza-morgoth": 36,
-    "moonkyd-luffy": 31,
-    "morgana-skullflame": 48,
-    "paladin-haugen": 31,
-    "penth-eh": 3,
-    "progg-ironhorn": 46,
-    "quarion-blessyou": 28,
-    "ravi-%C3%A5li": 42,
-    "ru-en": 38,
-    "rykkinn-berger": 20,
-    "ryota-oni": 40,
-    "saez-blink": 33,
-    "shrouded-vanish": 41,
-    "the%C3%9Figcheese-eternal": 50,
-    "thomas-andre": 31,
-    "tine-meieri": 42,
-    "tore-pang": 46,
-    "tsar-il": 36,
-    "wayover-time": 35,
-    "went-raw": 39
-   }
-  },
   {
    "at": "2026-11-15T16:18:10.931Z",
    "levels": {
