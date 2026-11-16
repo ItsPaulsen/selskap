@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-16T10:18:09.307Z",
- "checkedAt": "2026-11-16T10:18:09.307Z",
+ "updatedAt": "2026-11-16T11:18:05.389Z",
+ "checkedAt": "2026-11-16T11:18:05.389Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -9542,7 +9542,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 32, Restoration 6"
+    "trees": "Feral Combat 32, Restoration 7"
    },
    "talents": [
     {
@@ -9550,10 +9550,10 @@
      "name": "Guardian",
      "points": {
       "Feral Combat": 32,
-      "Restoration": 6
+      "Restoration": 7
      },
      "taken": {
-      "134383": 1,
+      "134383": 2,
       "134399": 5,
       "134401": 3,
       "134404": 2,
@@ -12863,8 +12863,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 32,
      "modelSlot": 5,
@@ -12888,18 +12888,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 273647,
-     "name": "Worgpelt Leggings",
-     "quality": "RARE",
+     "id": 15470,
+     "name": "Plainsguard Leggings",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 29,
      "modelSlot": 7,
-     "icon": "134592",
-     "display": 5441
+     "icon": "134583",
+     "display": 28290
     },
     {
      "slot": "FEET",
@@ -12918,33 +12918,33 @@
     },
     {
      "slot": "WRIST",
-     "id": 271202,
-     "name": "Witherbite Bracers",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 20,
-     "modelSlot": 9,
-     "icon": "132606",
-     "display": 734653
-    },
-    {
-     "slot": "HANDS",
-     "id": 15527,
-     "name": "Sentry's Gloves of the Beast",
+     "id": 15459,
+     "name": "Grimtoll Wristguards",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 28,
+     "modelSlot": 9,
+     "icon": "132601",
+     "display": 23366
+    },
+    {
+     "slot": "HANDS",
+     "id": 15463,
+     "name": "Palestrider Gloves",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 25,
      "modelSlot": 10,
-     "icon": "132956",
-     "display": 27075
+     "icon": "132943",
+     "display": 28288
     },
     {
      "slot": "FINGER_1",
@@ -13004,21 +13004,22 @@
      "display": 13360
     }
    ],
-   "ilvl": 18,
+   "ilvl": 19,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 21"
+    "trees": "Retribution 22"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 21
+      "Retribution": 22
      },
      "taken": {
+      "135223": 1,
       "135224": 1,
       "135226": 1,
       "135227": 3,
@@ -13915,19 +13916,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 286742,
-     "name": "Riptear's Cleaver",
-     "quality": "UNCOMMON",
+     "id": 6256,
+     "name": "Fishing Pole",
+     "quality": "COMMON",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Fishing Pole",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 1,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135420",
-     "display": 8529
+     "icon": "132932",
+     "display": 20730
     },
     {
      "slot": "RANGED",
@@ -13943,7 +13944,7 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 9,
+   "ilvl": 8,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/48/13747760-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/48/13747760-avatar.jpg",
    "spec": {
