@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-16T21:18:14.741Z",
- "checkedAt": "2026-11-16T21:18:14.741Z",
+ "updatedAt": "2026-11-16T22:05:41.350Z",
+ "checkedAt": "2026-11-16T22:05:41.350Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -982,16 +982,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31"
+    "trees": "Protection 31, Fury 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 31
+      "Protection": 31,
+      "Fury": 1
      },
      "taken": {
+      "135470": 1,
       "135490": 1,
       "135493": 5,
       "135494": 2,
@@ -3228,16 +3230,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11122,
-     "name": "Carrot on a Stick",
-     "quality": "UNCOMMON",
+     "id": 280074,
+     "name": "Scalding Flamehoof",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "134010"
+     "ilvl": 62,
+     "icon": "134060"
     },
     {
      "slot": "TRINKET_2",
@@ -3299,16 +3301,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 11628,
-     "name": "Houndmaster's Bow",
+     "id": 12653,
+     "name": "Riphook",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Bow",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 53,
-     "icon": "135492"
+     "ilvl": 59,
+     "icon": "135496"
     },
     {
      "slot": "AMMO",
@@ -3324,7 +3326,7 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 55,
+   "ilvl": 56,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
    "spec": {
@@ -4559,18 +4561,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 9625,
-     "name": "Dual Reinforced Leggings",
-     "quality": "RARE",
+     "id": 274962,
+     "name": "Crocskin Waders",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 37,
+     "ilvl": 42,
      "modelSlot": 7,
-     "icon": "134583",
-     "display": 25868
+     "icon": "134593",
+     "display": 22426
     },
     {
      "slot": "FEET",
@@ -4734,7 +4736,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/229/12168933-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 31, Restoration 3"
+    "trees": "Enhancement 31, Restoration 4"
    },
    "talents": [
     {
@@ -4742,10 +4744,10 @@
      "name": "Enhancement",
      "points": {
       "Enhancement": 31,
-      "Restoration": 3
+      "Restoration": 4
      },
      "taken": {
-      "134190": 3,
+      "134190": 4,
       "134201": 1,
       "134202": 5,
       "134203": 2,
@@ -11264,21 +11266,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/15/13493263-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 27, Assassination 5"
+    "trees": "Combat 28, Assassination 5"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 27,
+      "Combat": 28,
       "Assassination": 5
      },
      "taken": {
       "135238": 3,
       "135252": 5,
       "135256": 2,
-      "135257": 4,
+      "135257": 5,
       "135258": 1,
       "135260": 3,
       "135265": 1,
@@ -11375,18 +11377,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 271206,
-     "name": "Leftover Abomination Skin",
-     "quality": "RARE",
+     "id": 270082,
+     "name": "Ceremonial Gown",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Minor Absorption",
-     "enchantId": 44,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 42,
      "modelSlot": 5,
-     "icon": "132687",
-     "display": 743840
+     "icon": "135017",
+     "display": 28064
     },
     {
      "slot": "WAIST",
@@ -11574,7 +11576,7 @@
      "icon": "135466"
     }
    ],
-   "ilvl": 28,
+   "ilvl": 30,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/79/15490383-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/79/15490383-avatar.jpg",
    "spec": {
@@ -11650,18 +11652,31 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 6720,
-     "name": "Spirit Hunter Headdress",
-     "quality": "UNCOMMON",
+     "id": 6686,
+     "name": "Tusken Helm",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 37,
+     "ilvl": 34,
      "modelSlot": 1,
-     "icon": "133119",
-     "display": 15315
+     "icon": "133077",
+     "display": 15492
+    },
+    {
+     "slot": "NECK",
+     "id": 12040,
+     "name": "Forest Pendant of the Whale",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 38,
+     "icon": "133288"
     },
     {
      "slot": "SHOULDER",
@@ -11798,31 +11813,31 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 4135,
-     "name": "Bloodbone Band",
+     "id": 274078,
+     "name": "Boar Signet",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
-     "icon": "133722"
+     "ilvl": 32,
+     "icon": "133368"
     },
     {
      "slot": "BACK",
-     "id": 16990,
-     "name": "Spritekin Cloak",
+     "id": 9822,
+     "name": "Durable Cape of the Bandit",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 29,
      "modelSlot": 16,
-     "icon": "133754",
-     "display": 28775
+     "icon": "133762",
+     "display": 737172
     },
     {
      "slot": "MAIN_HAND",
@@ -11842,34 +11857,48 @@
     },
     {
      "slot": "RANGED",
-     "id": 15284,
-     "name": "Long Battle Bow",
-     "quality": "UNCOMMON",
+     "id": 274084,
+     "name": "Quilboar Blaster",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Bow",
+     "subclass": "Gun",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "icon": "135489"
+     "ilvl": 36,
+     "icon": "135614"
+    },
+    {
+     "slot": "AMMO",
+     "id": 2519,
+     "name": "Heavy Shot",
+     "quality": "COMMON",
+     "itemClass": 6,
+     "subclass": "Bullet",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 15,
+     "icon": "132384"
     }
    ],
-   "ilvl": 27,
+   "ilvl": 29,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/70/14113094-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/70/14113094-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 24"
+    "trees": "Protection 25"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 24
+      "Protection": 25
      },
      "taken": {
       "135492": 3,
+      "135495": 1,
       "135496": 1,
       "135497": 1,
       "135499": 3,
@@ -11955,16 +11984,16 @@
     },
     {
      "slot": "NECK",
-     "id": 275004,
-     "name": "Chain of the Corruptor",
+     "id": 279833,
+     "name": "Courier's Clasp",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 46,
-     "icon": "133306"
+     "ilvl": 55,
+     "icon": "133302"
     },
     {
      "slot": "SHOULDER",
@@ -12127,16 +12156,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 274641,
-     "name": "Theka's Last Breath",
+     "id": 276744,
+     "name": "Zarla's Snack Pouch",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
-     "icon": "134457"
+     "ilvl": 55,
+     "icon": "133627"
     },
     {
      "slot": "BACK",
@@ -12197,19 +12226,19 @@
      "icon": "135469"
     }
    ],
-   "ilvl": 41,
+   "ilvl": 42,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 41"
+    "trees": "Affliction 42"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 41
+      "Affliction": 42
      },
      "taken": {
       "135440": 1,
@@ -12226,7 +12255,7 @@
       "135453": 2,
       "135454": 2,
       "135455": 5,
-      "135456": 4,
+      "135456": 5,
       "142628": 4
      }
     }
@@ -12618,18 +12647,18 @@
     },
     {
      "slot": "SHIRT",
-     "id": 5107,
-     "name": "Deckhand's Shirt",
+     "id": 270334,
+     "name": "Sweat-Stained Shirt",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 14,
+     "ilvl": 1,
      "modelSlot": 4,
-     "icon": "135016",
-     "display": 5345
+     "icon": "135009",
+     "display": 740276
     },
     {
      "slot": "CHEST",
@@ -12823,16 +12852,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/45/2725933-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 38"
+    "trees": "Feral Combat 38, Balance 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 38
+      "Feral Combat": 38,
+      "Balance": 1
      },
      "taken": {
+      "134385": 1,
       "134399": 5,
       "134400": 5,
       "134401": 3,
