@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-17T21:18:19.728Z",
- "checkedAt": "2026-11-17T21:18:19.728Z",
+ "updatedAt": "2026-11-17T22:18:09.656Z",
+ "checkedAt": "2026-11-17T22:18:09.656Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -7169,18 +7169,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 16987,
-     "name": "Screecher Belt",
+     "id": 6398,
+     "name": "Emblazoned Belt",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 29,
      "modelSlot": 6,
-     "icon": "132494",
-     "display": 16187
+     "icon": "132500",
+     "display": 3872
     },
     {
      "slot": "LEGS",
@@ -7229,18 +7229,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 888,
-     "name": "Naga Battle Gloves",
-     "quality": "RARE",
+     "id": 7412,
+     "name": "Infiltrator Gloves of the Bear",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 32,
      "modelSlot": 10,
-     "icon": "132947",
-     "display": 3524
+     "icon": "132956",
+     "display": 17631
     },
     {
      "slot": "FINGER_1",
@@ -7282,19 +7282,32 @@
      "icon": "134172"
     },
     {
-     "slot": "BACK",
-     "id": 15559,
-     "name": "Pillager's Cloak of the Boar",
+     "slot": "TRINKET_2",
+     "id": 280766,
+     "name": "Satchel of Potions",
      "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 33,
+     "icon": "133633"
+    },
+    {
+     "slot": "BACK",
+     "id": 271719,
+     "name": "Furs of the Earthen Ring",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 31,
+     "ilvl": 33,
      "modelSlot": 16,
-     "icon": "133757",
-     "display": 27072
+     "icon": "133756",
+     "display": 27088
     },
     {
      "slot": "MAIN_HAND",
@@ -7326,21 +7339,23 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 26,
+   "ilvl": 29,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 23"
+    "trees": "Enhancement 23, Restoration 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 23
+      "Enhancement": 23,
+      "Restoration": 1
      },
      "taken": {
+      "134190": 1,
       "134203": 2,
       "134204": 1,
       "134206": 1,
@@ -11527,16 +11542,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 274295,
-     "name": "Band of Crimson Light",
+     "id": 270081,
+     "name": "Purified Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
-     "icon": "133367"
+     "ilvl": 44,
+     "icon": "133343"
     },
     {
      "slot": "TRINKET_1",
@@ -11628,20 +11643,20 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/79/15490383-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 24, Demonology 7"
+    "trees": "Affliction 25, Demonology 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 24,
+      "Affliction": 25,
       "Demonology": 7
      },
      "taken": {
       "135430": 2,
       "135437": 5,
-      "135442": 2,
+      "135442": 3,
       "135447": 1,
       "135448": 3,
       "135450": 2,
@@ -13020,18 +13035,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 14566,
-     "name": "Prospector's Pads",
-     "quality": "UNCOMMON",
+     "id": 273028,
+     "name": "Reliquary Mantle",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 25,
+     "ilvl": 33,
      "modelSlot": 3,
-     "icon": "135039",
-     "display": 27523
+     "icon": "135058",
+     "display": 8399
     },
     {
      "slot": "SHIRT",
@@ -13201,14 +13216,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 24"
+    "trees": "Retribution 25"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 24
+      "Retribution": 25
      },
      "taken": {
       "135223": 3,
@@ -13219,7 +13234,7 @@
       "135230": 1,
       "135232": 3,
       "135233": 3,
-      "135236": 2,
+      "135236": 3,
       "135237": 5
      }
     }
