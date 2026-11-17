@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-17T22:53:48.048Z",
- "checkedAt": "2026-11-17T22:53:48.048Z",
+ "updatedAt": "2026-11-17T23:18:05.924Z",
+ "checkedAt": "2026-11-17T23:18:05.924Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -16451,18 +16451,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 7719,
-     "name": "Raging Berserker's Helm",
+     "id": 20521,
+     "name": "Fury Visor",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 52,
      "modelSlot": 1,
-     "icon": "133127",
-     "display": 15562
+     "icon": "133069",
+     "display": 32908
     },
     {
      "slot": "NECK",
@@ -16479,18 +16479,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 19037,
-     "name": "Emerald Peak Spaulders",
-     "quality": "UNCOMMON",
+     "id": 20517,
+     "name": "Razorsteel Shoulders",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 52,
      "modelSlot": 3,
-     "icon": "135057",
-     "display": 16458
+     "icon": "135047",
+     "display": 32052
     },
     {
      "slot": "SHIRT",
@@ -16638,16 +16638,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 17774,
-     "name": "Mark of the Chosen",
-     "quality": "UNCOMMON",
+     "id": 20130,
+     "name": "Diamond Flask",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
-     "icon": "133441"
+     "ilvl": 52,
+     "icon": "132788"
     },
     {
      "slot": "BACK",
@@ -16666,19 +16666,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 9418,
-     "name": "Stoneslayer",
+     "id": 10837,
+     "name": "Tooth of Eranikus",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Axe",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 56,
+     "modelSlot": 21,
+     "icon": "132398",
+     "display": 19130
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 17705,
+     "name": "Thrash Blade",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
-     "enchant": "Weapon Damage +6",
-     "enchantId": 8205,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 49,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "135357",
-     "display": 20193
+     "ilvl": 53,
+     "modelSlot": 22,
+     "icon": "135346",
+     "display": 29769
     },
     {
      "slot": "RANGED",
@@ -16722,12 +16736,12 @@
      "icon": "132381"
     }
    ],
-   "ilvl": 47,
+   "ilvl": 49,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 32, Fury 10"
+    "trees": "Arms 32, Fury 11"
    },
    "talents": [
     {
@@ -16735,9 +16749,10 @@
      "name": "Arms",
      "points": {
       "Arms": 32,
-      "Fury": 10
+      "Fury": 11
      },
      "taken": {
+      "135462": 1,
       "135468": 5,
       "135470": 5,
       "135472": 1,
