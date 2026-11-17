@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-17T14:27:49.963Z",
- "checkedAt": "2026-11-17T14:27:49.963Z",
+ "updatedAt": "2026-11-17T15:18:07.188Z",
+ "checkedAt": "2026-11-17T15:18:07.188Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2719,8 +2719,8 @@
     },
     {
      "slot": "TABARD",
-     "id": 5976,
-     "name": "Guild Tabard",
+     "id": 23192,
+     "name": "Tabard of the Scarlet Crusade",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -2729,8 +2729,8 @@
      "set": null,
      "ilvl": 1,
      "modelSlot": 19,
-     "icon": "135026",
-     "display": 736793
+     "icon": "133770",
+     "display": 700415
     },
     {
      "slot": "AMMO",
@@ -2751,14 +2751,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 31, Assassination 12"
+    "trees": "Combat 33, Assassination 12"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 31,
+      "Combat": 33,
       "Assassination": 12
      },
      "taken": {
@@ -2768,7 +2768,7 @@
       "135253": 2,
       "135254": 1,
       "135256": 2,
-      "135257": 1,
+      "135257": 3,
       "135258": 1,
       "135260": 3,
       "135265": 1,
@@ -2853,18 +2853,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 5420,
-     "name": "Banshee Armor",
+     "id": 3752,
+     "name": "Grunt Vest",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +3",
-     "enchantId": 242,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 14,
+     "ilvl": 22,
      "modelSlot": 5,
      "icon": "135011",
-     "display": 7898
+     "display": 8189
     },
     {
      "slot": "WAIST",
@@ -2969,18 +2969,18 @@
     },
     {
      "slot": "BACK",
-     "id": 2584,
-     "name": "Woolen Cape",
+     "id": 9805,
+     "name": "Superior Cloak of Shadow Wrath",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Armor +10",
-     "enchantId": 783,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 16,
+     "ilvl": 24,
      "modelSlot": 16,
      "icon": "133762",
-     "display": 23144
+     "display": 23058
     },
     {
      "slot": "MAIN_HAND",
@@ -3012,7 +3012,7 @@
      "icon": "135144"
     }
    ],
-   "ilvl": 14,
+   "ilvl": 15,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/115/19968627-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/115/19968627-avatar.jpg",
    "spec": {
@@ -13448,8 +13448,21 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
+     "id": 11122,
+     "name": "Carrot on a Stick",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 50,
+     "icon": "134010"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -13457,7 +13470,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 51,
-     "icon": "134891"
+     "icon": "134420"
     },
     {
      "slot": "BACK",
@@ -13476,19 +13489,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 7717,
-     "name": "Ravager",
+     "id": 279480,
+     "name": "Bigger Rock on Bigger Stick",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 47,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135575",
-     "display": 15576
+     "icon": "133479",
+     "display": 746294
     },
     {
      "slot": "TABARD",
@@ -13506,12 +13519,12 @@
      "display": 700415
     }
    ],
-   "ilvl": 38,
+   "ilvl": 42,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 31, Holy 6"
+    "trees": "Retribution 31, Holy 7"
    },
    "talents": [
     {
@@ -13519,11 +13532,11 @@
      "name": "Retribution",
      "points": {
       "Retribution": 31,
-      "Holy": 6
+      "Holy": 7
      },
      "taken": {
       "134826": 1,
-      "134829": 1,
+      "134829": 2,
       "135222": 1,
       "135223": 3,
       "135224": 1,
@@ -13544,7 +13557,8 @@
      "name": "Holy",
      "points": {
       "Holy": 31,
-      "Protection": 3
+      "Protection": 5,
+      "Retribution": 1
      },
      "taken": {
       "134815": 1,
@@ -13554,9 +13568,10 @@
       "134820": 1,
       "134824": 5,
       "134825": 1,
-      "134827": 3,
+      "134827": 5,
       "134828": 3,
       "134830": 5,
+      "135236": 1,
       "142623": 2,
       "142624": 1,
       "142625": 2,
@@ -16462,8 +16477,8 @@
     },
     {
      "slot": "SHIRT",
-     "id": 6125,
-     "name": "Brawler's Harness",
+     "id": 270334,
+     "name": "Sweat-Stained Shirt",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -16472,8 +16487,8 @@
      "set": null,
      "ilvl": 1,
      "modelSlot": 4,
-     "icon": "132719",
-     "display": 9182
+     "icon": "135009",
+     "display": 740276
     },
     {
      "slot": "CHEST",
@@ -16606,16 +16621,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
+     "id": 17774,
+     "name": "Mark of the Chosen",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134891"
+     "ilvl": 48,
+     "icon": "133441"
     },
     {
      "slot": "BACK",
@@ -16690,7 +16705,7 @@
      "icon": "132381"
     }
    ],
-   "ilvl": 48,
+   "ilvl": 47,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
