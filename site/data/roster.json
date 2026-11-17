@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-17T10:18:12.614Z",
- "checkedAt": "2026-11-17T10:18:12.614Z",
+ "updatedAt": "2026-11-17T11:18:06.214Z",
+ "checkedAt": "2026-11-17T11:18:06.214Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -210,16 +210,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 280766,
-     "name": "Satchel of Potions",
-     "quality": "UNCOMMON",
+     "id": 276743,
+     "name": "Fingerbreaker Stamp",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
-     "icon": "133633"
+     "ilvl": 53,
+     "icon": "133597"
     },
     {
      "slot": "BACK",
@@ -238,19 +238,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 279480,
-     "name": "Bigger Rock on Bigger Stick",
+     "id": 276738,
+     "name": "Katerina's Shanker",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "133479",
-     "display": 746294
+     "ilvl": 54,
+     "modelSlot": 21,
+     "icon": "135655",
+     "display": 741035
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 279831,
+     "name": "Fatebound Buckler",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 55,
+     "modelSlot": 14,
+     "icon": "134948",
+     "display": 18666
     },
     {
      "slot": "RANGED",
@@ -294,16 +308,41 @@
      "icon": "135661"
     }
    ],
-   "ilvl": 42,
+   "ilvl": 44,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
-    "name": "Arms",
-    "trees": "Arms 34, Fury 6"
+    "name": "Protection",
+    "trees": "Protection 31, Fury 9"
    },
    "talents": [
     {
      "active": true,
+     "name": "Protection",
+     "points": {
+      "Protection": 31,
+      "Fury": 9
+     },
+     "taken": {
+      "135470": 5,
+      "135490": 1,
+      "135492": 3,
+      "135493": 5,
+      "135495": 1,
+      "135496": 1,
+      "135497": 1,
+      "135500": 3,
+      "135501": 1,
+      "135502": 2,
+      "135503": 3,
+      "135505": 2,
+      "135507": 5,
+      "142602": 3,
+      "142603": 4
+     }
+    },
+    {
+     "active": false,
      "name": "Arms",
      "points": {
       "Arms": 34,
@@ -9446,18 +9485,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 274602,
-     "name": "Brinebelly Leggings",
+     "id": 276746,
+     "name": "Defias Enforcer's Legguards",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
-     "set": null,
-     "ilvl": 40,
+     "enchant": null,
+     "enchantId": null,
+     "set": "Defias Enforcer's Garb (1/5)",
+     "ilvl": 55,
      "modelSlot": 7,
-     "icon": "134636",
-     "display": 740789
+     "icon": "134586",
+     "display": 744841
     },
     {
      "slot": "FEET",
@@ -9532,29 +9571,29 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 276895,
-     "name": "Transformative Cocoon",
+     "id": 17774,
+     "name": "Mark of the Chosen",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
-     "icon": "237431"
+     "ilvl": 48,
+     "icon": "133441"
     },
     {
      "slot": "TRINKET_2",
-     "id": 17744,
-     "name": "Heart of Noxxion",
+     "id": 276743,
+     "name": "Fingerbreaker Stamp",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134125"
+     "ilvl": 53,
+     "icon": "133597"
     },
     {
      "slot": "BACK",
@@ -9573,19 +9612,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 9416,
-     "name": "Grimlok's Charge",
+     "id": 276732,
+     "name": "Alcaz Willcrusher",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Polearm",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
+     "ilvl": 52,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135131",
-     "display": 22233
+     "icon": "133479",
+     "display": 752307
     },
     {
      "slot": "RANGED",
@@ -9601,12 +9640,12 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 44,
+   "ilvl": 46,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 32, Restoration 9"
+    "trees": "Feral Combat 32, Restoration 10, Balance 1"
    },
    "talents": [
     {
@@ -9614,10 +9653,12 @@
      "name": "Guardian",
      "points": {
       "Feral Combat": 32,
-      "Restoration": 9
+      "Restoration": 10,
+      "Balance": 1
      },
      "taken": {
-      "134383": 4,
+      "134383": 5,
+      "134385": 1,
       "134399": 5,
       "134401": 3,
       "134404": 2,
