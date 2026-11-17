@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-17T18:18:12.878Z",
- "checkedAt": "2026-11-17T18:18:12.878Z",
+ "updatedAt": "2026-11-17T19:18:08.167Z",
+ "checkedAt": "2026-11-17T19:18:08.167Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -613,18 +613,18 @@
     },
     {
      "slot": "BACK",
-     "id": 14198,
-     "name": "Thistlefur Cloak of the Tiger",
+     "id": 279848,
+     "name": "Construct Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 31,
+     "ilvl": 36,
      "modelSlot": 16,
      "icon": "133754",
-     "display": 737172
+     "display": 23137
     },
     {
      "slot": "MAIN_HAND",
@@ -9533,16 +9533,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 6414,
-     "name": "Seal of Sylvanas",
-     "quality": "RARE",
+     "id": 10780,
+     "name": "Mark of Hakkar",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "icon": "133357"
+     "ilvl": 51,
+     "icon": "133347"
     },
     {
      "slot": "FINGER_2",
@@ -9628,19 +9628,48 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 47,
+   "ilvl": 48,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
-    "name": "Restoration",
-    "trees": "Restoration 33, Balance 10"
+    "name": "Guardian",
+    "trees": "Feral Combat 32, Restoration 10, Balance 2"
    },
    "talents": [
     {
      "active": true,
+     "name": "Guardian",
+     "points": {
+      "Feral Combat": 32,
+      "Restoration": 10,
+      "Balance": 2
+     },
+     "taken": {
+      "134383": 5,
+      "134385": 2,
+      "134399": 5,
+      "134401": 3,
+      "134404": 2,
+      "134405": 1,
+      "134407": 2,
+      "134408": 2,
+      "134409": 2,
+      "134410": 1,
+      "134411": 2,
+      "134412": 1,
+      "134413": 3,
+      "134414": 5,
+      "134416": 1,
+      "134417": 1,
+      "134419": 5,
+      "145859": 1
+     }
+    },
+    {
+     "active": false,
      "name": "Restoration",
      "points": {
-      "Restoration": 33,
+      "Restoration": 34,
       "Balance": 10
      },
      "taken": {
@@ -9658,36 +9687,8 @@
       "134386": 1,
       "134388": 2,
       "134390": 2,
+      "134418": 1,
       "134419": 5
-     }
-    },
-    {
-     "active": false,
-     "name": "Guardian",
-     "points": {
-      "Feral Combat": 32,
-      "Restoration": 10,
-      "Balance": 1
-     },
-     "taken": {
-      "134383": 5,
-      "134385": 1,
-      "134399": 5,
-      "134401": 3,
-      "134404": 2,
-      "134405": 1,
-      "134407": 2,
-      "134408": 2,
-      "134409": 2,
-      "134410": 1,
-      "134411": 2,
-      "134412": 1,
-      "134413": 3,
-      "134414": 5,
-      "134416": 1,
-      "134417": 1,
-      "134419": 5,
-      "145859": 1
      }
     }
    ],
@@ -14246,18 +14247,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 14570,
-     "name": "Bristlebark Blouse",
+     "id": 274942,
+     "name": "Bristlepelt Vest",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 28,
+     "ilvl": 40,
      "modelSlot": 5,
-     "icon": "132723",
-     "display": 3040
+     "icon": "132717",
+     "display": 8414
     },
     {
      "slot": "WAIST",
@@ -14445,12 +14446,12 @@
      "icon": "134520"
     }
    ],
-   "ilvl": 32,
+   "ilvl": 33,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/211/7332819-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/211/7332819-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 31, Assassination 2"
+    "trees": "Combat 31, Assassination 3"
    },
    "talents": [
     {
@@ -14458,10 +14459,11 @@
      "name": "Combat",
      "points": {
       "Combat": 31,
-      "Assassination": 2
+      "Assassination": 3
      },
      "taken": {
       "135238": 3,
+      "135252": 1,
       "135253": 2,
       "135254": 1,
       "135256": 2,
@@ -16842,18 +16844,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 15588,
-     "name": "Bracesteel Belt",
-     "quality": "UNCOMMON",
+     "id": 6742,
+     "name": "Stonefist Girdle",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
+     "ilvl": 36,
      "modelSlot": 6,
-     "icon": "132510",
-     "display": 13437
+     "icon": "132524",
+     "display": 12821
     },
     {
      "slot": "LEGS",
