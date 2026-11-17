@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-17T00:18:13.111Z",
- "checkedAt": "2026-11-17T00:18:13.111Z",
+ "updatedAt": "2026-11-17T01:18:09.540Z",
+ "checkedAt": "2026-11-17T01:18:09.540Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -282,16 +282,16 @@
     },
     {
      "slot": "AMMO",
-     "id": 3033,
-     "name": "Solid Shot",
+     "id": 11285,
+     "name": "Jagged Arrow",
      "quality": "COMMON",
      "itemClass": 6,
-     "subclass": "Bullet",
+     "subclass": "Arrow",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
-     "icon": "132384"
+     "ilvl": 45,
+     "icon": "135661"
     }
    ],
    "ilvl": 42,
@@ -299,7 +299,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 34, Fury 4"
+    "trees": "Arms 34, Fury 6"
    },
    "talents": [
     {
@@ -307,10 +307,11 @@
      "name": "Arms",
      "points": {
       "Arms": 34,
-      "Fury": 4
+      "Fury": 6
      },
      "taken": {
-      "135470": 4,
+      "135468": 1,
+      "135470": 5,
       "135472": 1,
       "135475": 5,
       "135476": 1,
@@ -3129,18 +3130,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 15178,
-     "name": "Potent Belt of Power",
-     "quality": "UNCOMMON",
+     "id": 272395,
+     "name": "Assassin's Waistguard",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
+     "ilvl": 60,
      "modelSlot": 6,
-     "icon": "132505",
-     "display": 8196
+     "icon": "132515",
+     "display": 34699
     },
     {
      "slot": "LEGS",
@@ -3326,7 +3327,7 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 56,
+   "ilvl": 57,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
    "spec": {
@@ -6957,14 +6958,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 27, Retribution 12"
+    "trees": "Protection 28, Retribution 12"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 27,
+      "Protection": 28,
       "Retribution": 12
      },
      "taken": {
@@ -6982,7 +6983,7 @@
       "135236": 5,
       "142626": 2,
       "142630": 1,
-      "142631": 1
+      "142631": 2
      }
     },
     {
@@ -13218,18 +13219,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 274291,
-     "name": "Polished Skullcap",
+     "id": 275006,
+     "name": "Krol'dok Warplate Helmet",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 36,
+     "set": "Krol'dok Battlegear (1/5)",
+     "ilvl": 46,
      "modelSlot": 1,
-     "icon": "133118",
-     "display": 23197
+     "icon": "133122",
+     "display": 740966
     },
     {
      "slot": "NECK",
@@ -13420,19 +13421,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 7717,
-     "name": "Ravager",
+     "id": 279480,
+     "name": "Bigger Rock on Bigger Stick",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 47,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135575",
-     "display": 15576
+     "icon": "133479",
+     "display": 746294
     },
     {
      "slot": "TABARD",
@@ -13450,12 +13451,12 @@
      "display": 700415
     }
    ],
-   "ilvl": 35,
+   "ilvl": 36,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 31, Holy 4"
+    "trees": "Retribution 31, Holy 5"
    },
    "talents": [
     {
@@ -13463,7 +13464,7 @@
      "name": "Retribution",
      "points": {
       "Retribution": 31,
-      "Holy": 4
+      "Holy": 5
      },
      "taken": {
       "134826": 1,
@@ -13479,7 +13480,7 @@
       "135235": 2,
       "135236": 5,
       "142634": 5,
-      "145961": 4
+      "145961": 5
      }
     },
     {
@@ -15909,6 +15910,19 @@
      "icon": "133633"
     },
     {
+     "slot": "TRINKET_2",
+     "id": 276895,
+     "name": "Transformative Cocoon",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "icon": "237431"
+    },
+    {
      "slot": "BACK",
      "id": 15468,
      "name": "Windsong Drape",
@@ -15953,7 +15967,7 @@
      "icon": "135124"
     }
    ],
-   "ilvl": 25,
+   "ilvl": 27,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
@@ -16579,19 +16593,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 7717,
-     "name": "Ravager",
+     "id": 9418,
+     "name": "Stoneslayer",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
-     "enchant": "Weapon Damage +5",
-     "enchantId": 1897,
+     "subclass": "Sword",
+     "enchant": "Weapon Damage +6",
+     "enchantId": 8205,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 49,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135575",
-     "display": 15576
+     "icon": "135357",
+     "display": 20193
     },
     {
      "slot": "RANGED",
@@ -17012,31 +17026,31 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 4039,
-     "name": "Nightsky Cowl",
+     "id": 7432,
+     "name": "Twilight Cowl of the Prophet",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
+     "ilvl": 38,
      "modelSlot": 1,
-     "icon": "133132",
-     "display": 15298
+     "icon": "133131",
+     "display": 15543
     },
     {
      "slot": "NECK",
-     "id": 273457,
-     "name": "Sorcerer Collar",
+     "id": 10769,
+     "name": "Glowing Eye of Mordresh",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 22,
-     "icon": "133294"
+     "ilvl": 41,
+     "icon": "134335"
     },
     {
      "slot": "SHOULDER",
@@ -17055,48 +17069,48 @@
     },
     {
      "slot": "SHIRT",
-     "id": 4344,
-     "name": "Brown Linen Shirt",
+     "id": 10056,
+     "name": "Orange Mageweave Shirt",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 7,
+     "ilvl": 43,
      "modelSlot": 4,
-     "icon": "135006",
-     "display": 10837
+     "icon": "135027",
+     "display": 18348
     },
     {
      "slot": "CHEST",
-     "id": 9623,
-     "name": "Civinad Robes",
+     "id": 7054,
+     "name": "Robe of Power",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Intellect +2",
-     "enchantId": 24,
+     "enchant": "Stamina +3",
+     "enchantId": 242,
      "set": null,
-     "ilvl": 37,
+     "ilvl": 38,
      "modelSlot": 20,
-     "icon": "132659",
-     "display": 14760
+     "icon": "132643",
+     "display": 17133
     },
     {
      "slot": "WAIST",
-     "id": 16975,
-     "name": "Warsong Sash",
+     "id": 274605,
+     "name": "Briny Sash",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 40,
      "modelSlot": 6,
-     "icon": "132491",
-     "display": 9401
+     "icon": "132496",
+     "display": 740811
     },
     {
      "slot": "LEGS",
@@ -17105,8 +17119,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Spell Power +4 and Armor +24",
+     "enchantId": 8485,
      "set": null,
      "ilvl": 25,
      "modelSlot": 7,
@@ -17160,16 +17174,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 6750,
-     "name": "Snake Hoop",
-     "quality": "UNCOMMON",
+     "id": 270081,
+     "name": "Purified Ring",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
-     "icon": "133348"
+     "ilvl": 44,
+     "icon": "133343"
     },
     {
      "slot": "FINGER_2",
@@ -17255,34 +17269,35 @@
      "icon": "135465"
     }
    ],
-   "ilvl": 32,
+   "ilvl": 35,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-avatar.jpg",
    "spec": {
-    "name": "Holy",
-    "trees": "Holy 13, Shadow Magic 12, Discipline 2"
+    "name": "Shadow Magic",
+    "trees": "Shadow Magic 16, Holy 13, Discipline 2"
    },
    "talents": [
     {
      "active": true,
-     "name": "Holy",
+     "name": "Shadow Magic",
      "points": {
+      "Shadow Magic": 16,
       "Holy": 13,
-      "Shadow Magic": 12,
       "Discipline": 2
      },
      "taken": {
-      "135355": 1,
+      "135350": 1,
+      "135355": 2,
       "135356": 1,
       "135360": 2,
-      "135362": 1,
+      "135362": 2,
       "135363": 4,
       "135380": 2,
       "135390": 1,
       "135392": 1,
       "135393": 3,
       "135397": 3,
-      "142597": 3,
+      "142597": 4,
       "142601": 5
      }
     }
@@ -17297,19 +17312,19 @@
      ],
      [
       59,
-      920
+      925
      ],
      [
       60,
-      945
+      948
      ],
      [
       61,
-      958
+      961
      ],
      [
       62,
-      976
+      975
      ],
      [
       534,
