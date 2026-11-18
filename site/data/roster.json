@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-18T11:17:42.836Z",
- "checkedAt": "2026-11-18T11:17:42.836Z",
+ "updatedAt": "2026-11-18T12:17:46.307Z",
+ "checkedAt": "2026-11-18T12:17:46.307Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -14028,33 +14028,33 @@
     },
     {
      "slot": "WAIST",
-     "id": 15120,
-     "name": "Robust Girdle of the Physician",
+     "id": 4249,
+     "name": "Dark Leather Belt",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 25,
      "modelSlot": 6,
-     "icon": "132495",
-     "display": 5774
+     "icon": "132492",
+     "display": 4591
     },
     {
      "slot": "LEGS",
-     "id": 3287,
-     "name": "Tribal Pants",
+     "id": 7282,
+     "name": "Light Leather Pants",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 12,
+     "ilvl": 19,
      "modelSlot": 7,
-     "icon": "134586",
-     "display": 28591
+     "icon": "134582",
+     "display": 3248
     },
     {
      "slot": "FEET",
@@ -16770,12 +16770,38 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
-    "name": "Arms",
-    "trees": "Arms 32, Fury 11"
+    "name": "Fury",
+    "trees": "Fury 31, Arms 12"
    },
    "talents": [
     {
      "active": true,
+     "name": "Fury",
+     "points": {
+      "Fury": 31,
+      "Arms": 12
+     },
+     "taken": {
+      "135458": 1,
+      "135459": 3,
+      "135461": 1,
+      "135462": 3,
+      "135463": 2,
+      "135464": 5,
+      "135468": 5,
+      "135470": 5,
+      "135481": 2,
+      "135483": 1,
+      "135484": 3,
+      "135485": 3,
+      "135487": 3,
+      "135489": 3,
+      "135508": 2,
+      "145966": 1
+     }
+    },
+    {
+     "active": false,
      "name": "Arms",
      "points": {
       "Arms": 32,
