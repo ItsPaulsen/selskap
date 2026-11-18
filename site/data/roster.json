@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-18T14:17:47.214Z",
- "checkedAt": "2026-11-18T14:17:47.214Z",
+ "updatedAt": "2026-11-18T15:17:44.740Z",
+ "checkedAt": "2026-11-18T15:17:44.740Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -420,7 +420,7 @@
    "id": 12810525,
    "name": "Baal Roch",
    "slug": "baal-roch",
-   "level": 34,
+   "level": 35,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -560,18 +560,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 270008,
-     "name": "Heat Resistant Mitts",
+     "id": 9892,
+     "name": "Huntsman's Gloves of the Beast",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 40,
      "modelSlot": 10,
      "icon": "132949",
-     "display": 14843
+     "display": 2481
     },
     {
      "slot": "FINGER_1",
@@ -634,8 +634,8 @@
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Mace",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Weapon Damage +7",
+     "enchantId": 963,
      "set": null,
      "ilvl": 40,
      "twoHand": true,
@@ -672,33 +672,34 @@
      "display": 736793
     }
    ],
-   "ilvl": 28,
+   "ilvl": 29,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/29/12810525-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/29/12810525-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 24, Restoration 1"
+    "trees": "Enhancement 23, Restoration 3"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 24,
-      "Restoration": 1
+      "Enhancement": 23,
+      "Restoration": 3
      },
      "taken": {
-      "134190": 1,
+      "134190": 3,
       "134203": 2,
       "134204": 1,
       "134206": 1,
-      "134208": 3,
+      "134208": 2,
+      "134209": 3,
       "134210": 1,
-      "134211": 3,
+      "134211": 1,
       "134213": 2,
       "134214": 5,
       "134216": 3,
-      "134217": 3
+      "134217": 2
      }
     }
    ],
@@ -2458,7 +2459,7 @@
    "id": 1288005,
    "name": "Ex Umbris",
    "slug": "ex-umbris",
-   "level": 55,
+   "level": 56,
    "classId": 4,
    "raceId": 5,
    "rank": 3,
@@ -2639,16 +2640,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 10455,
-     "name": "Chained Essence of Eranikus",
+     "id": 11122,
+     "name": "Carrot on a Stick",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "135229"
+     "ilvl": 50,
+     "icon": "134010"
     },
     {
      "slot": "TRINKET_2",
@@ -2755,14 +2756,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 34, Assassination 12"
+    "trees": "Combat 35, Assassination 12"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 34,
+      "Combat": 35,
       "Assassination": 12
      },
      "taken": {
@@ -2772,7 +2773,7 @@
       "135253": 2,
       "135254": 1,
       "135256": 2,
-      "135257": 4,
+      "135257": 5,
       "135258": 1,
       "135260": 3,
       "135265": 1,
@@ -2835,7 +2836,7 @@
    "id": 19968627,
    "name": "Faxe Kandi",
    "slug": "faxe-kandi",
-   "level": 25,
+   "level": 27,
    "classId": 9,
    "raceId": 2,
    "rank": 3,
@@ -6403,7 +6404,7 @@
    "id": 10510205,
    "name": "Jax Hero",
    "slug": "jax-hero",
-   "level": 50,
+   "level": 51,
    "classId": 8,
    "raceId": 5,
    "rank": 2,
@@ -9820,7 +9821,7 @@
    "id": 2522593,
    "name": "Lucky Doomhowl",
    "slug": "lucky-doomhowl",
-   "level": 53,
+   "level": 54,
    "classId": 3,
    "raceId": 2,
    "rank": 3,
@@ -13320,7 +13321,7 @@
    "id": 3705659,
    "name": "Ravi Åli",
    "slug": "ravi-%C3%A5li",
-   "level": 48,
+   "level": 49,
    "classId": 2,
    "raceId": 5,
    "rank": 2,
@@ -15491,7 +15492,7 @@
    "id": 5902390,
    "name": "Theßigcheese Eternal",
    "slug": "the%C3%9Figcheese-eternal",
-   "level": 55,
+   "level": 56,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -17164,7 +17165,7 @@
    "id": 2586025,
    "name": "Wayover Time",
    "slug": "wayover-time",
-   "level": 40,
+   "level": 41,
    "classId": 5,
    "raceId": 5,
    "rank": 3,
@@ -18224,6 +18225,67 @@
     "tore-pang": 52,
     "tsar-il": 38,
     "wayover-time": 40,
+    "went-raw": 41
+   }
+  },
+  {
+   "at": "2026-11-18T15:17:44.740Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 51,
+    "baal-roch": 35,
+    "bikso-corpserun": 41,
+    "digg-oxe": 39,
+    "ekta-ekta": 55,
+    "er-at": 48,
+    "etirel-eti": 43,
+    "ex-umbris": 56,
+    "faxe-kandi": 27,
+    "fez-kriger": 4,
+    "fezeles-il": 60,
+    "flexi-jr": 45,
+    "funeral-planner": 43,
+    "glim-rande": 22,
+    "grisner-lifestomper": 45,
+    "gul-vik": 20,
+    "henth-eh": 60,
+    "holy-xx": 54,
+    "hvetemel-gibson": 22,
+    "iwearcape-irl": 60,
+    "jax-hero": 51,
+    "julegris-purseweaver": 50,
+    "kala-lala": 33,
+    "kefir-peon": 36,
+    "kefir-warrior": 36,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 41,
+    "lib-nes": 39,
+    "lib-nis": 50,
+    "l%C3%B8nne-sirup": 54,
+    "lucky-doomhowl": 54,
+    "ludine-skaar": 45,
+    "melkebart-purseweaver": 22,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 42,
+    "miza-morgoth": 41,
+    "moonkyd-luffy": 34,
+    "morgana-skullflame": 52,
+    "paladin-haugen": 33,
+    "penth-eh": 5,
+    "progg-ironhorn": 50,
+    "quarion-blessyou": 35,
+    "ravi-%C3%A5li": 49,
+    "ru-en": 43,
+    "rykkinn-berger": 21,
+    "ryota-oni": 43,
+    "saez-blink": 37,
+    "senpraks-hammer": 14,
+    "shrouded-vanish": 46,
+    "the%C3%9Figcheese-eternal": 56,
+    "thomas-andre": 37,
+    "tine-meieri": 50,
+    "tore-pang": 52,
+    "tsar-il": 38,
+    "wayover-time": 41,
     "went-raw": 41
    }
   }
