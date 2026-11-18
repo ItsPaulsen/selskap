@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-18T00:18:13.373Z",
- "checkedAt": "2026-11-18T00:18:13.373Z",
+ "updatedAt": "2026-11-18T01:18:12.587Z",
+ "checkedAt": "2026-11-18T01:18:12.587Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -171,16 +171,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 17694,
-     "name": "Band of the Fist",
-     "quality": "UNCOMMON",
+     "id": 9533,
+     "name": "Masons Fraternity Ring",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
-     "icon": "133344"
+     "ilvl": 49,
+     "icon": "133345"
     },
     {
      "slot": "FINGER_2",
@@ -308,12 +308,12 @@
      "icon": "135661"
     }
    ],
-   "ilvl": 44,
+   "ilvl": 45,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Fury 10"
+    "trees": "Protection 31, Fury 11"
    },
    "talents": [
     {
@@ -321,9 +321,10 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Fury": 10
+      "Fury": 11
      },
      "taken": {
+      "135462": 1,
       "135470": 5,
       "135490": 1,
       "135492": 3,
@@ -346,10 +347,10 @@
      "name": "Arms",
      "points": {
       "Arms": 34,
-      "Fury": 6
+      "Fury": 8
      },
      "taken": {
-      "135468": 1,
+      "135468": 3,
       "135470": 5,
       "135472": 1,
       "135475": 5,
@@ -13889,14 +13890,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 33"
+    "trees": "Frost 34"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 33
+      "Frost": 34
      },
      "taken": {
       "135292": 1,
@@ -13907,6 +13908,7 @@
       "135297": 1,
       "135298": 3,
       "135299": 1,
+      "135302": 1,
       "135304": 3,
       "135307": 5,
       "135308": 3,
@@ -15526,18 +15528,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 281262,
-     "name": "Crystal-flecked Waistguard",
-     "quality": "UNCOMMON",
+     "id": 16673,
+     "name": "Cord of Elements",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 55,
+     "set": "The Elements (1/8)",
+     "ilvl": 58,
      "modelSlot": 6,
-     "icon": "132512",
-     "display": 3253
+     "icon": "132505",
+     "display": 31413
     },
     {
      "slot": "LEGS",
@@ -15571,18 +15573,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 19508,
-     "name": "Branded Leather Bracers",
+     "id": 16714,
+     "name": "Wildheart Bracers",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Strength +5",
-     "enchantId": 856,
-     "set": null,
-     "ilvl": 42,
+     "enchant": null,
+     "enchantId": null,
+     "set": "Wildheart Raiment (1/8)",
+     "ilvl": 57,
      "modelSlot": 9,
-     "icon": "132610",
-     "display": 3381
+     "icon": "132608",
+     "display": 29977
     },
     {
      "slot": "HANDS",
@@ -15711,12 +15713,12 @@
      "display": 700415
     }
    ],
-   "ilvl": 45,
+   "ilvl": 47,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 32, Restoration 11, Elemental Combat 2"
+    "trees": "Enhancement 32, Restoration 11, Elemental Combat 3"
    },
    "talents": [
     {
@@ -15725,7 +15727,7 @@
      "points": {
       "Enhancement": 32,
       "Restoration": 11,
-      "Elemental Combat": 2
+      "Elemental Combat": 3
      },
      "taken": {
       "134190": 5,
@@ -15745,7 +15747,7 @@
       "134214": 3,
       "134216": 3,
       "134217": 5,
-      "134233": 2
+      "134233": 3
      }
     }
    ],
@@ -16814,18 +16816,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 7420,
-     "name": "Phalanx Headguard of Arcane Protection",
+     "id": 7456,
+     "name": "Knight's Headguard of the Beast",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
+     "ilvl": 38,
      "modelSlot": 1,
      "icon": "132767",
-     "display": 30091
+     "display": 30092
     },
     {
      "slot": "NECK",
@@ -16842,18 +16844,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 273028,
-     "name": "Reliquary Mantle",
+     "id": 7718,
+     "name": "Herod's Shoulder",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
+     "ilvl": 42,
      "modelSlot": 3,
-     "icon": "135058",
-     "display": 8399
+     "icon": "135032",
+     "display": 15575
     },
     {
      "slot": "SHIRT",
@@ -17031,19 +17033,19 @@
      "display": 730054
     }
    ],
-   "ilvl": 28,
+   "ilvl": 29,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/49/2755633-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/49/2755633-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 28"
+    "trees": "Retribution 29"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 28
+      "Retribution": 29
      },
      "taken": {
       "135223": 3,
@@ -17056,7 +17058,7 @@
       "135233": 3,
       "135235": 2,
       "135236": 5,
-      "142634": 3
+      "142634": 4
      }
     }
    ],
@@ -17329,19 +17331,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 271767,
-     "name": "Healer's Staff",
+     "id": 273040,
+     "name": "Spine of the Devourer",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
-     "enchant": "Spirit +5",
-     "enchantId": 851,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
      "ilvl": 33,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135147",
-     "display": 5554
+     "icon": "135144",
+     "display": 752138
     },
     {
      "slot": "RANGED",
