@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-18T14:01:28.462Z",
- "checkedAt": "2026-11-18T14:01:28.462Z",
+ "updatedAt": "2026-11-18T14:17:47.214Z",
+ "checkedAt": "2026-11-18T14:17:47.214Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2872,18 +2872,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 253885,
-     "name": "Novice Arcanist's Sash",
+     "id": 6908,
+     "name": "Ghamoo-ra's Bind",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 27,
      "modelSlot": 6,
-     "icon": "236919",
-     "display": 715236
+     "icon": "132513",
+     "display": 9401
     },
     {
      "slot": "LEGS",
@@ -2907,8 +2907,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3",
+     "enchantId": 66,
      "set": null,
      "ilvl": 25,
      "modelSlot": 8,
@@ -2947,16 +2947,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 281268,
-     "name": "Depleted Ritual Band",
-     "quality": "COMMON",
+     "id": 6414,
+     "name": "Seal of Sylvanas",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 9,
-     "icon": "133348"
+     "ilvl": 29,
+     "icon": "133357"
     },
     {
      "slot": "FINGER_2",
@@ -2970,6 +2970,19 @@
      "set": null,
      "ilvl": 20,
      "icon": "133343"
+    },
+    {
+     "slot": "TRINKET_1",
+     "id": 273643,
+     "name": "Worgenbane Talisman",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 26,
+     "icon": "133439"
     },
     {
      "slot": "BACK",
@@ -2988,52 +3001,53 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6505,
-     "name": "Crescent Staff",
+     "id": 1155,
+     "name": "Rod of the Sleepwalker",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 29,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135141",
-     "display": 12286
+     "icon": "135143",
+     "display": 20327
     },
     {
      "slot": "RANGED",
-     "id": 11288,
-     "name": "Greater Magic Wand",
-     "quality": "UNCOMMON",
+     "id": 7001,
+     "name": "Gravestone Scepter",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
-     "icon": "135144"
+     "ilvl": 29,
+     "icon": "135466"
     }
    ],
-   "ilvl": 15,
+   "ilvl": 19,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/115/19968627-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/115/19968627-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 8, Demonology 7"
+    "trees": "Affliction 11, Demonology 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 8,
+      "Affliction": 11,
       "Demonology": 7
      },
      "taken": {
       "135430": 2,
       "135437": 5,
+      "135451": 3,
       "135455": 5,
       "135456": 3
      }
@@ -15747,7 +15761,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 32, Restoration 11, Elemental Combat 3"
+    "trees": "Enhancement 32, Restoration 11, Elemental Combat 4"
    },
    "talents": [
     {
@@ -15756,7 +15770,7 @@
      "points": {
       "Enhancement": 32,
       "Restoration": 11,
-      "Elemental Combat": 3
+      "Elemental Combat": 4
      },
      "taken": {
       "134190": 5,
@@ -15776,7 +15790,7 @@
       "134214": 3,
       "134216": 3,
       "134217": 5,
-      "134233": 3
+      "134233": 4
      }
     }
    ],
@@ -16697,23 +16711,8 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 10837,
-     "name": "Tooth of Eranikus",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Axe",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 56,
-     "modelSlot": 21,
-     "icon": "132398",
-     "display": 19130
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 17705,
-     "name": "Thrash Blade",
+     "id": 12463,
+     "name": "Drakefang Butcher",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
@@ -16721,9 +16720,10 @@
      "enchantId": null,
      "set": null,
      "ilvl": 53,
-     "modelSlot": 22,
-     "icon": "135346",
-     "display": 29769
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135317",
+     "display": 20198
     },
     {
      "slot": "RANGED",
@@ -16771,38 +16771,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
-    "name": "Fury",
-    "trees": "Fury 31, Arms 12"
+    "name": "Arms",
+    "trees": "Arms 32, Fury 11"
    },
    "talents": [
     {
      "active": true,
-     "name": "Fury",
-     "points": {
-      "Fury": 31,
-      "Arms": 12
-     },
-     "taken": {
-      "135458": 1,
-      "135459": 3,
-      "135461": 1,
-      "135462": 3,
-      "135463": 2,
-      "135464": 5,
-      "135468": 5,
-      "135470": 5,
-      "135481": 2,
-      "135483": 1,
-      "135484": 3,
-      "135485": 3,
-      "135487": 3,
-      "135489": 3,
-      "135508": 2,
-      "145966": 1
-     }
-    },
-    {
-     "active": false,
      "name": "Arms",
      "points": {
       "Arms": 32,
@@ -16826,6 +16800,32 @@
       "135489": 3,
       "141974": 2,
       "142604": 2
+     }
+    },
+    {
+     "active": false,
+     "name": "Fury",
+     "points": {
+      "Fury": 31,
+      "Arms": 12
+     },
+     "taken": {
+      "135458": 1,
+      "135459": 3,
+      "135461": 1,
+      "135462": 3,
+      "135463": 2,
+      "135464": 5,
+      "135468": 5,
+      "135470": 5,
+      "135481": 2,
+      "135483": 1,
+      "135484": 3,
+      "135485": 3,
+      "135487": 3,
+      "135489": 3,
+      "135508": 2,
+      "145966": 1
      }
     }
    ],
