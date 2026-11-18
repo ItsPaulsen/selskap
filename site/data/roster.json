@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-18T21:17:49.332Z",
- "checkedAt": "2026-11-18T21:17:49.332Z",
+ "updatedAt": "2026-11-18T21:58:19.429Z",
+ "checkedAt": "2026-11-18T21:58:19.429Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -4083,8 +4083,8 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 286428,
-     "name": "Band of Bossman",
+     "id": 275043,
+     "name": "Bloodmaster's Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -4092,7 +4092,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 45,
-     "icon": "133375"
+     "icon": "133367"
     },
     {
      "slot": "FINGER_2",
@@ -4550,16 +4550,16 @@
     },
     {
      "slot": "NECK",
-     "id": 10711,
-     "name": "Dragon's Blood Necklace",
-     "quality": "RARE",
+     "id": 279859,
+     "name": "Indoctrinated Choker",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
-     "icon": "133289"
+     "ilvl": 46,
+     "icon": "133298"
     },
     {
      "slot": "SHOULDER",
@@ -4593,33 +4593,33 @@
     },
     {
      "slot": "CHEST",
-     "id": 9887,
-     "name": "Huntsman's Armor of the Beast",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 43,
-     "modelSlot": 5,
-     "icon": "132722",
-     "display": 7857
-    },
-    {
-     "slot": "WAIST",
-     "id": 4727,
-     "name": "Chief Brigadier Girdle",
+     "id": 281303,
+     "name": "Bleached Scale Vest",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 38,
+     "ilvl": 44,
+     "modelSlot": 5,
+     "icon": "132634",
+     "display": 8908
+    },
+    {
+     "slot": "WAIST",
+     "id": 270087,
+     "name": "Thick Ogre's Belt",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 43,
      "modelSlot": 6,
-     "icon": "132505",
-     "display": 13378
+     "icon": "132500",
+     "display": 14868
     },
     {
      "slot": "LEGS",
@@ -4668,18 +4668,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 6744,
-     "name": "Gloves of Kapelan",
+     "id": 9704,
+     "name": "Rustler Gloves",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
+     "ilvl": 43,
      "modelSlot": 10,
-     "icon": "132937",
-     "display": 9402
+     "icon": "132957",
+     "display": 10696
     },
     {
      "slot": "FINGER_1",
@@ -4709,6 +4709,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 275009,
+     "name": "Emblem of Slamming",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 47,
+     "icon": "133793"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 3456,
      "name": "Dog Whistle",
      "quality": "RARE",
@@ -4719,19 +4732,6 @@
      "set": null,
      "ilvl": 30,
      "icon": "132161"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 276895,
-     "name": "Transformative Cocoon",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 30,
-     "icon": "237431"
     },
     {
      "slot": "BACK",
@@ -4750,19 +4750,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 279885,
-     "name": "Ceremonial Mallet",
+     "id": 279480,
+     "name": "Bigger Rock on Bigger Stick",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 47,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133043",
-     "display": 19617
+     "icon": "133479",
+     "display": 746294
     },
     {
      "slot": "RANGED",
@@ -4793,12 +4793,12 @@
      "display": 700415
     }
    ],
-   "ilvl": 39,
+   "ilvl": 41,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/229/12168933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/229/12168933-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 31, Restoration 5"
+    "trees": "Enhancement 31, Restoration 6"
    },
    "talents": [
     {
@@ -4806,10 +4806,11 @@
      "name": "Enhancement",
      "points": {
       "Enhancement": 31,
-      "Restoration": 5
+      "Restoration": 6
      },
      "taken": {
       "134190": 5,
+      "134195": 1,
       "134201": 1,
       "134202": 5,
       "134203": 2,
@@ -8543,16 +8544,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 274078,
-     "name": "Boar Signet",
-     "quality": "UNCOMMON",
+     "id": 11118,
+     "name": "Archaedic Stone of the Beast",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
-     "icon": "133368"
+     "ilvl": 47,
+     "icon": "135241"
     },
     {
      "slot": "FINGER_2",
@@ -8665,12 +8666,12 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 37,
+   "ilvl": 38,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Fury 1"
+    "trees": "Protection 31, Fury 2"
    },
    "talents": [
     {
@@ -8678,10 +8679,10 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Fury": 1
+      "Fury": 2
      },
      "taken": {
-      "135470": 1,
+      "135470": 2,
       "135490": 1,
       "135492": 3,
       "135493": 5,
@@ -11925,33 +11926,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 16886,
-     "name": "Outlaw Sabre",
+     "id": 6975,
+     "name": "Whirlwind Axe",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Axe",
+     "enchant": "Fiery Weapon",
+     "enchantId": 803,
      "set": null,
-     "ilvl": 32,
-     "modelSlot": 21,
-     "icon": "135343",
-     "display": 28586
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 6725,
-     "name": "Marbled Buckler",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Shield",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 36,
-     "modelSlot": 14,
-     "icon": "134956",
-     "display": 18469
+     "ilvl": 40,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "132403",
+     "display": 22734
     },
     {
      "slot": "RANGED",
@@ -11985,17 +11972,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/70/14113094-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 25"
+    "trees": "Protection 26"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 25
+      "Protection": 26
      },
      "taken": {
       "135492": 3,
+      "135493": 1,
       "135495": 1,
       "135496": 1,
       "135497": 1,
@@ -12125,18 +12113,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 17775,
-     "name": "Acumen Robes",
-     "quality": "UNCOMMON",
+     "id": 20530,
+     "name": "Robes of Servitude",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 52,
      "modelSlot": 20,
-     "icon": "132690",
-     "display": 29950
+     "icon": "132651",
+     "display": 32948
     },
     {
      "slot": "WAIST",
@@ -12254,16 +12242,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 276744,
-     "name": "Zarla's Snack Pouch",
+     "id": 20534,
+     "name": "Abyss Shard",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
-     "icon": "133627"
+     "ilvl": 52,
+     "icon": "134072"
     },
     {
      "slot": "BACK",
@@ -12329,14 +12317,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 44"
+    "trees": "Affliction 45"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 44
+      "Affliction": 45
      },
      "taken": {
       "135440": 1,
@@ -12346,7 +12334,7 @@
       "135444": 1,
       "135445": 2,
       "135447": 1,
-      "135448": 1,
+      "135448": 2,
       "135449": 3,
       "135450": 2,
       "135451": 3,
@@ -13103,18 +13091,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 271201,
-     "name": "Atrophic Girdle",
+     "id": 6742,
+     "name": "Stonefist Girdle",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 36,
      "modelSlot": 6,
-     "icon": "132510",
-     "display": 734727
+     "icon": "132524",
+     "display": 12821
     },
     {
      "slot": "LEGS",
@@ -13234,19 +13222,19 @@
      "display": 13360
     }
    ],
-   "ilvl": 26,
+   "ilvl": 27,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 26"
+    "trees": "Retribution 27"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 26
+      "Retribution": 27
      },
      "taken": {
       "135223": 3,
@@ -13259,7 +13247,7 @@
       "135233": 3,
       "135236": 3,
       "135237": 5,
-      "142634": 1
+      "142634": 2
      }
     }
    ],
@@ -17714,14 +17702,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/187/10922171-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 31"
+    "trees": "Affliction 33"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 31
+      "Affliction": 33
      },
      "taken": {
       "135440": 1,
@@ -17735,7 +17723,8 @@
       "135451": 3,
       "135454": 2,
       "135455": 5,
-      "135456": 5
+      "135456": 5,
+      "142628": 2
      }
     }
    ],
