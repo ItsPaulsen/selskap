@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-18T07:17:43.483Z",
- "checkedAt": "2026-11-18T07:17:43.483Z",
+ "updatedAt": "2026-11-18T09:18:00.625Z",
+ "checkedAt": "2026-11-18T09:18:00.625Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2254,18 +2254,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 7756,
-     "name": "Dog Training Gloves",
+     "id": 10760,
+     "name": "Swine Fists",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 36,
+     "ilvl": 42,
      "modelSlot": 10,
-     "icon": "132941",
-     "display": 3847
+     "icon": "132957",
+     "display": 12017
     },
     {
      "slot": "FINGER_1",
@@ -3976,18 +3976,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 9623,
-     "name": "Civinad Robes",
-     "quality": "RARE",
+     "id": 17043,
+     "name": "Zealot's Robe",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 37,
+     "ilvl": 38,
      "modelSlot": 20,
-     "icon": "132659",
-     "display": 14760
+     "icon": "132647",
+     "display": 15820
     },
     {
      "slot": "WAIST",
@@ -4104,6 +4104,19 @@
      "icon": "133633"
     },
     {
+     "slot": "TRINKET_2",
+     "id": 274615,
+     "name": "Heart of the Primeval",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 40,
+     "icon": "132852"
+    },
+    {
      "slot": "BACK",
      "id": 274149,
      "name": "Thornweaver Drape",
@@ -4120,18 +4133,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 2816,
-     "name": "Death Speaker Scepter",
+     "id": 6691,
+     "name": "Swinetusk Shank",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
+     "ilvl": 35,
      "modelSlot": 21,
-     "icon": "133482",
-     "display": 19669
+     "icon": "133723",
+     "display": 12880
     },
     {
      "slot": "OFF_HAND",
@@ -4162,7 +4175,7 @@
      "icon": "135465"
     }
    ],
-   "ilvl": 35,
+   "ilvl": 37,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-avatar.jpg",
    "spec": {
@@ -5242,19 +5255,6 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 276734,
-     "name": "Wrex's Pinky Ring",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 52,
-     "icon": "133406"
-    },
-    {
-     "slot": "FINGER_2",
      "id": 9533,
      "name": "Masons Fraternity Ring",
      "quality": "RARE",
@@ -5265,6 +5265,19 @@
      "set": null,
      "ilvl": 49,
      "icon": "133345"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 260217,
+     "name": "Eagle's Head Signet",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 62,
+     "icon": "514159"
     },
     {
      "slot": "TRINKET_1",
@@ -5613,34 +5626,34 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 273031,
-     "name": "Runemender's Seal",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 32,
-     "icon": "133370"
-    },
-    {
-     "slot": "TRINKET_1",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
+     "id": 12038,
+     "name": "Lagrave's Seal",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134891"
+     "ilvl": 54,
+     "icon": "133345"
+    },
+    {
+     "slot": "TRINKET_1",
+     "id": 11122,
+     "name": "Carrot on a Stick",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 50,
+     "icon": "134010"
     },
     {
      "slot": "TRINKET_2",
-     "id": 274641,
-     "name": "Theka's Last Breath",
+     "id": 274648,
+     "name": "The Desert Rose",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -5648,7 +5661,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 47,
-     "icon": "134457"
+     "icon": "134128"
     },
     {
      "slot": "BACK",
@@ -5667,33 +5680,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 17710,
-     "name": "Charstone Dirk",
+     "id": 11932,
+     "name": "Guiding Stave of Wisdom",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Dagger",
+     "subclass": "Staff",
      "enchant": "Revelation",
      "enchantId": 8217,
      "set": null,
-     "ilvl": 54,
-     "modelSlot": 21,
-     "icon": "135650",
-     "display": 29872
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 6803,
-     "name": "Prophetic Cane",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 44,
-     "modelSlot": 23,
-     "icon": "135138",
-     "display": 15430
+     "ilvl": 59,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135167",
+     "display": 1926
     },
     {
      "slot": "RANGED",
@@ -5709,12 +5708,12 @@
      "icon": "135466"
     }
    ],
-   "ilvl": 45,
+   "ilvl": 48,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 36, Shadow Magic 7, Holy 3"
+    "trees": "Discipline 36, Shadow Magic 7, Holy 5"
    },
    "talents": [
     {
@@ -5723,7 +5722,7 @@
      "points": {
       "Discipline": 36,
       "Shadow Magic": 7,
-      "Holy": 3
+      "Holy": 5
      },
      "taken": {
       "135360": 2,
@@ -5741,7 +5740,8 @@
       "135378": 3,
       "135379": 5,
       "135380": 2,
-      "135397": 3
+      "135397": 3,
+      "142601": 2
      }
     }
    ],
@@ -12802,18 +12802,18 @@
     },
     {
      "slot": "FEET",
-     "id": 9856,
-     "name": "Archer's Boots of the Bandit",
+     "id": 252467,
+     "name": "Blue Suede Shoes",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
+     "ilvl": 52,
      "modelSlot": 8,
-     "icon": "132542",
-     "display": 9750
+     "icon": "360286",
+     "display": 746818
     },
     {
      "slot": "WRIST",
@@ -12942,7 +12942,7 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 43,
+   "ilvl": 44,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/45/2725933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/45/2725933-avatar.jpg",
    "spec": {
@@ -17834,67 +17834,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-17T04:18:03.764Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 49,
-    "baal-roch": 34,
-    "bikso-corpserun": 41,
-    "digg-oxe": 39,
-    "ekta-ekta": 52,
-    "er-at": 48,
-    "etirel-eti": 38,
-    "ex-umbris": 52,
-    "faxe-kandi": 24,
-    "fez-kriger": 4,
-    "fezeles-il": 60,
-    "flexi-jr": 45,
-    "funeral-planner": 41,
-    "glim-rande": 22,
-    "grisner-lifestomper": 44,
-    "gul-vik": 20,
-    "henth-eh": 60,
-    "holy-xx": 52,
-    "hvetemel-gibson": 22,
-    "iwearcape-irl": 58,
-    "jax-hero": 47,
-    "julegris-purseweaver": 49,
-    "kala-lala": 31,
-    "kefir-peon": 35,
-    "kefir-warrior": 35,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 41,
-    "lib-nes": 39,
-    "lib-nis": 50,
-    "l%C3%B8nne-sirup": 50,
-    "lucky-doomhowl": 52,
-    "ludine-skaar": 45,
-    "melkebart-purseweaver": 22,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 42,
-    "miza-morgoth": 39,
-    "moonkyd-luffy": 34,
-    "morgana-skullflame": 51,
-    "paladin-haugen": 32,
-    "penth-eh": 5,
-    "progg-ironhorn": 48,
-    "quarion-blessyou": 32,
-    "ravi-%C3%A5li": 45,
-    "ru-en": 40,
-    "rykkinn-berger": 21,
-    "ryota-oni": 42,
-    "saez-blink": 36,
-    "senpraks-hammer": 14,
-    "shrouded-vanish": 44,
-    "the%C3%9Figcheese-eternal": 54,
-    "thomas-andre": 34,
-    "tine-meieri": 48,
-    "tore-pang": 50,
-    "tsar-il": 37,
-    "wayover-time": 40,
-    "went-raw": 40
-   }
-  },
   {
    "at": "2026-11-17T08:18:06.183Z",
    "levels": {
