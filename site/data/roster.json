@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-18T20:17:55.436Z",
- "checkedAt": "2026-11-18T20:17:55.436Z",
+ "updatedAt": "2026-11-18T21:17:49.332Z",
+ "checkedAt": "2026-11-18T21:17:49.332Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -677,14 +677,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/29/12810525-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 23, Restoration 3"
+    "trees": "Enhancement 25, Restoration 3"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 23,
+      "Enhancement": 25,
       "Restoration": 3
      },
      "taken": {
@@ -695,7 +695,7 @@
       "134208": 2,
       "134209": 3,
       "134210": 1,
-      "134211": 1,
+      "134211": 3,
       "134213": 2,
       "134214": 5,
       "134216": 3,
@@ -964,18 +964,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 10823,
-     "name": "Vanquisher's Sword",
+     "id": 281665,
+     "name": "Twilight Forgehammer",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Sword",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
+     "ilvl": 46,
      "modelSlot": 21,
-     "icon": "135345",
-     "display": 1930
+     "icon": "133057",
+     "display": 23255
     },
     {
      "slot": "OFF_HAND",
@@ -1024,7 +1024,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Fury 2"
+    "trees": "Protection 31, Fury 3"
    },
    "talents": [
     {
@@ -1032,10 +1032,10 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Fury": 2
+      "Fury": 3
      },
      "taken": {
-      "135470": 2,
+      "135470": 3,
       "135490": 1,
       "135493": 5,
       "135494": 2,
@@ -2681,19 +2681,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 19022,
-     "name": "Nat Pagle's Extreme Angler FC-5000",
-     "quality": "UNCOMMON",
+     "id": 10838,
+     "name": "Might of Hakkar",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Fishing Pole",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "132931",
-     "display": 7453
+     "ilvl": 54,
+     "modelSlot": 21,
+     "icon": "133486",
+     "display": 19869
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 17705,
+     "name": "Thrash Blade",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Sword",
+     "enchant": "Beastslaying +2",
+     "enchantId": 249,
+     "set": null,
+     "ilvl": 53,
+     "modelSlot": 22,
+     "icon": "135346",
+     "display": 29769
     },
     {
      "slot": "RANGED",
@@ -2737,12 +2751,12 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 45,
+   "ilvl": 46,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 35, Assassination 12"
+    "trees": "Combat 35, Assassination 12, Subtlety 1"
    },
    "talents": [
     {
@@ -2750,7 +2764,8 @@
      "name": "Combat",
      "points": {
       "Combat": 35,
-      "Assassination": 12
+      "Assassination": 12,
+      "Subtlety": 1
      },
      "taken": {
       "135238": 3,
@@ -2770,6 +2785,7 @@
       "135270": 5,
       "135271": 2,
       "135289": 2,
+      "135291": 1,
       "138268": 1,
       "145965": 2
      }
@@ -5014,18 +5030,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 3451,
-     "name": "Nightglow Concoction",
+     "id": 15933,
+     "name": "Simple Branch of Shadow Wrath",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 15,
      "modelSlot": 23,
-     "icon": "134799",
-     "display": 752962
+     "icon": "135139",
+     "display": 752974
     },
     {
      "slot": "RANGED",
@@ -5481,31 +5497,31 @@
     },
     {
      "slot": "NECK",
-     "id": 279833,
-     "name": "Courier's Clasp",
+     "id": 10829,
+     "name": "Dragon's Eye",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
-     "icon": "133302"
+     "ilvl": 56,
+     "icon": "133279"
     },
     {
      "slot": "SHOULDER",
-     "id": 19507,
-     "name": "Inquisitor's Shawl",
+     "id": 22234,
+     "name": "Mantle of Lost Hope",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 53,
      "modelSlot": 3,
-     "icon": "135058",
-     "display": 28409
+     "icon": "135040",
+     "display": 9077
     },
     {
      "slot": "SHIRT",
@@ -5584,18 +5600,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 271740,
-     "name": "Knife-Polishing Rag",
-     "quality": "UNCOMMON",
+     "id": 276884,
+     "name": "Verek's Loyal Wraps",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +4",
-     "enchantId": 254,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 33,
+     "ilvl": 56,
      "modelSlot": 9,
-     "icon": "132609",
-     "display": 22593
+     "icon": "132606",
+     "display": 12741
     },
     {
      "slot": "HANDS",
@@ -5614,16 +5630,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 274295,
-     "name": "Band of Crimson Light",
+     "id": 12545,
+     "name": "Eye of Orgrimmar",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
-     "icon": "133367"
+     "ilvl": 60,
+     "icon": "133347"
     },
     {
      "slot": "FINGER_2",
@@ -5640,21 +5656,21 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11122,
-     "name": "Carrot on a Stick",
-     "quality": "UNCOMMON",
+     "id": 11832,
+     "name": "Burst of Knowledge",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "134010"
+     "ilvl": 58,
+     "icon": "133282"
     },
     {
      "slot": "TRINKET_2",
-     "id": 274648,
-     "name": "The Desert Rose",
+     "id": 274641,
+     "name": "Theka's Last Breath",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -5662,7 +5678,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 47,
-     "icon": "134128"
+     "icon": "134457"
     },
     {
      "slot": "BACK",
@@ -5709,12 +5725,12 @@
      "icon": "135466"
     }
    ],
-   "ilvl": 48,
+   "ilvl": 51,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 36, Shadow Magic 7, Holy 5"
+    "trees": "Discipline 36, Shadow Magic 7, Holy 6"
    },
    "talents": [
     {
@@ -5723,7 +5739,7 @@
      "points": {
       "Discipline": 36,
       "Shadow Magic": 7,
-      "Holy": 5
+      "Holy": 6
      },
      "taken": {
       "135360": 2,
@@ -5742,7 +5758,7 @@
       "135379": 5,
       "135380": 2,
       "135397": 3,
-      "142601": 2
+      "142601": 3
      }
     }
    ],
@@ -9568,19 +9584,6 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 10780,
-     "name": "Mark of Hakkar",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 51,
-     "icon": "133347"
-    },
-    {
-     "slot": "FINGER_2",
      "id": 17713,
      "name": "Blackstone Ring",
      "quality": "RARE",
@@ -9593,17 +9596,30 @@
      "icon": "133359"
     },
     {
-     "slot": "TRINKET_1",
-     "id": 17774,
-     "name": "Mark of the Chosen",
+     "slot": "FINGER_2",
+     "id": 270119,
+     "name": "Dark Iron Signet",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
-     "icon": "133441"
+     "ilvl": 54,
+     "icon": "133346"
+    },
+    {
+     "slot": "TRINKET_1",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 51,
+     "icon": "134891"
     },
     {
      "slot": "TRINKET_2",
@@ -9663,12 +9679,12 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 48,
+   "ilvl": 49,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 32, Restoration 10, Balance 3"
+    "trees": "Feral Combat 32, Restoration 10, Balance 5"
    },
    "talents": [
     {
@@ -9677,11 +9693,11 @@
      "points": {
       "Feral Combat": 32,
       "Restoration": 10,
-      "Balance": 3
+      "Balance": 5
      },
      "taken": {
       "134383": 5,
-      "134385": 3,
+      "134385": 5,
       "134399": 5,
       "134401": 3,
       "134404": 2,
@@ -9704,7 +9720,7 @@
      "active": false,
      "name": "Restoration",
      "points": {
-      "Restoration": 34,
+      "Restoration": 36,
       "Balance": 11
      },
      "taken": {
@@ -9723,7 +9739,7 @@
       "134388": 2,
       "134389": 1,
       "134390": 2,
-      "134418": 1,
+      "134418": 3,
       "134419": 5
      }
     }
@@ -10437,7 +10453,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 31, Discipline 5"
+    "trees": "Shadow Magic 31, Discipline 6"
    },
    "talents": [
     {
@@ -10445,7 +10461,7 @@
      "name": "Shadow Magic",
      "points": {
       "Shadow Magic": 31,
-      "Discipline": 5
+      "Discipline": 6
      },
      "taken": {
       "135347": 1,
@@ -10460,7 +10476,7 @@
       "135359": 2,
       "135360": 2,
       "135363": 5,
-      "135379": 3,
+      "135379": 4,
       "135380": 2,
       "142597": 4
      }
@@ -16686,19 +16702,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 12463,
-     "name": "Drakefang Butcher",
+     "id": 9418,
+     "name": "Stoneslayer",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Weapon Damage +6",
+     "enchantId": 8205,
      "set": null,
-     "ilvl": 53,
+     "ilvl": 49,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135317",
-     "display": 20198
+     "icon": "135357",
+     "display": 20193
     },
     {
      "slot": "RANGED",
@@ -16747,7 +16763,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 32, Fury 11"
+    "trees": "Arms 32, Fury 12"
    },
    "talents": [
     {
@@ -16755,10 +16771,10 @@
      "name": "Arms",
      "points": {
       "Arms": 32,
-      "Fury": 11
+      "Fury": 12
      },
      "taken": {
-      "135462": 1,
+      "135462": 2,
       "135468": 5,
       "135470": 5,
       "135472": 1,
@@ -16782,7 +16798,7 @@
      "name": "Fury",
      "points": {
       "Fury": 31,
-      "Arms": 12
+      "Arms": 13
      },
      "taken": {
       "135458": 1,
@@ -16793,7 +16809,7 @@
       "135464": 5,
       "135468": 5,
       "135470": 5,
-      "135481": 2,
+      "135481": 3,
       "135483": 1,
       "135484": 3,
       "135485": 3,
@@ -17838,67 +17854,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-17T16:18:16.139Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 49,
-    "baal-roch": 34,
-    "bikso-corpserun": 41,
-    "digg-oxe": 39,
-    "ekta-ekta": 53,
-    "er-at": 48,
-    "etirel-eti": 40,
-    "ex-umbris": 54,
-    "faxe-kandi": 24,
-    "fez-kriger": 4,
-    "fezeles-il": 60,
-    "flexi-jr": 45,
-    "funeral-planner": 41,
-    "glim-rande": 22,
-    "grisner-lifestomper": 44,
-    "gul-vik": 20,
-    "henth-eh": 60,
-    "holy-xx": 53,
-    "hvetemel-gibson": 22,
-    "iwearcape-irl": 58,
-    "jax-hero": 47,
-    "julegris-purseweaver": 49,
-    "kala-lala": 32,
-    "kefir-peon": 35,
-    "kefir-warrior": 35,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 41,
-    "lib-nes": 39,
-    "lib-nis": 50,
-    "l%C3%B8nne-sirup": 52,
-    "lucky-doomhowl": 52,
-    "ludine-skaar": 45,
-    "melkebart-purseweaver": 22,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 42,
-    "miza-morgoth": 39,
-    "moonkyd-luffy": 34,
-    "morgana-skullflame": 51,
-    "paladin-haugen": 32,
-    "penth-eh": 5,
-    "progg-ironhorn": 48,
-    "quarion-blessyou": 33,
-    "ravi-%C3%A5li": 47,
-    "ru-en": 41,
-    "rykkinn-berger": 21,
-    "ryota-oni": 42,
-    "saez-blink": 36,
-    "senpraks-hammer": 14,
-    "shrouded-vanish": 44,
-    "the%C3%9Figcheese-eternal": 54,
-    "thomas-andre": 35,
-    "tine-meieri": 48,
-    "tore-pang": 51,
-    "tsar-il": 37,
-    "wayover-time": 40,
-    "went-raw": 41
-   }
-  },
   {
    "at": "2026-11-17T20:18:07.294Z",
    "levels": {
