@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-19T18:18:17.632Z",
- "checkedAt": "2026-11-19T18:18:17.632Z",
+ "updatedAt": "2026-11-19T19:18:05.521Z",
+ "checkedAt": "2026-11-19T19:18:05.521Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2141,18 +2141,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 252447,
-     "name": "Defender's Leather Hood",
+     "id": 9479,
+     "name": "Embrace of the Lycan",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 25,
+     "ilvl": 49,
      "modelSlot": 1,
-     "icon": "133150",
-     "display": 747878
+     "icon": "132266",
+     "display": 18392
     },
     {
      "slot": "NECK",
@@ -2369,7 +2369,7 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 40,
+   "ilvl": 42,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-avatar.jpg",
    "spec": {
@@ -4202,14 +4202,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 35"
+    "trees": "Shadow Magic 36"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 35
+      "Shadow Magic": 36
      },
      "taken": {
       "135347": 1,
@@ -4223,7 +4223,7 @@
       "135359": 2,
       "135360": 2,
       "135361": 1,
-      "135362": 4,
+      "135362": 5,
       "135363": 5,
       "142597": 5
      }
@@ -10144,12 +10144,37 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-avatar.jpg",
    "spec": {
-    "name": "Beast Mastery",
-    "trees": "Beast Mastery 33, Marksmanship 12"
+    "name": "Marksmanship",
+    "trees": "Marksmanship 36, Beast Mastery 5, Survival 5"
    },
    "talents": [
     {
      "active": true,
+     "name": "Marksmanship",
+     "points": {
+      "Marksmanship": 36,
+      "Beast Mastery": 5,
+      "Survival": 5
+     },
+     "taken": {
+      "134422": 5,
+      "134461": 5,
+      "134462": 1,
+      "134463": 5,
+      "134464": 2,
+      "134465": 1,
+      "134466": 1,
+      "134467": 5,
+      "134469": 1,
+      "134470": 2,
+      "134473": 5,
+      "134474": 5,
+      "134476": 5,
+      "142622": 3
+     }
+    },
+    {
+     "active": false,
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 33,
@@ -11865,19 +11890,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6256,
-     "name": "Fishing Pole",
-     "quality": "COMMON",
+     "id": 279886,
+     "name": "Sacrificial Sword",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Fishing Pole",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "132932",
-     "display": 20730
+     "ilvl": 42,
+     "modelSlot": 21,
+     "icon": "135350",
+     "display": 741001
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 15108,
+     "name": "Orb of Dar'Orahil",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 40,
+     "modelSlot": 23,
+     "icon": "134335",
+     "display": 25072
     },
     {
      "slot": "RANGED",
@@ -11893,24 +11932,25 @@
      "icon": "135465"
     }
    ],
-   "ilvl": 28,
+   "ilvl": 30,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/79/15490383-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/79/15490383-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 25, Demonology 7"
+    "trees": "Affliction 26, Demonology 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 25,
+      "Affliction": 26,
       "Demonology": 7
      },
      "taken": {
       "135430": 2,
       "135437": 5,
+      "135441": 1,
       "135442": 3,
       "135447": 1,
       "135448": 3,
@@ -15926,19 +15966,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 7723,
-     "name": "Mograine's Might",
-     "quality": "RARE",
+     "id": 1263,
+     "name": "Brain Hacker",
+     "quality": "EPIC",
      "itemClass": 2,
-     "subclass": "Mace",
-     "enchant": "Weapon Damage +6",
-     "enchantId": 8205,
+     "subclass": "Axe",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 44,
+     "ilvl": 60,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133488",
-     "display": 21252
+     "icon": "135580",
+     "display": 22215
     },
     {
      "slot": "RANGED",
@@ -15969,7 +16009,7 @@
      "display": 700415
     }
    ],
-   "ilvl": 47,
+   "ilvl": 49,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-avatar.jpg",
    "spec": {
@@ -17289,37 +17329,38 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 267369,
-     "name": "Wolfsbane",
-     "quality": "RARE",
+     "id": 1982,
+     "name": "Nightblade",
+     "quality": "EPIC",
      "itemClass": 2,
      "subclass": "Sword",
-     "enchant": "Weapon Damage +4",
-     "enchantId": 805,
+     "enchant": "Fiery Weapon",
+     "enchantId": 803,
      "set": null,
-     "ilvl": 31,
+     "ilvl": 44,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135326",
-     "display": 730054
+     "icon": "135272",
+     "display": 20191
     }
    ],
-   "ilvl": 29,
+   "ilvl": 31,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/49/2755633-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/49/2755633-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 29"
+    "trees": "Retribution 30"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 29
+      "Retribution": 30
      },
      "taken": {
       "135223": 3,
+      "135224": 1,
       "135226": 1,
       "135227": 3,
       "135228": 2,
@@ -18080,67 +18121,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-18T15:17:44.740Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 51,
-    "baal-roch": 35,
-    "bikso-corpserun": 41,
-    "digg-oxe": 39,
-    "ekta-ekta": 55,
-    "er-at": 48,
-    "etirel-eti": 43,
-    "ex-umbris": 56,
-    "faxe-kandi": 27,
-    "fez-kriger": 4,
-    "fezeles-il": 60,
-    "flexi-jr": 45,
-    "funeral-planner": 43,
-    "glim-rande": 22,
-    "grisner-lifestomper": 45,
-    "gul-vik": 20,
-    "henth-eh": 60,
-    "holy-xx": 54,
-    "hvetemel-gibson": 22,
-    "iwearcape-irl": 60,
-    "jax-hero": 51,
-    "julegris-purseweaver": 50,
-    "kala-lala": 33,
-    "kefir-peon": 36,
-    "kefir-warrior": 36,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 41,
-    "lib-nes": 39,
-    "lib-nis": 50,
-    "l%C3%B8nne-sirup": 54,
-    "lucky-doomhowl": 54,
-    "ludine-skaar": 45,
-    "melkebart-purseweaver": 22,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 42,
-    "miza-morgoth": 41,
-    "moonkyd-luffy": 34,
-    "morgana-skullflame": 52,
-    "paladin-haugen": 33,
-    "penth-eh": 5,
-    "progg-ironhorn": 50,
-    "quarion-blessyou": 35,
-    "ravi-%C3%A5li": 49,
-    "ru-en": 43,
-    "rykkinn-berger": 21,
-    "ryota-oni": 43,
-    "saez-blink": 37,
-    "senpraks-hammer": 14,
-    "shrouded-vanish": 46,
-    "the%C3%9Figcheese-eternal": 56,
-    "thomas-andre": 37,
-    "tine-meieri": 50,
-    "tore-pang": 52,
-    "tsar-il": 38,
-    "wayover-time": 41,
-    "went-raw": 41
-   }
-  },
   {
    "at": "2026-11-18T19:17:43.507Z",
    "levels": {
