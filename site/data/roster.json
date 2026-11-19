@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-19T09:18:47.101Z",
- "checkedAt": "2026-11-19T09:18:47.101Z",
+ "updatedAt": "2026-11-19T10:18:03.212Z",
+ "checkedAt": "2026-11-19T10:18:03.212Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1443,7 +1443,7 @@
    "id": 3700003,
    "name": "Ekta Ekta",
    "slug": "ekta-ekta",
-   "level": 57,
+   "level": 58,
    "classId": 7,
    "raceId": 2,
    "rank": 2,
@@ -2462,7 +2462,7 @@
    "id": 1288005,
    "name": "Ex Umbris",
    "slug": "ex-umbris",
-   "level": 57,
+   "level": 58,
    "classId": 4,
    "raceId": 5,
    "rank": 3,
@@ -5479,7 +5479,7 @@
    "id": 6873453,
    "name": "Holy Xx",
    "slug": "holy-xx",
-   "level": 55,
+   "level": 56,
    "classId": 5,
    "raceId": 5,
    "rank": 3,
@@ -5624,8 +5624,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Strength +7",
-     "enchantId": 927,
+     "enchant": "Haste +1%",
+     "enchantId": 931,
      "set": null,
      "ilvl": 48,
      "modelSlot": 10,
@@ -5660,29 +5660,29 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11832,
-     "name": "Burst of Knowledge",
-     "quality": "RARE",
+     "id": 11122,
+     "name": "Carrot on a Stick",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
-     "icon": "133282"
+     "ilvl": 50,
+     "icon": "134010"
     },
     {
      "slot": "TRINKET_2",
-     "id": 11819,
-     "name": "Second Wind",
+     "id": 274648,
+     "name": "The Desert Rose",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 59,
-     "icon": "133439"
+     "ilvl": 47,
+     "icon": "134128"
     },
     {
      "slot": "BACK",
@@ -5701,19 +5701,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 11932,
-     "name": "Guiding Stave of Wisdom",
+     "id": 17710,
+     "name": "Charstone Dirk",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Staff",
+     "subclass": "Dagger",
      "enchant": "Revelation",
      "enchantId": 8217,
      "set": null,
-     "ilvl": 59,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "135167",
-     "display": 1926
+     "ilvl": 54,
+     "modelSlot": 21,
+     "icon": "135650",
+     "display": 29872
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 11928,
+     "name": "Thaurissan's Royal Scepter",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 60,
+     "modelSlot": 23,
+     "icon": "133488",
+     "display": 19729
     },
     {
      "slot": "RANGED",
@@ -5729,12 +5743,12 @@
      "icon": "135466"
     }
    ],
-   "ilvl": 52,
+   "ilvl": 51,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 36, Shadow Magic 7, Holy 6"
+    "trees": "Discipline 36, Holy 7, Shadow Magic 7"
    },
    "talents": [
     {
@@ -5742,8 +5756,8 @@
      "name": "Discipline",
      "points": {
       "Discipline": 36,
-      "Shadow Magic": 7,
-      "Holy": 6
+      "Holy": 7,
+      "Shadow Magic": 7
      },
      "taken": {
       "135360": 2,
@@ -5762,7 +5776,7 @@
       "135379": 5,
       "135380": 2,
       "135397": 3,
-      "142601": 3
+      "142601": 4
      }
     }
    ],
@@ -13234,14 +13248,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 27"
+    "trees": "Retribution 28"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 27
+      "Retribution": 28
      },
      "taken": {
       "135223": 3,
@@ -13254,7 +13268,7 @@
       "135233": 3,
       "135236": 3,
       "135237": 5,
-      "142634": 2
+      "142634": 3
      }
     }
    ],
@@ -14584,7 +14598,7 @@
    "id": 3802773,
    "name": "Saez Blink",
    "slug": "saez-blink",
-   "level": 38,
+   "level": 39,
    "classId": 8,
    "raceId": 2,
    "rank": 3,
@@ -14709,18 +14723,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 273036,
-     "name": "Graveweave Bindings",
-     "quality": "RARE",
+     "id": 279883,
+     "name": "Mutinous Cuffs",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 31,
+     "ilvl": 42,
      "modelSlot": 9,
-     "icon": "132609",
-     "display": 715413
+     "icon": "132606",
+     "display": 14652
     },
     {
      "slot": "HANDS",
@@ -14834,19 +14848,19 @@
      "icon": "135145"
     }
    ],
-   "ilvl": 35,
+   "ilvl": 36,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/149/3802773-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/149/3802773-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 27, Frost 2"
+    "trees": "Arcane 28, Frost 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Arcane",
      "points": {
-      "Arcane": 27,
+      "Arcane": 28,
       "Frost": 2
      },
      "taken": {
@@ -14855,7 +14869,7 @@
       "135331": 1,
       "135333": 3,
       "135336": 1,
-      "135337": 2,
+      "135337": 3,
       "135339": 2,
       "135340": 5,
       "135342": 2,
@@ -18209,6 +18223,67 @@
     "rykkinn-berger": 21,
     "ryota-oni": 45,
     "saez-blink": 38,
+    "senpraks-hammer": 14,
+    "shrouded-vanish": 48,
+    "the%C3%9Figcheese-eternal": 56,
+    "thomas-andre": 37,
+    "tine-meieri": 52,
+    "tore-pang": 53,
+    "tsar-il": 38,
+    "wayover-time": 42,
+    "went-raw": 42
+   }
+  },
+  {
+   "at": "2026-11-19T10:18:03.212Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 51,
+    "baal-roch": 37,
+    "bikso-corpserun": 44,
+    "digg-oxe": 39,
+    "ekta-ekta": 58,
+    "er-at": 49,
+    "etirel-eti": 46,
+    "ex-umbris": 58,
+    "faxe-kandi": 27,
+    "fez-kriger": 4,
+    "fezeles-il": 60,
+    "flexi-jr": 45,
+    "funeral-planner": 43,
+    "glim-rande": 22,
+    "grisner-lifestomper": 46,
+    "gul-vik": 22,
+    "henth-eh": 60,
+    "holy-xx": 56,
+    "hvetemel-gibson": 22,
+    "iwearcape-irl": 60,
+    "jax-hero": 53,
+    "julegris-purseweaver": 51,
+    "kala-lala": 33,
+    "kefir-peon": 36,
+    "kefir-warrior": 36,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 42,
+    "lib-nes": 39,
+    "lib-nis": 51,
+    "l%C3%B8nne-sirup": 56,
+    "lucky-doomhowl": 54,
+    "ludine-skaar": 46,
+    "melkebart-purseweaver": 22,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 42,
+    "miza-morgoth": 41,
+    "moonkyd-luffy": 35,
+    "morgana-skullflame": 54,
+    "paladin-haugen": 33,
+    "penth-eh": 5,
+    "progg-ironhorn": 52,
+    "quarion-blessyou": 36,
+    "ravi-%C3%A5li": 52,
+    "ru-en": 44,
+    "rykkinn-berger": 21,
+    "ryota-oni": 45,
+    "saez-blink": 39,
     "senpraks-hammer": 14,
     "shrouded-vanish": 48,
     "the%C3%9Figcheese-eternal": 56,
