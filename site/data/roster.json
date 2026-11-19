@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-19T22:18:09.953Z",
- "checkedAt": "2026-11-19T22:18:09.953Z",
+ "updatedAt": "2026-11-19T23:18:02.336Z",
+ "checkedAt": "2026-11-19T23:18:02.336Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -313,7 +313,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Fury 11"
+    "trees": "Protection 31, Fury 12"
    },
    "talents": [
     {
@@ -321,10 +321,10 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Fury": 11
+      "Fury": 12
      },
      "taken": {
-      "135462": 1,
+      "135462": 2,
       "135470": 5,
       "135490": 1,
       "135492": 3,
@@ -2214,18 +2214,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 274602,
-     "name": "Brinebelly Leggings",
+     "id": 270115,
+     "name": "Leggings of Freedom and Sorrow",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 40,
+     "ilvl": 55,
      "modelSlot": 7,
-     "icon": "134636",
-     "display": 740789
+     "icon": "134591",
+     "display": 5822
     },
     {
      "slot": "FEET",
@@ -2234,8 +2234,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +5 and Armor +40",
-     "enchantId": 8490,
+     "enchant": "Agility +3",
+     "enchantId": 247,
      "set": null,
      "ilvl": 47,
      "modelSlot": 8,
@@ -2244,18 +2244,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 10800,
-     "name": "Darkwater Bracers of the Bandit",
+     "id": 16710,
+     "name": "Shadowcraft Bracers",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 52,
+     "set": "Shadowcraft Armor (1/8)",
+     "ilvl": 57,
      "modelSlot": 9,
-     "icon": "132607",
-     "display": 19806
+     "icon": "132606",
+     "display": 15609
     },
     {
      "slot": "HANDS",
@@ -2300,16 +2300,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 260308,
-     "name": "Hyjal Postal Clasp",
-     "quality": "UNCOMMON",
+     "id": 12846,
+     "name": "Argent Dawn Commission",
+     "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
-     "icon": "959837"
+     "ilvl": 1,
+     "icon": "133440"
     },
     {
      "slot": "TRINKET_2",
@@ -2331,8 +2331,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +3",
+     "enchantId": 247,
      "set": null,
      "ilvl": 57,
      "modelSlot": 16,
@@ -2346,8 +2346,8 @@
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Beastslaying +2",
+     "enchantId": 249,
      "set": null,
      "ilvl": 59,
      "modelSlot": 21,
@@ -2411,12 +2411,12 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 49,
+   "ilvl": 47,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/69/1288005-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 36, Assassination 12, Subtlety 2"
+    "trees": "Combat 36, Assassination 12, Subtlety 3"
    },
    "talents": [
     {
@@ -2425,7 +2425,7 @@
      "points": {
       "Combat": 36,
       "Assassination": 12,
-      "Subtlety": 2
+      "Subtlety": 3
      },
      "taken": {
       "135238": 3,
@@ -2445,7 +2445,7 @@
       "135270": 5,
       "135271": 2,
       "135289": 2,
-      "135291": 2,
+      "135291": 3,
       "138268": 1,
       "145965": 2
      }
@@ -2469,7 +2469,7 @@
      ],
      [
       61,
-      959
+      957
      ],
      [
       62,
@@ -3844,14 +3844,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 36"
+    "trees": "Shadow Magic 38"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 36
+      "Shadow Magic": 38
      },
      "taken": {
       "135347": 1,
@@ -3859,6 +3859,7 @@
       "135349": 2,
       "135350": 1,
       "135351": 3,
+      "135353": 2,
       "135354": 1,
       "135355": 2,
       "135356": 1,
@@ -6337,7 +6338,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/125/10510205-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 34, Fire 7, Frost 3"
+    "trees": "Arcane 34, Fire 8, Frost 3"
    },
    "talents": [
     {
@@ -6345,14 +6346,14 @@
      "name": "Arcane",
      "points": {
       "Arcane": 34,
-      "Fire": 7,
+      "Fire": 8,
       "Frost": 3
      },
      "taken": {
       "135308": 3,
       "135324": 1,
       "135325": 5,
-      "135326": 1,
+      "135326": 2,
       "135328": 1,
       "135329": 3,
       "135330": 5,
@@ -12232,14 +12233,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 45"
+    "trees": "Affliction 46"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 45
+      "Affliction": 46
      },
      "taken": {
       "135440": 1,
@@ -12249,7 +12250,7 @@
       "135444": 1,
       "135445": 2,
       "135447": 1,
-      "135448": 2,
+      "135448": 3,
       "135449": 3,
       "135450": 2,
       "135451": 3,
@@ -12664,18 +12665,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 270054,
-     "name": "Cultist's Chestguard",
-     "quality": "UNCOMMON",
+     "id": 22274,
+     "name": "Grizzled Pelt",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 38,
+     "ilvl": 52,
      "modelSlot": 5,
      "icon": "132723",
-     "display": 10515
+     "display": 16868
     },
     {
      "slot": "WAIST",
@@ -12694,18 +12695,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 274962,
-     "name": "Crocskin Waders",
-     "quality": "UNCOMMON",
+     "id": 270115,
+     "name": "Leggings of Freedom and Sorrow",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 55,
      "modelSlot": 7,
-     "icon": "134593",
-     "display": 22426
+     "icon": "134591",
+     "display": 5822
     },
     {
      "slot": "FEET",
@@ -12754,16 +12755,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 275045,
-     "name": "Ogre Horn Ring",
+     "id": 10795,
+     "name": "Drakeclaw Band of the Beast",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
-     "icon": "133722"
+     "ilvl": 54,
+     "icon": "133346"
     },
     {
      "slot": "FINGER_2",
@@ -12780,19 +12781,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 19120,
-     "name": "Rune of the Guard Captain",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 51,
-     "icon": "134420"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 17774,
      "name": "Mark of the Chosen",
      "quality": "UNCOMMON",
@@ -12803,6 +12791,19 @@
      "set": null,
      "ilvl": 48,
      "icon": "133441"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 51,
+     "icon": "134420"
     },
     {
      "slot": "BACK",
@@ -12849,12 +12850,12 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 46,
+   "ilvl": 48,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/45/2725933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/45/2725933-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 38, Balance 5"
+    "trees": "Feral Combat 38, Balance 7"
    },
    "talents": [
     {
@@ -12862,10 +12863,11 @@
      "name": "Guardian",
      "points": {
       "Feral Combat": 38,
-      "Balance": 5
+      "Balance": 7
      },
      "taken": {
       "134385": 5,
+      "134390": 2,
       "134399": 5,
       "134400": 5,
       "134401": 3,
@@ -13248,18 +13250,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 7718,
-     "name": "Herod's Shoulder",
-     "quality": "RARE",
+     "id": 19037,
+     "name": "Emerald Peak Spaulders",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 48,
      "modelSlot": 3,
-     "icon": "135032",
-     "display": 15575
+     "icon": "135057",
+     "display": 16458
     },
     {
      "slot": "SHIRT",
@@ -13368,16 +13370,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 6414,
-     "name": "Seal of Sylvanas",
-     "quality": "RARE",
+     "id": 10780,
+     "name": "Mark of Hakkar",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "icon": "133357"
+     "ilvl": 51,
+     "icon": "133347"
     },
     {
      "slot": "FINGER_2",
@@ -13394,16 +13396,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 17774,
-     "name": "Mark of the Chosen",
-     "quality": "UNCOMMON",
+     "id": 12846,
+     "name": "Argent Dawn Commission",
+     "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
-     "icon": "133441"
+     "ilvl": 1,
+     "icon": "133440"
     },
     {
      "slot": "TRINKET_2",
@@ -13465,12 +13467,12 @@
      "display": 700415
     }
    ],
-   "ilvl": 45,
+   "ilvl": 44,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 31, Holy 12"
+    "trees": "Retribution 31, Holy 12, Protection 2"
    },
    "talents": [
     {
@@ -13478,10 +13480,12 @@
      "name": "Retribution",
      "points": {
       "Retribution": 31,
-      "Holy": 12
+      "Holy": 12,
+      "Protection": 2
      },
      "taken": {
       "134826": 1,
+      "134827": 2,
       "134829": 5,
       "135222": 1,
       "135223": 3,
@@ -14398,19 +14402,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/149/3802773-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 29, Frost 2"
+    "trees": "Arcane 30, Frost 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Arcane",
      "points": {
-      "Arcane": 29,
+      "Arcane": 30,
       "Frost": 2
      },
      "taken": {
       "135308": 2,
-      "135329": 1,
+      "135329": 2,
       "135330": 5,
       "135331": 1,
       "135333": 3,
@@ -15081,6 +15085,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 280766,
+     "name": "Satchel of Potions",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 33,
+     "icon": "133633"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 17774,
      "name": "Mark of the Chosen",
      "quality": "UNCOMMON",
@@ -15091,19 +15108,6 @@
      "set": null,
      "ilvl": 48,
      "icon": "133441"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 11122,
-     "name": "Carrot on a Stick",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 50,
-     "icon": "134010"
     },
     {
      "slot": "BACK",
@@ -15177,12 +15181,12 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 46,
+   "ilvl": 45,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 34, Assassination 7"
+    "trees": "Combat 34, Assassination 8"
    },
    "talents": [
     {
@@ -15190,7 +15194,7 @@
      "name": "Combat",
      "points": {
       "Combat": 34,
-      "Assassination": 7
+      "Assassination": 8
      },
      "taken": {
       "135238": 3,
@@ -15205,7 +15209,7 @@
       "135266": 2,
       "135267": 3,
       "135268": 3,
-      "135269": 2,
+      "135269": 3,
       "135270": 5,
       "135271": 2,
       "145370": 1,
@@ -15849,19 +15853,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 20, Frost 2"
+    "trees": "Arcane 27, Frost 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Arcane",
      "points": {
-      "Arcane": 20,
+      "Arcane": 27,
       "Frost": 2
      },
      "taken": {
       "135308": 2,
-      "135333": 1,
+      "135330": 4,
+      "135331": 1,
+      "135333": 3,
       "135336": 1,
       "135337": 1,
       "135339": 2,
@@ -15947,48 +15953,48 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 15177,
-     "name": "Potent Shoulders of the Champion",
+     "id": 7532,
+     "name": "Cabalist Spaulders of the Bandit",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 47,
      "modelSlot": 3,
-     "icon": "135044",
-     "display": 27592
+     "icon": "135032",
+     "display": 12525
     },
     {
      "slot": "CHEST",
-     "id": 9950,
-     "name": "Chieftain's Breastplate of the Bandit",
-     "quality": "UNCOMMON",
+     "id": 22274,
+     "name": "Grizzled Pelt",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +5 and Armor +40",
      "enchantId": 8490,
      "set": null,
-     "ilvl": 53,
+     "ilvl": 52,
      "modelSlot": 5,
-     "icon": "132720",
-     "display": 11901
+     "icon": "132723",
+     "display": 16868
     },
     {
      "slot": "WAIST",
-     "id": 273041,
-     "name": "Slitherwrap Girdle",
+     "id": 16713,
+     "name": "Shadowcraft Belt",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 33,
+     "set": "Shadowcraft Armor (1/8)",
+     "ilvl": 58,
      "modelSlot": 6,
-     "icon": "132504",
-     "display": 737500
+     "icon": "132492",
+     "display": 14853
     },
     {
      "slot": "LEGS",
@@ -15997,8 +16003,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
      "ilvl": 55,
      "modelSlot": 7,
@@ -16147,19 +16153,19 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 47,
+   "ilvl": 49,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 33, Restoration 10, Balance 1"
+    "trees": "Feral Combat 34, Restoration 10, Balance 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 33,
+      "Feral Combat": 34,
       "Restoration": 10,
       "Balance": 1
      },
@@ -16167,7 +16173,7 @@
       "134383": 5,
       "134385": 1,
       "134399": 5,
-      "134400": 1,
+      "134400": 2,
       "134401": 3,
       "134403": 2,
       "134404": 2,
@@ -16191,7 +16197,7 @@
      "name": "Restoration",
      "points": {
       "Restoration": 33,
-      "Balance": 10
+      "Balance": 12
      },
      "taken": {
       "134371": 1,
@@ -16205,8 +16211,9 @@
       "134382": 1,
       "134383": 5,
       "134385": 5,
-      "134386": 1,
+      "134386": 2,
       "134388": 2,
+      "134389": 1,
       "134390": 2,
       "134419": 5
      }
@@ -17664,67 +17671,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-18T19:17:43.507Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 51,
-    "baal-roch": 36,
-    "bikso-corpserun": 42,
-    "digg-oxe": 39,
-    "ekta-ekta": 56,
-    "er-at": 49,
-    "etirel-eti": 44,
-    "ex-umbris": 56,
-    "faxe-kandi": 27,
-    "fez-kriger": 4,
-    "fezeles-il": 60,
-    "flexi-jr": 45,
-    "funeral-planner": 43,
-    "glim-rande": 22,
-    "grisner-lifestomper": 45,
-    "gul-vik": 20,
-    "henth-eh": 60,
-    "holy-xx": 55,
-    "hvetemel-gibson": 22,
-    "iwearcape-irl": 60,
-    "jax-hero": 52,
-    "julegris-purseweaver": 51,
-    "kala-lala": 33,
-    "kefir-peon": 36,
-    "kefir-warrior": 36,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 41,
-    "lib-nes": 39,
-    "lib-nis": 50,
-    "l%C3%B8nne-sirup": 55,
-    "lucky-doomhowl": 54,
-    "ludine-skaar": 45,
-    "melkebart-purseweaver": 22,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 42,
-    "miza-morgoth": 41,
-    "moonkyd-luffy": 34,
-    "morgana-skullflame": 53,
-    "paladin-haugen": 33,
-    "penth-eh": 5,
-    "progg-ironhorn": 51,
-    "quarion-blessyou": 35,
-    "ravi-%C3%A5li": 50,
-    "ru-en": 43,
-    "rykkinn-berger": 21,
-    "ryota-oni": 44,
-    "saez-blink": 37,
-    "senpraks-hammer": 14,
-    "shrouded-vanish": 46,
-    "the%C3%9Figcheese-eternal": 56,
-    "thomas-andre": 37,
-    "tine-meieri": 51,
-    "tore-pang": 52,
-    "tsar-il": 38,
-    "wayover-time": 42,
-    "went-raw": 41
-   }
-  },
   {
    "at": "2026-11-18T23:17:47.204Z",
    "levels": {
