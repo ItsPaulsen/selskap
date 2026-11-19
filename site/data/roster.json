@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-19T17:18:27.155Z",
- "checkedAt": "2026-11-19T17:18:27.155Z",
+ "updatedAt": "2026-11-19T18:18:17.632Z",
+ "checkedAt": "2026-11-19T18:18:17.632Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -742,7 +742,7 @@
    "id": 9200180,
    "name": "Bikso Corpserun",
    "slug": "bikso-corpserun",
-   "level": 45,
+   "level": 46,
    "classId": 1,
    "raceId": 5,
    "rank": 3,
@@ -852,18 +852,18 @@
     },
     {
      "slot": "FEET",
-     "id": 13124,
-     "name": "Ravasaur Scale Boots",
+     "id": 9387,
+     "name": "Revelosh's Boots of the Knight",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": "Stamina +4 and Armor +32",
      "enchantId": 8487,
      "set": null,
-     "ilvl": 35,
+     "ilvl": 42,
      "modelSlot": 8,
-     "icon": "132535",
-     "display": 28441
+     "icon": "132587",
+     "display": 14883
     },
     {
      "slot": "WRIST",
@@ -910,16 +910,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 9588,
-     "name": "Nogg's Gold Ring",
+     "id": 11118,
+     "name": "Archaedic Stone of the Champion",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 37,
-     "icon": "133345"
+     "ilvl": 47,
+     "icon": "135241"
     },
     {
      "slot": "TRINKET_1",
@@ -964,18 +964,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 279852,
-     "name": "Rock on Stick",
+     "id": 9478,
+     "name": "Ripsaw",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
+     "ilvl": 50,
      "modelSlot": 21,
-     "icon": "133046",
-     "display": 746295
+     "icon": "132398",
+     "display": 24351
     },
     {
      "slot": "OFF_HAND",
@@ -1019,12 +1019,12 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 39,
+   "ilvl": 40,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Fury 4"
+    "trees": "Protection 31, Fury 6"
    },
    "talents": [
     {
@@ -1032,10 +1032,11 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Fury": 4
+      "Fury": 6
      },
      "taken": {
-      "135470": 4,
+      "135468": 1,
+      "135470": 5,
       "135490": 1,
       "135493": 5,
       "135494": 2,
@@ -1443,7 +1444,7 @@
    "id": 3700003,
    "name": "Ekta Ekta",
    "slug": "ekta-ekta",
-   "level": 58,
+   "level": 59,
    "classId": 7,
    "raceId": 2,
    "rank": 2,
@@ -1811,7 +1812,7 @@
    "id": 5707107,
    "name": "Er At",
    "slug": "er-at",
-   "level": 49,
+   "level": 50,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -2133,7 +2134,7 @@
    "id": 2867384,
    "name": "Etirel Eti",
    "slug": "etirel-eti",
-   "level": 47,
+   "level": 48,
    "classId": 11,
    "raceId": 6,
    "rank": 2,
@@ -3396,44 +3397,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
    "spec": {
-    "name": "Combat",
-    "trees": "Combat 35, Assassination 16"
+    "name": "Subtlety",
+    "trees": "Subtlety 32, Combat 19"
    },
    "talents": [
     {
      "active": true,
-     "name": "Combat",
-     "points": {
-      "Combat": 35,
-      "Assassination": 16
-     },
-     "taken": {
-      "135238": 3,
-      "135245": 1,
-      "135246": 2,
-      "135248": 1,
-      "135250": 1,
-      "135251": 3,
-      "135252": 5,
-      "135254": 1,
-      "135256": 2,
-      "135257": 5,
-      "135258": 1,
-      "135260": 3,
-      "135265": 1,
-      "135266": 1,
-      "135267": 3,
-      "135268": 3,
-      "135269": 3,
-      "135270": 5,
-      "135271": 2,
-      "135289": 2,
-      "138268": 1,
-      "145965": 2
-     }
-    },
-    {
-     "active": false,
      "name": "Subtlety",
      "points": {
       "Subtlety": 32,
@@ -3466,6 +3435,38 @@
       "138268": 1,
       "142618": 1,
       "142619": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Combat",
+     "points": {
+      "Combat": 35,
+      "Assassination": 16
+     },
+     "taken": {
+      "135238": 3,
+      "135245": 1,
+      "135246": 2,
+      "135248": 1,
+      "135250": 1,
+      "135251": 3,
+      "135252": 5,
+      "135254": 1,
+      "135256": 2,
+      "135257": 5,
+      "135258": 1,
+      "135260": 3,
+      "135265": 1,
+      "135266": 1,
+      "135267": 3,
+      "135268": 3,
+      "135269": 3,
+      "135270": 5,
+      "135271": 2,
+      "135289": 2,
+      "138268": 1,
+      "145965": 2
      }
     }
    ],
@@ -3516,7 +3517,7 @@
    "id": 7909648,
    "name": "Flexi Jr",
    "slug": "flexi-jr",
-   "level": 45,
+   "level": 46,
    "classId": 11,
    "raceId": 96,
    "rank": 3,
@@ -7467,7 +7468,7 @@
    "id": 8743920,
    "name": "Kefir Peon",
    "slug": "kefir-peon",
-   "level": 36,
+   "level": 37,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -7722,25 +7723,26 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/240/8743920-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 23"
+    "trees": "Restoration 27"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 23
+      "Restoration": 27
      },
      "taken": {
+      "134186": 2,
       "134187": 1,
-      "134188": 2,
+      "134188": 3,
       "134189": 1,
       "134190": 3,
       "134192": 3,
       "134193": 1,
       "134194": 1,
       "134195": 3,
-      "134199": 3,
+      "134199": 4,
       "134200": 5
      }
     }
@@ -7784,7 +7786,7 @@
    "id": 3030006,
    "name": "Kefir Warrior",
    "slug": "kefir-warrior",
-   "level": 36,
+   "level": 37,
    "classId": 1,
    "raceId": 8,
    "rank": 3,
@@ -7819,18 +7821,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 273047,
-     "name": "Unstable Crystalline Shoulderpads",
-     "quality": "RARE",
+     "id": 15562,
+     "name": "Pillager's Pauldrons of the Beast",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
+     "ilvl": 36,
      "modelSlot": 3,
-     "icon": "135038",
-     "display": 737503
+     "icon": "135046",
+     "display": 27071
     },
     {
      "slot": "SHIRT",
@@ -7909,18 +7911,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 270032,
-     "name": "Cultist's Armguards",
-     "quality": "RARE",
+     "id": 4132,
+     "name": "Darkspear Armsplints",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
+     "ilvl": 37,
      "modelSlot": 9,
-     "icon": "132611",
-     "display": 11343
+     "icon": "132608",
+     "display": 4331
     },
     {
      "slot": "HANDS",
@@ -8039,17 +8041,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/246/3030006-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 27"
+    "trees": "Arms 28"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 27
+      "Arms": 28
      },
      "taken": {
-      "135475": 4,
+      "135475": 5,
       "135476": 1,
       "135478": 2,
       "135479": 3,
@@ -9452,7 +9454,7 @@
    "id": 11371687,
    "name": "Lønne Sirup",
    "slug": "l%C3%B8nne-sirup",
-   "level": 56,
+   "level": 57,
    "classId": 11,
    "raceId": 96,
    "rank": 2,
@@ -9846,7 +9848,7 @@
    "id": 2522593,
    "name": "Lucky Doomhowl",
    "slug": "lucky-doomhowl",
-   "level": 54,
+   "level": 55,
    "classId": 3,
    "raceId": 2,
    "rank": 3,
@@ -11669,7 +11671,7 @@
    "id": 15490383,
    "name": "Miza Morgoth",
    "slug": "miza-morgoth",
-   "level": 41,
+   "level": 42,
    "classId": 9,
    "raceId": 2,
    "rank": 2,
@@ -12914,7 +12916,7 @@
    "id": 2725933,
    "name": "Progg Ironhorn",
    "slug": "progg-ironhorn",
-   "level": 52,
+   "level": 53,
    "classId": 11,
    "raceId": 6,
    "rank": 2,
@@ -13528,7 +13530,7 @@
    "id": 3705659,
    "name": "Ravi Åli",
    "slug": "ravi-%C3%A5li",
-   "level": 52,
+   "level": 53,
    "classId": 2,
    "raceId": 5,
    "rank": 2,
@@ -16362,7 +16364,7 @@
    "id": 15391569,
    "name": "Tine Meieri",
    "slug": "tine-meieri",
-   "level": 52,
+   "level": 53,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -18439,6 +18441,68 @@
     "the%C3%9Figcheese-eternal": 56,
     "thomas-andre": 37,
     "tine-meieri": 52,
+    "tore-pang": 54,
+    "tsar-il": 38,
+    "wayover-time": 42,
+    "went-raw": 42
+   }
+  },
+  {
+   "at": "2026-11-19T18:18:17.632Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 51,
+    "baal-roch": 37,
+    "bikso-corpserun": 46,
+    "digg-oxe": 39,
+    "ekta-ekta": 59,
+    "er-at": 50,
+    "etirel-eti": 48,
+    "ex-umbris": 59,
+    "faxe-kandi": 27,
+    "fez-kriger": 4,
+    "fezeles-il": 60,
+    "flexi-jr": 46,
+    "funeral-planner": 44,
+    "glim-rande": 22,
+    "grisner-lifestomper": 46,
+    "gul-vik": 22,
+    "henth-eh": 60,
+    "holy-xx": 56,
+    "hvetemel-gibson": 22,
+    "iwearcape-irl": 60,
+    "jax-hero": 53,
+    "julegris-purseweaver": 51,
+    "kala-lala": 33,
+    "kefir-peon": 37,
+    "kefir-warrior": 37,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 42,
+    "lib-nes": 39,
+    "lib-nis": 51,
+    "l%C3%B8nne-sirup": 57,
+    "lucky-doomhowl": 55,
+    "lucky-hollowlight": 13,
+    "ludine-skaar": 46,
+    "melkebart-purseweaver": 22,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 42,
+    "miza-morgoth": 42,
+    "moonkyd-luffy": 35,
+    "morgana-skullflame": 54,
+    "paladin-haugen": 33,
+    "penth-eh": 5,
+    "progg-ironhorn": 53,
+    "quarion-blessyou": 37,
+    "ravi-%C3%A5li": 53,
+    "ru-en": 44,
+    "rykkinn-berger": 21,
+    "ryota-oni": 45,
+    "saez-blink": 40,
+    "senpraks-hammer": 14,
+    "shrouded-vanish": 49,
+    "the%C3%9Figcheese-eternal": 56,
+    "thomas-andre": 37,
+    "tine-meieri": 53,
     "tore-pang": 54,
     "tsar-il": 38,
     "wayover-time": 42,
