@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-19T01:17:46.426Z",
- "checkedAt": "2026-11-19T01:17:46.426Z",
+ "updatedAt": "2026-11-19T02:17:58.717Z",
+ "checkedAt": "2026-11-19T02:17:58.717Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3394,44 +3394,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
    "spec": {
-    "name": "Combat",
-    "trees": "Combat 35, Assassination 16"
+    "name": "Subtlety",
+    "trees": "Subtlety 32, Combat 19"
    },
    "talents": [
     {
      "active": true,
-     "name": "Combat",
-     "points": {
-      "Combat": 35,
-      "Assassination": 16
-     },
-     "taken": {
-      "135238": 3,
-      "135245": 1,
-      "135246": 2,
-      "135248": 1,
-      "135250": 1,
-      "135251": 3,
-      "135252": 5,
-      "135254": 1,
-      "135256": 2,
-      "135257": 5,
-      "135258": 1,
-      "135260": 3,
-      "135265": 1,
-      "135266": 1,
-      "135267": 3,
-      "135268": 3,
-      "135269": 3,
-      "135270": 5,
-      "135271": 2,
-      "135289": 2,
-      "138268": 1,
-      "145965": 2
-     }
-    },
-    {
-     "active": false,
      "name": "Subtlety",
      "points": {
       "Subtlety": 32,
@@ -3464,6 +3432,38 @@
       "138268": 1,
       "142618": 1,
       "142619": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Combat",
+     "points": {
+      "Combat": 35,
+      "Assassination": 16
+     },
+     "taken": {
+      "135238": 3,
+      "135245": 1,
+      "135246": 2,
+      "135248": 1,
+      "135250": 1,
+      "135251": 3,
+      "135252": 5,
+      "135254": 1,
+      "135256": 2,
+      "135257": 5,
+      "135258": 1,
+      "135260": 3,
+      "135265": 1,
+      "135266": 1,
+      "135267": 3,
+      "135268": 3,
+      "135269": 3,
+      "135270": 5,
+      "135271": 2,
+      "135289": 2,
+      "138268": 1,
+      "145965": 2
      }
     }
    ],
@@ -5672,16 +5672,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 274641,
-     "name": "Theka's Last Breath",
+     "id": 11819,
+     "name": "Second Wind",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
-     "icon": "134457"
+     "ilvl": 59,
+     "icon": "133439"
     },
     {
      "slot": "BACK",
@@ -5728,7 +5728,7 @@
      "icon": "135466"
     }
    ],
-   "ilvl": 51,
+   "ilvl": 52,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-avatar.jpg",
    "spec": {
@@ -10558,18 +10558,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 10657,
-     "name": "Talbar Mantle",
-     "quality": "UNCOMMON",
+     "id": 6461,
+     "name": "Slime-encrusted Pads",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 26,
+     "ilvl": 25,
      "modelSlot": 3,
-     "icon": "135040",
-     "display": 19991
+     "icon": "135036",
+     "display": 11946
     },
     {
      "slot": "SHIRT",
@@ -10747,7 +10747,7 @@
      "icon": "135144"
     }
    ],
-   "ilvl": 18,
+   "ilvl": 17,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/17/17495825-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/17/17495825-avatar.jpg",
    "spec": {
@@ -13671,18 +13671,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 4041,
-     "name": "Aurora Cowl",
+     "id": 277211,
+     "name": "Dudd's Thinkin' Cap",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 39,
+     "ilvl": 46,
      "modelSlot": 1,
-     "icon": "133135",
-     "display": 15287
+     "icon": "133129",
+     "display": 737497
     },
     {
      "slot": "NECK",
@@ -13918,14 +13918,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 34"
+    "trees": "Frost 35"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 34
+      "Frost": 35
      },
      "taken": {
       "135292": 1,
@@ -13936,7 +13936,7 @@
       "135297": 1,
       "135298": 3,
       "135299": 1,
-      "135302": 1,
+      "135302": 2,
       "135304": 3,
       "135307": 5,
       "135308": 3,
