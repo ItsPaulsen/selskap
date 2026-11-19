@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-19T13:12:35.950Z",
- "checkedAt": "2026-11-19T13:12:35.950Z",
+ "updatedAt": "2026-11-19T14:18:06.473Z",
+ "checkedAt": "2026-11-19T14:18:06.473Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -742,7 +742,7 @@
    "id": 9200180,
    "name": "Bikso Corpserun",
    "slug": "bikso-corpserun",
-   "level": 44,
+   "level": 45,
    "classId": 1,
    "raceId": 5,
    "rank": 3,
@@ -2133,7 +2133,7 @@
    "id": 2867384,
    "name": "Etirel Eti",
    "slug": "etirel-eti",
-   "level": 46,
+   "level": 47,
    "classId": 11,
    "raceId": 6,
    "rank": 2,
@@ -2462,7 +2462,7 @@
    "id": 1288005,
    "name": "Ex Umbris",
    "slug": "ex-umbris",
-   "level": 58,
+   "level": 59,
    "classId": 4,
    "raceId": 5,
    "rank": 3,
@@ -3931,7 +3931,7 @@
    "id": 2401182,
    "name": "Funeral Planner",
    "slug": "funeral-planner",
-   "level": 43,
+   "level": 44,
    "classId": 5,
    "raceId": 5,
    "rank": 3,
@@ -10203,6 +10203,214 @@
    }
   },
   {
+   "id": 103026673,
+   "name": "Lucky Hollowlight",
+   "slug": "lucky-hollowlight",
+   "level": 13,
+   "classId": 2,
+   "raceId": 5,
+   "rank": 3,
+   "gear": [
+    {
+     "slot": "SHIRT",
+     "id": 6125,
+     "name": "Brawler's Harness",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 4,
+     "icon": "132719",
+     "display": 9182
+    },
+    {
+     "slot": "CHEST",
+     "id": 6336,
+     "name": "Infantry Tunic of Power",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 13,
+     "modelSlot": 5,
+     "icon": "132624",
+     "display": 3057
+    },
+    {
+     "slot": "WAIST",
+     "id": 4678,
+     "name": "Veteran Girdle",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 14,
+     "modelSlot": 6,
+     "icon": "132494",
+     "display": 12036
+    },
+    {
+     "slot": "LEGS",
+     "id": 15485,
+     "name": "War Torn Pants of Magic",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 14,
+     "modelSlot": 7,
+     "icon": "134586",
+     "display": 23390
+    },
+    {
+     "slot": "FEET",
+     "id": 281285,
+     "name": "Finscale Soles",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 11,
+     "modelSlot": 8,
+     "icon": "132535",
+     "display": 3334
+    },
+    {
+     "slot": "WRIST",
+     "id": 11849,
+     "name": "Rustmetal Bracers",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 9,
+     "icon": "132606",
+     "display": 6057
+    },
+    {
+     "slot": "HANDS",
+     "id": 5939,
+     "name": "Sewing Gloves",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 8,
+     "modelSlot": 10,
+     "icon": "132939",
+     "display": 9374
+    },
+    {
+     "slot": "BACK",
+     "id": 286744,
+     "name": "Thrice-Stitched Flesh",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 13,
+     "modelSlot": 16,
+     "icon": "133759",
+     "display": 22994
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 4567,
+     "name": "Merc Sword of Holy Wrath",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Sword",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 16,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135274",
+     "display": 20111
+    }
+   ],
+   "ilvl": 6,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/241/103026673-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/241/103026673-avatar.jpg",
+   "spec": {
+    "name": "Retribution",
+    "trees": "Retribution 4"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Retribution",
+     "points": {
+      "Retribution": 4
+     },
+     "taken": {
+      "135236": 4
+     }
+    }
+   ],
+   "look": {
+    "race": 5,
+    "female": false,
+    "custom": [
+     [
+      58,
+      916
+     ],
+     [
+      59,
+      924
+     ],
+     [
+      60,
+      949
+     ],
+     [
+      61,
+      965
+     ],
+     [
+      62,
+      975
+     ],
+     [
+      534,
+      5330
+     ],
+     [
+      563,
+      6287
+     ],
+     [
+      567,
+      6527
+     ],
+     [
+      6346,
+      45118
+     ]
+    ]
+   }
+  },
+  {
    "id": 3650102,
    "name": "Ludine Skaar",
    "slug": "ludine-skaar",
@@ -13032,7 +13240,7 @@
    "id": 18520804,
    "name": "Quarion Blessyou",
    "slug": "quarion-blessyou",
-   "level": 36,
+   "level": 37,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -14598,7 +14806,7 @@
    "id": 3802773,
    "name": "Saez Blink",
    "slug": "saez-blink",
-   "level": 39,
+   "level": 40,
    "classId": 8,
    "raceId": 2,
    "rank": 3,
@@ -15142,7 +15350,7 @@
    "id": 11495149,
    "name": "Shrouded Vanish",
    "slug": "shrouded-vanish",
-   "level": 48,
+   "level": 49,
    "classId": 4,
    "raceId": 8,
    "rank": 3,
@@ -16494,7 +16702,7 @@
    "id": 582442,
    "name": "Tore Pang",
    "slug": "tore-pang",
-   "level": 53,
+   "level": 54,
    "classId": 1,
    "raceId": 2,
    "rank": 1,
@@ -16777,7 +16985,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 32, Fury 12"
+    "trees": "Arms 32, Fury 13"
    },
    "talents": [
     {
@@ -16785,10 +16993,10 @@
      "name": "Arms",
      "points": {
       "Arms": 32,
-      "Fury": 12
+      "Fury": 13
      },
      "taken": {
-      "135462": 2,
+      "135462": 3,
       "135468": 5,
       "135470": 5,
       "135472": 1,
@@ -18230,6 +18438,68 @@
     "thomas-andre": 37,
     "tine-meieri": 52,
     "tore-pang": 53,
+    "tsar-il": 38,
+    "wayover-time": 42,
+    "went-raw": 42
+   }
+  },
+  {
+   "at": "2026-11-19T14:18:06.473Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 51,
+    "baal-roch": 37,
+    "bikso-corpserun": 45,
+    "digg-oxe": 39,
+    "ekta-ekta": 58,
+    "er-at": 49,
+    "etirel-eti": 47,
+    "ex-umbris": 59,
+    "faxe-kandi": 27,
+    "fez-kriger": 4,
+    "fezeles-il": 60,
+    "flexi-jr": 45,
+    "funeral-planner": 44,
+    "glim-rande": 22,
+    "grisner-lifestomper": 46,
+    "gul-vik": 22,
+    "henth-eh": 60,
+    "holy-xx": 56,
+    "hvetemel-gibson": 22,
+    "iwearcape-irl": 60,
+    "jax-hero": 53,
+    "julegris-purseweaver": 51,
+    "kala-lala": 33,
+    "kefir-peon": 36,
+    "kefir-warrior": 36,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 42,
+    "lib-nes": 39,
+    "lib-nis": 51,
+    "l%C3%B8nne-sirup": 56,
+    "lucky-doomhowl": 54,
+    "lucky-hollowlight": 13,
+    "ludine-skaar": 46,
+    "melkebart-purseweaver": 22,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 42,
+    "miza-morgoth": 41,
+    "moonkyd-luffy": 35,
+    "morgana-skullflame": 54,
+    "paladin-haugen": 33,
+    "penth-eh": 5,
+    "progg-ironhorn": 52,
+    "quarion-blessyou": 37,
+    "ravi-%C3%A5li": 52,
+    "ru-en": 44,
+    "rykkinn-berger": 21,
+    "ryota-oni": 45,
+    "saez-blink": 40,
+    "senpraks-hammer": 14,
+    "shrouded-vanish": 49,
+    "the%C3%9Figcheese-eternal": 56,
+    "thomas-andre": 37,
+    "tine-meieri": 52,
+    "tore-pang": 54,
     "tsar-il": 38,
     "wayover-time": 42,
     "went-raw": 42
