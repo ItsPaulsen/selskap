@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-20T20:18:12.170Z",
- "checkedAt": "2026-11-20T20:18:12.170Z",
+ "updatedAt": "2026-11-20T21:07:30.951Z",
+ "checkedAt": "2026-11-20T21:07:30.951Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -156,18 +156,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 4107,
-     "name": "Tiger Hunter Gloves",
+     "id": 19126,
+     "name": "Slagplate Gauntlets",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
+     "subclass": "Plate",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 37,
+     "ilvl": 49,
      "modelSlot": 10,
-     "icon": "132938",
-     "display": 4438
+     "icon": "132956",
+     "display": 14884
     },
     {
      "slot": "FINGER_1",
@@ -308,7 +308,7 @@
      "icon": "135661"
     }
    ],
-   "ilvl": 45,
+   "ilvl": 46,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
@@ -347,10 +347,10 @@
      "name": "Arms",
      "points": {
       "Arms": 34,
-      "Fury": 8
+      "Fury": 9
      },
      "taken": {
-      "135468": 3,
+      "135468": 4,
       "135470": 5,
       "135472": 1,
       "135475": 5,
@@ -5757,7 +5757,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Magister's Regalia (3/8)",
+     "set": "Magister's Regalia (1/8)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135054",
@@ -5795,18 +5795,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 16685,
-     "name": "Magister's Belt",
+     "id": 226934,
+     "name": "Sorcerer's Belt",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Magister's Regalia (3/8)",
-     "ilvl": 58,
+     "set": "Sorcerer's Regalia (3/8)",
+     "ilvl": 65,
      "modelSlot": 6,
      "icon": "132497",
-     "display": 29596
+     "display": 34599
     },
     {
      "slot": "LEGS",
@@ -5847,7 +5847,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Sorcerer's Regalia (1/8)",
+     "set": "Sorcerer's Regalia (3/8)",
      "ilvl": 65,
      "modelSlot": 9,
      "icon": "133365",
@@ -5855,18 +5855,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 16684,
-     "name": "Magister's Gloves",
-     "quality": "RARE",
+     "id": 226930,
+     "name": "Sorcerer's Gauntlets",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Magister's Regalia (3/8)",
-     "ilvl": 59,
+     "set": "Sorcerer's Regalia (3/8)",
+     "ilvl": 55,
      "modelSlot": 10,
      "icon": "132951",
-     "display": 29593
+     "display": 34600
     },
     {
      "slot": "FINGER_1",
@@ -7687,16 +7687,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/246/3030006-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 28"
+    "trees": "Arms 28, Fury 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 28
+      "Arms": 28,
+      "Fury": 1
      },
      "taken": {
+      "135470": 1,
       "135475": 5,
       "135476": 1,
       "135478": 2,
@@ -9355,7 +9357,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 32, Restoration 10, Balance 7"
+    "trees": "Feral Combat 32, Restoration 10, Balance 8"
    },
    "talents": [
     {
@@ -9364,11 +9366,12 @@
      "points": {
       "Feral Combat": 32,
       "Restoration": 10,
-      "Balance": 7
+      "Balance": 8
      },
      "taken": {
       "134383": 5,
       "134385": 5,
+      "134388": 1,
       "134390": 2,
       "134399": 5,
       "134401": 3,
@@ -12050,18 +12053,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 270099,
-     "name": "Magister Cowl",
+     "id": 276877,
+     "name": "Brewmancer Nightcap",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 55,
      "modelSlot": 1,
-     "icon": "133111",
-     "display": 15646
+     "icon": "133152",
+     "display": 742822
     },
     {
      "slot": "NECK",
@@ -12078,18 +12081,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 4197,
-     "name": "Berylline Pads",
+     "id": 22234,
+     "name": "Mantle of Lost Hope",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
+     "ilvl": 53,
      "modelSlot": 3,
-     "icon": "135036",
-     "display": 12980
+     "icon": "135040",
+     "display": 9077
     },
     {
      "slot": "SHIRT",
@@ -12123,18 +12126,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 274605,
-     "name": "Briny Sash",
-     "quality": "RARE",
+     "id": 12083,
+     "name": "Valconian Sash",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 40,
+     "ilvl": 58,
      "modelSlot": 6,
-     "icon": "132496",
-     "display": 740811
+     "icon": "132500",
+     "display": 8241
     },
     {
      "slot": "LEGS",
@@ -12211,16 +12214,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 273030,
-     "name": "Ring of Power Regulation",
+     "id": 12545,
+     "name": "Eye of Orgrimmar",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
-     "icon": "133370"
+     "ilvl": 60,
+     "icon": "133347"
     },
     {
      "slot": "TRINKET_1",
@@ -12265,18 +12268,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 274647,
-     "name": "Farraki Kris",
+     "id": 11922,
+     "name": "Blood-Etched Blade",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
+     "ilvl": 57,
      "modelSlot": 21,
      "icon": "135651",
-     "display": 739068
+     "display": 25609
     },
     {
      "slot": "OFF_HAND",
@@ -12307,21 +12310,23 @@
      "icon": "135469"
     }
    ],
-   "ilvl": 44,
+   "ilvl": 49,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 46"
+    "trees": "Affliction 46, Destruction 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 46
+      "Affliction": 46,
+      "Destruction": 2
      },
      "taken": {
+      "135420": 2,
       "135440": 1,
       "135441": 5,
       "135442": 3,
@@ -12701,16 +12706,16 @@
     },
     {
      "slot": "NECK",
-     "id": 11755,
-     "name": "Verek's Collar",
+     "id": 19159,
+     "name": "Woven Ivy Necklace",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 56,
-     "icon": "133684"
+     "ilvl": 51,
+     "icon": "134196"
     },
     {
      "slot": "SHOULDER",
@@ -12779,8 +12784,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Attack Power +8 and Armor +32",
+     "enchantId": 8488,
      "set": null,
      "ilvl": 58,
      "modelSlot": 7,
@@ -12789,18 +12794,18 @@
     },
     {
      "slot": "FEET",
-     "id": 252467,
-     "name": "Blue Suede Shoes",
-     "quality": "UNCOMMON",
+     "id": 11675,
+     "name": "Shadefiend Boots",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Agility +4",
-     "enchantId": 8204,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 52,
+     "ilvl": 55,
      "modelSlot": 8,
-     "icon": "360286",
-     "display": 746818
+     "icon": "132535",
+     "display": 9653
     },
     {
      "slot": "WRIST",
@@ -12901,19 +12906,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 276732,
-     "name": "Alcaz Willcrusher",
+     "id": 11921,
+     "name": "Impervious Giant",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Mace",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Fiery Weapon",
+     "enchantId": 803,
      "set": null,
-     "ilvl": 52,
+     "ilvl": 57,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133479",
-     "display": 752307
+     "icon": "133045",
+     "display": 25625
     },
     {
      "slot": "RANGED",
@@ -12929,23 +12934,53 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 49,
+   "ilvl": 50,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/45/2725933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/45/2725933-avatar.jpg",
    "spec": {
-    "name": "Guardian",
-    "trees": "Feral Combat 38, Balance 7"
+    "name": "Feral",
+    "trees": "Feral Combat 33, Balance 9, Restoration 4"
    },
    "talents": [
     {
      "active": true,
-     "name": "Guardian",
+     "name": "Feral",
      "points": {
-      "Feral Combat": 38,
-      "Balance": 7
+      "Feral Combat": 33,
+      "Balance": 9,
+      "Restoration": 4
      },
      "taken": {
       "134385": 5,
+      "134388": 2,
+      "134390": 2,
+      "134399": 5,
+      "134400": 3,
+      "134404": 2,
+      "134405": 1,
+      "134406": 3,
+      "134407": 2,
+      "134408": 2,
+      "134409": 2,
+      "134411": 2,
+      "134412": 1,
+      "134413": 3,
+      "134414": 5,
+      "134416": 1,
+      "134419": 4,
+      "145859": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Guardian",
+     "points": {
+      "Feral Combat": 38,
+      "Balance": 8
+     },
+     "taken": {
+      "134385": 5,
+      "134388": 1,
       "134390": 2,
       "134399": 5,
       "134400": 5,
