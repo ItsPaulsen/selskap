@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-19T23:18:02.336Z",
- "checkedAt": "2026-11-19T23:18:02.336Z",
+ "updatedAt": "2026-11-20T00:18:04.231Z",
+ "checkedAt": "2026-11-20T00:18:04.231Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -749,18 +749,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 10763,
-     "name": "Icemetal Barbute",
-     "quality": "RARE",
+     "id": 20640,
+     "name": "Southsea Head Bucket",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 43,
+     "ilvl": 45,
      "modelSlot": 1,
-     "icon": "133111",
-     "display": 27347
+     "icon": "133122",
+     "display": 15304
     },
     {
      "slot": "NECK",
@@ -1024,7 +1024,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Fury 6"
+    "trees": "Protection 31, Fury 7"
    },
    "talents": [
     {
@@ -1032,10 +1032,10 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Fury": 6
+      "Fury": 7
      },
      "taken": {
-      "135468": 1,
+      "135468": 2,
       "135470": 5,
       "135490": 1,
       "135493": 5,
@@ -1889,8 +1889,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Spell Power +4 and Armor +24",
-     "enchantId": 8485,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
      "ilvl": 41,
      "modelSlot": 8,
@@ -1899,49 +1899,36 @@
     },
     {
      "slot": "WRIST",
-     "id": 274599,
-     "name": "Oathbound Bracers",
+     "id": 272186,
+     "name": "Overgrown Cuffs",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 39,
+     "ilvl": 43,
      "modelSlot": 9,
-     "icon": "132611",
-     "display": 740788
+     "icon": "132601",
+     "display": 736659
     },
     {
      "slot": "HANDS",
-     "id": 9632,
-     "name": "Jangdor's Handcrafted Gloves",
-     "quality": "UNCOMMON",
+     "id": 7756,
+     "name": "Dog Training Gloves",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +3 and Armor +24",
      "enchantId": 8484,
      "set": null,
-     "ilvl": 45,
+     "ilvl": 36,
      "modelSlot": 10,
-     "icon": "132957",
-     "display": 12114
+     "icon": "132941",
+     "display": 3847
     },
     {
      "slot": "FINGER_1",
-     "id": 275045,
-     "name": "Ogre Horn Ring",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 45,
-     "icon": "133722"
-    },
-    {
-     "slot": "FINGER_2",
      "id": 9533,
      "name": "Masons Fraternity Ring",
      "quality": "RARE",
@@ -1954,17 +1941,30 @@
      "icon": "133345"
     },
     {
+     "slot": "FINGER_2",
+     "id": 17713,
+     "name": "Blackstone Ring",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 54,
+     "icon": "133359"
+    },
+    {
      "slot": "TRINKET_1",
-     "id": 276895,
-     "name": "Transformative Cocoon",
+     "id": 17774,
+     "name": "Mark of the Chosen",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
-     "icon": "237431"
+     "ilvl": 48,
+     "icon": "133441"
     },
     {
      "slot": "TRINKET_2",
@@ -2024,12 +2024,12 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 42,
+   "ilvl": 43,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-avatar.jpg",
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 32, Restoration 7"
+    "trees": "Feral Combat 32, Restoration 9"
    },
    "talents": [
     {
@@ -2037,10 +2037,10 @@
      "name": "Feral",
      "points": {
       "Feral Combat": 32,
-      "Restoration": 7
+      "Restoration": 9
      },
      "taken": {
-      "134383": 2,
+      "134383": 4,
       "134399": 5,
       "134400": 3,
       "134404": 2,
@@ -5761,18 +5761,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 22412,
-     "name": "Thuzadin Mantle",
+     "id": 16689,
+     "name": "Magister's Mantle",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 63,
+     "set": "Magister's Regalia (3/8)",
+     "ilvl": 60,
      "modelSlot": 3,
-     "icon": "135033",
-     "display": 9316
+     "icon": "135054",
+     "display": 30211
     },
     {
      "slot": "SHIRT",
@@ -5813,7 +5813,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Magister's Regalia (2/8)",
+     "set": "Magister's Regalia (3/8)",
      "ilvl": 58,
      "modelSlot": 6,
      "icon": "132497",
@@ -5873,7 +5873,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Magister's Regalia (2/8)",
+     "set": "Magister's Regalia (3/8)",
      "ilvl": 59,
      "modelSlot": 10,
      "icon": "132951",
@@ -5933,34 +5933,48 @@
     },
     {
      "slot": "BACK",
-     "id": 19121,
-     "name": "Deep Woodlands Cloak",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Agility +3",
-     "enchantId": 849,
-     "set": null,
-     "ilvl": 51,
-     "modelSlot": 16,
-     "icon": "133769",
-     "display": 31632
-    },
-    {
-     "slot": "MAIN_HAND",
-     "id": 13161,
-     "name": "Trindlehaven Staff",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "135166",
-     "display": 20256
+     "ilvl": 65,
+     "modelSlot": 16,
+     "icon": "133757",
+     "display": 23000
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 13964,
+     "name": "Witchblade",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Dagger",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 62,
+     "modelSlot": 21,
+     "icon": "135661",
+     "display": 6451
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 279912,
+     "name": "Faintly Glowing Orb",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 62,
+     "modelSlot": 23,
+     "icon": "134333",
+     "display": 22923
     },
     {
      "slot": "RANGED",
@@ -5991,7 +6005,7 @@
      "display": 736793
     }
    ],
-   "ilvl": 59,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/73/6570057-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/73/6570057-avatar.jpg",
    "spec": {
@@ -13584,18 +13598,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 277211,
-     "name": "Dudd's Thinkin' Cap",
-     "quality": "UNCOMMON",
+     "id": 275010,
+     "name": "Strongly Scented Hood",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 46,
+     "ilvl": 47,
      "modelSlot": 1,
-     "icon": "133129",
-     "display": 737497
+     "icon": "133164",
+     "display": 746828
     },
     {
      "slot": "NECK",
@@ -13687,18 +13701,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 9846,
-     "name": "Conjurer's Bracers of the Elder",
+     "id": 279860,
+     "name": "Convert's Bindings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +4",
-     "enchantId": 254,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 35,
+     "ilvl": 46,
      "modelSlot": 9,
-     "icon": "132612",
-     "display": 28418
+     "icon": "132606",
+     "display": 12743
     },
     {
      "slot": "HANDS",
@@ -13814,19 +13828,19 @@
     },
     {
      "slot": "RANGED",
-     "id": 5248,
-     "name": "Flash Wand",
+     "id": 277256,
+     "name": "Dudd's Second-Favorite Wand",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 37,
-     "icon": "135464"
+     "ilvl": 45,
+     "icon": "135463"
     }
    ],
-   "ilvl": 38,
+   "ilvl": 39,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-avatar.jpg",
    "spec": {
