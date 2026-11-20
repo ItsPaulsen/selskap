@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-20T17:17:53.390Z",
- "checkedAt": "2026-11-20T17:17:53.390Z",
+ "updatedAt": "2026-11-20T18:18:00.986Z",
+ "checkedAt": "2026-11-20T18:18:00.986Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -238,18 +238,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 276738,
-     "name": "Katerina's Shanker",
+     "id": 17705,
+     "name": "Thrash Blade",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Dagger",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 54,
+     "ilvl": 53,
      "modelSlot": 21,
-     "icon": "135655",
-     "display": 741035
+     "icon": "135346",
+     "display": 29769
     },
     {
      "slot": "OFF_HAND",
@@ -749,18 +749,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 20640,
-     "name": "Southsea Head Bucket",
+     "id": 10132,
+     "name": "Revenant Helmet of the Champion",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
+     "ilvl": 51,
      "modelSlot": 1,
-     "icon": "133122",
-     "display": 15304
+     "icon": "133071",
+     "display": 19759
     },
     {
      "slot": "NECK",
@@ -777,18 +777,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 274607,
-     "name": "Viscera Spaulders",
-     "quality": "RARE",
+     "id": 10245,
+     "name": "Heavy Lamellar Pauldrons of the Champion",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 41,
+     "ilvl": 53,
      "modelSlot": 3,
-     "icon": "135047",
-     "display": 740803
+     "icon": "135049",
+     "display": 16458
     },
     {
      "slot": "SHIRT",
@@ -807,18 +807,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 7133,
-     "name": "Brutal Hauberk",
-     "quality": "RARE",
+     "id": 10203,
+     "name": "Overlord's Chestplate of the Beast",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": "Stamina +4 and Armor +32",
      "enchantId": 8487,
      "set": null,
-     "ilvl": 30,
+     "ilvl": 52,
      "modelSlot": 5,
-     "icon": "132629",
-     "display": 12971
+     "icon": "132739",
+     "display": 27397
     },
     {
      "slot": "WAIST",
@@ -852,18 +852,18 @@
     },
     {
      "slot": "FEET",
-     "id": 9387,
-     "name": "Revelosh's Boots of the Knight",
-     "quality": "RARE",
+     "id": 14922,
+     "name": "Lofty Sabatons of the Champion",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": "Stamina +4 and Armor +32",
      "enchantId": 8487,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 53,
      "modelSlot": 8,
-     "icon": "132587",
-     "display": 14883
+     "icon": "132592",
+     "display": 17814
     },
     {
      "slot": "WRIST",
@@ -1019,7 +1019,7 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 40,
+   "ilvl": 43,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-avatar.jpg",
    "spec": {
@@ -2993,33 +2993,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 12621,
-     "name": "Demonfork",
-     "quality": "RARE",
+     "id": 19022,
+     "name": "Nat Pagle's Extreme Angler FC-5000",
+     "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Fishing Pole",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 59,
-     "modelSlot": 21,
-     "icon": "135581",
-     "display": 22885
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 13368,
-     "name": "Bonescraper",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Dagger",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 62,
-     "modelSlot": 22,
-     "icon": "135648",
-     "display": 25614
+     "ilvl": 50,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "132931",
+     "display": 7453
     },
     {
      "slot": "RANGED",
@@ -3845,14 +3831,15 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 38"
+    "trees": "Shadow Magic 38, Discipline 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 38
+      "Shadow Magic": 38,
+      "Discipline": 1
      },
      "taken": {
       "135347": 1,
@@ -3869,6 +3856,7 @@
       "135361": 1,
       "135362": 5,
       "135363": 5,
+      "135379": 1,
       "142597": 5
      }
     }
@@ -6134,18 +6122,18 @@
     },
     {
      "slot": "SHIRT",
-     "id": 4344,
-     "name": "Brown Linen Shirt",
+     "id": 4334,
+     "name": "Formal White Shirt",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 7,
+     "ilvl": 34,
      "modelSlot": 4,
-     "icon": "135006",
-     "display": 10837
+     "icon": "135012",
+     "display": 4638
     },
     {
      "slot": "CHEST",
@@ -6353,7 +6341,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/125/10510205-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 34, Fire 8, Frost 3"
+    "trees": "Arcane 34, Fire 9, Frost 3"
    },
    "talents": [
     {
@@ -6361,14 +6349,14 @@
      "name": "Arcane",
      "points": {
       "Arcane": 34,
-      "Fire": 8,
+      "Fire": 9,
       "Frost": 3
      },
      "taken": {
       "135308": 3,
       "135324": 1,
       "135325": 5,
-      "135326": 2,
+      "135326": 3,
       "135328": 1,
       "135329": 3,
       "135330": 5,
@@ -12711,16 +12699,16 @@
     },
     {
      "slot": "NECK",
-     "id": 19159,
-     "name": "Woven Ivy Necklace",
+     "id": 11755,
+     "name": "Verek's Collar",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134196"
+     "ilvl": 56,
+     "icon": "133684"
     },
     {
      "slot": "SHOULDER",
@@ -12759,8 +12747,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +6",
+     "enchantId": 850,
      "set": null,
      "ilvl": 52,
      "modelSlot": 5,
@@ -12784,18 +12772,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 270115,
-     "name": "Leggings of Freedom and Sorrow",
+     "id": 11821,
+     "name": "Warstrife Leggings",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
+     "ilvl": 58,
      "modelSlot": 7,
-     "icon": "134591",
-     "display": 5822
+     "icon": "134589",
+     "display": 1512
     },
     {
      "slot": "FEET",
@@ -12804,8 +12792,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +4",
+     "enchantId": 8204,
      "set": null,
      "ilvl": 52,
      "modelSlot": 8,
@@ -12819,8 +12807,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Strength +4",
+     "enchantId": 823,
      "set": null,
      "ilvl": 43,
      "modelSlot": 9,
@@ -12834,8 +12822,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +7",
+     "enchantId": 1887,
      "set": null,
      "ilvl": 40,
      "modelSlot": 10,
@@ -12870,16 +12858,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 17774,
-     "name": "Mark of the Chosen",
+     "id": 10455,
+     "name": "Chained Essence of Eranikus",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
-     "icon": "133441"
+     "ilvl": 60,
+     "icon": "135229"
     },
     {
      "slot": "TRINKET_2",
@@ -12901,8 +12889,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +3",
+     "enchantId": 247,
      "set": null,
      "ilvl": 44,
      "modelSlot": 16,
@@ -12939,7 +12927,7 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 48,
+   "ilvl": 49,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/45/2725933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/45/2725933-avatar.jpg",
    "spec": {
@@ -15615,14 +15603,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 32, Restoration 11, Elemental Combat 4"
+    "trees": "Enhancement 33, Restoration 11, Elemental Combat 4"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 32,
+      "Enhancement": 33,
       "Restoration": 11,
       "Elemental Combat": 4
      },
@@ -15632,7 +15620,7 @@
       "134195": 3,
       "134196": 2,
       "134201": 1,
-      "134202": 3,
+      "134202": 4,
       "134203": 2,
       "134204": 1,
       "134205": 2,
