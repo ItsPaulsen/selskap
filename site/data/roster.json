@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-20T15:17:50.059Z",
- "checkedAt": "2026-11-20T15:17:50.059Z",
+ "updatedAt": "2026-11-20T16:17:53.255Z",
+ "checkedAt": "2026-11-20T16:17:53.255Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5293,42 +5293,42 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 12038,
-     "name": "Lagrave's Seal",
+     "id": 13178,
+     "name": "Rosewine Circle",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 60,
+     "icon": "133364"
+    },
+    {
+     "slot": "TRINKET_1",
+     "id": 11122,
+     "name": "Carrot on a Stick",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 54,
-     "icon": "133345"
-    },
-    {
-     "slot": "TRINKET_1",
-     "id": 11832,
-     "name": "Burst of Knowledge",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 58,
-     "icon": "133282"
+     "ilvl": 50,
+     "icon": "134010"
     },
     {
      "slot": "TRINKET_2",
-     "id": 11819,
-     "name": "Second Wind",
+     "id": 274648,
+     "name": "The Desert Rose",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 59,
-     "icon": "133439"
+     "ilvl": 47,
+     "icon": "134128"
     },
     {
      "slot": "BACK",
@@ -5389,7 +5389,7 @@
      "icon": "135466"
     }
    ],
-   "ilvl": 53,
+   "ilvl": 52,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-avatar.jpg",
    "spec": {
@@ -7062,7 +7062,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 23, Restoration 1"
+    "trees": "Enhancement 23, Restoration 2"
    },
    "talents": [
     {
@@ -7070,10 +7070,10 @@
      "name": "Enhancement",
      "points": {
       "Enhancement": 23,
-      "Restoration": 1
+      "Restoration": 2
      },
      "taken": {
-      "134190": 1,
+      "134190": 2,
       "134203": 2,
       "134204": 1,
       "134206": 1,
@@ -9899,19 +9899,34 @@
    "rank": 3,
    "gear": [
     {
-     "slot": "SHOULDER",
-     "id": 1793,
-     "name": "Patched Leather Shoulderpads",
-     "quality": "POOR",
+     "slot": "HEAD",
+     "id": 250532,
+     "name": "Crusader's Silvered Chain Helm",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 25,
+     "modelSlot": 1,
+     "icon": "133139",
+     "display": 712815
+    },
+    {
+     "slot": "SHOULDER",
+     "id": 3481,
+     "name": "Silvered Bronze Shoulders",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 25,
      "modelSlot": 3,
-     "icon": "135037",
-     "display": 1058
+     "icon": "135040",
+     "display": 9038
     },
     {
      "slot": "SHIRT",
@@ -10032,6 +10047,19 @@
      "icon": "133361"
     },
     {
+     "slot": "FINGER_2",
+     "id": 5351,
+     "name": "Bounty Hunter's Ring",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "icon": "133343"
+    },
+    {
      "slot": "BACK",
      "id": 9779,
      "name": "Bandit Cloak of Power",
@@ -10048,38 +10076,53 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 251533,
-     "name": "Forsaken Greataxe",
+     "id": 2194,
+     "name": "Diamond Hammer",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Mace",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 25,
+     "modelSlot": 21,
+     "icon": "133043",
+     "display": 3940
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 12997,
+     "name": "Redbeard Crest",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Shield",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 24,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "132409",
-     "display": 741014
+     "modelSlot": 14,
+     "icon": "134948",
+     "display": 20909
     }
    ],
-   "ilvl": 12,
+   "ilvl": 16,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/241/103026673-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/241/103026673-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 5, Retribution 5"
+    "trees": "Protection 6, Retribution 5"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 5,
+      "Protection": 6,
       "Retribution": 5
      },
      "taken": {
       "135151": 5,
+      "135163": 1,
       "135236": 5
      }
     }
@@ -12080,8 +12123,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +6",
+     "enchantId": 850,
      "set": null,
      "ilvl": 52,
      "modelSlot": 20,
@@ -12140,8 +12183,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Intellect +5",
+     "enchantId": 905,
      "set": null,
      "ilvl": 42,
      "modelSlot": 9,
@@ -14759,18 +14802,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 4929,
-     "name": "Light Scorpid Armor",
-     "quality": "COMMON",
+     "id": 5420,
+     "name": "Banshee Armor",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 9,
+     "ilvl": 14,
      "modelSlot": 5,
-     "icon": "132716",
-     "display": 11498
+     "icon": "135011",
+     "display": 7898
     },
     {
      "slot": "WAIST",
@@ -14892,22 +14935,22 @@
      "display": 20420
     }
    ],
-   "ilvl": 4,
+   "ilvl": 5,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/52/94184244-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/52/94184244-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 4"
+    "trees": "Enhancement 5"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 4
+      "Enhancement": 5
      },
      "taken": {
-      "134214": 4
+      "134214": 5
      }
     }
    ],
@@ -16204,14 +16247,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 34, Restoration 10, Balance 1"
+    "trees": "Feral Combat 35, Restoration 10, Balance 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 34,
+      "Feral Combat": 35,
       "Restoration": 10,
       "Balance": 1
      },
@@ -16219,7 +16262,7 @@
       "134383": 5,
       "134385": 1,
       "134399": 5,
-      "134400": 2,
+      "134400": 3,
       "134401": 3,
       "134403": 2,
       "134404": 2,
