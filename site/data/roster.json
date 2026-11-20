@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-20T13:17:53.386Z",
- "checkedAt": "2026-11-20T13:17:53.386Z",
+ "updatedAt": "2026-11-20T14:17:51.186Z",
+ "checkedAt": "2026-11-20T14:17:51.186Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1024,7 +1024,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Fury 7"
+    "trees": "Protection 31, Fury 8"
    },
    "talents": [
     {
@@ -1032,10 +1032,10 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Fury": 7
+      "Fury": 8
      },
      "taken": {
-      "135468": 2,
+      "135468": 3,
       "135470": 5,
       "135490": 1,
       "135493": 5,
@@ -9899,6 +9899,21 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "SHOULDER",
+     "id": 1793,
+     "name": "Patched Leather Shoulderpads",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "modelSlot": 3,
+     "icon": "135037",
+     "display": 1058
+    },
+    {
      "slot": "SHIRT",
      "id": 6125,
      "name": "Brawler's Harness",
@@ -10677,16 +10692,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/17/17495825-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 13"
+    "trees": "Frost 14"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 13
+      "Frost": 14
      },
      "taken": {
+      "135297": 1,
       "135301": 3,
       "135305": 2,
       "135306": 3,
@@ -12980,16 +12996,16 @@
     },
     {
      "slot": "NECK",
-     "id": 274068,
-     "name": "Thermaplugg Medal of Honor",
+     "id": 10824,
+     "name": "Amberglow Talisman",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
-     "icon": "133278"
+     "ilvl": 44,
+     "icon": "133294"
     },
     {
      "slot": "SHOULDER",
@@ -13169,7 +13185,7 @@
      "display": 735727
     }
    ],
-   "ilvl": 28,
+   "ilvl": 29,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
@@ -16063,8 +16079,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Strength +7",
+     "enchantId": 927,
      "set": null,
      "ilvl": 43,
      "modelSlot": 9,
@@ -16160,8 +16176,8 @@
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Mace",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Recovery",
+     "enchantId": 8721,
      "set": null,
      "ilvl": 42,
      "twoHand": true,
