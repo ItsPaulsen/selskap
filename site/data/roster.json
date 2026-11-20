@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-20T21:07:30.951Z",
- "checkedAt": "2026-11-20T21:07:30.951Z",
+ "updatedAt": "2026-11-20T21:17:51.157Z",
+ "checkedAt": "2026-11-20T21:17:51.157Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -13945,14 +13945,15 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 36"
+    "trees": "Frost 36, Arcane 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 36
+      "Frost": 36,
+      "Arcane": 1
      },
      "taken": {
       "135292": 1,
@@ -13967,7 +13968,8 @@
       "135304": 3,
       "135307": 5,
       "135308": 3,
-      "135309": 5
+      "135309": 5,
+      "135343": 1
      }
     }
    ],
@@ -15025,31 +15027,31 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 15156,
-     "name": "Nocturnal Cap of Agility",
+     "id": 20643,
+     "name": "Undercity Reservist's Cap",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 43,
+     "ilvl": 47,
      "modelSlot": 1,
-     "icon": "133111",
-     "display": 18498
+     "icon": "133117",
+     "display": 15343
     },
     {
      "slot": "NECK",
-     "id": 4430,
-     "name": "Ethereal Talisman",
-     "quality": "UNCOMMON",
+     "id": 19159,
+     "name": "Woven Ivy Necklace",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 43,
-     "icon": "133290"
+     "ilvl": 51,
+     "icon": "134196"
     },
     {
      "slot": "SHOULDER",
@@ -15199,16 +15201,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 280766,
-     "name": "Satchel of Potions",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
-     "icon": "133633"
+     "ilvl": 51,
+     "icon": "134420"
     },
     {
      "slot": "TRINKET_2",
@@ -15270,16 +15272,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 9456,
-     "name": "Glass Shooter",
-     "quality": "RARE",
+     "id": 270106,
+     "name": "Vicious Throwing Stars",
+     "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Gun",
+     "subclass": "Thrown",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
-     "icon": "135611"
+     "ilvl": 50,
+     "icon": "135427"
     },
     {
      "slot": "AMMO",
@@ -15295,12 +15297,12 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 45,
+   "ilvl": 47,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 34, Assassination 8"
+    "trees": "Combat 34, Assassination 9"
    },
    "talents": [
     {
@@ -15308,10 +15310,11 @@
      "name": "Combat",
      "points": {
       "Combat": 34,
-      "Assassination": 8
+      "Assassination": 9
      },
      "taken": {
       "135238": 3,
+      "135251": 1,
       "135252": 3,
       "135253": 2,
       "135254": 1,
