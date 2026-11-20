@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-20T03:18:05.715Z",
- "checkedAt": "2026-11-20T03:18:05.715Z",
+ "updatedAt": "2026-11-20T04:18:00.525Z",
+ "checkedAt": "2026-11-20T04:18:00.525Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2778,18 +2778,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 287019,
-     "name": "Defias Enforcer's Mask",
+     "id": 13404,
+     "name": "Mask of the Unforgiven",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Defias Enforcer's Garb (2/5)",
-     "ilvl": 53,
+     "set": null,
+     "ilvl": 57,
      "modelSlot": 1,
-     "icon": "133694",
-     "display": 15308
+     "icon": "133693",
+     "display": 745672
     },
     {
      "slot": "NECK",
@@ -2841,9 +2841,9 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Defias Enforcer's Garb (2/5)",
+     "enchant": "Attack Power +6 and Armor +24",
+     "enchantId": 8486,
+     "set": "Defias Enforcer's Garb (1/5)",
      "ilvl": 54,
      "modelSlot": 5,
      "icon": "132723",
@@ -2871,9 +2871,9 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Devilsaur Armor (2/2)",
+     "enchant": "Attack Power +10 and Armor +40",
+     "enchantId": 8491,
+     "set": "Devilsaur Armor (1/2)",
      "ilvl": 60,
      "modelSlot": 7,
      "icon": "134706",
@@ -2881,18 +2881,18 @@
     },
     {
      "slot": "FEET",
-     "id": 17728,
-     "name": "Albino Crocscale Boots",
+     "id": 16711,
+     "name": "Shadowcraft Boots",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 53,
+     "set": "Shadowcraft Armor (1/8)",
+     "ilvl": 59,
      "modelSlot": 8,
-     "icon": "132539",
-     "display": 4449
+     "icon": "132542",
+     "display": 28162
     },
     {
      "slot": "WRIST",
@@ -2911,18 +2911,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 15063,
-     "name": "Devilsaur Gauntlets",
+     "id": 287010,
+     "name": "Outrider's Gloves",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Devilsaur Armor (2/2)",
-     "ilvl": 58,
+     "set": null,
+     "ilvl": 44,
      "modelSlot": 10,
-     "icon": "132960",
-     "display": 9543
+     "icon": "132953",
+     "display": 714483
     },
     {
      "slot": "FINGER_1",
@@ -2952,16 +2952,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 280074,
-     "name": "Scalding Flamehoof",
-     "quality": "RARE",
+     "id": 276337,
+     "name": "Thaelemaches' Talisman",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 62,
-     "icon": "134060"
+     "ilvl": 59,
+     "icon": "133442"
     },
     {
      "slot": "TRINKET_2",
@@ -3008,18 +3008,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 280021,
-     "name": "Tooth of the Matriarch",
+     "id": 13368,
+     "name": "Bonescraper",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
+     "ilvl": 62,
      "modelSlot": 22,
-     "icon": "136231",
-     "display": 741037
+     "icon": "135648",
+     "display": 25614
     },
     {
      "slot": "RANGED",
@@ -3052,12 +3052,44 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
    "spec": {
-    "name": "Subtlety",
-    "trees": "Subtlety 32, Combat 19"
+    "name": "Combat",
+    "trees": "Combat 35, Assassination 16"
    },
    "talents": [
     {
      "active": true,
+     "name": "Combat",
+     "points": {
+      "Combat": 35,
+      "Assassination": 16
+     },
+     "taken": {
+      "135238": 3,
+      "135245": 1,
+      "135246": 2,
+      "135248": 1,
+      "135250": 1,
+      "135251": 3,
+      "135252": 5,
+      "135254": 1,
+      "135256": 2,
+      "135257": 5,
+      "135258": 1,
+      "135260": 3,
+      "135265": 1,
+      "135266": 1,
+      "135267": 3,
+      "135268": 3,
+      "135269": 3,
+      "135270": 5,
+      "135271": 2,
+      "135289": 2,
+      "138268": 1,
+      "145965": 2
+     }
+    },
+    {
+     "active": false,
      "name": "Subtlety",
      "points": {
       "Subtlety": 32,
@@ -3090,38 +3122,6 @@
       "138268": 1,
       "142618": 1,
       "142619": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Combat",
-     "points": {
-      "Combat": 35,
-      "Assassination": 16
-     },
-     "taken": {
-      "135238": 3,
-      "135245": 1,
-      "135246": 2,
-      "135248": 1,
-      "135250": 1,
-      "135251": 3,
-      "135252": 5,
-      "135254": 1,
-      "135256": 2,
-      "135257": 5,
-      "135258": 1,
-      "135260": 3,
-      "135265": 1,
-      "135266": 1,
-      "135267": 3,
-      "135268": 3,
-      "135269": 3,
-      "135270": 5,
-      "135271": 2,
-      "135289": 2,
-      "138268": 1,
-      "145965": 2
      }
     }
    ],
