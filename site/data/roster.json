@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-21T17:18:04.310Z",
- "checkedAt": "2026-11-21T17:18:04.310Z",
+ "updatedAt": "2026-11-21T18:18:01.827Z",
+ "checkedAt": "2026-11-21T18:18:01.827Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3244,7 +3244,7 @@
      "subclass": "Leather",
      "enchant": "Attack Power +10 and Armor +40",
      "enchantId": 8491,
-     "set": "Devilsaur Armor (1/2)",
+     "set": "Devilsaur Armor (2/2)",
      "ilvl": 60,
      "modelSlot": 7,
      "icon": "134706",
@@ -3282,18 +3282,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 287010,
-     "name": "Outrider's Gloves",
+     "id": 15063,
+     "name": "Devilsaur Gauntlets",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 44,
+     "enchant": "Attack Power +10 and Armor +40",
+     "enchantId": 8491,
+     "set": "Devilsaur Armor (2/2)",
+     "ilvl": 58,
      "modelSlot": 10,
-     "icon": "132953",
-     "display": 714483
+     "icon": "132960",
+     "display": 9543
     },
     {
      "slot": "FINGER_1",
@@ -3364,19 +3364,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 19022,
-     "name": "Nat Pagle's Extreme Angler FC-5000",
-     "quality": "UNCOMMON",
+     "id": 12621,
+     "name": "Demonfork",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Fishing Pole",
+     "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "132931",
-     "display": 7453
+     "ilvl": 59,
+     "modelSlot": 21,
+     "icon": "135581",
+     "display": 22885
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 13368,
+     "name": "Bonescraper",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Dagger",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 62,
+     "modelSlot": 22,
+     "icon": "135648",
+     "display": 25614
     },
     {
      "slot": "RANGED",
@@ -3405,7 +3419,7 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 57,
+   "ilvl": 58,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
    "spec": {
@@ -6139,18 +6153,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 280072,
-     "name": "Cowl of Dark Ambition",
+     "id": 16686,
+     "name": "Magister's Crown",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 61,
+     "set": "Magister's Regalia (3/8)",
+     "ilvl": 62,
      "modelSlot": 1,
-     "icon": "133154",
-     "display": 747998
+     "icon": "132768",
+     "display": 31087
     },
     {
      "slot": "NECK",
@@ -6174,7 +6188,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Magister's Regalia (1/8)",
+     "set": "Magister's Regalia (3/8)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135054",
@@ -6202,8 +6216,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Intellect +6",
+     "enchantId": 857,
      "set": null,
      "ilvl": 59,
      "modelSlot": 20,
@@ -6227,18 +6241,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 280066,
-     "name": "Trousers of the Ebon Giant",
+     "id": 16687,
+     "name": "Magister's Leggings",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
+     "set": "Magister's Regalia (3/8)",
      "ilvl": 61,
      "modelSlot": 7,
      "icon": "134586",
-     "display": 7520
+     "display": 7939
     },
     {
      "slot": "FEET",
@@ -6262,8 +6276,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Intellect +5",
+     "enchantId": 905,
      "set": "Sorcerer's Regalia (3/8)",
      "ilvl": 65,
      "modelSlot": 9,
@@ -6313,19 +6327,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 51,
-     "icon": "134891"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 13968,
      "name": "Eye of the Beast",
      "quality": "RARE",
@@ -6336,6 +6337,19 @@
      "set": null,
      "ilvl": 63,
      "icon": "133441"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 51,
+     "icon": "134891"
     },
     {
      "slot": "BACK",
@@ -6359,8 +6373,8 @@
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Dagger",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Revelation",
+     "enchantId": 8217,
      "set": null,
      "ilvl": 62,
      "modelSlot": 21,
@@ -6384,16 +6398,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 18338,
-     "name": "Wand of Arcane Potency",
+     "id": 22408,
+     "name": "Ritssyn's Wand of Bad Mojo",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 59,
-     "icon": "135464"
+     "ilvl": 63,
+     "icon": "135469"
     },
     {
      "slot": "TABARD",
@@ -9544,18 +9558,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 20643,
-     "name": "Undercity Reservist's Cap",
-     "quality": "UNCOMMON",
+     "id": 11735,
+     "name": "Ragefury Eyepatch",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
+     "ilvl": 57,
      "modelSlot": 1,
-     "icon": "133117",
-     "display": 15343
+     "icon": "133148",
+     "display": 1166
     },
     {
      "slot": "NECK",
@@ -9705,57 +9719,57 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 275831,
-     "name": "Highfeather Bangle",
-     "quality": "UNCOMMON",
+     "id": 18302,
+     "name": "Band of Vigor",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 58,
-     "icon": "133365"
+     "icon": "133362"
     },
     {
      "slot": "TRINKET_1",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
-     "quality": "UNCOMMON",
+     "id": 11810,
+     "name": "Force of Will",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134891"
+     "ilvl": 60,
+     "icon": "133276"
     },
     {
      "slot": "TRINKET_2",
-     "id": 19120,
-     "name": "Rune of the Guard Captain",
-     "quality": "UNCOMMON",
+     "id": 276743,
+     "name": "Fingerbreaker Stamp",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134420"
+     "ilvl": 53,
+     "icon": "133597"
     },
     {
      "slot": "BACK",
-     "id": 8266,
-     "name": "Ebonhold Cloak",
-     "quality": "UNCOMMON",
+     "id": 18328,
+     "name": "Shadewood Cloak",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
+     "ilvl": 59,
      "modelSlot": 16,
-     "icon": "133757",
-     "display": 26228
+     "icon": "133769",
+     "display": 26015
     },
     {
      "slot": "MAIN_HAND",
@@ -9787,7 +9801,7 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 50,
+   "ilvl": 52,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
