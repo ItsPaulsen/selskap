@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-21T15:17:53.364Z",
- "checkedAt": "2026-11-21T15:17:53.364Z",
+ "updatedAt": "2026-11-21T16:17:54.936Z",
+ "checkedAt": "2026-11-21T16:17:54.936Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1869,18 +1869,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 270111,
-     "name": "Forest Troll Leggings",
-     "quality": "UNCOMMON",
+     "id": 15065,
+     "name": "Warbear Woolies",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
-     "ilvl": 51,
+     "ilvl": 57,
      "modelSlot": 7,
      "icon": "134706",
-     "display": 8204
+     "display": 11014
     },
     {
      "slot": "FEET",
@@ -1889,8 +1889,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
      "ilvl": 45,
      "modelSlot": 8,
@@ -1914,18 +1914,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 9632,
-     "name": "Jangdor's Handcrafted Gloves",
-     "quality": "UNCOMMON",
+     "id": 15063,
+     "name": "Devilsaur Gauntlets",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
-     "set": null,
-     "ilvl": 45,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
+     "set": "Devilsaur Armor (1/2)",
+     "ilvl": 58,
      "modelSlot": 10,
-     "icon": "132957",
-     "display": 12114
+     "icon": "132960",
+     "display": 9543
     },
     {
      "slot": "FINGER_1",
@@ -1981,18 +1981,18 @@
     },
     {
      "slot": "BACK",
-     "id": 9938,
-     "name": "Abjurer's Cloak of the Bandit",
-     "quality": "UNCOMMON",
+     "id": 276737,
+     "name": "Cloak of the Tidemistress",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 52,
      "modelSlot": 16,
-     "icon": "133768",
-     "display": 15040
+     "icon": "133757",
+     "display": 15121
     },
     {
      "slot": "MAIN_HAND",
@@ -2024,12 +2024,12 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 47,
+   "ilvl": 49,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-avatar.jpg",
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 32, Restoration 10"
+    "trees": "Feral Combat 32, Restoration 10, Balance 2"
    },
    "talents": [
     {
@@ -2037,10 +2037,12 @@
      "name": "Feral",
      "points": {
       "Feral Combat": 32,
-      "Restoration": 10
+      "Restoration": 10,
+      "Balance": 2
      },
      "taken": {
       "134383": 5,
+      "134385": 2,
       "134399": 5,
       "134400": 3,
       "134404": 2,
@@ -5650,19 +5652,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11832,
-     "name": "Burst of Knowledge",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 58,
-     "icon": "133282"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 11122,
      "name": "Carrot on a Stick",
      "quality": "UNCOMMON",
@@ -5673,6 +5662,19 @@
      "set": null,
      "ilvl": 50,
      "icon": "134010"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 274648,
+     "name": "The Desert Rose",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 47,
+     "icon": "134128"
     },
     {
      "slot": "BACK",
@@ -5731,9 +5733,22 @@
      "set": null,
      "ilvl": 56,
      "icon": "135466"
+    },
+    {
+     "slot": "AMMO",
+     "id": 3464,
+     "name": "Feathered Arrow",
+     "quality": "UNCOMMON",
+     "itemClass": 6,
+     "subclass": "Arrow",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 35,
+     "icon": "132382"
     }
    ],
-   "ilvl": 53,
+   "ilvl": 52,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-avatar.jpg",
    "spec": {
@@ -12690,18 +12705,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 11922,
-     "name": "Blood-Etched Blade",
+     "id": 11784,
+     "name": "Arbiter's Blade",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Dagger",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 57,
+     "ilvl": 53,
      "modelSlot": 21,
-     "icon": "135651",
-     "display": 25609
+     "icon": "135324",
+     "display": 5161
     },
     {
      "slot": "OFF_HAND",
@@ -12732,7 +12747,7 @@
      "icon": "135469"
     }
    ],
-   "ilvl": 49,
+   "ilvl": 48,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-avatar.jpg",
    "spec": {
@@ -14244,18 +14259,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 9910,
-     "name": "Royal Gloves of Intellect",
+     "id": 16738,
+     "name": "Witherseed Gloves",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
+     "ilvl": 48,
      "modelSlot": 10,
-     "icon": "132951",
-     "display": 6095
+     "icon": "132949",
+     "display": 13348
     },
     {
      "slot": "FINGER_1",
@@ -17764,7 +17779,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 22, Holy 10, Shadow Magic 3"
+    "trees": "Discipline 22, Holy 10, Shadow Magic 4"
    },
    "talents": [
     {
@@ -17773,10 +17788,10 @@
      "points": {
       "Discipline": 22,
       "Holy": 10,
-      "Shadow Magic": 3
+      "Shadow Magic": 4
      },
      "taken": {
-      "135363": 3,
+      "135363": 4,
       "135364": 1,
       "135367": 4,
       "135369": 1,
