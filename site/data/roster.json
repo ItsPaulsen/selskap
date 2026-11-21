@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-21T07:17:59.590Z",
- "checkedAt": "2026-11-21T07:17:59.590Z",
+ "updatedAt": "2026-11-21T09:17:51.594Z",
+ "checkedAt": "2026-11-21T09:17:51.594Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5987,18 +5987,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/217/15378137-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 9, Holy 3"
+    "trees": "Discipline 10, Holy 3"
    },
    "talents": [
     {
      "active": true,
      "name": "Discipline",
      "points": {
-      "Discipline": 9,
+      "Discipline": 10,
       "Holy": 3
      },
      "taken": {
       "135367": 3,
+      "135379": 1,
       "135380": 2,
       "142599": 4,
       "142601": 3
@@ -7619,6 +7620,19 @@
     },
     {
      "slot": "FINGER_1",
+     "id": 9622,
+     "name": "Reedknot Ring",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 35,
+     "icon": "132522"
+    },
+    {
+     "slot": "FINGER_2",
      "id": 279845,
      "name": "Solid Gold Band",
      "quality": "UNCOMMON",
@@ -7629,19 +7643,6 @@
      "set": null,
      "ilvl": 36,
      "icon": "133345"
-    },
-    {
-     "slot": "FINGER_2",
-     "id": 9447,
-     "name": "Electrocutioner Lagnut",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 34,
-     "icon": "134066"
     },
     {
      "slot": "TRINKET_1",
@@ -7950,16 +7951,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 17694,
-     "name": "Band of the Fist",
+     "id": 270052,
+     "name": "Swamp Ring",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
-     "icon": "133344"
+     "ilvl": 35,
+     "icon": "133350"
     },
     {
      "slot": "TRINKET_1",
@@ -8032,12 +8033,12 @@
      "icon": "135614"
     }
    ],
-   "ilvl": 32,
+   "ilvl": 33,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/246/3030006-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/246/3030006-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 28, Fury 1"
+    "trees": "Arms 28, Fury 2"
    },
    "talents": [
     {
@@ -8045,10 +8046,10 @@
      "name": "Arms",
      "points": {
       "Arms": 28,
-      "Fury": 1
+      "Fury": 2
      },
      "taken": {
-      "135470": 1,
+      "135470": 2,
       "135475": 5,
       "135476": 1,
       "135478": 2,
@@ -9707,7 +9708,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 32, Restoration 10, Balance 8"
+    "trees": "Feral Combat 32, Restoration 10, Balance 9"
    },
    "talents": [
     {
@@ -9716,12 +9717,12 @@
      "points": {
       "Feral Combat": 32,
       "Restoration": 10,
-      "Balance": 8
+      "Balance": 9
      },
      "taken": {
       "134383": 5,
       "134385": 5,
-      "134388": 1,
+      "134388": 2,
       "134390": 2,
       "134399": 5,
       "134401": 3,
@@ -10784,35 +10785,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-avatar.jpg",
    "spec": {
-    "name": "Holy",
-    "trees": "Holy 34, Discipline 4"
+    "name": "Shadow Magic",
+    "trees": "Shadow Magic 31, Discipline 7"
    },
    "talents": [
     {
      "active": true,
-     "name": "Holy",
-     "points": {
-      "Holy": 34,
-      "Discipline": 4
-     },
-     "taken": {
-      "135379": 4,
-      "135381": 1,
-      "135382": 3,
-      "135383": 5,
-      "135384": 1,
-      "135385": 2,
-      "135386": 1,
-      "135388": 3,
-      "135389": 2,
-      "135390": 3,
-      "135393": 5,
-      "135396": 3,
-      "142601": 5
-     }
-    },
-    {
-     "active": false,
      "name": "Shadow Magic",
      "points": {
       "Shadow Magic": 31,
@@ -10834,6 +10812,29 @@
       "135379": 5,
       "135380": 2,
       "142597": 4
+     }
+    },
+    {
+     "active": false,
+     "name": "Holy",
+     "points": {
+      "Holy": 34,
+      "Discipline": 4
+     },
+     "taken": {
+      "135379": 4,
+      "135381": 1,
+      "135382": 3,
+      "135383": 5,
+      "135384": 1,
+      "135385": 2,
+      "135386": 1,
+      "135388": 3,
+      "135389": 2,
+      "135390": 3,
+      "135393": 5,
+      "135396": 3,
+      "142601": 5
      }
     }
    ],
