@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-21T19:17:53.377Z",
- "checkedAt": "2026-11-21T19:17:53.377Z",
+ "updatedAt": "2026-11-21T20:18:10.531Z",
+ "checkedAt": "2026-11-21T20:18:10.531Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -812,8 +812,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
+     "enchant": "Stamina +8",
+     "enchantId": 908,
      "set": null,
      "ilvl": 52,
      "modelSlot": 5,
@@ -872,8 +872,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +7",
+     "enchantId": 929,
      "set": "Chain of the Scarlet Crusade (4/6)",
      "ilvl": 36,
      "modelSlot": 9,
@@ -887,8 +887,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
+     "enchant": "Strength +7",
+     "enchantId": 927,
      "set": "Chain of the Scarlet Crusade (4/6)",
      "ilvl": 38,
      "modelSlot": 10,
@@ -949,18 +949,18 @@
     },
     {
      "slot": "BACK",
-     "id": 15632,
-     "name": "Formidable Cape of the Bandit",
+     "id": 14321,
+     "name": "Resplendent Cloak of the Champion",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Armor +60",
+     "enchantId": 884,
      "set": null,
-     "ilvl": 46,
+     "ilvl": 55,
      "modelSlot": 16,
-     "icon": "133754",
-     "display": 27220
+     "icon": "133760",
+     "display": 26299
     },
     {
      "slot": "MAIN_HAND",
@@ -969,8 +969,8 @@
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Fiery Weapon",
+     "enchantId": 803,
      "set": null,
      "ilvl": 53,
      "modelSlot": 21,
@@ -984,8 +984,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Shield",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +7",
+     "enchantId": 929,
      "set": null,
      "ilvl": 55,
      "modelSlot": 14,
@@ -994,16 +994,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 273843,
-     "name": "Fallenroot Longbow",
-     "quality": "RARE",
+     "id": 19114,
+     "name": "Highland Bow",
+     "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Bow",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
-     "icon": "135491"
+     "ilvl": 51,
+     "icon": "135496"
     },
     {
      "slot": "AMMO",
@@ -1024,7 +1024,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Fury 10"
+    "trees": "Protection 31, Fury 11"
    },
    "talents": [
     {
@@ -1032,9 +1032,10 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Fury": 10
+      "Fury": 11
      },
      "taken": {
+      "135465": 1,
       "135468": 5,
       "135470": 5,
       "135490": 1,
@@ -4617,18 +4618,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 274607,
-     "name": "Viscera Spaulders",
+     "id": 271811,
+     "name": "Clacking Carapace Spaulders",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 41,
+     "ilvl": 43,
      "modelSlot": 3,
-     "icon": "135047",
-     "display": 740803
+     "icon": "135060",
+     "display": 27160
     },
     {
      "slot": "SHIRT",
@@ -4647,18 +4648,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 274639,
-     "name": "Sacrificial Chain Vest",
-     "quality": "RARE",
+     "id": 17777,
+     "name": "Relentless Chain",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
+     "ilvl": 49,
      "modelSlot": 5,
-     "icon": "132747",
-     "display": 739063
+     "icon": "132629",
+     "display": 24402
     },
     {
      "slot": "WAIST",
@@ -4697,8 +4698,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Mithril Spurs",
+     "enchantId": 464,
      "set": null,
      "ilvl": 33,
      "modelSlot": 8,
@@ -4727,8 +4728,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Minor Mount Speed Increase",
+     "enchantId": 930,
      "set": null,
      "ilvl": 44,
      "modelSlot": 10,
@@ -4789,8 +4790,8 @@
     },
     {
      "slot": "BACK",
-     "id": 275050,
-     "name": "Cloak of the Cult",
+     "id": 15173,
+     "name": "Potent Cape of the Hierophant",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
@@ -4799,8 +4800,8 @@
      "set": null,
      "ilvl": 46,
      "modelSlot": 16,
-     "icon": "133774",
-     "display": 23048
+     "icon": "133758",
+     "display": 27593
     },
     {
      "slot": "MAIN_HAND",
@@ -4852,7 +4853,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/229/12168933-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 31, Restoration 8, Elemental Combat 1"
+    "trees": "Enhancement 31, Restoration 8, Elemental Combat 2"
    },
    "talents": [
     {
@@ -4861,7 +4862,7 @@
      "points": {
       "Enhancement": 31,
       "Restoration": 8,
-      "Elemental Combat": 1
+      "Elemental Combat": 2
      },
      "taken": {
       "134190": 5,
@@ -4880,7 +4881,7 @@
       "134214": 5,
       "134216": 3,
       "134217": 2,
-      "134234": 1
+      "134234": 2
      }
     }
    ],
@@ -6033,6 +6034,19 @@
      "icon": "133357"
     },
     {
+     "slot": "FINGER_2",
+     "id": 17694,
+     "name": "Band of the Fist",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 28,
+     "icon": "133344"
+    },
+    {
      "slot": "BACK",
      "id": 6542,
      "name": "Willow Cape of Holy Wrath",
@@ -6064,18 +6078,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 3451,
-     "name": "Nightglow Concoction",
-     "quality": "UNCOMMON",
+     "id": 16887,
+     "name": "Witch's Finger",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 32,
      "modelSlot": 23,
-     "icon": "134799",
-     "display": 752962
+     "icon": "135474",
+     "display": 28588
     },
     {
      "slot": "RANGED",
@@ -6091,24 +6105,24 @@
      "icon": "135139"
     }
    ],
-   "ilvl": 15,
+   "ilvl": 18,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/217/15378137-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/217/15378137-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 12, Holy 3"
+    "trees": "Discipline 14, Holy 3"
    },
    "talents": [
     {
      "active": true,
      "name": "Discipline",
      "points": {
-      "Discipline": 12,
+      "Discipline": 14,
       "Holy": 3
      },
      "taken": {
       "135367": 3,
-      "135379": 3,
+      "135379": 5,
       "135380": 2,
       "142599": 4,
       "142601": 3
@@ -16466,16 +16480,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 5356,
-     "name": "Branding Rod",
+     "id": 5215,
+     "name": "Ember Wand of the Eagle",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
-     "icon": "135124"
+     "ilvl": 41,
+     "icon": "135473"
     }
    ],
    "ilvl": 29,
@@ -16483,18 +16497,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 30, Frost 2"
+    "trees": "Arcane 31, Frost 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Arcane",
      "points": {
-      "Arcane": 30,
+      "Arcane": 31,
       "Frost": 2
      },
      "taken": {
       "135308": 2,
+      "135328": 1,
       "135329": 3,
       "135330": 4,
       "135331": 1,
