@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-21T09:17:51.594Z",
- "checkedAt": "2026-11-21T09:17:51.594Z",
+ "updatedAt": "2026-11-21T10:17:55.000Z",
+ "checkedAt": "2026-11-21T10:17:55.000Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1831,7 +1831,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Defias Enforcer's Garb (2/5)",
+     "set": "Defias Enforcer's Garb (1/5)",
      "ilvl": 53,
      "modelSlot": 3,
      "icon": "135039",
@@ -1839,18 +1839,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 281299,
-     "name": "Profane Ritual Robes",
+     "id": 277221,
+     "name": "Grimtotem Naturalist's Tunic",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 45,
      "modelSlot": 5,
-     "icon": "132646",
-     "display": 14928
+     "icon": "132721",
+     "display": 743317
     },
     {
      "slot": "WAIST",
@@ -1869,18 +1869,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 276746,
-     "name": "Defias Enforcer's Legguards",
-     "quality": "RARE",
+     "id": 270111,
+     "name": "Forest Troll Leggings",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Defias Enforcer's Garb (2/5)",
-     "ilvl": 55,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
+     "set": null,
+     "ilvl": 51,
      "modelSlot": 7,
-     "icon": "134586",
-     "display": 744841
+     "icon": "134706",
+     "display": 8204
     },
     {
      "slot": "FEET",
@@ -1914,47 +1914,60 @@
     },
     {
      "slot": "HANDS",
-     "id": 15383,
-     "name": "Rageclaw Gloves of the Beast",
+     "id": 9632,
+     "name": "Jangdor's Handcrafted Gloves",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 45,
      "modelSlot": 10,
-     "icon": "132956",
-     "display": 15415
+     "icon": "132957",
+     "display": 12114
     },
     {
      "slot": "FINGER_1",
-     "id": 275045,
-     "name": "Ogre Horn Ring",
+     "id": 17713,
+     "name": "Blackstone Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
-     "icon": "133722"
+     "ilvl": 54,
+     "icon": "133359"
     },
     {
      "slot": "FINGER_2",
-     "id": 274642,
-     "name": "Blood Ritual Ring",
+     "id": 9533,
+     "name": "Masons Fraternity Ring",
      "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 49,
+     "icon": "133345"
+    },
+    {
+     "slot": "TRINKET_1",
+     "id": 17774,
+     "name": "Mark of the Chosen",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 48,
-     "icon": "133367"
+     "icon": "133441"
     },
     {
-     "slot": "TRINKET_1",
+     "slot": "TRINKET_2",
      "id": 19120,
      "name": "Rune of the Guard Captain",
      "quality": "UNCOMMON",
@@ -1967,32 +1980,19 @@
      "icon": "134420"
     },
     {
-     "slot": "TRINKET_2",
-     "id": 276743,
-     "name": "Fingerbreaker Stamp",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 53,
-     "icon": "133597"
-    },
-    {
      "slot": "BACK",
-     "id": 276737,
-     "name": "Cloak of the Tidemistress",
-     "quality": "RARE",
+     "id": 9938,
+     "name": "Abjurer's Cloak of the Bandit",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 52,
+     "ilvl": 48,
      "modelSlot": 16,
-     "icon": "133757",
-     "display": 15121
+     "icon": "133768",
+     "display": 15040
     },
     {
      "slot": "MAIN_HAND",
@@ -2024,7 +2024,7 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 48,
+   "ilvl": 47,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-avatar.jpg",
    "spec": {
@@ -4509,18 +4509,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 7719,
-     "name": "Raging Berserker's Helm",
+     "id": 274644,
+     "name": "Undying Headdress",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 48,
      "modelSlot": 1,
-     "icon": "133127",
-     "display": 15562
+     "icon": "133119",
+     "display": 739067
     },
     {
      "slot": "NECK",
@@ -4567,18 +4567,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 281303,
-     "name": "Bleached Scale Vest",
-     "quality": "UNCOMMON",
+     "id": 274639,
+     "name": "Sacrificial Chain Vest",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
+     "ilvl": 47,
      "modelSlot": 5,
-     "icon": "132634",
-     "display": 8908
+     "icon": "132747",
+     "display": 739063
     },
     {
      "slot": "WAIST",
@@ -4657,16 +4657,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 6414,
-     "name": "Seal of Sylvanas",
+     "id": 9533,
+     "name": "Masons Fraternity Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "icon": "133357"
+     "ilvl": 49,
+     "icon": "133345"
     },
     {
      "slot": "FINGER_2",
@@ -4724,19 +4724,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 279480,
-     "name": "Bigger Rock on Bigger Stick",
+     "id": 9477,
+     "name": "The Chief's Enforcer",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
+     "ilvl": 50,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133479",
-     "display": 746294
+     "icon": "135225",
+     "display": 21514
     },
     {
      "slot": "RANGED",
@@ -4767,12 +4767,12 @@
      "display": 700415
     }
    ],
-   "ilvl": 42,
+   "ilvl": 44,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/229/12168933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/229/12168933-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 31, Restoration 7"
+    "trees": "Enhancement 31, Restoration 8"
    },
    "talents": [
     {
@@ -4780,11 +4780,11 @@
      "name": "Enhancement",
      "points": {
       "Enhancement": 31,
-      "Restoration": 7
+      "Restoration": 8
      },
      "taken": {
       "134190": 5,
-      "134195": 2,
+      "134195": 3,
       "134201": 1,
       "134202": 5,
       "134203": 2,
