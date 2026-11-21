@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-21T12:17:52.909Z",
- "checkedAt": "2026-11-21T12:17:52.909Z",
+ "updatedAt": "2026-11-21T14:17:53.491Z",
+ "checkedAt": "2026-11-21T14:17:53.491Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -4446,19 +4446,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/36/3707172-avatar.jpg",
    "spec": {
     "name": "Elemental Combat",
-    "trees": "Elemental Combat 13"
+    "trees": "Elemental Combat 14"
    },
    "talents": [
     {
      "active": true,
      "name": "Elemental Combat",
      "points": {
-      "Elemental Combat": 13
+      "Elemental Combat": 14
      },
      "taken": {
       "134229": 1,
       "134232": 3,
-      "134233": 4,
+      "134233": 5,
       "134234": 5
      }
     }
@@ -4683,8 +4683,21 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 275009,
-     "name": "Emblem of Slamming",
+     "id": 11122,
+     "name": "Carrot on a Stick",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 50,
+     "icon": "134010"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 274648,
+     "name": "The Desert Rose",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -4692,20 +4705,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 47,
-     "icon": "133793"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 3456,
-     "name": "Dog Whistle",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 30,
-     "icon": "132161"
+     "icon": "134128"
     },
     {
      "slot": "BACK",
@@ -4767,12 +4767,12 @@
      "display": 700415
     }
    ],
-   "ilvl": 44,
+   "ilvl": 45,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/229/12168933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/229/12168933-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 31, Restoration 8"
+    "trees": "Enhancement 31, Restoration 8, Elemental Combat 1"
    },
    "talents": [
     {
@@ -4780,7 +4780,8 @@
      "name": "Enhancement",
      "points": {
       "Enhancement": 31,
-      "Restoration": 8
+      "Restoration": 8,
+      "Elemental Combat": 1
      },
      "taken": {
       "134190": 5,
@@ -4798,7 +4799,8 @@
       "134213": 2,
       "134214": 5,
       "134216": 3,
-      "134217": 2
+      "134217": 2,
+      "134234": 1
      }
     }
    ],
@@ -5805,18 +5807,18 @@
    "gear": [
     {
      "slot": "SHOULDER",
-     "id": 1769,
-     "name": "Canvas Shoulderpads",
-     "quality": "POOR",
+     "id": 3324,
+     "name": "Ghostly Mantle",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 27,
      "modelSlot": 3,
      "icon": "135040",
-     "display": 16786
+     "display": 21457
     },
     {
      "slot": "SHIRT",
@@ -5842,7 +5844,7 @@
      "subclass": "Cloth",
      "enchant": "Stamina +2 and Armor +16",
      "enchantId": 8481,
-     "set": "Rotmender's Raiment (2/5)",
+     "set": "Rotmender's Raiment (1/5)",
      "ilvl": 23,
      "modelSlot": 5,
      "icon": "135008",
@@ -5850,18 +5852,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 14164,
-     "name": "Pagan Belt of the Whale",
-     "quality": "UNCOMMON",
+     "id": 6392,
+     "name": "Belt of Arugal",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 21,
+     "ilvl": 28,
      "modelSlot": 6,
-     "icon": "132513",
-     "display": 7894
+     "icon": "132499",
+     "display": 11172
     },
     {
      "slot": "LEGS",
@@ -5880,18 +5882,18 @@
     },
     {
      "slot": "FEET",
-     "id": 14174,
-     "name": "Buccaneer's Boots of the Sorcerer",
+     "id": 14129,
+     "name": "Ritual Sandals of Magic",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 19,
+     "ilvl": 20,
      "modelSlot": 8,
-     "icon": "132539",
-     "display": 7458
+     "icon": "132537",
+     "display": 12257
     },
     {
      "slot": "WRIST",
@@ -5910,18 +5912,31 @@
     },
     {
      "slot": "HANDS",
-     "id": 286979,
-     "name": "Rotmender's Gloves",
-     "quality": "RARE",
+     "id": 270030,
+     "name": "Tattered Mittens",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Rotmender's Raiment (2/5)",
-     "ilvl": 22,
+     "set": null,
+     "ilvl": 28,
      "modelSlot": 10,
-     "icon": "132956",
-     "display": 12615
+     "icon": "132961",
+     "display": 27753
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 6414,
+     "name": "Seal of Sylvanas",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 29,
+     "icon": "133357"
     },
     {
      "slot": "BACK",
@@ -5982,24 +5997,24 @@
      "icon": "135139"
     }
    ],
-   "ilvl": 11,
+   "ilvl": 15,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/217/15378137-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/217/15378137-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 10, Holy 3"
+    "trees": "Discipline 12, Holy 3"
    },
    "talents": [
     {
      "active": true,
      "name": "Discipline",
      "points": {
-      "Discipline": 10,
+      "Discipline": 12,
       "Holy": 3
      },
      "taken": {
       "135367": 3,
-      "135379": 1,
+      "135379": 3,
       "135380": 2,
       "142599": 4,
       "142601": 3
@@ -9523,8 +9538,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
      "ilvl": 52,
      "modelSlot": 5,
@@ -9634,16 +9649,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11122,
-     "name": "Carrot on a Stick",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "134010"
+     "ilvl": 51,
+     "icon": "134891"
     },
     {
      "slot": "TRINKET_2",
@@ -9746,8 +9761,8 @@
      "active": false,
      "name": "Restoration",
      "points": {
-      "Restoration": 36,
-      "Balance": 11
+      "Restoration": 38,
+      "Balance": 13
      },
      "taken": {
       "134371": 1,
@@ -9761,11 +9776,11 @@
       "134382": 1,
       "134383": 5,
       "134385": 5,
-      "134386": 1,
+      "134386": 3,
       "134388": 2,
       "134389": 1,
       "134390": 2,
-      "134418": 3,
+      "134418": 5,
       "134419": 5
      }
     }
@@ -12050,14 +12065,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/79/15490383-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 29, Demonology 7"
+    "trees": "Affliction 30, Demonology 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 29,
+      "Affliction": 30,
       "Demonology": 7
      },
      "taken": {
@@ -12066,7 +12081,7 @@
       "135441": 2,
       "135442": 3,
       "135443": 1,
-      "135445": 1,
+      "135445": 2,
       "135447": 1,
       "135448": 3,
       "135450": 2,
