@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-21T20:18:10.531Z",
- "checkedAt": "2026-11-21T20:18:10.531Z",
+ "updatedAt": "2026-11-21T21:18:14.253Z",
+ "checkedAt": "2026-11-21T21:18:14.253Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3595,18 +3595,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 16739,
-     "name": "Rugwood Mantle",
-     "quality": "UNCOMMON",
+     "id": 22234,
+     "name": "Mantle of Lost Hope",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 53,
      "modelSlot": 3,
-     "icon": "135038",
-     "display": 27911
+     "icon": "135040",
+     "display": 9077
     },
     {
      "slot": "SHIRT",
@@ -3625,18 +3625,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 9623,
-     "name": "Civinad Robes",
+     "id": 11747,
+     "name": "Flamestrider Robes",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 37,
+     "ilvl": 53,
      "modelSlot": 20,
-     "icon": "132659",
-     "display": 14760
+     "icon": "132648",
+     "display": 21719
     },
     {
      "slot": "WAIST",
@@ -3700,34 +3700,21 @@
     },
     {
      "slot": "HANDS",
-     "id": 18083,
-     "name": "Jumanza Grips",
+     "id": 11665,
+     "name": "Ogreseer Fists",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 54,
      "modelSlot": 10,
-     "icon": "132943",
-     "display": 30474
+     "icon": "132949",
+     "display": 12114
     },
     {
      "slot": "FINGER_1",
-     "id": 286428,
-     "name": "Band of Bossman",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 45,
-     "icon": "133375"
-    },
-    {
-     "slot": "FINGER_2",
      "id": 275043,
      "name": "Bloodmaster's Ring",
      "quality": "RARE",
@@ -3738,6 +3725,19 @@
      "set": null,
      "ilvl": 45,
      "icon": "133367"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 286428,
+     "name": "Band of Bossman",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 45,
+     "icon": "133375"
     },
     {
      "slot": "TRINKET_1",
@@ -3810,16 +3810,39 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 42,
+   "ilvl": 44,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-avatar.jpg",
    "spec": {
-    "name": "Balance",
-    "trees": "Balance 31, Restoration 7"
+    "name": "Restoration",
+    "trees": "Restoration 35, Balance 5"
    },
    "talents": [
     {
      "active": true,
+     "name": "Restoration",
+     "points": {
+      "Restoration": 35,
+      "Balance": 5
+     },
+     "taken": {
+      "134370": 2,
+      "134371": 1,
+      "134372": 3,
+      "134373": 1,
+      "134374": 5,
+      "134375": 3,
+      "134377": 5,
+      "134379": 1,
+      "134381": 3,
+      "134382": 1,
+      "134383": 5,
+      "134385": 5,
+      "134419": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Balance",
      "points": {
       "Balance": 31,
@@ -3840,32 +3863,6 @@
       "134396": 3,
       "134398": 1,
       "134418": 5
-     }
-    },
-    {
-     "active": false,
-     "name": "Feral",
-     "points": {
-      "Feral Combat": 22,
-      "Restoration": 16
-     },
-     "taken": {
-      "134373": 1,
-      "134379": 1,
-      "134380": 1,
-      "134381": 3,
-      "134383": 5,
-      "134399": 3,
-      "134400": 5,
-      "134404": 2,
-      "134405": 1,
-      "134407": 2,
-      "134408": 2,
-      "134409": 2,
-      "134411": 2,
-      "134412": 1,
-      "134413": 2,
-      "134419": 5
      }
     }
    ],
@@ -5017,18 +5014,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 14148,
-     "name": "Crystalline Cuffs",
-     "quality": "RARE",
+     "id": 14160,
+     "name": "Pagan Bands of the Sorcerer",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 19,
      "modelSlot": 9,
-     "icon": "132612",
-     "display": 11501
+     "icon": "132610",
+     "display": 11145
     },
     {
      "slot": "HANDS",
@@ -5116,21 +5113,23 @@
      "icon": "135139"
     }
    ],
-   "ilvl": 13,
+   "ilvl": 14,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/244/11111924-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/244/11111924-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 13"
+    "trees": "Affliction 15"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 13
+      "Affliction": 15
      },
      "taken": {
+      "135447": 1,
+      "135450": 1,
       "135451": 3,
       "135455": 5,
       "135456": 5
@@ -5370,8 +5369,8 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 280065,
-     "name": "Behemoth Bones",
+     "id": 22321,
+     "name": "Heart of Wyrmthalak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -5379,7 +5378,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 61,
-     "icon": "133718"
+     "icon": "134084"
     },
     {
      "slot": "BACK",
@@ -6918,18 +6917,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 7719,
-     "name": "Raging Berserker's Helm",
+     "id": 22223,
+     "name": "Foreman's Head Protector",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 55,
      "modelSlot": 1,
-     "icon": "133127",
-     "display": 15562
+     "icon": "133122",
+     "display": 34564
     },
     {
      "slot": "NECK",
@@ -7021,18 +7020,18 @@
     },
     {
      "slot": "FEET",
-     "id": 9895,
-     "name": "Jazeraint Boots of the Knight",
-     "quality": "UNCOMMON",
+     "id": 22240,
+     "name": "Greaves of Withering Despair",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 40,
+     "ilvl": 53,
      "modelSlot": 8,
-     "icon": "132589",
-     "display": 25004
+     "icon": "132547",
+     "display": 30557
     },
     {
      "slot": "WRIST",
@@ -7162,19 +7161,19 @@
      "display": 28026
     }
    ],
-   "ilvl": 47,
+   "ilvl": 49,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 30, Retribution 12"
+    "trees": "Protection 31, Retribution 12"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 30,
+      "Protection": 31,
       "Retribution": 12
      },
      "taken": {
@@ -7191,6 +7190,7 @@
       "135233": 2,
       "135236": 5,
       "142626": 2,
+      "142627": 1,
       "142630": 1,
       "142631": 3
      }
@@ -12599,18 +12599,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 22234,
-     "name": "Mantle of Lost Hope",
+     "id": 13185,
+     "name": "Sunderseer Mantle",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 53,
+     "ilvl": 61,
      "modelSlot": 3,
-     "icon": "135040",
-     "display": 9077
+     "icon": "135033",
+     "display": 8975
     },
     {
      "slot": "SHIRT",
@@ -12689,18 +12689,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 279883,
-     "name": "Mutinous Cuffs",
-     "quality": "UNCOMMON",
+     "id": 11962,
+     "name": "Manacle Cuffs",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Intellect +5",
-     "enchantId": 905,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 55,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 14652
+     "icon": "132612",
+     "display": 7522
     },
     {
      "slot": "HANDS",
@@ -12828,12 +12828,12 @@
      "icon": "135469"
     }
    ],
-   "ilvl": 48,
+   "ilvl": 50,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 46, Destruction 3"
+    "trees": "Affliction 46, Destruction 4"
    },
    "talents": [
     {
@@ -12841,10 +12841,10 @@
      "name": "Affliction",
      "points": {
       "Affliction": 46,
-      "Destruction": 3
+      "Destruction": 4
      },
      "taken": {
-      "135420": 3,
+      "135420": 4,
       "135440": 1,
       "135441": 5,
       "135442": 3,
@@ -15731,16 +15731,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 275044,
-     "name": "Bloodsport Band",
+     "id": 17713,
+     "name": "Blackstone Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
-     "icon": "133346"
+     "ilvl": 54,
+     "icon": "133359"
     },
     {
      "slot": "TRINKET_1",
@@ -15840,7 +15840,7 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 47,
+   "ilvl": 48,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-avatar.jpg",
    "spec": {
