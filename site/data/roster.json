@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-21T11:17:51.811Z",
- "checkedAt": "2026-11-21T11:17:51.811Z",
+ "updatedAt": "2026-11-21T12:17:52.909Z",
+ "checkedAt": "2026-11-21T12:17:52.909Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2341,21 +2341,6 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 18310,
-     "name": "Fiendish Machete",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": "Beastslaying +2",
-     "enchantId": 249,
-     "set": null,
-     "ilvl": 59,
-     "modelSlot": 21,
-     "icon": "135316",
-     "display": 1121
-    },
-    {
-     "slot": "OFF_HAND",
      "id": 17705,
      "name": "Thrash Blade",
      "quality": "RARE",
@@ -2365,9 +2350,24 @@
      "enchantId": 249,
      "set": null,
      "ilvl": 53,
-     "modelSlot": 22,
+     "modelSlot": 21,
      "icon": "135346",
      "display": 29769
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 18310,
+     "name": "Fiendish Machete",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Sword",
+     "enchant": "Beastslaying +2",
+     "enchantId": 249,
+     "set": null,
+     "ilvl": 59,
+     "modelSlot": 22,
+     "icon": "135316",
+     "display": 1121
     },
     {
      "slot": "RANGED",
@@ -4642,18 +4642,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 9704,
-     "name": "Rustler Gloves",
+     "id": 15612,
+     "name": "Bonelink Gauntlets of the Sorcerer",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 43,
+     "ilvl": 44,
      "modelSlot": 10,
-     "icon": "132957",
-     "display": 10696
+     "icon": "132963",
+     "display": 27326
     },
     {
      "slot": "FINGER_1",
@@ -12704,7 +12704,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 46, Destruction 2"
+    "trees": "Affliction 46, Destruction 3"
    },
    "talents": [
     {
@@ -12712,10 +12712,10 @@
      "name": "Affliction",
      "points": {
       "Affliction": 46,
-      "Destruction": 2
+      "Destruction": 3
      },
      "taken": {
-      "135420": 2,
+      "135420": 3,
       "135440": 1,
       "135441": 5,
       "135442": 3,
@@ -16118,21 +16118,6 @@
    "rank": 3,
    "gear": [
     {
-     "slot": "HEAD",
-     "id": 4039,
-     "name": "Nightsky Cowl",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 35,
-     "modelSlot": 1,
-     "icon": "133132",
-     "display": 15298
-    },
-    {
      "slot": "NECK",
      "id": 15690,
      "name": "Kodobone Necklace",
@@ -16177,18 +16162,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 6503,
-     "name": "Harlequin Robes",
+     "id": 270079,
+     "name": "Witchdoctor's Dress",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 22,
-     "modelSlot": 20,
-     "icon": "132642",
-     "display": 12283
+     "ilvl": 41,
+     "modelSlot": 5,
+     "icon": "135017",
+     "display": 11530
     },
     {
      "slot": "WAIST",
@@ -16237,18 +16222,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 271740,
-     "name": "Knife-Polishing Rag",
+     "id": 4545,
+     "name": "Radiant Silver Bracers",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
+     "ilvl": 40,
      "modelSlot": 9,
-     "icon": "132609",
-     "display": 22593
+     "icon": "132606",
+     "display": 7794
     },
     {
      "slot": "HANDS",
@@ -16334,19 +16319,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 271767,
-     "name": "Healer's Staff",
-     "quality": "RARE",
+     "id": 270069,
+     "name": "Mindslicer",
+     "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Staff",
+     "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "135147",
-     "display": 5554
+     "ilvl": 41,
+     "modelSlot": 21,
+     "icon": "135651",
+     "display": 6475
     },
     {
      "slot": "RANGED",
@@ -16362,23 +16346,24 @@
      "icon": "135124"
     }
    ],
-   "ilvl": 30,
+   "ilvl": 28,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 27, Frost 2"
+    "trees": "Arcane 29, Frost 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Arcane",
      "points": {
-      "Arcane": 27,
+      "Arcane": 29,
       "Frost": 2
      },
      "taken": {
       "135308": 2,
+      "135329": 2,
       "135330": 4,
       "135331": 1,
       "135333": 3,
@@ -18209,67 +18194,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-20T02:18:05.746Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 52,
-    "baal-roch": 37,
-    "bikso-corpserun": 47,
-    "ekta-ekta": 60,
-    "er-at": 50,
-    "etirel-eti": 50,
-    "ex-umbris": 60,
-    "faxe-kandi": 27,
-    "fez-kriger": 4,
-    "fezeles-il": 60,
-    "flexi-jr": 46,
-    "funeral-planner": 45,
-    "glim-rande": 22,
-    "grisner-lifestomper": 47,
-    "gul-vik": 22,
-    "henth-eh": 60,
-    "holy-xx": 57,
-    "hvetemel-gibson": 22,
-    "iwearcape-irl": 60,
-    "jax-hero": 54,
-    "julegris-purseweaver": 51,
-    "kala-lala": 33,
-    "kefir-peon": 37,
-    "kefir-warrior": 37,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 43,
-    "lib-nes": 39,
-    "lib-nis": 51,
-    "l%C3%B8nne-sirup": 58,
-    "lucky-doomhowl": 55,
-    "lucky-hollowlight": 19,
-    "ludine-skaar": 47,
-    "melkebart-purseweaver": 22,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 42,
-    "miza-morgoth": 43,
-    "moonkyd-luffy": 35,
-    "morgana-skullflame": 55,
-    "paladin-haugen": 33,
-    "penth-eh": 5,
-    "progg-ironhorn": 54,
-    "quarion-blessyou": 38,
-    "ravi-%C3%A5li": 54,
-    "ru-en": 45,
-    "rykkinn-berger": 21,
-    "saez-blink": 41,
-    "senpraks-hammer": 14,
-    "sham-shoepile": 13,
-    "shrouded-vanish": 51,
-    "the%C3%9Figcheese-eternal": 56,
-    "thomas-andre": 38,
-    "tine-meieri": 54,
-    "tore-pang": 54,
-    "tsar-il": 39,
-    "wayover-time": 43,
-    "went-raw": 42
-   }
-  },
   {
    "at": "2026-11-20T11:17:52.437Z",
    "levels": {
