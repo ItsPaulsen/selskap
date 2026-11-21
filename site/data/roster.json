@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-20T23:17:56.132Z",
- "checkedAt": "2026-11-20T23:17:56.132Z",
+ "updatedAt": "2026-11-21T00:17:52.567Z",
+ "checkedAt": "2026-11-21T00:17:52.567Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -210,16 +210,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 276743,
-     "name": "Fingerbreaker Stamp",
-     "quality": "RARE",
+     "id": 11122,
+     "name": "Carrot on a Stick",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 53,
-     "icon": "133597"
+     "ilvl": 50,
+     "icon": "134010"
     },
     {
      "slot": "BACK",
@@ -313,7 +313,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Fury 12"
+    "trees": "Protection 31, Fury 13"
    },
    "talents": [
     {
@@ -321,10 +321,10 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Fury": 12
+      "Fury": 13
      },
      "taken": {
-      "135462": 2,
+      "135462": 3,
       "135470": 5,
       "135490": 1,
       "135492": 3,
@@ -9632,16 +9632,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 17774,
-     "name": "Mark of the Chosen",
+     "id": 11122,
+     "name": "Carrot on a Stick",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
-     "icon": "133441"
+     "ilvl": 50,
+     "icon": "134010"
     },
     {
      "slot": "TRINKET_2",
@@ -10625,18 +10625,18 @@
     },
     {
      "slot": "FEET",
-     "id": 271214,
-     "name": "Rotmender's Treads",
-     "quality": "RARE",
+     "id": 20641,
+     "name": "Southsea Mojo Boots",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +3",
-     "enchantId": 66,
-     "set": "Rotmender's Raiment (1/5)",
-     "ilvl": 24,
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 45,
      "modelSlot": 8,
      "icon": "132539",
-     "display": 734651
+     "display": 5871
     },
     {
      "slot": "WRIST",
@@ -10779,16 +10779,39 @@
      "icon": "135475"
     }
    ],
-   "ilvl": 37,
+   "ilvl": 38,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-avatar.jpg",
    "spec": {
-    "name": "Shadow Magic",
-    "trees": "Shadow Magic 31, Discipline 7"
+    "name": "Holy",
+    "trees": "Holy 34, Discipline 4"
    },
    "talents": [
     {
      "active": true,
+     "name": "Holy",
+     "points": {
+      "Holy": 34,
+      "Discipline": 4
+     },
+     "taken": {
+      "135379": 4,
+      "135381": 1,
+      "135382": 3,
+      "135383": 5,
+      "135384": 1,
+      "135385": 2,
+      "135386": 1,
+      "135388": 3,
+      "135389": 2,
+      "135390": 3,
+      "135393": 5,
+      "135396": 3,
+      "142601": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Shadow Magic",
      "points": {
       "Shadow Magic": 31,
@@ -16006,7 +16029,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 33, Restoration 11, Elemental Combat 4"
+    "trees": "Enhancement 33, Restoration 11, Elemental Combat 5"
    },
    "talents": [
     {
@@ -16015,7 +16038,7 @@
      "points": {
       "Enhancement": 33,
       "Restoration": 11,
-      "Elemental Combat": 4
+      "Elemental Combat": 5
      },
      "taken": {
       "134190": 5,
@@ -16035,7 +16058,7 @@
       "134214": 3,
       "134216": 3,
       "134217": 5,
-      "134233": 4
+      "134233": 5
      }
     }
    ],
