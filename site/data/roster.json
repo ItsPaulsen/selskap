@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-21T23:18:10.975Z",
- "checkedAt": "2026-11-21T23:18:10.975Z",
+ "updatedAt": "2026-11-22T00:18:09.251Z",
+ "checkedAt": "2026-11-22T00:18:09.251Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -10814,29 +10814,29 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 6750,
-     "name": "Snake Hoop",
+     "id": 279845,
+     "name": "Solid Gold Band",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
-     "icon": "133348"
+     "ilvl": 36,
+     "icon": "133345"
     },
     {
      "slot": "TRINKET_1",
-     "id": 277844,
-     "name": "Mirage Mirror",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 40,
-     "icon": "458243"
+     "ilvl": 51,
+     "icon": "134891"
     },
     {
      "slot": "TRINKET_2",
@@ -10853,18 +10853,18 @@
     },
     {
      "slot": "BACK",
-     "id": 15559,
-     "name": "Pillager's Cloak of the Sorcerer",
-     "quality": "UNCOMMON",
+     "id": 19121,
+     "name": "Deep Woodlands Cloak",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 31,
+     "ilvl": 51,
      "modelSlot": 16,
-     "icon": "133757",
-     "display": 27072
+     "icon": "133769",
+     "display": 31632
     },
     {
      "slot": "MAIN_HAND",
@@ -10910,12 +10910,12 @@
      "icon": "135475"
     }
    ],
-   "ilvl": 38,
+   "ilvl": 40,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 31, Discipline 7"
+    "trees": "Shadow Magic 31, Discipline 9"
    },
    "talents": [
     {
@@ -10923,7 +10923,7 @@
      "name": "Shadow Magic",
      "points": {
       "Shadow Magic": 31,
-      "Discipline": 7
+      "Discipline": 9
      },
      "taken": {
       "135347": 1,
@@ -10938,6 +10938,7 @@
       "135359": 2,
       "135360": 2,
       "135363": 5,
+      "135367": 2,
       "135379": 5,
       "135380": 2,
       "142597": 4
@@ -10948,10 +10949,11 @@
      "name": "Holy",
      "points": {
       "Holy": 34,
-      "Discipline": 4
+      "Discipline": 6
      },
      "taken": {
-      "135379": 4,
+      "135367": 1,
+      "135379": 5,
       "135381": 1,
       "135382": 3,
       "135383": 5,
@@ -11960,6 +11962,19 @@
      "display": 15863
     },
     {
+     "slot": "NECK",
+     "id": 7888,
+     "name": "Jarkal's Enhancing Necklace",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 46,
+     "icon": "133289"
+    },
+    {
      "slot": "SHOULDER",
      "id": 4197,
      "name": "Berylline Pads",
@@ -12092,16 +12107,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 276895,
-     "name": "Transformative Cocoon",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
-     "icon": "237431"
+     "ilvl": 51,
+     "icon": "134891"
     },
     {
      "slot": "TRINKET_2",
@@ -12118,18 +12133,18 @@
     },
     {
      "slot": "BACK",
-     "id": 275050,
-     "name": "Cloak of the Cult",
-     "quality": "UNCOMMON",
+     "id": 19121,
+     "name": "Deep Woodlands Cloak",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 46,
+     "ilvl": 51,
      "modelSlot": 16,
-     "icon": "133774",
-     "display": 23048
+     "icon": "133769",
+     "display": 31632
     },
     {
      "slot": "MAIN_HAND",
@@ -12175,25 +12190,26 @@
      "icon": "135465"
     }
    ],
-   "ilvl": 32,
+   "ilvl": 37,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/79/15490383-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/79/15490383-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 30, Demonology 7"
+    "trees": "Affliction 32, Demonology 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 30,
+      "Affliction": 32,
       "Demonology": 7
      },
      "taken": {
       "135430": 2,
       "135437": 5,
-      "135441": 2,
+      "135440": 1,
+      "135441": 3,
       "135442": 3,
       "135443": 1,
       "135445": 2,
@@ -15129,48 +15145,48 @@
     },
     {
      "slot": "CHEST",
-     "id": 6241,
-     "name": "White Linen Robe",
+     "id": 7510,
+     "name": "Lesser Spellfire Robes",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +2",
-     "enchantId": 41,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 20,
      "modelSlot": 20,
-     "icon": "132645",
-     "display": 17123
+     "icon": "132659",
+     "display": 15201
     },
     {
      "slot": "WAIST",
-     "id": 4672,
-     "name": "Ancestral Belt",
-     "quality": "COMMON",
+     "id": 253885,
+     "name": "Novice Arcanist's Sash",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 15,
      "modelSlot": 6,
-     "icon": "132492",
-     "display": 8149
+     "icon": "236919",
+     "display": 715236
     },
     {
      "slot": "LEGS",
-     "id": 4343,
-     "name": "Brown Linen Pants",
+     "id": 4309,
+     "name": "Handstitched Linen Britches",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 14,
      "modelSlot": 7,
-     "icon": "134586",
-     "display": 1883
+     "icon": "134587",
+     "display": 2656
     },
     {
      "slot": "FEET",
@@ -15247,19 +15263,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 281274,
-     "name": "Makeshift Stormcaller",
+     "id": 5340,
+     "name": "Cauldron Stirrer",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 11,
+     "ilvl": 15,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135151",
-     "display": 20389
+     "icon": "135145",
+     "display": 20417
     },
     {
      "slot": "RANGED",
@@ -15275,23 +15291,25 @@
      "icon": "135139"
     }
    ],
-   "ilvl": 6,
+   "ilvl": 8,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/51/14052659-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/51/14052659-avatar.jpg",
    "spec": {
-    "name": "Arcane",
-    "trees": "Arcane 2, Frost 2"
+    "name": "Frost",
+    "trees": "Frost 6, Arcane 2"
    },
    "talents": [
     {
      "active": true,
-     "name": "Arcane",
+     "name": "Frost",
      "points": {
-      "Arcane": 2,
-      "Frost": 2
+      "Frost": 6,
+      "Arcane": 2
      },
      "taken": {
-      "135308": 2,
+      "135304": 1,
+      "135308": 3,
+      "135309": 2,
       "135345": 2
      }
     }
@@ -16600,18 +16618,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 7532,
-     "name": "Cabalist Spaulders of the Bandit",
-     "quality": "UNCOMMON",
+     "id": 16708,
+     "name": "Shadowcraft Spaulders",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 47,
+     "set": "Shadowcraft Armor (1/8)",
+     "ilvl": 60,
      "modelSlot": 3,
-     "icon": "135032",
-     "display": 12525
+     "icon": "135038",
+     "display": 24727
     },
     {
      "slot": "CHEST",
@@ -16630,18 +16648,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 16713,
-     "name": "Shadowcraft Belt",
+     "id": 280070,
+     "name": "Veilpiercer Girdle",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (1/8)",
-     "ilvl": 58,
+     "set": null,
+     "ilvl": 61,
      "modelSlot": 6,
-     "icon": "132492",
-     "display": 14853
+     "icon": "132515",
+     "display": 5468
     },
     {
      "slot": "LEGS",
@@ -16815,27 +16833,28 @@
      "display": 736793
     }
    ],
-   "ilvl": 55,
+   "ilvl": 56,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 37, Restoration 10, Balance 1"
+    "trees": "Feral Combat 38, Restoration 11, Balance 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 37,
-      "Restoration": 10,
+      "Feral Combat": 38,
+      "Restoration": 11,
       "Balance": 1
      },
      "taken": {
+      "134380": 1,
       "134383": 5,
       "134385": 1,
       "134399": 5,
-      "134400": 4,
+      "134400": 5,
       "134401": 3,
       "134403": 2,
       "134404": 2,
