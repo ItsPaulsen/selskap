@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-22T13:18:16.448Z",
- "checkedAt": "2026-11-22T13:18:16.448Z",
+ "updatedAt": "2026-11-22T14:18:11.477Z",
+ "checkedAt": "2026-11-22T14:18:11.477Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2322,18 +2322,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 9479,
-     "name": "Embrace of the Lycan",
+     "id": 11735,
+     "name": "Ragefury Eyepatch",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 57,
      "modelSlot": 1,
-     "icon": "132266",
-     "display": 18392
+     "icon": "133148",
+     "display": 1166
     },
     {
      "slot": "NECK",
@@ -2365,18 +2365,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 277221,
-     "name": "Grimtotem Naturalist's Tunic",
-     "quality": "UNCOMMON",
+     "id": 22274,
+     "name": "Grizzled Pelt",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 45,
+     "ilvl": 52,
      "modelSlot": 5,
-     "icon": "132721",
-     "display": 743317
+     "icon": "132723",
+     "display": 16868
     },
     {
      "slot": "WAIST",
@@ -2481,6 +2481,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 280766,
+     "name": "Satchel of Potions",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 33,
+     "icon": "133633"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 17774,
      "name": "Mark of the Chosen",
      "quality": "UNCOMMON",
@@ -2493,48 +2506,35 @@
      "icon": "133441"
     },
     {
-     "slot": "TRINKET_2",
-     "id": 19120,
-     "name": "Rune of the Guard Captain",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 51,
-     "icon": "134420"
-    },
-    {
      "slot": "BACK",
-     "id": 9938,
-     "name": "Abjurer's Cloak of the Bandit",
-     "quality": "UNCOMMON",
+     "id": 280062,
+     "name": "Cloak of the Fleshborer",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 60,
      "modelSlot": 16,
-     "icon": "133768",
-     "display": 15040
+     "icon": "133763",
+     "display": 23067
     },
     {
      "slot": "MAIN_HAND",
-     "id": 9413,
-     "name": "The Rockpounder",
+     "id": 280059,
+     "name": "Tuskblade Halberd",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Polearm",
+     "enchant": "Recovery",
+     "enchantId": 8721,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 60,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133049",
-     "display": 19620
+     "icon": "135131",
+     "display": 740101
     },
     {
      "slot": "RANGED",
@@ -2550,12 +2550,12 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 49,
+   "ilvl": 50,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-avatar.jpg",
    "spec": {
     "name": "Feral",
-    "trees": "Feral Combat 32, Restoration 10, Balance 3"
+    "trees": "Feral Combat 32, Restoration 10, Balance 4"
    },
    "talents": [
     {
@@ -2564,11 +2564,11 @@
      "points": {
       "Feral Combat": 32,
       "Restoration": 10,
-      "Balance": 3
+      "Balance": 4
      },
      "taken": {
       "134383": 5,
-      "134385": 3,
+      "134385": 4,
       "134399": 5,
       "134400": 3,
       "134404": 2,
@@ -9048,7 +9048,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Krol'dok Battlegear (2/5)",
+     "set": "Krol'dok Battlegear (1/5)",
      "ilvl": 46,
      "modelSlot": 1,
      "icon": "133122",
@@ -9174,18 +9174,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 287012,
-     "name": "Krol'dok Warplate Gauntlets",
+     "id": 9640,
+     "name": "Vice Grips of the Champion",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Krol'dok Battlegear (2/5)",
-     "ilvl": 45,
+     "set": null,
+     "ilvl": 50,
      "modelSlot": 10,
-     "icon": "132956",
-     "display": 755306
+     "icon": "132960",
+     "display": 17416
     },
     {
      "slot": "FINGER_1",
@@ -9228,16 +9228,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 276895,
-     "name": "Transformative Cocoon",
+     "id": 11122,
+     "name": "Carrot on a Stick",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
-     "icon": "237431"
+     "ilvl": 50,
+     "icon": "134010"
     },
     {
      "slot": "BACK",
@@ -9311,7 +9311,7 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 41,
+   "ilvl": 42,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-avatar.jpg",
    "spec": {
@@ -10263,16 +10263,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 12846,
-     "name": "Argent Dawn Commission",
-     "quality": "COMMON",
+     "id": 11819,
+     "name": "Second Wind",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
-     "icon": "133440"
+     "ilvl": 59,
+     "icon": "133439"
     },
     {
      "slot": "TRINKET_2",
@@ -10346,7 +10346,7 @@
      "icon": "132848"
     }
    ],
-   "ilvl": 56,
+   "ilvl": 59,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
@@ -13196,8 +13196,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Minor Speed Increase",
+     "enchantId": 911,
      "set": "Dreadmist Raiment (1/8)",
      "ilvl": 59,
      "modelSlot": 8,
@@ -13262,16 +13262,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 12846,
-     "name": "Argent Dawn Commission",
-     "quality": "COMMON",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
-     "icon": "133440"
+     "ilvl": 51,
+     "icon": "134891"
     },
     {
      "slot": "TRINKET_2",
@@ -13345,11 +13345,44 @@
      "icon": "135473"
     }
    ],
-   "ilvl": 48,
+   "ilvl": 51,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-avatar.jpg",
-   "spec": null,
+   "spec": {
+    "name": "Affliction",
+    "trees": "Affliction 40, Demonology 11"
+   },
    "talents": [
+    {
+     "active": true,
+     "name": "Affliction",
+     "points": {
+      "Affliction": 40,
+      "Demonology": 11
+     },
+     "taken": {
+      "135431": 1,
+      "135433": 2,
+      "135434": 3,
+      "135438": 5,
+      "135440": 1,
+      "135441": 5,
+      "135442": 3,
+      "135443": 1,
+      "135444": 1,
+      "135445": 2,
+      "135447": 1,
+      "135448": 3,
+      "135449": 3,
+      "135450": 2,
+      "135451": 3,
+      "135452": 2,
+      "135454": 2,
+      "135455": 5,
+      "135456": 1,
+      "142628": 5
+     }
+    },
     {
      "active": false,
      "name": "Demonology",
@@ -16362,7 +16395,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 34, Assassination 10"
+    "trees": "Combat 34, Assassination 11"
    },
    "talents": [
     {
@@ -16370,11 +16403,11 @@
      "name": "Combat",
      "points": {
       "Combat": 34,
-      "Assassination": 10
+      "Assassination": 11
      },
      "taken": {
       "135238": 3,
-      "135251": 2,
+      "135251": 3,
       "135252": 3,
       "135253": 2,
       "135254": 1,
@@ -18401,20 +18434,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 22, Holy 10, Shadow Magic 4"
+    "trees": "Discipline 23, Holy 10, Shadow Magic 4"
    },
    "talents": [
     {
      "active": true,
      "name": "Discipline",
      "points": {
-      "Discipline": 22,
+      "Discipline": 23,
       "Holy": 10,
       "Shadow Magic": 4
      },
      "taken": {
       "135363": 4,
       "135364": 1,
+      "135365": 1,
       "135367": 4,
       "135369": 1,
       "135371": 3,
