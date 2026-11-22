@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-22T19:18:12.714Z",
- "checkedAt": "2026-11-22T19:18:12.714Z",
+ "updatedAt": "2026-11-22T20:18:11.009Z",
+ "checkedAt": "2026-11-22T20:18:11.009Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2364,7 +2364,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 33, Balance 17"
+    "trees": "Restoration 33, Balance 18"
    },
    "talents": [
     {
@@ -2372,7 +2372,7 @@
      "name": "Restoration",
      "points": {
       "Restoration": 33,
-      "Balance": 17
+      "Balance": 18
      },
      "taken": {
       "134371": 1,
@@ -2387,7 +2387,7 @@
       "134383": 5,
       "134384": 5,
       "134385": 5,
-      "134386": 1,
+      "134386": 2,
       "134388": 2,
       "134389": 1,
       "134390": 2,
@@ -7883,18 +7883,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 250524,
-     "name": "Guard's Silvered Chain Leggings",
+     "id": 11802,
+     "name": "Lavacrest Leggings",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Spell Power +4 and Armor +24",
-     "enchantId": 8485,
+     "subclass": "Plate",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 30,
+     "ilvl": 58,
      "modelSlot": 7,
-     "icon": "134668",
-     "display": 712819
+     "icon": "134584",
+     "display": 19267
     },
     {
      "slot": "FEET",
@@ -7913,18 +7913,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 17746,
-     "name": "Noxxion's Shackles",
+     "id": 22205,
+     "name": "Black Steel Bindings",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
+     "ilvl": 57,
      "modelSlot": 9,
-     "icon": "132605",
-     "display": 22409
+     "icon": "132613",
+     "display": 19264
     },
     {
      "slot": "HANDS",
@@ -8037,14 +8037,27 @@
      "modelSlot": 14,
      "icon": "134962",
      "display": 28026
+    },
+    {
+     "slot": "RANGED",
+     "id": 22400,
+     "name": "Libram of Truth",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Libram",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 57,
+     "icon": "134917"
     }
    ],
-   "ilvl": 49,
+   "ilvl": 51,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Retribution 12"
+    "trees": "Protection 31, Retribution 14"
    },
    "talents": [
     {
@@ -8052,7 +8065,7 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Retribution": 12
+      "Retribution": 14
      },
      "taken": {
       "135150": 1,
@@ -8066,6 +8079,7 @@
       "135229": 2,
       "135231": 3,
       "135233": 2,
+      "135235": 2,
       "135236": 5,
       "142626": 2,
       "142627": 1,
@@ -10469,46 +10483,46 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 22407,
-     "name": "Helm of the New Moon",
+     "id": 13404,
+     "name": "Mask of the Unforgiven",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
+     "ilvl": 57,
      "modelSlot": 1,
-     "icon": "133143",
-     "display": 747877
+     "icon": "133693",
+     "display": 745672
     },
     {
      "slot": "NECK",
-     "id": 18723,
-     "name": "Animated Chain Necklace",
+     "id": 19159,
+     "name": "Woven Ivy Necklace",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 62,
-     "icon": "133288"
+     "ilvl": 51,
+     "icon": "134196"
     },
     {
      "slot": "SHOULDER",
-     "id": 15061,
-     "name": "Living Shoulders",
+     "id": 16708,
+     "name": "Shadowcraft Spaulders",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 54,
+     "set": "Shadowcraft Armor (1/8)",
+     "ilvl": 60,
      "modelSlot": 3,
-     "icon": "135049",
-     "display": 11622
+     "icon": "135038",
+     "display": 24727
     },
     {
      "slot": "SHIRT",
@@ -10527,83 +10541,53 @@
     },
     {
      "slot": "CHEST",
-     "id": 22272,
-     "name": "Forest's Embrace",
+     "id": 22274,
+     "name": "Grizzled Pelt",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
      "ilvl": 52,
      "modelSlot": 5,
      "icon": "132723",
-     "display": 25082
+     "display": 16868
     },
     {
      "slot": "WAIST",
-     "id": 13403,
-     "name": "Grimgore Noose",
+     "id": 13252,
+     "name": "Cloudrunner Girdle",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 60,
      "modelSlot": 6,
-     "icon": "132491",
-     "display": 10429
+     "icon": "132499",
+     "display": 8133
     },
     {
      "slot": "LEGS",
-     "id": 18386,
-     "name": "Padre's Trousers",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 61,
-     "modelSlot": 7,
-     "icon": "134586",
-     "display": 7622
-    },
-    {
-     "slot": "FEET",
-     "id": 18424,
-     "name": "Sedge Boots",
+     "id": 276746,
+     "name": "Defias Enforcer's Legguards",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 63,
-     "modelSlot": 8,
-     "icon": "132539",
-     "display": 16059
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
+     "set": "Defias Enforcer's Garb (1/5)",
+     "ilvl": 55,
+     "modelSlot": 7,
+     "icon": "134586",
+     "display": 744841
     },
     {
-     "slot": "WRIST",
-     "id": 13958,
-     "name": "Wyrmthalak's Shackles",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 60,
-     "modelSlot": 9,
-     "icon": "132603",
-     "display": 11222
-    },
-    {
-     "slot": "HANDS",
-     "id": 252551,
-     "name": "Mender's Leather Gauntlets",
+     "slot": "FEET",
+     "id": 11675,
+     "name": "Shadefiend Boots",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
@@ -10611,96 +10595,57 @@
      "enchantId": null,
      "set": null,
      "ilvl": 55,
+     "modelSlot": 8,
+     "icon": "132535",
+     "display": 9653
+    },
+    {
+     "slot": "WRIST",
+     "id": 15387,
+     "name": "Jadefire Bracelets of the Tiger",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 50,
+     "modelSlot": 9,
+     "icon": "132605",
+     "display": 18146
+    },
+    {
+     "slot": "HANDS",
+     "id": 274610,
+     "name": "Ritual-Binder's Gloves",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
+     "set": null,
+     "ilvl": 42,
      "modelSlot": 10,
-     "icon": "132963",
-     "display": 714450
+     "icon": "132949",
+     "display": 740790
     },
     {
      "slot": "FINGER_1",
-     "id": 16058,
-     "name": "Fordring's Seal",
+     "id": 17713,
+     "name": "Blackstone Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133361"
+     "ilvl": 54,
+     "icon": "133359"
     },
     {
      "slot": "FINGER_2",
-     "id": 275740,
-     "name": "Ring of Nature's Cycles",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 61,
-     "icon": "133353"
-    },
-    {
-     "slot": "TRINKET_1",
-     "id": 11819,
-     "name": "Second Wind",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 59,
-     "icon": "133439"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 18470,
-     "name": "Royal Seal of Eldre'Thalas",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 62,
-     "icon": "133443"
-    },
-    {
-     "slot": "BACK",
-     "id": 18510,
-     "name": "Hide of the Wild",
-     "quality": "EPIC",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 62,
-     "modelSlot": 16,
-     "icon": "133753",
-     "display": 29720
-    },
-    {
-     "slot": "MAIN_HAND",
-     "id": 13360,
-     "name": "Gift of the Elven Magi",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Dagger",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 63,
-     "modelSlot": 21,
-     "icon": "135651",
-     "display": 2669
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 11928,
-     "name": "Thaurissan's Royal Scepter",
+     "id": 12544,
+     "name": "Thrall's Resolve",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -10708,61 +10653,89 @@
      "enchantId": null,
      "set": null,
      "ilvl": 60,
-     "modelSlot": 23,
-     "icon": "133488",
-     "display": 19729
+     "icon": "133347"
+    },
+    {
+     "slot": "TRINKET_1",
+     "id": 276743,
+     "name": "Fingerbreaker Stamp",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 53,
+     "icon": "133597"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 11810,
+     "name": "Force of Will",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 60,
+     "icon": "133276"
+    },
+    {
+     "slot": "BACK",
+     "id": 18328,
+     "name": "Shadewood Cloak",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 59,
+     "modelSlot": 16,
+     "icon": "133769",
+     "display": 26015
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 281588,
+     "name": "Nature's Cull",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Polearm",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 60,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135572",
+     "display": 746806
     },
     {
      "slot": "RANGED",
-     "id": 272429,
-     "name": "Idol of Synthesis",
-     "quality": "RARE",
+     "id": 263411,
+     "name": "Idol of Shifting Tides",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Idol",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 65,
-     "icon": "132848"
+     "ilvl": 16,
+     "icon": "134914"
     }
    ],
-   "ilvl": 59,
+   "ilvl": 55,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
-    "name": "Restoration",
-    "trees": "Restoration 38, Balance 13"
+    "name": "Guardian",
+    "trees": "Feral Combat 32, Restoration 10, Balance 9"
    },
    "talents": [
     {
      "active": true,
-     "name": "Restoration",
-     "points": {
-      "Restoration": 38,
-      "Balance": 13
-     },
-     "taken": {
-      "134371": 1,
-      "134372": 3,
-      "134373": 1,
-      "134374": 5,
-      "134375": 3,
-      "134377": 5,
-      "134379": 1,
-      "134381": 3,
-      "134382": 1,
-      "134383": 5,
-      "134385": 5,
-      "134386": 3,
-      "134388": 2,
-      "134389": 1,
-      "134390": 2,
-      "134418": 5,
-      "134419": 5
-     }
-    },
-    {
-     "active": false,
      "name": "Guardian",
      "points": {
       "Feral Combat": 32,
@@ -10790,6 +10763,33 @@
       "134417": 1,
       "134419": 5,
       "145859": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Restoration",
+     "points": {
+      "Restoration": 38,
+      "Balance": 13
+     },
+     "taken": {
+      "134371": 1,
+      "134372": 3,
+      "134373": 1,
+      "134374": 5,
+      "134375": 3,
+      "134377": 5,
+      "134379": 1,
+      "134381": 3,
+      "134382": 1,
+      "134383": 5,
+      "134385": 5,
+      "134386": 3,
+      "134388": 2,
+      "134389": 1,
+      "134390": 2,
+      "134418": 5,
+      "134419": 5
      }
     }
    ],
