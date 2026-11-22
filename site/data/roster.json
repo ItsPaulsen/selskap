@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-22T12:18:20.023Z",
- "checkedAt": "2026-11-22T12:18:20.023Z",
+ "updatedAt": "2026-11-22T13:18:16.448Z",
+ "checkedAt": "2026-11-22T13:18:16.448Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -4059,16 +4059,16 @@
     },
     {
      "slot": "NECK",
-     "id": 12040,
-     "name": "Forest Pendant of the Sorcerer",
-     "quality": "UNCOMMON",
+     "id": 279833,
+     "name": "Courier's Clasp",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 38,
-     "icon": "133288"
+     "ilvl": 55,
+     "icon": "133302"
     },
     {
      "slot": "SHOULDER",
@@ -4287,16 +4287,40 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 47,
+   "ilvl": 48,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-avatar.jpg",
    "spec": {
-    "name": "Balance",
-    "trees": "Balance 31, Restoration 10"
+    "name": "Restoration",
+    "trees": "Restoration 35, Balance 7"
    },
    "talents": [
     {
      "active": true,
+     "name": "Restoration",
+     "points": {
+      "Restoration": 35,
+      "Balance": 7
+     },
+     "taken": {
+      "134370": 2,
+      "134371": 1,
+      "134372": 3,
+      "134373": 1,
+      "134374": 5,
+      "134375": 3,
+      "134377": 5,
+      "134379": 1,
+      "134381": 3,
+      "134382": 1,
+      "134383": 5,
+      "134385": 5,
+      "134388": 2,
+      "134419": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Balance",
      "points": {
       "Balance": 31,
@@ -4318,30 +4342,6 @@
       "134396": 3,
       "134398": 1,
       "134418": 5
-     }
-    },
-    {
-     "active": false,
-     "name": "Restoration",
-     "points": {
-      "Restoration": 35,
-      "Balance": 6
-     },
-     "taken": {
-      "134370": 2,
-      "134371": 1,
-      "134372": 3,
-      "134373": 1,
-      "134374": 5,
-      "134375": 3,
-      "134377": 5,
-      "134379": 1,
-      "134381": 3,
-      "134382": 1,
-      "134383": 5,
-      "134385": 5,
-      "134388": 1,
-      "134419": 5
      }
     }
    ],
@@ -13191,18 +13191,18 @@
     },
     {
      "slot": "FEET",
-     "id": 279843,
-     "name": "Enchanted Sandals",
+     "id": 16704,
+     "name": "Dreadmist Sandals",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 36,
+     "set": "Dreadmist Raiment (1/8)",
+     "ilvl": 59,
      "modelSlot": 8,
      "icon": "132539",
-     "display": 3755
+     "display": 29799
     },
     {
      "slot": "WRIST",
@@ -13262,16 +13262,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
-     "quality": "UNCOMMON",
+     "id": 12846,
+     "name": "Argent Dawn Commission",
+     "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134891"
+     "ilvl": 1,
+     "icon": "133440"
     },
     {
      "slot": "TRINKET_2",
@@ -13345,40 +13345,37 @@
      "icon": "135473"
     }
    ],
-   "ilvl": 50,
+   "ilvl": 48,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-avatar.jpg",
-   "spec": {
-    "name": "Affliction",
-    "trees": "Affliction 46, Destruction 5"
-   },
+   "spec": null,
    "talents": [
     {
-     "active": true,
-     "name": "Affliction",
+     "active": false,
+     "name": "Demonology",
      "points": {
-      "Affliction": 46,
-      "Destruction": 5
+      "Demonology": 34,
+      "Affliction": 17
      },
      "taken": {
-      "135420": 5,
-      "135440": 1,
-      "135441": 5,
-      "135442": 3,
-      "135443": 1,
-      "135444": 1,
-      "135445": 2,
+      "135421": 1,
+      "135422": 5,
+      "135423": 1,
+      "135424": 3,
+      "135427": 3,
+      "135430": 2,
+      "135431": 1,
+      "135432": 3,
+      "135433": 2,
+      "135434": 3,
+      "135437": 5,
+      "135438": 5,
       "135447": 1,
-      "135448": 3,
-      "135449": 3,
       "135450": 2,
-      "135451": 3,
       "135452": 2,
-      "135453": 2,
-      "135454": 2,
       "135455": 5,
       "135456": 5,
-      "142628": 5
+      "142628": 2
      }
     }
    ],
