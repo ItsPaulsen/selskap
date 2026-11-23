@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-23T18:17:36.316Z",
- "checkedAt": "2026-11-23T18:17:36.316Z",
+ "updatedAt": "2026-11-23T19:17:23.165Z",
+ "checkedAt": "2026-11-23T19:17:23.165Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -16,7 +16,7 @@
    "id": 2398380,
    "name": "Amaokse Kuå",
    "slug": "amaokse-ku%C3%A5",
-   "level": 54,
+   "level": 55,
    "classId": 1,
    "raceId": 6,
    "rank": 2,
@@ -729,7 +729,7 @@
    "id": 9200180,
    "name": "Bikso Corpserun",
    "slug": "bikso-corpserun",
-   "level": 51,
+   "level": 52,
    "classId": 1,
    "raceId": 5,
    "rank": 3,
@@ -2171,7 +2171,7 @@
    "id": 5707107,
    "name": "Er At",
    "slug": "er-at",
-   "level": 56,
+   "level": 57,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -4693,16 +4693,16 @@
     },
     {
      "slot": "NECK",
-     "id": 279833,
-     "name": "Courier's Clasp",
+     "id": 10829,
+     "name": "Dragon's Eye",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
-     "icon": "133302"
+     "ilvl": 56,
+     "icon": "133279"
     },
     {
      "slot": "SHOULDER",
@@ -4736,18 +4736,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 11747,
-     "name": "Flamestrider Robes",
+     "id": 22272,
+     "name": "Forest's Embrace",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 53,
-     "modelSlot": 20,
-     "icon": "132648",
-     "display": 21719
+     "ilvl": 52,
+     "modelSlot": 5,
+     "icon": "132723",
+     "display": 25082
     },
     {
      "slot": "WAIST",
@@ -4766,18 +4766,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 274657,
-     "name": "Hydra Leather Legs",
+     "id": 11841,
+     "name": "Senior Designer's Pantaloons",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 55,
      "modelSlot": 7,
-     "icon": "134593",
-     "display": 22426
+     "icon": "134589",
+     "display": 7622
     },
     {
      "slot": "FEET",
@@ -4796,33 +4796,33 @@
     },
     {
      "slot": "WRIST",
-     "id": 9937,
-     "name": "Abjurer's Bands of the Elder",
-     "quality": "UNCOMMON",
+     "id": 276884,
+     "name": "Verek's Loyal Wraps",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 56,
      "modelSlot": 9,
-     "icon": "132610",
-     "display": 8147
+     "icon": "132606",
+     "display": 12741
     },
     {
      "slot": "HANDS",
-     "id": 11665,
-     "name": "Ogreseer Fists",
+     "id": 22256,
+     "name": "Mana Shaping Handwraps",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 54,
+     "ilvl": 57,
      "modelSlot": 10,
-     "icon": "132949",
-     "display": 12114
+     "icon": "132951",
+     "display": 25045
     },
     {
      "slot": "FINGER_1",
@@ -4921,12 +4921,12 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 48,
+   "ilvl": 49,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 35, Balance 8"
+    "trees": "Restoration 35, Balance 9"
    },
    "talents": [
     {
@@ -4934,7 +4934,7 @@
      "name": "Restoration",
      "points": {
       "Restoration": 35,
-      "Balance": 8
+      "Balance": 9
      },
      "taken": {
       "134370": 2,
@@ -4949,7 +4949,7 @@
       "134382": 1,
       "134383": 5,
       "134385": 5,
-      "134386": 1,
+      "134386": 2,
       "134388": 2,
       "134419": 5
      }
@@ -4959,11 +4959,11 @@
      "name": "Balance",
      "points": {
       "Balance": 31,
-      "Restoration": 12
+      "Restoration": 13
      },
      "taken": {
       "134381": 3,
-      "134383": 4,
+      "134383": 5,
       "134384": 5,
       "134386": 3,
       "134388": 2,
@@ -5075,7 +5075,7 @@
    "id": 2401182,
    "name": "Funeral Planner",
    "slug": "funeral-planner",
-   "level": 48,
+   "level": 49,
    "classId": 5,
    "raceId": 5,
    "rank": 3,
@@ -5702,10 +5702,26 @@
    }
   },
   {
+   "id": 119754681,
+   "name": "Grieg Orius",
+   "slug": "grieg-orius",
+   "level": 13,
+   "classId": 2,
+   "raceId": 5,
+   "rank": 3,
+   "gear": null,
+   "ilvl": null,
+   "render": null,
+   "avatar": null,
+   "spec": null,
+   "talents": [],
+   "look": null
+  },
+  {
    "id": 12168933,
    "name": "Grisner Lifestomper",
    "slug": "grisner-lifestomper",
-   "level": 52,
+   "level": 53,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -8027,7 +8043,7 @@
    "id": 6896771,
    "name": "Julegris Purseweaver",
    "slug": "julegris-purseweaver",
-   "level": 54,
+   "level": 55,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -8296,7 +8312,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Retribution 14"
+    "trees": "Protection 31, Retribution 15"
    },
    "talents": [
     {
@@ -8304,7 +8320,7 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Retribution": 14
+      "Retribution": 15
      },
      "taken": {
       "135150": 1,
@@ -8317,6 +8333,7 @@
       "135163": 3,
       "135229": 2,
       "135231": 3,
+      "135232": 1,
       "135233": 2,
       "135235": 2,
       "135236": 5,
@@ -9667,7 +9684,7 @@
    "id": 812669,
    "name": "Klementin Nen",
    "slug": "klementin-nen",
-   "level": 50,
+   "level": 51,
    "classId": 1,
    "raceId": 5,
    "rank": 0,
@@ -10348,7 +10365,7 @@
    "id": 5828798,
    "name": "Lib Nis",
    "slug": "lib-nis",
-   "level": 56,
+   "level": 57,
    "classId": 7,
    "raceId": 6,
    "rank": 2,
@@ -12730,7 +12747,7 @@
    "id": 13493263,
    "name": "Metoprolol Sandoz",
    "slug": "metoprolol-sandoz",
-   "level": 45,
+   "level": 46,
    "classId": 4,
    "raceId": 5,
    "rank": 3,
@@ -13062,7 +13079,7 @@
    "id": 15490383,
    "name": "Miza Morgoth",
    "slug": "miza-morgoth",
-   "level": 50,
+   "level": 51,
    "classId": 9,
    "raceId": 2,
    "rank": 2,
@@ -13580,19 +13597,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6975,
-     "name": "Whirlwind Axe",
-     "quality": "RARE",
+     "id": 6256,
+     "name": "Fishing Pole",
+     "quality": "COMMON",
      "itemClass": 2,
-     "subclass": "Axe",
-     "enchant": "Fiery Weapon",
-     "enchantId": 803,
+     "subclass": "Fishing Pole",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 40,
+     "ilvl": 1,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "132403",
-     "display": 22734
+     "icon": "132932",
+     "display": 20730
     },
     {
      "slot": "RANGED",
@@ -15402,7 +15419,7 @@
    "id": 7929418,
    "name": "Ru En",
    "slug": "ru-en",
-   "level": 51,
+   "level": 52,
    "classId": 8,
    "raceId": 5,
    "rank": 2,
@@ -16292,7 +16309,7 @@
    "id": 14052659,
    "name": "Senpraks Hammer",
    "slug": "senpraks-hammer",
-   "level": 22,
+   "level": 23,
    "classId": 8,
    "raceId": 2,
    "rank": 3,
@@ -16839,7 +16856,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Defias Enforcer's Garb (3/5)",
+     "set": "Defias Enforcer's Garb (2/5)",
      "ilvl": 53,
      "modelSlot": 3,
      "icon": "135039",
@@ -16869,7 +16886,7 @@
      "subclass": "Leather",
      "enchant": "Stamina +4 and Armor +32",
      "enchantId": 8487,
-     "set": "Defias Enforcer's Garb (3/5)",
+     "set": "Defias Enforcer's Garb (2/5)",
      "ilvl": 54,
      "modelSlot": 5,
      "icon": "132723",
@@ -16892,18 +16909,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 276746,
-     "name": "Defias Enforcer's Legguards",
+     "id": 15062,
+     "name": "Devilsaur Leggings",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Defias Enforcer's Garb (3/5)",
-     "ilvl": 55,
+     "set": "Devilsaur Armor (2/2)",
+     "ilvl": 60,
      "modelSlot": 7,
-     "icon": "134586",
-     "display": 744841
+     "icon": "134706",
+     "display": 8160
     },
     {
      "slot": "FEET",
@@ -16937,18 +16954,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 7756,
-     "name": "Dog Training Gloves",
+     "id": 15063,
+     "name": "Devilsaur Gauntlets",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
-     "set": null,
-     "ilvl": 36,
+     "enchant": null,
+     "enchantId": null,
+     "set": "Devilsaur Armor (2/2)",
+     "ilvl": 58,
      "modelSlot": 10,
-     "icon": "132941",
-     "display": 3847
+     "icon": "132960",
+     "display": 9543
     },
     {
      "slot": "FINGER_1",
@@ -17074,7 +17091,7 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 48,
+   "ilvl": 49,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-avatar.jpg",
    "spec": {
@@ -18870,7 +18887,7 @@
    "id": 2586025,
    "name": "Wayover Time",
    "slug": "wayover-time",
-   "level": 46,
+   "level": 47,
    "classId": 5,
    "raceId": 5,
    "rank": 3,
@@ -20123,6 +20140,74 @@
     "tore-pang": 60,
     "tsar-il": 42,
     "wayover-time": 46,
+    "went-raw": 42
+   }
+  },
+  {
+   "at": "2026-11-23T19:17:23.165Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 55,
+    "baal-roch": 37,
+    "bikso-corpserun": 52,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 20,
+    "ekta-pus": 20,
+    "er-at": 57,
+    "etiportals-eti": 10,
+    "etirel-eti": 56,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 43,
+    "faxe-kandi": 27,
+    "fez-kriger": 13,
+    "fezeles-il": 60,
+    "flexi-jr": 53,
+    "funeral-planner": 49,
+    "ginger-marstein": 5,
+    "glim-rande": 23,
+    "grieg-orius": 13,
+    "grisner-lifestomper": 53,
+    "gul-vik": 25,
+    "henth-eh": 60,
+    "holy-xx": 60,
+    "hvetemel-gibson": 26,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 55,
+    "kala-lala": 35,
+    "kefir-peon": 41,
+    "kefir-warrior": 41,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 51,
+    "lib-nes": 40,
+    "lib-nis": 57,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 21,
+    "ludine-skaar": 51,
+    "melkebart-purseweaver": 24,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 46,
+    "miza-morgoth": 51,
+    "moonkyd-luffy": 35,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 33,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 43,
+    "ravi-%C3%A5li": 59,
+    "ru-en": 52,
+    "rykkinn-berger": 21,
+    "saez-blink": 42,
+    "senpraks-hammer": 23,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 55,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 43,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 42,
+    "wayover-time": 47,
     "went-raw": 42
    }
   }
