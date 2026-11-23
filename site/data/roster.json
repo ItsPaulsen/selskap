@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-23T10:17:24.023Z",
- "checkedAt": "2026-11-23T10:17:24.023Z",
+ "updatedAt": "2026-11-23T11:17:21.714Z",
+ "checkedAt": "2026-11-23T11:17:21.714Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -4908,12 +4908,37 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-avatar.jpg",
    "spec": {
-    "name": "Balance",
-    "trees": "Balance 31, Restoration 12"
+    "name": "Restoration",
+    "trees": "Restoration 35, Balance 8"
    },
    "talents": [
     {
      "active": true,
+     "name": "Restoration",
+     "points": {
+      "Restoration": 35,
+      "Balance": 8
+     },
+     "taken": {
+      "134370": 2,
+      "134371": 1,
+      "134372": 3,
+      "134373": 1,
+      "134374": 5,
+      "134375": 3,
+      "134377": 5,
+      "134379": 1,
+      "134381": 3,
+      "134382": 1,
+      "134383": 5,
+      "134385": 5,
+      "134386": 1,
+      "134388": 2,
+      "134419": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Balance",
      "points": {
       "Balance": 31,
@@ -4935,30 +4960,6 @@
       "134396": 3,
       "134398": 1,
       "134418": 5
-     }
-    },
-    {
-     "active": false,
-     "name": "Restoration",
-     "points": {
-      "Restoration": 35,
-      "Balance": 7
-     },
-     "taken": {
-      "134370": 2,
-      "134371": 1,
-      "134372": 3,
-      "134373": 1,
-      "134374": 5,
-      "134375": 3,
-      "134377": 5,
-      "134379": 1,
-      "134381": 3,
-      "134382": 1,
-      "134383": 5,
-      "134385": 5,
-      "134388": 2,
-      "134419": 5
      }
     }
    ],
@@ -6463,16 +6464,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13209,
-     "name": "Seal of the Dawn",
+     "id": 13965,
+     "name": "Blackhand's Breadth",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "133612"
+     "ilvl": 63,
+     "icon": "133604"
     },
     {
      "slot": "TRINKET_2",
@@ -6504,33 +6505,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 280029,
-     "name": "Cinderedge Crescent",
+     "id": 279910,
+     "name": "Beastslayer's Trident",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Polearm",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "modelSlot": 21,
-     "icon": "132400",
-     "display": 741007
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 14024,
-     "name": "Frightalon",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Dagger",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 61,
-     "modelSlot": 22,
-     "icon": "135652",
-     "display": 20592
+     "ilvl": 62,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135127",
+     "display": 741042
     },
     {
      "slot": "RANGED",
@@ -6563,12 +6550,39 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
-    "name": "Beast Mastery",
-    "trees": "Beast Mastery 31, Marksmanship 20"
+    "name": "Marksmanship",
+    "trees": "Marksmanship 26, Survival 25"
    },
    "talents": [
     {
      "active": true,
+     "name": "Marksmanship",
+     "points": {
+      "Marksmanship": 26,
+      "Survival": 25
+     },
+     "taken": {
+      "134446": 1,
+      "134448": 2,
+      "134452": 3,
+      "134456": 2,
+      "134459": 5,
+      "134461": 5,
+      "134464": 2,
+      "134466": 3,
+      "134467": 5,
+      "134469": 1,
+      "134470": 2,
+      "134472": 1,
+      "134473": 5,
+      "134474": 2,
+      "134476": 5,
+      "142606": 2,
+      "142607": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 31,
@@ -6593,34 +6607,6 @@
       "134473": 5,
       "134476": 5,
       "134478": 3
-     }
-    },
-    {
-     "active": false,
-     "name": "Survival",
-     "points": {
-      "Survival": 34,
-      "Marksmanship": 10,
-      "Beast Mastery": 7
-     },
-     "taken": {
-      "134422": 5,
-      "134437": 2,
-      "134446": 1,
-      "134448": 2,
-      "134449": 1,
-      "134450": 2,
-      "134452": 3,
-      "134453": 1,
-      "134456": 2,
-      "134457": 3,
-      "134458": 2,
-      "134461": 5,
-      "134473": 5,
-      "134476": 5,
-      "142605": 5,
-      "142606": 2,
-      "142607": 5
      }
     }
    ],
@@ -9664,7 +9650,7 @@
    "id": 812669,
    "name": "Klementin Nen",
    "slug": "klementin-nen",
-   "level": 49,
+   "level": 50,
    "classId": 1,
    "raceId": 5,
    "rank": 0,
@@ -9699,18 +9685,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 9647,
-     "name": "Failed Flying Experiment",
+     "id": 17779,
+     "name": "Hulkstone Pauldrons",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 49,
      "modelSlot": 3,
-     "icon": "135056",
-     "display": 8434
+     "icon": "135054",
+     "display": 29955
     },
     {
      "slot": "SHIRT",
@@ -9774,18 +9760,18 @@
     },
     {
      "slot": "FEET",
-     "id": 9662,
-     "name": "Rushridge Boots",
+     "id": 9637,
+     "name": "Shinkicker Boots",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 43,
+     "ilvl": 45,
      "modelSlot": 8,
-     "icon": "132582",
-     "display": 14791
+     "icon": "132588",
+     "display": 11220
     },
     {
      "slot": "WRIST",
@@ -9858,16 +9844,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
+     "id": 17774,
+     "name": "Mark of the Chosen",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134891"
+     "ilvl": 48,
+     "icon": "133441"
     },
     {
      "slot": "BACK",
@@ -9886,33 +9872,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 10823,
-     "name": "Vanquisher's Sword",
+     "id": 17705,
+     "name": "Thrash Blade",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
-     "enchant": "Weapon Damage +3",
-     "enchantId": 943,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 44,
+     "ilvl": 53,
      "modelSlot": 21,
-     "icon": "135345",
-     "display": 1930
+     "icon": "135346",
+     "display": 29769
     },
     {
      "slot": "OFF_HAND",
-     "id": 7726,
-     "name": "Aegis of the Scarlet Commander",
+     "id": 279831,
+     "name": "Fatebound Buckler",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Shield",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
+     "ilvl": 55,
      "modelSlot": 14,
-     "icon": "134951",
-     "display": 18751
+     "icon": "134948",
+     "display": 18666
     },
     {
      "slot": "RANGED",
@@ -9941,12 +9927,12 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 45,
+   "ilvl": 46,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Fury 9"
+    "trees": "Protection 31, Fury 10"
    },
    "talents": [
     {
@@ -9954,10 +9940,10 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Fury": 9
+      "Fury": 10
      },
      "taken": {
-      "135468": 4,
+      "135468": 5,
       "135470": 5,
       "135490": 1,
       "135492": 3,
@@ -10345,7 +10331,7 @@
    "id": 5828798,
    "name": "Lib Nis",
    "slug": "lib-nis",
-   "level": 55,
+   "level": 56,
    "classId": 7,
    "raceId": 6,
    "rank": 2,
@@ -11108,7 +11094,7 @@
    "id": 2522593,
    "name": "Lucky Doomhowl",
    "slug": "lucky-doomhowl",
-   "level": 59,
+   "level": 60,
    "classId": 3,
    "raceId": 2,
    "rank": 3,
@@ -14730,7 +14716,7 @@
    "id": 18520804,
    "name": "Quarion Blessyou",
    "slug": "quarion-blessyou",
-   "level": 42,
+   "level": 43,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -14959,7 +14945,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 31, Holy 2"
+    "trees": "Retribution 31, Holy 3"
    },
    "talents": [
     {
@@ -14967,7 +14953,7 @@
      "name": "Retribution",
      "points": {
       "Retribution": 31,
-      "Holy": 2
+      "Holy": 3
      },
      "taken": {
       "135222": 1,
@@ -14982,7 +14968,7 @@
       "135236": 3,
       "135237": 5,
       "142634": 5,
-      "145961": 2
+      "145961": 3
      }
     }
    ],
@@ -18165,7 +18151,7 @@
    "id": 582442,
    "name": "Tore Pang",
    "slug": "tore-pang",
-   "level": 59,
+   "level": 60,
    "classId": 1,
    "raceId": 2,
    "rank": 1,
@@ -18346,16 +18332,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 280060,
-     "name": "Lucky Shovelnose Tuft",
-     "quality": "RARE",
+     "id": 12846,
+     "name": "Argent Dawn Commission",
+     "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "132184"
+     "ilvl": 1,
+     "icon": "133440"
     },
     {
      "slot": "TRINKET_2",
@@ -18457,26 +18443,26 @@
      "icon": "132381"
     }
    ],
-   "ilvl": 56,
+   "ilvl": 53,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
     "name": "Fury",
-    "trees": "Fury 32, Arms 18"
+    "trees": "Fury 33, Arms 18"
    },
    "talents": [
     {
      "active": true,
      "name": "Fury",
      "points": {
-      "Fury": 32,
+      "Fury": 33,
       "Arms": 18
      },
      "taken": {
       "135458": 1,
       "135459": 3,
       "135461": 1,
-      "135462": 4,
+      "135462": 5,
       "135463": 2,
       "135464": 5,
       "135468": 5,
@@ -18499,10 +18485,12 @@
      "name": "Arms",
      "points": {
       "Arms": 32,
-      "Fury": 16
+      "Fury": 18,
+      "Protection": 1
      },
      "taken": {
       "135462": 5,
+      "135463": 2,
       "135468": 5,
       "135470": 5,
       "135472": 1,
@@ -18517,6 +18505,7 @@
       "135485": 3,
       "135487": 3,
       "135489": 3,
+      "135505": 1,
       "141974": 2,
       "142604": 2,
       "145966": 1
@@ -19606,6 +19595,20 @@
    "type": "max",
    "slug": "jax-hero",
    "name": "Jax Hero"
+  },
+  {
+   "at": "2026-11-23T11:17:21.714Z",
+   "type": "max",
+   "slug": "lucky-doomhowl",
+   "name": "Lucky Doomhowl",
+   "reached": "2026-11-23T09:24:00.000Z"
+  },
+  {
+   "at": "2026-11-23T11:17:21.714Z",
+   "type": "max",
+   "slug": "tore-pang",
+   "name": "Tore Pang",
+   "reached": "2026-11-23T09:41:00.000Z"
   }
  ],
  "fame": {
@@ -20095,6 +20098,73 @@
     "thomas-andre": 43,
     "tine-meieri": 60,
     "tore-pang": 59,
+    "tsar-il": 42,
+    "wayover-time": 46,
+    "went-raw": 42
+   }
+  },
+  {
+   "at": "2026-11-23T11:17:21.714Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 54,
+    "baal-roch": 37,
+    "bikso-corpserun": 51,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 18,
+    "ekta-pus": 18,
+    "er-at": 55,
+    "etiportals-eti": 10,
+    "etirel-eti": 56,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 43,
+    "faxe-kandi": 27,
+    "fez-kriger": 13,
+    "fezeles-il": 60,
+    "flexi-jr": 52,
+    "funeral-planner": 48,
+    "ginger-marstein": 5,
+    "glim-rande": 23,
+    "grisner-lifestomper": 52,
+    "gul-vik": 25,
+    "henth-eh": 60,
+    "holy-xx": 60,
+    "hvetemel-gibson": 26,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 54,
+    "kala-lala": 35,
+    "kefir-peon": 41,
+    "kefir-warrior": 41,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 50,
+    "lib-nes": 40,
+    "lib-nis": 56,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 21,
+    "ludine-skaar": 51,
+    "melkebart-purseweaver": 24,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 45,
+    "miza-morgoth": 50,
+    "moonkyd-luffy": 35,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 33,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 43,
+    "ravi-%C3%A5li": 59,
+    "ru-en": 51,
+    "rykkinn-berger": 21,
+    "saez-blink": 42,
+    "senpraks-hammer": 22,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 55,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 43,
+    "tine-meieri": 60,
+    "tore-pang": 60,
     "tsar-il": 42,
     "wayover-time": 46,
     "went-raw": 42
