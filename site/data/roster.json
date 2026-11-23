@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-23T12:17:34.247Z",
- "checkedAt": "2026-11-23T12:17:34.247Z",
+ "updatedAt": "2026-11-23T15:17:27.195Z",
+ "checkedAt": "2026-11-23T15:17:27.195Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1727,11 +1727,26 @@
    "id": 48366544,
    "name": "Ekta Kriger",
    "slug": "ekta-kriger",
-   "level": 18,
+   "level": 20,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
    "gear": [
+    {
+     "slot": "SHOULDER",
+     "id": 1744,
+     "name": "Laced Mail Shoulderpads",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "modelSlot": 3,
+     "icon": "135038",
+     "display": 6914
+    },
     {
      "slot": "SHIRT",
      "id": 6125,
@@ -1824,18 +1839,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 14726,
-     "name": "War Paint Gloves",
+     "id": 5312,
+     "name": "Riveted Gauntlets",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 21,
      "modelSlot": 10,
-     "icon": "132946",
-     "display": 22808
+     "icon": "132938",
+     "display": 4855
     },
     {
      "slot": "BACK",
@@ -1870,16 +1885,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 5346,
-     "name": "Orcish Battle Bow",
+     "id": 285282,
+     "name": "Jagged Knives of the Monkey",
      "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Bow",
+     "subclass": "Thrown",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 14,
-     "icon": "135496"
+     "ilvl": 18,
+     "icon": "135641"
     }
    ],
    "ilvl": 10,
@@ -1887,18 +1902,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/208/48366544-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 9"
+    "trees": "Arms 11"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 9
+      "Arms": 11
      },
      "taken": {
+      "135482": 1,
       "135483": 2,
-      "135485": 2,
+      "135485": 3,
       "135487": 3,
       "135488": 2
      }
@@ -1955,7 +1971,7 @@
    "id": 117456053,
    "name": "Ekta Pus",
    "slug": "ekta-pus",
-   "level": 18,
+   "level": 20,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -1992,18 +2008,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 4242,
-     "name": "Embossed Leather Pants",
+     "id": 270011,
+     "name": "Embroidered Leggings",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 21,
      "modelSlot": 7,
-     "icon": "134582",
-     "display": 9505
+     "icon": "134586",
+     "display": 4310
     },
     {
      "slot": "FEET",
@@ -2052,18 +2068,18 @@
     },
     {
      "slot": "BACK",
-     "id": 1497,
-     "name": "Calico Cloak",
-     "quality": "POOR",
+     "id": 5343,
+     "name": "Barkeeper's Cloak",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 14,
+     "ilvl": 18,
      "modelSlot": 16,
-     "icon": "133754",
-     "display": 23094
+     "icon": "133755",
+     "display": 23088
     },
     {
      "slot": "MAIN_HAND",
@@ -2082,23 +2098,24 @@
      "display": 28526
     }
    ],
-   "ilvl": 9,
+   "ilvl": 10,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 9"
+    "trees": "Restoration 11"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 9
+      "Restoration": 11
      },
      "taken": {
+      "134379": 1,
       "134381": 3,
-      "134418": 1,
+      "134418": 2,
       "134419": 5
      }
     }
@@ -2154,7 +2171,7 @@
    "id": 5707107,
    "name": "Er At",
    "slug": "er-at",
-   "level": 55,
+   "level": 56,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -2189,18 +2206,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 16739,
-     "name": "Rugwood Mantle",
+     "id": 15812,
+     "name": "Orchid Amice",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 56,
      "modelSlot": 3,
-     "icon": "135038",
-     "display": 27911
+     "icon": "135033",
+     "display": 26501
     },
     {
      "slot": "CHEST",
@@ -2391,7 +2408,7 @@
      "display": 700415
     }
    ],
-   "ilvl": 50,
+   "ilvl": 51,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-avatar.jpg",
    "spec": {
@@ -4654,7 +4671,7 @@
    "id": 7909648,
    "name": "Flexi Jr",
    "slug": "flexi-jr",
-   "level": 52,
+   "level": 53,
    "classId": 11,
    "raceId": 96,
    "rank": 3,
@@ -6353,8 +6370,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
      "ilvl": 61,
      "modelSlot": 5,
@@ -7694,18 +7711,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 20642,
-     "name": "Antiquated Nobleman's Tunic",
-     "quality": "UNCOMMON",
+     "id": 14152,
+     "name": "Robe of the Archmage",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
-     "modelSlot": 5,
-     "icon": "132688",
-     "display": 4270
+     "ilvl": 62,
+     "modelSlot": 20,
+     "icon": "132679",
+     "display": 11634
     },
     {
      "slot": "WAIST",
@@ -7744,8 +7761,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +4",
+     "enchantId": 8204,
      "set": null,
      "ilvl": 45,
      "modelSlot": 8,
@@ -7841,8 +7858,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Armor +60",
+     "enchantId": 884,
      "set": null,
      "ilvl": 52,
      "modelSlot": 16,
@@ -7893,7 +7910,7 @@
      "icon": "135463"
     }
    ],
-   "ilvl": 52,
+   "ilvl": 53,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/125/10510205-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/125/10510205-avatar.jpg",
    "spec": {
@@ -10471,18 +10488,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 10232,
-     "name": "Engraved Gauntlets of the Bandit",
-     "quality": "UNCOMMON",
+     "id": 11730,
+     "name": "Savage Gladiator Grips",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +5 and Armor +40",
-     "enchantId": 8490,
-     "set": null,
-     "ilvl": 58,
+     "enchant": null,
+     "enchantId": null,
+     "set": "The Gladiator (1/6)",
+     "ilvl": 57,
      "modelSlot": 10,
-     "icon": "132937",
-     "display": 17741
+     "icon": "132938",
+     "display": 17861
     },
     {
      "slot": "FINGER_1",
@@ -19120,21 +19137,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 23, Holy 10, Shadow Magic 4"
+    "trees": "Discipline 24, Holy 10, Shadow Magic 4"
    },
    "talents": [
     {
      "active": true,
      "name": "Discipline",
      "points": {
-      "Discipline": 23,
+      "Discipline": 24,
       "Holy": 10,
       "Shadow Magic": 4
      },
      "taken": {
       "135363": 4,
       "135364": 1,
-      "135365": 1,
+      "135365": 2,
       "135367": 4,
       "135369": 1,
       "135371": 3,
@@ -20057,6 +20074,73 @@
     "fez-kriger": 13,
     "fezeles-il": 60,
     "flexi-jr": 52,
+    "funeral-planner": 48,
+    "ginger-marstein": 5,
+    "glim-rande": 23,
+    "grisner-lifestomper": 52,
+    "gul-vik": 25,
+    "henth-eh": 60,
+    "holy-xx": 60,
+    "hvetemel-gibson": 26,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 54,
+    "kala-lala": 35,
+    "kefir-peon": 41,
+    "kefir-warrior": 41,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 50,
+    "lib-nes": 40,
+    "lib-nis": 56,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 21,
+    "ludine-skaar": 51,
+    "melkebart-purseweaver": 24,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 45,
+    "miza-morgoth": 50,
+    "moonkyd-luffy": 35,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 33,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 43,
+    "ravi-%C3%A5li": 59,
+    "ru-en": 51,
+    "rykkinn-berger": 21,
+    "saez-blink": 42,
+    "senpraks-hammer": 22,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 55,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 43,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 42,
+    "wayover-time": 46,
+    "went-raw": 42
+   }
+  },
+  {
+   "at": "2026-11-23T15:17:27.195Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 54,
+    "baal-roch": 37,
+    "bikso-corpserun": 51,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 20,
+    "ekta-pus": 20,
+    "er-at": 56,
+    "etiportals-eti": 10,
+    "etirel-eti": 56,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 43,
+    "faxe-kandi": 27,
+    "fez-kriger": 13,
+    "fezeles-il": 60,
+    "flexi-jr": 53,
     "funeral-planner": 48,
     "ginger-marstein": 5,
     "glim-rande": 23,
