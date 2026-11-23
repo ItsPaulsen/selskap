@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-22T23:18:11.495Z",
- "checkedAt": "2026-11-22T23:18:11.495Z",
+ "updatedAt": "2026-11-23T00:18:16.471Z",
+ "checkedAt": "2026-11-23T00:18:16.471Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -4085,18 +4085,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 287020,
-     "name": "Defias Enforcer's Chest",
+     "id": 14637,
+     "name": "Cadaverous Armor",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Attack Power +6 and Armor +24",
-     "enchantId": 8486,
-     "set": "Defias Enforcer's Garb (1/5)",
-     "ilvl": 54,
+     "enchant": null,
+     "enchantId": null,
+     "set": "Cadaverous Garb (1/5)",
+     "ilvl": 61,
      "modelSlot": 5,
-     "icon": "132723",
-     "display": 744839
+     "icon": "132718",
+     "display": 7787
     },
     {
      "slot": "WAIST",
@@ -4188,16 +4188,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 270119,
-     "name": "Dark Iron Signet",
-     "quality": "UNCOMMON",
+     "id": 272408,
+     "name": "Cutthroat's Signet",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 54,
-     "icon": "133346"
+     "ilvl": 65,
+     "icon": "133343"
     },
     {
      "slot": "TRINKET_1",
@@ -4242,18 +4242,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 12621,
-     "name": "Demonfork",
+     "id": 280068,
+     "name": "Bloody Claws of Attack",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Fist Weapon",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 59,
+     "ilvl": 61,
      "modelSlot": 21,
-     "icon": "135581",
-     "display": 22885
+     "icon": "134294",
+     "display": 739836
     },
     {
      "slot": "OFF_HAND",
@@ -4297,7 +4297,7 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 58,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
    "spec": {
@@ -7081,7 +7081,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Magister's Regalia (3/8)",
+     "set": "Magister's Regalia (4/8)",
      "ilvl": 62,
      "modelSlot": 1,
      "icon": "132768",
@@ -7109,7 +7109,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Magister's Regalia (3/8)",
+     "set": "Magister's Regalia (4/8)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135054",
@@ -7169,7 +7169,7 @@
      "subclass": "Cloth",
      "enchant": "Spell Power +6 and Armor +40",
      "enchantId": 8492,
-     "set": "Magister's Regalia (3/8)",
+     "set": "Magister's Regalia (4/8)",
      "ilvl": 61,
      "modelSlot": 7,
      "icon": "134586",
@@ -7177,18 +7177,18 @@
     },
     {
      "slot": "FEET",
-     "id": 22231,
-     "name": "Kayser's Boots of Precision",
+     "id": 16682,
+     "name": "Magister's Boots",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +7",
-     "enchantId": 929,
-     "set": null,
-     "ilvl": 61,
+     "enchant": "Minor Speed Increase",
+     "enchantId": 911,
+     "set": "Magister's Regalia (4/8)",
+     "ilvl": 59,
      "modelSlot": 8,
-     "icon": "132559",
-     "display": 25308
+     "icon": "132536",
+     "display": 29594
     },
     {
      "slot": "WRIST",
@@ -7289,33 +7289,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 13964,
-     "name": "Witchblade",
+     "id": 19101,
+     "name": "Whiteout Staff",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Dagger",
+     "subclass": "Staff",
      "enchant": "Revelation",
      "enchantId": 8217,
      "set": null,
-     "ilvl": 62,
-     "modelSlot": 21,
-     "icon": "135661",
-     "display": 6451
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 279912,
-     "name": "Faintly Glowing Orb",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 62,
-     "modelSlot": 23,
-     "icon": "134333",
-     "display": 22923
+     "ilvl": 65,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135167",
+     "display": 31608
     },
     {
      "slot": "RANGED",
@@ -7346,7 +7332,7 @@
      "display": 736793
     }
    ],
-   "ilvl": 60,
+   "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/73/6570057-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/73/6570057-avatar.jpg",
    "spec": {
@@ -14848,18 +14834,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 19037,
-     "name": "Emerald Peak Spaulders",
-     "quality": "UNCOMMON",
+     "id": 11632,
+     "name": "Earthslag Shoulders",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 52,
      "modelSlot": 3,
      "icon": "135057",
-     "display": 16458
+     "display": 28725
     },
     {
      "slot": "SHIRT",
@@ -14908,18 +14894,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 19117,
-     "name": "Laquered Wooden Plate Legplates",
-     "quality": "UNCOMMON",
+     "id": 11802,
+     "name": "Lavacrest Leggings",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 50,
+     "ilvl": 58,
      "modelSlot": 7,
-     "icon": "134585",
-     "display": 27383
+     "icon": "134584",
+     "display": 19267
     },
     {
      "slot": "FEET",
@@ -14981,16 +14967,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 11118,
-     "name": "Archaedic Stone of the Boar",
-     "quality": "RARE",
+     "id": 270119,
+     "name": "Dark Iron Signet",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
-     "icon": "135241"
+     "ilvl": 54,
+     "icon": "133346"
     },
     {
      "slot": "TRINKET_1",
@@ -15065,12 +15051,12 @@
      "display": 700415
     }
    ],
-   "ilvl": 51,
+   "ilvl": 52,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 31, Holy 12, Protection 5"
+    "trees": "Retribution 31, Holy 12, Protection 7"
    },
    "talents": [
     {
@@ -15079,12 +15065,13 @@
      "points": {
       "Retribution": 31,
       "Holy": 12,
-      "Protection": 5
+      "Protection": 7
      },
      "taken": {
       "134826": 1,
       "134827": 5,
       "134829": 5,
+      "135163": 2,
       "135222": 1,
       "135223": 3,
       "135224": 1,
@@ -15200,16 +15187,16 @@
     },
     {
      "slot": "NECK",
-     "id": 15690,
-     "name": "Kodobone Necklace",
-     "quality": "UNCOMMON",
+     "id": 279833,
+     "name": "Courier's Clasp",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 41,
-     "icon": "133296"
+     "ilvl": 55,
+     "icon": "133302"
     },
     {
      "slot": "SHOULDER",
@@ -15427,12 +15414,12 @@
      "icon": "135463"
     }
    ],
-   "ilvl": 45,
+   "ilvl": 46,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 36, Arcane 5"
+    "trees": "Frost 36, Arcane 6"
    },
    "talents": [
     {
@@ -15440,7 +15427,7 @@
      "name": "Frost",
      "points": {
       "Frost": 36,
-      "Arcane": 5
+      "Arcane": 6
      },
      "taken": {
       "135292": 1,
@@ -15456,6 +15443,7 @@
       "135307": 5,
       "135308": 3,
       "135309": 5,
+      "135339": 1,
       "135343": 5
      }
     }
@@ -17391,16 +17379,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 281673,
-     "name": "Loop of Sacrifice",
+     "id": 278019,
+     "name": "Apology Ring",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
-     "icon": "133368"
+     "ilvl": 35,
+     "icon": "133344"
     },
     {
      "slot": "FINGER_2",
@@ -17490,14 +17478,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 31, Frost 2"
+    "trees": "Arcane 32, Frost 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Arcane",
      "points": {
-      "Arcane": 31,
+      "Arcane": 32,
       "Frost": 2
      },
      "taken": {
@@ -17508,7 +17496,7 @@
       "135331": 1,
       "135333": 3,
       "135336": 1,
-      "135337": 1,
+      "135337": 2,
       "135339": 2,
       "135340": 5,
       "135342": 2,
