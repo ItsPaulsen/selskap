@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-23T03:18:14.556Z",
- "checkedAt": "2026-11-23T03:18:14.556Z",
+ "updatedAt": "2026-11-23T04:18:12.567Z",
+ "checkedAt": "2026-11-23T04:18:12.567Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1839,53 +1839,68 @@
     },
     {
      "slot": "BACK",
-     "id": 1733,
-     "name": "Worn Cloak",
-     "quality": "POOR",
+     "id": 14149,
+     "name": "Subterranean Cape",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 18,
      "modelSlot": 16,
-     "icon": "133760",
-     "display": 15272
+     "icon": "133770",
+     "display": 23071
     },
     {
      "slot": "MAIN_HAND",
-     "id": 4564,
-     "name": "Spiked Club of Strength",
+     "id": 276887,
+     "name": "Big Bad Basher",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133489",
-     "display": 6813
+     "icon": "133045",
+     "display": 28526
+    },
+    {
+     "slot": "RANGED",
+     "id": 5346,
+     "name": "Orcish Battle Bow",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Bow",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 14,
+     "icon": "135496"
     }
    ],
-   "ilvl": 8,
+   "ilvl": 10,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/208/48366544-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/208/48366544-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 4"
+    "trees": "Arms 9"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 4
+      "Arms": 9
      },
      "taken": {
+      "135483": 2,
+      "135485": 2,
       "135487": 3,
-      "135488": 1
+      "135488": 2
      }
     }
    ],
@@ -1992,33 +2007,33 @@
     },
     {
      "slot": "FEET",
-     "id": 15012,
-     "name": "Lupine Slippers of the Owl",
-     "quality": "UNCOMMON",
+     "id": 285345,
+     "name": "Feather Padded Treads",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": "Stamina +2 and Armor +16",
      "enchantId": 8481,
      "set": null,
-     "ilvl": 16,
+     "ilvl": 21,
      "modelSlot": 8,
      "icon": "132539",
-     "display": 3713
+     "display": 11146
     },
     {
      "slot": "WRIST",
-     "id": 15306,
-     "name": "Feral Bindings of Stamina",
+     "id": 15452,
+     "name": "Featherbead Bracers",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 16,
+     "ilvl": 18,
      "modelSlot": 9,
-     "icon": "132604",
-     "display": 16371
+     "icon": "132607",
+     "display": 7812
     },
     {
      "slot": "HANDS",
@@ -2052,26 +2067,42 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 4570,
-     "name": "Birchwood Maul of Magic",
+     "id": 276887,
+     "name": "Big Bad Basher",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133052",
-     "display": 8586
+     "icon": "133045",
+     "display": 28526
     }
    ],
-   "ilvl": 7,
+   "ilvl": 9,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-avatar.jpg",
-   "spec": null,
-   "talents": [],
+   "spec": {
+    "name": "Restoration",
+    "trees": "Restoration 9"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Restoration",
+     "points": {
+      "Restoration": 9
+     },
+     "taken": {
+      "134381": 3,
+      "134418": 1,
+      "134419": 5
+     }
+    }
+   ],
    "look": {
     "race": 6,
     "female": false,
@@ -4041,18 +4072,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 286731,
-     "name": "Aggor's Refitted Belt",
+     "id": 2857,
+     "name": "Runed Copper Belt",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 12,
+     "ilvl": 18,
      "modelSlot": 6,
-     "icon": "132498",
-     "display": 4335
+     "icon": "132492",
+     "display": 19499
     },
     {
      "slot": "LEGS",
