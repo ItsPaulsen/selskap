@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-23T01:18:07.216Z",
- "checkedAt": "2026-11-23T01:18:07.216Z",
+ "updatedAt": "2026-11-23T02:18:09.987Z",
+ "checkedAt": "2026-11-23T02:18:09.987Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -16060,19 +16060,34 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "SHOULDER",
+     "id": 10657,
+     "name": "Talbar Mantle",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 26,
+     "modelSlot": 3,
+     "icon": "135040",
+     "display": 19991
+    },
+    {
      "slot": "SHIRT",
-     "id": 2579,
-     "name": "Green Linen Shirt",
+     "id": 2576,
+     "name": "White Linen Shirt",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 14,
+     "ilvl": 7,
      "modelSlot": 4,
-     "icon": "135024",
-     "display": 10861
+     "icon": "135030",
+     "display": 10705
     },
     {
      "slot": "CHEST",
@@ -16207,24 +16222,24 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15444,
-     "name": "Staff of Orgrimmar",
+     "id": 6505,
+     "name": "Crescent Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135225",
-     "display": 28228
+     "icon": "135141",
+     "display": 12286
     },
     {
      "slot": "RANGED",
-     "id": 11288,
-     "name": "Greater Magic Wand",
+     "id": 8071,
+     "name": "Sizzle Stick",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
@@ -16232,25 +16247,26 @@
      "enchantId": null,
      "set": null,
      "ilvl": 23,
-     "icon": "135144"
+     "icon": "135139"
     }
    ],
-   "ilvl": 11,
+   "ilvl": 14,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/51/14052659-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/51/14052659-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 10, Arcane 2"
+    "trees": "Frost 11, Arcane 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 10,
+      "Frost": 11,
       "Arcane": 2
      },
      "taken": {
+      "135297": 1,
       "135304": 3,
       "135308": 3,
       "135309": 4,
