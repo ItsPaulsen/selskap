@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-23T00:18:16.471Z",
- "checkedAt": "2026-11-23T00:18:16.471Z",
+ "updatedAt": "2026-11-23T01:18:07.216Z",
+ "checkedAt": "2026-11-23T01:18:07.216Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -17937,16 +17937,16 @@
     },
     {
      "slot": "NECK",
-     "id": 19159,
-     "name": "Woven Ivy Necklace",
+     "id": 11933,
+     "name": "Imperial Jewel",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134196"
+     "ilvl": 60,
+     "icon": "134131"
     },
     {
      "slot": "SHOULDER",
@@ -17980,18 +17980,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 280073,
-     "name": "Burnished Pridescales",
+     "id": 11926,
+     "name": "Deathdealer Breastplate",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Mail",
+     "enchant": "Attack Power +8 and Armor +32",
+     "enchantId": 8488,
      "set": null,
-     "ilvl": 61,
+     "ilvl": 57,
      "modelSlot": 5,
-     "icon": "132742",
-     "display": 7804
+     "icon": "132629",
+     "display": 22442
     },
     {
      "slot": "WAIST",
@@ -18025,18 +18025,18 @@
     },
     {
      "slot": "FEET",
-     "id": 9637,
-     "name": "Shinkicker Boots",
-     "quality": "UNCOMMON",
+     "id": 13967,
+     "name": "Windreaver Greaves",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
-     "enchant": "Mithril Spurs",
-     "enchantId": 464,
+     "subclass": "Mail",
+     "enchant": "Attack Power +8 and Armor +32",
+     "enchantId": 8488,
      "set": null,
-     "ilvl": 45,
+     "ilvl": 61,
      "modelSlot": 8,
-     "icon": "132588",
-     "display": 11220
+     "icon": "132585",
+     "display": 28604
     },
     {
      "slot": "WRIST",
@@ -18070,16 +18070,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 9533,
-     "name": "Masons Fraternity Ring",
-     "quality": "RARE",
+     "id": 270119,
+     "name": "Dark Iron Signet",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
-     "icon": "133345"
+     "ilvl": 54,
+     "icon": "133346"
     },
     {
      "slot": "FINGER_2",
@@ -18096,6 +18096,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 280060,
+     "name": "Lucky Shovelnose Tuft",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 60,
+     "icon": "132184"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 19120,
      "name": "Rune of the Guard Captain",
      "quality": "UNCOMMON",
@@ -18108,61 +18121,62 @@
      "icon": "134420"
     },
     {
-     "slot": "TRINKET_2",
-     "id": 20130,
-     "name": "Diamond Flask",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 52,
-     "icon": "132788"
-    },
-    {
      "slot": "BACK",
-     "id": 14813,
-     "name": "Warstrike Cape",
-     "quality": "UNCOMMON",
+     "id": 280062,
+     "name": "Cloak of the Fleshborer",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 57,
+     "ilvl": 60,
      "modelSlot": 16,
-     "icon": "133753",
-     "display": 27143
+     "icon": "133763",
+     "display": 23067
     },
     {
      "slot": "MAIN_HAND",
-     "id": 280080,
-     "name": "Claymore of Two Moons",
+     "id": 17705,
+     "name": "Thrash Blade",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Crusader",
+     "enchantId": 1900,
      "set": null,
-     "ilvl": 57,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "135354",
-     "display": 741004
+     "ilvl": 53,
+     "modelSlot": 21,
+     "icon": "135346",
+     "display": 29769
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 15806,
+     "name": "Mirah's Song",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Sword",
+     "enchant": "Crusader",
+     "enchantId": 1900,
+     "set": null,
+     "ilvl": 61,
+     "modelSlot": 22,
+     "icon": "135344",
+     "display": 26494
     },
     {
      "slot": "RANGED",
-     "id": 270106,
-     "name": "Vicious Throwing Stars",
-     "quality": "UNCOMMON",
+     "id": 11629,
+     "name": "Houndmaster's Rifle",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Thrown",
+     "subclass": "Gun",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "135427"
+     "ilvl": 53,
+     "icon": "135616"
     },
     {
      "slot": "TABARD",
@@ -18193,16 +18207,45 @@
      "icon": "132381"
     }
    ],
-   "ilvl": 54,
+   "ilvl": 56,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
-    "name": "Arms",
-    "trees": "Arms 32, Fury 16"
+    "name": "Fury",
+    "trees": "Fury 32, Arms 18"
    },
    "talents": [
     {
      "active": true,
+     "name": "Fury",
+     "points": {
+      "Fury": 32,
+      "Arms": 18
+     },
+     "taken": {
+      "135458": 1,
+      "135459": 3,
+      "135461": 1,
+      "135462": 4,
+      "135463": 2,
+      "135464": 5,
+      "135468": 5,
+      "135470": 5,
+      "135478": 2,
+      "135480": 1,
+      "135481": 3,
+      "135482": 1,
+      "135483": 2,
+      "135484": 3,
+      "135485": 3,
+      "135487": 3,
+      "135489": 3,
+      "135508": 2,
+      "145966": 1
+     }
+    },
+    {
+     "active": false,
      "name": "Arms",
      "points": {
       "Arms": 32,
@@ -18226,34 +18269,6 @@
       "135489": 3,
       "141974": 2,
       "142604": 2,
-      "145966": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Fury",
-     "points": {
-      "Fury": 31,
-      "Arms": 17
-     },
-     "taken": {
-      "135458": 1,
-      "135459": 3,
-      "135461": 1,
-      "135462": 3,
-      "135463": 2,
-      "135464": 5,
-      "135468": 5,
-      "135470": 5,
-      "135478": 2,
-      "135481": 3,
-      "135482": 1,
-      "135483": 2,
-      "135484": 3,
-      "135485": 3,
-      "135487": 3,
-      "135489": 3,
-      "135508": 2,
       "145966": 1
      }
     }
