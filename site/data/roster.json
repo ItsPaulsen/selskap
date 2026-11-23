@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-23T22:17:43.106Z",
- "checkedAt": "2026-11-23T22:17:43.106Z",
+ "updatedAt": "2026-11-23T23:17:33.285Z",
+ "checkedAt": "2026-11-23T23:17:33.285Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5075,7 +5075,7 @@
    "id": 2401182,
    "name": "Funeral Planner",
    "slug": "funeral-planner",
-   "level": 49,
+   "level": 50,
    "classId": 5,
    "raceId": 5,
    "rank": 3,
@@ -5110,18 +5110,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 7712,
-     "name": "Mantle of Doan",
+     "id": 10063,
+     "name": "Duskwoven Amice of the Elder",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 39,
+     "ilvl": 51,
      "modelSlot": 3,
-     "icon": "135036",
-     "display": 4488
+     "icon": "135049",
+     "display": 10177
     },
     {
      "slot": "SHIRT",
@@ -5140,33 +5140,33 @@
     },
     {
      "slot": "CHEST",
-     "id": 9623,
-     "name": "Civinad Robes",
-     "quality": "RARE",
+     "id": 17775,
+     "name": "Acumen Robes",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 37,
+     "ilvl": 49,
      "modelSlot": 20,
-     "icon": "132659",
-     "display": 14760
+     "icon": "132690",
+     "display": 29950
     },
     {
      "slot": "WAIST",
-     "id": 253885,
-     "name": "Novice Arcanist's Sash",
+     "id": 17755,
+     "name": "Satyrmane Sash",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 50,
      "modelSlot": 6,
-     "icon": "236919",
-     "display": 715236
+     "icon": "132513",
+     "display": 10875
     },
     {
      "slot": "LEGS",
@@ -5230,8 +5230,8 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 286428,
-     "name": "Band of Bossman",
+     "id": 275043,
+     "name": "Bloodmaster's Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -5239,7 +5239,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 45,
-     "icon": "133375"
+     "icon": "133367"
     },
     {
      "slot": "FINGER_2",
@@ -5256,16 +5256,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 280766,
-     "name": "Satchel of Potions",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
-     "icon": "133633"
+     "ilvl": 51,
+     "icon": "134891"
     },
     {
      "slot": "TRINKET_2",
@@ -5282,55 +5282,69 @@
     },
     {
      "slot": "BACK",
-     "id": 274149,
-     "name": "Thornweaver Drape",
+     "id": 19121,
+     "name": "Deep Woodlands Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Armor +60",
-     "enchantId": 884,
-     "set": null,
-     "ilvl": 30,
-     "modelSlot": 16,
-     "icon": "133763",
-     "display": 23008
-    },
-    {
-     "slot": "MAIN_HAND",
-     "id": 279853,
-     "name": "Stick No Rock",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "135159",
-     "display": 741073
+     "ilvl": 51,
+     "modelSlot": 16,
+     "icon": "133769",
+     "display": 31632
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 6691,
+     "name": "Swinetusk Shank",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Dagger",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 35,
+     "modelSlot": 21,
+     "icon": "133723",
+     "display": 12880
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 6803,
+     "name": "Prophetic Cane",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 44,
+     "modelSlot": 23,
+     "icon": "135138",
+     "display": 15430
     },
     {
      "slot": "RANGED",
-     "id": 10766,
-     "name": "Plaguerot Sprig",
+     "id": 274655,
+     "name": "Peacekeeper Wand",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
-     "icon": "135465"
+     "ilvl": 48,
+     "icon": "135475"
     }
    ],
-   "ilvl": 39,
+   "ilvl": 45,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 38, Discipline 3"
+    "trees": "Shadow Magic 38, Discipline 5"
    },
    "talents": [
     {
@@ -5338,7 +5352,7 @@
      "name": "Shadow Magic",
      "points": {
       "Shadow Magic": 38,
-      "Discipline": 3
+      "Discipline": 5
      },
      "taken": {
       "135347": 1,
@@ -5355,7 +5369,7 @@
       "135361": 1,
       "135362": 5,
       "135363": 5,
-      "135379": 3,
+      "135379": 5,
       "142597": 5
      }
     },
@@ -5364,10 +5378,10 @@
      "name": "Holy",
      "points": {
       "Holy": 32,
-      "Discipline": 9
+      "Discipline": 10
      },
      "taken": {
-      "135367": 4,
+      "135367": 5,
       "135379": 5,
       "135381": 1,
       "135382": 3,
@@ -5705,7 +5719,7 @@
    "id": 119754681,
    "name": "Grieg Orius",
    "slug": "grieg-orius",
-   "level": 13,
+   "level": 16,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -5914,7 +5928,7 @@
    "id": 12168933,
    "name": "Grisner Lifestomper",
    "slug": "grisner-lifestomper",
-   "level": 53,
+   "level": 54,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -6544,18 +6558,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 275737,
-     "name": "Hermit's Pauldron",
+     "id": 18686,
+     "name": "Bone Golem Shoulders",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
+     "ilvl": 62,
      "modelSlot": 3,
-     "icon": "135042",
-     "display": 740682
+     "icon": "135034",
+     "display": 4455
     },
     {
      "slot": "SHIRT",
@@ -6716,15 +6730,15 @@
     },
     {
      "slot": "BACK",
-     "id": 15789,
-     "name": "Deep River Cloak",
-     "quality": "UNCOMMON",
+     "id": 19083,
+     "name": "Frostwolf Legionnaire's Cloak",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 56,
+     "ilvl": 60,
      "modelSlot": 16,
      "icon": "133768",
      "display": 26468
@@ -8929,7 +8943,7 @@
    "id": 8743920,
    "name": "Kefir Peon",
    "slug": "kefir-peon",
-   "level": 41,
+   "level": 42,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -9184,14 +9198,15 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/240/8743920-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 31"
+    "trees": "Restoration 31, Enhancement 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 31
+      "Restoration": 31,
+      "Enhancement": 2
      },
      "taken": {
       "134185": 1,
@@ -9205,7 +9220,8 @@
       "134194": 1,
       "134195": 3,
       "134199": 4,
-      "134200": 5
+      "134200": 5,
+      "134214": 2
      }
     }
    ],
@@ -9248,7 +9264,7 @@
    "id": 3030006,
    "name": "Kefir Warrior",
    "slug": "kefir-warrior",
-   "level": 41,
+   "level": 42,
    "classId": 1,
    "raceId": 8,
    "rank": 3,
@@ -9388,18 +9404,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 4075,
-     "name": "Mail Combat Gauntlets",
+     "id": 4063,
+     "name": "Imperial Leather Gloves",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
+     "ilvl": 43,
      "modelSlot": 10,
      "icon": "132959",
-     "display": 23968
+     "display": 10728
     },
     {
      "slot": "FINGER_1",
@@ -9503,7 +9519,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/246/3030006-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 28, Fury 4"
+    "trees": "Arms 28, Fury 5"
    },
    "talents": [
     {
@@ -9511,10 +9527,10 @@
      "name": "Arms",
      "points": {
       "Arms": 28,
-      "Fury": 4
+      "Fury": 5
      },
      "taken": {
-      "135470": 4,
+      "135470": 5,
       "135475": 5,
       "135476": 1,
       "135478": 2,
@@ -9877,7 +9893,7 @@
    "id": 812669,
    "name": "Klementin Nen",
    "slug": "klementin-nen",
-   "level": 51,
+   "level": 52,
    "classId": 1,
    "raceId": 5,
    "rank": 0,
@@ -10559,7 +10575,7 @@
    "id": 5828798,
    "name": "Lib Nis",
    "slug": "lib-nis",
-   "level": 57,
+   "level": 58,
    "classId": 7,
    "raceId": 6,
    "rank": 2,
@@ -11990,7 +12006,7 @@
    "id": 3650102,
    "name": "Ludine Skaar",
    "slug": "ludine-skaar",
-   "level": 51,
+   "level": 52,
    "classId": 5,
    "raceId": 5,
    "rank": 2,
@@ -12956,7 +12972,7 @@
    "id": 13493263,
    "name": "Metoprolol Sandoz",
    "slug": "metoprolol-sandoz",
-   "level": 46,
+   "level": 47,
    "classId": 4,
    "raceId": 5,
    "rank": 3,
@@ -13096,18 +13112,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 7690,
-     "name": "Ebon Vise",
-     "quality": "RARE",
+     "id": 15383,
+     "name": "Rageclaw Gloves of the Tiger",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +3 and Armor +24",
      "enchantId": 8484,
      "set": null,
-     "ilvl": 35,
+     "ilvl": 48,
      "modelSlot": 10,
-     "icon": "132966",
-     "display": 7731
+     "icon": "132956",
+     "display": 15415
     },
     {
      "slot": "FINGER_1",
@@ -13124,16 +13140,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 277210,
-     "name": "Pyrewood Signet Ring",
+     "id": 9533,
+     "name": "Masons Fraternity Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 25,
-     "icon": "133344"
+     "ilvl": 49,
+     "icon": "133345"
     },
     {
      "slot": "TRINKET_1",
@@ -13147,6 +13163,19 @@
      "set": null,
      "ilvl": 30,
      "icon": "237431"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 11122,
+     "name": "Carrot on a Stick",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 50,
+     "icon": "134010"
     },
     {
      "slot": "BACK",
@@ -13195,31 +13224,31 @@
     },
     {
      "slot": "RANGED",
-     "id": 3463,
-     "name": "Silver Star",
-     "quality": "UNCOMMON",
+     "id": 274643,
+     "name": "Gutcutter Hatchet",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Thrown",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
-     "icon": "132330"
+     "ilvl": 48,
+     "icon": "135422"
     }
    ],
-   "ilvl": 38,
+   "ilvl": 44,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/15/13493263-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/15/13493263-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 31, Assassination 5"
+    "trees": "Combat 33, Assassination 5"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 31,
+      "Combat": 33,
       "Assassination": 5
      },
      "taken": {
@@ -13234,7 +13263,7 @@
       "135266": 2,
       "135267": 3,
       "135268": 3,
-      "135270": 2,
+      "135270": 4,
       "135271": 2,
       "145370": 1,
       "145965": 2
@@ -13288,7 +13317,7 @@
    "id": 15490383,
    "name": "Miza Morgoth",
    "slug": "miza-morgoth",
-   "level": 51,
+   "level": 52,
    "classId": 9,
    "raceId": 2,
    "rank": 2,
@@ -13338,18 +13367,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 17775,
-     "name": "Acumen Robes",
-     "quality": "UNCOMMON",
+     "id": 20530,
+     "name": "Robes of Servitude",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 52,
      "modelSlot": 20,
-     "icon": "132690",
-     "display": 29950
+     "icon": "132651",
+     "display": 32948
     },
     {
      "slot": "WAIST",
@@ -13454,16 +13483,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
-     "quality": "UNCOMMON",
+     "id": 20534,
+     "name": "Abyss Shard",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134891"
+     "ilvl": 52,
+     "icon": "134072"
     },
     {
      "slot": "TRINKET_2",
@@ -13495,33 +13524,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 279886,
-     "name": "Sacrificial Sword",
+     "id": 20536,
+     "name": "Soul Harvester",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Sword",
+     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
-     "modelSlot": 21,
-     "icon": "135350",
-     "display": 741001
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 15108,
-     "name": "Orb of Dar'Orahil",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 40,
-     "modelSlot": 23,
-     "icon": "134335",
-     "display": 25072
+     "ilvl": 52,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135358",
+     "display": 33087
     },
     {
      "slot": "RANGED",
@@ -13537,19 +13552,19 @@
      "icon": "135465"
     }
    ],
-   "ilvl": 43,
+   "ilvl": 45,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/79/15490383-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/79/15490383-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 34, Demonology 7"
+    "trees": "Affliction 36, Demonology 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 34,
+      "Affliction": 36,
       "Demonology": 7
      },
      "taken": {
@@ -13567,7 +13582,8 @@
       "135452": 2,
       "135454": 1,
       "135455": 5,
-      "135456": 5
+      "135456": 5,
+      "142628": 2
      }
     }
    ],
@@ -13617,18 +13633,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 6686,
-     "name": "Tusken Helm",
-     "quality": "RARE",
+     "id": 4048,
+     "name": "Emblazoned Hat",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
+     "ilvl": 31,
      "modelSlot": 1,
-     "icon": "133077",
-     "display": 15492
+     "icon": "133117",
+     "display": 15904
     },
     {
      "slot": "NECK",
@@ -13806,19 +13822,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6256,
-     "name": "Fishing Pole",
+     "id": 6365,
+     "name": "Strong Fishing Pole",
      "quality": "COMMON",
      "itemClass": 2,
      "subclass": "Fishing Pole",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
+     "ilvl": 10,
      "twoHand": true,
      "modelSlot": 17,
      "icon": "132932",
-     "display": 20730
+     "display": 7453
     },
     {
      "slot": "RANGED",
@@ -15262,7 +15278,7 @@
    "id": 3705659,
    "name": "Ravi Åli",
    "slug": "ravi-%C3%A5li",
-   "level": 59,
+   "level": 60,
    "classId": 2,
    "raceId": 5,
    "rank": 2,
@@ -15519,7 +15535,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/59/3705659-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 31, Holy 12, Protection 7"
+    "trees": "Retribution 31, Holy 12, Protection 8"
    },
    "talents": [
     {
@@ -15528,13 +15544,13 @@
      "points": {
       "Retribution": 31,
       "Holy": 12,
-      "Protection": 7
+      "Protection": 8
      },
      "taken": {
       "134826": 1,
       "134827": 5,
       "134829": 5,
-      "135163": 2,
+      "135163": 3,
       "135222": 1,
       "135223": 3,
       "135224": 1,
@@ -16202,7 +16218,7 @@
    "id": 3802773,
    "name": "Saez Blink",
    "slug": "saez-blink",
-   "level": 42,
+   "level": 44,
    "classId": 8,
    "raceId": 2,
    "rank": 3,
@@ -16520,7 +16536,7 @@
    "id": 14052659,
    "name": "Senpraks Hammer",
    "slug": "senpraks-hammer",
-   "level": 23,
+   "level": 24,
    "classId": 8,
    "raceId": 2,
    "rank": 3,
@@ -16632,18 +16648,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 10919,
-     "name": "Apothecary Gloves",
+     "id": 279877,
+     "name": "Blight Gloves",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 24,
      "modelSlot": 10,
-     "icon": "132940",
-     "display": 20476
+     "icon": "132955",
+     "display": 9399
     },
     {
      "slot": "FINGER_1",
@@ -16660,16 +16676,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 5351,
-     "name": "Bounty Hunter's Ring",
+     "id": 279867,
+     "name": "Slain Baron's Signet",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
-     "icon": "133343"
+     "ilvl": 23,
+     "icon": "133361"
     },
     {
      "slot": "BACK",
@@ -16693,8 +16709,8 @@
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Intellect +5",
+     "enchantId": 723,
      "set": null,
      "ilvl": 24,
      "twoHand": true,
@@ -16721,14 +16737,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/51/14052659-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 12, Arcane 2"
+    "trees": "Frost 13, Arcane 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 12,
+      "Frost": 13,
       "Arcane": 2
      },
      "taken": {
@@ -16736,7 +16752,7 @@
       "135304": 3,
       "135307": 1,
       "135308": 3,
-      "135309": 4,
+      "135309": 5,
       "135345": 2
      }
     }
@@ -17722,7 +17738,7 @@
    "id": 6660414,
    "name": "Thomas Andre",
    "slug": "thomas-andre",
-   "level": 43,
+   "level": 44,
    "classId": 8,
    "raceId": 8,
    "rank": 3,
@@ -18794,7 +18810,7 @@
    "id": 2755633,
    "name": "Tsar Il",
    "slug": "tsar-il",
-   "level": 42,
+   "level": 43,
    "classId": 2,
    "raceId": 5,
    "rank": 2,
@@ -19856,6 +19872,13 @@
    "slug": "tore-pang",
    "name": "Tore Pang",
    "reached": "2026-11-23T09:41:00.000Z"
+  },
+  {
+   "at": "2026-11-23T23:17:33.285Z",
+   "type": "max",
+   "slug": "ravi-%C3%A5li",
+   "name": "Ravi Åli",
+   "reached": "2026-11-23T22:12:00.000Z"
   }
  ],
  "fame": {
@@ -20351,6 +20374,74 @@
     "tine-meieri": 60,
     "tore-pang": 60,
     "tsar-il": 42,
+    "wayover-time": 47,
+    "went-raw": 42
+   }
+  },
+  {
+   "at": "2026-11-23T23:17:33.285Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 55,
+    "baal-roch": 37,
+    "bikso-corpserun": 52,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 20,
+    "ekta-pus": 20,
+    "er-at": 57,
+    "etiportals-eti": 10,
+    "etirel-eti": 56,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 43,
+    "faxe-kandi": 27,
+    "fez-kriger": 13,
+    "fezeles-il": 60,
+    "flexi-jr": 53,
+    "funeral-planner": 50,
+    "ginger-marstein": 5,
+    "glim-rande": 23,
+    "grieg-orius": 16,
+    "grisner-lifestomper": 54,
+    "gul-vik": 25,
+    "henth-eh": 60,
+    "holy-xx": 60,
+    "hvetemel-gibson": 26,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 55,
+    "kala-lala": 35,
+    "kefir-peon": 42,
+    "kefir-warrior": 42,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 52,
+    "lib-nes": 40,
+    "lib-nis": 58,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 21,
+    "ludine-skaar": 52,
+    "melkebart-purseweaver": 24,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 47,
+    "miza-morgoth": 52,
+    "moonkyd-luffy": 35,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 33,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 43,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 52,
+    "rykkinn-berger": 21,
+    "saez-blink": 44,
+    "senpraks-hammer": 24,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 55,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 44,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 43,
     "wayover-time": 47,
     "went-raw": 42
    }
