@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-23T07:17:19.964Z",
- "checkedAt": "2026-11-23T07:17:19.964Z",
+ "updatedAt": "2026-11-23T09:17:22.358Z",
+ "checkedAt": "2026-11-23T09:17:22.358Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3710,14 +3710,15 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/94/12968030-avatar.jpg",
    "spec": {
     "name": "Fury",
-    "trees": "Fury 33"
+    "trees": "Fury 33, Arms 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Fury",
      "points": {
-      "Fury": 33
+      "Fury": 33,
+      "Arms": 1
      },
      "taken": {
       "135457": 1,
@@ -3729,6 +3730,7 @@
       "135468": 5,
       "135470": 5,
       "135484": 3,
+      "135487": 1,
       "135508": 2,
       "135509": 1,
       "145966": 1
@@ -6664,18 +6666,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 10751,
-     "name": "Gemburst Circlet",
+     "id": 260212,
+     "name": "Bad Hat",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 54,
+     "ilvl": 56,
      "modelSlot": 1,
-     "icon": "132767",
-     "display": 19920
+     "icon": "133152",
+     "display": 15907
     },
     {
      "slot": "NECK",
@@ -6825,16 +6827,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 13178,
-     "name": "Rosewine Circle",
+     "id": 16058,
+     "name": "Fordring's Seal",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "133364"
+     "ilvl": 63,
+     "icon": "133361"
     },
     {
      "slot": "TRINKET_1",
@@ -7766,18 +7768,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 11469,
-     "name": "Bloodband Bracers",
-     "quality": "UNCOMMON",
+     "id": 12626,
+     "name": "Funeral Cuffs",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
+     "ilvl": 59,
      "modelSlot": 9,
-     "icon": "132612",
-     "display": 14594
+     "icon": "132606",
+     "display": 14618
     },
     {
      "slot": "HANDS",
@@ -7809,16 +7811,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 270081,
-     "name": "Purified Ring",
+     "id": 12545,
+     "name": "Eye of Orgrimmar",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
-     "icon": "133343"
+     "ilvl": 60,
+     "icon": "133347"
     },
     {
      "slot": "TRINKET_1",
@@ -7835,16 +7837,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 11122,
-     "name": "Carrot on a Stick",
-     "quality": "UNCOMMON",
+     "id": 12930,
+     "name": "Briarwood Reed",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "134010"
+     "ilvl": 60,
+     "icon": "134413"
     },
     {
      "slot": "BACK",
@@ -7905,19 +7907,19 @@
      "icon": "135463"
     }
    ],
-   "ilvl": 50,
+   "ilvl": 52,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/125/10510205-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/125/10510205-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 31, Fire 16, Frost 3"
+    "trees": "Arcane 32, Fire 16, Frost 3"
    },
    "talents": [
     {
      "active": true,
      "name": "Arcane",
      "points": {
-      "Arcane": 31,
+      "Arcane": 32,
       "Fire": 16,
       "Frost": 3
      },
@@ -7935,7 +7937,7 @@
       "135331": 1,
       "135333": 3,
       "135336": 1,
-      "135337": 2,
+      "135337": 3,
       "135339": 2,
       "135340": 5,
       "135342": 2,
@@ -7947,8 +7949,8 @@
      "active": false,
      "name": "Frost",
      "points": {
-      "Frost": 31,
-      "Arcane": 13
+      "Frost": 34,
+      "Arcane": 17
      },
      "taken": {
       "135292": 1,
@@ -7963,11 +7965,12 @@
       "135302": 3,
       "135305": 2,
       "135306": 3,
-      "135307": 2,
+      "135307": 5,
       "135308": 3,
       "135310": 2,
       "135332": 3,
-      "135337": 1,
+      "135333": 2,
+      "135337": 3,
       "135340": 5,
       "135342": 2,
       "135345": 2
