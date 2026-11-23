@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-23T20:17:35.706Z",
- "checkedAt": "2026-11-23T20:17:35.706Z",
+ "updatedAt": "2026-11-23T21:17:29.978Z",
+ "checkedAt": "2026-11-23T21:17:29.978Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1011,7 +1011,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Fury 11"
+    "trees": "Protection 31, Fury 12"
    },
    "talents": [
     {
@@ -1019,10 +1019,10 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Fury": 11
+      "Fury": 12
      },
      "taken": {
-      "135465": 1,
+      "135465": 2,
       "135468": 5,
       "135470": 5,
       "135490": 1,
@@ -9485,16 +9485,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 274084,
-     "name": "Quilboar Blaster",
-     "quality": "RARE",
+     "id": 4086,
+     "name": "Flash Rifle",
+     "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Gun",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
-     "icon": "135614"
+     "ilvl": 37,
+     "icon": "135616"
     }
    ],
    "ilvl": 35,
@@ -11343,16 +11343,16 @@
     },
     {
      "slot": "NECK",
-     "id": 19159,
-     "name": "Woven Ivy Necklace",
+     "id": 15411,
+     "name": "Mark of Fordring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134196"
+     "ilvl": 63,
+     "icon": "133440"
     },
     {
      "slot": "SHOULDER",
@@ -11528,18 +11528,18 @@
     },
     {
      "slot": "BACK",
-     "id": 6314,
-     "name": "Wolfmaster Cape",
+     "id": 13340,
+     "name": "Cape of the Black Baron",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 63,
      "modelSlot": 16,
-     "icon": "133762",
-     "display": 23002
+     "icon": "133772",
+     "display": 24013
     },
     {
      "slot": "MAIN_HAND",
@@ -11599,7 +11599,7 @@
      "icon": "135661"
     }
    ],
-   "ilvl": 53,
+   "ilvl": 56,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-avatar.jpg",
    "spec": {
@@ -11982,18 +11982,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 9940,
-     "name": "Abjurer's Hood of the Prophet",
-     "quality": "UNCOMMON",
+     "id": 9470,
+     "name": "Bad Mojo Mask",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
+     "ilvl": 49,
      "modelSlot": 1,
-     "icon": "133131",
-     "display": 27799
+     "icon": "132482",
+     "display": 18689
     },
     {
      "slot": "NECK",
@@ -12156,16 +12156,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
+     "id": 11122,
+     "name": "Carrot on a Stick",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134891"
+     "ilvl": 50,
+     "icon": "134010"
     },
     {
      "slot": "TRINKET_2",
@@ -12197,58 +12197,86 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 17710,
-     "name": "Charstone Dirk",
+     "id": 11922,
+     "name": "Blood-Etched Blade",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 54,
+     "ilvl": 57,
      "modelSlot": 21,
-     "icon": "135650",
-     "display": 29872
+     "icon": "135651",
+     "display": 25609
     },
     {
      "slot": "OFF_HAND",
-     "id": 273052,
-     "name": "Ponderous Orb",
+     "id": 287016,
+     "name": "Shadow-Seer Orb",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
+     "ilvl": 45,
      "modelSlot": 23,
      "icon": "134336",
-     "display": 737809
+     "display": 24122
     },
     {
      "slot": "RANGED",
-     "id": 274655,
-     "name": "Peacekeeper Wand",
+     "id": 20082,
+     "name": "Woestave",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
-     "icon": "135475"
+     "ilvl": 52,
+     "icon": "135471"
     }
    ],
    "ilvl": 48,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-avatar.jpg",
    "spec": {
-    "name": "Holy",
-    "trees": "Holy 34, Discipline 9"
+    "name": "Shadow Magic",
+    "trees": "Shadow Magic 31, Discipline 12"
    },
    "talents": [
     {
      "active": true,
+     "name": "Shadow Magic",
+     "points": {
+      "Shadow Magic": 31,
+      "Discipline": 12
+     },
+     "taken": {
+      "135347": 1,
+      "135348": 5,
+      "135349": 2,
+      "135350": 1,
+      "135351": 3,
+      "135353": 2,
+      "135354": 1,
+      "135355": 2,
+      "135356": 1,
+      "135359": 2,
+      "135360": 2,
+      "135363": 5,
+      "135367": 3,
+      "135373": 1,
+      "135374": 1,
+      "135379": 5,
+      "135380": 2,
+      "142597": 4
+     }
+    },
+    {
+     "active": false,
      "name": "Holy",
      "points": {
       "Holy": 34,
@@ -12269,33 +12297,6 @@
       "135393": 5,
       "135396": 3,
       "142601": 5
-     }
-    },
-    {
-     "active": false,
-     "name": "Shadow Magic",
-     "points": {
-      "Shadow Magic": 31,
-      "Discipline": 11
-     },
-     "taken": {
-      "135347": 1,
-      "135348": 5,
-      "135349": 2,
-      "135350": 1,
-      "135351": 3,
-      "135353": 2,
-      "135354": 1,
-      "135355": 2,
-      "135356": 1,
-      "135359": 2,
-      "135360": 2,
-      "135363": 5,
-      "135367": 3,
-      "135374": 1,
-      "135379": 5,
-      "135380": 2,
-      "142597": 4
      }
     }
    ],
@@ -15634,16 +15635,16 @@
     },
     {
      "slot": "NECK",
-     "id": 279833,
-     "name": "Courier's Clasp",
+     "id": 20037,
+     "name": "Arcane Crystal Pendant",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
-     "icon": "133302"
+     "ilvl": 52,
+     "icon": "134135"
     },
     {
      "slot": "SHOULDER",
@@ -15819,18 +15820,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 279886,
-     "name": "Sacrificial Sword",
+     "id": 20035,
+     "name": "Glacial Spike",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Sword",
+     "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 52,
      "modelSlot": 21,
-     "icon": "135350",
-     "display": 741001
+     "icon": "135642",
+     "display": 32592
     },
     {
      "slot": "OFF_HAND",
@@ -15861,7 +15862,7 @@
      "icon": "135463"
     }
    ],
-   "ilvl": 46,
+   "ilvl": 47,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-avatar.jpg",
    "spec": {
@@ -18032,16 +18033,16 @@
     },
     {
      "slot": "NECK",
-     "id": 19159,
-     "name": "Woven Ivy Necklace",
+     "id": 11755,
+     "name": "Verek's Collar",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134196"
+     "ilvl": 56,
+     "icon": "133684"
     },
     {
      "slot": "SHOULDER",
@@ -18052,7 +18053,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (2/8)",
+     "set": "Shadowcraft Armor (1/8)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135038",
@@ -18075,18 +18076,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 16713,
-     "name": "Shadowcraft Belt",
+     "id": 280070,
+     "name": "Veilpiercer Girdle",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (2/8)",
-     "ilvl": 58,
+     "set": null,
+     "ilvl": 61,
      "modelSlot": 6,
-     "icon": "132492",
-     "display": 14853
+     "icon": "132515",
+     "display": 5468
     },
     {
      "slot": "LEGS",
@@ -18150,15 +18151,15 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 275044,
-     "name": "Bloodsport Band",
+     "id": 22255,
+     "name": "Magma Forged Band",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
+     "ilvl": 57,
      "icon": "133346"
     },
     {
@@ -18189,16 +18190,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 19120,
-     "name": "Rune of the Guard Captain",
-     "quality": "UNCOMMON",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134420"
+     "ilvl": 58,
+     "icon": "133434"
     },
     {
      "slot": "BACK",
@@ -18260,7 +18261,7 @@
      "display": 736793
     }
    ],
-   "ilvl": 56,
+   "ilvl": 57,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-avatar.jpg",
    "spec": {
