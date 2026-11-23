@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-23T02:47:21.339Z",
- "checkedAt": "2026-11-23T02:47:21.339Z",
+ "updatedAt": "2026-11-23T03:18:14.556Z",
+ "checkedAt": "2026-11-23T03:18:14.556Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -4008,13 +4008,213 @@
    "classId": 1,
    "raceId": 2,
    "rank": 3,
-   "gear": null,
-   "ilvl": null,
-   "render": null,
-   "avatar": null,
-   "spec": null,
-   "talents": [],
-   "look": null
+   "gear": [
+    {
+     "slot": "SHIRT",
+     "id": 6125,
+     "name": "Brawler's Harness",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 4,
+     "icon": "132719",
+     "display": 9182
+    },
+    {
+     "slot": "CHEST",
+     "id": 3471,
+     "name": "Copper Chain Vest",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 10,
+     "modelSlot": 5,
+     "icon": "132624",
+     "display": 13090
+    },
+    {
+     "slot": "WAIST",
+     "id": 286731,
+     "name": "Aggor's Refitted Belt",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 12,
+     "modelSlot": 6,
+     "icon": "132498",
+     "display": 4335
+    },
+    {
+     "slot": "LEGS",
+     "id": 3473,
+     "name": "Runed Copper Pants",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 13,
+     "modelSlot": 7,
+     "icon": "134583",
+     "display": 22459
+    },
+    {
+     "slot": "FEET",
+     "id": 3469,
+     "name": "Copper Chain Boots",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 10,
+     "modelSlot": 8,
+     "icon": "132535",
+     "display": 23528
+    },
+    {
+     "slot": "WRIST",
+     "id": 281272,
+     "name": "Brog's Friendship Bracelet",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 10,
+     "modelSlot": 9,
+     "icon": "132602",
+     "display": 4331
+    },
+    {
+     "slot": "HANDS",
+     "id": 3472,
+     "name": "Runed Copper Gauntlets",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 12,
+     "modelSlot": 10,
+     "icon": "132938",
+     "display": 25850
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 281268,
+     "name": "Depleted Ritual Band",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 9,
+     "icon": "133348"
+    },
+    {
+     "slot": "BACK",
+     "id": 4944,
+     "name": "Handsewn Cloak",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 12,
+     "modelSlot": 16,
+     "icon": "133763",
+     "display": 23104
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 3488,
+     "name": "Copper Battle Axe",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Axe",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 13,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135420",
+     "display": 8516
+    }
+   ],
+   "ilvl": 7,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/154/76683674-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/154/76683674-avatar.jpg",
+   "spec": {
+    "name": "Arms",
+    "trees": "Arms 9"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Arms",
+     "points": {
+      "Arms": 9
+     },
+     "taken": {
+      "135483": 2,
+      "135485": 2,
+      "135487": 3,
+      "135489": 2
+     }
+    }
+   ],
+   "look": {
+    "race": 2,
+    "female": false,
+    "custom": [
+     [
+      19,
+      355
+     ],
+     [
+      20,
+      389
+     ],
+     [
+      21,
+      402
+     ],
+     [
+      22,
+      420
+     ],
+     [
+      824,
+      9275
+     ],
+     [
+      877,
+      9825
+     ],
+     [
+      9493,
+      78926
+     ]
+    ]
+   }
   },
   {
    "id": 2716046,
@@ -19401,70 +19601,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-21T23:18:10.975Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 53,
-    "baal-roch": 37,
-    "bikso-corpserun": 51,
-    "denth-eh": 9,
-    "ekta-ekta": 60,
-    "er-at": 53,
-    "etirel-eti": 53,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 43,
-    "faxe-kandi": 27,
-    "fez-kriger": 4,
-    "fezeles-il": 60,
-    "flexi-jr": 49,
-    "funeral-planner": 46,
-    "ginger-marstein": 5,
-    "glim-rande": 23,
-    "grisner-lifestomper": 50,
-    "gul-vik": 25,
-    "henth-eh": 60,
-    "holy-xx": 59,
-    "hvetemel-gibson": 26,
-    "iwearcape-irl": 60,
-    "jax-hero": 56,
-    "julegris-purseweaver": 52,
-    "kala-lala": 35,
-    "kefir-peon": 39,
-    "kefir-warrior": 39,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 46,
-    "lib-nes": 39,
-    "lib-nis": 54,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 58,
-    "lucky-hollowlight": 21,
-    "ludine-skaar": 48,
-    "melkebart-purseweaver": 24,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 44,
-    "miza-morgoth": 47,
-    "moonkyd-luffy": 35,
-    "morgana-skullflame": 59,
-    "paladin-haugen": 33,
-    "penth-eh": 5,
-    "progg-ironhorn": 59,
-    "quarion-blessyou": 40,
-    "ravi-%C3%A5li": 57,
-    "ru-en": 48,
-    "rykkinn-berger": 21,
-    "saez-blink": 41,
-    "senpraks-hammer": 16,
-    "sham-shoepile": 20,
-    "shrouded-vanish": 53,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 42,
-    "tine-meieri": 59,
-    "tore-pang": 57,
-    "tsar-il": 41,
-    "wayover-time": 45,
-    "went-raw": 42
-   }
-  },
   {
    "at": "2026-11-22T03:18:09.998Z",
    "levels": {
