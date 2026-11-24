@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-24T13:18:01.842Z",
- "checkedAt": "2026-11-24T13:18:01.842Z",
+ "updatedAt": "2026-11-24T14:17:52.991Z",
+ "checkedAt": "2026-11-24T14:17:52.991Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1736,6 +1736,19 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "NECK",
+     "id": 273088,
+     "name": "Snake Eye Kaleidoscope",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 22,
+     "icon": "133884"
+    },
+    {
      "slot": "SHOULDER",
      "id": 1744,
      "name": "Laced Mail Shoulderpads",
@@ -1772,8 +1785,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 23,
      "modelSlot": 5,
@@ -1797,48 +1810,48 @@
     },
     {
      "slot": "LEGS",
-     "id": 1943,
-     "name": "Goblin Mail Leggings",
-     "quality": "UNCOMMON",
+     "id": 10410,
+     "name": "Leggings of the Fang",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 19,
+     "set": "Embrace of the Viper (2/5)",
+     "ilvl": 22,
      "modelSlot": 7,
-     "icon": "134583",
-     "display": 697
+     "icon": "134591",
+     "display": 11838
     },
     {
      "slot": "FEET",
-     "id": 6459,
-     "name": "Savage Trodders",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
-     "set": null,
-     "ilvl": 23,
-     "modelSlot": 8,
-     "icon": "132535",
-     "display": 11935
-    },
-    {
-     "slot": "WRIST",
-     "id": 9785,
-     "name": "Raider's Bracers of Stamina",
+     "id": 270009,
+     "name": "Safety Boots",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 17,
+     "ilvl": 20,
+     "modelSlot": 8,
+     "icon": "132535",
+     "display": 2928
+    },
+    {
+     "slot": "WRIST",
+     "id": 286981,
+     "name": "Death Bindings",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 21,
      "modelSlot": 9,
-     "icon": "132612",
-     "display": 14890
+     "icon": "132605",
+     "display": 26928
     },
     {
      "slot": "HANDS",
@@ -1847,9 +1860,9 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
-     "set": "Embrace of the Viper (1/5)",
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
+     "set": "Embrace of the Viper (2/5)",
      "ilvl": 19,
      "modelSlot": 10,
      "icon": "132952",
@@ -1885,9 +1898,9 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 276887,
-     "name": "Big Bad Basher",
-     "quality": "UNCOMMON",
+     "id": 270018,
+     "name": "Hammerbone",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Mace",
      "enchant": null,
@@ -1896,8 +1909,8 @@
      "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133045",
-     "display": 28526
+     "icon": "133052",
+     "display": 19545
     },
     {
      "slot": "RANGED",
@@ -1913,22 +1926,22 @@
      "icon": "135641"
     }
    ],
-   "ilvl": 12,
+   "ilvl": 14,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/208/48366544-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/208/48366544-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 17"
+    "trees": "Arms 18"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 17
+      "Arms": 18
      },
      "taken": {
-      "135478": 1,
+      "135478": 2,
       "135480": 1,
       "135481": 3,
       "135482": 1,
@@ -1997,18 +2010,18 @@
    "gear": [
     {
      "slot": "SHOULDER",
-     "id": 4251,
-     "name": "Hillman's Shoulders",
+     "id": 10657,
+     "name": "Talbar Mantle",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 26,
      "modelSlot": 3,
-     "icon": "135039",
-     "display": 11274
+     "icon": "135040",
+     "display": 19991
     },
     {
      "slot": "CHEST",
@@ -2130,19 +2143,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 3193,
-     "name": "Oak Mallet of Healing",
-     "quality": "UNCOMMON",
+     "id": 6505,
+     "name": "Crescent Staff",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 21,
+     "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133052",
-     "display": 19545
+     "icon": "135141",
+     "display": 12286
     },
     {
      "slot": "RANGED",
@@ -2158,22 +2171,24 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 14,
+   "ilvl": 15,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 12"
+    "trees": "Restoration 18"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 12
+      "Restoration": 18
      },
      "taken": {
-      "134377": 1,
+      "134373": 1,
+      "134375": 2,
+      "134377": 4,
       "134379": 1,
       "134381": 3,
       "134418": 2,
@@ -4429,7 +4444,7 @@
      "subclass": "Leather",
      "enchant": "Attack Power +10 and Armor +40",
      "enchantId": 8491,
-     "set": "Devilsaur Armor (1/2)",
+     "set": "Devilsaur Armor (2/2)",
      "ilvl": 60,
      "modelSlot": 7,
      "icon": "134706",
@@ -4467,18 +4482,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 287010,
-     "name": "Outrider's Gloves",
+     "id": 15063,
+     "name": "Devilsaur Gauntlets",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 44,
+     "enchant": "Attack Power +10 and Armor +40",
+     "enchantId": 8491,
+     "set": "Devilsaur Armor (2/2)",
+     "ilvl": 58,
      "modelSlot": 10,
-     "icon": "132953",
-     "display": 714483
+     "icon": "132960",
+     "display": 9543
     },
     {
      "slot": "FINGER_1",
@@ -4534,18 +4549,18 @@
     },
     {
      "slot": "BACK",
-     "id": 22269,
-     "name": "Shadow Prowler's Cloak",
+     "id": 272414,
+     "name": "Howler's Furs",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
+     "ilvl": 65,
      "modelSlot": 16,
-     "icon": "133772",
-     "display": 24013
+     "icon": "133762",
+     "display": 23084
     },
     {
      "slot": "MAIN_HAND",
@@ -4604,7 +4619,7 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 59,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
    "spec": {
@@ -15344,7 +15359,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-24T13:17:52.991Z",
+    "at": "2026-11-24T14:17:48.809Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19890,21 +19905,8 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 17744,
-     "name": "Heart of Noxxion",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 51,
-     "icon": "134125"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 270226,
-     "name": "Golden Banana",
+     "id": 11122,
+     "name": "Carrot on a Stick",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -19912,7 +19914,20 @@
      "enchantId": null,
      "set": null,
      "ilvl": 50,
-     "icon": "133980"
+     "icon": "134010"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 17774,
+     "name": "Mark of the Chosen",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 48,
+     "icon": "133441"
     },
     {
      "slot": "BACK",
