@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-24T14:17:52.991Z",
- "checkedAt": "2026-11-24T14:17:52.991Z",
+ "updatedAt": "2026-11-24T15:17:54.343Z",
+ "checkedAt": "2026-11-24T15:17:54.343Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -16,7 +16,7 @@
    "id": 2398380,
    "name": "Amaokse Kuå",
    "slug": "amaokse-ku%C3%A5",
-   "level": 55,
+   "level": 56,
    "classId": 1,
    "raceId": 6,
    "rank": 2,
@@ -1730,7 +1730,7 @@
    "id": 48366544,
    "name": "Ekta Kriger",
    "slug": "ekta-kriger",
-   "level": 22,
+   "level": 23,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -2003,7 +2003,7 @@
    "id": 117456053,
    "name": "Ekta Pus",
    "slug": "ekta-pus",
-   "level": 21,
+   "level": 23,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -4126,7 +4126,7 @@
    "id": 76683674,
    "name": "Fez Kriger",
    "slug": "fez-kriger",
-   "level": 13,
+   "level": 14,
    "classId": 1,
    "raceId": 2,
    "rank": 3,
@@ -4148,18 +4148,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 3471,
-     "name": "Copper Chain Vest",
+     "id": 3283,
+     "name": "Battle Chain Tunic",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 13,
      "modelSlot": 5,
-     "icon": "132624",
-     "display": 13090
+     "icon": "132719",
+     "display": 25272
     },
     {
      "slot": "WAIST",
@@ -4178,18 +4178,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 3473,
-     "name": "Runed Copper Pants",
+     "id": 15451,
+     "name": "Gargoyle Leggings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 18,
      "modelSlot": 7,
      "icon": "134583",
-     "display": 22459
+     "display": 2922
     },
     {
      "slot": "FEET",
@@ -4208,18 +4208,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 281272,
-     "name": "Brog's Friendship Bracelet",
-     "quality": "UNCOMMON",
+     "id": 14147,
+     "name": "Cavedweller Bracers",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 18,
      "modelSlot": 9,
-     "icon": "132602",
-     "display": 4331
+     "icon": "132606",
+     "display": 23392
     },
     {
      "slot": "HANDS",
@@ -4251,53 +4251,53 @@
     },
     {
      "slot": "BACK",
-     "id": 4944,
-     "name": "Handsewn Cloak",
+     "id": 15490,
+     "name": "Bloodspattered Cloak",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 12,
+     "ilvl": 14,
      "modelSlot": 16,
-     "icon": "133763",
-     "display": 23104
+     "icon": "133774",
+     "display": 26958
     },
     {
      "slot": "MAIN_HAND",
-     "id": 3488,
-     "name": "Copper Battle Axe",
-     "quality": "UNCOMMON",
+     "id": 15424,
+     "name": "Axe of Orgrimmar",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 18,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135420",
-     "display": 8516
+     "icon": "132395",
+     "display": 3243
     }
    ],
-   "ilvl": 7,
+   "ilvl": 8,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/154/76683674-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/154/76683674-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 9"
+    "trees": "Arms 10"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 9
+      "Arms": 10
      },
      "taken": {
       "135483": 2,
-      "135485": 2,
+      "135485": 3,
       "135487": 3,
       "135489": 2
      }
@@ -5145,10 +5145,26 @@
    }
   },
   {
+   "id": 133625748,
+   "name": "Frosted Inflames",
+   "slug": "frosted-inflames",
+   "level": 7,
+   "classId": 8,
+   "raceId": 5,
+   "rank": 3,
+   "gear": null,
+   "ilvl": null,
+   "render": null,
+   "avatar": null,
+   "spec": null,
+   "talents": [],
+   "look": null
+  },
+  {
    "id": 2401182,
    "name": "Funeral Planner",
    "slug": "funeral-planner",
-   "level": 50,
+   "level": 51,
    "classId": 5,
    "raceId": 5,
    "rank": 3,
@@ -5213,18 +5229,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 17775,
-     "name": "Acumen Robes",
+     "id": 270113,
+     "name": "Singed Cloth Robe",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
-     "modelSlot": 20,
-     "icon": "132690",
-     "display": 29950
+     "ilvl": 50,
+     "modelSlot": 5,
+     "icon": "135007",
+     "display": 70631
     },
     {
      "slot": "WAIST",
@@ -5793,7 +5809,7 @@
    "id": 119754681,
    "name": "Grieg Orius",
    "slug": "grieg-orius",
-   "level": 19,
+   "level": 21,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -6608,7 +6624,7 @@
    "id": 124211148,
    "name": "Gull Salami",
    "slug": "gull-salami",
-   "level": 20,
+   "level": 21,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -6826,19 +6842,20 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/204/124211148-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 16"
+    "trees": "Enhancement 17"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 16
+      "Enhancement": 17
      },
      "taken": {
       "134204": 1,
       "134210": 1,
       "134211": 3,
+      "134213": 1,
       "134214": 5,
       "134216": 3,
       "134217": 3
@@ -9060,18 +9077,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 15017,
-     "name": "Lupine Leggings of the Gorilla",
+     "id": 14585,
+     "name": "Dokebi Leggings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 19,
+     "ilvl": 32,
      "modelSlot": 7,
      "icon": "134586",
-     "display": 5441
+     "display": 6300
     },
     {
      "slot": "FEET",
@@ -9215,7 +9232,7 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 31,
+   "ilvl": 32,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-avatar.jpg",
    "spec": {
@@ -9284,7 +9301,7 @@
    "id": 8743920,
    "name": "Kefir Peon",
    "slug": "kefir-peon",
-   "level": 42,
+   "level": 43,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -15359,7 +15376,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-24T14:17:48.809Z",
+    "at": "2026-11-24T15:17:51.234Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18355,7 +18372,7 @@
    "id": 6660414,
    "name": "Thomas Andre",
    "slug": "thomas-andre",
-   "level": 44,
+   "level": 45,
    "classId": 8,
    "raceId": 8,
    "rank": 3,
@@ -18508,16 +18525,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 5313,
-     "name": "Totemic Clan Ring",
-     "quality": "UNCOMMON",
+     "id": 275043,
+     "name": "Bloodmaster's Ring",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 25,
-     "icon": "134413"
+     "ilvl": 45,
+     "icon": "133367"
     },
     {
      "slot": "TRINKET_1",
@@ -18589,19 +18606,19 @@
      "icon": "135473"
     }
    ],
-   "ilvl": 31,
+   "ilvl": 32,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 33, Frost 2"
+    "trees": "Arcane 34, Frost 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Arcane",
      "points": {
-      "Arcane": 33,
+      "Arcane": 34,
       "Frost": 2
      },
      "taken": {
@@ -18612,7 +18629,7 @@
       "135331": 1,
       "135333": 3,
       "135336": 1,
-      "135337": 2,
+      "135337": 3,
       "135339": 2,
       "135340": 5,
       "135342": 2,
@@ -19320,12 +19337,41 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
-    "name": "Arms",
-    "trees": "Arms 32, Fury 18, Protection 1"
+    "name": "Fury",
+    "trees": "Fury 33, Arms 18"
    },
    "talents": [
     {
      "active": true,
+     "name": "Fury",
+     "points": {
+      "Fury": 33,
+      "Arms": 18
+     },
+     "taken": {
+      "135458": 1,
+      "135459": 3,
+      "135461": 1,
+      "135462": 5,
+      "135463": 2,
+      "135464": 5,
+      "135468": 5,
+      "135470": 5,
+      "135478": 2,
+      "135480": 1,
+      "135481": 3,
+      "135482": 1,
+      "135483": 2,
+      "135484": 3,
+      "135485": 3,
+      "135487": 3,
+      "135489": 3,
+      "135508": 2,
+      "145966": 1
+     }
+    },
+    {
+     "active": false,
      "name": "Arms",
      "points": {
       "Arms": 32,
@@ -19352,35 +19398,6 @@
       "135505": 1,
       "141974": 2,
       "142604": 2,
-      "145966": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Fury",
-     "points": {
-      "Fury": 33,
-      "Arms": 18
-     },
-     "taken": {
-      "135458": 1,
-      "135459": 3,
-      "135461": 1,
-      "135462": 5,
-      "135463": 2,
-      "135464": 5,
-      "135468": 5,
-      "135470": 5,
-      "135478": 2,
-      "135480": 1,
-      "135481": 3,
-      "135482": 1,
-      "135483": 2,
-      "135484": 3,
-      "135485": 3,
-      "135487": 3,
-      "135489": 3,
-      "135508": 2,
       "145966": 1
      }
     }
@@ -20056,7 +20073,7 @@
    "id": 10922171,
    "name": "Went Raw",
    "slug": "went-raw",
-   "level": 42,
+   "level": 43,
    "classId": 9,
    "raceId": 5,
    "rank": 3,
@@ -20519,73 +20536,6 @@
  },
  "levelLog": [
   {
-   "at": "2026-11-23T11:17:21.714Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 54,
-    "baal-roch": 37,
-    "bikso-corpserun": 51,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 18,
-    "ekta-pus": 18,
-    "er-at": 55,
-    "etiportals-eti": 10,
-    "etirel-eti": 56,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 43,
-    "faxe-kandi": 27,
-    "fez-kriger": 13,
-    "fezeles-il": 60,
-    "flexi-jr": 52,
-    "funeral-planner": 48,
-    "ginger-marstein": 5,
-    "glim-rande": 23,
-    "grisner-lifestomper": 52,
-    "gul-vik": 25,
-    "henth-eh": 60,
-    "holy-xx": 60,
-    "hvetemel-gibson": 26,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 54,
-    "kala-lala": 35,
-    "kefir-peon": 41,
-    "kefir-warrior": 41,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 50,
-    "lib-nes": 40,
-    "lib-nis": 56,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 21,
-    "ludine-skaar": 51,
-    "melkebart-purseweaver": 24,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 45,
-    "miza-morgoth": 50,
-    "moonkyd-luffy": 35,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 33,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 43,
-    "ravi-%C3%A5li": 59,
-    "ru-en": 51,
-    "rykkinn-berger": 21,
-    "saez-blink": 42,
-    "senpraks-hammer": 22,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 55,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 43,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 42,
-    "wayover-time": 46,
-    "went-raw": 42
-   }
-  },
-  {
    "at": "2026-11-23T15:17:27.195Z",
    "levels": {
     "amaokse-ku%C3%A5": 54,
@@ -20924,6 +20874,76 @@
     "tsar-il": 44,
     "wayover-time": 48,
     "went-raw": 42
+   }
+  },
+  {
+   "at": "2026-11-24T15:17:54.343Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 56,
+    "baal-roch": 37,
+    "bikso-corpserun": 53,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 23,
+    "ekta-pus": 23,
+    "er-at": 57,
+    "etiportals-eti": 10,
+    "etirel-eti": 56,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 44,
+    "faxe-kandi": 27,
+    "fez-kriger": 14,
+    "fezeles-il": 60,
+    "flexi-jr": 53,
+    "frosted-inflames": 7,
+    "funeral-planner": 51,
+    "ginger-marstein": 7,
+    "glim-rande": 23,
+    "grieg-orius": 21,
+    "grisner-lifestomper": 54,
+    "gul-vik": 25,
+    "gull-salami": 21,
+    "henth-eh": 60,
+    "holy-xx": 60,
+    "hvetemel-gibson": 26,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 55,
+    "kala-lala": 35,
+    "kefir-peon": 43,
+    "kefir-warrior": 43,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 52,
+    "lib-nes": 40,
+    "lib-nis": 58,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 21,
+    "ludine-skaar": 52,
+    "melkebart-purseweaver": 24,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 47,
+    "miza-morgoth": 52,
+    "moonkyd-luffy": 35,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 33,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 44,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 53,
+    "rykkinn-berger": 21,
+    "saez-blink": 44,
+    "senpraks-hammer": 24,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 56,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 45,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 44,
+    "wayover-time": 48,
+    "went-raw": 43
    }
   }
  ]
