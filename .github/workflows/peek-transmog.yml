@@ -1,0 +1,41 @@
+name: Peek transmog (temporary)
+
+# One-off, read-only: prints Henth's appearance, profile login time and equipment transmog
+# from Battle.net, to see which transmog outfit the API reports. Writes and commits nothing.
+# To be removed right after.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: |
+          cat > peek.mjs <<'JS'
+          import fs from 'node:fs/promises';
+          import { connect, characterPath } from './scripts/blizzard.mjs';
+          const cfg = JSON.parse(await fs.readFile('site/config.json', 'utf8'));
+          const api = await connect(cfg, process.env.CLIENT_ID, process.env.CLIENT_SECRET);
+          const path = characterPath(cfg, 'henth-eh');
+          const prof = await api(path);
+          console.log('last_login', new Date(prof.last_login_timestamp).toISOString(), 'keys', Object.keys(prof).join(','));
+          const ap = await api(`${path}/appearance`);
+          console.log('appearance keys', Object.keys(ap).join(','));
+          for (const [k, v] of Object.entries(ap)) if (!['_links', 'character', 'customizations', 'guild_crest'].includes(k)) console.log('AP', k, JSON.stringify(v));
+          const eq = await api(`${path}/equipment`);
+          for (const it of eq.equipped_items || []) console.log('EQ', it.slot?.type, it.item?.id, '->', it.transmog?.item?.id ?? '-', it.transmog?.item?.name ?? '', it.transmog?.item_modified_appearance_id ?? '');
+          JS
+          node peek.mjs
+        env:
+          CLIENT_ID: ${{ secrets.BNET_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.BNET_CLIENT_SECRET }}
