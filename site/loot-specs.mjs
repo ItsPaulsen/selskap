@@ -1,3 +1,5 @@
+import { specName } from './officer-rules.mjs';
+
 // Which WoWSims spec and gear set a raider's BiS comes from, for the loot council page.
 // Shared by the fetch (scripts/wowsims.mjs, which logs who maps where) and the page.
 //
@@ -128,9 +130,10 @@ export function itemGroup(repo, id) {
   return groupIndex.get(repo).get(id) ?? String(id);
 }
 
-// The WoWSims spec for a character ({ folder, prefer }), or null when there's none
-export function wowsimsSpec(repo, member) {
-  return WOWSIMS_SPECS[repo]?.[member.classId]?.[member.spec?.name] || null;
+// The WoWSims spec for a character ({ folder, prefer }), or null when there's none: by the spec
+// they play (specName: config.json's roles before Blizzard's spec)
+export function wowsimsSpec(repo, member, config = {}) {
+  return WOWSIMS_SPECS[repo]?.[member.classId]?.[specName(member, config)] || null;
 }
 
 // A gear set's name, split into the phase it's for and what kind it is: "p5_fire" is phase 5,

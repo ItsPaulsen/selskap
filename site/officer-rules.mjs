@@ -20,11 +20,35 @@ const DAY = 864e5;
 // How far back the officer stats look for each character's best gear
 export const KIT_DAYS = 14;
 
+// A raider's role in the raid, where config.json's roles names it ({ "Lønne Sirup": "healer" }:
+// healer, tank or dps), else null. Blizzard's spec is the active talents' biggest tree, which
+// can be the levelling or farming spec, not the one raided with
+export const roleOf = (m, config = {}) => config.roles?.[m.name] || null;
+// The spec a raider plays: the role's spec for their class where a role is set (a healing
+// paladin is Holy, a tanking warrior Protection), else Blizzard's (m.spec.name)
+const ROLE_SPECS = {
+  healer: { 2: 'Holy', 5: 'Holy', 7: 'Restoration', 11: 'Restoration' },
+  tank: { 1: 'Protection', 2: 'Protection', 11: 'Guardian' },
+};
+export const specName = (m, config = {}) => ROLE_SPECS[roleOf(m, config)]?.[m.classId] || m.spec?.name || null;
+// Whether Blizzard's spec (the active talents) is the raider's role: a healer in a healing tree
+// (Holy, Discipline, Restoration), a tank in a tanking one (Protection, Guardian), a dps in any
+// other. False without a role
+const ROLE_TREES = { healer: ['Holy', 'Discipline', 'Restoration'], tank: ['Protection', 'Guardian'] };
+export function inRole(m, config = {}) {
+  const role = roleOf(m, config);
+  if (!role || !m.spec?.name) return false;
+  const roleOfTree = Object.keys(ROLE_TREES).find((r) => ROLE_TREES[r].includes(m.spec.name)) || 'dps';
+  return roleOfTree === role;
+}
+
 // Physical specs: they also enchant the neck (Forever's +5 Strength or Agility; there's no
-// caster one). Every warrior, hunter and rogue, and these specs of the hybrid classes
+// caster one). Every warrior, hunter and rogue, and these specs of the hybrid classes; a
+// healer never is (config: for roles, specName)
 const PHYSICAL_CLASSES = new Set([1, 3, 4]);
 const PHYSICAL_SPECS = { 2: ['Retribution', 'Protection'], 7: ['Enhancement'], 11: ['Feral', 'Guardian'] };
-export const isPhysical = (m) => PHYSICAL_CLASSES.has(m.classId) || Boolean(PHYSICAL_SPECS[m.classId]?.includes(m.spec?.name));
+export const isPhysical = (m, config = {}) => roleOf(m, config) !== 'healer'
+  && (PHYSICAL_CLASSES.has(m.classId) || Boolean(PHYSICAL_SPECS[m.classId]?.includes(specName(m, config))));
 
 // Whether an item could be enchanted and isn't; the neck only for a physical spec (isPhysical)
 export function needsEnchant(item, physical = false) {

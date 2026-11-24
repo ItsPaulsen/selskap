@@ -11,7 +11,7 @@
 //
 // Slots are WoWSims' order, the same as GEAR_SLOTS (HEAD … RANGED).
 
-import { GEAR_SLOTS, isRaider, atMaxLevel } from './officer-rules.mjs';
+import { GEAR_SLOTS, isRaider, atMaxLevel, inRole, roleOf } from './officer-rules.mjs';
 import { pickSet, wowsimsSpec, itemGroup, raidToken } from './loot-specs.mjs';
 
 const DAY = 864e5;
@@ -33,8 +33,11 @@ export function lastReset(region, now) {
   return at > now ? at - 7 * DAY : at;
 }
 
-// Who the loot council tracks: the raid team at max level
-export const tracked = (members, config) => members.filter((m) => isRaider(m, config.gearMinLevel) && atMaxLevel(m, config));
+// Who the loot council tracks: the raid team at max level. A raider with a role (config.json's
+// roles) who's in another spec now (a healer farming as feral) is measured in the gear last
+// seen in their role (m.roleGear, from the fetch), where there is some
+export const tracked = (members, config) => members.filter((m) => isRaider(m, config.gearMinLevel) && atMaxLevel(m, config))
+  .map((m) => (m.roleGear && roleOf(m, config) && !inRole(m, config) ? { ...m, gear: m.roleGear.gear } : m));
 
 // Whether an item is out in the game yet. WoWSims has every phase's items, the old raids' loot
 // and rank 14 among them: an item from a later phase (WoWSims' item.phase) than the game's
@@ -143,13 +146,15 @@ export function upgrade(loot, weights, worn, slot, targetId) {
 // (weights can't value a proc), as is any slot where the worn or the BiS item is unknown to
 // WoWSims (a quest reward it skipped), on both sides. Weapons count slot by slot, so a
 // two-hander against main and off hand adds up. Null without weights or anything to compare.
-// targets: the BiS item per slot index (the cells' items, officers' picks included)
+// targets: the BiS item per slot index (the cells' items, officers' picks included); null for
+// a slot whose BiS isn't one (not out yet, the other faction's), left out on both sides, as
+// there's nothing to measure against
 export function gearShare(loot, weights, worn, targets) {
   if (!weights) return null;
   let mine = 0;
   let best = 0;
   for (let slot = 0; slot < GEAR_SLOTS.length; slot++) {
-    if (TRINKET_SLOTS.includes(slot)) continue;
+    if (TRINKET_SLOTS.includes(slot) || targets[slot] === null) continue;
     const have = worn[slot] ? loot.items[worn[slot]] : null;
     const want = targets[slot] ? loot.items[targets[slot]] : null;
     if ((worn[slot] && !have) || (targets[slot] && !want)) continue;
@@ -175,7 +180,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
 
   const rows = tracked(members, config).sort((a, b) => a.name.localeCompare(b.name, 'nb')).map((m) => {
     const id = String(m.id);
-    const spec = wowsimsSpec(repo, m);
+    const spec = wowsimsSpec(repo, m, config);
     const specData = spec && loot.specs[spec.folder];
     const set = specData ? pickSet(specData.sets, phase, { prefer: spec.prefer, variant: overrides.sets?.[id] }) : null;
     const mine = overrides.targets?.[phase]?.[id] || {};
@@ -259,7 +264,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     row.bis = {
       have: targets.filter((c) => c.has).length,
       of: targets.length,
-      share: gearShare(loot, row.weights, row.worn, row.cells.map((c) => c.item)),
+      share: gearShare(loot, row.weights, row.worn, row.cells.map((c) => (c.hidden ? null : c.item))),
     };
   }
   // raid: raidZones, for the page's own raid-loot checks
@@ -352,7 +357,8 @@ export function fitsSlot(item, slot, classId) {
 
 // The items a raider could have as a slot's target, those matching every word of the search,
 // out in the game (released, config: config.json's). The items the spec's WoWSims lists use for
-// that kind of slot, in any of its sets and phases (the alternatives to their BiS), come first;
+// that kind of slot, in any of its sets for the phase they follow (the alternatives to their
+// BiS; another phase's lists can be placeholders, as Forever's warrior phase 1 is), come first;
 // then the rest. Each group best for their spec first, by the weights, without weights by item
 // level; trinkets always by item level, as they're mostly procs, which weights can't value
 // (Hand of Justice scores next to nothing)
@@ -360,7 +366,8 @@ export function slotCandidates(loot, row, slot, query = '', config = {}) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const trinket = TRINKET_SLOTS.includes(slot);
   const kind = RING_SLOTS.includes(slot) ? RING_SLOTS : trinket ? TRINKET_SLOTS : [slot];
-  const listed = new Set(row.spec ? Object.values(loot.specs[row.spec.folder]?.sets || {}).flatMap((s) => kind.map((i) => s.items[i]).filter(Boolean)) : []);
+  const sets = Object.values((row.spec && loot.specs[row.spec.folder]?.sets) || {}).filter((s) => !row.set || s.phase === row.set.phase);
+  const listed = new Set(sets.flatMap((s) => kind.map((i) => s.items[i]).filter(Boolean)));
   const value = (it) => (trinket ? it.ilvl || 0 : score(it, row.weights, slot) ?? it.ilvl);
   return Object.entries(loot.items)
     .filter(([id, it]) => fitsSlot(it, slot, row.member.classId) && released(loot, id, config) && words.every((w) => it.name.toLowerCase().includes(w)))

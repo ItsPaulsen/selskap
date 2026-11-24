@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { exactIlvl, gearMap, gearItems, bestGear, upgrades, decrypt, updateOfficerData } from '../scripts/officer.mjs';
-import { needsEnchant, isPhysical, officerCounts, officerLists, teamMedian, teamLevels, levelling, xpAt, GEAR_SLOTS } from '../site/officer-rules.mjs';
+import { needsEnchant, isPhysical, roleOf, specName, inRole, officerCounts, officerLists, teamMedian, teamLevels, levelling, xpAt, GEAR_SLOTS } from '../site/officer-rules.mjs';
 
 const DAY = 864e5;
 
@@ -137,6 +137,23 @@ describe('officer rules', () => {
     assert.equal(isPhysical({ classId: 7, spec: { name: 'Enhancement' } }), true);
     assert.equal(isPhysical({ classId: 8, spec: { name: 'Arcane' } }), false);
     assert.equal(isPhysical({ classId: 2 }), false);
+    // A healer by config.json's roles never is, whatever Blizzard's spec says
+    const roles = { roles: { 'Lønne Sirup': 'healer' } };
+    assert.equal(isPhysical({ name: 'Lønne Sirup', classId: 11, spec: { name: 'Guardian' } }, roles), false);
+  });
+
+  test("roles: the spec they play by config.json's roles, and whether they're in it now", () => {
+    const config = { roles: { Ravi: 'healer', Klem: 'tank', Henth: 'dps' } };
+    const ravi = { name: 'Ravi', classId: 2, spec: { name: 'Retribution' } };
+    const klem = { name: 'Klem', classId: 1, spec: { name: 'Protection' } };
+    assert.equal(roleOf(ravi, config), 'healer');
+    assert.equal(specName(ravi, config), 'Holy');
+    assert.equal(specName(ravi, {}), 'Retribution');
+    assert.equal(inRole(ravi, config), false);
+    assert.equal(inRole({ ...ravi, spec: { name: 'Holy' } }, config), true);
+    assert.equal(inRole(klem, config), true);
+    assert.equal(inRole({ name: 'Henth', classId: 3, spec: { name: 'Marksmanship' } }, config), true);
+    assert.equal(inRole({ name: 'Nobody', classId: 3, spec: { name: 'Marksmanship' } }, config), false);
   });
 
   const config = { maxLevel: 60, gearMinLevel: 60, behindIlvl: 3 };

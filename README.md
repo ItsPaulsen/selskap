@@ -88,7 +88,8 @@ Still to do, once each exists:
   `raidZones`: `[{ "name": "Hyjal Summit", "size": 20 }, { "name": "Barrow Deeps", "size": 10, "current": true }]`.
   Check both with *Check guild* first. `raidZones` also makes those raids' drops officer loot
   on `/loot` (Konkurranse, Denne IDen, Tildel); rename the page back from *Pre-BiS* to *Loot
-  Council* then (`loot.html`'s title, heading and texts, `index.html`'s link).
+  Council* then (`loot.html`'s title, heading and texts, `index.html`'s link; the phase menu comes
+  back by itself, and its skeleton can drop `hidden` in `loot.html`).
 - **PvP ranks:** when they open in Forever, set `"pvpGear": true` so `/loot` offers rank gear
   (until then it only shows what someone in the guild already wears).
 - **`site/assets/preview.jpg`:** a new 1200×630 screenshot of the Forever roster.

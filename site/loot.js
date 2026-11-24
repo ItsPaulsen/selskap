@@ -186,7 +186,11 @@ function bisInfo(pop) {
     </dl>`;
 }
 
+// The phase menu: only while raiding; Pre-BiS shows the pre-raid lists (actingPhase) and nothing
+// else is any use yet
 function phaseMenu() {
+  $('#phase-menu').hidden = !raiding();
+  if (!raiding()) return;
   const options = loot.phases.map((p) => ({ value: String(p), label: phaseLabel(p) })).reverse();
   menu($('#phase-menu'), {
     label: 'Phase',
@@ -984,7 +988,8 @@ async function init() {
   // Nothing saved stays null (Number(null) is 0, the pre-raid phase)
   try { saved = localStorage.getItem(PHASE_KEY); } catch { /* storage blocked */ }
   saved = saved == null ? null : Number(saved);
-  state.phase = loot.phases.includes(saved) ? saved : actingPhase();
+  // Pre-BiS shows the pre-raid lists whatever was picked before (the menu is hidden)
+  state.phase = raiding() && loot.phases.includes(saved) ? saved : actingPhase();
   phaseMenu();
   gridSearchInit();
   // An old link to the item dropped view (?drop): the page has one view now

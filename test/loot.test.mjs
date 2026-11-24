@@ -193,6 +193,10 @@ test("gear's worth against BiS: near-BiS counts for its stats, better than BiS c
   // Better than BiS in a slot: that slot counts in full, and the whole never passes 1
   assert.equal(gearShare(loot, w, { 0: 100, 10: 111 }, targets), 1);
   assert.equal(gearShare(loot, w, { 0: 200, 10: 111 }, targets), 22 / 32);
+  // A slot whose BiS is hidden (null) isn't measured at all, rather than counting in full
+  const hiddenHead = [...targets];
+  hiddenHead[0] = null;
+  assert.equal(gearShare(loot, w, { 0: 200, 10: 110 }, hiddenHead), 10 / 10);
   assert.equal(gearShare(loot, null, { 0: 100 }, targets), null);
   assert.equal(gearShare(loot, w, {}, set({})), null);
 });
@@ -236,6 +240,19 @@ test("the other faction's gear: the BiS swapped for our version, picks without t
   // An Alliance guild keeps them
   const [rowA] = lootTable({ loot: sides, members: [mage(1, 'Ana')], seen: null, phase: 1, config: { ...config, faction: 'Alliance' }, now: NOW }).rows;
   assert.equal(rowA.cells[0].item, 100);
+});
+
+test('a raider in another spec than their role is measured in the gear last seen in it', () => {
+  const roleGear = { at: '2026-11-20T10:00:00.000Z', gear: [{ slot: 'HEAD', id: 100 }] };
+  const ana = { ...mage(1, 'Ana', [{ slot: 'HEAD', id: 200 }]), roleGear };
+  // Ana heals by config.json's roles; a mage has no healing spec, so Fire isn't her role
+  const roles = { ...config, roles: { Ana: 'healer' } };
+  const [row] = lootTable({ loot, members: [ana], seen: null, phase: 1, config: roles, now: NOW }).rows;
+  assert.equal(row.member.gear[0].id, 100);
+  assert.equal(row.cells[0].has, true);
+  // Without a role: what she wears now
+  const [plain] = lootTable({ loot, members: [ana], seen: null, phase: 1, config, now: NOW }).rows;
+  assert.equal(plain.member.gear[0].id, 200);
 });
 
 test('before raiding: no competition, nothing new this lockout, BiS still counted', () => {

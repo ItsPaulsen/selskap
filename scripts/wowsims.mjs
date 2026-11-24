@@ -487,7 +487,7 @@ export function describeMapping(loot, members, cfg) {
   const lines = [];
   const phase = loot.phases.at(-1);
   for (const m of members.filter((m) => isRaider(m, cfg.gearMinLevel))) {
-    const spec = wowsimsSpec(loot.source.repo, m);
+    const spec = wowsimsSpec(loot.source.repo, m, cfg);
     const set = spec && loot.specs[spec.folder] && pickSet(loot.specs[spec.folder].sets, phase, spec);
     const what = !m.spec ? 'no spec' : !spec ? `no WoWSims spec for ${m.spec.name}` : !set ? `${spec.folder}: no BiS lists` : `${spec.folder}/${set.file}`;
     lines.push(`${m.name.padEnd(14)} ${(m.spec?.name || '').padEnd(14)} ${what}`);

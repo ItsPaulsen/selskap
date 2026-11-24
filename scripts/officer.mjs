@@ -281,13 +281,13 @@ export async function updateOfficerData(members, logins, dataDir, config) {
   // The level too, for the levelling tile (levels only go up, so the day's highest)
   history.days[today] = Object.fromEntries(
     members.filter((m) => m.gear).map((m) => [m.slug, {
-      gear: bestGear(seenToday[m.slug]?.gear || {}, gearMap(m.gear, isPhysical(m))),
+      gear: bestGear(seenToday[m.slug]?.gear || {}, gearMap(m.gear, isPhysical(m, config))),
       level: Math.max(m.level, seenToday[m.slug]?.level ?? 0),
     }])
   );
   history.items ||= {};
   for (const m of members) for (const g of m.gear || []) {
-    if (needsEnchant(g, isPhysical(m))) history.items[g.id] = [g.name, g.quality, g.icon];
+    if (needsEnchant(g, isPhysical(m, config))) history.items[g.id] = [g.name, g.quality, g.icon];
   }
   const cutoff = daysAgo(HISTORY_DAYS);
   for (const d of Object.keys(history.days)) if (d < cutoff) delete history.days[d];

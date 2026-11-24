@@ -45,7 +45,7 @@ function stats(m) {
   // tile: below it nothing is marked missing, in the gear or the "Mangler enchant" sort
   const enchants = atMaxLevel(m, config);
   // Physical specs enchant the neck too
-  const physical = isPhysical(m);
+  const physical = isPhysical(m, config);
   const missing = enchants ? REAL_SLOTS.filter(([s]) => needsEnchant(bySlot[s], physical)).length : 0;
   const pieces = m.gear.map((g) => g.id).join(':');
   return { bySlot, missing, pieces, enchants, physical };

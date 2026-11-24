@@ -12,7 +12,7 @@ import { CLASSES } from '../site/classes.mjs';
 import { updateFame } from './fame.mjs';
 import { updateLevelLog } from './levels.mjs';
 import { updateLoot } from './wowsims.mjs';
-import { isRaider } from '../site/officer-rules.mjs';
+import { isRaider, roleOf, inRole } from '../site/officer-rules.mjs';
 import { modelSlot, hiddenByTransmog, slimLook, displayId } from './model.mjs';
 
 const root = new URL('../site/', import.meta.url);
@@ -285,6 +285,19 @@ if (cfg.modelviewer) {
   }
   for (const g of shown) g.display = displays.get(drawn(g)) ?? null;
   console.log(`Display IDs known for ${shown.filter((g) => g.display != null).length} of ${shown.length} items the 3D characters wear.`);
+}
+
+// Gear in the raid role (config.json's roles), for the Pre-BiS page: a healer levelling or
+// farming as feral shouldn't be measured in feral gear. Taken whenever Blizzard's spec is the
+// role's (inRole), else the last run's kept; when it was seen ({ at, gear }, without the 3D
+// fields). Only for raiders with a role
+const MODEL_FIELDS = new Set(['modelSlot', 'modelItem', 'display']);
+for (const m of members) {
+  if (!roleOf(m, cfg)) continue;
+  if (m.gear && inRole(m, cfg)) {
+    const gear = m.gear.map((g) => Object.fromEntries(Object.entries(g).filter(([k]) => !MODEL_FIELDS.has(k))));
+    m.roleGear = { at: new Date().toISOString(), gear };
+  } else if (before.get(m.slug)?.roleGear) m.roleGear = before.get(m.slug).roleGear;
 }
 
 // Best parses from Warcraft Logs (scripts/parses.mjs), for the raid team only: the site
