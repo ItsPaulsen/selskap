@@ -98,9 +98,9 @@ body.loot-page { max-width: 1280px; }
 
 /* Cards: the roster card's look, with padding all round (no list running to the edge) */
 .loot .card { margin: 0 0 16px; padding: 24px; }
-/* The grid's rows carry their own 6 under the icons: 10 more under the last one makes 16 to the
-   card's edge, as the header's 16 down to the grid (24 looked like a gap) */
-.loot .loot-grid-card { padding-bottom: 10px; }
+/* The grid runs to the card's bottom edge, as the roster's list does: no padding under the
+   last row, whose hover surface follows the card's corners (.loot-scroll) */
+.loot .loot-grid-card { padding-bottom: 0; }
 /* The title, and what sits beside it (wrapping under it on narrow screens, 8 below) */
 .loot-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
 .loot-card__title { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; }
@@ -136,7 +136,9 @@ body.loot-page { max-width: 1280px; }
 /* Out to the card's edges, so it scrolls edge to edge; the card's 24px is in the first and
    last columns instead of padding here, so the pinned names cover the left edge too (a
    pinned cell stops at the scroll padding, and the cells would show through beside it) */
-.loot-scroll { --grid-inset: 24px; --name-col: 140px; overflow-x: auto; margin: 0 -24px; scrollbar-width: thin;
+/* Its bottom corners round as the card's (its radius less the 1px border), so the last row's
+   hover stays inside them, scrolled sideways or not (the scroll area clips to its corners) */
+.loot-scroll { --grid-inset: 24px; --name-col: 140px; overflow-x: auto; margin: 0 -24px; border-radius: 0 0 31px 31px; scrollbar-width: thin;
   /* While more is off to the right: the edge fades, as the chips' (dragScroll sets --fade-r).
      Scrolled sideways, the cells fade in the same way out from under the pinned names
      (--fade-l from where the names end); the names themselves never fade */
@@ -229,9 +231,8 @@ button.cell { cursor: pointer; }
   .back span { display: none; }
   .back { padding: 0; width: 32px; justify-content: center; }
   .loot .card { padding: 16px; border-radius: 24px; }
-  .loot .loot-grid-card { padding-bottom: 10px; }
   .loot-controls { margin: 0 -16px 16px; padding: 0 16px 16px; }
-  .loot-scroll { --grid-inset: 16px; --name-col: 104px; margin: 0 -16px; }
+  .loot-scroll { --grid-inset: 16px; --name-col: 104px; margin: 0 -16px; border-radius: 0 0 23px 23px; }
   .sk-phase { width: 40px; }
 }
 
