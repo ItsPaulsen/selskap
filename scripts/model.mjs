@@ -1,7 +1,7 @@
 // What the open view's 3D character (Wowhead's model viewer, site/model3d.mjs) needs from
 // the fetch, with config.json's `modelviewer` set: each character's look (Blizzard's
-// appearance) and, per worn item, the viewer's slot and the item's display ID (Wowhead's).
-// Transmogs are left out: Forever's API reports some (a whole set) as Hidden.
+// appearance) and, per worn item, the viewer's slot and the display ID (Wowhead's) of the
+// item it looks like: its transmog's, if it has one.
 
 // The viewer's slot for a worn item, by its inventory type; null for what it doesn't draw
 // (neck, rings, trinkets, ranged, which hangs out of sight in the standing pose).
@@ -16,6 +16,10 @@ export function modelSlot(it) {
   if (type === 'WEAPON') return it.slot?.type === 'OFF_HAND' ? 22 : 21;
   return SLOTS[type] ?? null;
 }
+
+// Transmogged to nothing: the game's "Hidden Helm", "Hidden Shoulder" and so on (by name, in
+// config.json's English locale), so the 3D character shows that slot bare, as in the game
+export const hiddenByTransmog = (it) => /^Hidden /.test(it.transmog?.item?.name || '');
 
 // A character's look: race, gender and every customization choice (skin, face, hair...)
 export function slimLook(appearance) {
