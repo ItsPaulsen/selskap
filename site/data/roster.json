@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-24T03:17:24.966Z",
- "checkedAt": "2026-11-24T03:17:24.966Z",
+ "updatedAt": "2026-11-24T04:17:28.012Z",
+ "checkedAt": "2026-11-24T04:17:28.012Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1929,22 +1929,24 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/208/48366544-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 13"
+    "trees": "Arms 17"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 13
+      "Arms": 17
      },
      "taken": {
-      "135481": 2,
+      "135478": 1,
+      "135480": 1,
+      "135481": 3,
       "135482": 1,
       "135483": 2,
       "135485": 3,
       "135487": 3,
-      "135488": 2
+      "135488": 3
      }
     }
    ],
@@ -2005,14 +2007,29 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "SHOULDER",
+     "id": 4251,
+     "name": "Hillman's Shoulders",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 26,
+     "modelSlot": 3,
+     "icon": "135039",
+     "display": 11274
+    },
+    {
      "slot": "CHEST",
      "id": 15304,
      "name": "Grizzly Jerkin of Arcane Wrath",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
+     "enchant": "Stamina +2",
+     "enchantId": 41,
      "set": null,
      "ilvl": 16,
      "modelSlot": 5,
@@ -2021,33 +2038,33 @@
     },
     {
      "slot": "WAIST",
-     "id": 14131,
-     "name": "Ritual Belt of the Owl",
+     "id": 14373,
+     "name": "Sanguine Belt",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 25,
+     "modelSlot": 6,
+     "icon": "132492",
+     "display": 9401
+    },
+    {
+     "slot": "LEGS",
+     "id": 15017,
+     "name": "Lupine Leggings of the Owl",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 19,
-     "modelSlot": 6,
-     "icon": "132494",
-     "display": 10061
-    },
-    {
-     "slot": "LEGS",
-     "id": 270011,
-     "name": "Embroidered Leggings",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 21,
      "modelSlot": 7,
      "icon": "134586",
-     "display": 4310
+     "display": 5441
     },
     {
      "slot": "FEET",
@@ -2066,33 +2083,33 @@
     },
     {
      "slot": "WRIST",
-     "id": 14148,
-     "name": "Crystalline Cuffs",
-     "quality": "RARE",
+     "id": 9793,
+     "name": "Ivycloth Bracelets of Spirit",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
+     "enchant": "Stamina +4",
+     "enchantId": 254,
+     "set": null,
+     "ilvl": 25,
+     "modelSlot": 9,
+     "icon": "132611",
+     "display": 10249
+    },
+    {
+     "slot": "HANDS",
+     "id": 1945,
+     "name": "Woodworking Gloves",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 18,
-     "modelSlot": 9,
-     "icon": "132612",
-     "display": 11501
-    },
-    {
-     "slot": "HANDS",
-     "id": 2312,
-     "name": "Fine Leather Gloves",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
-     "set": null,
-     "ilvl": 15,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 5406
+     "icon": "132955",
+     "display": 4255
     },
     {
      "slot": "FINGER_1",
@@ -2109,34 +2126,34 @@
     },
     {
      "slot": "BACK",
-     "id": 15508,
-     "name": "Grunt's Cape of the Falcon",
+     "id": 4713,
+     "name": "Silver-thread Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 19,
+     "ilvl": 26,
      "modelSlot": 16,
-     "icon": "133766",
-     "display": 26977
+     "icon": "133754",
+     "display": 23140
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15444,
-     "name": "Staff of Orgrimmar",
-     "quality": "RARE",
+     "id": 3193,
+     "name": "Oak Mallet of Healing",
+     "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Staff",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 21,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135225",
-     "display": 28228
+     "icon": "133052",
+     "display": 19545
     },
     {
      "slot": "RANGED",
@@ -2152,7 +2169,7 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 11,
+   "ilvl": 14,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-avatar.jpg",
    "spec": {
@@ -5886,19 +5903,32 @@
      "display": 27000
     },
     {
+     "slot": "FINGER_1",
+     "id": 5351,
+     "name": "Bounty Hunter's Ring",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "icon": "133343"
+    },
+    {
      "slot": "BACK",
-     "id": 4689,
-     "name": "Hunting Cloak",
-     "quality": "COMMON",
+     "id": 5343,
+     "name": "Barkeeper's Cloak",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 18,
      "modelSlot": 16,
-     "icon": "133764",
-     "display": 23012
+     "icon": "133755",
+     "display": 23088
     },
     {
      "slot": "MAIN_HAND",
@@ -5917,21 +5947,22 @@
      "display": 3243
     }
    ],
-   "ilvl": 8,
+   "ilvl": 10,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/185/119754681-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/185/119754681-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 7"
+    "trees": "Retribution 10"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 7
+      "Retribution": 10
      },
      "taken": {
+      "135233": 3,
       "135235": 2,
       "135237": 5
      }
@@ -11710,18 +11741,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 11124,
-     "name": "Helm of Exile",
+     "id": 18421,
+     "name": "Backwood Helm",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
+     "ilvl": 63,
      "modelSlot": 1,
-     "icon": "133123",
-     "display": 28196
+     "icon": "133121",
+     "display": 15915
     },
     {
      "slot": "NECK",
@@ -11738,18 +11769,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 16679,
-     "name": "Beaststalker's Mantle",
+     "id": 16708,
+     "name": "Shadowcraft Spaulders",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Beaststalker Armor (3/8)",
+     "set": "Shadowcraft Armor (2/8)",
      "ilvl": 60,
      "modelSlot": 3,
-     "icon": "135041",
-     "display": 31409
+     "icon": "135038",
+     "display": 24727
     },
     {
      "slot": "SHIRT",
@@ -11790,7 +11821,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (1/8)",
+     "set": "Shadowcraft Armor (2/8)",
      "ilvl": 58,
      "modelSlot": 6,
      "icon": "132492",
@@ -11828,18 +11859,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 16681,
-     "name": "Beaststalker's Bindings",
+     "id": 18375,
+     "name": "Bracers of the Eclipse",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Beaststalker Armor (3/8)",
-     "ilvl": 57,
+     "set": null,
+     "ilvl": 62,
      "modelSlot": 9,
-     "icon": "132616",
-     "display": 31405
+     "icon": "132606",
+     "display": 18331
     },
     {
      "slot": "HANDS",
@@ -11850,7 +11881,7 @@
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Beaststalker Armor (3/8)",
+     "set": "Beaststalker Armor (1/8)",
      "ilvl": 59,
      "modelSlot": 10,
      "icon": "132944",
@@ -11981,7 +12012,7 @@
      "icon": "135661"
     }
    ],
-   "ilvl": 56,
+   "ilvl": 57,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-avatar.jpg",
    "spec": {
