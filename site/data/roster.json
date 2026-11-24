@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-24T15:17:54.343Z",
- "checkedAt": "2026-11-24T15:17:54.343Z",
+ "updatedAt": "2026-11-24T16:18:02.854Z",
+ "checkedAt": "2026-11-24T16:18:02.854Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -8678,8 +8678,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Spell Power +5 and Armor +32",
+     "enchantId": 8489,
      "set": "Krol'dok Battlegear (2/5)",
      "ilvl": 46,
      "modelSlot": 5,
@@ -8708,8 +8708,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Spell Power +5 and Armor +32",
+     "enchantId": 8489,
      "set": null,
      "ilvl": 58,
      "modelSlot": 7,
@@ -8723,8 +8723,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Spell Power +5 and Armor +32",
+     "enchantId": 8489,
      "set": null,
      "ilvl": 53,
      "modelSlot": 8,
@@ -8763,16 +8763,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 11118,
-     "name": "Archaedic Stone of Strength",
-     "quality": "RARE",
+     "id": 12038,
+     "name": "Lagrave's Seal",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
-     "icon": "135241"
+     "ilvl": 54,
+     "icon": "133345"
     },
     {
      "slot": "FINGER_2",
@@ -8876,16 +8876,44 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-avatar.jpg",
    "spec": {
-    "name": "Protection",
-    "trees": "Protection 31, Retribution 15"
+    "name": "Retribution",
+    "trees": "Retribution 31, Holy 12, Protection 4"
    },
    "talents": [
     {
      "active": true,
+     "name": "Retribution",
+     "points": {
+      "Retribution": 31,
+      "Holy": 12,
+      "Protection": 4
+     },
+     "taken": {
+      "134827": 4,
+      "134829": 5,
+      "135222": 1,
+      "135223": 3,
+      "135224": 1,
+      "135226": 1,
+      "135227": 3,
+      "135229": 2,
+      "135230": 1,
+      "135231": 3,
+      "135233": 3,
+      "135235": 2,
+      "135236": 1,
+      "135237": 5,
+      "142623": 2,
+      "142634": 5,
+      "145961": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Retribution": 15
+      "Retribution": 16
      },
      "taken": {
       "135150": 1,
@@ -8897,6 +8925,7 @@
       "135162": 2,
       "135163": 3,
       "135229": 2,
+      "135230": 1,
       "135231": 3,
       "135232": 1,
       "135233": 2,
@@ -8906,32 +8935,6 @@
       "142627": 1,
       "142630": 1,
       "142631": 3
-     }
-    },
-    {
-     "active": false,
-     "name": "Holy",
-     "points": {
-      "Holy": 21,
-      "Retribution": 15
-     },
-     "taken": {
-      "134818": 1,
-      "134819": 2,
-      "134820": 1,
-      "134822": 2,
-      "134825": 1,
-      "134829": 5,
-      "135226": 1,
-      "135229": 2,
-      "135231": 1,
-      "135232": 1,
-      "135233": 3,
-      "135234": 2,
-      "135235": 2,
-      "135236": 5,
-      "142623": 2,
-      "145961": 5
      }
     }
    ],
@@ -9237,7 +9240,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 23, Restoration 3"
+    "trees": "Enhancement 23, Restoration 4"
    },
    "talents": [
     {
@@ -9245,10 +9248,10 @@
      "name": "Enhancement",
      "points": {
       "Enhancement": 23,
-      "Restoration": 3
+      "Restoration": 4
      },
      "taken": {
-      "134190": 3,
+      "134190": 4,
       "134203": 2,
       "134204": 1,
       "134206": 1,
@@ -15376,7 +15379,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-24T15:17:51.234Z",
+    "at": "2026-11-24T16:18:00.677Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15932,16 +15935,16 @@
     },
     {
      "slot": "NECK",
-     "id": 276740,
-     "name": "Sentimental Locket",
+     "id": 12059,
+     "name": "Conqueror's Medallion",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 54,
-     "icon": "133300"
+     "ilvl": 58,
+     "icon": "133278"
     },
     {
      "slot": "SHOULDER",
@@ -16065,16 +16068,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 10780,
-     "name": "Mark of Hakkar",
-     "quality": "UNCOMMON",
+     "id": 275043,
+     "name": "Bloodmaster's Ring",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "133347"
+     "ilvl": 45,
+     "icon": "133367"
     },
     {
      "slot": "FINGER_2",
@@ -16091,16 +16094,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 17774,
-     "name": "Mark of the Chosen",
-     "quality": "UNCOMMON",
+     "id": 13213,
+     "name": "Smolderweb's Eye",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
-     "icon": "133441"
+     "ilvl": 60,
+     "icon": "134120"
     },
     {
      "slot": "TRINKET_2",
