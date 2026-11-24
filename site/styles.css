@@ -1344,11 +1344,11 @@ button { -webkit-user-select: none; user-select: none; }
   transition: background 150ms var(--ease);
 }
 .loot-link[hidden] { display: none; }
-/* A remembered login with the full tiles last time (not the levelling two): there from the
-   first paint, so the roster doesn't move down when app.js shows it */
-.is-unlocked:not(.is-two-tiles) .loot-link[hidden] { display: flex; }
+/* A remembered login: there from the first paint, so the roster doesn't move down when app.js
+   shows it */
+.is-unlocked .loot-link[hidden] { display: flex; }
 /* With it there, the tiles sit 16 under it, not 32 */
-.loot-link:not([hidden]) + .stats, .is-unlocked:not(.is-two-tiles) .loot-link[hidden] + .stats { margin-top: 16px; }
+.loot-link:not([hidden]) + .stats, .is-unlocked .loot-link[hidden] + .stats { margin-top: 16px; }
 .loot-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
   .loot-link:hover { background: var(--panel); }

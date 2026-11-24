@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseEnum, parseWeights, slimSources, slimItem, buildLoot, classIds, simlGear, specWeightsTs, parseCurrentPhase, fillIcons, factionTwins } from '../scripts/wowsims.mjs';
+import { parseEnum, parseWeights, slimSources, slimItem, buildLoot, classIds, simlGear, specWeightsTs, parseCurrentPhase, fillFromWowhead, factionTwins, parseWowheadSources, fillSourcesFromWowhead } from '../scripts/wowsims.mjs';
 import { parseSetName, pickSet, wowsimsSpec, WOWSIMS_SPECS } from '../site/loot-specs.mjs';
 
 const PROTO = `
@@ -86,22 +86,24 @@ test("the game's current phase from WoWSims' constants, and an item's later phas
   assert.equal(slimItem({ name: 'x', stats: [], phase: 1 }).phase, undefined);
 });
 
-test("icons WoWSims lacks: kept from the last file, else Wowhead's, and asked once", async () => {
-  const loot = { source: { repo: 'r' }, items: { 1: { name: 'a' }, 2: { name: 'b' }, 3: { name: 'c' }, 4: { name: 'd', icon: 'own' } } };
-  const previous = { source: { repo: 'r' }, items: { 1: { icon: 'kept' } }, iconless: [] };
+test("what WoWSims lacks from Wowhead: icons, and BoE for items without a source; asked once", async () => {
+  const loot = { source: { repo: 'r' }, items: { 1: { name: 'a', sources: [{ kind: 'quest' }] }, 2: { name: 'b', sources: [{ kind: 'quest' }] }, 3: { name: 'c', icon: 'own' }, 4: { name: 'd', icon: 'own', sources: [{ kind: 'quest' }] } } };
+  const previous = { source: { repo: 'r' }, items: { 1: { icon: 'kept' } }, looked: [] };
   const asked = [];
   const get = async (url) => {
     const id = /item\/(\d+)/.exec(url)[1];
     asked.push(id);
-    return id === '2' ? { ok: true, json: async () => ({ icon: 'inv_2' }) } : { ok: false, status: 404 };
+    if (id === '2') return { ok: true, json: async () => ({ icon: 'inv_2', tooltip: 'Binds when picked up' }) };
+    if (id === '3') return { ok: true, json: async () => ({ icon: 'inv_3', tooltip: '<br>Binds when equipped<br>' }) };
+    return { ok: false, status: 404 };
   };
-  assert.equal(await fillIcons(loot, previous, 'forever', get), 2);
-  assert.deepEqual(Object.values(loot.items).map((i) => i.icon), ['kept', 'inv_2', undefined, 'own']);
+  assert.equal(await fillFromWowhead(loot, previous, 'forever', get), 2);
+  // 1 kept its icon from last time; 2 got one; 3 (no source) is BoE and keeps WoWSims' icon; 4 needed nothing
   assert.deepEqual(asked, ['2', '3']);
-  assert.deepEqual(loot.iconless, [3]);
-  // Next run: nothing left to ask
+  assert.deepEqual(Object.values(loot.items).map((i) => [i.icon, Boolean(i.boe)]), [['kept', false], ['inv_2', false], ['own', true], ['own', false]]);
+  assert.deepEqual(loot.looked, [2, 3]);
   asked.length = 0;
-  assert.equal(await fillIcons(loot, loot, 'forever', get), 0);
+  assert.equal(await fillFromWowhead(loot, loot, 'forever', get), 0);
   assert.deepEqual(asked, []);
 });
 
@@ -115,6 +117,35 @@ test("faction gear: marked, or named for a side with a twin on the other; generi
     trinket(5, 'Silver Banner', { factionRestriction: 1, scalingOptions: { 0: { ilvl: 61 } } }),
   ]);
   assert.deepEqual(out, { 1: { faction: 1, twin: 2 }, 2: { faction: 2, twin: 1 }, 5: { faction: 1, twin: null } });
+});
+
+test("sources WoWSims lacks, from Wowhead's item data; asked once, kept after", async () => {
+  // Eagle's Head Signet, as Wowhead's XML has it (its <json> is keys without the braces)
+  const xml = '<wowhead><item id="260217"><json><![CDATA["classs":4,"id":260217,"source":[4],"sourcemore":[{"c":16554,"c2":2,"n":"Blackmaw Reclamation","t":5,"ti":92065}]]]></json></item></wowhead>';
+  assert.deepEqual(parseWowheadSources(xml), [{ kind: 'quest', name: 'Blackmaw Reclamation' }]);
+  assert.deepEqual(parseWowheadSources(xml.replace('<![CDATA[', '').replace(']]></json>', '</json>')), [{ kind: 'quest', name: 'Blackmaw Reclamation' }]);
+  assert.deepEqual(parseWowheadSources('<json>"id":1</json>'), []);
+  assert.equal(parseWowheadSources('blocked'), null);
+  const loot = { source: { repo: 'r' }, items: { 1: { name: 'ring' }, 2: { name: 'sword' }, 3: { name: 'cape', sources: [{ kind: 'crafted' }] } } };
+  const asked = [];
+  const get = async (url) => {
+    const id = /item=(\d+)/.exec(url)[1];
+    asked.push(id);
+    return { ok: true, text: async () => (id === '1' ? xml : '<json>"id":2</json>') };
+  };
+  assert.equal(await fillSourcesFromWowhead(loot, null, 'forever', get), 2);
+  assert.deepEqual(asked, ['1', '2']);
+  assert.deepEqual(loot.items[1].sources, [{ kind: 'quest', name: 'Blackmaw Reclamation' }]);
+  assert.deepEqual(loot.sourced, [1, 2]);
+  // A rebuilt file (no sources from WoWSims) gets them back without asking
+  const rebuilt = { source: { repo: 'r' }, items: { 1: { name: 'ring' }, 2: { name: 'sword' } } };
+  asked.length = 0;
+  assert.equal(await fillSourcesFromWowhead(rebuilt, loot, 'forever', get), 0);
+  assert.deepEqual([asked, rebuilt.items[1].sources[0].name], [[], 'Blackmaw Reclamation']);
+  // Wowhead refusing: stop, the rest wait
+  const refused = { source: { repo: 'r' }, items: { 5: { name: 'x' } } };
+  assert.equal(await fillSourcesFromWowhead(refused, null, 'forever', async () => ({ ok: false, status: 403 })), 0);
+  assert.deepEqual(refused.sourced, []);
 });
 
 test('a .gear.siml set: items by WoWSims name into slot order, enchants left off', () => {

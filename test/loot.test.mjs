@@ -392,6 +392,13 @@ test('candidates for a slot: best for the spec first, and the search narrows the
   // A ring the spec's lists don't use comes after those it does, however good its stats
   const rings = { ...loot, items: { ...loot.items, 212: item({ type: 11, stats: { 3: 50 } }) } };
   assert.deepEqual(slotCandidates(rings, row, 10).map((c) => c.id), [111, 110, 212, 211, 210]);
+  // Main hand: a one-hander ranks with the off hand worn beside it, against a two-hander alone
+  const weapons = { ...loot, items: { ...loot.items,
+    400: item({ type: 13, hand: 4, stats: { 3: 30 } }), // staff, 30
+    401: item({ type: 13, hand: 2, stats: { 3: 20 } }), // dagger, 20 + the off hand's 15
+    402: item({ type: 13, hand: 3, stats: { 3: 15 } }) } };
+  const [armed] = lootTable({ loot: weapons, members: [mage(1, 'Ana', [{ slot: 'OFF_HAND', id: 402 }])], seen: null, phase: 1, config, now: NOW }).rows;
+  assert.deepEqual(slotCandidates(weapons, armed, 14).map((c) => c.id), [401, 400]);
   // Trinkets: the ones the spec's lists use first (112), then by item level, not by weights
   const trinkets = { ...loot, items: { ...loot.items, 113: item({ type: 12, ilvl: 80, stats: { 3: 500 } }), 114: item({ type: 12, ilvl: 75 }) } };
   assert.deepEqual(slotCandidates(trinkets, row, 12).map((c) => c.id), [112, 113, 114]);

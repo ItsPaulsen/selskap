@@ -306,6 +306,14 @@ button.cell { cursor: pointer; }
 .pick__tag { flex: none; padding: 0 6px; border-radius: 999px; background: var(--field); color: var(--muted); font-size: 11px; line-height: 16px; font-weight: 500; }
 .pick__check { width: 18px; height: 18px; color: var(--bar); visibility: hidden; }
 .pick.is-static { cursor: default; }
+/* A line under a sheet heading, right under it (2px), smaller and muted: what the list is */
+.sheet-sub--noted { padding-bottom: 2px; }
+/* 12 down to the search field (8 + its 4), as a heading without a note has */
+.sub-note { margin: 0; padding: 0 8px 8px; color: var(--muted); font-size: 12px; line-height: 16px; }
+/* The main hand's 1H and 2H chips (loot.js handChips): text chips as the armour filter's, on
+   the search field's 8px inset, 8 above the list */
+.hand-chips { display: flex; gap: 8px; padding: 0 8px 8px; }
+.hand-chips .chip { padding: 0 12px; }
 .pick.is-selected { background: var(--field); }
 .pick.is-selected .pick__check { visibility: visible; }
 .pick-empty { padding: 8px 8px; color: var(--muted); font-size: 14px; }

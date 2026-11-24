@@ -1107,8 +1107,9 @@ function drawSpark(el) {
 function renderOfficerSummary() {
   const box = $('#officer-summary');
   box.hidden = !officer;
-  // The Loot Council once a raid is at max level (the same test as the tiles below)
-  $('#loot-link').hidden = !officer || levelling(data.members, rulesConfig());
+  // Pre-BiS (the Loot Council once raiding starts): for officers, levelling or not, as gearing
+  // up starts with the first at max level (the page says when no one is yet)
+  $('#loot-link').hidden = !officer;
   if (!officer) return;
   // Every tile has the same parts: label, number, trend and (with history) its line. The
   // number is the size of its list, and the tile opens that list (an empty one says so, happily)

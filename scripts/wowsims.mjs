@@ -39,7 +39,7 @@ import { CLASSES } from '../site/classes.mjs';
 const exec = promisify(execFile);
 
 // Bumped when the file's shape changes, so the next run rewrites it even without a new commit
-const FORMAT = 8;
+const FORMAT = 11;
 const SPARSE = ['/ui/**/gear_sets/', '/ui/**/sim.ts', '/ui/specs/**/*.ts', '/assets/database/db.json', '/proto/common.proto', '/sim/siml/names.json', '/ui/sim/constants/other.ts'];
 const GEAR_SLOTS = 17;
 // Items people may pick as a target by hand, besides everything in a BiS list: rare and up,
@@ -190,7 +190,8 @@ export async function specWeightsTs(read, dir) {
 
 // Where an item comes from, slimmed and without WoWSims' duplicates (the same boss on
 // another difficulty): { kind: 'drop', zone, boss } | { kind: 'vendor', zone?, npc? } |
-// { kind: 'crafted' | 'quest' | 'rep' | 'pvp' }. Vendors include tier tokens turned in; pvp is
+// { kind: 'rep', faction? } | { kind: 'quest', name? } | { kind: 'crafted' | 'pvp' }. A vendor or reputation for
+// one side has it (side: 1 Alliance, 2 Horde). Vendors include tier tokens turned in; pvp is
 // PvP rank gear (loot-rules.mjs released holds it back until the ranks open).
 export function slimSources(sources = []) {
   const out = [];
@@ -198,10 +199,10 @@ export function slimSources(sources = []) {
   for (const s of sources) {
     let slim = null;
     if (s.drop) slim = { kind: 'drop', zone: s.drop.zoneId ?? null, boss: s.drop.npcId ?? null };
-    else if (s.soldBy) slim = { kind: 'vendor', zone: s.soldBy.zoneId ?? null, npc: s.soldBy.npcName ?? null };
+    else if (s.soldBy) slim = { kind: 'vendor', zone: s.soldBy.zoneId ?? null, npc: s.soldBy.npcName ?? null, ...(s.soldBy.faction && { side: s.soldBy.faction }) };
     else if (s.crafted) slim = { kind: 'crafted' };
-    else if (s.quest) slim = { kind: 'quest' };
-    else if (s.rep) slim = { kind: 'rep' };
+    else if (s.quest) slim = { kind: 'quest', ...(s.quest.name && { name: s.quest.name }) };
+    else if (s.rep) slim = { kind: 'rep', ...(s.rep.repFactionId && { faction: s.rep.repFactionId }), ...(s.rep.factionId && { side: s.rep.factionId }) };
     else if (s.pvp) slim = { kind: 'pvp' };
     if (!slim) continue;
     const key = JSON.stringify(slim);
@@ -318,12 +319,13 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, names = 
   const missing = [...bisIds].filter((id) => !items[id]);
   if (missing.length) console.warn(`::warning::WoWSims BiS items not in its item data: ${missing.join(', ')}`);
 
-  // Names for the zones and bosses items come from
-  const used = { zones: new Set(), npcs: new Set() };
+  // Names for the zones, bosses and reputations items come from
+  const used = { zones: new Set(), npcs: new Set(), factions: new Set() };
   for (const it of Object.values(items)) {
     for (const s of it.sources || []) {
       if (s.zone) used.zones.add(s.zone);
       if (s.boss) used.npcs.add(s.boss);
+      if (s.faction) used.factions.add(s.faction);
     }
   }
   const named = (list, ids) => Object.fromEntries((list || []).filter((x) => ids.has(x.id)).map((x) => [x.id, x.name]));
@@ -349,6 +351,7 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, names = 
     unknown: [...wornIds].filter((id) => !items[id]).sort((a, b) => a - b),
     zones: named(db.zones, used.zones),
     bosses: named(db.npcs, used.npcs),
+    factions: named(db.factions, used.factions),
   };
 }
 
@@ -400,38 +403,90 @@ async function readRepo(repo) {
   }
 }
 
-// Icons WoWSims doesn't have (some of Forever's new items), from Wowhead's tooltip service
-// (what the site's tooltips read, game: config.json's wowhead): carried over from the last file,
-// so each item is asked about once. An item Wowhead has none for is kept in `iconless`. A
-// quarter second apart, at most ICONS_PER_RUN a run, stopping at the first refusal; the rest
-// come on later runs. Returns how many it settled (an icon found, or none to find), for the
-// caller to know the file changed. `get` fetches a URL (for tests)
-const ICONS_PER_RUN = 200;
-export async function fillIcons(loot, previous, game, get = fetch) {
+// What WoWSims doesn't say, from Wowhead's tooltip service (what the site's tooltips read,
+// game: config.json's wowhead): an item's icon where WoWSims has none (some of Forever's new
+// items), and for an item it knows no source for (world drops, mostly) whether it binds when
+// equipped (boe). Carried over from the last file, so each item is asked about once: `looked`
+// lists the ones asked. A quarter second apart, at most LOOKUPS_PER_RUN a run, stopping at the
+// first refusal; the rest come on later runs. Returns how many it asked about, for the caller
+// to know the file changed. `get` fetches a URL (for tests)
+const LOOKUPS_PER_RUN = 200;
+export async function fillFromWowhead(loot, previous, game, get = fetch) {
   const kept = previous?.source?.repo === loot.source.repo ? previous : null;
-  const iconless = new Set(kept?.iconless || []);
+  const looked = new Set(kept?.looked || []);
   for (const [id, it] of Object.entries(loot.items)) {
-    if (!it.icon && kept?.items?.[id]?.icon) it.icon = kept.items[id].icon;
+    const old = kept?.items?.[id];
+    if (!it.icon && old?.icon) it.icon = old.icon;
+    if (old?.boe) it.boe = true;
   }
-  const missing = Object.keys(loot.items).filter((id) => !loot.items[id].icon && !iconless.has(Number(id))).slice(0, ICONS_PER_RUN);
-  let filled = 0;
-  for (const id of missing) {
+  const wanted = Object.keys(loot.items)
+    .filter((id) => (!loot.items[id].icon || !loot.items[id].sources?.length) && !looked.has(Number(id)))
+    .slice(0, LOOKUPS_PER_RUN);
+  let asked = 0;
+  for (const id of wanted) {
     const res = await get(`https://nether.wowhead.com/${game || 'classic'}/tooltip/item/${id}?locale=0`).catch(() => null);
-    if (!res?.ok) {
-      if (res?.status === 404) iconless.add(Number(id));
-      else break;
-    } else {
-      const icon = (await res.json().catch(() => null))?.icon;
-      if (icon) {
-        loot.items[id].icon = icon;
-        filled++;
-      } else iconless.add(Number(id));
+    if (!res?.ok && res?.status !== 404) break;
+    if (res.ok) {
+      const tip = await res.json().catch(() => null);
+      if (tip?.icon && !loot.items[id].icon) loot.items[id].icon = tip.icon;
+      if (/Binds when equipped/.test(tip?.tooltip || '')) loot.items[id].boe = true;
     }
+    looked.add(Number(id));
+    asked++;
     await new Promise((r) => setTimeout(r, 250));
   }
-  const before = kept?.iconless?.length || 0;
-  loot.iconless = [...iconless].filter((id) => loot.items[id]).sort((a, b) => a - b);
-  return filled + Math.max(0, loot.iconless.length - before);
+  loot.looked = [...looked].filter((id) => loot.items[id]).sort((a, b) => a - b);
+  return asked;
+}
+
+// Where an item comes from, for those WoWSims knows no source for (Forever's new quest rewards,
+// world drops), from Wowhead's item data (www.wowhead.com/<game>/item=<id>&xml: "source" codes,
+// "sourcemore" with names), as slimSources' sources: 1 crafted, 2 drop (the boss's name), 3
+// pvp, 4 quest (its name), 5 vendor (the NPC's). Wowhead turns away quick runs, so as the 3D
+// lookups (fetch.mjs): one a second, at most SOURCES_PER_RUN a run, stopping at the first
+// refusal; the rest come on later runs. Carried over from the last file, each item asked once
+// (`sourced`). Returns how many it asked about. `get` fetches a URL (for tests)
+const SOURCES_PER_RUN = 60;
+export function parseWowheadSources(xml) {
+  const frag = /<json>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/json>/.exec(xml || '')?.[1];
+  if (!frag) return null;
+  let data;
+  try {
+    data = JSON.parse(`{${frag}}`);
+  } catch {
+    return null;
+  }
+  const more = data.sourcemore || [];
+  return (data.source || []).map((code, i) => {
+    const name = more[i]?.n || null;
+    if (code === 1) return { kind: 'crafted' };
+    if (code === 2) return { kind: 'drop', zone: null, boss: null, ...(name && { name }) };
+    if (code === 3) return { kind: 'pvp' };
+    if (code === 4) return { kind: 'quest', ...(name && { name }) };
+    if (code === 5) return { kind: 'vendor', zone: null, npc: name };
+    return null;
+  }).filter(Boolean);
+}
+export async function fillSourcesFromWowhead(loot, previous, game, get = fetch) {
+  const kept = previous?.source?.repo === loot.source.repo ? previous : null;
+  const sourced = new Set(kept?.sourced || []);
+  for (const [id, it] of Object.entries(loot.items)) {
+    if (!it.sources?.length && sourced.has(Number(id)) && kept.items[id]?.sources?.length) it.sources = kept.items[id].sources;
+  }
+  const wanted = Object.keys(loot.items).filter((id) => !loot.items[id].sources?.length && !sourced.has(Number(id))).slice(0, SOURCES_PER_RUN);
+  let asked = 0;
+  for (const id of wanted) {
+    const res = await get(`https://www.wowhead.com/${game || 'classic'}/item=${id}&xml`).catch(() => null);
+    if (!res?.ok) break;
+    const sources = parseWowheadSources(await res.text().catch(() => ''));
+    if (sources?.length) loot.items[id].sources = sources;
+    sourced.add(Number(id));
+    asked++;
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  loot.sourced = [...sourced].filter((id) => loot.items[id]).sort((a, b) => a - b);
+  if (asked < wanted.length) console.log(`Wowhead stopped answering after ${asked} item sources: the rest wait for the next run.`);
+  return asked;
 }
 
 // Brings data/loot.json up to date with WoWSims. Never throws: the fetch carries on, and the
@@ -458,10 +513,10 @@ export async function updateLoot(cfg, dataDir, { force = false, worn = [] } = {}
     if (!force && same && !newlyWorn.length) {
       console.log(`WoWSims (${repo}) unchanged since ${sha.slice(0, 7)}.`);
       // Icons the last runs didn't get to
-      const settled = await fillIcons(previous, previous, cfg.wowhead);
+      const settled = await fillFromWowhead(previous, previous, cfg.wowhead) + await fillSourcesFromWowhead(previous, previous, cfg.wowhead);
       if (settled) {
         await fs.writeFile(file, JSON.stringify(previous));
-        console.log(`Looked up ${settled} item icons on Wowhead.`);
+        console.log(`Looked up ${settled} items on Wowhead.`);
       }
       return previous;
     }
@@ -469,8 +524,8 @@ export async function updateLoot(cfg, dataDir, { force = false, worn = [] } = {}
     const files = await readRepo(repo);
     const keptWorn = previous?.source?.repo === repo ? [...(previous.worn || []), ...worn] : worn;
     const loot = buildLoot({ repo, ...files, maxLevel: cfg.maxLevel, worn: keptWorn });
-    const settled = await fillIcons(loot, previous, cfg.wowhead);
-    if (settled) console.log(`Looked up ${settled} item icons on Wowhead.`);
+    const settled = await fillFromWowhead(loot, previous, cfg.wowhead) + await fillSourcesFromWowhead(loot, previous, cfg.wowhead);
+    if (settled) console.log(`Looked up ${settled} items on Wowhead.`);
     const noWeights = Object.entries(loot.specs).filter(([, s]) => !s.weights).map(([f]) => f);
     if (noWeights.length) console.warn(`::warning::No stat weights for ${noWeights.join(', ')}: no upgrade % for them.`);
     await fs.writeFile(file, JSON.stringify(loot));

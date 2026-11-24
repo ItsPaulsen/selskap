@@ -342,6 +342,9 @@ const DUAL_WIELD = new Set([1, 3, 4, 7]);
 const HAND = { main: 1, one: 2, off: 3, two: 4 };
 const WEAPON_SHIELD = 7;
 
+// A two-hander (it fills the off hand too)
+export const isTwoHand = (item) => item?.hand === HAND.two;
+
 export function fitsSlot(item, slot, classId) {
   if (!item || item.type !== SLOT_TYPE[slot]) return false;
   if (item.classes && !item.classes.includes(classId)) return false;
@@ -361,14 +364,24 @@ export function fitsSlot(item, slot, classId) {
 // BiS; another phase's lists can be placeholders, as Forever's warrior phase 1 is), come first;
 // then the rest. Each group best for their spec first, by the weights, without weights by item
 // level; trinkets always by item level, as they're mostly procs, which weights can't value
-// (Hand of Justice scores next to nothing)
+// (Hand of Justice scores next to nothing). In the main hand a one-hander counts with the off
+// hand it goes with (what they wear there, else their off-hand BiS), so a dagger and its
+// off hand rank as the pair against a two-hander, not as half of it. Only the ranking: the BiS
+// % (gearShare) measures slot by slot as before
 export function slotCandidates(loot, row, slot, query = '', config = {}) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const trinket = TRINKET_SLOTS.includes(slot);
   const kind = RING_SLOTS.includes(slot) ? RING_SLOTS : trinket ? TRINKET_SLOTS : [slot];
   const sets = Object.values((row.spec && loot.specs[row.spec.folder]?.sets) || {}).filter((s) => !row.set || s.phase === row.set.phase);
   const listed = new Set(sets.flatMap((s) => kind.map((i) => s.items[i]).filter(Boolean)));
-  const value = (it) => (trinket ? it.ilvl || 0 : score(it, row.weights, slot) ?? it.ilvl);
+  const offId = row.worn?.[OFF_HAND] || row.cells?.[OFF_HAND]?.item || 0;
+  const offScore = slot === MAIN_HAND && offId && loot.items[offId] ? score(loot.items[offId], row.weights, OFF_HAND) ?? 0 : 0;
+  const value = (it) => {
+    if (trinket) return it.ilvl || 0;
+    const own = score(it, row.weights, slot);
+    if (own == null) return it.ilvl;
+    return own + (slot === MAIN_HAND && !isTwoHand(it) ? offScore : 0);
+  };
   return Object.entries(loot.items)
     .filter(([id, it]) => fitsSlot(it, slot, row.member.classId) && released(loot, id, config) && words.every((w) => it.name.toLowerCase().includes(w)))
     .map(([id, it]) => ({ id: Number(id), item: it, listed: listed.has(Number(id)), value: value(it) }))

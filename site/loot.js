@@ -7,10 +7,10 @@
 // data/seen.enc.json (when each character first wore each item, scripts/officer.mjs).
 
 import { $, esc, ICON_URL, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll, phoneLayout } from './ui.mjs';
-import { itemTooltip, tooltipBody, itemTips } from './item-tips.mjs';
+import { itemTooltip, tooltipBody, itemTips, itemUrl } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 import { GEAR_SLOTS } from './officer-rules.mjs';
-import { lootTable, wantedBy, targetItems, takers, isOwn, isRaidLoot, released, raidZones, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, isOwn, isRaidLoot, released, raidZones, isTwoHand, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
 import { raidToken, phaseLabel, PRE_RAID } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
@@ -87,12 +87,28 @@ const upClass = (v) => {
 // Under an item's name in a list: where it's from and its item level ("Solistrasza · Scarlet
 // Enclave · ilvl 98")
 const itemMeta = (it) => [sourceText(it), it?.ilvl && `ilvl ${it.ilvl}`].filter(Boolean).join(' · ');
+// A source for the other side (an Alliance vendor or reputation) gives way to ours where the
+// item has both. Reputation leads (the vendor is only where it's bought): "Reputation · Frostwolf
+// Clan". A vendor in one of the guild's raids sells for tokens ("Token · Molten Core"), any other
+// is named ("Grunnda Wolfheart · Alterac Valley"), a quest too ("Quest · Blackmaw
+// Reclamation"). No source but binds when equipped: a world drop, "BoE" (scripts/wowsims.mjs
+// asks Wowhead for both)
+const SIDES = { alliance: 1, horde: 2 };
 function sourceText(it) {
-  const s = it?.sources?.[0];
-  if (!s) return null;
-  if (s.kind === 'drop') return [loot.bosses[s.boss], loot.zones[s.zone]].filter(Boolean).join(' · ') || 'Drop';
-  if (s.kind === 'vendor') return s.zone ? ['Token', loot.zones[s.zone]].filter(Boolean).join(' · ') : `Vendor${s.npc ? ` · ${s.npc}` : ''}`;
-  return { crafted: 'Crafted', quest: 'Quest', rep: 'Reputation', pvp: 'PvP' }[s.kind];
+  const side = SIDES[String(roster?.guild?.faction || '').toLowerCase()];
+  const all = it?.sources || [];
+  const ours = all.filter((s) => !s.side || !side || s.side === side);
+  const sources = ours.length ? ours : all;
+  if (!sources.length) return it?.boe ? 'BoE' : null;
+  const s = sources.find((x) => x.kind === 'rep') || sources[0];
+  if (s.kind === 'drop') return [loot.bosses[s.boss] || s.name, loot.zones[s.zone]].filter(Boolean).join(' · ') || 'Drop';
+  if (s.kind === 'quest') return ['Quest', s.name].filter(Boolean).join(' · ');
+  if (s.kind === 'rep') return ['Reputation', loot.factions?.[s.faction]].filter(Boolean).join(' · ');
+  if (s.kind === 'vendor') {
+    if (s.zone && table?.raid?.ids.has(s.zone)) return ['Token', loot.zones[s.zone]].filter(Boolean).join(' · ');
+    return [s.npc, loot.zones[s.zone]].filter(Boolean).join(' · ') || 'Vendor';
+  }
+  return { crafted: 'Crafted', pvp: 'PvP' }[s.kind];
 }
 
 // ── Data ───────────────────────────────────────────────────────────────────
@@ -616,9 +632,17 @@ const PICKS_SEARCH = 30;
 // The slot worn as a pair with another (rings, trinkets, main and off hand): one item can't be
 // in both
 const PAIRED = { 10: 11, 11: 10, 12: 13, 13: 12, 14: 15, 15: 14 };
+const MAIN_HAND = 14;
+const OFF_HAND = 15;
 function pickList() {
   const row = rowById(editing.key);
   const c = row.cells[editing.slot];
+  // The off hand beside a two-hander (what they wear, or for an officer the main-hand target):
+  // nothing goes there
+  const mainHand = item(editing.readOnly ? row.worn[MAIN_HAND] : row.cells[MAIN_HAND].item);
+  if (editing.slot === OFF_HAND && isTwoHand(mainHand)) {
+    return `<li class="pick-empty">Tom med en tohånder (${esc(mainHand.name)}).</li>`;
+  }
   // The other slot of a pair: its target is left out here (no one wears two of an item), and
   // its WoWSims pick is WoWSims' for this slot too, so a pair shows both of WoWSims' picks
   const pair = row.cells[PAIRED[editing.slot]];
@@ -631,20 +655,25 @@ function pickList() {
   // the spec; the current target stays in the list wherever it ranks. While searching, the
   // current target leads when it matches (only then: a result that doesn't match would read as
   // a wrong one; the sheet's title shows it anyway)
-  const all = slotCandidates(loot, row, editing.slot, editing.query, rulesConfig()).filter((x) => x.id !== taken);
+  // The main hand's 1H and 2H chips (handChips): the kinds left on
+  const handsOn = (it) => !editing.hands || (isTwoHand(it) ? editing.hands.two : editing.hands.one);
+  const all = slotCandidates(loot, row, editing.slot, editing.query, rulesConfig()).filter((x) => x.id !== taken && handsOn(x.item));
   const current = editing.query ? all.find((x) => x.id === mark) : null;
   const sims = [...new Set(fromSims)].map((id) => all.find((x) => x.id === id && x !== current)
-    || (!editing.query && item(id) ? { id, item: item(id) } : null)).filter(Boolean);
+    || (!editing.query && item(id) && handsOn(item(id)) ? { id, item: item(id) } : null)).filter(Boolean);
   const first = [current, ...sims].filter(Boolean);
   const rest = all.filter((x) => !first.includes(x) && !fromSims.includes(x.id));
   const shown = [...first, ...rest.slice(0, Math.max(0, (editing.query ? PICKS_SEARCH : PICKS) - first.length))];
-  if (!editing.query && mark && item(mark) && !shown.some((x) => x.id === mark)) shown.push({ id: mark, item: item(mark) });
+  if (!editing.query && mark && item(mark) && handsOn(item(mark)) && !shown.some((x) => x.id === mark)) shown.push({ id: mark, item: item(mark) });
   if (!shown.length) return '<li class="pick-empty">Ingen items passer.</li>';
   // Pre-BiS (editing.readOnly): rows to look at, not buttons
   const [open, close] = editing.readOnly ? ['div class="pick is-static', 'div'] : ['button class="pick', 'button'];
   return shown.map(({ id, item: it }) => `
     <li><${open}${id === mark ? ' is-selected' : ''}"${editing.readOnly ? '' : ` type="button" data-pick="${id}" role="option" aria-selected="${id === mark}"`}>
-      <span class="icon q-${quality(it)}" data-item="${id}"${iconStyle(it.icon)}></span>
+      ${editing.readOnly
+    // A row to look at: its icon opens the item on Wowhead, in a new tab (as the front page's)
+    ? `<a class="icon q-${quality(it)}" href="${esc(itemUrl(id, config.wowhead))}" target="_blank" rel="noopener" data-item="${id}"${iconStyle(it.icon)} aria-label="${esc(it.name)} på Wowhead"></a>`
+    : `<span class="icon q-${quality(it)}" data-item="${id}"${iconStyle(it.icon)}></span>`}
       <span class="pick__text">
         <span class="pick__title"><span class="pick__name t-${quality(it)}">${esc(it.name)}</span>${fromSims.includes(id) ? '<span class="pick__tag">WoWSims</span>' : ''}</span>
         <span class="pick__meta">${esc(itemMeta(it))}</span>
@@ -653,6 +682,22 @@ function pickList() {
     </${close}></li>`).join('');
 }
 
+// The main hand's weapon kinds, as WoWSims' checkboxes: 1H and 2H chips over the list, both on
+// shows all, one off leaves those out. They start as what the raider wears (two one-handers: 1H
+// only; a two-hander: 2H only; nothing: both), each time the sheet opens. Only where the list
+// has both kinds
+function handChips(row, c) {
+  editing.hands = null;
+  if (c.slot !== MAIN_HAND) return '';
+  const all = slotCandidates(loot, row, MAIN_HAND, '', rulesConfig());
+  if (!all.some((x) => isTwoHand(x.item)) || all.every((x) => isTwoHand(x.item))) return '';
+  const worn = item(row.worn[MAIN_HAND]);
+  editing.hands = worn ? { one: !isTwoHand(worn), two: isTwoHand(worn) } : { one: true, two: true };
+  return `<div class="hand-chips" role="group" aria-label="Våpen" data-hand-chips>${handChipsHtml()}</div>`;
+}
+const handChipsHtml = () => [['one', '1H'], ['two', '2H']]
+  .map(([key, label]) => `<button class="chip" type="button" data-hand="${key}" aria-pressed="${editing.hands[key]}">${label}</button>`).join('');
+
 function editorHtml(row, c) {
   // Pre-BiS: the same list to look at, the slot's items best first (WoWSims' own picks, then by
   // the spec's weights), with nothing to pick
@@ -660,11 +705,12 @@ function editorHtml(row, c) {
     editing = { key: row.key, slot: c.slot, query: '', readOnly: true };
     return `
     <section class="target-edit" aria-labelledby="edit-title">
-      <h3 class="sheet-sub" id="edit-title">Beste for ${esc(SLOT_NAMES[c.slot].toLowerCase())}</h3>
-      <p class="sheet-note">WoWSims' valg først, så etter vektene for speccen.</p>
+      <h3 class="sheet-sub sheet-sub--noted" id="edit-title">Beste for ${esc(SLOT_NAMES[c.slot].toLowerCase())}</h3>
+      <p class="sub-note">WoWSims-valg øverst, så etter stats for speccen</p>
       <div class="edit-search">
         <input type="search" data-edit-search placeholder="Søk etter ${esc(SLOT_NAMES[c.slot].toLowerCase())}" aria-label="Søk etter item" autocomplete="off" spellcheck="false">
       </div>
+      ${handChips(row, c)}
       <ul class="pick-list" role="list" aria-label="Items" data-pick-list>${pickList()}</ul>
     </section>`;
   }
@@ -676,6 +722,7 @@ function editorHtml(row, c) {
       <div class="edit-search">
         <input type="search" data-edit-search placeholder="Søk etter ${esc(SLOT_NAMES[c.slot].toLowerCase())}" aria-label="Søk etter item" autocomplete="off" spellcheck="false">
       </div>
+      ${handChips(row, c)}
       <ul class="pick-list" role="listbox" aria-label="Items" data-pick-list>${pickList()}</ul>
     </section>`;
 }
@@ -693,6 +740,10 @@ const itemTitle = (id) => {
   return `<span class="icon q-${quality(it)}" data-item="${id}"${iconStyle(it?.icon)}></span><span class="t-${quality(it)}">${esc(it?.name || `Item ${id}`)}</span>`;
 };
 const fact = (label, value) => (value ? `<div class="fact"><dt>${label}</dt><dd>${value}</dd></div>` : '');
+// Who it is, labelled by their guild rank (0 the guild master, 1 an officer, 2 a raider), the
+// name in their class colour
+const RANK_LABELS = { 0: 'GM', 1: 'Offiser', 2: 'Raider' };
+const whoFact = (m) => fact(RANK_LABELS[m.rank] || 'Raider', `<span${nameStyle(m)}>${esc(m.name)}</span>`);
 
 // Fjern asks first (#confirm-remove, a popover at the button): it takes back an item handed out,
 // maybe days ago, not a misclick just made. Every Fjern is the popover's invoker
@@ -771,12 +822,13 @@ function renderSheet() {
   if (!raiding()) {
     const worn = row.member.gear?.find((g) => g.slot === GEAR_SLOTS[c.slot]);
     const it = worn && item(worn.id);
+    // The icon opens the item on Wowhead in a new tab, as the list's and the front page's do
     title.innerHTML = worn
-      ? `<span class="icon q-${worn.quality}" data-item="${worn.id}"${iconStyle(worn.icon)}></span><span class="t-${worn.quality}">${esc(worn.name)}</span>`
+      ? `<a class="icon q-${worn.quality}" href="${esc(itemUrl(worn.id, config.wowhead))}" target="_blank" rel="noopener" data-item="${worn.id}"${iconStyle(worn.icon)} aria-label="${esc(worn.name)} på Wowhead"></a><span class="t-${worn.quality}">${esc(worn.name)}</span>`
       : esc(`${row.member.name} · ${SLOT_NAMES[c.slot]}`);
     body.innerHTML = `
     <dl class="facts">
-      ${fact('Raider', `<span${nameStyle(row.member)}>${esc(row.member.name)}</span>`)}
+      ${whoFact(row.member)}
       ${fact('Slot', worn ? SLOT_NAMES[c.slot] : `${SLOT_NAMES[c.slot]} (tom)`)}
       ${fact('Fra', esc(sourceText(it) || ''))}
       ${fact('Item level', worn?.ilvl ?? it?.ilvl ?? '')}
@@ -791,7 +843,7 @@ function renderSheet() {
     const why = c.hidden?.why === 'faction' ? `bare for ${hidden?.faction === 1 ? 'Alliance' : 'Horde'}` : 'ikke ute ennå';
     const facts = `
     <dl class="facts">
-      ${fact('Raider', `<span${nameStyle(row.member)}>${esc(row.member.name)}</span>`)}
+      ${whoFact(row.member)}
       ${fact('Slot', SLOT_NAMES[c.slot])}
       ${fact('WoWSims', hidden ? `<span class="t-${quality(hidden)}">${esc(hidden.name)}</span> · ${why}` : 'Ingen BiS')}
     </dl>`;
@@ -804,7 +856,7 @@ function renderSheet() {
   // When it became theirs: first worn, or awarded or marked (none for what they had before)
   const facts = `
     <dl class="facts">
-      ${fact('Raider', `<span${nameStyle(row.member)}>${esc(row.member.name)}</span>`)}
+      ${whoFact(row.member)}
       ${fact('Slot', SLOT_NAMES[c.slot])}
       ${raiding() ? fact('Status', `<span class="status status--${c.status}">${STATUS[c.status]}</span>`) : ''}
       ${fact('Fra', esc(sourceText(it) || ''))}
@@ -1010,6 +1062,17 @@ async function init() {
   sheetInit($('#cell-sheet'), (e) => {
     const pickBtn = e.target.closest('[data-pick]');
     if (pickBtn && editing) pickTarget(Number(pickBtn.dataset.pick));
+    // 1H / 2H: one kind on or off; the last one on stays
+    const hand = e.target.closest('[data-hand]');
+    if (hand && editing?.hands) {
+      const key = hand.dataset.hand;
+      const next = { ...editing.hands, [key]: !editing.hands[key] };
+      if (next.one || next.two) {
+        editing.hands = next;
+        $('#cell-sheet [data-hand-chips]').innerHTML = handChipsHtml();
+        $('#cell-sheet [data-pick-list]').innerHTML = pickList();
+      }
+    }
     // Marker som tildelt: an award, as Tildel from the search
     const mark = e.target.closest('[data-mark]');
     if (mark) award(...mark.dataset.mark.split(':'));
