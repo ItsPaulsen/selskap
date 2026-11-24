@@ -403,9 +403,10 @@ test('candidates for a slot: best for the spec first, and the search narrows the
     402: item({ type: 13, hand: 3, stats: { 3: 15 } }) } };
   const [armed] = lootTable({ loot: weapons, members: [mage(1, 'Ana', [{ slot: 'OFF_HAND', id: 402 }])], seen: null, phase: 1, config, now: NOW }).rows;
   assert.deepEqual(slotCandidates(weapons, armed, 14).map((c) => c.id), [401, 400]);
-  // Trinkets: the ones the spec's lists use first (112), then by item level, not by weights
-  const trinkets = { ...loot, items: { ...loot.items, 113: item({ type: 12, ilvl: 80, stats: { 3: 500 } }), 114: item({ type: 12, ilvl: 75 }) } };
-  assert.deepEqual(slotCandidates(trinkets, row, 12).map((c) => c.id), [112, 113, 114]);
+  // Trinkets: the ones the spec's lists use first (112), then by plain stats (113's), procs
+  // without stats after by item level (114, 115)
+  const trinkets = { ...loot, items: { ...loot.items, 113: item({ type: 12, ilvl: 60, stats: { 3: 40 } }), 114: item({ type: 12, ilvl: 80 }), 115: item({ type: 12, ilvl: 75 }) } };
+  assert.deepEqual(slotCandidates(trinkets, row, 12).map((c) => c.id), [112, 113, 114, 115]);
   loot.items[200].name = 'Hood of Testing';
   assert.deepEqual(slotCandidates(loot, row, 0, 'hood').map((c) => c.id), [200]);
 });

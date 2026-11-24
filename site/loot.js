@@ -645,13 +645,18 @@ function pickList() {
   if (editing.slot === OFF_HAND && isTwoHand(mainHand)) {
     return `<li class="pick-empty">Tom med en tohånder (${esc(mainHand.name)}).</li>`;
   }
-  // The other slot of a pair: its target is left out here (no one wears two of an item), and
-  // its WoWSims pick is WoWSims' for this slot too, so a pair shows both of WoWSims' picks
+  // The other slot of a pair: its WoWSims pick is WoWSims' for this slot too, so a pair shows
+  // both of WoWSims' picks; what's in it is left out here (no one wears two of an item)
   const pair = row.cells[PAIRED[editing.slot]];
   // The marked item: the target, or Pre-BiS (editing.readOnly) the item they wear in the slot,
   // which stays in the list where it ranks
   const mark = editing.readOnly ? row.member.gear?.find((g) => g.slot === GEAR_SLOTS[editing.slot])?.id || 0 : c.item;
-  const taken = pair?.item && pair.item !== mark ? pair.item : 0;
+  // What's in the other slot can't be here too: Pre-BiS what they wear there (which slot a ring
+  // or trinket goes in is theirs to choose, so both of WoWSims' picks show in both until one is
+  // worn), for an officer that slot's target
+  const pairWorn = editing.readOnly && PAIRED[editing.slot] != null ? row.worn[PAIRED[editing.slot]] || 0 : 0;
+  const other = editing.readOnly ? pairWorn : pair?.item;
+  const taken = other && other !== mark ? other : 0;
   const fromSims = [c.wowsims, pair?.wowsims].filter((id) => id && id !== taken);
   // WoWSims' picks first (when the search leaves them), then the rest by how good they are for
   // the spec; the current target stays in the list wherever it ranks. While searching, the

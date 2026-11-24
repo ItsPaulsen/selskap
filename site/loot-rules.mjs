@@ -371,8 +371,9 @@ export function fitsSlot(item, slot, classId) {
 // that kind of slot, in any of its sets for the phase they follow (the alternatives to their
 // BiS; another phase's lists can be placeholders, as Forever's warrior phase 1 is), come first;
 // then the rest. Each group best for their spec first, by the weights, without weights by item
-// level; trinkets always by item level, as they're mostly procs, which weights can't value
-// (Hand of Justice scores next to nothing). In the main hand a one-hander counts with the off
+// level (equal values by item level). Trinkets by their plain stats too (Behemoth Bones' attack
+// power), though a proc isn't valued (Hand of Justice scores next to nothing): that's what
+// WoWSims' picks leading the list is for. In the main hand a one-hander counts with the off
 // hand it goes with (what they wear there, else their off-hand BiS), so a dagger and its
 // off hand rank as the pair against a two-hander, not as half of it. Only the ranking: the BiS
 // % (gearShare) measures slot by slot as before
@@ -385,8 +386,8 @@ export function slotCandidates(loot, row, slot, query = '', config = {}) {
   const offId = row.worn?.[OFF_HAND] || row.cells?.[OFF_HAND]?.item || 0;
   const offScore = slot === MAIN_HAND && offId && loot.items[offId] ? score(loot.items[offId], row.weights, OFF_HAND) ?? 0 : 0;
   const value = (it) => {
-    if (trinket) return it.ilvl || 0;
     const own = score(it, row.weights, slot);
+    if (trinket) return own ?? 0;
     if (own == null) return it.ilvl;
     return own + (slot === MAIN_HAND && !isTwoHand(it) ? offScore : 0);
   };
