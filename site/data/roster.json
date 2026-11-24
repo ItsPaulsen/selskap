@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-24T00:53:39.612Z",
- "checkedAt": "2026-11-24T00:53:39.612Z",
+ "updatedAt": "2026-11-24T02:17:25.277Z",
+ "checkedAt": "2026-11-24T02:17:25.277Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1808,18 +1808,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 3305,
-     "name": "Brackwater Leggings",
+     "id": 1943,
+     "name": "Goblin Mail Leggings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 16,
+     "ilvl": 19,
      "modelSlot": 7,
      "icon": "134583",
-     "display": 25239
+     "display": 697
     },
     {
      "slot": "FEET",
@@ -1929,17 +1929,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/208/48366544-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 12"
+    "trees": "Arms 13"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 12
+      "Arms": 13
      },
      "taken": {
-      "135481": 1,
+      "135481": 2,
       "135482": 1,
       "135483": 2,
       "135485": 3,
@@ -4427,7 +4427,7 @@
      "subclass": "Leather",
      "enchant": "Attack Power +10 and Armor +40",
      "enchantId": 8491,
-     "set": "Devilsaur Armor (2/2)",
+     "set": "Devilsaur Armor (1/2)",
      "ilvl": 60,
      "modelSlot": 7,
      "icon": "134706",
@@ -4465,18 +4465,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 15063,
-     "name": "Devilsaur Gauntlets",
+     "id": 287010,
+     "name": "Outrider's Gloves",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Attack Power +10 and Armor +40",
-     "enchantId": 8491,
-     "set": "Devilsaur Armor (2/2)",
-     "ilvl": 58,
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 44,
      "modelSlot": 10,
-     "icon": "132960",
-     "display": 9543
+     "icon": "132953",
+     "display": 714483
     },
     {
      "slot": "FINGER_1",
@@ -4506,19 +4506,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 276337,
-     "name": "Thaelemaches' Talisman",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 59,
-     "icon": "133442"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 13213,
      "name": "Smolderweb's Eye",
      "quality": "RARE",
@@ -4529,6 +4516,19 @@
      "set": null,
      "ilvl": 60,
      "icon": "134120"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 58,
+     "icon": "133434"
     },
     {
      "slot": "BACK",
@@ -4602,38 +4602,39 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 60,
+   "ilvl": 59,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 35, Assassination 16"
+    "trees": "Combat 30, Assassination 21"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 35,
-      "Assassination": 16
+      "Combat": 30,
+      "Assassination": 21
      },
      "taken": {
       "135238": 3,
+      "135242": 1,
+      "135244": 4,
       "135245": 1,
       "135246": 2,
       "135248": 1,
       "135250": 1,
       "135251": 3,
       "135252": 5,
-      "135254": 1,
       "135256": 2,
-      "135257": 5,
+      "135257": 1,
       "135258": 1,
       "135260": 3,
-      "135265": 1,
-      "135266": 1,
+      "135262": 2,
+      "135266": 2,
       "135267": 3,
-      "135268": 3,
+      "135268": 1,
       "135269": 3,
       "135270": 5,
       "135271": 2,
