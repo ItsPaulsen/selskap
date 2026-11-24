@@ -43,7 +43,13 @@ export function tooltipBody(html, worn, missing = false) {
   let raw = TOOLTIP_JUNK.reduce((h, re) => h.replace(re, ''), html);
   // An item that should be enchanted and isn't: a red line where the enchant's green one goes
   // (Wowhead puts it straight before <!--ps-->), worded as the open view and the sort
-  if (missing) raw = raw.replace('<!--ps-->', '<br><span class="item-tip__missing">Mangler enchant</span><!--ps-->');
+  // A line break before it, unless what's before already ends the line: a neck's tooltip ends in
+  // the slot's table there, and a break after it left an empty line
+  if (missing) {
+    const before = raw.slice(0, raw.indexOf('<!--ps-->')).replace(/<!--[\s\S]*?-->/g, '');
+    const br = /<\/table>\s*$/.test(before) ? '' : '<br>';
+    raw = raw.replace('<!--ps-->', `${br}<span class="item-tip__missing">Mangler enchant</span><!--ps-->`);
+  }
   tpl.innerHTML = raw;
   const root = tpl.content;
   // The name, alone or in a small table with the label on its right

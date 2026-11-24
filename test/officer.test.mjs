@@ -179,7 +179,7 @@ describe('officer rules', () => {
       gone: { ilvlExact: 50, upgrades7: 0, lastLogin: now - 20 * DAY },
       alt: { ilvlExact: 10, upgrades7: 0, lastLogin: now - 90 * DAY },
     };
-    assert.deepEqual(officerCounts(members, (m) => stats[m.slug], config, now), { behind: 1, enchants: 1, levelling: 0, stale: 1 });
+    assert.deepEqual(officerCounts(members, (m) => stats[m.slug], config, now), { behind: 1, enchants: 1, levelling: 0, stale: 1, score: 0 });
   });
 
   test('levelling: until a raid (raidSize) of the raid team is at max level', () => {

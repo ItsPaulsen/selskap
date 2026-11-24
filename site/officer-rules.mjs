@@ -3,7 +3,7 @@
 // daily counts kept in the history (for the week-on-week trend) are one calculation.
 //
 // A character is the public roster entry; its officer row ("o") comes from the
-// encrypted officer data: { lastLogin, ilvlExact, upgrades7, unenchanted, levels7 }.
+// encrypted officer data: { lastLogin, ilvlExact, upgrades7, unenchanted, levels7, score }.
 //
 // The gear in the officer row is each character's best from the last KIT_DAYS days (see
 // scripts/officer.mjs), not what they wear right now: an hour in fishing or fire
@@ -133,6 +133,9 @@ export const OFFICER_RULES = {
     && xpAt(m.level) < levels.xp * behindXpShare(config) && xpGained(m, o) != null && xpGained(m, o) < (levels.gain ?? 0),
   // Everyone, levelling or not
   stale: (m, o, { now }) => isStale(o, now),
+  // Everyone with a score against their BiS (scripts/officer.mjs, from loot-rules.mjs): the
+  // Gear-score tile shows their average, its list each one's
+  score: (m, o) => o.score != null,
 };
 
 // The raiders behind each tile, unsorted: { behind: [...], enchants: [...], ... }

@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, listReady, specWeights, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, listReady, specWeights, teamScores, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
@@ -267,6 +267,16 @@ test("a playstyle's weights: the preset named for the spec's prefer word or name
   assert.equal(specWeights(data, { prefer: ['backstab', 'hemo'] }, 'Subtlety').stats[0], 5);
   assert.equal(specWeights(data, { prefer: ['muti'] }, 'Assassination').stats[0], 0);
   assert.equal(specWeights({ weights: w(7) }, { prefer: ['turret'] }, 'Marksmanship').stats[0], 7);
+});
+
+test("the officers' Gear-score: each scored raider's share, in the phase the page acts in", () => {
+  const a = mage(1, 'Ana', [{ slot: 'HEAD', id: 100 }]);
+  const phased = { ...loot, phases: [1] };
+  assert.equal(actingPhase(phased, config), 1);
+  assert.deepEqual(teamScores(phased, [a], config), { ana: 20 / 42 });
+  // No weights, no score
+  const noWeights = { ...phased, specs: { mage: { ...loot.specs.mage, weights: null } } };
+  assert.deepEqual(teamScores(noWeights, [a], config), {});
 });
 
 test('before raiding: no competition, nothing new this lockout, BiS still counted', () => {

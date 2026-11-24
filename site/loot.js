@@ -10,9 +10,9 @@ import { $, esc, ICON_URL, tabler, menu, sheetInit, showSheet, infoPopover, drag
 import { itemTooltip, tooltipBody, itemTips, itemUrl } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 import { GEAR_SLOTS } from './officer-rules.mjs';
-import { lootTable, wantedBy, targetItems, takers, isOwn, isRaidLoot, released, raidZones, isTwoHand, listReady, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
-import { raidToken, phaseLabel, PRE_RAID } from './loot-specs.mjs';
+import { raidToken, phaseLabel } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
 import { CLASSES } from './classes.mjs';
 import { themeInit } from './themes.mjs';
@@ -65,7 +65,7 @@ const iconStyle = (icon) => (icon ? ` style="background-image:url('${ICON_URL(es
 const rowById = (key) => table.rows.find((r) => r.key === key);
 // The phase to act in: Pre-raid while the guild gears up from dungeons (no raids in
 // config.json's raidZones yet), the latest once raiding starts. The others are to look at only
-const actingPhase = () => (!raidZones(loot, rulesConfig()).raiding && loot.phases.includes(PRE_RAID) ? PRE_RAID : loot.phases.at(-1));
+const actingPhase = () => actingPhaseOf(loot, rulesConfig());
 const currentPhase = () => state.phase === actingPhase();
 // Edits are kept by character ID: none for a row without one (until the next fetch has them),
 // and none in an older phase
@@ -295,7 +295,7 @@ const itemSearchNow = () => {
 const searchMatch = (r) => rowMatches(searchTerms(state.search), itemSearchNow(), '', targetNames(r));
 // In the grid: raiders whose spec WoWSims has a BiS list and stat weights for, the list ready
 // (listReady: not mostly gear that isn't out); the others' lists are unfinished or missing
-const inGrid = (r) => Boolean(r.set && r.weights) && listReady(r);
+const inGrid = scored;
 const shownRows = () => table.rows.filter((r) => inGrid(r) && searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)).sort(gridOrder);
 // How far along a raider's gear is, 0 to 1: their gear's worth against BiS (gearShare), else
 // the share of BiS pieces they have

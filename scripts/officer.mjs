@@ -13,6 +13,7 @@
 
 import fs from 'node:fs/promises';
 import { webcrypto as crypto } from 'node:crypto';
+import { teamScores } from '../site/loot-rules.mjs';
 import { officerCounts, needsEnchant, isPhysical, isRaider, atMaxLevel, GEAR_SLOTS, KIT_DAYS } from '../site/officer-rules.mjs';
 
 const HISTORY_DAYS = 45;
@@ -237,7 +238,8 @@ const daysAgo = (n) => day(new Date(Date.now() - n * 864e5));
 //
 // To change the password, move the old one to OFFICER_PASSWORD_PREVIOUS first: the next run
 // opens the files with it and writes them again with the new one, and then it can go.
-export async function updateOfficerData(members, logins, dataDir, config) {
+// loot: data/loot.json (scripts/wowsims.mjs), for each raider's score (the Gear-score tile)
+export async function updateOfficerData(members, logins, dataDir, config, loot = null) {
   const password = process.env.OFFICER_PASSWORD;
   if (!password) {
     console.log('OFFICER_PASSWORD not set, skipping officer data.');
@@ -346,9 +348,17 @@ export async function updateOfficerData(members, logins, dataDir, config) {
     }
     stats[m.slug] = row;
   }
+  // Each scored raider's score against their BiS (loot-rules.mjs teamScores, as the Pre-BiS
+  // page's Score), 0 to 1
+  const scores = loot ? teamScores(loot, members, config) : {};
+  for (const [slug, share] of Object.entries(scores)) if (stats[slug]) stats[slug].score = Math.round(share * 1e4) / 1e4;
   // Today's tile counts, same rules as the page (officer-rules.mjs), kept per day so the
-  // tiles can show how they've moved (the trend since a week ago)
-  history.counts[today] = officerCounts(members, (m) => stats[m.slug] || {}, config);
+  // tiles can show how they've moved (the trend since a week ago). The Gear-score tile's is the
+  // team's average score in percent (one decimal), not a count; none without scores
+  const counts = officerCounts(members, (m) => stats[m.slug] || {}, config);
+  const shares = Object.values(scores);
+  counts.score = shares.length ? Math.round((shares.reduce((a, b) => a + b, 0) / shares.length) * 1000) / 10 : null;
+  history.counts[today] = counts;
 
   // A few are normal (two wand users are a fraction off); many more means Blizzard changed theirs
   if (mismatches) console.log(`Exact item level, rounded down, isn't Blizzard's for ${mismatches} character(s).`);

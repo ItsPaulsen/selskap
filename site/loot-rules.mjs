@@ -12,7 +12,7 @@
 // Slots are WoWSims' order, the same as GEAR_SLOTS (HEAD … RANGED).
 
 import { GEAR_SLOTS, isRaider, atMaxLevel, inRole, roleOf, specName } from './officer-rules.mjs';
-import { pickSet, wowsimsSpec, itemGroup, raidToken } from './loot-specs.mjs';
+import { pickSet, wowsimsSpec, itemGroup, raidToken, PRE_RAID } from './loot-specs.mjs';
 
 const DAY = 864e5;
 export const RING_SLOTS = [10, 11];
@@ -136,6 +136,19 @@ export function upgrade(loot, weights, worn, slot, targetId) {
   const total = Object.keys(worn).reduce((sum, s) => sum + value(Number(s)), 0);
   if (!(total > 0)) return null;
   return (after - before) / total;
+}
+
+// The phase to act in: Pre-raid while the guild gears up from dungeons (no raids in config.json's
+// raidZones yet), the latest of WoWSims' phases once raiding starts
+export const actingPhase = (loot, config) => (!raidZones(loot, config).raiding && loot.phases.includes(PRE_RAID) ? PRE_RAID : loot.phases.at(-1));
+// Who has a score (Pre-BiS's grid, the officers' Gear-score tile): a BiS list and stat weights
+// from WoWSims for their spec, and the list ready (listReady)
+export const scored = (row) => Boolean(row.set && row.weights) && listReady(row);
+// Each scored raider's score in the acting phase (gearShare), by slug, for the fetch's officer
+// stats; config with the guild's faction, as the page has it
+export function teamScores(loot, members, config) {
+  const { rows } = lootTable({ loot, members, seen: null, phase: actingPhase(loot, config), config });
+  return Object.fromEntries(rows.filter((r) => scored(r) && r.bis.share != null).map((r) => [r.member.slug, r.bis.share]));
 }
 
 // Whether a raider's WoWSims list is far enough along to show: at most a quarter of its slots

@@ -996,16 +996,18 @@ const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
 
 // The change in a tile's count since a week ago, from the daily counts the fetch keeps
 // (the oldest within the last 7 days; while history is younger, whatever there is).
-// Null without history. Fewer is better on every tile, so down is better.
+// Null without history. Fewer is better on the count tiles, so down is better; on the
+// Gear-score tile (higherIsBetter) up is
 function weekChange(key, now) {
   const today = isoDay(Date.now());
   const weekAgo = isoDay(Date.now() - 7 * 864e5);
   const from = Object.keys(officerSeries).sort().find((d) => d >= weekAgo && d < today);
   const then = from && officerSeries[from][key];
   if (then == null) return null;
-  const d = now - then;
+  const d = Math.round((now - then) * 10) / 10;
+  const better = OFFICER_LISTS[key]?.higherIsBetter ? d > 0 : d < 0;
   // No change keeps the muted ink, text and line alike: nothing to flag
-  return { d, from, weekAgo, cls: d > 0 ? 'is-worse' : d < 0 ? 'is-better' : '' };
+  return { d, from, weekAgo, cls: d === 0 ? '' : better ? 'is-better' : 'is-worse' };
 }
 
 // Under the number: the change, signed and green down or red up (no change is a plain,
@@ -1014,8 +1016,10 @@ function trendLine(key, now) {
   const c = weekChange(key, now);
   if (!c) return '<span class="stat__trend">Ingen historikk ennå</span>';
   const against = c.from === c.weekAgo ? 'siste 7 dager' : `siden ${new Date(c.from).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' })}`;
-  // A real minus sign, as wide as the plus
-  const change = c.d > 0 ? `+${c.d}` : c.d < 0 ? `−${-c.d}` : '0';
+  // A real minus sign, as wide as the plus; the Gear-score tile's in percentage points
+  const unit = OFFICER_LISTS[key]?.unit || '';
+  const num = (v) => v.toLocaleString('nb-NO', { maximumFractionDigits: 1 });
+  const change = (c.d > 0 ? `+${num(c.d)}` : c.d < 0 ? `−${num(-c.d)}` : '0') + unit;
   return `<span class="stat__trend"><span class="stat__change ${c.cls}">${change}</span> ${against}</span>`;
 }
 
@@ -1061,12 +1065,17 @@ function sparkline(key, now) {
   const { h, top, bottom } = SPARK;
   const t0 = Date.parse(points[0][0]);
   const span = Date.parse(today) - t0;
-  // The top is at least 5, so one player coming or going (1 to 0) is a dip, not a cliff
-  const max = Math.max(5, ...points.map(([, v]) => v));
+  // The top is at least 5, so one player coming or going (1 to 0) is a dip, not a cliff. The
+  // Gear-score tile (a percentage) spans its own values instead, 5 points round them, so a
+  // change of a few points shows
+  const values = points.map(([, v]) => v);
+  const [lo, hi] = OFFICER_LISTS[key]?.unit
+    ? [Math.max(0, Math.min(...values) - 5), Math.min(100, Math.max(...values) + 5)]
+    : [0, Math.max(5, ...values)];
   // x as a share of the width (the tile's, known once it's drawn), y in px down the 48px chart
   const xy = points.map(([d, v]) => [
     (Date.parse(d) - t0) / span,
-    top + (1 - v / max) * (h - top - bottom),
+    top + (1 - (v - lo) / (hi - lo)) * (h - top - bottom),
   ]);
   return `<span class="stat__spark" data-key="${key}" data-spark="${JSON.stringify(xy.map(([x, y]) => [+x.toFixed(4), +y.toFixed(2)]))}" aria-hidden="true"></span>`;
 }
@@ -1113,20 +1122,24 @@ function renderOfficerSummary() {
   if (!officer) return;
   // Every tile has the same parts: label, number, trend and (with history) its line. The
   // number is the size of its list, and the tile opens that list (an empty one says so, happily)
+  // The Gear-score tile's number is its list's average (tileValue), in percent
   const tile = (key) => {
+    const list = OFFICER_LISTS[key];
     const members = officerList(key);
-    const n = members.length;
+    const n = list.tileValue ? list.tileValue(members) : members.length;
+    const value = list.tileValue ? (n == null ? '–' : `${Math.round(n)}${list.unit}`) : `${n} ${n === 1 ? 'spiller' : 'spillere'}`;
     return `<button class="stat" type="button" data-list="${key}">
-      <span class="stat__label">${OFFICER_LISTS[key].title}</span>
-      <span class="stat__value">${n} ${n === 1 ? 'spiller' : 'spillere'}</span>
-      ${trendLine(key, n)}
-      ${sparkline(key, n)}
+      <span class="stat__label">${list.title}</span>
+      <span class="stat__value">${value}</span>
+      ${n == null ? '<span class="stat__trend">Ingen med score ennå</span>' : trendLine(key, n)}
+      ${n == null ? '' : sparkline(key, n)}
     </button>`;
   };
   // While levelling, Henger etter goes by level instead of gear (nobody's gear is behind yet),
   // and Mangler enchant is left out: nobody enchants levelling gear, and it only counts max
   // level. Both come back by themselves once a raid's worth is at max level
-  const tiles = levelling(data.members, rulesConfig()) ? ['levelling', 'stale'] : ['behind', 'enchants', 'stale'];
+  // Gear-score before Inaktive, which phones leave out
+  const tiles = levelling(data.members, rulesConfig()) ? ['levelling', 'score', 'stale'] : ['behind', 'enchants', 'score', 'stale'];
   box.innerHTML = tiles.map(tile).join('');
   sparkSizes.disconnect();
   box.querySelectorAll('.stat__spark[data-spark]').forEach((el) => sparkSizes.observe(el));
@@ -1190,6 +1203,18 @@ const OFFICER_LISTS = {
     value: (m) => off(m).unenchanted.length,
     // Opens to the items that lack one
     items: (m) => off(m).unenchanted,
+  },
+  // Each scored raider's gear against their BiS, as Pre-BiS's Score (scripts/officer.mjs): the
+  // tile shows the average, in percent, and higher is better
+  score: {
+    title: 'Gear-score',
+    unit: ' %',
+    higherIsBetter: true,
+    tileValue: (members) => (members.length ? (members.reduce((sum, m) => sum + off(m).score, 0) / members.length) * 100 : null),
+    desc: () => 'Hvor nær gearet er BiS, i snitt for dem WoWSims har ferdige lister og vekter for.',
+    // Furthest from BiS first
+    sort: (a, b) => off(a).score - off(b).score || byName(a, b),
+    value: (m) => `${Math.floor(off(m).score * 100)} %`,
   },
   // Just the names (in class colour) and how long they've been gone
   stale: {

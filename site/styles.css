@@ -292,7 +292,10 @@ button { -webkit-user-select: none; user-select: none; }
 /* Officer tiles: shown while a remembered login loads */
 .is-unlocked .stats[hidden] { display: grid; }
 .stat--skeleton { cursor: default; }
-/* Two tiles last time (levelling, see renderOfficerSummary): as many skeletons */
+/* As many skeletons as tiles last time (renderOfficerSummary): three while levelling, four at
+   max level (two from before the Gear-score tile) */
+.stat--skeleton:nth-child(4) { display: none; }
+.is-four-tiles .stat--skeleton:nth-child(4) { display: grid; }
 .is-two-tiles .stat--skeleton:nth-child(3) { display: none; }
 .sk-label { width: 96px; height: 10px; margin: 4px 0; border-radius: 999px; }
 .sk-value { width: 32px; height: 16px; margin: 4px 0; }
@@ -1828,10 +1831,14 @@ button { -webkit-user-select: none; user-select: none; }
   /* 32 down from the heading, as on desktop; 16 between the boxes */
   .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 8px; margin: 32px 0 16px; }
   .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  /* Three tiles: Inaktive, the least pressing, is left out on phones, so the other two share a
-     row instead of a third tile taking a row of its own (while levelling there are two, and it
-     stays). The skeletons as many */
-  .stats > .stat:nth-child(3), .stats > .stat--skeleton:nth-child(3) { display: none; }
+  /* Inaktive, the least pressing and always last, is left out on phones once there are three
+     tiles or more: while levelling the other two share a row; at max level Henger etter and
+     Mangler enchant do, and Gear-score takes the row under them. The skeletons as many */
+  .stats > .stat[data-list="stale"]:nth-child(n + 3) { display: none; }
+  .stats > .stat:nth-child(3):nth-last-child(2) { grid-column: 1 / -1; }
+  .stats > .stat--skeleton:nth-child(3) { display: none; }
+  .is-four-tiles .stats > .stat--skeleton:nth-child(3) { display: grid; grid-column: 1 / -1; }
+  .is-four-tiles .stats > .stat--skeleton:nth-child(4) { display: none; }
   .stats:not([hidden]) ~ .card, .is-unlocked .stats[hidden] ~ .card { margin-top: 16px; }
   /* 8 above the tiles, as they're 8 apart here */
   .loot-link { margin-bottom: 8px; }

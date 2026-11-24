@@ -325,17 +325,18 @@ const pastRaids = (wcl?.past || []).map((p) => p.raid);
 
 members.sort((a, b) => a.name.localeCompare(b.name));
 
-// Encrypted officer stats (last login, gear over time); runs every time, since logins
-// change even when the public roster doesn't
-await updateOfficerData(members, logins, new URL('data/', root), cfg);
+// WoWSims' BiS lists and items for the loot council (scripts/wowsims.mjs). Only reads WoWSims
+// when it has a new commit or someone wears an item it hasn't looked up, and keeps the last
+// data/loot.json if that fails. Before the officer stats, which score the gear against it
+const loot = await updateLoot(cfg, new URL('data/', root), { worn: allItems.map((g) => g.id) });
+
+// Encrypted officer stats (last login, gear over time, the Gear-score tile's scores); runs every
+// time, since logins change even when the public roster doesn't. With the guild's faction, as
+// the Pre-BiS page has it (its BiS lists swap to the guild's side's items)
+await updateOfficerData(members, logins, new URL('data/', root), { ...cfg, faction: roster.guild.faction?.name }, loot);
 
 // A copy of the Loot Council's edits, which live only in Upstash (scripts/loot-backup.mjs)
 await backupLootEdits(new URL('data/', root));
-
-// WoWSims' BiS lists and items for the loot council (scripts/wowsims.mjs). Only reads WoWSims
-// when it has a new commit or someone wears an item it hasn't looked up, and keeps the last
-// data/loot.json if that fails
-await updateLoot(cfg, new URL('data/', root), { worn: allItems.map((g) => g.id) });
 
 // What's new since the last run (scripts/events.mjs): the log keeps every event, for the
 // race to max level and so nothing is said twice
