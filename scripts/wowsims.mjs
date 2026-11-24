@@ -39,7 +39,7 @@ import { CLASSES } from '../site/classes.mjs';
 const exec = promisify(execFile);
 
 // Bumped when the file's shape changes, so the next run rewrites it even without a new commit
-const FORMAT = 11;
+const FORMAT = 12;
 const SPARSE = ['/ui/**/gear_sets/', '/ui/**/sim.ts', '/ui/specs/**/*.ts', '/assets/database/db.json', '/proto/common.proto', '/sim/siml/names.json', '/ui/sim/constants/other.ts'];
 const GEAR_SLOTS = 17;
 // Items people may pick as a target by hand, besides everything in a BiS list: rare and up,
@@ -151,6 +151,20 @@ export function factionTwins(dbItems) {
       const others = group.filter((g) => g.faction !== faction).sort((a, b) => shared(it, b.it) - shared(it, a.it));
       if (marked || others.length) out[it.id] = { faction, twin: others[0]?.it.id ?? null };
     }
+  }
+  return out;
+}
+
+// Every weight preset in a newer repo's presets.ts, by its label: makePresetEpWeights('Turret',
+// Stats.fromMap(...)) is { turret: <weights> } (parseWeights' shape). A spec's playstyle has
+// its own (a ranged hunter values ranged attack power, a weaving one melee too); the page picks
+// the one for theirs (loot-rules.mjs specWeights). Presets made from a name, not a
+// Stats.fromMap, are left out
+export function parsePresetWeights(presetsTs, stats) {
+  const out = {};
+  for (const m of (presetsTs || '').matchAll(/makePresetEpWeights\(\s*'([^']+)'\s*,\s*Stats\.fromMap\(/g)) {
+    const weights = parseWeights(`epWeights: ${presetsTs.slice(m.index + m[0].length - 'Stats.fromMap('.length)}`, stats);
+    if (weights) out[m[1].toLowerCase()] = weights;
   }
   return out;
 }
@@ -290,7 +304,8 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, names = 
     const numbered = Object.values(parsed).map((s) => s.phase).filter((p) => p != null && p !== PRE_RAID);
     const current = numbered.length ? Math.max(...numbered) : 1;
     for (const set of Object.values(parsed)) set.phase ??= current;
-    specs[folder] = { weights: simTs ? parseWeights(simTs, stats) : null, sets: parsed };
+    const presets = parsePresetWeights(folders[folder].presetsTs, stats);
+    specs[folder] = { weights: simTs ? parseWeights(simTs, stats) : null, ...(Object.keys(presets).length && { presets }), sets: parsed };
   }
 
   const wornIds = new Set(worn);
@@ -385,6 +400,7 @@ async function readRepo(repo) {
       folders[folder] ??= {
         sets: {},
         simTs: await read(`ui/${folder}/sim.ts`).catch(() => specWeightsTs(read, folder)),
+        presetsTs: await read(`ui/${folder}/presets.ts`).catch(() => null),
       };
       // A .gear.siml stays text: buildLoot reads it with names.json
       folders[folder].sets[name] = kind === 'json' ? JSON.parse(await read(`ui/${f}`)) : await read(`ui/${f}`);

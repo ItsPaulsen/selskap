@@ -10,7 +10,8 @@ import { specName } from './officer-rules.mjs';
 // By Blizzard's class ID, then the spec name the fetch gives (the talent tree with the most
 // points; Guardian or Feral for a Feral Combat druid). `prefer` picks between a phase's gear
 // sets (fire or frost mage, two-hand or dual wield warrior) by words in the set's name; the
-// first set that has one wins, otherwise the first set of the phase.
+// first set that has one wins, otherwise the first set of the phase. `only` keeps a spec to
+// the sets with one of its words, where a folder holds other playstyles' sets too.
 const SOD = {
   1: {
     Arms: { folder: 'warrior', prefer: ['2h'] },
@@ -74,11 +75,13 @@ const FOREVER = {
     Protection: { folder: 'specs/paladin/protection' },
     Retribution: { folder: 'specs/paladin/retribution' },
   },
-  // Turret: standing at range, as a raid hunter does (WoWSims also has melee and weave sets)
+  // Hunters by playstyle: Beast Mastery and Marksmanship stand at range ("turret"), Survival
+  // weaves into melee. `only`: the sets that are theirs at all, so another playstyle's gear
+  // (Darkmoon Card: Maelstrom procs in melee only) isn't offered as an alternative
   3: {
-    'Beast Mastery': { folder: 'specs/hunter/dps', prefer: ['turret'] },
-    Marksmanship: { folder: 'specs/hunter/dps', prefer: ['turret'] },
-    Survival: { folder: 'specs/hunter/dps', prefer: ['turret'] },
+    'Beast Mastery': { folder: 'specs/hunter/dps', prefer: ['turret'], only: ['turret'] },
+    Marksmanship: { folder: 'specs/hunter/dps', prefer: ['turret'], only: ['turret'] },
+    Survival: { folder: 'specs/hunter/dps', prefer: ['weave', 'melee'], only: ['weave', 'melee'] },
   },
   4: {
     Assassination: { folder: 'specs/rogue/dps', prefer: ['muti'] },
@@ -162,8 +165,9 @@ export const phaseLabel = (phase) => (phase === PRE_RAID ? 'Pre-raid' : `Phase $
 // Pre-raid, a spec WoWSims has no pre-raid list for uses its earliest (Forever's bear and
 // rogue lists have no phase). `sets` is the spec's sets from data/loot.json ({ file: { phase,
 // variant, items } }).
-export function pickSet(sets, phase, { prefer = [], variant } = {}) {
-  const all = Object.entries(sets || {}).map(([file, set]) => ({ file, ...set }));
+export function pickSet(sets, phase, { prefer = [], variant, only } = {}) {
+  const all = Object.entries(sets || {}).map(([file, set]) => ({ file, ...set }))
+    .filter((s) => !only || only.some((w) => s.variant.toLowerCase().split(' ').includes(w)));
   let reached = all.filter((s) => s.phase <= phase);
   if (!reached.length && phase === PRE_RAID && all.length) reached = all.filter((s) => s.phase === Math.min(...all.map((x) => x.phase)));
   if (!reached.length) return null;

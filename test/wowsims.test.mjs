@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseEnum, parseWeights, slimSources, slimItem, buildLoot, classIds, simlGear, specWeightsTs, parseCurrentPhase, fillFromWowhead, factionTwins, parseWowheadSources, fillSourcesFromWowhead } from '../scripts/wowsims.mjs';
+import { parseEnum, parseWeights, slimSources, slimItem, buildLoot, classIds, simlGear, specWeightsTs, parseCurrentPhase, fillFromWowhead, factionTwins, parseWowheadSources, fillSourcesFromWowhead, parsePresetWeights } from '../scripts/wowsims.mjs';
 import { parseSetName, pickSet, wowsimsSpec, WOWSIMS_SPECS } from '../site/loot-specs.mjs';
 
 const PROTO = `
@@ -148,6 +148,20 @@ test("sources WoWSims lacks, from Wowhead's item data; asked once, kept after", 
   assert.deepEqual(refused.sourced, []);
 });
 
+test("a spec's weight presets by label, for each playstyle", () => {
+  const ts = `export const WeaveEpWeights = PresetUtils.makePresetEpWeights(
+	'Weave',
+	Stats.fromMap({ [Stat.StatAgility]: 1, [Stat.StatStrength]: 0.22 }),
+);
+export const TurretEpWeights = PresetUtils.makePresetEpWeights('Turret', Stats.fromMap({ [Stat.StatAgility]: 1 }));
+export const DefaultEpWeights = PresetUtils.makePresetEpWeights('Bear', DefaultEp);`;
+  const presets = parsePresetWeights(ts, STATS);
+  assert.deepEqual(Object.keys(presets), ['weave', 'turret']);
+  assert.deepEqual(presets.weave.stats, { 1: 1, 0: 0.22 });
+  assert.deepEqual(presets.turret.stats, { 1: 1 });
+  assert.deepEqual(parsePresetWeights(null, STATS), {});
+});
+
 test('a .gear.siml set: items by WoWSims name into slot order, enchants left off', () => {
   const slots = { ItemSlotHead: 0, ItemSlotNeck: 1, ItemSlotMainHand: 14, ItemSlotRanged: 16 };
   const text = 'siml 1\n\nhead       lionheart_helm + arcanum_of_rapidity\nmain_hand  arcanite_reaper\nranged     no_such_item\n';
@@ -289,7 +303,11 @@ test('every spec the fetch can give has a WoWSims spec in SoD', () => {
 
 test("Forever's table: the raid team's specs, and none for what WoWSims doesn't sim yet", () => {
   const spec = (classId, name) => wowsimsSpec('wowsims/forever', { classId, spec: { name } });
-  assert.deepEqual(spec(3, 'Marksmanship'), { folder: 'specs/hunter/dps', prefer: ['turret'] });
+  assert.deepEqual(spec(3, 'Marksmanship'), { folder: 'specs/hunter/dps', prefer: ['turret'], only: ['turret'] });
+  // A hunter's playstyle: only its own sets, whatever is picked
+  const hunter = { prebis_turret: { phase: 0, variant: 'turret', items: [] }, prebis_melee: { phase: 0, variant: 'melee', items: [] } };
+  assert.equal(pickSet(hunter, 0, { ...spec(3, 'Marksmanship'), variant: 'melee' }).file, 'prebis_turret');
+  assert.equal(pickSet(hunter, 0, spec(3, 'Survival')).file, 'prebis_melee');
   assert.equal(spec(11, 'Guardian').folder, 'specs/druid/feralbear');
   assert.equal(spec(4, 'Combat').folder, 'specs/rogue/dps');
   assert.equal(spec(7, 'Enhancement'), null);

@@ -11,7 +11,7 @@
 //
 // Slots are WoWSims' order, the same as GEAR_SLOTS (HEAD … RANGED).
 
-import { GEAR_SLOTS, isRaider, atMaxLevel, inRole, roleOf } from './officer-rules.mjs';
+import { GEAR_SLOTS, isRaider, atMaxLevel, inRole, roleOf, specName } from './officer-rules.mjs';
 import { pickSet, wowsimsSpec, itemGroup, raidToken } from './loot-specs.mjs';
 
 const DAY = 864e5;
@@ -143,6 +143,19 @@ export function upgrade(loot, weights, worn, slot, targetId) {
 // later-phase gear in 6 of 15 and isn't
 export const listReady = (row) => row.bis.hidden <= (row.bis.of + row.bis.hidden) / 4;
 
+// The weights for a raider's playstyle: the spec's WoWSims preset whose label has one of its
+// `prefer` words or its spec's name ("Turret" for a ranged hunter, "Pre-BiS - Arms", "Combat
+// Sinister", "Subtlety"), the shortest label when several do; else the spec's default
+export function specWeights(specData, spec, name) {
+  const words = [...(spec?.prefer || []), String(name || '').toLowerCase()].filter(Boolean);
+  const labels = Object.keys(specData?.presets || {}).sort((a, b) => a.length - b.length);
+  for (const w of words) {
+    const label = labels.find((l) => l.split(/[^a-z0-9]+/).includes(w));
+    if (label) return specData.presets[label];
+  }
+  return specData?.weights || null;
+}
+
 // How close what they wear is to their BiS, as a share of its worth (0.97 = 97 %): both scored
 // with the spec's weights (score), so a near-BiS item counts for its stats, not its name. Each
 // slot is measured against the better of the two, so an item that beats the list's (an
@@ -187,7 +200,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     const id = String(m.id);
     const spec = wowsimsSpec(repo, m, config);
     const specData = spec && loot.specs[spec.folder];
-    const set = specData ? pickSet(specData.sets, phase, { prefer: spec.prefer, variant: overrides.sets?.[id] }) : null;
+    const set = specData ? pickSet(specData.sets, phase, { prefer: spec.prefer, only: spec.only, variant: overrides.sets?.[id] }) : null;
     const mine = overrides.targets?.[phase]?.[id] || {};
     const worn = wornBySlot(m);
     const firstSeen = seen?.chars?.[id] || {};
@@ -241,7 +254,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     // marked: their officer awards and marks, by item ID ({ at, award }); got: when each item
     // became theirs (ms; none for what they had before we watched); owned: the item groups
     // they have
-    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights: specData?.weights || null, cells, lockout, marked, got: Object.fromEntries(dates), owned };
+    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights: specWeights(specData, spec, specName(m, config)), cells, lockout, marked, got: Object.fromEntries(dates), owned };
   });
 
   // Who still needs each item group (the rows themselves: an ID could be missing, from a
@@ -381,7 +394,9 @@ export function slotCandidates(loot, row, slot, query = '', config = {}) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const trinket = TRINKET_SLOTS.includes(slot);
   const kind = RING_SLOTS.includes(slot) ? RING_SLOTS : trinket ? TRINKET_SLOTS : [slot];
-  const sets = Object.values((row.spec && loot.specs[row.spec.folder]?.sets) || {}).filter((s) => !row.set || s.phase === row.set.phase);
+  // The spec's own playstyle's sets (loot-specs.mjs `only`), in the phase they follow
+  const ownStyle = (s) => !row.spec?.only || row.spec.only.some((w) => s.variant.toLowerCase().split(' ').includes(w));
+  const sets = Object.values((row.spec && loot.specs[row.spec.folder]?.sets) || {}).filter((s) => (!row.set || s.phase === row.set.phase) && ownStyle(s));
   const listed = new Set(sets.flatMap((s) => kind.map((i) => s.items[i]).filter(Boolean)));
   const offId = row.worn?.[OFF_HAND] || row.cells?.[OFF_HAND]?.item || 0;
   const offScore = slot === MAIN_HAND && offId && loot.items[offId] ? score(loot.items[offId], row.weights, OFF_HAND) ?? 0 : 0;

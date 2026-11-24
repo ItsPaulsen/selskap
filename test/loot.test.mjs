@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, listReady, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, listReady, specWeights, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
@@ -257,6 +257,16 @@ test('a raider in another spec than their role is measured in the gear last seen
   // Without a role: what she wears now
   const [plain] = lootTable({ loot, members: [ana], seen: null, phase: 1, config, now: NOW }).rows;
   assert.equal(plain.member.gear[0].id, 200);
+});
+
+test("a playstyle's weights: the preset named for the spec's prefer word or name, else the default", () => {
+  const w = (n) => ({ stats: { 0: n } });
+  const data = { weights: w(0), presets: { weave: w(1), turret: w(2), 'pre-bis - fury': w(3), 'pre-bis - fury 2h': w(4), subtlety: w(5) } };
+  assert.equal(specWeights(data, { prefer: ['turret'] }, 'Marksmanship').stats[0], 2);
+  assert.equal(specWeights(data, { prefer: ['fury'] }, 'Fury').stats[0], 3);
+  assert.equal(specWeights(data, { prefer: ['backstab', 'hemo'] }, 'Subtlety').stats[0], 5);
+  assert.equal(specWeights(data, { prefer: ['muti'] }, 'Assassination').stats[0], 0);
+  assert.equal(specWeights({ weights: w(7) }, { prefer: ['turret'] }, 'Marksmanship').stats[0], 7);
 });
 
 test('before raiding: no competition, nothing new this lockout, BiS still counted', () => {
