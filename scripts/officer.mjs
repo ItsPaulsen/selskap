@@ -13,7 +13,7 @@
 
 import fs from 'node:fs/promises';
 import { webcrypto as crypto } from 'node:crypto';
-import { officerCounts, needsEnchant, isRaider, atMaxLevel, GEAR_SLOTS, KIT_DAYS } from '../site/officer-rules.mjs';
+import { officerCounts, needsEnchant, isPhysical, isRaider, atMaxLevel, GEAR_SLOTS, KIT_DAYS } from '../site/officer-rules.mjs';
 
 const HISTORY_DAYS = 45;
 const ITERATIONS = 250000;
@@ -123,8 +123,9 @@ const NEEDS_ENCHANT = 1; // could be enchanted and isn't (needsEnchant)
 const TWO_HAND = 2;      // fills the off hand too
 const RANGED_WEAPON = 4; // a bow, gun, crossbow or thrown weapon (counts in exactIlvl)
 const RANGED_WEAPONS = new Set(['Bow', 'Gun', 'Crossbow', 'Thrown']);
-export const gearMap = (gear) => Object.fromEntries(gear.filter((g) => GEAR_SLOTS.includes(g.slot)).map((g) => [g.slot,
-  [g.id, g.ilvl ?? null, (needsEnchant(g) ? NEEDS_ENCHANT : 0) | (g.twoHand ? TWO_HAND : 0)
+// physical: whether the neck counts too (isPhysical)
+export const gearMap = (gear, physical = false) => Object.fromEntries(gear.filter((g) => GEAR_SLOTS.includes(g.slot)).map((g) => [g.slot,
+  [g.id, g.ilvl ?? null, (needsEnchant(g, physical) ? NEEDS_ENCHANT : 0) | (g.twoHand ? TWO_HAND : 0)
     | (g.slot === 'RANGED' && g.itemClass === 2 && RANGED_WEAPONS.has(g.subclass) ? RANGED_WEAPON : 0)]]));
 const level = (e) => e?.[1] ?? -1;
 const PAIRS = ['FINGER', 'TRINKET'];
@@ -280,13 +281,13 @@ export async function updateOfficerData(members, logins, dataDir, config) {
   // The level too, for the levelling tile (levels only go up, so the day's highest)
   history.days[today] = Object.fromEntries(
     members.filter((m) => m.gear).map((m) => [m.slug, {
-      gear: bestGear(seenToday[m.slug]?.gear || {}, gearMap(m.gear)),
+      gear: bestGear(seenToday[m.slug]?.gear || {}, gearMap(m.gear, isPhysical(m))),
       level: Math.max(m.level, seenToday[m.slug]?.level ?? 0),
     }])
   );
   history.items ||= {};
-  for (const g of members.flatMap((m) => m.gear || [])) {
-    if (needsEnchant(g)) history.items[g.id] = [g.name, g.quality, g.icon];
+  for (const m of members) for (const g of m.gear || []) {
+    if (needsEnchant(g, isPhysical(m))) history.items[g.id] = [g.name, g.quality, g.icon];
   }
   const cutoff = daysAgo(HISTORY_DAYS);
   for (const d of Object.keys(history.days)) if (d < cutoff) delete history.days[d];

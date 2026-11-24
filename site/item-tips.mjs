@@ -30,6 +30,9 @@ export async function itemTooltip(id, params, game) {
   }
 }
 
+// An item's page on Wowhead, in the game's database (config.json's wowhead; none is Classic)
+export const itemUrl = (id, game) => `https://www.wowhead.com/${game || 'classic'}/item=${id}`;
+
 // The tooltip's body: no name (the sheet's title has it; the desktop tooltip adds its own), durability,
 // level requirement, sell price or drop source and chance, and no links inside (they'd go nowhere here).
 // worn: the character's item IDs, for the set (Wowhead's service leaves that to the page).
@@ -122,18 +125,20 @@ function markSet(root, worn) {
 
 // ── Item sheet (touch screens) ─────────────────────────────────────────────
 // The sheet (index.html's and loot.html's #item-sheet) for an item: the icon's look and the
-// name in the title, the tooltip in the body. pending: the tooltip ({ html, tag }), which
+// name in the title (a link to its Wowhead page, url, in a new tab), the tooltip in the body. pending: the tooltip ({ html, tag }), which
 // it waits a moment for, so the sheet slides up at its full height instead of growing
 // mid-slide; slower than that, it opens with a spinner and fills in after
 let itemSheetIcon = null;
-export async function openSheetFor(sheet, icon, { quality, name, pending }) {
+export async function openSheetFor(sheet, icon, { quality, name, url, pending }) {
   itemSheetIcon = icon;
   const ready = await Promise.race([pending, new Promise((r) => setTimeout(() => r(null), 400))]);
   const tip = sheet.querySelector('.item-tip');
   // The label has no room beside the sheet's title (the close button is there), so it
   // leads the body, on the right as on Wowhead's name line
   const fill = (res) => { tip.innerHTML = (res.tag ? `<span class="item-tip__tag">${esc(res.tag)}</span>` : '') + res.html; };
-  sheet.querySelector('.sheet__title').innerHTML = `<span class="icon q-${quality}" style="${esc(icon.getAttribute('style') || '')}"></span><span class="t-${quality}">${esc(name)}</span>`;
+  const title = `<span class="icon q-${quality}" style="${esc(icon.getAttribute('style') || '')}"></span><span class="t-${quality}">${esc(name)}</span>`;
+  sheet.querySelector('.sheet__title').innerHTML = url
+    ? `<a class="item-sheet__link" href="${esc(url)}" target="_blank" rel="noopener">${title}</a>` : title;
   if (ready) fill(ready);
   else tip.innerHTML = `<div class="item-tip__loading">${SPINNER}</div>`;
   showSheet(sheet);

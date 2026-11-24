@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { exactIlvl, gearMap, gearItems, bestGear, upgrades, decrypt, updateOfficerData } from '../scripts/officer.mjs';
-import { needsEnchant, officerCounts, officerLists, teamMedian, teamLevels, levelling, xpAt, GEAR_SLOTS } from '../site/officer-rules.mjs';
+import { needsEnchant, isPhysical, officerCounts, officerLists, teamMedian, teamLevels, levelling, xpAt, GEAR_SLOTS } from '../site/officer-rules.mjs';
 
 const DAY = 864e5;
 
@@ -125,6 +125,18 @@ describe('officer rules', () => {
     assert.equal(needsEnchant(item('NECK', 80, { enchant: null })), false);
     assert.equal(needsEnchant(item('OFF_HAND', 80, { enchant: null, itemClass: 4, subclass: 'Miscellaneous' })), false);
     assert.equal(needsEnchant(item('OFF_HAND', 80, { enchant: null, itemClass: 4, subclass: 'Shield' })), true);
+  });
+
+  test('needsEnchant: the neck only for physical specs', () => {
+    assert.equal(needsEnchant(item('NECK', 80, { enchant: null }), true), true);
+    assert.equal(needsEnchant(item('NECK', 80, { enchant: '+5 Agility' }), true), false);
+    assert.equal(needsEnchant(item('NECK', 80, { enchant: null }), false), false);
+    assert.equal(isPhysical({ classId: 4 }), true);
+    assert.equal(isPhysical({ classId: 11, spec: { name: 'Guardian' } }), true);
+    assert.equal(isPhysical({ classId: 11, spec: { name: 'Restoration' } }), false);
+    assert.equal(isPhysical({ classId: 7, spec: { name: 'Enhancement' } }), true);
+    assert.equal(isPhysical({ classId: 8, spec: { name: 'Arcane' } }), false);
+    assert.equal(isPhysical({ classId: 2 }), false);
   });
 
   const config = { maxLevel: 60, gearMinLevel: 60, behindIlvl: 3 };

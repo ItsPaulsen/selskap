@@ -336,7 +336,8 @@ function dragToClose(sheet) {
     }, MOTION.duration);
   };
   header.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse' || e.target.closest('button')) return;
+    // Not from a button or link: capturing the pointer would keep the tap from reaching it
+    if (e.pointerType === 'mouse' || e.target.closest('button, a[href]')) return;
     if (!sheet.classList.contains('sheet--bottom') && !phoneLayout.matches) return;
     start = { y: e.clientY, t: e.timeStamp };
     prev = start;

@@ -8,7 +8,8 @@
 const modelId = (look) => (look.race >= 1 && look.race <= 9 ? look.race * 2 - 1 + (look.female ? 1 : 0) : null);
 
 // What the viewer needs for a character, or null when it can't draw them: env is config.json's
-// modelviewer, the viewer's game data ("live")
+// modelviewer, the viewer's game data ("classicplus": Wowhead's WoW Forever models; "live" has
+// none of Forever's new weapon looks, so those were left out of the character)
 export function modelOf(m, env) {
   const id = env && m.look && modelId(m.look);
   if (!id) return null;
@@ -103,6 +104,14 @@ export async function showModel(el, slug, model) {
     models: { id: model.id, type: 16 },
     charCustomization: { options: model.options },
   });
+  // The canvas reaches past the space above the item level pill (styles.css), and the viewer
+  // fits the character to the canvas: zoomed out to the size it has in that space (the
+  // viewer's zoom is a power of 1.1 off its distance, and starts at 1). Set at once, without
+  // the viewer's ease, while the character is still hidden
+  const space = el.parentElement.clientHeight - 40;
+  const zoom = 1 - Math.log(el.clientHeight / space) / Math.log(1.1);
+  const camera = current.viewer.renderer;
+  if (camera?.zoom) Object.assign(camera.zoom, { target: zoom, current: zoom });
   // The wheel scrolls the page; the viewer would zoom on it
   el.addEventListener('wheel', (e) => e.stopPropagation(), { capture: true });
   // Turning the character with a drag: until the button's let go, the page marks it

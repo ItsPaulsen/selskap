@@ -1,5 +1,5 @@
 import {
-  STALE_DAYS, needsEnchant, isRaider, atMaxLevel, behindBy, behindXpShare, teamMedian, teamLevels, levelling,
+  STALE_DAYS, needsEnchant, isPhysical, isRaider, atMaxLevel, behindBy, behindXpShare, teamMedian, teamLevels, levelling,
   officerLists, KIT_DAYS,
 } from './officer-rules.mjs';
 import { CLASSES, classIcon, TALENT_TREES, specIcon } from './classes.mjs';
@@ -9,7 +9,7 @@ import { searchTerms as terms, itemSearch, rowMatches, itemHits as itemHitsIn } 
 import {
   $, esc, ICON_URL, reduceMotion, DOTS, MOTION, phoneLayout, tabler, menu, dragScroll, sheetInit, showSheet, infoPopover,
 } from './ui.mjs';
-import { touchOnly, itemTooltip, tooltipBody, itemTips, openSheetFor } from './item-tips.mjs';
+import { touchOnly, itemTooltip, tooltipBody, itemTips, openSheetFor, itemUrl } from './item-tips.mjs';
 import { modelOf, loadViewer, showModel, hideModel } from './model3d.mjs';
 import { decryptFile, TILES_FLAG, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 
@@ -44,12 +44,14 @@ function stats(m) {
   // Enchants only matter at max level (nobody enchants levelling gear), as on the officer
   // tile: below it nothing is marked missing, in the gear or the "Mangler enchant" sort
   const enchants = atMaxLevel(m, config);
-  const missing = enchants ? REAL_SLOTS.filter(([s]) => needsEnchant(bySlot[s])).length : 0;
+  // Physical specs enchant the neck too
+  const physical = isPhysical(m);
+  const missing = enchants ? REAL_SLOTS.filter(([s]) => needsEnchant(bySlot[s], physical)).length : 0;
   const pieces = m.gear.map((g) => g.id).join(':');
-  return { bySlot, missing, pieces, enchants };
+  return { bySlot, missing, pieces, enchants, physical };
 }
 // An item missing an enchant that counts (see stats)
-const lacksEnchant = (st, item) => st.enchants && needsEnchant(item);
+const lacksEnchant = (st, item) => st.enchants && needsEnchant(item, st.physical);
 
 // Only the raid team for now (the Raiders / Max level tabs were removed); see officer-rules.mjs
 const inView = (m) => isRaider(m, data.gearMinLevel);
@@ -144,10 +146,11 @@ function renderSlot(st, key, hits) {
   const ench = item.enchant
     ? `<span class="ench">${esc(item.enchant)}</span>`
     : lacksEnchant(st, item) ? '<span class="ench missing">Mangler enchant</span>' : '';
-  // Not a link: pointing at it (or tabbing to it) shows the tooltip, a tap the item sheet,
-  // and a click does nothing, so it's focusable for the keyboard but keeps the arrow
+  // The icon links to the item's Wowhead page, always in a new tab, and pointing at it (or
+  // tabbing to it) shows the tooltip; the name is plain text. On touch a tap on either shows
+  // the item sheet instead, whose title is the link
   return `<div class="slot${hit}">
-    <span class="icon q-${item.quality}"${iconStyle(item)} data-item="${item.id}"${whData(item, st)} tabindex="0" role="img" aria-label="${esc(item.name)}"></span>
+    <a class="icon q-${item.quality}"${iconStyle(item)} href="${esc(itemUrl(item.id, config.wowhead))}" target="_blank" rel="noopener" data-item="${item.id}"${whData(item, st)} aria-label="${esc(item.name)}"></a>
     <span class="slot-text"><span class="t-${item.quality}">${esc(item.name)}</span>${ench}</span>
   </div>`;
 }
@@ -794,9 +797,12 @@ function bind() {
     const talents = e.target.closest('[data-talents]');
     if (talents) return openTalents(talents.dataset.talents, Number(talents.dataset.group));
     // Touch screens have no hover for the tooltip: a tap on an item (icon or name) shows it
-    // in a sheet
+    // in a sheet (its title links to Wowhead), so the icon's link doesn't open here
     const slot = touchOnly.matches && e.target.closest('.detail .slot:not(.is-empty)');
-    if (slot) return openItemSheet(slot.querySelector('.icon'));
+    if (slot) {
+      e.preventDefault();
+      return openItemSheet(slot.querySelector('.icon'));
+    }
     const row = e.target.closest('.row[data-slug]');
     if (row) toggle(row.dataset.slug);
   });
@@ -1620,7 +1626,9 @@ function iconTooltip(icon) {
 }
 
 async function openItemSheet(icon) {
-  openSheetFor($('#item-sheet'), icon, { quality: iconQuality(icon), name: iconName(icon), pending: iconTooltip(icon) });
+  openSheetFor($('#item-sheet'), icon, {
+    quality: iconQuality(icon), name: iconName(icon), url: itemUrl(icon.dataset.item, config.wowhead), pending: iconTooltip(icon),
+  });
 }
 
 // ── Item tooltip (desktop) ─────────────────────────────────────────────────

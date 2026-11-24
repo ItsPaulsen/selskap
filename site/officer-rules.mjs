@@ -20,7 +20,15 @@ const DAY = 864e5;
 // How far back the officer stats look for each character's best gear
 export const KIT_DAYS = 14;
 
-export function needsEnchant(item) {
+// Physical specs: they also enchant the neck (Forever's +5 Strength or Agility; there's no
+// caster one). Every warrior, hunter and rogue, and these specs of the hybrid classes
+const PHYSICAL_CLASSES = new Set([1, 3, 4]);
+const PHYSICAL_SPECS = { 2: ['Retribution', 'Protection'], 7: ['Enhancement'], 11: ['Feral', 'Guardian'] };
+export const isPhysical = (m) => PHYSICAL_CLASSES.has(m.classId) || Boolean(PHYSICAL_SPECS[m.classId]?.includes(m.spec?.name));
+
+// Whether an item could be enchanted and isn't; the neck only for a physical spec (isPhysical)
+export function needsEnchant(item, physical = false) {
+  if (item?.slot === 'NECK') return physical && !item.enchant;
   if (!item || !ENCHANTABLE.has(item.slot)) return false;
   // Off hand: only weapons and shields can be enchanted
   if (item.slot === 'OFF_HAND' && !(item.itemClass === 2 || item.subclass === 'Shield')) return false;

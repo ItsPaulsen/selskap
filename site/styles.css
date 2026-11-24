@@ -73,9 +73,6 @@
   /* Levels: the level before a name (the roster while levelling, the levelling sheet), and
      the item tooltip's gold lines (Blizzard's own yellow) */
   --level: #ffd100;
-  /* A soft dark halo behind text: keeps gear names readable over the render, and edges
-     WoW's bright quality colours crisply (without it, thin green text looks blurry) */
-  --text-halo: 0 0 2px rgb(0 0 0 / 0.9), 0 0 4px rgb(0 0 0 / 0.8), 0 1px 3px rgb(0 0 0 / 0.9);
   /* Warcraft Logs' parse colours above epic (below it they're the quality colours) */
   --p-pink: #e268a8;
   --p-gold: #e5cc80;
@@ -825,12 +822,10 @@ button { -webkit-user-select: none; user-select: none; }
 /* Names and enchants run over the render, but wrap 16px before the middle of the
    view: half its width minus 44 icon, 10 gap and 16 air (32px between the columns),
    and never wider than 220px */
-.slot-text { display: flex; flex-direction: column; flex: none; max-width: min(calc(50cqw - 70px), 220px); gap: 2px; font-size: 13px; line-height: 16px; cursor: default;
-  /* Stacked shadows make a soft dark halo, so names stay readable over the render */
-  text-shadow: var(--text-halo); }
+.slot-text { display: flex; flex-direction: column; flex: none; max-width: min(calc(50cqw - 70px), 220px); gap: 2px; font-size: 13px; line-height: 16px; }
 .doll-col.right .slot { flex-direction: row-reverse; text-align: right; }
 .slot.is-empty .icon { opacity: 0.5; }
-.slot-text > span:first-child { font-weight: 500; }
+.slot-text > :first-child { font-weight: 500; }
 /* 13/16 name + 2 + 11/14 enchant = 32px, exactly the phone icon's height */
 .detail .ench { color: var(--q-uncommon); font-size: 11px; line-height: 14px; opacity: 0.85; }
 .detail .ench.missing { color: var(--warn); opacity: 1; }
@@ -850,16 +845,30 @@ button { -webkit-user-select: none; user-select: none; }
   pointer-events: none;
 }
 /* The render and the 3D character span past the middle column (-60% to +60%); faded towards
-   both sides so the parts behind the gear names (weapons, shoulders) dim and the body stays full */
-.render, .model3d { mask-image: linear-gradient(to right, transparent 4%, rgb(0 0 0 / 0.35) 22%, #000 40%, #000 60%, rgb(0 0 0 / 0.35) 78%, transparent 96%); }
+   both sides so the parts behind the gear names (weapons, shoulders) dim and the body stays full.
+   The render fades sideways only; the 3D character in an upright oval, like a light circle (as
+   armorywowforever.com's), so a weapon held out or down fades wherever it points (see .model3d) */
+.render { mask-image: linear-gradient(to right, transparent 4%, rgb(0 0 0 / 0.35) 22%, #000 40%, #000 60%, rgb(0 0 0 / 0.35) 78%, transparent 96%); }
 .doll-col { position: relative; z-index: 1; }
 .avatar { width: 84px; height: 84px; border-radius: 50%; opacity: 0.9; }
 /* The 3D character (model3d.mjs): as wide as a render, behind the gear, with its fade (a
    weapon held out isn't cut off at the column's edge), turned by dragging the middle. The
    viewer's canvas is transparent, so the card shows behind it */
-/* It ends 8px above the item level's 32px pill: the viewer puts the feet at the bottom of its
-   canvas, so the character stands clear of the pill, centred in the space above it */
-.model3d { position: absolute; top: 0; bottom: 40px; left: -60%; right: -60%; cursor: grab; }
+/* The viewer fits the character to its canvas, centred, with the feet near its foot. The canvas
+   reaches the gear view's bottom edge (the .doll's 24px padding) and as far above the space over
+   the pill (to 40px above the figure's foot) as below it, so it's centred where that space is, and
+   model3d.mjs zooms out to match: the character stands where it would in that space, as big,
+   with room around it to turn and tilt. The oval fades to nothing at the gear view's top and
+   bottom edges (8px above the figure, 24px below), centred between them, so nothing is cut off
+   where the canvas ends; head and feet stay at full strength (~70% of its radius). The 56px
+   above the gear view are clipped off, so the canvas doesn't take the row's clicks */
+.model3d {
+  position: absolute; top: -64px; bottom: -24px; left: -60%; right: -60%; cursor: grab;
+  /* The oval's image covers the gear view's part (all but the top 56px; a gradient's own size
+     can't take calc) */
+  mask: radial-gradient(36% 50% at 50% 50%, #000 72%, rgb(0 0 0 / 0.35) 86%, transparent 100%) bottom / 100% calc(100% - 56px) no-repeat;
+  clip-path: inset(56px 0 0 0);
+}
 /* The viewer's own loading bar: the dots say it instead */
 .model3d canvas ~ div { visibility: hidden; }
 .model3d:active { cursor: grabbing; }
@@ -1759,6 +1768,8 @@ button { -webkit-user-select: none; user-select: none; }
 .sheet--bottom .sheet__inner { max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
 /* Title: the item's icon and its name in quality colour */
 .item-sheet__title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+/* The icon and name link to Wowhead (new tab); the header around them still drags */
+.item-sheet__link { display: flex; align-items: center; gap: 12px; min-width: 0; color: inherit; text-decoration: none; border-radius: 6px; }
 .item-sheet__title .icon { flex: none; width: 32px; height: 32px; border: 1px solid; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
 /* Wowhead's tooltip, in the site's type and Wowhead's colours (q = their yellow); 24 from
    the sheet's sides and bottom with the scroll area's 12 */
