@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-24T00:17:46.569Z",
- "checkedAt": "2026-11-24T00:17:46.569Z",
+ "updatedAt": "2026-11-24T00:53:39.612Z",
+ "checkedAt": "2026-11-24T00:53:39.612Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -23,18 +23,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 7719,
-     "name": "Raging Berserker's Helm",
+     "id": 20521,
+     "name": "Fury Visor",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 52,
      "modelSlot": 1,
-     "icon": "133127",
-     "display": 15562
+     "icon": "133069",
+     "display": 32908
     },
     {
      "slot": "NECK",
@@ -131,8 +131,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Mithril Spurs",
+     "enchantId": 464,
      "set": null,
      "ilvl": 45,
      "modelSlot": 8,
@@ -184,73 +184,87 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 275044,
-     "name": "Bloodsport Band",
+     "id": 22255,
+     "name": "Magma Forged Band",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
+     "ilvl": 57,
      "icon": "133346"
     },
     {
      "slot": "TRINKET_1",
-     "id": 19120,
-     "name": "Rune of the Guard Captain",
+     "id": 17774,
+     "name": "Mark of the Chosen",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134420"
+     "ilvl": 48,
+     "icon": "133441"
     },
     {
      "slot": "TRINKET_2",
-     "id": 10455,
-     "name": "Chained Essence of Eranikus",
-     "quality": "UNCOMMON",
+     "id": 11810,
+     "name": "Force of Will",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 60,
-     "icon": "135229"
+     "icon": "133276"
     },
     {
      "slot": "BACK",
-     "id": 9929,
-     "name": "Brigade Cloak of the Beast",
-     "quality": "UNCOMMON",
+     "id": 11626,
+     "name": "Blackveil Cape",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 41,
+     "ilvl": 53,
      "modelSlot": 16,
      "icon": "133770",
-     "display": 25938
+     "display": 26278
     },
     {
      "slot": "MAIN_HAND",
-     "id": 11931,
-     "name": "Dreadforge Retaliator",
+     "id": 17705,
+     "name": "Thrash Blade",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 59,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "132416",
-     "display": 28719
+     "ilvl": 53,
+     "modelSlot": 21,
+     "icon": "135346",
+     "display": 29769
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 10835,
+     "name": "Crest of Supremacy",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 56,
+     "modelSlot": 14,
+     "icon": "134950",
+     "display": 18697
     },
     {
      "slot": "RANGED",
@@ -294,16 +308,42 @@
      "icon": "135661"
     }
    ],
-   "ilvl": 50,
+   "ilvl": 52,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
-    "name": "Arms",
-    "trees": "Arms 34, Fury 11"
+    "name": "Protection",
+    "trees": "Protection 31, Fury 15"
    },
    "talents": [
     {
      "active": true,
+     "name": "Protection",
+     "points": {
+      "Protection": 31,
+      "Fury": 15
+     },
+     "taken": {
+      "135462": 5,
+      "135470": 5,
+      "135490": 1,
+      "135492": 3,
+      "135493": 5,
+      "135495": 1,
+      "135496": 1,
+      "135497": 1,
+      "135500": 3,
+      "135501": 1,
+      "135502": 2,
+      "135503": 3,
+      "135505": 2,
+      "135507": 5,
+      "142602": 3,
+      "142603": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Arms",
      "points": {
       "Arms": 34,
@@ -327,32 +367,6 @@
       "135488": 5,
       "141974": 2,
       "142604": 2
-     }
-    },
-    {
-     "active": false,
-     "name": "Protection",
-     "points": {
-      "Protection": 31,
-      "Fury": 13
-     },
-     "taken": {
-      "135462": 3,
-      "135470": 5,
-      "135490": 1,
-      "135492": 3,
-      "135493": 5,
-      "135495": 1,
-      "135496": 1,
-      "135497": 1,
-      "135500": 3,
-      "135501": 1,
-      "135502": 2,
-      "135503": 3,
-      "135505": 2,
-      "135507": 5,
-      "142602": 3,
-      "142603": 5
      }
     }
    ],
@@ -2007,18 +2021,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 6379,
-     "name": "Inscribed Leather Belt",
+     "id": 14131,
+     "name": "Ritual Belt of the Owl",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 17,
+     "ilvl": 19,
      "modelSlot": 6,
-     "icon": "132515",
-     "display": 5827
+     "icon": "132494",
+     "display": 10061
     },
     {
      "slot": "LEGS",
@@ -2052,9 +2066,9 @@
     },
     {
      "slot": "WRIST",
-     "id": 15452,
-     "name": "Featherbead Bracers",
-     "quality": "UNCOMMON",
+     "id": 14148,
+     "name": "Crystalline Cuffs",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
@@ -2062,8 +2076,8 @@
      "set": null,
      "ilvl": 18,
      "modelSlot": 9,
-     "icon": "132607",
-     "display": 7812
+     "icon": "132612",
+     "display": 11501
     },
     {
      "slot": "HANDS",
@@ -2081,52 +2095,79 @@
      "display": 5406
     },
     {
+     "slot": "FINGER_1",
+     "id": 5351,
+     "name": "Bounty Hunter's Ring",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "icon": "133343"
+    },
+    {
      "slot": "BACK",
-     "id": 5343,
-     "name": "Barkeeper's Cloak",
+     "id": 15508,
+     "name": "Grunt's Cape of the Falcon",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 19,
      "modelSlot": 16,
-     "icon": "133755",
-     "display": 23088
+     "icon": "133766",
+     "display": 26977
     },
     {
      "slot": "MAIN_HAND",
-     "id": 276887,
-     "name": "Big Bad Basher",
-     "quality": "UNCOMMON",
+     "id": 15444,
+     "name": "Staff of Orgrimmar",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 18,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133045",
-     "display": 28526
+     "icon": "135225",
+     "display": 28228
+    },
+    {
+     "slot": "RANGED",
+     "id": 263411,
+     "name": "Idol of Shifting Tides",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Idol",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 16,
+     "icon": "134914"
     }
    ],
-   "ilvl": 10,
+   "ilvl": 11,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 11"
+    "trees": "Restoration 12"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 11
+      "Restoration": 12
      },
      "taken": {
+      "134377": 1,
       "134379": 1,
       "134381": 3,
       "134418": 2,
@@ -19335,16 +19376,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11122,
-     "name": "Carrot on a Stick",
-     "quality": "UNCOMMON",
+     "id": 17744,
+     "name": "Heart of Noxxion",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "134010"
+     "ilvl": 51,
+     "icon": "134125"
     },
     {
      "slot": "TRINKET_2",
@@ -19376,33 +19417,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 7721,
-     "name": "Hand of Righteousness",
+     "id": 17743,
+     "name": "Resurgence Rod",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
-     "modelSlot": 21,
-     "icon": "133039",
-     "display": 19735
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 6803,
-     "name": "Prophetic Cane",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 44,
-     "modelSlot": 23,
-     "icon": "135138",
-     "display": 15430
+     "ilvl": 53,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135225",
+     "display": 22391
     },
     {
      "slot": "RANGED",
@@ -19418,26 +19445,26 @@
      "icon": "135475"
     }
    ],
-   "ilvl": 42,
+   "ilvl": 43,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-avatar.jpg",
    "spec": {
     "name": "Discipline",
-    "trees": "Discipline 24, Holy 10, Shadow Magic 4"
+    "trees": "Discipline 25, Holy 10, Shadow Magic 4"
    },
    "talents": [
     {
      "active": true,
      "name": "Discipline",
      "points": {
-      "Discipline": 24,
+      "Discipline": 25,
       "Holy": 10,
       "Shadow Magic": 4
      },
      "taken": {
       "135363": 4,
       "135364": 1,
-      "135365": 2,
+      "135365": 3,
       "135367": 4,
       "135369": 1,
       "135371": 3,
