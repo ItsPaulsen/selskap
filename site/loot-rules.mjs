@@ -36,22 +36,60 @@ export function lastReset(region, now) {
 // Who the loot council tracks: the raid team at max level
 export const tracked = (members, config) => members.filter((m) => isRaider(m, config.gearMinLevel) && atMaxLevel(m, config));
 
-// Crafted, quest and reputation items: no one competes for them, they're the raider's own to
-// get. An item WoWSims knows no source for counts as loot, so it's never hidden from the
-// competition. token: a quest reward bought with a main raid's token (raidToken in
-// loot-specs.mjs), which is raid loot
-export function isCraft(item, token = false) {
-  const kinds = (item?.sources || []).map((s) => s.kind);
-  return !token && kinds.length > 0 && kinds.every((k) => k === 'crafted' || k === 'quest' || k === 'rep');
+// Whether an item is out in the game yet. WoWSims has every phase's items, the old raids' loot
+// and rank 14 among them: an item from a later phase (WoWSims' item.phase) than the game's
+// (loot.gamePhase) waits until WoWSims moves its current phase on. PvP rank gear (only from
+// PvP and its rank vendors; Forever's "Premier" sets are phase 1) waits until the ranks open:
+// config.json's pvpGear. Battleground reputation rewards (Frostwolf Insignia: quest and pvp)
+// are out. The other faction's gear never is (otherFaction). Anything someone in the guild has
+// worn is out (loot.worn), whatever the rest says
+const wornSets = new WeakMap();
+export function released(loot, id, config = {}) {
+  const it = loot.items[id];
+  if (!it) return true;
+  if (!wornSets.has(loot)) wornSets.set(loot, new Set(loot.worn || []));
+  if (wornSets.get(loot).has(Number(id))) return true;
+  if (otherFaction(it, config)) return false;
+  if (loot.gamePhase && it.phase > loot.gamePhase) return false;
+  const kinds = (it.sources || []).map((s) => s.kind);
+  const rankOnly = kinds.includes('pvp') && kinds.every((k) => k === 'pvp' || k === 'vendor');
+  return Boolean(config.pvpGear) || !rankOnly;
 }
-// Raid loot (the search's list offers it after the targets): epic or better, from a boss, a
-// raid's token vendor (a vendor out in the world has an NPC, not a zone) or a main raid's token
-export const isLoot = (item, token = false) => Boolean(item) && item.quality >= 4 && (token || (item.sources || []).some((s) => s.kind === 'drop' || (s.kind === 'vendor' && s.zone)));
-// Stricter, for loot that's no one's BiS: dropped or sold inside an instance (zones: the ones
-// WoWSims names, loot.json's), so PvP and world vendors' epics stay out of the search and
-// Denne IDen. A main raid's token counts too
-export const isInstanceLoot = (item, zones, token = false) => Boolean(item) && item.quality >= 4
-  && (token || (item.sources || []).some((s) => (s.kind === 'drop' || s.kind === 'vendor') && zones?.[s.zone]));
+
+// The guild's faction (config.faction: the roster's "Horde" or "Alliance") as WoWSims numbers
+// it, 1 Alliance and 2 Horde; null when unknown
+const FACTIONS = { alliance: 1, horde: 2 };
+const guildFaction = (config) => FACTIONS[String(config.faction || '').toLowerCase()] || null;
+// The other faction's gear (item.faction, scripts/wowsims.mjs factionTwins)
+export const otherFaction = (it, config) => Boolean(it?.faction && guildFaction(config) && it.faction !== guildFaction(config));
+// An item for the guild's faction: itself, or the other side's version of it ("Frostwolf
+// Insignia Rank 6" for "Stormpike Insignia Rank 6"); 0 when there's none
+export const forFaction = (loot, id, config) => (otherFaction(loot.items[id], config) ? loot.items[id].twin || 0 : id);
+
+// The guild's raids, which the officers hand out loot from: config.json's raidZones (the
+// tiers the parses follow, by name as Warcraft Logs spells them) found by name among the zones
+// WoWSims' items come from. { ids: their zone IDs, raiding: whether any raid is set }. Without
+// raidZones (before raiding starts) no item is officer loot
+export function raidZones(loot, config) {
+  const names = new Set((config.raidZones || []).map((z) => String(z?.name ?? z).toLowerCase()));
+  const ids = new Set(Object.entries(loot.zones || {}).filter(([, name]) => names.has(name.toLowerCase())).map(([id]) => Number(id)));
+  return { ids, raiding: names.size > 0 };
+}
+// Dropped by one of the raids' bosses or sold by its token vendor (raid: raidZones)
+const fromRaid = (item, raid) => (item?.sources || []).some((s) => (s.kind === 'drop' || s.kind === 'vendor') && raid.ids.has(s.zone));
+// The raider's own to get, which no one competes for: crafted, quest and reputation items,
+// dungeon and world drops (farmed as often as one likes), anything not from the guild's raids.
+// An item WoWSims knows no source for counts as raid loot once raiding has started, so it's
+// never hidden from the competition. token: a quest reward bought with a main raid's token
+// (raidToken in loot-specs.mjs), which is raid loot
+export function isOwn(item, raid, token = false) {
+  if (token) return false;
+  if (!item?.sources?.length) return !raid.raiding;
+  return !fromRaid(item, raid);
+}
+// Raid loot that's no one's BiS, for the search's list and Denne IDen: epic or better, from
+// the guild's raids or bought with a main raid's token
+export const isRaidLoot = (item, raid, token = false) => Boolean(item) && item.quality >= 4 && (token || fromRaid(item, raid));
 
 // What one item is worth to a spec: its stats times the spec's weights, plus its weapon DPS
 // times the weight for the slot it's in. Null without weights or the item.
@@ -97,17 +135,43 @@ export function upgrade(loot, weights, worn, slot, targetId) {
   return (after - before) / total;
 }
 
+// How close what they wear is to their BiS, as a share of its worth (0.97 = 97 %): both scored
+// with the spec's weights (score), so a near-BiS item counts for its stats, not its name. Each
+// slot is measured against the better of the two, so an item that beats the list's (an
+// unfinished WoWSims list puts healer shoulders on an Arms warrior) is that slot's 100 % and
+// the whole never passes 1. Enchants are in neither (items only). Trinkets are left out
+// (weights can't value a proc), as is any slot where the worn or the BiS item is unknown to
+// WoWSims (a quest reward it skipped), on both sides. Weapons count slot by slot, so a
+// two-hander against main and off hand adds up. Null without weights or anything to compare.
+// targets: the BiS item per slot index (the cells' items, officers' picks included)
+export function gearShare(loot, weights, worn, targets) {
+  if (!weights) return null;
+  let mine = 0;
+  let best = 0;
+  for (let slot = 0; slot < GEAR_SLOTS.length; slot++) {
+    if (TRINKET_SLOTS.includes(slot)) continue;
+    const have = worn[slot] ? loot.items[worn[slot]] : null;
+    const want = targets[slot] ? loot.items[targets[slot]] : null;
+    if ((worn[slot] && !have) || (targets[slot] && !want)) continue;
+    const own = have ? score(have, weights, slot) : 0;
+    mine += own;
+    best += Math.max(own, want ? score(want, weights, slot) : 0);
+  }
+  return best > 0 ? mine / best : null;
+}
+
 // What a raider wears now, by slot index ({ 0: itemId, ... })
 const wornBySlot = (m) => Object.fromEntries((m.gear || []).map((g) => [GEAR_SLOTS.indexOf(g.slot), g.id]).filter(([s]) => s >= 0));
 
 // The whole table for a phase: one row per tracked raider, sorted by name, and who wants
-// each item. A cell's status is 'obtained' (raid loot they have), 'craft' (crafted or quest,
+// each item. A cell's status is 'obtained' (raid loot they have), 'own' (theirs to get, isOwn:
 // had or not; never competition), 'competition' (2+ still need it), 'open' (only they need it)
 // or 'none' (no target).
 export function lootTable({ loot, members, seen, overrides = {}, phase, config, now = Date.now() }) {
   const repo = loot.source.repo;
   const group = (id) => itemGroup(repo, id);
   const reset = lastReset(config.region, now);
+  const raid = raidZones(loot, config);
 
   const rows = tracked(members, config).sort((a, b) => a.name.localeCompare(b.name, 'nb')).map((m) => {
     const id = String(m.id);
@@ -123,15 +187,23 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
 
     const cells = GEAR_SLOTS.map((_, slot) => {
       const override = mine[slot];
-      const item = override ? override.item : set?.items[slot] || 0;
+      // WoWSims' pick, the guild's faction's version of it (forFaction), unless it isn't out
+      // yet (released): then the slot has no target, for an officer to pick one, and hidden
+      // says which and why ('faction': the other side's only; 'later': not out yet). Someone
+      // who has it shows it's out
+      const listed = set?.items[slot] || 0;
+      const ours = listed && forFaction(loot, listed, config);
+      const wowsims = ours && (released(loot, ours, config) || owned.has(group(ours))) ? ours : 0;
+      const item = override ? override.item : wowsims;
       return {
         slot,
         item,
         override: Boolean(override),
-        wowsims: set?.items[slot] || 0,
+        wowsims,
+        hidden: listed && !wowsims ? { item: listed, why: ours ? 'later' : 'faction' } : null,
         has: Boolean(item) && owned.has(group(item)),
         wornNow: Boolean(item) && Object.values(worn).some((w) => group(w) === group(item)),
-        craft: Boolean(item) && isCraft(loot.items[item], raidToken(repo, item)),
+        own: Boolean(item) && isOwn(loot.items[item], raid, raidToken(repo, item)),
         // An officer's award or mark for it ({ at, award }), if any
         marked: (item && marked[item]) || null,
       };
@@ -147,12 +219,12 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       const t = Date.parse(mark.at);
       if (!(dates.get(Number(i)) <= t)) dates.set(Number(i), t);
     }
-    // Raid loot that became theirs since the reset: their targets, and any other raid drop (an
-    // upgrade that's no one's BiS, or before WoWSims has lists). A crafted target isn't the
-    // officers' to hand out, so it's left out, as from the BiS count
+    // Raid loot that became theirs since the reset: their raid-loot targets, and any other raid
+    // drop (an upgrade that's no one's BiS, or before WoWSims has lists). Their own targets
+    // (isOwn: crafts, dungeon drops) aren't the officers' to hand out, so they're left out
     const dated = [...dates];
-    const targets = new Set(cells.filter((c) => c.item && !c.craft).map((c) => group(c.item)));
-    const raidLoot = (i) => targets.has(group(i)) || isInstanceLoot(loot.items[i], loot.zones, raidToken(repo, i));
+    const targets = new Set(cells.filter((c) => c.item && !c.own).map((c) => group(c.item)));
+    const raidLoot = (i) => targets.has(group(i)) || isRaidLoot(loot.items[i], raid, raidToken(repo, i));
     const lockout = dated.filter(([i, t]) => t >= reset && raidLoot(i)).map(([i]) => i);
 
     // key: who the row is on the page (the slug until the roster has IDs)
@@ -167,7 +239,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
   const needs = new Map();
   for (const row of rows) {
     for (const c of row.cells) {
-      if (!c.item || c.has || c.craft) continue;
+      if (!c.item || c.has || c.own) continue;
       const g = group(c.item);
       if (!needs.has(g)) needs.set(g, new Set());
       needs.get(g).add(row);
@@ -175,17 +247,23 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
   }
   for (const row of rows) {
     for (const c of row.cells) {
-      // Crafted or quest items stay 'craft' even once they have them: green means raid loot the
-      // officers gave out ("Tildelt"), which a craft never is
-      c.status = !c.item ? 'none' : c.craft ? 'craft' : c.has ? 'obtained' : needs.get(group(c.item)).size > 1 ? 'competition' : 'open';
+      // Their own items stay 'own' even once they have them: green means raid loot the officers
+      // gave out ("Tildelt"), which a craft or dungeon drop never is
+      c.status = !c.item ? 'none' : c.own ? 'own' : c.has ? 'obtained' : needs.get(group(c.item)).size > 1 ? 'competition' : 'open';
       c.upgrade = c.item && !c.has ? upgrade(loot, row.weights, row.worn, c.slot, c.item) : null;
     }
-    // BiS x/n counts raid loot only, what the officers hand out: a crafted or quest target is
-    // theirs to get, and in neither number
-    const targets = row.cells.filter((c) => c.item && !c.craft);
-    row.bis = { have: targets.filter((c) => c.has).length, of: targets.length };
+    // BiS x/n: every target, their own included, as how far along their gear is (raid loot
+    // alone would be 0/0 for everyone before raiding, when dungeons give the gear); share: what
+    // they wear against it, by worth (gearShare), where the spec has weights
+    const targets = row.cells.filter((c) => c.item);
+    row.bis = {
+      have: targets.filter((c) => c.has).length,
+      of: targets.length,
+      share: gearShare(loot, row.weights, row.worn, row.cells.map((c) => c.item)),
+    };
   }
-  return { rows, reset };
+  // raid: raidZones, for the page's own raid-loot checks
+  return { rows, reset, raid };
 }
 
 // Everyone with an item as a target in the table, for the side panel and the item dropped
@@ -272,15 +350,22 @@ export function fitsSlot(item, slot, classId) {
   return true;
 }
 
-// The items a raider could have as a slot's target, best for their spec first (by the
-// weights; without weights by item level), those matching every word of the search
-export function slotCandidates(loot, row, slot, query = '') {
+// The items a raider could have as a slot's target, those matching every word of the search,
+// out in the game (released, config: config.json's). The items the spec's WoWSims lists use for
+// that kind of slot, in any of its sets and phases (the alternatives to their BiS), come first;
+// then the rest. Each group best for their spec first, by the weights, without weights by item
+// level; trinkets always by item level, as they're mostly procs, which weights can't value
+// (Hand of Justice scores next to nothing)
+export function slotCandidates(loot, row, slot, query = '', config = {}) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const value = (it) => score(it, row.weights, slot) ?? it.ilvl;
+  const trinket = TRINKET_SLOTS.includes(slot);
+  const kind = RING_SLOTS.includes(slot) ? RING_SLOTS : trinket ? TRINKET_SLOTS : [slot];
+  const listed = new Set(row.spec ? Object.values(loot.specs[row.spec.folder]?.sets || {}).flatMap((s) => kind.map((i) => s.items[i]).filter(Boolean)) : []);
+  const value = (it) => (trinket ? it.ilvl || 0 : score(it, row.weights, slot) ?? it.ilvl);
   return Object.entries(loot.items)
-    .filter(([, it]) => fitsSlot(it, slot, row.member.classId) && words.every((w) => it.name.toLowerCase().includes(w)))
-    .map(([id, it]) => ({ id: Number(id), item: it, value: value(it) }))
-    .sort((a, b) => b.value - a.value || b.item.ilvl - a.item.ilvl);
+    .filter(([id, it]) => fitsSlot(it, slot, row.member.classId) && released(loot, id, config) && words.every((w) => it.name.toLowerCase().includes(w)))
+    .map(([id, it]) => ({ id: Number(id), item: it, listed: listed.has(Number(id)), value: value(it) }))
+    .sort((a, b) => b.listed - a.listed || b.value - a.value || b.item.ilvl - a.item.ilvl);
 }
 
 // ── Officer edits ──────────────────────────────────────────────────────────

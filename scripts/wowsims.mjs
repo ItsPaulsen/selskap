@@ -4,11 +4,19 @@
 // WoWSims (github.com/wowsims) has one repo per game, set by config.json's `wowsims`
 // ("wowsims/sod"). From it we read:
 //   ui/<spec>/gear_sets/**.gear.json BiS per phase: 17 items in slot order (ItemSlot below)
-//   ui/<spec>/sim.ts                 the spec's stat weights (epWeights), in TypeScript
+//   ui/<spec>/gear_sets/**.gear.siml the same as text, a slot and an item name per line (newer
+//                                    repos: Forever's); the names are WoWSims' own, in
+//   sim/siml/names.json              items by name ("lionheart_helm": 12640)
+//   ui/<spec>/sim.ts                 the spec's stat weights (epWeights), in TypeScript; newer
+//   ui/specs/**/*.ts                 repos name a preset in spec.ts (specWeightsTs)
 // A spec is any folder under ui/ with a gear_sets folder, at any depth: SoD has ui/mage/,
 // newer repos ui/specs/mage/fire/ (that spec is "specs/mage/fire" in loot-specs.mjs).
-//   assets/database/db.json          every item: slot, stats, sources (drop, token, craft)
+//   assets/database/db.json          every item: slot, stats, sources (drop, token, craft);
+//                                    newer repos keep stats, item level and weapon damage
+//                                    under scalingOptions[0] and the level as reqLvl
 //   proto/common.proto               which stat each index of an item's stats is
+//   ui/sim/constants/other.ts        the game's current phase (CURRENT_PHASE, newer repos):
+//                                    items from a later phase aren't out yet (item.phase)
 //
 // Runs in the hourly fetch, but only reads WoWSims again when its repo has a new commit, or
 // someone wears an item it hasn't looked up (every worn item is kept, for upgrade %):
@@ -24,19 +32,24 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { parseSetName, pickSet, wowsimsSpec } from '../site/loot-specs.mjs';
+import { parseSetName, pickSet, wowsimsSpec, PRE_RAID } from '../site/loot-specs.mjs';
 import { isRaider } from '../site/officer-rules.mjs';
 import { CLASSES } from '../site/classes.mjs';
 
 const exec = promisify(execFile);
 
 // Bumped when the file's shape changes, so the next run rewrites it even without a new commit
-const FORMAT = 3;
-const SPARSE = ['/ui/**/gear_sets/', '/ui/**/sim.ts', '/assets/database/db.json', '/proto/common.proto'];
+const FORMAT = 8;
+const SPARSE = ['/ui/**/gear_sets/', '/ui/**/sim.ts', '/ui/specs/**/*.ts', '/assets/database/db.json', '/proto/common.proto', '/sim/siml/names.json', '/ui/sim/constants/other.ts'];
 const GEAR_SLOTS = 17;
 // Items people may pick as a target by hand, besides everything in a BiS list: rare and up,
-// for max level (config.json's maxLevel)
+// for the end of levelling and after: pre-BiS is dungeon gear from level 50 on (Devilsaur
+// needs 53, Hand of Justice 53), so up to ENDGAME_LEVELS below max level (config.json's
+// maxLevel). An item with no level requirement goes by its item level, ENDGAME_ILVL_BELOW
+// under max level (Blackhand's Breadth: none, ilvl 63)
 const MIN_QUALITY = 3;
+const ENDGAME_LEVELS = 10;
+const ENDGAME_ILVL_BELOW = 5;
 
 // An enum from a .proto file, by name: { StatStrength: 0, ... }
 export function parseEnum(proto, name) {
@@ -77,9 +90,108 @@ export function parseWeights(simTs, stats) {
   return weights;
 }
 
+// A .gear.siml set as a .gear.json one ({ items: [{ id }] in slot order }): rows are
+// `<slot> <item> [<suffix>] [+ <enchant>]` after the "siml 1" line, slots named as WoWSims'
+// ItemSlot (`main_hand` is ItemSlotMainHand); `itemIds` is names.json's items. Unknown
+// names are returned in `unknown`, their slot left empty
+export function simlGear(text, slots, itemIds) {
+  const index = Object.fromEntries(Object.entries(slots).map(([name, i]) => [name.replace(/^ItemSlot/, '').toLowerCase(), i]));
+  const items = Array.from({ length: GEAR_SLOTS }, () => ({}));
+  const unknown = [];
+  for (const line of text.split('\n')) {
+    const [slot, name] = line.replace(/\/\/.*$/, '').split('+')[0].trim().split(/\s+/);
+    const i = index[slot?.replace(/_/g, '')];
+    if (i == null || !name) continue;
+    if (itemIds[name]) items[i] = { id: itemIds[name] };
+    else unknown.push(name);
+  }
+  return { items, unknown };
+}
+
+// The game's current phase from WoWSims' constants (`CURRENT_PHASE = Phase.Phase1`), or null
+// when the repo doesn't say (older ones)
+export function parseCurrentPhase(ts) {
+  const m = /CURRENT_PHASE\s*=\s*Phase\.Phase(\d+)/.exec(ts || '');
+  return m ? Number(m[1]) : null;
+}
+
+// Faction gear: WoWSims marks few items (factionRestriction: 1 Alliance, 2 Horde), and its BiS
+// lists use the Alliance version (Stormpike Insignia, Marshal's). Each side's version of a PvP
+// or battleground item is the same item under another name, so an item is the faction's when
+// it's marked, or when its name has the faction's word and a twin with the other's exists
+// (same slot, item level, quality, stats and classes): "Commander's Armor" (a quest reward)
+// and Darkspear Epaulets have none and stay for everyone. Returns { id: { faction, twin } }
+const FACTION_WORDS = {
+  1: /^(Premier )?(Knight-Lieutenant|Knight-Captain|Lieutenant Commander|Commander|Marshal|Field Marshal|Grand Marshal)'s |Stormpike|Silverwing|Sentinel's|Arathor|Highlander's|Alliance/,
+  2: /^(Premier )?(Blood Guard|Legionnaire|Champion|Lieutenant General|General|Warlord|High Warlord)'s |Frostwolf|Warsong|Outrider's|Defiler's|Horde/,
+};
+export function factionTwins(dbItems) {
+  const scaled = (it) => ({ ...it.scalingOptions?.[0], ...it });
+  const key = (it) => {
+    const s = scaled(it);
+    const stats = Object.entries(s.stats || {}).filter(([, v]) => v).sort(([a], [b]) => a - b);
+    return JSON.stringify([it.type, it.armorType, it.handType, it.weaponType, it.rangedWeaponType, s.ilvl, it.quality, stats, [...(it.classAllowlist || [])].sort()]);
+  };
+  const named = (it) => Number(Object.keys(FACTION_WORDS).find((f) => FACTION_WORDS[f].test(it.name))) || null;
+  const groups = new Map();
+  for (const it of dbItems) {
+    const faction = it.factionRestriction || named(it);
+    if (!faction) continue;
+    const k = key(it);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push({ it, faction, marked: Boolean(it.factionRestriction) });
+  }
+  // The twin: the other side's item sharing the most words of the name ("Frostwolf Insignia
+  // Rank 6" for "Stormpike Insignia Rank 6")
+  const words = (it) => new Set(it.name.toLowerCase().split(/\W+/));
+  const shared = (a, b) => [...words(a)].filter((w) => words(b).has(w)).length;
+  const out = {};
+  for (const group of groups.values()) {
+    for (const { it, faction, marked } of group) {
+      const others = group.filter((g) => g.faction !== faction).sort((a, b) => shared(it, b.it) - shared(it, a.it));
+      if (marked || others.length) out[it.id] = { faction, twin: others[0]?.it.id ?? null };
+    }
+  }
+  return out;
+}
+
+// The stat weights' TypeScript in a newer repo's layout, for parseWeights. spec.ts sets
+// `epWeights: Presets.Name.epWeights` (or `Presets.Name`, or a Stats.fromMap(...) inline);
+// presets.ts defines Name with a Stats.fromMap(...), or as another name (`DefaultEp = BearEp`),
+// which may be imported from a file beside it (`import { BearEp } from '../feral_ep'`).
+// `read(path)` reads a repo file, `dir` is the spec's folder under ui/. Null when the spec has
+// none yet (`new Stats()`) or the trail runs out
+export async function specWeightsTs(read, dir) {
+  const specTs = await read(`ui/${dir}/spec.ts`).catch(() => '');
+  const line = /epWeights:\s*([^,\n]+)/.exec(specTs)?.[1] || '';
+  if (line.startsWith('Stats.fromMap(')) return `epWeights: ${specTs.slice(specTs.indexOf(line))}`;
+  let name = /^Presets\.(\w+)/.exec(line)?.[1];
+  let file = `ui/${dir}/presets.ts`;
+  for (let hop = 0; name && hop < 5; hop++) {
+    const text = await read(file).catch(() => '');
+    const def = new RegExp(`const ${name}\\b[^=]*=\\s*`).exec(text);
+    if (def) {
+      const rest = text.slice(def.index + def[0].length);
+      const alias = /^(\w+);/.exec(rest)?.[1];
+      if (!alias) {
+        const open = rest.indexOf('Stats.fromMap(');
+        return open < 0 ? null : `epWeights: ${rest.slice(open)}`;
+      }
+      name = alias;
+      continue;
+    }
+    // Imported: the file it comes from, beside this one
+    const from = new RegExp(`import \\{[^}]*\\b${name}\\b[^}]*\\} from '(\\.[^']+)'`).exec(text)?.[1];
+    if (!from) return null;
+    file = path.posix.join(path.posix.dirname(file), `${from}.ts`);
+  }
+  return null;
+}
+
 // Where an item comes from, slimmed and without WoWSims' duplicates (the same boss on
 // another difficulty): { kind: 'drop', zone, boss } | { kind: 'vendor', zone?, npc? } |
-// { kind: 'crafted' | 'quest' | 'rep' }. Vendors include tier tokens turned in.
+// { kind: 'crafted' | 'quest' | 'rep' | 'pvp' }. Vendors include tier tokens turned in; pvp is
+// PvP rank gear (loot-rules.mjs released holds it back until the ranks open).
 export function slimSources(sources = []) {
   const out = [];
   const seen = new Set();
@@ -90,6 +202,7 @@ export function slimSources(sources = []) {
     else if (s.crafted) slim = { kind: 'crafted' };
     else if (s.quest) slim = { kind: 'quest' };
     else if (s.rep) slim = { kind: 'rep' };
+    else if (s.pvp) slim = { kind: 'pvp' };
     if (!slim) continue;
     const key = JSON.stringify(slim);
     if (!seen.has(key)) {
@@ -112,35 +225,40 @@ export function classIds(proto) {
 // weapon's average damage per second, for the DPS weights; `classes` Blizzard's class IDs
 // (toBlizzard: classIds), for an item only some classes can use.
 export function slimItem(it, toBlizzard = {}) {
+  // Older repos have them on the item, newer ones (Forever's) under scalingOptions[0]
+  const scaled = { ...it.scalingOptions?.[0], ...it };
   const stats = {};
-  (it.stats || []).forEach((v, i) => {
+  for (const [i, v] of Object.entries(scaled.stats || {})) {
     if (v) stats[i] = v;
-  });
+  }
   const out = {
     name: it.name,
     icon: it.icon,
     type: it.type,
     quality: it.quality,
-    ilvl: it.ilvl,
+    ilvl: scaled.ilvl,
     stats,
   };
   if (it.armorType) out.armor = it.armorType;
   if (it.handType) out.hand = it.handType;
   if (it.weaponType) out.weapon = it.weaponType;
   if (it.rangedWeaponType) out.ranged = it.rangedWeaponType;
-  if (it.weaponSpeed) out.dps = Math.round(((it.weaponDamageMin + it.weaponDamageMax) / 2 / it.weaponSpeed) * 10) / 10;
+  if (it.weaponSpeed) out.dps = Math.round(((scaled.weaponDamageMin + scaled.weaponDamageMax) / 2 / it.weaponSpeed) * 10) / 10;
   if (it.classAllowlist?.length) out.classes = it.classAllowlist.map((c) => toBlizzard[c] ?? c);
   if (it.setId) out.set = { id: it.setId, name: it.setName };
   if (it.unique) out.unique = true;
+  // The game phase it comes out in, where later than the first (newer repos)
+  if (it.phase > 1) out.phase = it.phase;
   const sources = slimSources(it.sources);
   if (sources.length) out.sources = sources;
   return out;
 }
 
 // data/loot.json from the files read out of WoWSims: `folders` is { spec folder: { sets:
-// { file name: gear set JSON }, simTs } }; `worn` the IDs of the items the guild wears, kept
-// whatever they are, so an upgrade can be measured against what's worn now
-export function buildLoot({ repo, sha, date = null, folders, db, proto, maxLevel, worn = [] }) {
+// { file name: gear set JSON, or a .gear.siml's text }, simTs } }; `names` is names.json (for
+// .gear.siml sets); `worn` the IDs of the items the guild wears, kept whatever they are, so an
+// upgrade can be measured against what's worn now
+export function buildLoot({ repo, sha, date = null, folders, db, proto, names = null, gamePhase = null, maxLevel, worn = [] }) {
   const stats = parseEnum(proto, 'Stat');
   const slots = parseEnum(proto, 'ItemSlot');
   if (Object.keys(slots).length !== GEAR_SLOTS) throw new Error(`Expected ${GEAR_SLOTS} gear slots, WoWSims has ${Object.keys(slots).length}`);
@@ -149,9 +267,16 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, maxLevel
   const bisIds = new Set();
   for (const [folder, { sets, simTs }] of Object.entries(folders).sort(([a], [b]) => a.localeCompare(b))) {
     const parsed = {};
-    for (const [file, json] of Object.entries(sets)) {
+    for (const [file, set] of Object.entries(sets)) {
       const name = parseSetName(file);
       if (!name) continue;
+      let json = set;
+      if (typeof set === 'string') {
+        if (!names?.items) throw new Error(`${folder}/${file} is a .gear.siml set, but there's no names.json`);
+        const { items, unknown } = simlGear(set, slots, names.items);
+        if (unknown.length) console.warn(`::warning::WoWSims ${folder}/${file}: unknown item names ${unknown.join(', ')}`);
+        json = { items };
+      }
       // An empty slot is {} (a two-hander leaves the off hand empty): 0 here
       const items = Array.from({ length: GEAR_SLOTS }, (_, i) => json.items?.[i]?.id || 0);
       if (!items.some(Boolean)) continue;
@@ -159,6 +284,11 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, maxLevel
       parsed[file] = { ...name, items };
     }
     if (!Object.keys(parsed).length) continue;
+    // A set without a phase in its name is the spec's current one: its latest numbered phase,
+    // or the first raid's when it has only pre-raid sets besides
+    const numbered = Object.values(parsed).map((s) => s.phase).filter((p) => p != null && p !== PRE_RAID);
+    const current = numbered.length ? Math.max(...numbered) : 1;
+    for (const set of Object.values(parsed)) set.phase ??= current;
     specs[folder] = { weights: simTs ? parseWeights(simTs, stats) : null, sets: parsed };
   }
 
@@ -166,8 +296,24 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, maxLevel
   const toBlizzard = classIds(proto);
   const items = {};
   for (const it of db.items) {
-    const pickable = it.quality >= MIN_QUALITY && (it.requiresLevel || 0) >= maxLevel;
+    const level = it.requiresLevel ?? it.reqLvl;
+    const endgame = level ? level >= maxLevel - ENDGAME_LEVELS : ({ ...it.scalingOptions?.[0], ...it }.ilvl ?? 0) >= maxLevel - ENDGAME_ILVL_BELOW;
+    const pickable = it.quality >= MIN_QUALITY && endgame;
     if (bisIds.has(it.id) || wornIds.has(it.id) || pickable) items[it.id] = slimItem(it, toBlizzard);
+  }
+  // Faction gear: its faction, and the other side's version (twin), which comes along so the
+  // page can swap a BiS item for it (loot-rules.mjs)
+  const factions = factionTwins(db.items);
+  const byId = new Map(db.items.map((it) => [it.id, it]));
+  for (const id of Object.keys(items)) {
+    const f = factions[id];
+    if (!f) continue;
+    items[id].faction = f.faction;
+    if (f.twin == null) continue;
+    items[id].twin = f.twin;
+    items[f.twin] ??= slimItem(byId.get(f.twin), toBlizzard);
+    items[f.twin].faction = factions[f.twin].faction;
+    items[f.twin].twin = factions[f.twin].twin ?? Number(id);
   }
   const missing = [...bisIds].filter((id) => !items[id]);
   if (missing.length) console.warn(`::warning::WoWSims BiS items not in its item data: ${missing.join(', ')}`);
@@ -191,6 +337,9 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, maxLevel
     slots: Object.keys(slots).map((s) => s.replace(/^ItemSlot/, '')),
     stats: Object.keys(stats).map((s) => s.replace(/^Stat/, '')),
     phases,
+    // The game's current phase (WoWSims' CURRENT_PHASE): items with a later phase aren't out
+    // yet (loot-rules.mjs released). Null when WoWSims doesn't say
+    gamePhase,
     specs,
     items,
     // Every item the guild has worn since this repo was first read, carried into the next read
@@ -227,22 +376,62 @@ async function readRepo(repo) {
     const folders = {};
     const files = await fs.readdir(path.join(dir, 'ui'), { recursive: true });
     for (const f of files.map((f) => f.split(path.sep).join('/')).sort()) {
-      const m = /^(.+)\/gear_sets\/(.+)\.gear\.json$/.exec(f);
+      const m = /^(.+)\/gear_sets\/(.+)\.gear\.(json|siml)$/.exec(f);
       if (!m) continue;
-      const [, folder, name] = m;
-      folders[folder] ??= { sets: {}, simTs: await read(`ui/${folder}/sim.ts`).catch(() => null) };
-      folders[folder].sets[name] = JSON.parse(await read(`ui/${f}`));
+      const [, folder, name, kind] = m;
+      folders[folder] ??= {
+        sets: {},
+        simTs: await read(`ui/${folder}/sim.ts`).catch(() => specWeightsTs(read, folder)),
+      };
+      // A .gear.siml stays text: buildLoot reads it with names.json
+      folders[folder].sets[name] = kind === 'json' ? JSON.parse(await read(`ui/${f}`)) : await read(`ui/${f}`);
     }
     return {
       sha,
       date,
       folders,
+      names: await read('sim/siml/names.json').then(JSON.parse, () => null),
+      gamePhase: parseCurrentPhase(await read('ui/sim/constants/other.ts').catch(() => '')),
       db: JSON.parse(await read('assets/database/db.json')),
       proto: await read('proto/common.proto'),
     };
   } finally {
     await fs.rm(dir, { recursive: true, force: true });
   }
+}
+
+// Icons WoWSims doesn't have (some of Forever's new items), from Wowhead's tooltip service
+// (what the site's tooltips read, game: config.json's wowhead): carried over from the last file,
+// so each item is asked about once. An item Wowhead has none for is kept in `iconless`. A
+// quarter second apart, at most ICONS_PER_RUN a run, stopping at the first refusal; the rest
+// come on later runs. Returns how many it settled (an icon found, or none to find), for the
+// caller to know the file changed. `get` fetches a URL (for tests)
+const ICONS_PER_RUN = 200;
+export async function fillIcons(loot, previous, game, get = fetch) {
+  const kept = previous?.source?.repo === loot.source.repo ? previous : null;
+  const iconless = new Set(kept?.iconless || []);
+  for (const [id, it] of Object.entries(loot.items)) {
+    if (!it.icon && kept?.items?.[id]?.icon) it.icon = kept.items[id].icon;
+  }
+  const missing = Object.keys(loot.items).filter((id) => !loot.items[id].icon && !iconless.has(Number(id))).slice(0, ICONS_PER_RUN);
+  let filled = 0;
+  for (const id of missing) {
+    const res = await get(`https://nether.wowhead.com/${game || 'classic'}/tooltip/item/${id}?locale=0`).catch(() => null);
+    if (!res?.ok) {
+      if (res?.status === 404) iconless.add(Number(id));
+      else break;
+    } else {
+      const icon = (await res.json().catch(() => null))?.icon;
+      if (icon) {
+        loot.items[id].icon = icon;
+        filled++;
+      } else iconless.add(Number(id));
+    }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  const before = kept?.iconless?.length || 0;
+  loot.iconless = [...iconless].filter((id) => loot.items[id]).sort((a, b) => a - b);
+  return filled + Math.max(0, loot.iconless.length - before);
 }
 
 // Brings data/loot.json up to date with WoWSims. Never throws: the fetch carries on, and the
@@ -268,12 +457,20 @@ export async function updateLoot(cfg, dataDir, { force = false, worn = [] } = {}
     const same = previous?.format === FORMAT && previous.source?.repo === repo && previous.source.sha === sha;
     if (!force && same && !newlyWorn.length) {
       console.log(`WoWSims (${repo}) unchanged since ${sha.slice(0, 7)}.`);
+      // Icons the last runs didn't get to
+      const settled = await fillIcons(previous, previous, cfg.wowhead);
+      if (settled) {
+        await fs.writeFile(file, JSON.stringify(previous));
+        console.log(`Looked up ${settled} item icons on Wowhead.`);
+      }
       return previous;
     }
     console.log(`Reading WoWSims ${repo} at ${sha.slice(0, 7)}${same && newlyWorn.length ? ` for ${newlyWorn.length} newly worn item(s)` : ''}...`);
     const files = await readRepo(repo);
     const keptWorn = previous?.source?.repo === repo ? [...(previous.worn || []), ...worn] : worn;
     const loot = buildLoot({ repo, ...files, maxLevel: cfg.maxLevel, worn: keptWorn });
+    const settled = await fillIcons(loot, previous, cfg.wowhead);
+    if (settled) console.log(`Looked up ${settled} item icons on Wowhead.`);
     const noWeights = Object.entries(loot.specs).filter(([, s]) => !s.weights).map(([f]) => f);
     if (noWeights.length) console.warn(`::warning::No stat weights for ${noWeights.join(', ')}: no upgrade % for them.`);
     await fs.writeFile(file, JSON.stringify(loot));

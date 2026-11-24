@@ -2,15 +2,11 @@
    sheet and tooltip are the roster's. */
 
 :root {
-  /* The grid's statuses: green as the site's good; orange for a contested item (a warning,
-     not bad news, so not --warn's red); blue for craft and quest, WoW's rare blue lifted to
-     read on the dark */
+  /* A target's status, in its sheet: green as the site's good; orange for a contested item (a
+     warning, not bad news, so not --warn's red); blue for the raider's own (crafts, quests,
+     dungeon drops), WoW's rare blue lifted to read on the dark */
   --compete: #e8873a;
-  --craft: #4a9be8;
-  /* No competition: a mid grey, lighter than the selected chip's, still under the colours */
-  --open: #75777e;
-  /* Set by an officer: a purple as strong as those (the site's accent, --bar, is the brand yellow) */
-  --override: #a56ef0;
+  --own: #4a9be8;
 }
 
 /* Wider than the roster (Tailwind's lg, 1024): its xl, 1280, where the grid's 17 slots fit
@@ -136,55 +132,6 @@ body.loot-page { max-width: 1280px; }
 .lockout__items .icon { width: 20px; height: 20px; border: 1px solid var(--q-empty); border-radius: 999px; background: var(--q-empty) center / 108% no-repeat; box-shadow: 0 0 0 2px var(--pill); transition: box-shadow 150ms var(--ease); }
 .lockout__items .icon + .icon { margin-left: -6px; }
 
-/* The colours, floating 16 above the bottom, centred: frosted as the item tooltip, a chip per
-   colour that shows only its cells (loot.js). The page leaves room under the grid for it */
-.loot { padding-bottom: 56px; }
-.status-bar {
-  position: fixed;
-  z-index: 20;
-  bottom: calc(16px + env(safe-area-inset-bottom));
-  left: 50%;
-  translate: -50% 0;
-  display: flex;
-  gap: 2px;
-  max-width: calc(100vw - 32px);
-  padding: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  /* The item tooltip's frosted material: near-black at 60%, what's behind blurred and lifted */
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  box-shadow: var(--shadow-card);
-}
-.status-bar::-webkit-scrollbar { display: none; }
-.status-bar__chip { display: inline-flex; flex: none; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 10px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 500 13px/16px var(--sans); white-space: nowrap; cursor: pointer; transition: background 150ms var(--ease), color 150ms var(--ease); }
-@media (hover: hover) and (pointer: fine) {
-  .status-bar__chip:hover { background: var(--field); color: var(--bone); }
-}
-.status-bar__chip[aria-pressed="true"] { background: var(--field-hover); color: var(--bone); }
-.status-bar__chip:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-/* Phones: tighter, so all four fit at 375; away while the search is in use (it sat over the
-   list, just above the keyboard) */
-@media (max-width: 639px) {
-  .loot:has(#grid-search:focus) .status-bar { display: none; }
-  .status-bar { gap: 0; }
-  .status-bar__chip { gap: 6px; padding: 0 8px 0 7px; font-size: 12px; }
-  .status-bar__chip .dot { width: 8px; height: 8px; }
-}
-/* A colour picked: its cells stay, the rest dim as a search dims them */
-.loot-grid[data-status="obtained"] .cell:not(.cell--obtained),
-.loot-grid[data-status="competition"] .cell:not(.cell--competition),
-.loot-grid[data-status="craft"] .cell:not(.cell--craft),
-.loot-grid[data-status="override"] .cell:not(.is-override) { opacity: 0.2; }
-.dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 999px; background: var(--field-hover); }
-.dot--obtained { background: var(--good); }
-.dot--competition { background: var(--compete); }
-.dot--craft { background: var(--craft); }
-.dot--override { background: var(--override); }
-
 /* The grid: names down the side (pinned while it scrolls sideways), a column per slot */
 /* Out to the card's edges, so it scrolls edge to edge; the card's 24px is in the first and
    last columns instead of padding here, so the pinned names cover the left edge too (a
@@ -238,12 +185,10 @@ thead .g-num { font-size: 11px; line-height: 14px; }
 .loot-note { margin: 0 0 16px; padding: 12px 16px; border-radius: 16px; background: var(--field); color: var(--muted); font-size: 14px; line-height: 18px; }
 .loot-note[hidden] { display: none; }
 
-/* A target: the item's icon, framed in its status colour. 28px with the frame inside it, as the
-   roster's gear icons have their quality border (box-sizing: border-box): the picture is 24 */
+/* A slot: what they wear in it, as the front page's gear strip (styles.css .strip .icon): 28px,
+   a 1px border in the item's quality (q-*), the picture filling it; an empty slot a field
+   square without the border. A button where it opens the slot's BiS */
 .cell {
-  /* No competition: a grey frame, light enough that every target reads as a cell at a glance,
-     still well under the status colours */
-  --frame: var(--open);
   position: relative;
   display: inline-grid;
   place-items: center;
@@ -254,44 +199,14 @@ thead .g-num { font-size: 11px; line-height: 14px; }
   border-radius: 4px;
   background: none;
   vertical-align: middle;
-  cursor: pointer;
 }
-/* The status is what the grid is read for, so it's the frame: no quality border here (the
-   tooltip has the item's colour), 2px of status colour instead */
-.cell .icon { width: 28px; height: 28px; border: 2px solid var(--frame); border-radius: 4px; background: var(--q-empty) center / 116% no-repeat; transition: border-color 150ms var(--ease); }
-/* A 20% layer of the frame's colour over the picture too, the grey of no competition included */
-.cell:not(.cell--none) .icon { position: relative; }
-.cell:not(.cell--none) .icon::after { content: ''; position: absolute; inset: 0; border-radius: 2px; background: var(--frame); opacity: 0.2; }
-.cell--obtained { --frame: color-mix(in srgb, var(--good) 70%, transparent); }
-.cell--competition { --frame: var(--compete); }
-.cell--craft { --frame: var(--craft); }
-.cell--none { cursor: default; background: none; }
-button.cell--none { cursor: pointer; }
-@media (hover: hover) and (pointer: fine) {
-  button.cell--none:hover { background: var(--field); }
-}
-/* No target in that slot (a two-hander's off hand, a spec without BiS): a field square where the
-   icon would be (the roster's empty gear slot, without its hairline edge) */
-.cell--none::before { content: ''; box-sizing: border-box; width: 28px; height: 28px; border-radius: 4px; background: var(--field); }
+button.cell { cursor: pointer; }
+.cell .icon { box-sizing: border-box; width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / cover no-repeat; }
+.cell .icon.is-empty { background: var(--field); border-color: transparent; }
 /* No BiS count: a short dash at the column's right edge */
 .g-dash { display: inline-block; width: 8px; height: 2px; border-radius: 999px; background: var(--hairline); vertical-align: middle; }
-/* Set by an officer: a dot in the corner, ringed in the card's surface */
-.cell.is-override::after {
-  content: '';
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  /* As the roster's missing-enchant dot: 12px in all, 8px of colour inside the 2px ring
-     (border-box, which * doesn't give pseudo-elements) */
-  box-sizing: border-box;
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--surface);
-  border-radius: 999px;
-  background: var(--override);
-}
 @media (hover: hover) and (pointer: fine) {
-  .cell:not(.cell--none):hover { filter: brightness(1.25); }
+  button.cell:hover { filter: brightness(1.25); }
 }
 .cell:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 
@@ -304,7 +219,7 @@ button.cell--none { cursor: pointer; }
 /* A target's status in the sheet, in its frame's colour (no colour for no competition) */
 .status--obtained { color: var(--good); }
 .status--competition { color: var(--compete); }
-.status--craft { color: var(--craft); }
+.status--own { color: var(--own); }
 /* Upgrade % (want list, item dropped, the sheet): better green, worse red, as the officer tiles */
 .is-up { color: var(--good); }
 .is-down { color: var(--warn); }
@@ -379,7 +294,7 @@ button.cell--none { cursor: pointer; }
   cursor: pointer;
 }
 @media (hover: hover) and (pointer: fine) {
-  .pick:hover { background: var(--field); }
+  button.pick:hover { background: var(--field); }
 }
 .pick:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .pick .icon { width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
@@ -390,6 +305,7 @@ button.cell--none { cursor: pointer; }
 .pick__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; line-height: 16px; }
 .pick__tag { flex: none; padding: 0 6px; border-radius: 999px; background: var(--field); color: var(--muted); font-size: 11px; line-height: 16px; font-weight: 500; }
 .pick__check { width: 18px; height: 18px; color: var(--bar); visibility: hidden; }
+.pick.is-static { cursor: default; }
 .pick.is-selected { background: var(--field); }
 .pick.is-selected .pick__check { visibility: visible; }
 .pick-empty { padding: 8px 8px; color: var(--muted); font-size: 14px; }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Loot Council</title>
+  <title>Pre-BiS</title>
   <!-- Officers only: no preview when the link is shared, and not for search engines -->
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
@@ -46,13 +46,14 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg>
       <span>Tilbake</span>
     </a>
-    <h1>Loot Council</h1>
+    <!-- Pre-BiS while the guild gears up from dungeons; Loot Council once raiding starts (README) -->
+    <h1>Pre-BiS</h1>
   </header>
 
   <main>
     <!-- Not logged in: the page is officers' only -->
     <section class="card loot-locked" id="loot-locked" hidden>
-      <p><strong>Bare for offiserer</strong>Lås opp med offiserspassordet for å se Loot Council.</p>
+      <p><strong>Bare for offiserer</strong>Lås opp med offiserspassordet for å se Pre-BiS.</p>
       <button class="pill-button" type="button" id="loot-unlock">Lås opp</button>
     </section>
 
@@ -118,14 +119,9 @@
             </table>
         </div>
       </section>
-      <!-- The colours, floating at the bottom: each one shows only its cells (the rest dim), a
-           second click shows all again (loot.js, statusBarInit) -->
-      <div class="status-bar" role="toolbar" aria-label="Vis bare">
-        <button class="status-bar__chip" type="button" data-status="obtained" aria-pressed="false"><i class="dot dot--obtained"></i>Tildelt</button>
-        <button class="status-bar__chip" type="button" data-status="competition" aria-pressed="false"><i class="dot dot--competition"></i>Konkurranse</button>
-        <button class="status-bar__chip" type="button" data-status="craft" aria-pressed="false"><i class="dot dot--craft"></i>Craft/Quest</button>
-        <button class="status-bar__chip" type="button" data-status="override" aria-pressed="false"><i class="dot dot--override"></i>Endret</button>
-      </div>
+      <!-- Who the grid leaves out (specs WoWSims has no weights for yet): reference, so under it,
+           as the front page's line under its list (loot.js renderGridNote) -->
+      <p class="meta" id="loot-meta" hidden></p>
     </div>
   </main>
 
@@ -157,7 +153,7 @@
   <dialog class="officer-dialog" id="officer-logout" aria-labelledby="officer-logout-title" tabindex="-1">
     <form method="dialog">
       <h2 id="officer-logout-title">Logg ut?</h2>
-      <p>Loot Council skjules igjen.</p>
+      <p>Pre-BiS skjules igjen.</p>
       <div class="officer-actions">
         <button type="button" data-cancel>Avbryt</button>
         <button class="is-danger" type="submit">Logg ut</button>

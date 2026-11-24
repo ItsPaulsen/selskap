@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isCraft, isLoot, isInstanceLoot, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
@@ -19,7 +19,8 @@ import { GEAR_SLOTS } from '../site/officer-rules.mjs';
 
 const DAY = 864e5;
 const NOW = Date.parse('2026-10-08T12:00:00Z'); // a Thursday
-const config = { region: 'eu', gearMinLevel: 60, maxLevel: 60 };
+// The guild raids Molten Core (zone 1 in the test items); Stratholme (5) is a dungeon
+const config = { region: 'eu', gearMinLevel: 60, maxLevel: 60, raidZones: [{ name: 'Molten Core', size: 40 }] };
 
 test('seen items: the first fetch is "had before", later items are dated', () => {
   const ekta = { id: 7, slug: 'ekta', gear: [{ slot: 'HEAD', id: 1 }, { slot: 'SHIRT', id: 2 }] };
@@ -58,6 +59,7 @@ const item = (extra) => ({ name: 'x', icon: 'i', type: 1, quality: 4, ilvl: 70, 
 const set = (bySlot) => GEAR_SLOTS.map((_, i) => bySlot[i] || 0);
 const loot = {
   source: { repo: 'wowsims/test' },
+  zones: { 1: 'Molten Core', 5: 'Stratholme' },
   specs: {
     mage: {
       weights: { stats: { 3: 1 }, mainHandDps: 0, offHandDps: 0, rangedDps: 0 },
@@ -91,11 +93,12 @@ test('the table: targets, what they have, competition and BiS counts', () => {
   const [ra, rb] = rows;
   const status = (row) => Object.fromEntries(row.cells.filter((c) => c.item).map((c) => [c.item, c.status]));
   // Head: Bb wore it once (in their bags now), so only Aa needs it
-  assert.deepEqual(status(ra), { 100: 'open', 101: 'craft', 110: 'open', 111: 'competition', 112: 'obtained' });
+  assert.deepEqual(status(ra), { 100: 'open', 101: 'own', 110: 'open', 111: 'competition', 112: 'obtained' });
   // Bb wears ring 110 in the other ring slot: rings match in either slot
-  assert.deepEqual(status(rb), { 100: 'obtained', 101: 'craft', 110: 'obtained', 111: 'competition', 112: 'open' });
-  // The crafted neck (101) is in neither number
-  assert.deepEqual(ra.bis, { have: 1, of: 4 });
+  assert.deepEqual(status(rb), { 100: 'obtained', 101: 'own', 110: 'obtained', 111: 'competition', 112: 'open' });
+  // Every target counts toward BiS, the crafted neck (101) too. Worth: head 10 + rings 5 + 8
+  // against BiS's head 20, neck 0, rings 10 + 12 (trinket 112 left out)
+  assert.deepEqual(ra.bis, { have: 1, of: 5, share: 23 / 42 });
   // Targets first worn since Wednesday's reset
   assert.deepEqual(ra.lockout, [112]);
   assert.deepEqual(rb.lockout, []);
@@ -151,18 +154,98 @@ test('upgrade %: weapons as a set', () => {
   assert.equal(upgrade(l, w, { 14: 1 }, 15, 3), null);
 });
 
-test('craft and loot', () => {
-  assert.equal(isCraft({ sources: [{ kind: 'crafted' }, { kind: 'quest' }] }), true);
-  assert.equal(isCraft({ sources: [{ kind: 'crafted' }, { kind: 'drop' }] }), false);
-  assert.equal(isCraft({}), false);
-  // A quest reward is the raider's own, unless it's bought with a main raid's token
-  assert.equal(isCraft({ quality: 4, sources: [{ kind: 'quest' }] }), true);
-  assert.equal(isCraft({ quality: 4, sources: [{ kind: 'quest' }] }, true), false);
-  assert.equal(isLoot({ quality: 4, sources: [{ kind: 'quest' }] }), false);
-  assert.equal(isLoot({ quality: 4, sources: [{ kind: 'quest' }] }, true), true);
-  assert.equal(isLoot({ quality: 4, sources: [{ kind: 'vendor', zone: 1 }] }), true);
-  assert.equal(isLoot({ quality: 4, sources: [{ kind: 'vendor', npc: 'Quartermaster' }] }), false);
-  assert.equal(isLoot({ quality: 3, sources: [{ kind: 'drop' }] }), false);
+test("the raider's own and raid loot: only the guild's raids are the officers' to hand out", () => {
+  const raid = raidZones(loot, config);
+  assert.deepEqual([...raid.ids], [1]);
+  assert.equal(raid.raiding, true);
+  // Names as Warcraft Logs spells them, any case; a zone ID-only entry matches nothing here
+  assert.deepEqual([...raidZones(loot, { raidZones: [{ name: 'molten core' }, 1005] }).ids], [1]);
+  const drop = (zone) => ({ quality: 4, sources: [{ kind: 'drop', zone }] });
+  assert.equal(isOwn({ sources: [{ kind: 'crafted' }, { kind: 'quest' }] }, raid), true);
+  // A dungeon drop is farmed, not handed out; a raid drop is
+  assert.equal(isOwn(drop(5), raid), true);
+  assert.equal(isOwn(drop(1), raid), false);
+  assert.equal(isOwn({ sources: [{ kind: 'crafted' }, { kind: 'drop', zone: 1 }] }, raid), false);
+  // No known source: raid loot while raiding, so it's never hidden from the competition
+  assert.equal(isOwn({}, raid), false);
+  // A quest reward bought with a main raid's token is raid loot
+  assert.equal(isOwn({ quality: 4, sources: [{ kind: 'quest' }] }, raid, true), false);
+  assert.equal(isRaidLoot({ quality: 4, sources: [{ kind: 'quest' }] }, raid, true), true);
+  assert.equal(isRaidLoot(drop(1), raid), true);
+  assert.equal(isRaidLoot(drop(5), raid), false);
+  assert.equal(isRaidLoot({ quality: 3, sources: [{ kind: 'drop', zone: 1 }] }, raid), false);
+  assert.equal(isRaidLoot({ quality: 4, sources: [{ kind: 'vendor', npc: 'Quartermaster' }] }, raid), false);
+  // Before raiding (no raidZones): everything is the raider's own, nothing is raid loot
+  const none = raidZones(loot, {});
+  assert.equal(none.raiding, false);
+  assert.equal(isOwn(drop(1), none), true);
+  assert.equal(isOwn({}, none), true);
+  assert.equal(isRaidLoot(drop(1), none), false);
+});
+
+test("gear's worth against BiS: near-BiS counts for its stats, better than BiS counts in full, unknown items and trinkets left out", () => {
+  const w = { stats: { 3: 1 }, mainHandDps: 0, offHandDps: 0, rangedDps: 0 };
+  const targets = set({ 0: 100, 10: 110, 12: 112 });
+  // Head 200 (10) for BiS 100 (20), ring 110 itself (10); the trinket isn't counted
+  assert.equal(gearShare(loot, w, { 0: 200, 10: 110 }, targets), 20 / 30);
+  // An item WoWSims doesn't know leaves its slot out on both sides
+  assert.equal(gearShare(loot, w, { 0: 999, 10: 110 }, targets), 10 / 10);
+  // Better than BiS in a slot: that slot counts in full, and the whole never passes 1
+  assert.equal(gearShare(loot, w, { 0: 100, 10: 111 }, targets), 1);
+  assert.equal(gearShare(loot, w, { 0: 200, 10: 111 }, targets), 22 / 32);
+  assert.equal(gearShare(loot, null, { 0: 100 }, targets), null);
+  assert.equal(gearShare(loot, w, {}, set({})), null);
+});
+
+test("items not out yet (a later phase than WoWSims' current one) are no one's target or pick", () => {
+  // Head 100 comes out in phase 2; the game is in phase 1
+  const later = { ...loot, gamePhase: 1, items: { ...loot.items, 100: { ...loot.items[100], phase: 2 } } };
+  assert.equal(released(later, 100), false);
+  assert.equal(released(later, 110), true);
+  assert.equal(released({ ...later, gamePhase: null }, 100), true);
+  const a = mage(1, 'Ana');
+  const [row] = lootTable({ loot: later, members: [a], seen: null, phase: 1, config, now: NOW }).rows;
+  assert.deepEqual([row.cells[0].item, row.cells[0].hidden], [0, { item: 100, why: 'later' }]);
+  assert.equal(row.bis.of, 4);
+  assert.ok(!slotCandidates(later, row, 0).some((c) => c.id === 100));
+  // PvP rank gear waits for config.json's pvpGear, or for someone in the guild to wear it
+  const pvp = { ...loot, items: { ...loot.items, 300: item({ sources: [{ kind: 'pvp' }] }) } };
+  assert.equal(released(pvp, 300), false);
+  assert.equal(released(pvp, 300, { pvpGear: true }), true);
+  assert.equal(released({ ...pvp, worn: [300] }, 300), true);
+  // A battleground's reputation reward (a quest too) is out
+  const rep = { ...loot, items: { ...loot.items, 301: item({ sources: [{ kind: 'quest' }, { kind: 'pvp' }] }) } };
+  assert.equal(released(rep, 301), true);
+  assert.equal(released({ ...later, worn: [100] }, 100), true);
+  // Someone has it: it's out
+  const b = mage(2, 'Ben', [{ slot: 'HEAD', id: 100 }]);
+  const [rowB] = lootTable({ loot: later, members: [b], seen: null, phase: 1, config, now: NOW }).rows;
+  assert.deepEqual([rowB.cells[0].item, rowB.cells[0].status], [100, 'obtained']);
+});
+
+test("the other faction's gear: the BiS swapped for our version, picks without theirs", () => {
+  // Head 100 is Alliance's; 120 is the Horde version. The guild is Horde
+  const sides = { ...loot, items: { ...loot.items, 100: { ...loot.items[100], faction: 1, twin: 120 }, 120: { ...loot.items[100], faction: 2, twin: 100 }, 110: { ...loot.items[110], faction: 1 } } };
+  const horde = { ...config, faction: 'Horde' };
+  const [row] = lootTable({ loot: sides, members: [mage(1, 'Ana')], seen: null, phase: 1, config: horde, now: NOW }).rows;
+  assert.equal(row.cells[0].item, 120);
+  // Ring 110 has no Horde version: no target, and why
+  assert.deepEqual([row.cells[10].item, row.cells[10].hidden], [0, { item: 110, why: 'faction' }]);
+  const heads = slotCandidates(sides, row, 0, '', horde).map((c) => c.id);
+  assert.ok(heads.includes(120) && !heads.includes(100));
+  // An Alliance guild keeps them
+  const [rowA] = lootTable({ loot: sides, members: [mage(1, 'Ana')], seen: null, phase: 1, config: { ...config, faction: 'Alliance' }, now: NOW }).rows;
+  assert.equal(rowA.cells[0].item, 100);
+});
+
+test('before raiding: no competition, nothing new this lockout, BiS still counted', () => {
+  const a = mage(1, 'Ana', [{ slot: 'HEAD', id: 100 }]);
+  const b = mage(2, 'Ben');
+  const seen = { chars: { 1: { 100: new Date(NOW - 3600e3).toISOString() } } };
+  const { rows } = lootTable({ loot, members: [a, b], seen, phase: 1, config: { ...config, raidZones: [] }, now: NOW });
+  assert.ok(rows.every((r) => r.cells.every((c) => !c.item || c.status === 'own')));
+  assert.deepEqual(rows[0].lockout, []);
+  assert.deepEqual(rows[0].bis, { have: 1, of: 5, share: 20 / 42 });
 });
 
 test('wanted by: needs first, fewest BiS first, has-it last; search counts', () => {
@@ -289,6 +372,12 @@ test('candidates for a slot: best for the spec first, and the search narrows the
   const [row] = lootTable({ loot, members: [mage(1, 'Ana')], seen: null, phase: 1, config, now: NOW }).rows;
   assert.deepEqual(slotCandidates(loot, row, 0).map((c) => c.id), [100, 200]);
   assert.deepEqual(slotCandidates(loot, row, 10).map((c) => c.id), [111, 110, 211, 210]);
+  // A ring the spec's lists don't use comes after those it does, however good its stats
+  const rings = { ...loot, items: { ...loot.items, 212: item({ type: 11, stats: { 3: 50 } }) } };
+  assert.deepEqual(slotCandidates(rings, row, 10).map((c) => c.id), [111, 110, 212, 211, 210]);
+  // Trinkets: the ones the spec's lists use first (112), then by item level, not by weights
+  const trinkets = { ...loot, items: { ...loot.items, 113: item({ type: 12, ilvl: 80, stats: { 3: 500 } }), 114: item({ type: 12, ilvl: 75 }) } };
+  assert.deepEqual(slotCandidates(trinkets, row, 12).map((c) => c.id), [112, 113, 114]);
   loot.items[200].name = 'Hood of Testing';
   assert.deepEqual(slotCandidates(loot, row, 0, 'hood').map((c) => c.id), [200]);
 });
@@ -326,13 +415,13 @@ test('search: a partly typed item name matches that item only, not its words spr
   assert.equal(rowMatches(searchTerms('fez'), itemSearch(searchTerms('fez'), names), 'Fezeles Rogue Combat', []), true);
 });
 
-test('a crafted item they have stays craft: green is raid loot the officers gave out', () => {
+test('a crafted item they have stays their own: green is raid loot the officers gave out', () => {
   const a = mage(1, 'Ana', [{ slot: 'NECK', id: 101 }]);
   const [row] = lootTable({ loot, members: [a], seen: null, phase: 1, config, now: NOW }).rows;
   assert.equal(row.cells[1].has, true);
-  assert.equal(row.cells[1].status, 'craft');
-  // Not in the BiS count: that's raid loot only
-  assert.deepEqual(row.bis, { have: 0, of: 4 });
+  assert.equal(row.cells[1].status, 'own');
+  // It counts toward BiS (how far along their gear is)
+  assert.deepEqual(row.bis, { have: 1, of: 5, share: 0 });
   // Nor new loot this lockout, worn for the first time today
   const seen = { chars: { 1: { 101: new Date(NOW - 3600e3).toISOString() } } };
   assert.deepEqual(lootTable({ loot, members: [a], seen, phase: 1, config, now: NOW }).rows[0].lockout, []);
@@ -341,7 +430,7 @@ test('a crafted item they have stays craft: green is raid loot the officers gave
 test('raid drops no one has as BiS: in Denne IDen, and offered to whoever can use them', () => {
   const iso = (daysAgo) => new Date(NOW - daysAgo * DAY).toISOString();
   const plate = { ...item({ armor: 4, stats: { 3: 30 } }) };
-  const lootPlus = { ...loot, zones: { 1: 'Molten Core' }, items: { ...loot.items, 300: plate } };
+  const lootPlus = { ...loot, items: { ...loot.items, 300: plate } };
   const a = mage(1, 'Ana', [{ slot: 'HEAD', id: 200 }]);
   const b = mage(2, 'Ben');
   const c = mage(3, 'Cia');
@@ -362,7 +451,8 @@ test('raid drops no one has as BiS: in Denne IDen, and offered to whoever can us
   // A worn sighting of someone else's ring this lockout counts too (raid loot), a craft doesn't
   const seen = { chars: { 3: { 210: iso(0.1), 101: iso(0.1) } } };
   assert.deepEqual(lootTable({ loot: lootPlus, members: [c], seen, phase: 1, config, now: NOW }).rows[0].lockout, [210]);
-  // Outside an instance (a PvP or world vendor's epic): not raid loot
-  assert.equal(isInstanceLoot(item({ sources: [{ kind: 'vendor', zone: 139 }] }), lootPlus.zones), false);
-  assert.equal(isInstanceLoot(item({ sources: [{ kind: 'drop', zone: 1 }] }), lootPlus.zones), true);
+  // A dungeon drop worn this lockout isn't new raid loot
+  const dungeon = { ...lootPlus, items: { ...lootPlus.items, 400: item({ sources: [{ kind: 'drop', zone: 5 }] }) } };
+  const farmed = { chars: { 3: { 400: iso(0.1) } } };
+  assert.deepEqual(lootTable({ loot: dungeon, members: [c], seen: farmed, phase: 1, config, now: NOW }).rows[0].lockout, []);
 });

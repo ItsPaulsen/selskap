@@ -9,9 +9,10 @@
 import { $, esc, ICON_URL, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll, phoneLayout } from './ui.mjs';
 import { itemTooltip, tooltipBody, itemTips } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
-import { lootTable, wantedBy, targetItems, takers, isCraft, isInstanceLoot, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
+import { GEAR_SLOTS } from './officer-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, isOwn, isRaidLoot, released, raidZones, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
-import { raidToken } from './loot-specs.mjs';
+import { raidToken, phaseLabel, PRE_RAID } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
 import { CLASSES } from './classes.mjs';
 import { themeInit } from './themes.mjs';
@@ -26,10 +27,11 @@ const TYPE_SLOT = { 1: 'Head', 2: 'Neck', 3: 'Shoulder', 4: 'Back', 5: 'Chest', 
 const HAND_SLOT = { 1: 'Main hand', 2: 'One-hand', 3: 'Off hand', 4: 'Two-hand' };
 const RELICS = new Set([4, 5, 7]); // idol, libram, totem
 const itemSlot = (it) => (!it ? '' : it.type === 13 ? HAND_SLOT[it.hand] || 'Weapon' : it.type === 14 && RELICS.has(it.ranged) ? 'Relic' : TYPE_SLOT[it.type] || '');
-const STATUS = { obtained: 'Tildelt', competition: 'Konkurranse', open: 'Ingen konkurranse', craft: 'Craft/Quest', none: 'Ingen BiS' };
+const STATUS = { obtained: 'Tildelt', competition: 'Konkurranse', open: 'Ingen konkurranse', own: 'Farmbar', none: 'Ingen BiS' };
 const PHASE_KEY = 'loot-phase';
 
-const state = { phase: null, search: '', armor: '', status: '', byBis: false, lockoutOpen: false };
+// byBis: the grid furthest along first (the default), or by class with the BiS heading turned off
+const state = { phase: null, search: '', armor: '', byBis: true, lockoutOpen: false };
 // The armour each class wears at max level: the grid's groups and filter (what raiders compete
 // over), heaviest first
 const ARMOR = { 1: 'Plate', 2: 'Plate', 3: 'Mail', 7: 'Mail', 4: 'Leather', 11: 'Leather', 5: 'Cloth', 8: 'Cloth', 9: 'Cloth' };
@@ -59,11 +61,16 @@ const nameStyle = (m) => ` style="color:${CLASSES[m.classId]?.color || 'inherit'
 const iconStyle = (icon) => (icon ? ` style="background-image:url('${ICON_URL(esc(icon))}')"` : '');
 // A row by its key (data-char): the character ID, or the slug in a roster from before IDs
 const rowById = (key) => table.rows.find((r) => r.key === key);
-// The latest phase is the one to act in; older ones are history, to look at only
-const currentPhase = () => state.phase === loot.phases.at(-1);
+// The phase to act in: Pre-raid while the guild gears up from dungeons (no raids in
+// config.json's raidZones yet), the latest once raiding starts. The others are to look at only
+const actingPhase = () => (!raidZones(loot, rulesConfig()).raiding && loot.phases.includes(PRE_RAID) ? PRE_RAID : loot.phases.at(-1));
+const currentPhase = () => state.phase === actingPhase();
 // Edits are kept by character ID: none for a row without one (until the next fetch has them),
 // and none in an older phase
-const canEdit = (row) => editable && row.member.id != null && currentPhase();
+// Raiding: config.json's raidZones has the guild's raids. Before that (Pre-BiS) the page only
+// shows: BiS follows WoWSims by itself, and no one hands out dungeon gear
+const raiding = () => raidZones(loot, rulesConfig()).raiding;
+const canEdit = (row) => editable && raiding() && row.member.id != null && currentPhase();
 // "+1,4 %", "−0,3 %" (the Tildel list leaves it empty where there's no number: trinkets, set
 // pieces, unknown items)
 const percent = (v) => {
@@ -85,11 +92,11 @@ function sourceText(it) {
   if (!s) return null;
   if (s.kind === 'drop') return [loot.bosses[s.boss], loot.zones[s.zone]].filter(Boolean).join(' · ') || 'Drop';
   if (s.kind === 'vendor') return s.zone ? ['Token', loot.zones[s.zone]].filter(Boolean).join(' · ') : `Vendor${s.npc ? ` · ${s.npc}` : ''}`;
-  return { crafted: 'Crafted', quest: 'Quest', rep: 'Reputation' }[s.kind];
+  return { crafted: 'Crafted', quest: 'Quest', rep: 'Reputation', pvp: 'PvP' }[s.kind];
 }
 
 // ── Data ───────────────────────────────────────────────────────────────────
-const rulesConfig = () => ({ ...config, gearMinLevel: roster.gearMinLevel });
+const rulesConfig = () => ({ ...config, gearMinLevel: roster.gearMinLevel, faction: roster.guild?.faction });
 
 // The item history, or null before the fetch has written one. A wrong key throws (the
 // password changed), a missing file doesn't
@@ -174,11 +181,13 @@ function bisInfo(pop) {
       <dd>Oppdatert ${esc(stop(since(Date.parse(roster.updatedAt))))} Hentes hver time; endres når spilleren logger ut.</dd>
       <dt>BiS</dt>
       <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a> ${esc(stop(`(${repo})${loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''}`))} Følger WoWSims av seg selv; det offiserer endrer, blir stående.</dd>
+      <dt>Prosent</dt>
+      <dd>Hvor nær gearet er BiS, målt i stats med WoWSims' vekter, så et nesten like godt item teller nesten fullt. Er det man har bedre enn BiS-itemet, teller den sloten fullt. Uten enchants og trinkets. Specs uten vekter viser antall BiS-items.</dd>
     </dl>`;
 }
 
 function phaseMenu() {
-  const options = loot.phases.map((p) => ({ value: String(p), label: `Phase ${p}` })).reverse();
+  const options = loot.phases.map((p) => ({ value: String(p), label: phaseLabel(p) })).reverse();
   menu($('#phase-menu'), {
     label: 'Phase',
     value: String(state.phase),
@@ -233,15 +242,20 @@ function lockoutInfo(pop) {
 
 // ── Grid ───────────────────────────────────────────────────────────────────
 function renderCell(row, c, hit = false) {
-  if (!c.item) {
-    // Officers can pick a target where WoWSims has none
-    return canEdit(row)
-      ? `<td class="g-cell"><button class="cell cell--none" type="button" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ingen BiS, velg en`)}"></button></td>`
-      : '<td class="g-cell"><span class="cell cell--none" aria-label="Ingen BiS"></span></td>';
-  }
-  const it = item(c.item);
-  const name = it?.name || `Item ${c.item}`;
-  return `<td class="g-cell"><button class="cell cell--${c.status}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ${STATUS[c.status].toLowerCase()}`)}"><span class="icon"${iconStyle(it?.icon)}></span></button></td>`;
+  // What they wear in the slot, as the front page's gear strip shows it: the picture in a 1px
+  // border of its quality, an empty slot a plain field square. The cell opens the slot's BiS
+  // (its target, or for an officer the pick of one where WoWSims has none or it isn't out);
+  // Pre-BiS, the item they wear and the slot's ranked list
+  const worn = row.member.gear?.find((g) => g.slot === GEAR_SLOTS[c.slot]);
+  const icon = worn ? `<span class="icon q-${worn.quality}"${iconStyle(worn.icon)}></span>` : '<span class="icon is-empty"></span>';
+  const hiddenName = c.hidden && (item(c.hidden.item)?.name || 'WoWSims\' BiS');
+  const bis = c.item ? `BiS ${item(c.item)?.name || `Item ${c.item}`}`
+    : !c.hidden ? 'ingen BiS' : c.hidden.why === 'faction' ? `${hiddenName} er bare for ${item(c.hidden.item)?.faction === 1 ? 'Alliance' : 'Horde'}` : `${hiddenName} er ikke ute ennå`;
+  const label = esc(`${SLOT_NAMES[c.slot]}: ${worn?.name || 'tom'}. ${bis}`);
+  // Pre-BiS every slot opens (its sheet is what they wear); raiding, those with a BiS to see
+  return c.item || canEdit(row) || !raiding()
+    ? `<td class="g-cell"><button class="cell${hit ? ' is-hit' : ''}" type="button"${c.item ? ` data-item="${c.item}"` : ''} data-slot="${c.slot}" aria-label="${label}">${icon}</button></td>`
+    : `<td class="g-cell"><span class="cell" aria-label="${label}">${icon}</span></td>`;
 }
 
 // ── Item search and armour filter ──────────────────────────────────────────
@@ -257,26 +271,30 @@ const itemSearchNow = () => {
   return itemSearchCache.search;
 };
 const searchMatch = (r) => rowMatches(searchTerms(state.search), itemSearchNow(), '', targetNames(r));
-// What the grid says when no one has the picked colour
-const STATUS_EMPTY = {
-  obtained: 'Ingenting er tildelt ennå.',
-  competition: 'Ingen konkurrerer om noe.',
-  craft: 'Ingen har craft- eller quest-items som BiS.',
-  override: 'Ingen BiS er endret ennå.',
-};
-// A cell in the status bar's colour (Endret is the officer's mark, the others a cell's status)
-const inStatus = (c) => (state.status === 'override' ? Boolean(c.override) : c.status === state.status);
-// With a colour picked, only the raiders who have one of it
-const shownRows = () => table.rows.filter((r) => searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)
-  && (!state.status || r.cells.some(inStatus))).sort(gridOrder);
-// Class order, or (the BiS heading clicked) most BiS first. Raiders with no BiS lists (WoWSims
-// has none for SoD's healers) last either way
-const gridOrder = (a, b) => !a.bis.of - !b.bis.of || (state.byBis && b.bis.have - a.bis.have) || byClass(a, b);
+// In the grid: raiders whose spec WoWSims has a BiS list and stat weights for (the others' lists
+// are unfinished or missing, and have no %); the note under it names who's left out
+const inGrid = (r) => Boolean(r.set && r.weights);
+const shownRows = () => table.rows.filter((r) => inGrid(r) && searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)).sort(gridOrder);
+// How far along a raider's gear is, 0 to 1: their gear's worth against BiS (gearShare), else
+// the share of BiS pieces they have
+const bisProgress = (r) => r.bis.share ?? (r.bis.of ? r.bis.have / r.bis.of : 0);
+// Furthest along first (the BiS heading, on by default), ties and the heading off in class
+// order. Raiders with no BiS lists (WoWSims has none for some specs) last either way
+const gridOrder = (a, b) => !a.bis.of - !b.bis.of || (state.byBis && bisProgress(b) - bisProgress(a)) || byClass(a, b);
+// The BiS column: what they wear as a % of BiS's worth ("97 %", rounded down so 100 % is only
+// ever a match or better in every slot), with the pieces they have in its title; x/n where the spec has no
+// weights; a dash without BiS lists
+function bisCell(r) {
+  if (!r.bis.of) return '<span class="g-dash" aria-label="Ingen BiS"></span>';
+  const pieces = `${r.bis.have} av ${r.bis.of} BiS-items`;
+  if (r.bis.share == null) return `<span title="${pieces}"><b class="g-have">${r.bis.have}</b><span class="g-of">/${r.bis.of}</span></span>`;
+  return `<span title="${pieces}" aria-label="${Math.floor(r.bis.share * 100)} % av BiS, ${pieces}"><b class="g-have">${Math.floor(r.bis.share * 100)}</b><span class="g-of">&#8239;%</span></span>`;
+}
 
 // The chips: all, then each armour type the search leaves someone in (a type with none drops
 // out, unless it's the one selected)
 function renderArmorChips() {
-  const hits = table.rows.filter(searchMatch);
+  const hits = table.rows.filter((r) => inGrid(r) && searchMatch(r));
   const root = $('#armor-chips');
   root.hidden = !hits.length;
   root.innerHTML = [['', 'Alle'], ...ARMORS.map((a) => [a, a])].map(([value, label]) => {
@@ -295,23 +313,23 @@ function setSearch(value) {
 }
 
 // The items the list offers for the search (every word in the name): raid loot someone still
-// needs as BiS, the most needed first, then any other epic from an instance (no one's BiS,
-// everyone has it, or no lists yet), the highest item level first. Crafted, quest, PvP and world
-// vendor items (nothing for officers to hand out): not offered
+// needs as BiS, the most needed first, then any other epic from the guild's raids (no one's BiS,
+// everyone has it, or no lists yet), the highest item level first. The raiders' own items
+// (isOwn: crafts, quests, dungeon and world drops; nothing for officers to hand out): not offered
 const SUGGESTIONS = 8;
 const SUGGEST_FROM = 2;
 let raidLootCache = null;
-// Every drop from an instance in the item data, by ID (once per loot.json)
+// Every epic from the guild's raids in the item data, by ID (once per loot.json and raid list)
 const raidLoot = () => {
-  if (raidLootCache?.loot !== loot) {
-    raidLootCache = { loot, ids: Object.keys(loot.items).map(Number).filter((id) => isInstanceLoot(item(id), loot.zones, raidToken(loot.source.repo, id))) };
+  if (raidLootCache?.loot !== loot || raidLootCache.raid !== table.raid) {
+    raidLootCache = { loot, raid: table.raid, ids: Object.keys(loot.items).map(Number).filter((id) => released(loot, id, rulesConfig()) && isRaidLoot(item(id), table.raid, raidToken(loot.source.repo, id))) };
   }
   return raidLootCache.ids;
 };
 function suggestions(query) {
   const words = searchTerms(query);
   const named = (id) => item(id) && words.every((w) => hasWord(item(id).name.toLowerCase(), w));
-  const handOut = (id) => !isCraft(item(id), raidToken(loot.source.repo, id));
+  const handOut = (id) => !isOwn(item(id), table.raid, raidToken(loot.source.repo, id));
   const needed = targetItems(table).filter((t) => t.need && named(t.item) && handOut(t.item))
     .sort((a, b) => b.need - a.need || item(a.item).name.localeCompare(item(b.item).name));
   const taken = new Set(needed.map((t) => t.item));
@@ -473,7 +491,7 @@ const gridRow = (r, hits) => `
           <span class="g-who"><span class="g-who__name"${nameStyle(r.member)}>${esc(r.member.name)}</span></span>
         </th>
         ${r.cells.map((c) => renderCell(r, c, hits?.has(c))).join('')}
-        <td class="g-num">${r.bis.of ? `<b class="g-have">${r.bis.have}</b><span class="g-of">/${r.bis.of}</span>` : '<span class="g-dash" aria-label="Ingen BiS"></span>'}</td>
+        <td class="g-num">${bisCell(r)}</td>
       </tr>`;
 
 // No BiS from WoWSims for anyone (a game it doesn't cover yet, or a repo loot-specs.mjs has no
@@ -485,34 +503,19 @@ function renderNote() {
   if (none) note.textContent = `WoWSims har ingen BiS-lister for denne guilden ennå.${table.rows.some(canEdit) ? ' Trykk på en rute for å velge BiS selv.' : ''}`;
 }
 
-// The status bar: one colour at a time lights its cells and dims the rest (as the search does,
-// and together with it), and leaves out the raiders without any; the same one again, or Esc,
-// shows all
-function statusBarInit() {
-  const bar = $('.status-bar');
-  const pick = (status) => {
-    state.status = status;
-    bar.querySelectorAll('[data-status]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.status === status)));
-    renderGrid();
-  };
-  bar.addEventListener('click', (e) => {
-    const chip = e.target.closest('[data-status]');
-    if (chip) pick(state.status === chip.dataset.status ? '' : chip.dataset.status);
-  });
-  // Esc shows all again, unless it's closing something (a sheet, a menu, a popover) or the
-  // search field (which clears itself)
-  addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !state.status || document.querySelector('dialog[open], :popover-open')) return;
-    if (e.target.closest?.('input, textarea, select')) return;
-    pick('');
-  });
-}
-
 // The grid's edge fade (dragScroll's), for after it's drawn: a search can change its width
 let gridFade = () => {};
 
+// Under the grid, as the front page's line under its list: that some specs aren't in it yet
+function renderGridNote() {
+  const note = $('#loot-meta');
+  note.hidden = table.rows.every(inGrid);
+  note.textContent = 'Kun specs med BiS-lister og vekter fra WoWSims';
+}
+
 function renderGrid() {
   requestAnimationFrame(() => gridFade());
+  renderGridNote();
   const grid = $('#loot-grid');
   if (!table.rows.length) {
     grid.innerHTML = `<tbody><tr><td class="loot-empty">Ingen raidere på level ${config.maxLevel || 60} ennå.</td></tr></tbody>`;
@@ -523,16 +526,14 @@ function renderGrid() {
   const search = itemSearchNow();
   const hitsOf = (r) => itemHits(search, r.cells.filter((c) => item(c.item)).map((c) => [c, item(c.item).name]));
   grid.classList.toggle('is-searching', search.words.length > 0);
-  if (state.status) grid.dataset.status = state.status;
-  else delete grid.dataset.status;
   grid.innerHTML = `
     <colgroup><col class="col-name"><col class="col-slot" span="${SLOT_SHORT.length}"><col class="col-bis"></colgroup>
     <thead><tr>
       <th class="g-name" scope="col">Raider</th>
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
-      <th class="g-num" scope="col" aria-sort="${state.byBis ? 'descending' : 'none'}"><span class="g-num__head"><button class="g-sort${state.byBis ? ' is-on' : ''}" type="button" data-sort-bis aria-pressed="${state.byBis}" title="${state.byBis ? 'Tilbake til klasse' : 'Flest BiS først'}">${state.byBis ? tabler('sortDescending', 'g-sort__icon') : ''}BiS</button><button class="info-btn info-btn--small" type="button" aria-label="Om dataene" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
+      <th class="g-num" scope="col" aria-sort="${state.byBis ? 'descending' : 'none'}"><span class="g-num__head"><button class="g-sort${state.byBis ? ' is-on' : ''}" type="button" data-sort-bis aria-pressed="${state.byBis}" title="${state.byBis ? 'Tilbake til klasse' : 'Nærmest BiS først'}">${state.byBis ? tabler('sortDescending', 'g-sort__icon') : ''}BiS</button><button class="info-btn info-btn--small" type="button" aria-label="Om dataene" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
     </tr></thead>
-    ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">${search.words.length ? 'Ingen har et item med det navnet som BiS.' : STATUS_EMPTY[state.status]}</td></tr></tbody>`}
+    ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">Ingen har et item med det navnet som BiS.</td></tr></tbody>`}
     <tbody>${rows.map((r) => gridRow(r, hitsOf(r))).join('')}</tbody>`;
 }
 
@@ -560,10 +561,10 @@ let wantOrder = null; // { item, bis (which list), keys }
 
 // Everyone who needs the item, the most in need first (byNeed). An item no one needs as BiS
 // (no lists yet, or it's no one's): everyone who could use it (takers, the one who got the
-// least this lockout first). None for a crafted or quest item: it's theirs to get, not ours to
-// hand out
+// least this lockout first). None for the raider's own items (isOwn): theirs to get, not ours
+// to hand out
 function wantedSection(itemId) {
-  if (isCraft(item(itemId), raidToken(loot.source.repo, itemId))) return '';
+  if (isOwn(item(itemId), table.raid, raidToken(loot.source.repo, itemId))) return '';
   // Those who still need it; someone who has it is no candidate, unless it was just awarded
   // to them (they stay, with undo, so a misclick can be taken back)
   let list = wantedBy(table, loot, itemId).filter(({ cell }) => !cell.has || cell.marked?.award);
@@ -585,7 +586,7 @@ function wantedSection(itemId) {
       ${list.map(({ row, cell }) => `
       <div class="want-row" role="row">
         <span class="want-row__who" role="cell"${nameStyle(row.member)}>${esc(row.member.name)}</span>
-        <span role="cell">${row.bis.of ? `<b class="g-have">${row.bis.have}</b><span class="g-of">/${row.bis.of}</span>` : '<span class="g-dash" aria-label="Ingen BiS"></span>'}</span>
+        <span role="cell">${bisCell(row)}</span>
         <span class="${upClass(cell.has ? 0 : cell.upgrade).trim()}" role="cell">${cell.has ? percent(0) : cell.upgrade == null ? '' : percent(cell.upgrade)}</span>
         <span class="want-row__state" role="cell">${wantState(row, cell, itemId)}</span>
       </div>`).join('')}
@@ -595,8 +596,8 @@ function wantedSection(itemId) {
 // What an officer can do with a raid-loot target they still need: mark it as handed out. Once
 // they have it, the sheet offers Fjern for an award or mark instead
 function cellActions(row, c) {
-  // Crafted and quest items aren't ours to hand out: nothing to mark
-  if (!canEdit(row) || c.has || c.craft) return '';
+  // Their own items aren't ours to hand out: nothing to mark
+  if (!canEdit(row) || c.has || c.own) return '';
   return `<button class="pill-button" type="button" data-mark="${row.key}:${c.item}">Marker som tildelt</button>`;
 }
 
@@ -608,33 +609,61 @@ let editing = null; // { key (the row's), slot, query }
 const PICKS = 8;
 const PICKS_SEARCH = 30;
 
+// The slot worn as a pair with another (rings, trinkets, main and off hand): one item can't be
+// in both
+const PAIRED = { 10: 11, 11: 10, 12: 13, 13: 12, 14: 15, 15: 14 };
 function pickList() {
   const row = rowById(editing.key);
   const c = row.cells[editing.slot];
-  // WoWSims' pick first (when the search leaves it), then the rest by how good they are for
+  // The other slot of a pair: its target is left out here (no one wears two of an item), and
+  // its WoWSims pick is WoWSims' for this slot too, so a pair shows both of WoWSims' picks
+  const pair = row.cells[PAIRED[editing.slot]];
+  // The marked item: the target, or Pre-BiS (editing.readOnly) the item they wear in the slot,
+  // which stays in the list where it ranks
+  const mark = editing.readOnly ? row.member.gear?.find((g) => g.slot === GEAR_SLOTS[editing.slot])?.id || 0 : c.item;
+  const taken = pair?.item && pair.item !== mark ? pair.item : 0;
+  const fromSims = [c.wowsims, pair?.wowsims].filter((id) => id && id !== taken);
+  // WoWSims' picks first (when the search leaves them), then the rest by how good they are for
   // the spec; the current target stays in the list wherever it ranks. While searching, the
   // current target leads when it matches (only then: a result that doesn't match would read as
   // a wrong one; the sheet's title shows it anyway)
-  const all = slotCandidates(loot, row, editing.slot, editing.query);
-  const current = editing.query ? all.find((x) => x.id === c.item) : null;
-  const wowsims = all.find((x) => x.id === c.wowsims && x !== current) || (!editing.query && c.wowsims && item(c.wowsims) ? { id: c.wowsims, item: item(c.wowsims) } : null);
-  const first = [current, wowsims].filter(Boolean);
-  const rest = all.filter((x) => !first.includes(x) && x.id !== c.wowsims);
+  const all = slotCandidates(loot, row, editing.slot, editing.query, rulesConfig()).filter((x) => x.id !== taken);
+  const current = editing.query ? all.find((x) => x.id === mark) : null;
+  const sims = [...new Set(fromSims)].map((id) => all.find((x) => x.id === id && x !== current)
+    || (!editing.query && item(id) ? { id, item: item(id) } : null)).filter(Boolean);
+  const first = [current, ...sims].filter(Boolean);
+  const rest = all.filter((x) => !first.includes(x) && !fromSims.includes(x.id));
   const shown = [...first, ...rest.slice(0, Math.max(0, (editing.query ? PICKS_SEARCH : PICKS) - first.length))];
-  if (!editing.query && c.item && item(c.item) && !shown.some((x) => x.id === c.item)) shown.push({ id: c.item, item: item(c.item) });
+  if (!editing.query && mark && item(mark) && !shown.some((x) => x.id === mark)) shown.push({ id: mark, item: item(mark) });
   if (!shown.length) return '<li class="pick-empty">Ingen items passer.</li>';
+  // Pre-BiS (editing.readOnly): rows to look at, not buttons
+  const [open, close] = editing.readOnly ? ['div class="pick is-static', 'div'] : ['button class="pick', 'button'];
   return shown.map(({ id, item: it }) => `
-    <li><button class="pick${id === c.item ? ' is-selected' : ''}" type="button" data-pick="${id}" role="option" aria-selected="${id === c.item}">
+    <li><${open}${id === mark ? ' is-selected' : ''}"${editing.readOnly ? '' : ` type="button" data-pick="${id}" role="option" aria-selected="${id === mark}"`}>
       <span class="icon q-${quality(it)}" data-item="${id}"${iconStyle(it.icon)}></span>
       <span class="pick__text">
-        <span class="pick__title"><span class="pick__name t-${quality(it)}">${esc(it.name)}</span>${id === c.wowsims ? '<span class="pick__tag">WoWSims</span>' : ''}</span>
+        <span class="pick__title"><span class="pick__name t-${quality(it)}">${esc(it.name)}</span>${fromSims.includes(id) ? '<span class="pick__tag">WoWSims</span>' : ''}</span>
         <span class="pick__meta">${esc(itemMeta(it))}</span>
       </span>
       ${tabler('check', 'pick__check')}
-    </button></li>`).join('');
+    </${close}></li>`).join('');
 }
 
 function editorHtml(row, c) {
+  // Pre-BiS: the same list to look at, the slot's items best first (WoWSims' own picks, then by
+  // the spec's weights), with nothing to pick
+  if (!canEdit(row) && !raiding()) {
+    editing = { key: row.key, slot: c.slot, query: '', readOnly: true };
+    return `
+    <section class="target-edit" aria-labelledby="edit-title">
+      <h3 class="sheet-sub" id="edit-title">Beste for ${esc(SLOT_NAMES[c.slot].toLowerCase())}</h3>
+      <p class="sheet-note">WoWSims' valg først, så etter vektene for speccen.</p>
+      <div class="edit-search">
+        <input type="search" data-edit-search placeholder="Søk etter ${esc(SLOT_NAMES[c.slot].toLowerCase())}" aria-label="Søk etter item" autocomplete="off" spellcheck="false">
+      </div>
+      <ul class="pick-list" role="list" aria-label="Items" data-pick-list>${pickList()}</ul>
+    </section>`;
+  }
   if (!canEdit(row)) return '';
   editing = { key: row.key, slot: c.slot, query: '' };
   return `
@@ -733,10 +762,36 @@ function renderSheet() {
   const row = rowById(sheetAt.key);
   const c = row?.cells[sheetAt.slot];
   if (!c) return;
+  // Pre-BiS: the cell is what they wear (as the grid shows it), so the sheet is too: that item
+  // in the title, its facts, then the slot's ranked list (where BiS has its WoWSims tag)
+  if (!raiding()) {
+    const worn = row.member.gear?.find((g) => g.slot === GEAR_SLOTS[c.slot]);
+    const it = worn && item(worn.id);
+    title.innerHTML = worn
+      ? `<span class="icon q-${worn.quality}" data-item="${worn.id}"${iconStyle(worn.icon)}></span><span class="t-${worn.quality}">${esc(worn.name)}</span>`
+      : esc(`${row.member.name} · ${SLOT_NAMES[c.slot]}`);
+    body.innerHTML = `
+    <dl class="facts">
+      ${fact('Raider', `<span${nameStyle(row.member)}>${esc(row.member.name)}</span>`)}
+      ${fact('Slot', worn ? SLOT_NAMES[c.slot] : `${SLOT_NAMES[c.slot]} (tom)`)}
+      ${fact('Fra', esc(sourceText(it) || ''))}
+      ${fact('Item level', worn?.ilvl ?? it?.ilvl ?? '')}
+    </dl>${editorHtml(row, c)}`;
+    return;
+  }
   if (!c.item) {
-    // No target (a spec WoWSims has no BiS for): only the editor, to pick one
+    // No target: the facts as for any slot, with WoWSims' pick and why it isn't one (not out
+    // yet, or the other faction's), then the list (to pick from, or Pre-BiS to look at)
     title.textContent = `${row.member.name} · ${SLOT_NAMES[c.slot]}`;
-    body.innerHTML = canEdit(row) ? editorHtml(row, c) : '<p class="sheet-note">Ingen BiS.</p>';
+    const hidden = c.hidden && item(c.hidden.item);
+    const why = c.hidden?.why === 'faction' ? `bare for ${hidden?.faction === 1 ? 'Alliance' : 'Horde'}` : 'ikke ute ennå';
+    const facts = `
+    <dl class="facts">
+      ${fact('Raider', `<span${nameStyle(row.member)}>${esc(row.member.name)}</span>`)}
+      ${fact('Slot', SLOT_NAMES[c.slot])}
+      ${fact('WoWSims', hidden ? `<span class="t-${quality(hidden)}">${esc(hidden.name)}</span> · ${why}` : 'Ingen BiS')}
+    </dl>`;
+    body.innerHTML = facts + editorHtml(row, c);
     return;
   }
   const it = item(c.item);
@@ -747,7 +802,7 @@ function renderSheet() {
     <dl class="facts">
       ${fact('Raider', `<span${nameStyle(row.member)}>${esc(row.member.name)}</span>`)}
       ${fact('Slot', SLOT_NAMES[c.slot])}
-      ${fact('Status', `<span class="status status--${c.status}">${STATUS[c.status]}</span>`)}
+      ${raiding() ? fact('Status', `<span class="status status--${c.status}">${STATUS[c.status]}</span>`) : ''}
       ${fact('Fra', esc(sourceText(it) || ''))}
       ${fact('Grunnlag', esc(from))}
     </dl>`;
@@ -758,7 +813,7 @@ function renderSheet() {
   if (c.has || !currentPhase()) {
     const remove = c.has && c.marked && canEdit(row)
       ? `<div class="cell-actions"><button class="pill-button is-remove" type="button" data-remove="${row.key}:${c.item}" popovertarget="confirm-remove">Fjern</button></div>` : '';
-    body.innerHTML = facts + remove + (c.override ? editorHtml(row, c) : '');
+    body.innerHTML = facts + remove + (c.override || !raiding() ? editorHtml(row, c) : '');
     return;
   }
   const actions = cellActions(row, c);
@@ -831,7 +886,7 @@ async function reloadData() {
   if (JSON.stringify([nextRoster, nextLoot, history]) === JSON.stringify([roster, loot, seen])) return;
   [roster, loot, seen] = [nextRoster, nextLoot, history];
   // A new phase in WoWSims' lists: the menu offers it (the chosen one stays while it's there)
-  if (!loot.phases.includes(state.phase)) state.phase = loot.phases.at(-1);
+  if (!loot.phases.includes(state.phase)) state.phase = actingPhase();
   phaseMenu();
   redraw();
 }
@@ -924,10 +979,12 @@ async function init() {
     $('#loot').hidden = false;
     return;
   }
-  document.title = `Loot Council · ${roster.guild.name}`;
+  document.title = `${$('h1').textContent} · ${roster.guild.name}`;
   let saved = null;
-  try { saved = Number(localStorage.getItem(PHASE_KEY)); } catch { /* storage blocked */ }
-  state.phase = loot.phases.includes(saved) ? saved : loot.phases.at(-1);
+  // Nothing saved stays null (Number(null) is 0, the pre-raid phase)
+  try { saved = localStorage.getItem(PHASE_KEY); } catch { /* storage blocked */ }
+  saved = saved == null ? null : Number(saved);
+  state.phase = loot.phases.includes(saved) ? saved : actingPhase();
   phaseMenu();
   gridSearchInit();
   // An old link to the item dropped view (?drop): the page has one view now
@@ -1033,7 +1090,6 @@ async function init() {
     side: () => 'left',
     describes: () => false,
   });
-  statusBarInit();
   $('#lockout-more').addEventListener('click', () => {
     state.lockoutOpen = !state.lockoutOpen;
     renderLockout();

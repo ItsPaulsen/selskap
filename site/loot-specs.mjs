@@ -2,8 +2,8 @@
 // Shared by the fetch (scripts/wowsims.mjs, which logs who maps where) and the page.
 //
 // WoWSims has one repo per game (config.json's `wowsims`), and each names its spec folders
-// its own way, so the table is per repo. WoW Forever gets its own entry once WoWSims has a
-// repo for it. A spec missing from the table has no BiS: officers pick its targets by hand.
+// its own way, so the table is per repo. A spec missing from the table has no BiS: officers
+// pick its targets by hand.
 
 // By Blizzard's class ID, then the spec name the fetch gives (the talent tree with the most
 // points; Guardian or Feral for a Feral Combat druid). `prefer` picks between a phase's gear
@@ -58,20 +58,66 @@ const SOD = {
   },
 };
 
-export const WOWSIMS_SPECS = { 'wowsims/sod': SOD };
+// WoW Forever (wowsims/forever, since 2026-11): a folder per class and role under specs/, and
+// sets named by kind ("p1_arms", "prebis_turret", "sinister"). No shaman or restoration druid
+// yet, and no shadow priest. Forever renamed some trees (Shadow Magic, Elemental Combat)
+const FOREVER = {
+  1: {
+    Arms: { folder: 'specs/warrior/dps', prefer: ['arms'] },
+    Fury: { folder: 'specs/warrior/dps', prefer: ['fury'] },
+    Protection: { folder: 'specs/warrior/protection', prefer: ['bis', 'balanced'] },
+  },
+  2: {
+    Holy: { folder: 'specs/paladin/holy' },
+    Protection: { folder: 'specs/paladin/protection' },
+    Retribution: { folder: 'specs/paladin/retribution' },
+  },
+  // Turret: standing at range, as a raid hunter does (WoWSims also has melee and weave sets)
+  3: {
+    'Beast Mastery': { folder: 'specs/hunter/dps', prefer: ['turret'] },
+    Marksmanship: { folder: 'specs/hunter/dps', prefer: ['turret'] },
+    Survival: { folder: 'specs/hunter/dps', prefer: ['turret'] },
+  },
+  4: {
+    Assassination: { folder: 'specs/rogue/dps', prefer: ['muti'] },
+    Combat: { folder: 'specs/rogue/dps', prefer: ['sinister'] },
+    Subtlety: { folder: 'specs/rogue/dps', prefer: ['backstab', 'hemo'] },
+  },
+  5: {
+    Discipline: { folder: 'specs/priest/healer' },
+    Holy: { folder: 'specs/priest/healer' },
+  },
+  8: {
+    Arcane: { folder: 'specs/mage/dps', prefer: ['arcane'] },
+    Fire: { folder: 'specs/mage/dps', prefer: ['fire'] },
+    Frost: { folder: 'specs/mage/dps', prefer: ['frost'] },
+  },
+  9: {
+    Affliction: { folder: 'specs/warlock/dps', prefer: ['aff'] },
+    Demonology: { folder: 'specs/warlock/dps', prefer: ['demo'] },
+    Destruction: { folder: 'specs/warlock/dps', prefer: ['destro'] },
+  },
+  11: {
+    Balance: { folder: 'specs/druid/balance' },
+    Feral: { folder: 'specs/druid/feralcat' },
+    Guardian: { folder: 'specs/druid/feralbear' },
+  },
+};
+
+export const WOWSIMS_SPECS = { 'wowsims/sod': SOD, 'wowsims/forever': FOREVER };
 
 // Items that count as one for the loot council, per repo: the pieces one tier token buys, or
 // the same item on two difficulties (another item ID). Each group is a list of item IDs and
 // a name for it ("Token (2)"). Empty until a game needs it: WoWSims names the finished piece,
 // not the token, and doesn't say which token buys what.
-export const ITEM_GROUPS = { 'wowsims/sod': [] };
+export const ITEM_GROUPS = { 'wowsims/sod': [], 'wowsims/forever': [] };
 
 // Quest rewards bought with a token from one of the main raids (a boss's head, an eye): raid
 // loot the officers hand out, though WoWSims only calls them "quest" (and doesn't say which raid
 // a quest belongs to). Item IDs, per repo. Every other quest reward is the raider's own, as a
 // craft is. SoD's main raids (Scarlet Enclave, Naxxramas) have none among the BiS lists; Forever's
 // go here once its tokens are known
-export const RAID_TOKEN_QUESTS = { 'wowsims/sod': [] };
+export const RAID_TOKEN_QUESTS = { 'wowsims/sod': [], 'wowsims/forever': [] };
 export const raidToken = (repo, id) => (RAID_TOKEN_QUESTS[repo] || []).includes(Number(id));
 const groupIndex = new Map();
 // The group an item counts as: its group's name, or the item ID as a string
@@ -89,21 +135,34 @@ export function wowsimsSpec(repo, member) {
 
 // A gear set's name, split into the phase it's for and what kind it is: "p5_fire" is phase 5,
 // "fire"; "phase_4_2h" is phase 4, "2h"; "p4prot" is phase 4, "prot"; "p6/destruction" (a
-// folder per phase) is phase 6, "destruction". Null for a set that isn't for a phase
-// ("blank", WoWSims' empty starting set).
+// folder per phase) is phase 6, "destruction". Before the first raid, "prebis_turret",
+// "preraidFire" or "pre_raid" is phase 0 (PRE_RAID), "turret", "fire" or "". A set with no phase
+// in its name ("default", "sinister", "aff_wrack": Forever's) has phase null: the spec's
+// current one (buildLoot places it). Null for "blank", WoWSims' empty starting set, and for an
+// item swap ("holy_shock_item_swap": the weapon swapped to mid-fight, not a set to wear).
+export const PRE_RAID = 0;
+const words = (s) => s.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_./-]+/g, ' ').trim().toLowerCase();
 export function parseSetName(file) {
+  if (/^blank$|item[_-]?swap/i.test(file)) return null;
   const m = /^p(?:hase)?[_-]?(\d+)[_./-]*(.*)$/i.exec(file);
-  if (!m) return null;
-  return { phase: Number(m[1]), variant: m[2].replace(/[_./-]+/g, ' ').trim() };
+  if (m) return { phase: Number(m[1]), variant: m[2].replace(/[_./-]+/g, ' ').trim() };
+  const pre = /^pre[_-]?(?:raid|bis)(.*)$/i.exec(file);
+  if (pre) return { phase: PRE_RAID, variant: words(pre[1]) };
+  return { phase: null, variant: file === 'default' ? '' : words(file) };
 }
+// What the phase menu calls a phase
+export const phaseLabel = (phase) => (phase === PRE_RAID ? 'Pre-raid' : `Phase ${phase}`);
 
 // The gear set a spec uses in a phase: the spec's latest phase up to the one asked for (a spec
 // WoWSims hasn't updated keeps its last BiS), then the officer's pick of kind (`variant`, kept
 // across phases), else the first set whose name has a `prefer` word, else the first set.
-// `sets` is the spec's sets from data/loot.json ({ file: { phase, variant, items } }).
+// Pre-raid, a spec WoWSims has no pre-raid list for uses its earliest (Forever's bear and
+// rogue lists have no phase). `sets` is the spec's sets from data/loot.json ({ file: { phase,
+// variant, items } }).
 export function pickSet(sets, phase, { prefer = [], variant } = {}) {
   const all = Object.entries(sets || {}).map(([file, set]) => ({ file, ...set }));
-  const reached = all.filter((s) => s.phase <= phase);
+  let reached = all.filter((s) => s.phase <= phase);
+  if (!reached.length && phase === PRE_RAID && all.length) reached = all.filter((s) => s.phase === Math.min(...all.map((x) => x.phase)));
   if (!reached.length) return null;
   const latest = Math.max(...reached.map((s) => s.phase));
   const candidates = reached

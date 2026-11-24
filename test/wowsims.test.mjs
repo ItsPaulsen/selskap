@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseEnum, parseWeights, slimSources, slimItem, buildLoot, classIds } from '../scripts/wowsims.mjs';
+import { parseEnum, parseWeights, slimSources, slimItem, buildLoot, classIds, simlGear, specWeightsTs, parseCurrentPhase, fillIcons, factionTwins } from '../scripts/wowsims.mjs';
 import { parseSetName, pickSet, wowsimsSpec, WOWSIMS_SPECS } from '../site/loot-specs.mjs';
 
 const PROTO = `
@@ -70,6 +70,77 @@ test('gear set names: phase and kind, in every naming WoWSims uses', () => {
   assert.deepEqual(parseSetName('p6/destruction'), { phase: 6, variant: 'destruction' });
   assert.deepEqual(parseSetName('p2/fire.imp'), { phase: 2, variant: 'fire imp' });
   assert.equal(parseSetName('blank'), null);
+  // Forever's: pre-raid sets are phase 0, sets without a phase are placed by buildLoot
+  assert.deepEqual(parseSetName('prebis_turret'), { phase: 0, variant: 'turret' });
+  assert.deepEqual(parseSetName('preraidFrost'), { phase: 0, variant: 'frost' });
+  assert.deepEqual(parseSetName('pre_raid'), { phase: 0, variant: '' });
+  assert.deepEqual(parseSetName('default'), { phase: null, variant: '' });
+  assert.deepEqual(parseSetName('aff_wrack'), { phase: null, variant: 'aff wrack' });
+  assert.equal(parseSetName('holy_shock_item_swap'), null);
+});
+
+test("the game's current phase from WoWSims' constants, and an item's later phase kept", () => {
+  assert.equal(parseCurrentPhase('export enum Phase {\n\tPhase1 = 1,\n}\n\nexport const CURRENT_PHASE = Phase.Phase2;'), 2);
+  assert.equal(parseCurrentPhase(''), null);
+  assert.equal(slimItem({ name: 'x', stats: [], phase: 2 }).phase, 2);
+  assert.equal(slimItem({ name: 'x', stats: [], phase: 1 }).phase, undefined);
+});
+
+test("icons WoWSims lacks: kept from the last file, else Wowhead's, and asked once", async () => {
+  const loot = { source: { repo: 'r' }, items: { 1: { name: 'a' }, 2: { name: 'b' }, 3: { name: 'c' }, 4: { name: 'd', icon: 'own' } } };
+  const previous = { source: { repo: 'r' }, items: { 1: { icon: 'kept' } }, iconless: [] };
+  const asked = [];
+  const get = async (url) => {
+    const id = /item\/(\d+)/.exec(url)[1];
+    asked.push(id);
+    return id === '2' ? { ok: true, json: async () => ({ icon: 'inv_2' }) } : { ok: false, status: 404 };
+  };
+  assert.equal(await fillIcons(loot, previous, 'forever', get), 2);
+  assert.deepEqual(Object.values(loot.items).map((i) => i.icon), ['kept', 'inv_2', undefined, 'own']);
+  assert.deepEqual(asked, ['2', '3']);
+  assert.deepEqual(loot.iconless, [3]);
+  // Next run: nothing left to ask
+  asked.length = 0;
+  assert.equal(await fillIcons(loot, loot, 'forever', get), 0);
+  assert.deepEqual(asked, []);
+});
+
+test("faction gear: marked, or named for a side with a twin on the other; generic names aren't", () => {
+  const trinket = (id, name, extra = {}) => ({ id, name, type: 12, quality: 3, scalingOptions: { 0: { ilvl: 60, stats: { 25: 24 } } }, ...extra });
+  const out = factionTwins([
+    trinket(1, 'Stormpike Insignia Rank 6'),
+    trinket(2, 'Frostwolf Insignia Rank 6'),
+    trinket(3, 'Frostwolf Battle Standard', { scalingOptions: { 0: { ilvl: 58 } } }), // a Horde name, no twin: everyone's
+    { id: 4, name: "Commander's Armor", type: 5, quality: 2, scalingOptions: { 0: { ilvl: 50 } } },
+    trinket(5, 'Silver Banner', { factionRestriction: 1, scalingOptions: { 0: { ilvl: 61 } } }),
+  ]);
+  assert.deepEqual(out, { 1: { faction: 1, twin: 2 }, 2: { faction: 2, twin: 1 }, 5: { faction: 1, twin: null } });
+});
+
+test('a .gear.siml set: items by WoWSims name into slot order, enchants left off', () => {
+  const slots = { ItemSlotHead: 0, ItemSlotNeck: 1, ItemSlotMainHand: 14, ItemSlotRanged: 16 };
+  const text = 'siml 1\n\nhead       lionheart_helm + arcanum_of_rapidity\nmain_hand  arcanite_reaper\nranged     no_such_item\n';
+  const { items, unknown } = simlGear(text, slots, { lionheart_helm: 12640, arcanite_reaper: 12784 });
+  assert.equal(items.length, 17);
+  assert.deepEqual([items[0], items[1], items[14], items[16]], [{ id: 12640 }, {}, { id: 12784 }, {}]);
+  assert.deepEqual(unknown, ['no_such_item']);
+});
+
+test("a newer repo's weights: spec.ts names a preset, followed through aliases and imports", async () => {
+  const files = {
+    'ui/specs/druid/bear/spec.ts': 'defaults: {\n\t\tepWeights: Presets.DefaultEp,\n',
+    'ui/specs/druid/bear/presets.ts': "import { BearEp } from '../feral_ep';\nexport const DefaultEp = BearEp;\n",
+    'ui/specs/druid/feral_ep.ts': 'export const BearEp = Stats.fromMap({ [Stat.StatStrength]: 0.5 });\n',
+    'ui/specs/mage/dps/spec.ts': 'defaults: {\n\t\tepWeights: new Stats(),\n',
+  };
+  const read = async (p) => (p in files ? files[p] : Promise.reject(new Error('none')));
+  assert.deepEqual(parseWeights(await specWeightsTs(read, 'specs/druid/bear'), STATS).stats, { 0: 0.5 });
+  assert.equal(await specWeightsTs(read, 'specs/mage/dps'), null);
+});
+
+test("Forever's item shape: stats, item level and weapon damage under scalingOptions[0]", () => {
+  const axe = slimItem({ id: 1, name: 'Axe', icon: 'a', type: 13, quality: 4, reqLvl: 60, weaponType: 1, handType: 4, weaponSpeed: 2, scalingOptions: { 0: { ilvl: 63, stats: { 0: 12 }, weaponDamageMin: 90, weaponDamageMax: 110 } } });
+  assert.deepEqual(axe, { name: 'Axe', icon: 'a', type: 13, quality: 4, ilvl: 63, stats: { 0: 12 }, hand: 4, weapon: 1, dps: 50 });
 });
 
 test('sources lose the same boss on another difficulty', () => {
@@ -96,13 +167,16 @@ test('loot data: BiS lists, pickable items and only the names in use', () => {
   const green = { id: 11, name: 'Green Hat', icon: 'g', type: 1, quality: 2, ilvl: 60, requiresLevel: 60, stats: [] };
   const low = { id: 12, name: 'Low Hat', icon: 'l', type: 1, quality: 4, ilvl: 40, requiresLevel: 40, stats: [] };
   const bisGreen = { id: 13, name: 'BiS Green Ring', icon: 'r', type: 11, quality: 2, ilvl: 60, requiresLevel: 60, stats: [] };
+  // Dungeon pre-BiS: level 53, and a trinket with no level requirement but a high item level
+  const dungeon = { id: 14, name: 'Devilsaur Gauntlets', icon: 'd', type: 7, quality: 3, ilvl: 58, reqLvl: 53, stats: [] };
+  const breadth = { id: 15, name: "Blackhand's Breadth", icon: 'b', type: 12, quality: 3, ilvl: 63, stats: [] };
   const items = [{ id: 10 }, {}, {}, {}, {}, {}, {}, {}, {}, {}, { id: 13 }];
   const loot = buildLoot({
     repo: 'wowsims/test',
     sha: 'abc',
     maxLevel: 60,
     proto: PROTO,
-    db: { items: [head, green, low, bisGreen], zones: [{ id: 9, name: 'Molten Core' }, { id: 1, name: 'Elsewhere' }], npcs: [{ id: 7, name: 'Ragnaros' }] },
+    db: { items: [head, green, low, bisGreen, dungeon, breadth], zones: [{ id: 9, name: 'Molten Core' }, { id: 1, name: 'Elsewhere' }], npcs: [{ id: 7, name: 'Ragnaros' }] },
     folders: {
       mage: { simTs: 'epWeights: Stats.fromMap({ [Stat.StatIntellect]: 0.5 })', sets: { p1_fire: { items }, blank: { items: [] } } },
       healer: { simTs: null, sets: { blank: { items: [] } } },
@@ -115,10 +189,27 @@ test('loot data: BiS lists, pickable items and only the names in use', () => {
   assert.deepEqual(Object.keys(loot.specs), ['mage']);
   assert.deepEqual(loot.specs.mage.sets.p1_fire, { phase: 1, variant: 'fire', items: [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0] });
   assert.deepEqual(loot.specs.mage.weights.stats, { 2: 0.5 });
-  // Rare and up at max level, plus anything in a BiS list
-  assert.deepEqual(Object.keys(loot.items).map(Number).sort(), [10, 13]);
+  // Rare and up from level 50 (or, without a level, item level 55) on, plus anything in a BiS list
+  assert.deepEqual(Object.keys(loot.items).map(Number).sort(), [10, 13, 14, 15]);
   assert.deepEqual(loot.zones, { 9: 'Molten Core' });
   assert.deepEqual(loot.bosses, { 7: 'Ragnaros' });
+});
+
+test('sets without a phase are the spec\'s current ones; .gear.siml sets read with names.json', () => {
+  const hat = { id: 10, name: 'Hat', icon: 'h', type: 1, quality: 4, ilvl: 70, requiresLevel: 60, stats: [] };
+  const loot = buildLoot({
+    repo: 'wowsims/test', sha: 'abc', maxLevel: 60, proto: PROTO, db: { items: [hat] },
+    names: { items: { hat: 10 } },
+    folders: {
+      rogue: { simTs: null, sets: { sinister: { items: [{ id: 10 }] }, prebis: { items: [{ id: 10 }] } } },
+      warrior: { simTs: null, sets: { p2_arms: { items: [{ id: 10 }] }, default: 'siml 1\nhead hat\n' } },
+    },
+  });
+  assert.deepEqual(loot.phases, [0, 1, 2]);
+  assert.equal(loot.specs.rogue.sets.sinister.phase, 1);
+  assert.equal(loot.specs.rogue.sets.prebis.phase, 0);
+  assert.equal(loot.specs.warrior.sets.default.phase, 2);
+  assert.equal(loot.specs.warrior.sets.default.items[0], 10);
 });
 
 test("a spec's set: latest phase up to the one asked for, then the officer's pick, then prefer", () => {
@@ -139,6 +230,9 @@ test("a spec's set: latest phase up to the one asked for, then the officer's pic
   // Whole words only: "frost ffb" is frost, "frostfire" is not
   assert.equal(pickSet({ p3_frostfire: { phase: 3, variant: 'frostfire' }, p3_frost_ffb: { phase: 3, variant: 'frost ffb' } }, 3, { prefer: ['frost'] }).file, 'p3_frost_ffb');
   assert.equal(pickSet(sets, 3), null);
+  // Pre-raid without a pre-raid list: the spec's earliest
+  assert.equal(pickSet(sets, 0, { prefer: ['frost'] }).file, 'p4_frost');
+  assert.equal(pickSet({ ...sets, prebis: { phase: 0, variant: '', items: [] } }, 0).file, 'prebis');
   assert.equal(pickSet(undefined, 3), null);
 });
 
@@ -158,8 +252,17 @@ test('every spec the fetch can give has a WoWSims spec in SoD', () => {
     for (const name of names) assert.ok(wowsimsSpec('wowsims/sod', { classId: Number(classId), spec: { name } }), `${classId} ${name}`);
   }
   assert.equal(wowsimsSpec('wowsims/sod', { classId: 8, spec: null }), null);
-  assert.equal(wowsimsSpec('wowsims/forever', { classId: 8, spec: { name: 'Fire' } }), null);
+  assert.equal(wowsimsSpec('wowsims/other', { classId: 8, spec: { name: 'Fire' } }), null);
   assert.ok(WOWSIMS_SPECS['wowsims/sod']);
+});
+
+test("Forever's table: the raid team's specs, and none for what WoWSims doesn't sim yet", () => {
+  const spec = (classId, name) => wowsimsSpec('wowsims/forever', { classId, spec: { name } });
+  assert.deepEqual(spec(3, 'Marksmanship'), { folder: 'specs/hunter/dps', prefer: ['turret'] });
+  assert.equal(spec(11, 'Guardian').folder, 'specs/druid/feralbear');
+  assert.equal(spec(4, 'Combat').folder, 'specs/rogue/dps');
+  assert.equal(spec(7, 'Enhancement'), null);
+  assert.equal(spec(5, 'Shadow Magic'), null);
 });
 
 test("WoWSims' class numbers become Blizzard's", () => {
