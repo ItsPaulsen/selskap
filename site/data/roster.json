@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-24T19:18:12.502Z",
- "checkedAt": "2026-11-24T19:18:12.502Z",
+ "updatedAt": "2026-11-24T20:18:07.571Z",
+ "checkedAt": "2026-11-24T20:18:07.571Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1827,18 +1827,18 @@
     },
     {
      "slot": "FEET",
-     "id": 270009,
-     "name": "Safety Boots",
-     "quality": "UNCOMMON",
+     "id": 6459,
+     "name": "Savage Trodders",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +2 and Armor +16",
+     "enchantId": 8481,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 23,
      "modelSlot": 8,
      "icon": "132535",
-     "display": 2928
+     "display": 11935
     },
     {
      "slot": "WRIST",
@@ -6679,18 +6679,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 6473,
-     "name": "Armor of the Fang",
-     "quality": "RARE",
+     "id": 15118,
+     "name": "Rigid Tunic of the Bear",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Attack Power +4 and Armor +16",
      "enchantId": 8483,
-     "set": "Embrace of the Viper (4/5)",
-     "ilvl": 23,
+     "set": null,
+     "ilvl": 26,
      "modelSlot": 5,
      "modelItem": 3288,
-     "icon": "135020",
+     "icon": "132725",
      "display": 16874
     },
     {
@@ -6702,7 +6702,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Embrace of the Viper (4/5)",
+     "set": "Embrace of the Viper (3/5)",
      "ilvl": 21,
      "modelSlot": 6,
      "icon": "132519",
@@ -6717,7 +6717,7 @@
      "subclass": "Leather",
      "enchant": "Attack Power +4 and Armor +16",
      "enchantId": 8483,
-     "set": "Embrace of the Viper (4/5)",
+     "set": "Embrace of the Viper (3/5)",
      "ilvl": 22,
      "modelSlot": 7,
      "modelItem": 2237,
@@ -6726,18 +6726,18 @@
     },
     {
      "slot": "FEET",
-     "id": 3057,
-     "name": "Forest Leather Boots",
+     "id": 9802,
+     "name": "Superior Boots of the Bear",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Attack Power +4 and Armor +16",
      "enchantId": 8483,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 26,
      "modelSlot": 8,
-     "icon": "132542",
-     "display": 9081
+     "icon": "132537",
+     "display": 2355
     },
     {
      "slot": "WRIST",
@@ -6763,7 +6763,7 @@
      "subclass": "Leather",
      "enchant": "Attack Power +4 and Armor +16",
      "enchantId": 8483,
-     "set": "Embrace of the Viper (4/5)",
+     "set": "Embrace of the Viper (3/5)",
      "ilvl": 19,
      "modelSlot": 10,
      "icon": "132952",
@@ -6845,20 +6845,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/204/124211148-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 17"
+    "trees": "Enhancement 19"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 17
+      "Enhancement": 19
      },
      "taken": {
       "134204": 1,
+      "134208": 1,
       "134210": 1,
       "134211": 3,
-      "134213": 1,
+      "134213": 2,
       "134214": 5,
       "134216": 3,
       "134217": 3
@@ -8879,40 +8880,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-avatar.jpg",
    "spec": {
-    "name": "Retribution",
-    "trees": "Retribution 31, Holy 12, Protection 4"
+    "name": "Protection",
+    "trees": "Protection 31, Retribution 16"
    },
    "talents": [
     {
      "active": true,
-     "name": "Retribution",
-     "points": {
-      "Retribution": 31,
-      "Holy": 12,
-      "Protection": 4
-     },
-     "taken": {
-      "134827": 4,
-      "134829": 5,
-      "135222": 1,
-      "135223": 3,
-      "135224": 1,
-      "135226": 1,
-      "135227": 3,
-      "135229": 2,
-      "135230": 1,
-      "135231": 3,
-      "135233": 3,
-      "135235": 2,
-      "135236": 1,
-      "135237": 5,
-      "142623": 2,
-      "142634": 5,
-      "145961": 5
-     }
-    },
-    {
-     "active": false,
      "name": "Protection",
      "points": {
       "Protection": 31,
@@ -8938,6 +8911,34 @@
       "142627": 1,
       "142630": 1,
       "142631": 3
+     }
+    },
+    {
+     "active": false,
+     "name": "Retribution",
+     "points": {
+      "Retribution": 31,
+      "Holy": 12,
+      "Protection": 4
+     },
+     "taken": {
+      "134827": 4,
+      "134829": 5,
+      "135222": 1,
+      "135223": 3,
+      "135224": 1,
+      "135226": 1,
+      "135227": 3,
+      "135229": 2,
+      "135230": 1,
+      "135231": 3,
+      "135233": 3,
+      "135235": 2,
+      "135236": 1,
+      "135237": 5,
+      "142623": 2,
+      "142634": 5,
+      "145961": 5
      }
     }
    ],
@@ -9562,7 +9563,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/240/8743920-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 31, Enhancement 2"
+    "trees": "Restoration 31, Enhancement 3"
    },
    "talents": [
     {
@@ -9570,7 +9571,7 @@
      "name": "Restoration",
      "points": {
       "Restoration": 31,
-      "Enhancement": 2
+      "Enhancement": 3
      },
      "taken": {
       "134185": 1,
@@ -9585,7 +9586,7 @@
       "134195": 3,
       "134199": 4,
       "134200": 5,
-      "134214": 2
+      "134214": 3
      }
     }
    ],
@@ -10642,7 +10643,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-24T19:18:10.330Z",
+    "at": "2026-11-24T20:18:04.169Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -11699,18 +11700,18 @@
     },
     {
      "slot": "FEET",
-     "id": 11675,
-     "name": "Shadefiend Boots",
+     "id": 18043,
+     "name": "Coal Miner Boots",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
+     "ilvl": 57,
      "modelSlot": 8,
-     "icon": "132535",
-     "display": 9653
+     "icon": "132542",
+     "display": 2373
     },
     {
      "slot": "WRIST",
@@ -11839,7 +11840,7 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 56,
+   "ilvl": 57,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
    "spec": {
@@ -11910,6 +11911,18 @@
     "race": 96,
     "female": false,
     "custom": [
+     [
+      901,
+      63113
+     ],
+     [
+      911,
+      63117
+     ],
+     [
+      956,
+      63106
+     ],
      [
       9020,
       60771
@@ -15620,7 +15633,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-24T19:18:10.330Z",
+    "at": "2026-11-24T20:18:04.170Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16006,16 +16019,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 6749,
-     "name": "Tiger Band",
-     "quality": "UNCOMMON",
+     "id": 275045,
+     "name": "Ogre Horn Ring",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
-     "icon": "133355"
+     "ilvl": 45,
+     "icon": "133722"
     },
     {
      "slot": "FINGER_2",
@@ -16075,12 +16088,12 @@
      "display": 3889
     }
    ],
-   "ilvl": 35,
+   "ilvl": 36,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 31, Holy 4"
+    "trees": "Retribution 31, Holy 5"
    },
    "talents": [
     {
@@ -16088,7 +16101,7 @@
      "name": "Retribution",
      "points": {
       "Retribution": 31,
-      "Holy": 4
+      "Holy": 5
      },
      "taken": {
       "135222": 1,
@@ -16103,7 +16116,7 @@
       "135236": 3,
       "135237": 5,
       "142634": 5,
-      "145961": 4
+      "145961": 5
      }
     }
    ],
@@ -20558,14 +20571,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/187/10922171-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 33"
+    "trees": "Affliction 34"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 33
+      "Affliction": 34
      },
      "taken": {
       "135440": 1,
@@ -20580,7 +20593,7 @@
       "135454": 2,
       "135455": 5,
       "135456": 5,
-      "142628": 2
+      "142628": 3
      }
     }
    ],
