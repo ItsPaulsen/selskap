@@ -1,0 +1,38 @@
+name: Peek transmog (temporary)
+
+# One-off, read-only: prints Henthe's equipment transmog data from Battle.net to debug the 3D
+# character. Writes and commits nothing. To be removed right after.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: |
+          cat > peek.mjs <<'EOF'
+          import fs from 'node:fs/promises';
+          import { connect, characterPath } from './scripts/blizzard.mjs';
+          const cfg = JSON.parse(await fs.readFile('site/config.json', 'utf8'));
+          const api = await connect(cfg, process.env.CLIENT_ID, process.env.CLIENT_SECRET);
+          const eq = await api(`${characterPath(cfg, 'henth-eh')}/equipment`);
+          console.log('top-level keys:', Object.keys(eq));
+          for (const it of eq.equipped_items || []) {
+            console.log(it.slot?.type, '|', it.item?.id, it.name, '|', it.inventory_type?.type, '|', JSON.stringify(it.transmog ?? null));
+          }
+          for (const [k, v] of Object.entries(eq)) if (!['_links', 'character', 'equipped_items'].includes(k)) console.log(k, JSON.stringify(v));
+          EOF
+          node peek.mjs
+        env:
+          CLIENT_ID: ${{ secrets.BNET_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.BNET_CLIENT_SECRET }}
