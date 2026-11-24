@@ -199,7 +199,7 @@ function bisInfo(pop) {
       <dd>Oppdatert ${esc(stop(since(Date.parse(roster.updatedAt))))} Hentes hver time; endres når spilleren logger ut.</dd>
       <dt>BiS</dt>
       <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a> ${esc(stop(`(${repo})${loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''}`))} Følger WoWSims av seg selv; det offiserer endrer, blir stående.</dd>
-      <dt>Prosent</dt>
+      <dt>Score</dt>
       <dd>Hvor nær gearet er BiS, målt i stats med WoWSims' vekter. Bedre enn BiS teller fullt. Enchants og trinkets er ikke med.</dd>
     </dl>`;
 }
@@ -553,7 +553,7 @@ function renderGrid() {
     <thead><tr>
       <th class="g-name" scope="col">Raider</th>
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
-      <th class="g-num" scope="col" aria-sort="${state.byBis ? 'descending' : 'none'}"><span class="g-num__head"><button class="g-sort${state.byBis ? ' is-on' : ''}" type="button" data-sort-bis aria-pressed="${state.byBis}" title="${state.byBis ? 'Tilbake til klasse' : 'Nærmest BiS først'}">${state.byBis ? tabler('sortDescending', 'g-sort__icon') : ''}BiS</button><button class="info-btn info-btn--small" type="button" aria-label="Om dataene" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
+      <th class="g-num" scope="col" aria-sort="${state.byBis ? 'descending' : 'none'}"><span class="g-num__head"><button class="g-sort${state.byBis ? ' is-on' : ''}" type="button" data-sort-bis aria-pressed="${state.byBis}" title="${state.byBis ? 'Tilbake til klasse' : 'Høyest score først'}">${state.byBis ? tabler('sortDescending', 'g-sort__icon') : ''}Score</button><button class="info-btn info-btn--small" type="button" aria-label="Om dataene" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
     </tr></thead>
     ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">Ingen har et item med det navnet som BiS.</td></tr></tbody>`}
     <tbody>${rows.map((r) => gridRow(r, hitsOf(r))).join('')}</tbody>`;
