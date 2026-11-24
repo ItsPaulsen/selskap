@@ -10,7 +10,7 @@ import { $, esc, ICON_URL, tabler, menu, sheetInit, showSheet, infoPopover, drag
 import { itemTooltip, tooltipBody, itemTips, itemUrl } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 import { GEAR_SLOTS } from './officer-rules.mjs';
-import { lootTable, wantedBy, targetItems, takers, isOwn, isRaidLoot, released, raidZones, isTwoHand, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, isOwn, isRaidLoot, released, raidZones, isTwoHand, listReady, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
 import { raidToken, phaseLabel, PRE_RAID } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
@@ -22,6 +22,8 @@ const QUALITY = ['POOR', 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'LEG
 // The grid's columns (WoWSims' slot order) and their names in the sheet
 const SLOT_SHORT = ['Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Ring', 'Ring', 'Trinket', 'Trinket', 'Main', 'Off', 'Ranged'];
 const SLOT_NAMES = ['Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Ring 1', 'Ring 2', 'Trinket 1', 'Trinket 2', 'Main hand', 'Off hand', 'Ranged'];
+// What goes in a slot, for "Beste for ring" and "Søk etter ring": the name without its number
+const slotKind = (slot) => SLOT_NAMES[slot].replace(/ \d$/, '').toLowerCase();
 // An item's slot by its WoWSims type (and for weapons how it's held), for the item's sheet
 const TYPE_SLOT = { 1: 'Head', 2: 'Neck', 3: 'Shoulder', 4: 'Back', 5: 'Chest', 6: 'Wrist', 7: 'Hands', 8: 'Waist', 9: 'Legs', 10: 'Feet', 11: 'Ring', 12: 'Trinket', 14: 'Ranged' };
 const HAND_SLOT = { 1: 'Main hand', 2: 'One-hand', 3: 'Off hand', 4: 'Two-hand' };
@@ -198,7 +200,7 @@ function bisInfo(pop) {
       <dt>BiS</dt>
       <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a> ${esc(stop(`(${repo})${loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''}`))} Følger WoWSims av seg selv; det offiserer endrer, blir stående.</dd>
       <dt>Prosent</dt>
-      <dd>Hvor nær gearet er BiS, målt i stats med WoWSims' vekter, så et nesten like godt item teller nesten fullt. Er det man har bedre enn BiS-itemet, teller den sloten fullt. Uten enchants og trinkets. Specs uten vekter viser antall BiS-items.</dd>
+      <dd>Hvor nær gearet er BiS, målt i stats med WoWSims' vekter. Bedre enn BiS teller fullt. Enchants og trinkets er ikke med.</dd>
     </dl>`;
 }
 
@@ -291,9 +293,9 @@ const itemSearchNow = () => {
   return itemSearchCache.search;
 };
 const searchMatch = (r) => rowMatches(searchTerms(state.search), itemSearchNow(), '', targetNames(r));
-// In the grid: raiders whose spec WoWSims has a BiS list and stat weights for (the others' lists
-// are unfinished or missing, and have no %); the note under it names who's left out
-const inGrid = (r) => Boolean(r.set && r.weights);
+// In the grid: raiders whose spec WoWSims has a BiS list and stat weights for, the list ready
+// (listReady: not mostly gear that isn't out); the others' lists are unfinished or missing
+const inGrid = (r) => Boolean(r.set && r.weights) && listReady(r);
 const shownRows = () => table.rows.filter((r) => inGrid(r) && searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)).sort(gridOrder);
 // How far along a raider's gear is, 0 to 1: their gear's worth against BiS (gearShare), else
 // the share of BiS pieces they have
@@ -530,7 +532,7 @@ let gridFade = () => {};
 function renderGridNote() {
   const note = $('#loot-meta');
   note.hidden = table.rows.every(inGrid);
-  note.textContent = 'Kun specs med BiS-lister og vekter fra WoWSims';
+  note.textContent = 'Kun specs WoWSims har ferdige BiS-lister og vekter for';
 }
 
 function renderGrid() {
@@ -705,10 +707,9 @@ function editorHtml(row, c) {
     editing = { key: row.key, slot: c.slot, query: '', readOnly: true };
     return `
     <section class="target-edit" aria-labelledby="edit-title">
-      <h3 class="sheet-sub sheet-sub--noted" id="edit-title">Beste for ${esc(SLOT_NAMES[c.slot].toLowerCase())}</h3>
-      <p class="sub-note">WoWSims-valg øverst, så etter stats for speccen</p>
+      <h3 class="sheet-sub" id="edit-title"><span class="sheet-sub__head">Beste for ${esc(slotKind(c.slot))}<button class="info-btn info-btn--small" type="button" aria-label="Om listen" popovertarget="rank-info">${tabler('info', 'info-btn__icon')}</button></span></h3>
       <div class="edit-search">
-        <input type="search" data-edit-search placeholder="Søk etter ${esc(SLOT_NAMES[c.slot].toLowerCase())}" aria-label="Søk etter item" autocomplete="off" spellcheck="false">
+        <input type="search" data-edit-search placeholder="Søk etter ${esc(slotKind(c.slot))}" aria-label="Søk etter item" autocomplete="off" spellcheck="false">
       </div>
       ${handChips(row, c)}
       <ul class="pick-list" role="list" aria-label="Items" data-pick-list>${pickList()}</ul>
@@ -720,7 +721,7 @@ function editorHtml(row, c) {
     <section class="target-edit" aria-labelledby="edit-title">
       <h3 class="sheet-sub" id="edit-title">Endre BiS</h3>
       <div class="edit-search">
-        <input type="search" data-edit-search placeholder="Søk etter ${esc(SLOT_NAMES[c.slot].toLowerCase())}" aria-label="Søk etter item" autocomplete="off" spellcheck="false">
+        <input type="search" data-edit-search placeholder="Søk etter ${esc(slotKind(c.slot))}" aria-label="Søk etter item" autocomplete="off" spellcheck="false">
       </div>
       ${handChips(row, c)}
       <ul class="pick-list" role="listbox" aria-label="Items" data-pick-list>${pickList()}</ul>
@@ -1047,6 +1048,10 @@ async function init() {
   // An old link to the item dropped view (?drop): the page has one view now
   if (location.search === '?drop') history.replaceState(null, '', location.pathname);
   infoPopover(() => document.querySelector('[popovertarget="bis-info"]'), $('#bis-info'), bisInfo);
+  // The slot list's ranking, by its heading in the cell sheet (redrawn with the sheet)
+  infoPopover(() => document.querySelector('[popovertarget="rank-info"]'), $('#rank-info'), (pop) => {
+    pop.textContent = 'WoWSims\' valg øverst, så resten etter hvor mye statsene er verdt for speccen.';
+  });
   const lockInfo = document.querySelector('[data-lockout-info]');
   lockInfo.innerHTML = tabler('info', 'info-btn__icon');
   infoPopover(lockInfo, $('#lockout-info'), lockoutInfo);

@@ -138,6 +138,11 @@ export function upgrade(loot, weights, worn, slot, targetId) {
   return (after - before) / total;
 }
 
+// Whether a raider's WoWSims list is far enough along to show: at most a quarter of its slots
+// hidden (not out yet, PvP rank, the other faction's). Forever's bear list wants PvP and
+// later-phase gear in 6 of 15 and isn't
+export const listReady = (row) => row.bis.hidden <= (row.bis.of + row.bis.hidden) / 4;
+
 // How close what they wear is to their BiS, as a share of its worth (0.97 = 97 %): both scored
 // with the spec's weights (score), so a near-BiS item counts for its stats, not its name. Each
 // slot is measured against the better of the two, so an item that beats the list's (an
@@ -264,6 +269,9 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     row.bis = {
       have: targets.filter((c) => c.has).length,
       of: targets.length,
+      // WoWSims' picks that can't be a target (not out yet, the other faction's), for whether
+      // the list is ready (listReady)
+      hidden: row.cells.filter((c) => c.hidden).length,
       share: gearShare(loot, row.weights, row.worn, row.cells.map((c) => (c.hidden ? null : c.item))),
     };
   }

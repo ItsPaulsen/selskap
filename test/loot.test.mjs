@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, listReady, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
@@ -98,7 +98,7 @@ test('the table: targets, what they have, competition and BiS counts', () => {
   assert.deepEqual(status(rb), { 100: 'obtained', 101: 'own', 110: 'obtained', 111: 'competition', 112: 'open' });
   // Every target counts toward BiS, the crafted neck (101) too. Worth: head 10 + rings 5 + 8
   // against BiS's head 20, neck 0, rings 10 + 12 (trinket 112 left out)
-  assert.deepEqual(ra.bis, { have: 1, of: 5, share: 23 / 42 });
+  assert.deepEqual(ra.bis, { have: 1, of: 5, share: 23 / 42, hidden: 0 });
   // Targets first worn since Wednesday's reset
   assert.deepEqual(ra.lockout, [112]);
   assert.deepEqual(rb.lockout, []);
@@ -211,6 +211,10 @@ test("items not out yet (a later phase than WoWSims' current one) are no one's t
   const [row] = lootTable({ loot: later, members: [a], seen: null, phase: 1, config, now: NOW }).rows;
   assert.deepEqual([row.cells[0].item, row.cells[0].hidden], [0, { item: 100, why: 'later' }]);
   assert.equal(row.bis.of, 4);
+  assert.equal(row.bis.hidden, 1);
+  // 1 of 5 hidden: ready; more than a quarter: not
+  assert.equal(listReady(row), true);
+  assert.equal(listReady({ bis: { of: 9, hidden: 6 } }), false);
   assert.ok(!slotCandidates(later, row, 0).some((c) => c.id === 100));
   // PvP rank gear waits for config.json's pvpGear, or for someone in the guild to wear it
   const pvp = { ...loot, items: { ...loot.items, 300: item({ sources: [{ kind: 'pvp' }] }) } };
@@ -262,7 +266,7 @@ test('before raiding: no competition, nothing new this lockout, BiS still counte
   const { rows } = lootTable({ loot, members: [a, b], seen, phase: 1, config: { ...config, raidZones: [] }, now: NOW });
   assert.ok(rows.every((r) => r.cells.every((c) => !c.item || c.status === 'own')));
   assert.deepEqual(rows[0].lockout, []);
-  assert.deepEqual(rows[0].bis, { have: 1, of: 5, share: 20 / 42 });
+  assert.deepEqual(rows[0].bis, { have: 1, of: 5, share: 20 / 42, hidden: 0 });
 });
 
 test('wanted by: needs first, fewest BiS first, has-it last; search counts', () => {
@@ -445,7 +449,7 @@ test('a crafted item they have stays their own: green is raid loot the officers 
   assert.equal(row.cells[1].has, true);
   assert.equal(row.cells[1].status, 'own');
   // It counts toward BiS (how far along their gear is)
-  assert.deepEqual(row.bis, { have: 1, of: 5, share: 0 });
+  assert.deepEqual(row.bis, { have: 1, of: 5, share: 0, hidden: 0 });
   // Nor new loot this lockout, worn for the first time today
   const seen = { chars: { 1: { 101: new Date(NOW - 3600e3).toISOString() } } };
   assert.deepEqual(lootTable({ loot, members: [a], seen, phase: 1, config, now: NOW }).rows[0].lockout, []);

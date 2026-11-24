@@ -176,6 +176,9 @@
         <div class="scroll-area__viewport sheet__scroll"><div class="cell-detail"></div></div>
         <div class="scroll-area__bar" aria-hidden="true"><div class="scroll-area__thumb"></div></div>
       </div>
+      <!-- How the slot's list is ranked (its heading's info button, loot.js rankInfo): in the
+           sheet, as a modal dialog leaves what's outside it inert -->
+      <div class="popover popover--panel" id="rank-info" popover></div>
     </div>
     <!-- Fjern asks first, in a bubble at the button (as Apple's confirmation popovers), not a
          dialog over the sheet. Inside the sheet: outside it, the modal sheet makes it inert -->
