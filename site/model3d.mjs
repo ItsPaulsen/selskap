@@ -4,8 +4,14 @@
 // the first open view that has a character, never before.
 
 // The character model by race and gender: Classic's races (1 to 9) have models 1 to 18, the
-// male first (the game's ChrRaceXChrModel). Newer races aren't in the viewer's set: null
-const modelId = (look) => (look.race >= 1 && look.race <= 9 ? look.race * 2 - 1 + (look.female ? 1 : 0) : null);
+// male first (the game's ChrRaceXChrModel), and Forever's Windshaper Skyborne (race 95 in
+// Wowhead's data, 96 in Blizzard's; one faction each, as Pandaren have) models 218 and 219.
+// Other races aren't in the viewer's set: null
+const NEWER_RACES = { 95: 218, 96: 218 };
+const modelId = (look) => {
+  const male = look.race >= 1 && look.race <= 9 ? look.race * 2 - 1 : NEWER_RACES[look.race];
+  return male ? male + (look.female ? 1 : 0) : null;
+};
 
 // What the viewer needs for a character, or null when it can't draw them: env is config.json's
 // modelviewer, the viewer's game data ("classicplus": Wowhead's WoW Forever models; "live" has
