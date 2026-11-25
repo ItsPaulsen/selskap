@@ -5,6 +5,7 @@
 import fs from 'node:fs/promises';
 import { connect, staticNamespace, guildPath, characterPath, fullName } from './blizzard.mjs';
 import { updateOfficerData, dataSource } from './officer.mjs';
+import { withoutFishingPole } from './gear.mjs';
 import { backupLootEdits } from './loot-backup.mjs';
 import { fetchParses } from './parses.mjs';
 import { newEvents, masterTime } from './events.mjs';
@@ -178,7 +179,8 @@ const logins = {};
 await pool(geared, async (m) => {
   try {
     const eq = await api(`${characterPath(cfg, m.slug)}/equipment`);
-    m.gear = eq ? eq.equipped_items.map(slimItem) : null;
+    // A fishing pole in hand keeps the last run's weapons (scripts/gear.mjs)
+    m.gear = withoutFishingPole(eq ? eq.equipped_items.map(slimItem) : null, before.get(m.slug)?.gear);
   } catch (err) {
     keep(m, ['gear'], 'Gear', err);
   }
