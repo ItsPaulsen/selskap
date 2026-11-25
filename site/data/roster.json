@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-25T19:18:27.674Z",
- "checkedAt": "2026-11-25T19:18:27.674Z",
+ "updatedAt": "2026-11-25T20:18:12.671Z",
+ "checkedAt": "2026-11-25T20:18:12.671Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1957,16 +1957,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/208/48366544-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 21"
+    "trees": "Arms 22"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 21
+      "Arms": 22
      },
      "taken": {
+      "135475": 1,
       "135476": 1,
       "135478": 2,
       "135479": 2,
@@ -2231,17 +2232,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 21"
+    "trees": "Restoration 22"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 21
+      "Restoration": 22
      },
      "taken": {
-      "134372": 1,
+      "134372": 2,
       "134373": 1,
       "134375": 3,
       "134377": 5,
@@ -4441,7 +4442,7 @@
      "icon": "135466"
     }
    ],
-   "ilvl": 19,
+   "ilvl": null,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/115/19968627-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/115/19968627-avatar.jpg",
    "spec": {
@@ -9527,7 +9528,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/131/6896771-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Retribution 17"
+    "trees": "Protection 31, Retribution 18"
    },
    "talents": [
     {
@@ -9535,7 +9536,7 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Retribution": 17
+      "Retribution": 18
      },
      "taken": {
       "135150": 1,
@@ -9546,6 +9547,7 @@
       "135159": 3,
       "135162": 2,
       "135163": 3,
+      "135228": 1,
       "135229": 2,
       "135230": 1,
       "135231": 3,
@@ -10925,16 +10927,16 @@
     },
     {
      "slot": "NECK",
-     "id": 19159,
-     "name": "Woven Ivy Necklace",
+     "id": 11755,
+     "name": "Verek's Collar",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134196"
+     "ilvl": 56,
+     "icon": "133684"
     },
     {
      "slot": "SHOULDER",
@@ -11089,6 +11091,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 17774,
+     "name": "Mark of the Chosen",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 48,
+     "icon": "133441"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 19120,
      "name": "Rune of the Guard Captain",
      "quality": "UNCOMMON",
@@ -11099,19 +11114,6 @@
      "set": null,
      "ilvl": 51,
      "icon": "134420"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 51,
-     "icon": "134891"
     },
     {
      "slot": "BACK",
@@ -11147,19 +11149,19 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 17705,
-     "name": "Thrash Blade",
+     "id": 279831,
+     "name": "Fatebound Buckler",
      "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": "Stamina +5",
+     "enchantId": 852,
      "set": null,
-     "ilvl": 53,
-     "modelSlot": 22,
-     "modelItem": 281293,
-     "icon": "135346",
-     "display": 28458
+     "ilvl": 55,
+     "modelSlot": 14,
+     "modelItem": 9661,
+     "icon": "134948",
+     "display": 20900
     },
     {
      "slot": "RANGED",
@@ -11188,16 +11190,41 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 49,
+   "ilvl": null,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-avatar.jpg",
    "spec": {
-    "name": "Fury",
-    "trees": "Fury 35, Arms 9"
+    "name": "Protection",
+    "trees": "Protection 31, Fury 14"
    },
    "talents": [
     {
      "active": true,
+     "name": "Protection",
+     "points": {
+      "Protection": 31,
+      "Fury": 14
+     },
+     "taken": {
+      "135462": 4,
+      "135468": 5,
+      "135470": 5,
+      "135490": 1,
+      "135492": 3,
+      "135493": 5,
+      "135496": 1,
+      "135497": 1,
+      "135500": 3,
+      "135501": 1,
+      "135502": 2,
+      "135503": 3,
+      "135506": 3,
+      "135507": 5,
+      "142602": 3
+     }
+    },
+    {
+     "active": false,
      "name": "Fury",
      "points": {
       "Fury": 35,
@@ -11219,31 +11246,6 @@
       "135508": 2,
       "135509": 2,
       "145966": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Protection",
-     "points": {
-      "Protection": 31,
-      "Fury": 13
-     },
-     "taken": {
-      "135462": 3,
-      "135468": 5,
-      "135470": 5,
-      "135490": 1,
-      "135492": 3,
-      "135493": 5,
-      "135496": 1,
-      "135497": 1,
-      "135500": 3,
-      "135501": 1,
-      "135502": 2,
-      "135503": 3,
-      "135506": 3,
-      "135507": 5,
-      "142602": 3
      }
     }
    ],
@@ -11290,7 +11292,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-24T21:18:03.500Z",
+    "at": "2026-11-25T20:18:09.678Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -11450,19 +11452,6 @@
      },
      {
       "slot": "TRINKET_1",
-      "id": 19120,
-      "name": "Rune of the Guard Captain",
-      "quality": "UNCOMMON",
-      "itemClass": 4,
-      "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
-      "set": null,
-      "ilvl": 51,
-      "icon": "134420"
-     },
-     {
-      "slot": "TRINKET_2",
       "id": 17774,
       "name": "Mark of the Chosen",
       "quality": "UNCOMMON",
@@ -11473,6 +11462,19 @@
       "set": null,
       "ilvl": 48,
       "icon": "133441"
+     },
+     {
+      "slot": "TRINKET_2",
+      "id": 19120,
+      "name": "Rune of the Guard Captain",
+      "quality": "UNCOMMON",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 51,
+      "icon": "134420"
      },
      {
       "slot": "BACK",
@@ -12926,7 +12928,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (1/8)",
+     "set": "Shadowcraft Armor (2/8)",
      "ilvl": 60,
      "modelSlot": 3,
      "modelItem": 271754,
@@ -12996,18 +12998,18 @@
     },
     {
      "slot": "FEET",
-     "id": 13210,
-     "name": "Pads of the Dread Wolf",
+     "id": 16711,
+     "name": "Shadowcraft Boots",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 60,
+     "set": "Shadowcraft Armor (2/8)",
+     "ilvl": 59,
      "modelSlot": 8,
      "modelItem": 271747,
-     "icon": "132592",
+     "icon": "132542",
      "display": 735675
     },
     {
@@ -13915,7 +13917,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-25T19:18:22.058Z",
+    "at": "2026-11-25T20:18:09.678Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14785,18 +14787,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 5964,
-     "name": "Barbaric Shoulders",
+     "id": 15395,
+     "name": "Jadefire Epaulets of Agility",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
+     "ilvl": null,
      "modelSlot": 3,
      "modelItem": 4721,
-     "icon": "135039",
+     "icon": "135049",
      "display": 4491
     },
     {
@@ -14864,18 +14866,18 @@
     },
     {
      "slot": "FEET",
-     "id": 6420,
-     "name": "Glyphed Boots",
+     "id": 9633,
+     "name": "Jangdor's Handcrafted Boots",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +4 and Armor +32",
      "enchantId": 8487,
      "set": null,
-     "ilvl": 39,
+     "ilvl": 45,
      "modelSlot": 8,
      "modelItem": 251963,
-     "icon": "132542",
+     "icon": "132539",
      "display": 737788
     },
     {
@@ -15023,19 +15025,19 @@
      "icon": "135422"
     }
    ],
-   "ilvl": 46,
+   "ilvl": null,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/15/13493263-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/15/13493263-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 33, Assassination 5"
+    "trees": "Combat 34, Assassination 5"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 33,
+      "Combat": 34,
       "Assassination": 5
      },
      "taken": {
@@ -15050,7 +15052,7 @@
       "135266": 2,
       "135267": 3,
       "135268": 3,
-      "135270": 4,
+      "135270": 5,
       "135271": 2,
       "145370": 1,
       "145965": 2
@@ -16772,7 +16774,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-25T19:18:22.057Z",
+    "at": "2026-11-25T20:18:09.678Z",
     "gear": [
      {
       "slot": "HEAD",
