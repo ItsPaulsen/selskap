@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-25T17:18:15.782Z",
- "checkedAt": "2026-11-25T17:18:15.782Z",
+ "updatedAt": "2026-11-25T18:18:22.665Z",
+ "checkedAt": "2026-11-25T18:18:22.665Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3110,7 +3110,7 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 54,
+   "ilvl": null,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-avatar.jpg",
    "spec": {
@@ -5248,16 +5248,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 275043,
-     "name": "Bloodmaster's Ring",
-     "quality": "RARE",
+     "id": 12038,
+     "name": "Lagrave's Seal",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
-     "icon": "133367"
+     "ilvl": 54,
+     "icon": "133345"
     },
     {
      "slot": "FINGER_2",
@@ -5274,16 +5274,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11122,
-     "name": "Carrot on a Stick",
-     "quality": "UNCOMMON",
+     "id": 11819,
+     "name": "Second Wind",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "134010"
+     "ilvl": null,
+     "icon": "133439"
     },
     {
      "slot": "TRINKET_2",
@@ -5315,19 +5315,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 279853,
-     "name": "Stick No Rock",
+     "id": 11932,
+     "name": "Guiding Stave of Wisdom",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
+     "ilvl": null,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135159",
-     "display": 741073
+     "icon": "135167",
+     "display": 1926
     },
     {
      "slot": "RANGED",
@@ -5343,16 +5343,42 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 49,
+   "ilvl": null,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/16/7909648-avatar.jpg",
    "spec": {
-    "name": "Restoration",
-    "trees": "Restoration 35, Balance 9"
+    "name": "Balance",
+    "trees": "Balance 32, Restoration 13"
    },
    "talents": [
     {
      "active": true,
+     "name": "Balance",
+     "points": {
+      "Balance": 32,
+      "Restoration": 13
+     },
+     "taken": {
+      "134381": 3,
+      "134383": 5,
+      "134384": 5,
+      "134386": 3,
+      "134388": 2,
+      "134389": 1,
+      "134390": 2,
+      "134391": 1,
+      "134392": 2,
+      "134393": 5,
+      "134394": 5,
+      "134395": 1,
+      "134396": 3,
+      "134397": 1,
+      "134398": 1,
+      "134418": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Restoration",
      "points": {
       "Restoration": 35,
@@ -5374,31 +5400,6 @@
       "134386": 2,
       "134388": 2,
       "134419": 5
-     }
-    },
-    {
-     "active": false,
-     "name": "Balance",
-     "points": {
-      "Balance": 31,
-      "Restoration": 13
-     },
-     "taken": {
-      "134381": 3,
-      "134383": 5,
-      "134384": 5,
-      "134386": 3,
-      "134388": 2,
-      "134389": 1,
-      "134390": 2,
-      "134391": 1,
-      "134392": 2,
-      "134393": 5,
-      "134394": 5,
-      "134395": 1,
-      "134396": 3,
-      "134398": 1,
-      "134418": 5
      }
     }
    ],
@@ -6358,18 +6359,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 279391,
-     "name": "Taurajo Headband",
-     "quality": "COMMON",
+     "id": 6686,
+     "name": "Tusken Helm",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 34,
      "modelSlot": 1,
-     "icon": "133693",
-     "display": 744819
+     "icon": "133077",
+     "display": 15492
     },
     {
      "slot": "SHOULDER",
@@ -6403,18 +6404,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 270043,
-     "name": "Dreamer's Chestguard",
-     "quality": "RARE",
+     "id": 14751,
+     "name": "Slayer's Surcoat",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
+     "ilvl": null,
      "modelSlot": 5,
-     "icon": "132716",
-     "display": 6298
+     "icon": "132629",
+     "display": 24348
     },
     {
      "slot": "WAIST",
@@ -6448,18 +6449,18 @@
     },
     {
      "slot": "FEET",
-     "id": 6459,
-     "name": "Savage Trodders",
-     "quality": "RARE",
+     "id": 3741,
+     "name": "Stomping Boots",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 24,
      "modelSlot": 8,
-     "icon": "132535",
-     "display": 11935
+     "icon": "132542",
+     "display": 17164
     },
     {
      "slot": "WRIST",
@@ -6506,16 +6507,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 17694,
-     "name": "Band of the Fist",
-     "quality": "UNCOMMON",
+     "id": 6414,
+     "name": "Seal of Sylvanas",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
-     "icon": "133344"
+     "ilvl": 29,
+     "icon": "133357"
     },
     {
      "slot": "BACK",
@@ -6549,26 +6550,26 @@
      "display": 730054
     }
    ],
-   "ilvl": 21,
+   "ilvl": null,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/185/119754681-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/185/119754681-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 18"
+    "trees": "Retribution 20"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 18
+      "Retribution": 20
      },
      "taken": {
       "135226": 1,
-      "135227": 2,
+      "135227": 3,
       "135229": 2,
       "135230": 1,
-      "135231": 2,
+      "135231": 3,
       "135233": 3,
       "135235": 2,
       "135237": 5
@@ -9832,8 +9833,8 @@
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Mace",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Fiery Weapon",
+     "enchantId": 803,
      "set": null,
      "ilvl": 40,
      "twoHand": true,
@@ -9855,7 +9856,7 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 32,
+   "ilvl": null,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-avatar.jpg",
    "spec": {
@@ -10179,7 +10180,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/240/8743920-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 31, Enhancement 3"
+    "trees": "Restoration 31, Enhancement 4"
    },
    "talents": [
     {
@@ -10187,7 +10188,7 @@
      "name": "Restoration",
      "points": {
       "Restoration": 31,
-      "Enhancement": 3
+      "Enhancement": 4
      },
      "taken": {
       "134185": 1,
@@ -10202,7 +10203,7 @@
       "134195": 3,
       "134199": 4,
       "134200": 5,
-      "134214": 3
+      "134214": 4
      }
     }
    ],
@@ -12217,7 +12218,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-25T17:18:13.452Z",
+    "at": "2026-11-25T18:18:19.433Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -13899,7 +13900,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-25T17:18:13.452Z",
+    "at": "2026-11-25T18:18:19.433Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15593,19 +15594,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6365,
-     "name": "Strong Fishing Pole",
-     "quality": "COMMON",
+     "id": 16886,
+     "name": "Outlaw Sabre",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Fishing Pole",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "132932",
-     "display": 7453
+     "ilvl": null,
+     "modelSlot": 21,
+     "icon": "135343",
+     "display": 28586
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 6725,
+     "name": "Marbled Buckler",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "modelSlot": 14,
+     "icon": "134956",
+     "display": 18469
     },
     {
      "slot": "RANGED",
@@ -15634,23 +15649,23 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 29,
+   "ilvl": null,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/70/14113094-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/70/14113094-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 26"
+    "trees": "Protection 27"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 26
+      "Protection": 27
      },
      "taken": {
       "135492": 3,
-      "135493": 1,
+      "135493": 2,
       "135495": 1,
       "135496": 1,
       "135497": 1,
@@ -16742,7 +16757,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-25T17:18:13.451Z",
+    "at": "2026-11-25T18:18:19.432Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19662,7 +19677,7 @@
      "display": 744529
     }
    ],
-   "ilvl": 56,
+   "ilvl": null,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-avatar.jpg",
    "spec": {
@@ -21711,14 +21726,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/187/10922171-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 34"
+    "trees": "Affliction 35"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 34
+      "Affliction": 35
      },
      "taken": {
       "135440": 1,
@@ -21733,7 +21748,7 @@
       "135454": 2,
       "135455": 5,
       "135456": 5,
-      "142628": 3
+      "142628": 4
      }
     }
    ],
