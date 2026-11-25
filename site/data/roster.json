@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-25T03:18:14.330Z",
- "checkedAt": "2026-11-25T03:18:14.330Z",
+ "updatedAt": "2026-11-25T04:15:06.150Z",
+ "checkedAt": "2026-11-25T04:15:06.150Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1739,6 +1739,21 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 6389,
+     "name": "Glimmering Mail Coif",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "modelSlot": 1,
+     "icon": "133141",
+     "display": 15301
+    },
+    {
      "slot": "NECK",
      "id": 273088,
      "name": "Snake Eye Kaleidoscope",
@@ -1753,18 +1768,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 1744,
-     "name": "Laced Mail Shoulderpads",
-     "quality": "POOR",
+     "id": 9817,
+     "name": "Fortified Spaulders of the Beast",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 26,
      "modelSlot": 3,
      "icon": "135038",
-     "display": 6914
+     "display": 5381
     },
     {
      "slot": "SHIRT",
@@ -1798,18 +1813,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 2857,
-     "name": "Runed Copper Belt",
+     "id": 9840,
+     "name": "Banded Girdle of the Beast",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": null,
      "modelSlot": 6,
-     "icon": "132492",
-     "display": 19499
+     "icon": "132495",
+     "display": 27777
     },
     {
      "slot": "LEGS",
@@ -1820,7 +1835,7 @@
      "subclass": "Leather",
      "enchant": "Stamina +3 and Armor +24",
      "enchantId": 8484,
-     "set": "Embrace of the Viper (2/5)",
+     "set": "Embrace of the Viper (1/5)",
      "ilvl": 22,
      "modelSlot": 7,
      "icon": "134591",
@@ -1828,48 +1843,48 @@
     },
     {
      "slot": "FEET",
-     "id": 6459,
-     "name": "Savage Trodders",
-     "quality": "RARE",
+     "id": 15534,
+     "name": "Wicked Chain Boots of the Beast",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
-     "ilvl": 23,
+     "ilvl": null,
      "modelSlot": 8,
-     "icon": "132535",
-     "display": 11935
+     "icon": "132541",
+     "display": 23365
     },
     {
      "slot": "WRIST",
-     "id": 286981,
-     "name": "Death Bindings",
+     "id": 270032,
+     "name": "Cultist's Armguards",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 21,
+     "ilvl": 29,
      "modelSlot": 9,
-     "icon": "132605",
-     "display": 26928
+     "icon": "132611",
+     "display": 11343
     },
     {
      "slot": "HANDS",
-     "id": 10413,
-     "name": "Gloves of the Fang",
+     "id": 4253,
+     "name": "Toughened Leather Gloves",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +3 and Armor +24",
      "enchantId": 8484,
-     "set": "Embrace of the Viper (2/5)",
-     "ilvl": 19,
+     "set": null,
+     "ilvl": 27,
      "modelSlot": 10,
-     "icon": "132952",
-     "display": 11844
+     "icon": "132958",
+     "display": 2361
     },
     {
      "slot": "FINGER_1",
@@ -1886,16 +1901,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 279867,
-     "name": "Slain Baron's Signet",
+     "id": 17694,
+     "name": "Band of the Fist",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
-     "icon": "133361"
+     "ilvl": 28,
+     "icon": "133344"
     },
     {
      "slot": "BACK",
@@ -1914,19 +1929,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 270018,
-     "name": "Hammerbone",
+     "id": 6909,
+     "name": "Strike of the Hydra",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Sword",
      "enchant": "Weapon Damage +4",
      "enchantId": 805,
      "set": null,
-     "ilvl": 24,
+     "ilvl": null,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133052",
-     "display": 19545
+     "icon": "135352",
+     "display": 20185
     },
     {
      "slot": "RANGED",
@@ -1942,23 +1957,24 @@
      "icon": "135641"
     }
    ],
-   "ilvl": 16,
+   "ilvl": null,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/208/48366544-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/208/48366544-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 19"
+    "trees": "Arms 21"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 19
+      "Arms": 21
      },
      "taken": {
+      "135476": 1,
       "135478": 2,
-      "135479": 1,
+      "135479": 2,
       "135480": 1,
       "135481": 3,
       "135482": 1,
@@ -2027,48 +2043,48 @@
    "gear": [
     {
      "slot": "SHOULDER",
-     "id": 17695,
-     "name": "Chestnut Mantle",
+     "id": 3324,
+     "name": "Ghostly Mantle",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
+     "ilvl": 27,
      "modelSlot": 3,
      "icon": "135040",
-     "display": 12713
+     "display": 21457
     },
     {
      "slot": "CHEST",
-     "id": 270043,
-     "name": "Dreamer's Chestguard",
+     "id": 6324,
+     "name": "Robes of Arugal",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "modelSlot": 20,
+     "icon": "132672",
+     "display": 11528
+    },
+    {
+     "slot": "WAIST",
+     "id": 6319,
+     "name": "Girdle of the Blindwatcher",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
-     "modelSlot": 5,
-     "icon": "132716",
-     "display": 6298
-    },
-    {
-     "slot": "WAIST",
-     "id": 14373,
-     "name": "Sanguine Belt",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 25,
+     "ilvl": null,
      "modelSlot": 6,
      "icon": "132492",
-     "display": 9401
+     "display": 7761
     },
     {
      "slot": "LEGS",
@@ -2215,21 +2231,22 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 18,
+   "ilvl": null,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 20"
+    "trees": "Restoration 21"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 20
+      "Restoration": 21
      },
      "taken": {
+      "134372": 1,
       "134373": 1,
       "134375": 3,
       "134377": 5,
@@ -7903,32 +7920,32 @@
     },
     {
      "slot": "CHEST",
-     "id": 9623,
-     "name": "Civinad Robes",
+     "id": 18385,
+     "name": "Robe of Everlasting Night",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +8",
-     "enchantId": 908,
+     "enchant": "Intellect +8",
+     "enchantId": 913,
      "set": null,
-     "ilvl": 37,
+     "ilvl": null,
      "modelSlot": 20,
      "modelItem": 6324,
-     "icon": "132659",
+     "icon": "132692",
      "display": 11528
     },
     {
      "slot": "WAIST",
-     "id": 286429,
-     "name": "Big-Belly Belt",
+     "id": 18327,
+     "name": "Whipvine Cord",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
-     "icon": "132494"
+     "ilvl": null,
+     "icon": "132506"
     },
     {
      "slot": "LEGS",
@@ -8017,29 +8034,29 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11122,
-     "name": "Carrot on a Stick",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 50,
-     "icon": "134010"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 274648,
-     "name": "The Desert Rose",
+     "id": 11832,
+     "name": "Burst of Knowledge",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
-     "icon": "134128"
+     "ilvl": 58,
+     "icon": "133282"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 11819,
+     "name": "Second Wind",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "icon": "133439"
     },
     {
      "slot": "BACK",
@@ -8088,16 +8105,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 10836,
-     "name": "Rod of Corrosion",
+     "id": 22254,
+     "name": "Wand of Eternal Light",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 56,
-     "icon": "135466"
+     "ilvl": 57,
+     "icon": "135464"
     },
     {
      "slot": "AMMO",
@@ -8113,7 +8130,7 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 53,
+   "ilvl": null,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-avatar.jpg",
    "spec": {
@@ -12206,7 +12223,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-25T03:18:11.918Z",
+    "at": "2026-11-25T04:15:04.570Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -13888,7 +13905,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-25T03:18:11.917Z",
+    "at": "2026-11-25T04:15:04.570Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16731,7 +16748,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-25T03:18:11.917Z",
+    "at": "2026-11-25T04:15:04.570Z",
     "gear": [
      {
       "slot": "HEAD",
