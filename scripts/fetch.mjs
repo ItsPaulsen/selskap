@@ -5,7 +5,7 @@
 import fs from 'node:fs/promises';
 import { connect, staticNamespace, guildPath, characterPath, fullName } from './blizzard.mjs';
 import { updateOfficerData, dataSource } from './officer.mjs';
-import { withoutFishingPole } from './gear.mjs';
+import { keepRealGear } from './gear.mjs';
 import { backupLootEdits } from './loot-backup.mjs';
 import { fetchParses } from './parses.mjs';
 import { newEvents, masterTime } from './events.mjs';
@@ -179,10 +179,14 @@ const logins = {};
 await pool(geared, async (m) => {
   try {
     const eq = await api(`${characterPath(cfg, m.slug)}/equipment`);
-    // A fishing pole in hand keeps the last run's weapons (scripts/gear.mjs)
-    m.gear = withoutFishingPole(eq ? eq.equipped_items.map(slimItem) : null, before.get(m.slug)?.gear);
+    // A utility swap (a fishing pole, Carrot on a Stick, an item far below the last one) keeps
+    // the last run's item; held: what's being held back, for how long (scripts/gear.mjs)
+    const old = before.get(m.slug);
+    const real = keepRealGear(eq ? eq.equipped_items.map(slimItem) : null, old?.gear, old?.held);
+    m.gear = real.gear;
+    if (Object.keys(real.held).length) m.held = real.held;
   } catch (err) {
-    keep(m, ['gear'], 'Gear', err);
+    keep(m, ['gear', 'held'], 'Gear', err);
   }
   try {
     const profile = await api(characterPath(cfg, m.slug));

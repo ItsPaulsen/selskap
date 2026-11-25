@@ -2,24 +2,47 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isFishingPole, withoutFishingPole } from '../scripts/gear.mjs';
+import { isFishingPole, keepRealGear } from '../scripts/gear.mjs';
 
-const pole = { slot: 'MAIN_HAND', id: 19022, name: "Nat Pagle's Extreme Angler FC-5000", subclass: 'Fishing Pole' };
-const sword = { slot: 'MAIN_HAND', id: 1, name: 'Sword', subclass: 'Sword' };
-const shield = { slot: 'OFF_HAND', id: 2, name: 'Shield', subclass: 'Shield' };
-const head = { slot: 'HEAD', id: 3, name: 'Helm' };
-const bow = { slot: 'RANGED', id: 4, name: 'Bow' };
+const NOW = Date.parse('2026-11-25T12:00:00Z');
+const DAY = 864e5;
+const it = (slot, id, ilvl, extra = {}) => ({ slot, id, ilvl, name: `Item ${id}`, ...extra });
+const pole = it('MAIN_HAND', 19022, 50, { subclass: 'Fishing Pole' });
+const sword = it('MAIN_HAND', 1, 60);
+const shield = it('OFF_HAND', 2, 60);
+const head = it('HEAD', 3, 61);
+const bow = it('RANGED', 4, 60);
+const heart = it('TRINKET_1', 22321, 61);
+const breadth = it('TRINKET_2', 13965, 63);
+const carrot = (slot) => it(slot, 11122, 50);
 
-test('a fishing pole in hand keeps the last run\'s weapons, in their place', () => {
+test('a fishing pole keeps the last weapons, in their place, for as long as it takes', () => {
   assert.equal(isFishingPole(pole), true);
   assert.equal(isFishingPole(sword), false);
-  assert.deepEqual(withoutFishingPole([head, pole, bow], [head, sword, shield, bow]), [head, sword, shield, bow]);
-  // No fishing pole: as it is
-  const now = [head, sword, bow];
-  assert.equal(withoutFishingPole(now, [head, pole]), now);
-  // Nothing better from last time: the fishing pole stays
-  assert.deepEqual(withoutFishingPole([head, pole], null), [head, pole]);
-  assert.deepEqual(withoutFishingPole([head, pole], [head, pole]), [head, pole]);
-  assert.deepEqual(withoutFishingPole([head, pole], [head]), [head, pole]);
-  assert.equal(withoutFishingPole(null, [sword]), null);
+  const { gear, held } = keepRealGear([head, pole, bow], [head, sword, shield, bow], {}, NOW);
+  assert.deepEqual(gear, [head, sword, shield, bow]);
+  assert.deepEqual(held, { MAIN_HAND: { id: 19022, since: new Date(NOW).toISOString() } });
+  // A week later, still fishing: still the sword (a fishing pole is never raid gear)
+  const later = keepRealGear([head, pole, bow], gear, held, NOW + 7 * DAY);
+  assert.deepEqual(later.gear, [head, sword, shield, bow]);
+});
+
+test('Carrot on a Stick gives way to the trinket it replaced, never showing one twice', () => {
+  // Heart moved to the first slot, the carrot in the second: Blackhand's Breadth stays
+  const { gear } = keepRealGear([head, { ...heart }, carrot('TRINKET_2')], [head, heart, breadth], {}, NOW);
+  assert.deepEqual(gear.map((g) => [g.slot, g.id]), [['HEAD', 3], ['TRINKET_1', 22321], ['TRINKET_2', 13965]]);
+});
+
+test('a much lower item worn for 3 days is taken as real; a small step down at once', () => {
+  const low = it('HEAD', 9, 48);
+  const day1 = keepRealGear([low], [head], {}, NOW);
+  assert.deepEqual(day1.gear, [head]);
+  const day3 = keepRealGear([low], day1.gear, day1.held, NOW + 3 * DAY);
+  assert.deepEqual([day3.gear, day3.held], [[low], {}]);
+  // 5 below: a real swap, shown now
+  const step = it('HEAD', 8, 56);
+  assert.deepEqual(keepRealGear([step], [head], {}, NOW).gear, [step]);
+  // Nothing from last time: as it is
+  assert.deepEqual(keepRealGear([low], null, {}, NOW).gear, [low]);
+  assert.equal(keepRealGear(null, [head], {}, NOW).gear, null);
 });

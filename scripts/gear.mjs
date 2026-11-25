@@ -1,17 +1,70 @@
-// Gear the fetch shouldn't take at face value. A character logged out with a fishing pole in
-// hand (Nat Pagle's Extreme Angler FC-5000, a plain Strong Fishing Pole) isn't wielding it in
-// a raid: their real weapons stay what the last run saw, until they log out with weapons again.
+// Gear the fetch shouldn't take at face value. Logged out with a fishing pole in hand, Carrot on
+// a Stick as a trinket or a skinning knife out, a character isn't wearing that in a raid:
+// their real gear stays what the last run saw (keepRealGear).
 
 // A fishing pole, by Blizzard's item subclass (config.json's locale is English)
 export const isFishingPole = (g) => g?.slot === 'MAIN_HAND' && g.subclass === 'Fishing Pole';
 
-// The gear with the last run's weapons (main and off hand, a fishing pole being two-handed) in
-// place of a fishing pole. As it is when there's no fishing pole, or nothing better from last
-// time (no previous gear, or a fishing pole then too)
-export function withoutFishingPole(gear, previous) {
-  if (!gear?.some(isFishingPole)) return gear;
-  const weapons = (previous || []).filter((g) => g.slot === 'MAIN_HAND' || g.slot === 'OFF_HAND');
-  if (!weapons.length || weapons.some(isFishingPole)) return gear;
-  // In the fishing pole's place, so the gear stays in Blizzard's order
-  return gear.flatMap((g) => (g.slot === 'MAIN_HAND' ? weapons : g.slot === 'OFF_HAND' ? [] : [g]));
+// How far below the last run's item an item has to be to count as a utility swap (Carrot on a
+// Stick and Nat Pagle's are item level 50, pre-BiS gear 58 to 65), and how long it's worn before
+// it's taken as a real change (an item sold or lost, a worse one in its place)
+export const DROP = 10;
+export const ACCEPT_DAYS = 3;
+const DAY = 864e5;
+
+const WEAPONS = ['MAIN_HAND', 'OFF_HAND'];
+const PAIRS = [['FINGER_1', 'FINGER_2'], ['TRINKET_1', 'TRINKET_2']];
+// What isn't gear to measure: shirt, tabard, ammo
+const SKIP = new Set(['SHIRT', 'TABARD', 'AMMO']);
+
+// The gear with the last run's items where today's are a utility swap: a fishing pole in the
+// main hand, or an item DROP or more item levels below the one before. Weapons go as a set (a
+// fishing pole or a knife leaves the off hand empty); rings and trinkets as pairs, whichever
+// slot they're in, so a swap never shows one item twice. A lower item worn for ACCEPT_DAYS is
+// taken as real.
+// previous: the last run's gear (what the site showed); held: { slot: { id, since } }, the
+// lower items being held back and since when (the last run's); now: ms.
+// Returns { gear, held }: the gear to show, in Blizzard's order, and what's held back now
+export function keepRealGear(gear, previous, held = {}, now = Date.now()) {
+  if (!gear || !previous?.length) return { gear, held: {} };
+  const before = Object.fromEntries(previous.map((g) => [g.slot, g]));
+  const out = Object.fromEntries(gear.map((g) => [g.slot, g]));
+  const nextHeld = {};
+  // Whether to hold an item back for another: lower by DROP or more (or a fishing pole), and not
+  // worn for ACCEPT_DAYS yet. Notes it in nextHeld
+  const hold = (slot, item, instead) => {
+    const fishing = isFishingPole(item) && !isFishingPole(instead);
+    const lower = item?.ilvl != null && instead?.ilvl != null && instead.ilvl - item.ilvl >= DROP;
+    if (!instead || item?.id === instead.id || !(fishing || lower)) return false;
+    const since = held[slot]?.id === item?.id ? held[slot].since : now;
+    if (!fishing && Date.parse(since) <= now - ACCEPT_DAYS * DAY) return false;
+    nextHeld[slot] = { id: item?.id ?? null, since: typeof since === 'number' ? new Date(since).toISOString() : since };
+    return true;
+  };
+  // Weapons: by the main hand, as a set
+  if (out.MAIN_HAND && before.MAIN_HAND && hold('MAIN_HAND', out.MAIN_HAND, before.MAIN_HAND)) {
+    for (const s of WEAPONS) {
+      if (before[s]) out[s] = before[s];
+      else delete out[s];
+    }
+  } else if (out.OFF_HAND && before.OFF_HAND && hold('OFF_HAND', out.OFF_HAND, before.OFF_HAND)) {
+    out.OFF_HAND = before.OFF_HAND;
+  }
+  // Rings and trinkets: a low one gives way to the best of the last run's pair it isn't wearing
+  for (const pair of PAIRS) {
+    const wornIds = new Set(pair.map((s) => out[s]?.id));
+    const spare = pair.map((s) => before[s]).filter((g) => g && !wornIds.has(g.id)).sort((a, b) => (b.ilvl ?? 0) - (a.ilvl ?? 0));
+    for (const s of pair) {
+      if (out[s] && spare.length && hold(s, out[s], spare[0])) out[s] = { ...spare.shift(), slot: s };
+    }
+  }
+  // Every other slot against itself
+  for (const [slot, item] of Object.entries(out)) {
+    if (SKIP.has(slot) || WEAPONS.includes(slot) || PAIRS.flat().includes(slot)) continue;
+    if (hold(slot, item, before[slot])) out[slot] = before[slot];
+  }
+  // In Blizzard's order, with a weapon slot the swap emptied or filled where it goes
+  const order = gear.map((g) => g.slot);
+  for (const s of WEAPONS) if (out[s] && !order.includes(s)) order.splice(order.indexOf('MAIN_HAND') + 1 || order.length, 0, s);
+  return { gear: order.filter((s) => out[s]).map((s) => out[s]), held: nextHeld };
 }
