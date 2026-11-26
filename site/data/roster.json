@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-26T10:17:28.529Z",
- "checkedAt": "2026-11-26T10:17:28.529Z",
+ "updatedAt": "2026-11-26T10:55:30.012Z",
+ "checkedAt": "2026-11-26T10:55:30.012Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5160,6 +5160,47 @@
       45118
      ]
     ]
+   },
+   "bisEnchants": {
+    "HEAD": {
+     "name": "Lesser Arcane Amalgamation",
+     "gives": "Agility +8"
+    },
+    "NECK": {
+     "name": "Agility",
+     "gives": "Agility +5"
+    },
+    "BACK": {
+     "name": "Agility",
+     "gives": "Agility +5"
+    },
+    "CHEST": {
+     "name": "Greater Stats",
+     "gives": "All Stats +4"
+    },
+    "WRIST": {
+     "name": "Agility",
+     "gives": "Agility +9"
+    },
+    "HANDS": {
+     "name": "Greater Agility",
+     "gives": "Agility +10",
+     "weaker": true
+    },
+    "LEGS": {
+     "name": "Lesser Arcane Amalgamation",
+     "gives": "Agility +8",
+     "weaker": true
+    },
+    "FEET": {
+     "name": "Speed"
+    },
+    "MAIN_HAND": {
+     "name": "Crusader"
+    },
+    "OFF_HAND": {
+     "name": "Crusader"
+    }
    }
   },
   {
@@ -7938,6 +7979,45 @@
       78945
      ]
     ]
+   },
+   "bisEnchants": {
+    "HEAD": {
+     "name": "Lesser Arcane Amalgamation",
+     "gives": "Agility +8"
+    },
+    "NECK": {
+     "name": "Agility",
+     "gives": "Agility +5"
+    },
+    "BACK": {
+     "name": "Agility",
+     "gives": "Agility +5"
+    },
+    "CHEST": {
+     "name": "Greater Stats",
+     "gives": "All Stats +4",
+     "weaker": true
+    },
+    "WRIST": {
+     "name": "Agility",
+     "gives": "Agility +9"
+    },
+    "HANDS": {
+     "name": "Greater Agility",
+     "gives": "Agility +10"
+    },
+    "LEGS": {
+     "name": "Lesser Arcane Amalgamation",
+     "gives": "Agility +8"
+    },
+    "FEET": {
+     "name": "Greater Agility",
+     "gives": "Agility +7"
+    },
+    "MAIN_HAND": {
+     "name": "Agility",
+     "gives": "Agility +25"
+    }
    }
   },
   {
@@ -8920,6 +9000,44 @@
       78928
      ]
     ]
+   },
+   "bisEnchants": {
+    "HEAD": {
+     "name": "Arcanum of Focus",
+     "gives": "Healing and Spell Damage +8"
+    },
+    "NECK": {
+     "name": "Spell Power",
+     "gives": "Healing and Spell Damage +6"
+    },
+    "CHEST": {
+     "name": "Major Intellect",
+     "gives": "Intellect +10",
+     "weaker": true
+    },
+    "WRIST": {
+     "name": "Greater Spellpower",
+     "gives": "Healing and Spell Damage +16",
+     "weaker": true
+    },
+    "HANDS": {
+     "name": "Arcane Power",
+     "gives": "Arcane Damage +20",
+     "weaker": true
+    },
+    "LEGS": {
+     "name": "Arcanum of Focus",
+     "gives": "Healing and Spell Damage +8",
+     "weaker": true
+    },
+    "FEET": {
+     "name": "Mystic Rugged Armor Kit",
+     "gives": "Healing and Spell Damage +6 and Armor +40",
+     "weaker": true
+    },
+    "MAIN_HAND": {
+     "name": "Revelation"
+    }
    }
   },
   {
@@ -9301,6 +9419,40 @@
       45122
      ]
     ]
+   },
+   "bisEnchants": {
+    "HEAD": {
+     "name": "Arcanum of Focus",
+     "gives": "Healing and Spell Damage +8"
+    },
+    "NECK": {
+     "name": "Spell Power",
+     "gives": "Healing and Spell Damage +6"
+    },
+    "CHEST": {
+     "name": "Major Intellect",
+     "gives": "Intellect +10",
+     "weaker": true
+    },
+    "WRIST": {
+     "name": "Greater Spellpower",
+     "gives": "Healing and Spell Damage +16"
+    },
+    "HANDS": {
+     "name": "Arcane Power",
+     "gives": "Arcane Damage +20"
+    },
+    "LEGS": {
+     "name": "Arcanum of Focus",
+     "gives": "Healing and Spell Damage +8"
+    },
+    "FEET": {
+     "name": "Mystic Rugged Armor Kit",
+     "gives": "Healing and Spell Damage +6 and Armor +40"
+    },
+    "MAIN_HAND": {
+     "name": "Revelation"
+    }
    }
   },
   {
@@ -13967,7 +14119,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-26T10:17:26.795Z",
+    "at": "2026-11-26T10:55:28.078Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16824,7 +16976,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-26T10:17:26.795Z",
+    "at": "2026-11-26T10:55:28.078Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17090,18 +17242,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 3765,
-     "name": "Brigand's Pauldrons",
+     "id": 19037,
+     "name": "Emerald Peak Spaulders",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 40,
+     "ilvl": 48,
      "modelSlot": 3,
-     "icon": "135034",
-     "display": 4109
+     "icon": "135057",
+     "display": 16458
     },
     {
      "slot": "SHIRT",
@@ -17223,16 +17375,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 6414,
-     "name": "Seal of Sylvanas",
+     "id": 18585,
+     "name": "Band of Allegiance",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "icon": "133357"
+     "ilvl": 35,
+     "icon": "133351"
     },
     {
      "slot": "TRINKET_1",
@@ -17284,7 +17436,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 31, Holy 6"
+    "trees": "Retribution 31, Holy 7"
    },
    "talents": [
     {
@@ -17292,10 +17444,10 @@
      "name": "Retribution",
      "points": {
       "Retribution": 31,
-      "Holy": 6
+      "Holy": 7
      },
      "taken": {
-      "134829": 1,
+      "134829": 2,
       "135222": 1,
       "135223": 3,
       "135224": 1,
@@ -20896,6 +21048,48 @@
       78943
      ]
     ]
+   },
+   "bisEnchants": {
+    "HEAD": {
+     "name": "Arcanum of Rapidity"
+    },
+    "NECK": {
+     "name": "Strength",
+     "gives": "Strength +5"
+    },
+    "BACK": {
+     "name": "Agility",
+     "gives": "Agility +5"
+    },
+    "CHEST": {
+     "name": "Greater Stats",
+     "gives": "All Stats +4",
+     "weaker": true
+    },
+    "WRIST": {
+     "name": "Superior Strength",
+     "gives": "Strength +9"
+    },
+    "HANDS": {
+     "name": "Greater Strength",
+     "gives": "Strength +10",
+     "weaker": true
+    },
+    "LEGS": {
+     "name": "Arcanum of Rapidity",
+     "weaker": true
+    },
+    "FEET": {
+     "name": "Greater Agility",
+     "gives": "Agility +7",
+     "weaker": true
+    },
+    "MAIN_HAND": {
+     "name": "Crusader"
+    },
+    "OFF_HAND": {
+     "name": "Crusader"
+    }
    }
   },
   {
