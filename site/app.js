@@ -48,7 +48,8 @@ function stats(m) {
   const physical = isPhysical(m, config);
   const missing = enchants ? REAL_SLOTS.filter(([s]) => needsEnchant(bySlot[s], physical)).length : 0;
   const pieces = m.gear.map((g) => g.id).join(':');
-  return { bySlot, missing, pieces, enchants, physical };
+  // The enchant WoWSims' BiS list has for each slot, named on the missing line (scripts/fetch.mjs)
+  return { bySlot, missing, pieces, enchants, physical, bisEnchants: m.bisEnchants || {} };
 }
 // An item missing an enchant that counts (see stats)
 const lacksEnchant = (st, item) => st.enchants && needsEnchant(item, st.physical);
@@ -139,13 +140,20 @@ const PAPERDOLL = {
   jewellery: ['FINGER_1', 'FINGER_2', 'TRINKET_1', 'TRINKET_2'],
 };
 
+// An enchant line with a button after it, whose popover names the enchant WoWSims' list has
+// for the slot (enchantInfoInit): an info icon by "Mangler enchant", a warning icon by a worn
+// enchant that's weaker for the spec (scripts/fetch.mjs bisEnchants), both in the button's
+// muted ink, as a weaker enchant may be close enough. One line, the text cut short first
+const enchantLine = (cls, text, pick, icon) => `<span class="ench${cls} ench--info"><span class="ench__text">${esc(text)}</span><button class="info-btn info-btn--small" type="button" aria-label="${icon === 'info' ? 'Enchant i WoWSims-listen' : 'Svakere enn WoWSims-listens enchant'}" popovertarget="enchant-info" data-enchant-pick="${esc(pick.name)}"${pick.gives ? ` data-enchant-gives="${esc(pick.gives)}"` : ''}>${tabler(icon, 'info-btn__icon')}</button></span>`;
+
 function renderSlot(st, key, hits) {
   const item = st.bySlot[key];
   if (!item) return '<div class="slot is-empty"><i class="icon"></i></div>';
   const hit = hits?.has(item) ? ' is-hit' : '';
+  const pick = st.bisEnchants[key];
   const ench = item.enchant
-    ? `<span class="ench">${esc(item.enchant)}</span>`
-    : lacksEnchant(st, item) ? '<span class="ench missing">Mangler enchant</span>' : '';
+    ? (pick?.weaker ? enchantLine('', item.enchant, pick, 'alertTriangle') : `<span class="ench">${esc(item.enchant)}</span>`)
+    : lacksEnchant(st, item) ? (pick ? enchantLine(' missing', 'Mangler enchant', pick, 'info') : '<span class="ench missing">Mangler enchant</span>') : '';
   // The icon links to the item's Wowhead page, always in a new tab, and pointing at it (or
   // tabbing to it) shows the tooltip; the name is plain text. On touch a tap on either shows
   // the item sheet instead, whose title is the link
@@ -832,6 +840,7 @@ async function init() {
   newsInit();
   fameInit();
   talentsInit();
+  enchantInfoInit();
   sheetInit($('#item-sheet'));
   itemTipInit();
   let next;
@@ -1545,6 +1554,22 @@ async function openTalents(slug, index = 0) {
   }).join('');
   drawTalentGroup(m, groups[index]);
   showSheet(sheet);
+}
+
+// The open view's enchant buttons share one popover: it's placed under the one pressed and
+// names that one's enchant, with what it gives under the name (muted, as a definition list's
+// line) where it gives stats The click comes before the popover opens (popovertarget's
+// own action), so the button is known by then
+function enchantInfoInit() {
+  let pressed = null;
+  document.addEventListener('click', (e) => {
+    const button = e.target.closest('[popovertarget="enchant-info"]');
+    if (button) pressed = button;
+  }, true);
+  infoPopover(() => pressed, $('#enchant-info'), (pop) => {
+    const { enchantPick: name = '', enchantGives: gives } = pressed?.dataset || {};
+    pop.innerHTML = `<div class="enchant-pop__name">${esc(name)}</div>${gives ? `<div class="enchant-pop__gives">${esc(gives)}</div>` : ''}`;
+  });
 }
 
 function talentsInit() {

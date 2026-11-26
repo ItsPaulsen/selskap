@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
@@ -501,4 +501,36 @@ test('raid drops no one has as BiS: in Denne IDen, and offered to whoever can us
   const dungeon = { ...lootPlus, items: { ...lootPlus.items, 400: item({ sources: [{ kind: 'drop', zone: 5 }] }) } };
   const farmed = { chars: { 3: { 400: iso(0.1) } } };
   assert.deepEqual(lootTable({ loot: dungeon, members: [c], seen: farmed, phase: 1, config, now: NOW }).rows[0].lockout, []);
+});
+
+test('enchantPicks: the list\'s enchant per slot, weaker worn ones marked, later ones left out', () => {
+  const loot = {
+    gamePhase: 1,
+    enchants: { 1: { name: 'Greater Agility', gives: 'Agility +7', effect: 10, phase: 1 }, 2: { name: 'Crusader', effect: 20, phase: 1 }, 3: { name: 'Accurascope', effect: 30, phase: 2 }, 4: { name: 'SAF-T', effect: 40, phase: 1 } },
+    enchantStats: { 10: { 1: 7 }, 11: { 1: 9 }, 12: { 3: 7 } },
+  };
+  const enchants = Array(17).fill(0);
+  enchants[6] = 1; // hands
+  enchants[5] = 1; // wrist
+  enchants[9] = 1; // feet
+  enchants[14] = 2; // main hand
+  enchants[16] = 3; // ranged
+  enchants[0] = 4; // head
+  const row = {
+    weights: { stats: { 1: 1, 3: 0 } },
+    set: { enchants },
+    member: { gear: [
+      { slot: 'HANDS', enchantId: 12 }, // Intellect on an agility spec: weaker
+      { slot: 'WRIST', enchantId: 11 }, // more agility than the list's: fine
+      { slot: 'FEET', enchantId: 10 }, // the list's own
+      { slot: 'MAIN_HAND', enchantId: 11 }, // a proc on the list's side: can't weigh, so shown
+    ] },
+  };
+  const picks = enchantPicks(loot, row, { enchantsNotOut: ['SAF-T'] });
+  assert.deepEqual(picks, {
+    HANDS: { name: 'Greater Agility', gives: 'Agility +7', weaker: true },
+    WRIST: { name: 'Greater Agility', gives: 'Agility +7' },
+    FEET: { name: 'Greater Agility', gives: 'Agility +7' },
+    MAIN_HAND: { name: 'Crusader', weaker: true },
+  });
 });

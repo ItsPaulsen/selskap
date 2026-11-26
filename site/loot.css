@@ -55,24 +55,6 @@ body.loot-page { max-width: 1280px; }
 /* The bar over the cards: views, phase, and how fresh the gear is */
 /* 32 down from the heading to the first card, as everywhere */
 .loot { margin-top: 32px; }
-/* A small round icon button after a title, lit while its popover is open (as the sheets' info) */
-.info-btn {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--muted);
-  cursor: pointer;
-  transition: background 150ms var(--ease), color 150ms var(--ease);
-}
-.info-btn__icon { width: 18px; height: 18px; }
-/* In a table heading: as small as its 11px text allows (24px round, a 14px icon) */
-.info-btn--small { width: 24px; height: 24px; margin: -6px -6px -6px 0; }
-.info-btn--small .info-btn__icon { width: 14px; height: 14px; }
 .g-num__head { display: inline-flex; align-items: center; gap: 2px; }
 /* The BiS heading sorts (most first): the heading's own type, lit with an arrow while on */
 .g-sort { display: inline-flex; align-items: center; gap: 2px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: color 150ms var(--ease); }
@@ -82,10 +64,6 @@ body.loot-page { max-width: 1280px; }
 .g-sort.is-on { color: var(--bone); }
 .g-sort:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .g-sort__icon { width: 12px; height: 12px; }
-@media (hover: hover) and (pointer: fine) {
-  .info-btn:hover { background: var(--field); color: var(--bone); }
-}
-.info-btn[aria-expanded="true"] { background: var(--field); color: var(--bone); }
 /* Where the data comes from: a heading per source, its line under it */
 .bis-info { width: 320px; }
 .info-list { margin: 0; }

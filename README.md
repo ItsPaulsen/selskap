@@ -92,6 +92,9 @@ Still to do, once each exists:
   back by itself, and its skeleton can drop `hidden` in `loot.html`).
 - **PvP ranks:** when they open in Forever, set `"pvpGear": true` so `/loot` offers rank gear
   (until then it only shows what someone in the guild already wears).
+- **Enchants not out yet:** `enchantsNotOut` lists enchants WoWSims calls out but the game
+  doesn't have yet (by the name the open view shows); the "Mangler enchant" line leaves them
+  out. Take a name off when it's in the game.
 - **`site/assets/preview.jpg`:** a new 1200×630 screenshot of the Forever roster.
 
 Until 20 raiders are max level, the roster sorts by level and "Henger etter" goes by XP

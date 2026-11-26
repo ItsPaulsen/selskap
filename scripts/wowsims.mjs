@@ -39,9 +39,43 @@ import { CLASSES } from '../site/classes.mjs';
 const exec = promisify(execFile);
 
 // Bumped when the file's shape changes, so the next run rewrites it even without a new commit
-const FORMAT = 13;
+const FORMAT = 14;
 const SPARSE = ['/ui/**/gear_sets/', '/ui/**/sim.ts', '/ui/specs/**/*.ts', '/assets/database/db.json', '/proto/common.proto', '/sim/siml/names.json', '/ui/sim/constants/other.ts'];
 const GEAR_SLOTS = 17;
+const sparseStats = (list = []) => Object.fromEntries(list.map((v, i) => [i, v]).filter(([, v]) => v));
+
+// An enchant as the open view's popover shows it (see buildLoot's enchants): its name without
+// "Enchant Bracer - ", and what it gives in Blizzard's words, as a worn enchant's line reads
+// ("Strength +7 and Armor +32"; "Weapon Damage +7"), or null for a proc (Crusader)
+const statWords = (name) => name.replace(/^Stat/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
+export function enchantName(e) {
+  return e.name.replace(/^Enchant [^-]+ - /, '');
+}
+// Blizzard's shorthands: the five base stats alike are "All Stats", healing and spell damage
+// alike "Healing and Spell Damage", bonus armor just "Armor". Percentages (Arcanum of
+// Rapidity's haste, a scope's crit) and procs aren't stats here, so those have only the name
+const ALL_STATS = ['Strength', 'Agility', 'Stamina', 'Intellect', 'Spirit'];
+export function enchantGives(e, stats) {
+  const statNames = Object.fromEntries(Object.entries(stats).map(([k, i]) => [i, statWords(k)]));
+  const given = new Map((e.stats || []).map((v, i) => [statNames[i], v]).filter(([, v]) => v));
+  const merge = (names, label) => {
+    const v = given.get(names[0]);
+    if (!v || !names.every((n) => given.get(n) === v)) return;
+    const at = [...given.keys()].findIndex((n) => names.includes(n));
+    const rest = [...given].filter(([n]) => !names.includes(n));
+    rest.splice(at, 0, [label, v]);
+    given.clear();
+    rest.forEach(([n, x]) => given.set(n, x));
+  };
+  merge(ALL_STATS, 'All Stats');
+  merge(['Healing Power', 'Spell Damage'], 'Healing and Spell Damage');
+  const parts = [...given].map(([n, v]) => `${n === 'Bonus Armor' ? 'Armor' : n} +${v}`);
+  if (e.weaponDamage) parts.push(`Weapon Damage +${e.weaponDamage}`);
+  return parts.length ? parts.join(' and ') : null;
+}
+
+// WoWSims' ItemType for each gear slot (head 1 … ranged 14), which its enchants are made for
+const SLOT_ITEM_TYPES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11, 12, 12, 13, 13, 14];
 // Items people may pick as a target by hand, besides everything in a BiS list: rare and up,
 // for the end of levelling and after: pre-BiS is dungeon gear from level 50 on (Devilsaur
 // needs 53, Hand of Justice 53), so up to ENDGAME_LEVELS below max level (config.json's
@@ -94,16 +128,22 @@ export function parseWeights(simTs, stats) {
 // `<slot> <item> [<suffix>] [+ <enchant>]` after the "siml 1" line, slots named as WoWSims'
 // ItemSlot (`main_hand` is ItemSlotMainHand); `itemIds` is names.json's items. Unknown
 // names are returned in `unknown`, their slot left empty
-export function simlGear(text, slots, itemIds) {
+export function simlGear(text, slots, itemIds, enchantIds = {}) {
   const index = Object.fromEntries(Object.entries(slots).map(([name, i]) => [name.replace(/^ItemSlot/, '').toLowerCase(), i]));
   const items = Array.from({ length: GEAR_SLOTS }, () => ({}));
   const unknown = [];
   for (const line of text.split('\n')) {
-    const [slot, name] = line.replace(/\/\/.*$/, '').split('+')[0].trim().split(/\s+/);
+    const [gear, enchant] = line.replace(/\/\/.*$/, '').split('+').map((part) => part.trim());
+    const [slot, name] = gear.split(/\s+/);
     const i = index[slot?.replace(/_/g, '')];
     if (i == null || !name) continue;
-    if (itemIds[name]) items[i] = { id: itemIds[name] };
-    else unknown.push(name);
+    if (!itemIds[name]) {
+      unknown.push(name);
+      continue;
+    }
+    // The enchant after the +, by its name in names.json ({ effectId, slots })
+    const effect = enchant && enchantIds[enchant]?.effectId;
+    items[i] = { id: itemIds[name], ...(effect && { enchant: effect }) };
   }
   return { items, unknown };
 }
@@ -299,6 +339,13 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, names = 
 
   const specs = {};
   const bisIds = new Set();
+  // A gear set names an enchant by its effect, which several of WoWSims' enchants share (Agility
+  // on a bracer, the boots and the neck): the one for the slot's kind of item, by spell id
+  const enchantIds = new Set();
+  const enchantFor = (effectId, slot) => {
+    const all = effectId ? (db.enchants || []).filter((e) => e.effectId === effectId) : [];
+    return all.find((e) => [e.type, ...(e.extraTypes || [])].includes(SLOT_ITEM_TYPES[slot])) || all[0] || null;
+  };
   for (const [folder, { sets, simTs }] of Object.entries(folders).sort(([a], [b]) => a.localeCompare(b))) {
     const parsed = {};
     const groups = parseGearGroups(folders[folder].presetsTs);
@@ -308,7 +355,7 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, names = 
       let json = set;
       if (typeof set === 'string') {
         if (!names?.items) throw new Error(`${folder}/${file} is a .gear.siml set, but there's no names.json`);
-        const { items, unknown } = simlGear(set, slots, names.items);
+        const { items, unknown } = simlGear(set, slots, names.items, names.enchants);
         if (unknown.length) console.warn(`::warning::WoWSims ${folder}/${file}: unknown item names ${unknown.join(', ')}`);
         json = { items };
       }
@@ -316,7 +363,10 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, names = 
       const items = Array.from({ length: GEAR_SLOTS }, (_, i) => json.items?.[i]?.id || 0);
       if (!items.some(Boolean)) continue;
       items.forEach((id) => id && bisIds.add(id));
-      parsed[file] = { ...name, ...(groups[file] && { group: groups[file] }), items };
+      // The enchant WoWSims puts on each slot (0: none), by spell id, in loot.enchants
+      const enchants = Array.from({ length: GEAR_SLOTS }, (_, i) => (items[i] && enchantFor(json.items?.[i]?.enchant, i)?.spellId) || 0);
+      enchants.forEach((id) => id && enchantIds.add(id));
+      parsed[file] = { ...name, ...(groups[file] && { group: groups[file] }), items, ...(enchants.some(Boolean) && { enchants }) };
     }
     if (!Object.keys(parsed).length) continue;
     // A set without a phase in its name is the spec's current one: its latest numbered phase,
@@ -387,6 +437,15 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, names = 
     zones: named(db.zones, used.zones),
     bosses: named(db.npcs, used.npcs),
     factions: named(db.factions, used.factions),
+    // The BiS lists' enchants by spell id: the name ("Superior Agility"), what it gives
+    // ("Agility +9"; Forever's many Lesser Arcane Amalgamations differ only there), its effect
+    // and the phase it comes out in
+    enchants: Object.fromEntries((db.enchants || []).filter((e) => enchantIds.has(e.spellId))
+      .map((e) => [e.spellId, { name: enchantName(e), gives: enchantGives(e, stats), effect: e.effectId, phase: e.phase ?? 1 }])),
+    // What every enchant gives, by effect id (Blizzard's enchant id too: what a worn item's
+    // enchantId says), sparse as items' stats, for weighing a worn enchant against the list's
+    enchantStats: Object.fromEntries((db.enchants || []).map((e) => [e.effectId, sparseStats(e.stats)])
+      .filter(([, st]) => Object.keys(st).length)),
   };
 }
 

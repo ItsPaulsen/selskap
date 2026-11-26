@@ -144,6 +144,30 @@ export const actingPhase = (loot, config) => (!raidZones(loot, config).raiding &
 // Who has a score (Pre-BiS's grid, the officers' Gear-score tile): a BiS list and stat weights
 // from WoWSims for their spec. Slots whose BiS isn't out yet are left out of the score
 export const scored = (row) => Boolean(row.set && row.weights);
+// The enchant a raider's WoWSims list has for each slot, for the open view's info by
+// "Mangler enchant" or by a weaker enchant: { WRIST: { name: 'Superior Agility', gives:
+// 'Agility +9', weaker } }.
+// Only enchants out in the game's phase and not in config.json's enchantsNotOut (WoWSims calls
+// Forever's SAF-T scope out; the game doesn't have it). weaker: the worn enchant is another
+// that's worth less by the spec's weights, or can't be weighed (no weights, or a proc such
+// as Crusader on one side) and gives something else. row: a lootTable row
+export function enchantPicks(loot, row, config = {}) {
+  const out = {};
+  const wornBySlotKey = Object.fromEntries((row.member.gear || []).map((g) => [g.slot, g]));
+  const stats = loot.enchantStats || {};
+  const worth = (effect) => (stats[effect] ? score({ stats: stats[effect] }, row.weights) : null);
+  (row.set?.enchants || []).forEach((id, i) => {
+    const e = loot.enchants?.[id];
+    if (!e || (loot.gamePhase && e.phase > loot.gamePhase) || config.enchantsNotOut?.includes(e.name)) return;
+    const worn = wornBySlotKey[GEAR_SLOTS[i]]?.enchantId;
+    const same = worn === e.effect || (stats[worn] && JSON.stringify(stats[worn]) === JSON.stringify(stats[e.effect]));
+    const [mine, theirs] = [worth(worn), worth(e.effect)];
+    const weaker = Boolean(worn) && !same && (mine == null || theirs == null || !stats[worn] || !stats[e.effect] || mine < theirs);
+    out[GEAR_SLOTS[i]] = { name: e.name, ...(e.gives && { gives: e.gives }), ...(weaker && { weaker: true }) };
+  });
+  return out;
+}
+
 // Each scored raider's score in the acting phase (gearShare), by slug, for the fetch's officer
 // stats; config with the guild's faction, as the page has it
 export function teamScores(loot, members, config) {

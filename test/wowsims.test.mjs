@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseEnum, parseWeights, slimSources, slimItem, buildLoot, classIds, simlGear, specWeightsTs, parseCurrentPhase, fillFromWowhead, factionTwins, parseWowheadSources, fillSourcesFromWowhead, parsePresetWeights, parseGearGroups } from '../scripts/wowsims.mjs';
+import { parseEnum, parseWeights, slimSources, slimItem, buildLoot, classIds, simlGear, specWeightsTs, parseCurrentPhase, fillFromWowhead, factionTwins, parseWowheadSources, fillSourcesFromWowhead, parsePresetWeights, parseGearGroups, enchantName, enchantGives } from '../scripts/wowsims.mjs';
 import { parseSetName, pickSet, wowsimsSpec, WOWSIMS_SPECS } from '../site/loot-specs.mjs';
 
 const PROTO = `
@@ -162,13 +162,31 @@ export const DefaultEpWeights = PresetUtils.makePresetEpWeights('Bear', DefaultE
   assert.deepEqual(parsePresetWeights(null, STATS), {});
 });
 
-test('a .gear.siml set: items by WoWSims name into slot order, enchants left off', () => {
+test('a .gear.siml set: items by WoWSims name into slot order, enchants by effect id', () => {
   const slots = { ItemSlotHead: 0, ItemSlotNeck: 1, ItemSlotMainHand: 14, ItemSlotRanged: 16 };
   const text = 'siml 1\n\nhead       lionheart_helm + arcanum_of_rapidity\nmain_hand  arcanite_reaper\nranged     no_such_item\n';
   const { items, unknown } = simlGear(text, slots, { lionheart_helm: 12640, arcanite_reaper: 12784 });
   assert.equal(items.length, 17);
   assert.deepEqual([items[0], items[1], items[14], items[16]], [{ id: 12640 }, {}, { id: 12784 }, {}]);
   assert.deepEqual(unknown, ['no_such_item']);
+  // With names.json's enchants, the one after the + comes along as its effect id
+  const named = simlGear(text, slots, { lionheart_helm: 12640, arcanite_reaper: 12784 }, { arcanum_of_rapidity: { effectId: 2543 } });
+  assert.deepEqual(named.items[0], { id: 12640, enchant: 2543 });
+  assert.deepEqual(named.items[14], { id: 12784 });
+});
+
+test('enchantName and enchantGives: the name without "Enchant Slot - ", the stats as Blizzard words them', () => {
+  const stats = { StatStrength: 0, StatAgility: 1, StatAttackPower: 2 };
+  assert.equal(enchantName({ name: 'Enchant Weapon - Crusader' }), 'Crusader');
+  assert.equal(enchantGives({ stats: [0, 0, 0] }, stats), null);
+  assert.equal(enchantGives({ stats: [0, 8, 0] }, stats), 'Agility +8');
+  assert.equal(enchantGives({ stats: [7, 0, 24] }, stats), 'Strength +7 and Attack Power +24');
+  assert.equal(enchantGives({ stats: [], weaponDamage: 7 }, stats), 'Weapon Damage +7');
+  const more = { StatStrength: 0, StatAgility: 1, StatStamina: 2, StatIntellect: 3, StatSpirit: 4, StatSpellDamage: 5, StatHealingPower: 6, StatBonusArmor: 7 };
+  assert.equal(enchantGives({ stats: [4, 4, 4, 4, 4] }, more), 'All Stats +4');
+  assert.equal(enchantGives({ stats: [0, 0, 0, 0, 0, 6, 6, 40] }, more), 'Healing and Spell Damage +6 and Armor +40');
+  assert.equal(enchantGives({ stats: [0, 0, 0, 0, 0, 20] }, more), 'Spell Damage +20');
+  assert.equal(enchantGives({ stats: [0, 9] }, more), 'Agility +9');
 });
 
 test("a newer repo's weights: spec.ts names a preset, followed through aliases and imports", async () => {

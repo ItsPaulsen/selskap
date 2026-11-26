@@ -14,6 +14,7 @@ import { updateFame } from './fame.mjs';
 import { updateLevelLog } from './levels.mjs';
 import { updateLoot } from './wowsims.mjs';
 import { isRaider, roleOf, inRole } from '../site/officer-rules.mjs';
+import { lootTable, actingPhase, enchantPicks } from '../site/loot-rules.mjs';
 import { modelSlot, hiddenByTransmog, slimLook, displayId } from './model.mjs';
 
 const root = new URL('../site/', import.meta.url);
@@ -346,6 +347,20 @@ for (const m of members) {
   if (m.ilvl != null || !m.gear?.length) continue;
   const exact = exactIlvl(gearItems(gearMap(m.gear)));
   m.ilvl = exact != null ? Math.floor(exact) : before.get(m.slug)?.ilvl ?? null;
+}
+
+// The enchant WoWSims' BiS list has for each slot, for the open view's info by "Mangler
+// enchant" or a weaker enchant (loot-rules.mjs enchantPicks): the list the Pre-BiS page picks
+// for them (lootTable: spec, playstyle, phase), so raiders at max level whose spec WoWSims
+// has a list for
+if (loot) {
+  const config = { ...cfg, faction: roster.guild.faction?.name };
+  const { rows } = lootTable({ loot, members, seen: null, phase: actingPhase(loot, config), config });
+  const bySlug = new Map(members.map((m) => [m.slug, m]));
+  for (const row of rows) {
+    const picks = enchantPicks(loot, row, config);
+    if (Object.keys(picks).length) bySlug.get(row.member.slug).bisEnchants = picks;
+  }
 }
 
 // Encrypted officer stats (last login, gear over time, the Gear-score tile's scores); runs every

@@ -832,6 +832,13 @@ button { -webkit-user-select: none; user-select: none; }
 /* 13/16 name + 2 + 11/14 enchant = 32px, exactly the phone icon's height */
 .detail .ench { color: var(--q-uncommon); font-size: 11px; line-height: 14px; opacity: 0.85; }
 .detail .ench.missing { color: var(--warn); opacity: 1; }
+/* An enchant line with an info button: one line, the text cut short before the button; the
+   button's 24px box overhangs the 14px line (info-btn--small's margins) */
+.detail .ench--info { display: flex; align-items: center; min-width: 0; opacity: 1; }
+/* The worn enchant's text keeps the line's softer green; the button its own muted ink */
+.detail .ench--info:not(.missing) .ench__text { opacity: 0.85; }
+.doll-col.right .ench--info { justify-content: flex-end; }
+.detail .ench__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .detail a { text-decoration: none; }
 
 /* Blizzard renders are 1600x1200 with the character standing in roughly the
@@ -1541,6 +1548,29 @@ button { -webkit-user-select: none; user-select: none; }
 .sheet__body > .scroll-area__bar { right: 0; }
 .sheet__scroll:focus-visible { outline: none; }
 
+/* A small round icon button after a title, lit while its popover is open (as the sheets' info) */
+.info-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 150ms var(--ease), color 150ms var(--ease);
+}
+.info-btn__icon { width: 18px; height: 18px; }
+/* By 11px text (a table heading, an enchant line): 24px round, a 14px icon */
+.info-btn--small { width: 24px; height: 24px; margin: -6px -6px -6px 0; }
+.info-btn--small .info-btn__icon { width: 14px; height: 14px; }
+@media (hover: hover) and (pointer: fine) {
+  .info-btn:hover { background: var(--field); color: var(--bone); }
+}
+.info-btn[aria-expanded="true"] { background: var(--field); color: var(--bone); }
+
 /* Popover (design system): a floating panel in the top layer, placed by app.js.
    Open-only fade + rise; close is instant */
 .popover {
@@ -1564,6 +1594,9 @@ button { -webkit-user-select: none; user-select: none; }
 @media (prefers-reduced-motion: reduce) { .popover:popover-open { transition: none; } }
 /* Roomier, for prose; primary ink, since the text is the whole content */
 .popover--panel { padding: 16px; font-size: 14px; line-height: 18px; }
+/* The open view's enchant: its name, and what it gives under it, as the info lists' lines */
+.enchant-pop__name { font-weight: 500; }
+.enchant-pop__gives { margin-top: 2px; color: var(--muted); }
 
 /* Scroll area (design system): the platform bar is hidden, ours is drawn by app.js */
 .scroll-area__viewport { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
@@ -1863,6 +1896,10 @@ button { -webkit-user-select: none; user-select: none; }
   .doll { row-gap: 8px; }
   .doll-col, .doll .weapons, .doll .jewellery { gap: 8px; }
   .doll-col.right .slot { flex-direction: row; text-align: left; }
+  /* One column, all left: the enchant lines start at the text, and drop their buttons (the
+     phone's open view stays a plain list) */
+  .doll-col.right .ench--info { justify-content: flex-start; }
+  .detail .ench--info .info-btn { display: none; }
   /* Unwrap the columns so all three weapons can move to the end of the list */
   .doll-col { display: contents; }
   .doll .weapons { order: 1; }
