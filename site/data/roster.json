@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-26T17:17:32.115Z",
- "checkedAt": "2026-11-26T17:17:32.115Z",
+ "updatedAt": "2026-11-26T18:17:35.899Z",
+ "checkedAt": "2026-11-26T18:17:35.899Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -16,7 +16,7 @@
    "id": 2398380,
    "name": "Amaokse Kuå",
    "slug": "amaokse-ku%C3%A5",
-   "level": 57,
+   "level": 58,
    "classId": 1,
    "raceId": 6,
    "rank": 2,
@@ -1766,7 +1766,7 @@
    "id": 48366544,
    "name": "Ekta Kriger",
    "slug": "ekta-kriger",
-   "level": 29,
+   "level": 30,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -1978,16 +1978,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 3742,
-     "name": "Bow of Plunder",
+     "id": 285282,
+     "name": "Jagged Knives of the Monkey",
      "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Bow",
+     "subclass": "Thrown",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
-     "icon": "135490"
+     "ilvl": null,
+     "icon": "135641"
     }
    ],
    "ilvl": null,
@@ -1995,14 +1995,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/208/48366544-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 24"
+    "trees": "Arms 25"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 24
+      "Arms": 25
      },
      "taken": {
       "135475": 2,
@@ -2016,7 +2016,7 @@
       "135485": 3,
       "135487": 3,
       "135488": 3,
-      "141974": 1
+      "141974": 2
      }
     }
    ],
@@ -2076,6 +2076,21 @@
    "raceId": 6,
    "rank": 3,
    "gear": [
+    {
+     "slot": "HEAD",
+     "id": 3732,
+     "name": "Hooded Cowl",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "modelSlot": 1,
+     "icon": "133136",
+     "display": 15339
+    },
     {
      "slot": "SHOULDER",
      "id": 3324,
@@ -2266,7 +2281,7 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 19,
+   "ilvl": 21,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-avatar.jpg",
    "spec": {
@@ -2721,6 +2736,22 @@
      ]
     ]
    }
+  },
+  {
+   "id": 19603232,
+   "name": "Etibank Bank",
+   "slug": "etibank-bank",
+   "level": 6,
+   "classId": 1,
+   "raceId": 6,
+   "rank": 3,
+   "gear": null,
+   "ilvl": null,
+   "render": null,
+   "avatar": null,
+   "spec": null,
+   "talents": [],
+   "look": null
   },
   {
    "id": 119930376,
@@ -3669,18 +3700,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 270115,
-     "name": "Leggings of Freedom and Sorrow",
+     "id": 15062,
+     "name": "Devilsaur Leggings",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 55,
+     "set": "Devilsaur Armor (2/2)",
+     "ilvl": 60,
      "modelSlot": 7,
-     "icon": "134591",
-     "display": 5822
+     "icon": "134706",
+     "display": 8160
     },
     {
      "slot": "FEET",
@@ -3714,18 +3745,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 21319,
-     "name": "Gloves of the Pathfinder",
-     "quality": "UNCOMMON",
+     "id": 15063,
+     "name": "Devilsaur Gauntlets",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
+     "set": "Devilsaur Armor (2/2)",
      "ilvl": 58,
      "modelSlot": 10,
-     "icon": "132955",
-     "display": 4438
+     "icon": "132960",
+     "display": 9543
     },
     {
      "slot": "FINGER_1",
@@ -6466,7 +6497,7 @@
    "id": 119754681,
    "name": "Grieg Orius",
    "slug": "grieg-orius",
-   "level": 32,
+   "level": 33,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -9838,7 +9869,7 @@
    "id": 3482596,
    "name": "Kala Lala",
    "slug": "kala-lala",
-   "level": 37,
+   "level": 38,
    "classId": 7,
    "raceId": 2,
    "rank": 2,
@@ -10159,7 +10190,7 @@
    "id": 8743920,
    "name": "Kefir Peon",
    "slug": "kefir-peon",
-   "level": 45,
+   "level": 46,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -10428,7 +10459,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/240/8743920-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 31, Enhancement 5"
+    "trees": "Restoration 31, Enhancement 6"
    },
    "talents": [
     {
@@ -10436,7 +10467,7 @@
      "name": "Restoration",
      "points": {
       "Restoration": 31,
-      "Enhancement": 5
+      "Enhancement": 6
      },
      "taken": {
       "134185": 1,
@@ -10451,7 +10482,8 @@
       "134195": 3,
       "134199": 4,
       "134200": 5,
-      "134214": 5
+      "134214": 5,
+      "134216": 1
      }
     }
    ],
@@ -10559,18 +10591,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 273035,
-     "name": "Mana-Warped Chain Shirt",
-     "quality": "RARE",
+     "id": 277221,
+     "name": "Grimtotem Naturalist's Tunic",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
+     "ilvl": 45,
      "modelSlot": 5,
-     "icon": "132626",
-     "display": 737489
+     "icon": "132721",
+     "display": 743317
     },
     {
      "slot": "WAIST",
@@ -10732,24 +10764,24 @@
     },
     {
      "slot": "RANGED",
-     "id": 4086,
-     "name": "Flash Rifle",
+     "id": 287073,
+     "name": "Orwin's Axe",
      "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Gun",
+     "subclass": "Thrown",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 37,
-     "icon": "135616"
+     "ilvl": 43,
+     "icon": "135419"
     }
    ],
-   "ilvl": 39,
+   "ilvl": 40,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/246/3030006-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/246/3030006-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 32, Fury 5"
+    "trees": "Arms 32, Fury 6"
    },
    "talents": [
     {
@@ -10757,9 +10789,10 @@
      "name": "Arms",
      "points": {
       "Arms": 32,
-      "Fury": 5
+      "Fury": 6
      },
      "taken": {
+      "135468": 1,
       "135470": 5,
       "135472": 1,
       "135475": 5,
@@ -14137,7 +14170,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-26T17:17:31.224Z",
+    "at": "2026-11-26T18:17:30.439Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17225,7 +17258,7 @@
    "id": 18520804,
    "name": "Quarion Blessyou",
    "slug": "quarion-blessyou",
-   "level": 47,
+   "level": 48,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -17905,7 +17938,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-26T17:17:31.224Z",
+    "at": "2026-11-26T18:17:30.440Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20123,19 +20156,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 1263,
-     "name": "Brain Hacker",
-     "quality": "EPIC",
+     "id": 9449,
+     "name": "Manual Crowd Pummeler",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
-     "enchant": "Strength +15",
-     "enchantId": 2563,
+     "subclass": "Mace",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 60,
+     "ilvl": 34,
      "twoHand": true,
      "modelSlot": 17,
      "modelItem": 13167,
-     "icon": "135580",
+     "icon": "133489",
      "display": 25180
     },
     {
@@ -20168,7 +20201,7 @@
      "display": 744529
     }
    ],
-   "ilvl": 56,
+   "ilvl": 52,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-avatar.jpg",
    "spec": {
@@ -21403,16 +21436,16 @@
     },
     {
      "slot": "NECK",
-     "id": 274955,
-     "name": "Clobrok's Block Rock",
-     "quality": "UNCOMMON",
+     "id": 275004,
+     "name": "Chain of the Corruptor",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
-     "icon": "454063"
+     "ilvl": 46,
+     "icon": "133306"
     },
     {
      "slot": "SHOULDER",
@@ -21461,18 +21494,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 10329,
-     "name": "Scarlet Belt",
+     "id": 274997,
+     "name": "Chain of Binding",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Chain of the Scarlet Crusade (2/6)",
-     "ilvl": 37,
+     "set": null,
+     "ilvl": 44,
      "modelSlot": 6,
-     "icon": "132495",
-     "display": 8827
+     "icon": "132514",
+     "display": 743312
     },
     {
      "slot": "LEGS",
@@ -21483,7 +21516,7 @@
      "subclass": "Mail",
      "enchant": "Spell Power +4 and Armor +24",
      "enchantId": 8485,
-     "set": "Chain of the Scarlet Crusade (2/6)",
+     "set": "Chain of the Scarlet Crusade (1/6)",
      "ilvl": 44,
      "modelSlot": 7,
      "icon": "134583",
@@ -21506,18 +21539,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 13012,
-     "name": "Yorgen Bracers",
-     "quality": "RARE",
+     "id": 10094,
+     "name": "Gothic Plate Vambraces of the Beast",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 45,
      "modelSlot": 9,
-     "icon": "132601",
-     "display": 11492
+     "icon": "132607",
+     "display": 2880
     },
     {
      "slot": "HANDS",
@@ -21605,12 +21638,12 @@
      "display": 20191
     }
    ],
-   "ilvl": 36,
+   "ilvl": 38,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/49/2755633-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/49/2755633-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 32, Protection 4"
+    "trees": "Retribution 32, Protection 5"
    },
    "talents": [
     {
@@ -21618,10 +21651,10 @@
      "name": "Retribution",
      "points": {
       "Retribution": 32,
-      "Protection": 4
+      "Protection": 5
      },
      "taken": {
-      "134827": 4,
+      "134827": 5,
       "135222": 1,
       "135223": 3,
       "135224": 1,
@@ -21750,18 +21783,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 9415,
-     "name": "Grimlok's Tribal Vestments",
+     "id": 10021,
+     "name": "Dreamweave Vest",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 47,
+     "ilvl": 45,
      "modelSlot": 5,
-     "icon": "135009",
-     "display": 11906
+     "icon": "132683",
+     "display": 9575
     },
     {
      "slot": "WAIST",
@@ -22923,6 +22956,78 @@
     "penth-eh": 5,
     "progg-ironhorn": 60,
     "quarion-blessyou": 47,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 55,
+    "rykkinn-berger": 21,
+    "saez-blink": 44,
+    "senpraks-hammer": 24,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 56,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 46,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 45,
+    "wayover-time": 50,
+    "went-raw": 44
+   }
+  },
+  {
+   "at": "2026-11-26T18:17:35.899Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 58,
+    "baal-roch": 37,
+    "bikso-corpserun": 58,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 30,
+    "ekta-pus": 29,
+    "er-at": 59,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 59,
+    "ex-feris": 35,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 45,
+    "faxe-kandi": 27,
+    "fez-kriger": 17,
+    "fezeles-il": 60,
+    "flexi-jr": 54,
+    "frosted-inflames": 12,
+    "funeral-planner": 55,
+    "ginger-marstein": 8,
+    "glim-rande": 23,
+    "grieg-orius": 33,
+    "grisner-lifestomper": 57,
+    "gul-vik": 25,
+    "gull-salami": 25,
+    "henth-eh": 60,
+    "holy-xx": 60,
+    "hvetemel-gibson": 26,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 58,
+    "kala-lala": 38,
+    "kefir-peon": 46,
+    "kefir-warrior": 46,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 55,
+    "lib-nes": 40,
+    "lib-nis": 60,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 21,
+    "ludine-skaar": 54,
+    "melkebart-purseweaver": 24,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 48,
+    "miza-morgoth": 55,
+    "moonkyd-luffy": 36,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 33,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 48,
     "ravi-%C3%A5li": 60,
     "ru-en": 55,
     "rykkinn-berger": 21,
