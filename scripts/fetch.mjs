@@ -266,17 +266,6 @@ for (const g of allItems) {
   g.icon = known.get(g.id)?.icon || null;
   g.ilvl = g.ilvl ?? known.get(g.id)?.ilvl ?? null;
 }
-const withIlvl = allItems.filter((g) => g.ilvl != null).length;
-console.log(`Item levels known for ${withIlvl} of ${allItems.length} equipped items.`);
-
-// Blizzard's profile answers "not found" for some characters whose gear still loads; their
-// item level is then counted from the gear, the way equipped_item_level is (rounded down),
-// or, with an item of unknown level, the last run's stays
-for (const m of members) {
-  if (m.ilvl != null || !m.gear?.length) continue;
-  const exact = exactIlvl(gearItems(gearMap(m.gear)));
-  m.ilvl = exact != null ? Math.floor(exact) : before.get(m.slug)?.ilvl ?? null;
-}
 
 // Display IDs for the 3D character (scripts/model.mjs), from Wowhead, which turns away quick
 // runs of requests: one at a time with a pause, at most 60 a run, stopping at the first
@@ -344,6 +333,20 @@ members.sort((a, b) => a.name.localeCompare(b.name));
 // when it has a new commit or someone wears an item it hasn't looked up, and keeps the last
 // data/loot.json if that fails. Before the officer stats, which score the gear against it
 const loot = await updateLoot(cfg, new URL('data/', root), { worn: allItems.map((g) => g.id) });
+
+// Items Blizzard has no level for (WoW Forever's item data is missing some) take WoWSims'
+for (const g of allItems) g.ilvl ??= loot?.items[g.id]?.ilvl ?? null;
+const withIlvl = allItems.filter((g) => g.ilvl != null).length;
+console.log(`Item levels known for ${withIlvl} of ${allItems.length} equipped items.`);
+
+// Blizzard's profile answers "not found" for some characters whose gear still loads; their
+// item level is then counted from the gear, the way equipped_item_level is (rounded down),
+// or, with an item of unknown level, the last run's stays
+for (const m of members) {
+  if (m.ilvl != null || !m.gear?.length) continue;
+  const exact = exactIlvl(gearItems(gearMap(m.gear)));
+  m.ilvl = exact != null ? Math.floor(exact) : before.get(m.slug)?.ilvl ?? null;
+}
 
 // Encrypted officer stats (last login, gear over time, the Gear-score tile's scores); runs every
 // time, since logins change even when the public roster doesn't. With the guild's faction, as
