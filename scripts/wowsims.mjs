@@ -39,7 +39,7 @@ import { CLASSES } from '../site/classes.mjs';
 const exec = promisify(execFile);
 
 // Bumped when the file's shape changes, so the next run rewrites it even without a new commit
-const FORMAT = 12;
+const FORMAT = 13;
 const SPARSE = ['/ui/**/gear_sets/', '/ui/**/sim.ts', '/ui/specs/**/*.ts', '/assets/database/db.json', '/proto/common.proto', '/sim/siml/names.json', '/ui/sim/constants/other.ts'];
 const GEAR_SLOTS = 17;
 // Items people may pick as a target by hand, besides everything in a BiS list: rare and up,
@@ -169,6 +169,25 @@ export function parsePresetWeights(presetsTs, stats) {
   return out;
 }
 
+// The playstyle WoWSims files each gear set under in a newer repo's presets.ts, by set name:
+// `import PreRaidArcaneGearJson from './gear_sets/preraid.gear.json'` and
+// makePresetGear('Preraid', PreRaidArcaneGearJson, { group: 'Arcane' }) is { preraid: 'arcane' }.
+// The options may be a constant defined in the file (FURY_PRESET_OPTIONS). Picking a list goes
+// by these as well as the file name (loot-specs.mjs setWords), as a file's name needn't say it
+export function parseGearGroups(presetsTs) {
+  const text = presetsTs || '';
+  const files = Object.fromEntries([...text.matchAll(/import\s+(\w+)\s+from\s+'\.\/gear_sets\/(.+?)\.gear\.(?:json|siml)'/g)].map((m) => [m[1], m[2]]));
+  const groupIn = (options) => /group:\s*'([^']+)'/.exec(options)?.[1];
+  const out = {};
+  for (const m of text.matchAll(/makePresetGear\(\s*'[^']*'\s*,\s*(\w+)\s*(?:,\s*(\{[^}]*\}|\w+))?/g)) {
+    const [, json, options = ''] = m;
+    const defined = /^\w+$/.test(options) ? new RegExp(`const ${options}\\b[^=]*=\\s*(\\{[^}]*\\})`).exec(text)?.[1] : options;
+    const group = defined && groupIn(defined);
+    if (files[json] && group) out[files[json]] = group.toLowerCase();
+  }
+  return out;
+}
+
 // The stat weights' TypeScript in a newer repo's layout, for parseWeights. spec.ts sets
 // `epWeights: Presets.Name.epWeights` (or `Presets.Name`, or a Stats.fromMap(...) inline);
 // presets.ts defines Name with a Stats.fromMap(...), or as another name (`DefaultEp = BearEp`),
@@ -282,6 +301,7 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, names = 
   const bisIds = new Set();
   for (const [folder, { sets, simTs }] of Object.entries(folders).sort(([a], [b]) => a.localeCompare(b))) {
     const parsed = {};
+    const groups = parseGearGroups(folders[folder].presetsTs);
     for (const [file, set] of Object.entries(sets)) {
       const name = parseSetName(file);
       if (!name) continue;
@@ -296,7 +316,7 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, names = 
       const items = Array.from({ length: GEAR_SLOTS }, (_, i) => json.items?.[i]?.id || 0);
       if (!items.some(Boolean)) continue;
       items.forEach((id) => id && bisIds.add(id));
-      parsed[file] = { ...name, items };
+      parsed[file] = { ...name, ...(groups[file] && { group: groups[file] }), items };
     }
     if (!Object.keys(parsed).length) continue;
     // A set without a phase in its name is the spec's current one: its latest numbered phase,

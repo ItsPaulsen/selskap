@@ -165,9 +165,13 @@ export const phaseLabel = (phase) => (phase === PRE_RAID ? 'Pre-raid' : `Phase $
 // Pre-raid, a spec WoWSims has no pre-raid list for uses its earliest (Forever's bear and
 // rogue lists have no phase). `sets` is the spec's sets from data/loot.json ({ file: { phase,
 // variant, items } }).
+// The words a gear set answers to when picking one: its file name's kind and the playstyle
+// WoWSims files it under (group: preraid.gear.json is Forever's Arcane mage list)
+export const setWords = (s) => `${s.variant} ${s.group || ''}`.toLowerCase().split(' ').filter(Boolean);
+
 export function pickSet(sets, phase, { prefer = [], variant, only } = {}) {
   const all = Object.entries(sets || {}).map(([file, set]) => ({ file, ...set }))
-    .filter((s) => !only || only.some((w) => s.variant.toLowerCase().split(' ').includes(w)));
+    .filter((s) => !only || only.some((w) => setWords(s).includes(w)));
   let reached = all.filter((s) => s.phase <= phase);
   if (!reached.length && phase === PRE_RAID && all.length) reached = all.filter((s) => s.phase === Math.min(...all.map((x) => x.phase)));
   if (!reached.length) return null;
@@ -175,10 +179,9 @@ export function pickSet(sets, phase, { prefer = [], variant, only } = {}) {
   const candidates = reached
     .filter((s) => s.phase === latest)
     .sort((a, b) => a.variant.localeCompare(b.variant) || a.file.localeCompare(b.file));
-  const words = (s) => s.variant.toLowerCase().split(' ');
   return (
     (variant != null && candidates.find((s) => s.variant === variant)) ||
-    prefer.map((p) => candidates.find((s) => words(s).includes(p))).find(Boolean) ||
+    prefer.map((p) => candidates.find((s) => setWords(s).includes(p))).find(Boolean) ||
     candidates[0]
   );
 }

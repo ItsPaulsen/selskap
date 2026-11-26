@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseEnum, parseWeights, slimSources, slimItem, buildLoot, classIds, simlGear, specWeightsTs, parseCurrentPhase, fillFromWowhead, factionTwins, parseWowheadSources, fillSourcesFromWowhead, parsePresetWeights } from '../scripts/wowsims.mjs';
+import { parseEnum, parseWeights, slimSources, slimItem, buildLoot, classIds, simlGear, specWeightsTs, parseCurrentPhase, fillFromWowhead, factionTwins, parseWowheadSources, fillSourcesFromWowhead, parsePresetWeights, parseGearGroups } from '../scripts/wowsims.mjs';
 import { parseSetName, pickSet, wowsimsSpec, WOWSIMS_SPECS } from '../site/loot-specs.mjs';
 
 const PROTO = `
@@ -317,4 +317,33 @@ test("Forever's table: the raid team's specs, and none for what WoWSims doesn't 
 test("WoWSims' class numbers become Blizzard's", () => {
   assert.deepEqual(classIds(PROTO), { 1: 11, 2: 3, 3: 8, 4: 2, 5: 5, 6: 4, 7: 7, 8: 9, 9: 1 });
   assert.deepEqual(slimItem({ name: 'x', classAllowlist: [3, 9], stats: [] }, classIds(PROTO)).classes, [8, 1]);
+});
+
+test('parseGearGroups reads the playstyle each gear set is filed under', () => {
+  const ts = `
+import PreRaidArcaneGearJson from './gear_sets/preraid.gear.json';
+import PreRaidFireGearJson from './gear_sets/preraidFire.gear.json';
+import PreBiSFuryGearJson from './gear_sets/prebis_fury.gear.json';
+import SinisterGear from './gear_sets/sinister.gear.json';
+const FURY_PRESET_OPTIONS = { group: 'Fury', phase: Phase.Phase1 };
+export const PreRaidArcaneGear = PresetUtils.makePresetGear('Preraid', PreRaidArcaneGearJson, { group: 'Arcane', phase: Phase.Phase1 });
+export const PreRaidFireGear = PresetUtils.makePresetGear('Preraid', PreRaidFireGearJson, {
+	group: 'Fire',
+});
+export const PreBiSFuryGear = PresetUtils.makePresetGear('Pre-BiS', PreBiSFuryGearJson, FURY_PRESET_OPTIONS);
+export const SINISTER_GEAR = PresetUtils.makePresetGear('Slow Main Hand', SinisterGear);`;
+  assert.deepEqual(parseGearGroups(ts), { preraid: 'arcane', preraidFire: 'fire', prebis_fury: 'fury' });
+  assert.deepEqual(parseGearGroups(null), {});
+});
+
+test('pickSet goes by the group as well as the file name', () => {
+  const sets = {
+    preraid: { phase: 0, variant: '', group: 'arcane', items: [] },
+    preraidFire: { phase: 0, variant: 'fire', group: 'fire', items: [] },
+    preraidFrost: { phase: 0, variant: 'frost', group: 'frost', items: [] },
+    blank0: { phase: 0, variant: '', items: [] },
+  };
+  assert.equal(pickSet(sets, 0, { prefer: ['arcane'] }).file, 'preraid');
+  assert.equal(pickSet(sets, 0, { only: ['arcane'] }).file, 'preraid');
+  assert.equal(pickSet(sets, 0, { prefer: ['frost'] }).file, 'preraidFrost');
 });

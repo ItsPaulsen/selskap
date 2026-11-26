@@ -12,7 +12,7 @@
 // Slots are WoWSims' order, the same as GEAR_SLOTS (HEAD … RANGED).
 
 import { GEAR_SLOTS, isRaider, atMaxLevel, inRole, roleOf, specName } from './officer-rules.mjs';
-import { pickSet, wowsimsSpec, itemGroup, raidToken, PRE_RAID } from './loot-specs.mjs';
+import { pickSet, setWords, wowsimsSpec, itemGroup, raidToken, PRE_RAID } from './loot-specs.mjs';
 
 const DAY = 864e5;
 export const RING_SLOTS = [10, 11];
@@ -408,7 +408,7 @@ export function slotCandidates(loot, row, slot, query = '', config = {}) {
   const trinket = TRINKET_SLOTS.includes(slot);
   const kind = RING_SLOTS.includes(slot) ? RING_SLOTS : trinket ? TRINKET_SLOTS : [slot];
   // The spec's own playstyle's sets (loot-specs.mjs `only`), in the phase they follow
-  const ownStyle = (s) => !row.spec?.only || row.spec.only.some((w) => s.variant.toLowerCase().split(' ').includes(w));
+  const ownStyle = (s) => !row.spec?.only || row.spec.only.some((w) => setWords(s).includes(w));
   const sets = Object.values((row.spec && loot.specs[row.spec.folder]?.sets) || {}).filter((s) => (!row.set || s.phase === row.set.phase) && ownStyle(s));
   const listed = new Set(sets.flatMap((s) => kind.map((i) => s.items[i]).filter(Boolean)));
   const offId = row.worn?.[OFF_HAND] || row.cells?.[OFF_HAND]?.item || 0;
