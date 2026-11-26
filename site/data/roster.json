@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-26T15:17:28.455Z",
- "checkedAt": "2026-11-26T15:17:28.455Z",
+ "updatedAt": "2026-11-26T16:17:38.804Z",
+ "checkedAt": "2026-11-26T16:17:38.804Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1978,16 +1978,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 285282,
-     "name": "Jagged Knives of the Monkey",
+     "id": 3742,
+     "name": "Bow of Plunder",
      "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Thrown",
+     "subclass": "Bow",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
-     "icon": "135641"
+     "ilvl": 28,
+     "icon": "135490"
     }
    ],
    "ilvl": null,
@@ -6533,33 +6533,33 @@
     },
     {
      "slot": "WAIST",
-     "id": 15469,
-     "name": "Windsong Cinch",
-     "quality": "UNCOMMON",
+     "id": 10329,
+     "name": "Scarlet Belt",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 29,
+     "set": "Chain of the Scarlet Crusade (1/6)",
+     "ilvl": 37,
      "modelSlot": 6,
-     "icon": "132499",
-     "display": 28302
+     "icon": "132495",
+     "display": 8827
     },
     {
      "slot": "LEGS",
-     "id": 15470,
-     "name": "Plainsguard Leggings",
+     "id": 14766,
+     "name": "Enduring Breeches",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 29,
+     "ilvl": null,
      "modelSlot": 7,
      "icon": "134583",
-     "display": 28290
+     "display": 25357
     },
     {
      "slot": "FEET",
@@ -6593,18 +6593,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 270038,
-     "name": "Runed Gauntlets",
-     "quality": "UNCOMMON",
+     "id": 9435,
+     "name": "Reticulated Bone Gauntlets",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +2 and Armor +16",
-     "enchantId": 8481,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 30,
+     "ilvl": 36,
      "modelSlot": 10,
-     "icon": "132960",
-     "display": 25794
+     "icon": "132945",
+     "display": 18339
     },
     {
      "slot": "FINGER_1",
@@ -6669,17 +6669,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/185/119754681-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 22"
+    "trees": "Retribution 23"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 22
+      "Retribution": 23
      },
      "taken": {
-      "135223": 2,
+      "135223": 3,
       "135226": 1,
       "135227": 3,
       "135229": 2,
@@ -9844,18 +9844,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 3732,
-     "name": "Hooded Cowl",
-     "quality": "COMMON",
+     "id": 15156,
+     "name": "Nocturnal Cap of the Gorilla",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
+     "ilvl": 43,
      "modelSlot": 1,
-     "icon": "133136",
-     "display": 15339
+     "icon": "133111",
+     "display": 18498
     },
     {
      "slot": "NECK",
@@ -9872,18 +9872,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 4197,
-     "name": "Berylline Pads",
-     "quality": "RARE",
+     "id": 4731,
+     "name": "Glyphed Epaulets",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
+     "ilvl": null,
      "modelSlot": 3,
-     "icon": "135036",
-     "display": 12980
+     "icon": "135056",
+     "display": 11769
     },
     {
      "slot": "SHIRT",
@@ -10092,22 +10092,24 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 23, Restoration 5"
+    "trees": "Enhancement 26, Restoration 3"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 23,
-      "Restoration": 5
+      "Enhancement": 26,
+      "Restoration": 3
      },
      "taken": {
-      "134190": 5,
+      "134190": 3,
+      "134202": 1,
       "134203": 2,
       "134204": 1,
       "134206": 1,
-      "134209": 3,
+      "134208": 4,
+      "134209": 1,
       "134210": 1,
       "134211": 3,
       "134213": 2,
@@ -14134,7 +14136,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-26T15:17:25.544Z",
+    "at": "2026-11-26T16:17:33.586Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17451,7 +17453,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 31, Holy 7"
+    "trees": "Retribution 31, Holy 8"
    },
    "talents": [
     {
@@ -17459,10 +17461,10 @@
      "name": "Retribution",
      "points": {
       "Retribution": 31,
-      "Holy": 7
+      "Holy": 8
      },
      "taken": {
-      "134829": 2,
+      "134829": 3,
       "135222": 1,
       "135223": 3,
       "135224": 1,
@@ -17902,7 +17904,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-26T15:17:25.544Z",
+    "at": "2026-11-26T16:17:33.586Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18018,7 +18020,7 @@
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": null,
+      "ilvl": 61,
       "icon": "132615"
      },
      {
@@ -21119,16 +21121,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13544,
-     "name": "Spectral Essence",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "134337"
+     "ilvl": 51,
+     "icon": "134420"
     },
     {
      "slot": "TRINKET_2",
@@ -22510,77 +22512,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-25T11:18:12.111Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 56,
-    "baal-roch": 37,
-    "bikso-corpserun": 55,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 26,
-    "ekta-pus": 26,
-    "er-at": 58,
-    "etiportals-eti": 10,
-    "etirel-eti": 57,
-    "ex-feris": 30,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 45,
-    "faxe-kandi": 27,
-    "fez-kriger": 14,
-    "fezeles-il": 60,
-    "flexi-jr": 53,
-    "frosted-inflames": 10,
-    "funeral-planner": 53,
-    "ginger-marstein": 7,
-    "glim-rande": 23,
-    "grieg-orius": 27,
-    "grisner-lifestomper": 56,
-    "gul-vik": 25,
-    "gull-salami": 25,
-    "henth-eh": 60,
-    "holy-xx": 60,
-    "hvetemel-gibson": 26,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 56,
-    "kala-lala": 36,
-    "kefir-peon": 43,
-    "kefir-warrior": 44,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 53,
-    "lib-nes": 40,
-    "lib-nis": 59,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 21,
-    "ludine-skaar": 53,
-    "melkebart-purseweaver": 24,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 47,
-    "miza-morgoth": 53,
-    "moonkyd-luffy": 35,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 33,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 45,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 54,
-    "rykkinn-berger": 21,
-    "saez-blink": 44,
-    "senpraks-hammer": 24,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 56,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 46,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 44,
-    "wayover-time": 49,
-    "went-raw": 43
-   }
-  },
   {
    "at": "2026-11-25T15:19:21.574Z",
    "levels": {
