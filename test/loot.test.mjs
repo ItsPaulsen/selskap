@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, listReady, specWeights, teamScores, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
@@ -212,9 +212,6 @@ test("items not out yet (a later phase than WoWSims' current one) are no one's t
   assert.deepEqual([row.cells[0].item, row.cells[0].hidden], [0, { item: 100, why: 'later' }]);
   assert.equal(row.bis.of, 4);
   assert.equal(row.bis.hidden, 1);
-  // 1 of 5 hidden: ready; more than a quarter: not
-  assert.equal(listReady(row), true);
-  assert.equal(listReady({ bis: { of: 9, hidden: 6 } }), false);
   assert.ok(!slotCandidates(later, row, 0).some((c) => c.id === 100));
   // PvP rank gear waits for config.json's pvpGear, or for someone in the guild to wear it
   const pvp = { ...loot, items: { ...loot.items, 300: item({ sources: [{ kind: 'pvp' }] }) } };

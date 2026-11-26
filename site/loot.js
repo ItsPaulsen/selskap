@@ -293,8 +293,7 @@ const itemSearchNow = () => {
   return itemSearchCache.search;
 };
 const searchMatch = (r) => rowMatches(searchTerms(state.search), itemSearchNow(), '', targetNames(r));
-// In the grid: raiders whose spec WoWSims has a BiS list and stat weights for, the list ready
-// (listReady: not mostly gear that isn't out); the others' lists are unfinished or missing
+// In the grid: raiders whose spec WoWSims has a BiS list and stat weights for
 const inGrid = scored;
 const shownRows = () => table.rows.filter((r) => inGrid(r) && searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)).sort(gridOrder);
 // How far along a raider's gear is, 0 to 1: their gear's worth against BiS (gearShare), else
@@ -532,7 +531,7 @@ let gridFade = () => {};
 function renderGridNote() {
   const note = $('#loot-meta');
   note.hidden = table.rows.every(inGrid);
-  note.textContent = 'Kun specs WoWSims har ferdige BiS-lister og vekter for';
+  note.textContent = 'Kun specs WoWSims har BiS-lister og vekter for';
 }
 
 function renderGrid() {

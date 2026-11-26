@@ -142,19 +142,14 @@ export function upgrade(loot, weights, worn, slot, targetId) {
 // raidZones yet), the latest of WoWSims' phases once raiding starts
 export const actingPhase = (loot, config) => (!raidZones(loot, config).raiding && loot.phases.includes(PRE_RAID) ? PRE_RAID : loot.phases.at(-1));
 // Who has a score (Pre-BiS's grid, the officers' Gear-score tile): a BiS list and stat weights
-// from WoWSims for their spec, and the list ready (listReady)
-export const scored = (row) => Boolean(row.set && row.weights) && listReady(row);
+// from WoWSims for their spec. Slots whose BiS isn't out yet are left out of the score
+export const scored = (row) => Boolean(row.set && row.weights);
 // Each scored raider's score in the acting phase (gearShare), by slug, for the fetch's officer
 // stats; config with the guild's faction, as the page has it
 export function teamScores(loot, members, config) {
   const { rows } = lootTable({ loot, members, seen: null, phase: actingPhase(loot, config), config });
   return Object.fromEntries(rows.filter((r) => scored(r) && r.bis.share != null).map((r) => [r.member.slug, r.bis.share]));
 }
-
-// Whether a raider's WoWSims list is far enough along to show: at most a quarter of its slots
-// hidden (not out yet, PvP rank, the other faction's). Forever's bear list wants PvP and
-// later-phase gear in 6 of 15 and isn't
-export const listReady = (row) => row.bis.hidden <= (row.bis.of + row.bis.hidden) / 4;
 
 // The weights for a raider's playstyle: the spec's WoWSims preset whose label has one of its
 // `prefer` words or its spec's name ("Turret" for a ranged hunter, "Pre-BiS - Arms", "Combat
@@ -295,8 +290,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     row.bis = {
       have: targets.filter((c) => c.has).length,
       of: targets.length,
-      // WoWSims' picks that can't be a target (not out yet, the other faction's), for whether
-      // the list is ready (listReady)
+      // WoWSims' picks that can't be a target (not out yet, the other faction's)
       hidden: row.cells.filter((c) => c.hidden).length,
       share: gearShare(loot, row.weights, row.worn, row.cells.map((c) => (c.hidden ? null : c.item))),
     };
