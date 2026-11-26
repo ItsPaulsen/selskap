@@ -196,11 +196,11 @@ function bisInfo(pop) {
   pop.innerHTML = `
     <dl class="info-list">
       <dt>Gear</dt>
-      <dd>Oppdatert ${esc(stop(since(Date.parse(roster.updatedAt))))} Hentes hver time; endres når spilleren logger ut.</dd>
+      <dd>Oppdatert ${esc(stop(since(Date.parse(roster.updatedAt))))} Hentes hver time, men endres først når spilleren logger ut.</dd>
       <dt>BiS</dt>
-      <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a> ${esc(stop(`(${repo})${loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''}`))} Følger WoWSims av seg selv; det offiserer endrer, blir stående.</dd>
+      <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a>${esc(stop(loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''))}</dd>
       <dt>Score</dt>
-      <dd>Hvor nær gearet er BiS, målt i stats med WoWSims' vekter. Bedre enn BiS teller fullt. Enchants og trinkets er ikke med.</dd>
+      <dd>Hvor nær gearet er BiS, etter WoWSims' stat-vekter. Uten enchants og trinkets.</dd>
     </dl>`;
 }
 

@@ -4,7 +4,7 @@
 
 import fs from 'node:fs/promises';
 import { connect, staticNamespace, guildPath, characterPath, fullName } from './blizzard.mjs';
-import { updateOfficerData, dataSource } from './officer.mjs';
+import { updateOfficerData, dataSource, gearMap, gearItems, exactIlvl } from './officer.mjs';
 import { keepRealGear } from './gear.mjs';
 import { backupLootEdits } from './loot-backup.mjs';
 import { fetchParses } from './parses.mjs';
@@ -268,6 +268,15 @@ for (const g of allItems) {
 }
 const withIlvl = allItems.filter((g) => g.ilvl != null).length;
 console.log(`Item levels known for ${withIlvl} of ${allItems.length} equipped items.`);
+
+// Blizzard's profile answers "not found" for some characters whose gear still loads; their
+// item level is then counted from the gear, the way equipped_item_level is (rounded down),
+// or, with an item of unknown level, the last run's stays
+for (const m of members) {
+  if (m.ilvl != null || !m.gear?.length) continue;
+  const exact = exactIlvl(gearItems(gearMap(m.gear)));
+  m.ilvl = exact != null ? Math.floor(exact) : before.get(m.slug)?.ilvl ?? null;
+}
 
 // Display IDs for the 3D character (scripts/model.mjs), from Wowhead, which turns away quick
 // runs of requests: one at a time with a pause, at most 60 a run, stopping at the first
