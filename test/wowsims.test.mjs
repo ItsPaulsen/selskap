@@ -187,6 +187,11 @@ test('enchantName and enchantGives: the name without "Enchant Slot - ", the stat
   assert.equal(enchantGives({ stats: [0, 0, 0, 0, 0, 6, 6, 40] }, more), 'Healing and Spell Damage +6 and Armor +40');
   assert.equal(enchantGives({ stats: [0, 0, 0, 0, 0, 20] }, more), 'Spell Damage +20');
   assert.equal(enchantGives({ stats: [0, 9] }, more), 'Agility +9');
+  const pseudo = { PseudoStatMeleeHitPercent: 0, PseudoStatMeleeHastePercent: 1, PseudoStatRangedHastePercent: 2, PseudoStatSpellHastePercent: 3, PseudoStatRangedCritPercent: 4 };
+  assert.equal(enchantGives({ stats: [], pseudoStats: [0, 1, 1, 0, 0] }, more, pseudo), 'Attack Speed +1%');
+  assert.equal(enchantGives({ stats: [], pseudoStats: [0, 1, 1, 1, 0] }, more, pseudo), 'Haste +1%');
+  assert.equal(enchantGives({ stats: [], pseudoStats: [0, 0, 0, 0, 2] }, more, pseudo), 'Ranged Crit +2%');
+  assert.equal(enchantGives({ stats: [0, 8], pseudoStats: [1, 0, 0, 0, 0] }, more, pseudo), 'Agility +8 and Hit +1%');
 });
 
 test("a newer repo's weights: spec.ts names a preset, followed through aliases and imports", async () => {

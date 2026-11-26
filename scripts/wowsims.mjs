@@ -39,7 +39,7 @@ import { CLASSES } from '../site/classes.mjs';
 const exec = promisify(execFile);
 
 // Bumped when the file's shape changes, so the next run rewrites it even without a new commit
-const FORMAT = 14;
+const FORMAT = 15;
 const SPARSE = ['/ui/**/gear_sets/', '/ui/**/sim.ts', '/ui/specs/**/*.ts', '/assets/database/db.json', '/proto/common.proto', '/sim/siml/names.json', '/ui/sim/constants/other.ts'];
 const GEAR_SLOTS = 17;
 const sparseStats = (list = []) => Object.fromEntries(list.map((v, i) => [i, v]).filter(([, v]) => v));
@@ -52,10 +52,29 @@ export function enchantName(e) {
   return e.name.replace(/^Enchant [^-]+ - /, '');
 }
 // Blizzard's shorthands: the five base stats alike are "All Stats", healing and spell damage
-// alike "Healing and Spell Damage", bonus armor just "Armor". Percentages (Arcanum of
-// Rapidity's haste, a scope's crit) and procs aren't stats here, so those have only the name
+// alike "Healing and Spell Damage", bonus armor just "Armor". Percentages come from WoWSims'
+// pseudo-stats (Arcanum of Rapidity's "Attack Speed +1%", a scope's "Ranged Crit +2%"),
+// those that give the same together under one name; procs (Crusader) have only the name
 const ALL_STATS = ['Strength', 'Agility', 'Stamina', 'Intellect', 'Spirit'];
-export function enchantGives(e, stats) {
+const PERCENTS = [
+  [['MeleeHastePercent', 'RangedHastePercent', 'SpellHastePercent'], 'Haste'],
+  [['MeleeHastePercent', 'RangedHastePercent'], 'Attack Speed'],
+  [['MeleeHastePercent'], 'Attack Speed'],
+  [['RangedHastePercent'], 'Ranged Attack Speed'],
+  [['SpellHastePercent'], 'Casting Speed'],
+  [['MeleeHitPercent', 'RangedHitPercent'], 'Hit'],
+  [['MeleeHitPercent'], 'Hit'],
+  [['RangedHitPercent'], 'Ranged Hit'],
+  [['SpellHitPercent'], 'Spell Hit'],
+  [['MeleeCritPercent', 'RangedCritPercent'], 'Crit'],
+  [['MeleeCritPercent'], 'Crit'],
+  [['RangedCritPercent'], 'Ranged Crit'],
+  [['SpellCritPercent'], 'Spell Crit'],
+  [['DodgePercent'], 'Dodge'],
+  [['ParryPercent'], 'Parry'],
+  [['BlockPercent'], 'Block'],
+];
+export function enchantGives(e, stats, pseudo = {}) {
   const statNames = Object.fromEntries(Object.entries(stats).map(([k, i]) => [i, statWords(k)]));
   const given = new Map((e.stats || []).map((v, i) => [statNames[i], v]).filter(([, v]) => v));
   const merge = (names, label) => {
@@ -71,6 +90,14 @@ export function enchantGives(e, stats) {
   merge(['Healing Power', 'Spell Damage'], 'Healing and Spell Damage');
   const parts = [...given].map(([n, v]) => `${n === 'Bonus Armor' ? 'Armor' : n} +${v}`);
   if (e.weaponDamage) parts.push(`Weapon Damage +${e.weaponDamage}`);
+  // Percentages, the widest name first: a set of them that all give the same is one line
+  const percent = new Map(Object.entries(pseudo).map(([k, i]) => [k.replace(/^PseudoStat/, ''), e.pseudoStats?.[i] || 0]).filter(([, v]) => v));
+  for (const [names, label] of PERCENTS) {
+    const v = percent.get(names[0]);
+    if (!v || !names.every((n) => percent.get(n) === v)) continue;
+    parts.push(`${label} +${v}%`);
+    names.forEach((n) => percent.delete(n));
+  }
   return parts.length ? parts.join(' and ') : null;
 }
 
@@ -334,6 +361,8 @@ export function slimItem(it, toBlizzard = {}) {
 // upgrade can be measured against what's worn now
 export function buildLoot({ repo, sha, date = null, folders, db, proto, names = null, gamePhase = null, maxLevel, worn = [] }) {
   const stats = parseEnum(proto, 'Stat');
+  // Percent stats (haste, hit, crit), for what an enchant gives (enchantGives)
+  const pseudoStats = proto.includes('enum PseudoStat ') ? parseEnum(proto, 'PseudoStat') : {};
   const slots = parseEnum(proto, 'ItemSlot');
   if (Object.keys(slots).length !== GEAR_SLOTS) throw new Error(`Expected ${GEAR_SLOTS} gear slots, WoWSims has ${Object.keys(slots).length}`);
 
@@ -342,9 +371,13 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, names = 
   // A gear set names an enchant by its effect, which several of WoWSims' enchants share (Agility
   // on a bracer, the boots and the neck): the one for the slot's kind of item, by spell id
   const enchantIds = new Set();
+  // Even one slot's kind can have two: Forever's +9 bracer is a sourceless "Agility" and the
+  // Stratholme "Superior Agility" (the one in the game): one with a source first
   const enchantFor = (effectId, slot) => {
     const all = effectId ? (db.enchants || []).filter((e) => e.effectId === effectId) : [];
-    return all.find((e) => [e.type, ...(e.extraTypes || [])].includes(SLOT_ITEM_TYPES[slot])) || all[0] || null;
+    const fits = all.filter((e) => [e.type, ...(e.extraTypes || [])].includes(SLOT_ITEM_TYPES[slot]));
+    const sourced = (list) => list.find((e) => e.sources?.length) || list[0];
+    return sourced(fits) || sourced(all) || null;
   };
   for (const [folder, { sets, simTs }] of Object.entries(folders).sort(([a], [b]) => a.localeCompare(b))) {
     const parsed = {};
@@ -441,7 +474,7 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, names = 
     // ("Agility +9"; Forever's many Lesser Arcane Amalgamations differ only there), its effect
     // and the phase it comes out in
     enchants: Object.fromEntries((db.enchants || []).filter((e) => enchantIds.has(e.spellId))
-      .map((e) => [e.spellId, { name: enchantName(e), gives: enchantGives(e, stats), effect: e.effectId, phase: e.phase ?? 1 }])),
+      .map((e) => [e.spellId, { name: enchantName(e), gives: enchantGives(e, stats, pseudoStats), effect: e.effectId, phase: e.phase ?? 1 }])),
     // What every enchant gives, by effect id (Blizzard's enchant id too: what a worn item's
     // enchantId says), sparse as items' stats, for weighing a worn enchant against the list's
     enchantStats: Object.fromEntries((db.enchants || []).map((e) => [e.effectId, sparseStats(e.stats)])

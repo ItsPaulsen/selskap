@@ -837,8 +837,20 @@ button { -webkit-user-select: none; user-select: none; }
 .detail .ench--info { display: flex; align-items: center; min-width: 0; opacity: 1; }
 /* The worn enchant's text keeps the line's softer green; the button its own muted ink */
 .detail .ench--info:not(.missing) .ench__text { opacity: 0.85; }
-.doll-col.right .ench--info { justify-content: flex-end; }
+/* The right column mirrors: the icon before the text, so the text's right edge stays on the
+   names' edge by the gear icon, and the icon overhangs outward */
+.doll-col.right .ench--info { flex-direction: row-reverse; justify-content: flex-start; }
+.doll-col.right .ench__hint { margin: -6px 0 -6px -6px; }
 .detail .ench__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The icon after it: 14px in a 24px box overhanging the 14px line (as info-btn--small),
+   muted; only its ink lights on hover or focus while its tooltip shows (no surface: it's a
+   tooltip's anchor, not a button) */
+.ench__hint { display: inline-grid; flex: none; place-items: center; width: 24px; height: 24px; margin: -6px -6px -6px 0; border-radius: 999px; color: var(--muted); transition: color 150ms var(--ease); }
+.ench__hint-icon { width: 14px; height: 14px; }
+@media (hover: hover) and (pointer: fine) {
+  .ench__hint:hover { color: var(--bone); }
+}
+.ench__hint:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; color: var(--bone); }
 .detail a { text-decoration: none; }
 
 /* Blizzard renders are 1600x1200 with the character standing in roughly the
@@ -1594,9 +1606,16 @@ button { -webkit-user-select: none; user-select: none; }
 @media (prefers-reduced-motion: reduce) { .popover:popover-open { transition: none; } }
 /* Roomier, for prose; primary ink, since the text is the whole content */
 .popover--panel { padding: 16px; font-size: 14px; line-height: 18px; }
-/* The open view's enchant: its name, and what it gives under it, as the info lists' lines */
-.enchant-pop__name { font-weight: 500; }
-.enchant-pop__gives { margin-top: 2px; color: var(--muted); }
+/* The open view's enchant tooltip: the name and what it gives both in the gear's enchant
+   line's size (11/14), told apart by weight and colour (500 primary ink over the line's
+   green) rather than size, as enchant names run long. The pointer passes through it, as
+   the gear's */
+.enchant-pop { pointer-events: none; }
+.enchant-pop .item-tip { padding: 0; text-align: center; }
+/* The name's head is a row (item-pop__head, for item labels); centred here as the text */
+.enchant-pop .item-pop__head { justify-content: center; }
+.enchant-pop .item-pop__name { font-size: 11px; line-height: 14px; }
+.enchant-pop__gives { margin-top: 2px; font-size: 11px; line-height: 14px; color: var(--q-uncommon); opacity: 0.85; }
 
 /* Scroll area (design system): the platform bar is hidden, ours is drawn by app.js */
 .scroll-area__viewport { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
@@ -1771,7 +1790,9 @@ button { -webkit-user-select: none; user-select: none; }
 /* Desktop item tooltip (app.js, itemTipInit): a Popover panel beside the gear icon,
    Wowhead's tooltip width; the same body as the item sheet, under the item's name. The
    pointer passes through it (it closes as the pointer leaves the icon, as Wowhead's) */
-.item-pop { width: 320px; max-height: calc(100vh - 16px); overflow: hidden; pointer-events: none;
+.item-pop { width: 320px; max-height: calc(100vh - 16px); overflow: hidden; pointer-events: none; }
+/* The tooltip surface, shared with the open view's enchant popover (enchant-pop) */
+.item-pop, .enchant-pop {
   /* Tighter than other popovers (16 and 16), towards Wowhead's own (about 8, and 3-4) */
   padding: 12px; border-radius: 12px;
   /* Frosted, as iOS's dark material: what's behind blurred and its colours lifted, under
@@ -1898,8 +1919,8 @@ button { -webkit-user-select: none; user-select: none; }
   .doll-col.right .slot { flex-direction: row; text-align: left; }
   /* One column, all left: the enchant lines start at the text, and drop their buttons (the
      phone's open view stays a plain list) */
-  .doll-col.right .ench--info { justify-content: flex-start; }
-  .detail .ench--info .info-btn { display: none; }
+  .doll-col.right .ench--info { flex-direction: row; justify-content: flex-start; }
+  .detail .ench--info .ench__hint { display: none; }
   /* Unwrap the columns so all three weapons can move to the end of the list */
   .doll-col { display: contents; }
   .doll .weapons { order: 1; }

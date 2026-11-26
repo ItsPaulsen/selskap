@@ -7,7 +7,7 @@ import { linkedMember } from './links.mjs';
 import { themeInit } from './themes.mjs';
 import { searchTerms as terms, itemSearch, rowMatches, itemHits as itemHitsIn } from './search.mjs';
 import {
-  $, esc, ICON_URL, reduceMotion, DOTS, MOTION, phoneLayout, tabler, menu, dragScroll, sheetInit, showSheet, infoPopover,
+  $, esc, ICON_URL, reduceMotion, DOTS, MOTION, phoneLayout, tabler, tablerFilled, menu, dragScroll, sheetInit, showSheet, infoPopover,
 } from './ui.mjs';
 import { touchOnly, itemTooltip, tooltipBody, itemTips, openSheetFor, itemUrl } from './item-tips.mjs';
 import { modelOf, loadViewer, showModel, hideModel } from './model3d.mjs';
@@ -140,11 +140,12 @@ const PAPERDOLL = {
   jewellery: ['FINGER_1', 'FINGER_2', 'TRINKET_1', 'TRINKET_2'],
 };
 
-// An enchant line with a button after it, whose popover names the enchant WoWSims' list has
-// for the slot (enchantInfoInit): an info icon by "Mangler enchant", a warning icon by a worn
-// enchant that's weaker for the spec (scripts/fetch.mjs bisEnchants), both in the button's
-// muted ink, as a weaker enchant may be close enough. One line, the text cut short first
-const enchantLine = (cls, text, pick, icon) => `<span class="ench${cls} ench--info"><span class="ench__text">${esc(text)}</span><button class="info-btn info-btn--small" type="button" aria-label="${icon === 'info' ? 'Enchant i WoWSims-listen' : 'Svakere enn WoWSims-listens enchant'}" popovertarget="enchant-info" data-enchant-pick="${esc(pick.name)}"${pick.gives ? ` data-enchant-gives="${esc(pick.gives)}"` : ''}>${tabler(icon, 'info-btn__icon')}</button></span>`;
+// An enchant line with an icon after it, whose hover tooltip names the enchant WoWSims' list
+// has for the slot (enchantTipInit): an info icon by "Mangler enchant", a warning icon by a
+// worn enchant that's weaker for the spec (scripts/fetch.mjs bisEnchants), both muted, as a
+// weaker enchant may be close enough. Desktop only (styles.css hides it on phones), so a
+// tooltip, not a button. One line, the text cut short first
+const enchantLine = (cls, text, pick, icon) => `<span class="ench${cls} ench--info"><span class="ench__text">${esc(text)}</span><span class="ench__hint" tabindex="0" role="img" aria-label="${icon === 'info' ? 'Enchant i WoWSims-listen' : 'Svakere enn WoWSims-listens enchant'}" data-enchant-pick="${esc(pick.name)}"${pick.gives ? ` data-enchant-gives="${esc(pick.gives)}"` : ''}>${tablerFilled(icon, 'ench__hint-icon')}</span></span>`;
 
 function renderSlot(st, key, hits) {
   const item = st.bySlot[key];
@@ -840,7 +841,7 @@ async function init() {
   newsInit();
   fameInit();
   talentsInit();
-  enchantInfoInit();
+  enchantTipInit();
   sheetInit($('#item-sheet'));
   itemTipInit();
   let next;
@@ -1556,19 +1557,20 @@ async function openTalents(slug, index = 0) {
   showSheet(sheet);
 }
 
-// The open view's enchant buttons share one popover: it's placed under the one pressed and
-// names that one's enchant, with what it gives under the name (muted, as a definition list's
-// line) where it gives stats The click comes before the popover opens (popovertarget's
-// own action), so the button is known by then
-function enchantInfoInit() {
-  let pressed = null;
-  document.addEventListener('click', (e) => {
-    const button = e.target.closest('[popovertarget="enchant-info"]');
-    if (button) pressed = button;
-  }, true);
-  infoPopover(() => pressed, $('#enchant-info'), (pop) => {
-    const { enchantPick: name = '', enchantGives: gives } = pressed?.dataset || {};
-    pop.innerHTML = `<div class="enchant-pop__name">${esc(name)}</div>${gives ? `<div class="enchant-pop__gives">${esc(gives)}</div>` : ''}`;
+// The open view's enchant icons: pointing at one (or tabbing to it) shows the enchant
+// WoWSims' list has for the slot, as the gear's tooltips show (itemTips: under it, gone on
+// leaving or scrolling), with what it gives under the name, as the gear's enchant line
+function enchantTipInit() {
+  itemTips({
+    root: $('#roster'),
+    pop: $('#enchant-pop'),
+    target: (e) => e.target.closest?.('.detail .ench__hint'),
+    content: async (hint) => {
+      const { enchantPick: name = '', enchantGives: gives } = hint.dataset;
+      return { quality: 'COMMON', name, html: gives ? `<div class="enchant-pop__gives">${esc(gives)}</div>` : '' };
+    },
+    // Under the icon, centred on it (over it when there's no room below), as small tooltips sit
+    side: () => 'center',
   });
 }
 

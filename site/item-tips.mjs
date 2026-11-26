@@ -163,7 +163,7 @@ export async function openSheetFor(sheet, icon, { quality, name, url, pending })
 //
 // root: where the icons are; pop: the #item-pop panel; target(event, mouse): the icon an
 // event is on (mouse: also icons only the mouse reaches); content(icon): a promise of
-// { quality, name, html, tag }; side(icon): 'below', 'left' or 'right'; describes(icon):
+// { quality, name, html, tag }; side(icon): 'below', 'center' (below, centred), 'left' or 'right'; describes(icon):
 // whether the icon gets aria-describedby (not for icons hidden from screen readers);
 // onMouseOver: every mouse pointerover, for prefetching; tap: touch screens show it on a tap
 // too (where there's no sheet for it)
@@ -185,12 +185,13 @@ export function itemTips({ root, pop, target, content, side, describes = () => t
     const clampY = (y) => Math.round(Math.max(PAD, Math.min(y, vh - h - PAD)));
     let at = side(icon);
     // No room on either side (a phone): under the icon instead, so the panel never covers it
-    if (at !== 'below' && t.right + GAP + w > vw - PAD && t.left - GAP - w < PAD) at = 'below';
-    if (at === 'below') {
-      // Under the icon, left edges level, or right edges when there's no room to the right;
-      // over it when there's no room below
+    if (at !== 'below' && at !== 'center' && t.right + GAP + w > vw - PAD && t.left - GAP - w < PAD) at = 'below';
+    if (at === 'below' || at === 'center') {
+      // Under the icon, left edges level, or right edges when there's no room to the right
+      // ('center': centred on it, kept in the viewport); over it when there's no room below
       const below = t.bottom + GAP + h <= vh - PAD;
-      pop.style.left = `${clampX(t.left + w <= vw - PAD ? t.left : t.right - w)}px`;
+      const left = at === 'center' ? t.left + t.width / 2 - w / 2 : t.left + w <= vw - PAD ? t.left : t.right - w;
+      pop.style.left = `${clampX(left)}px`;
       pop.style.top = `${clampY(below ? t.bottom + GAP : t.top - GAP - h)}px`;
       return;
     }
