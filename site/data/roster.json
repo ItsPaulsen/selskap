@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-26T13:18:00.915Z",
- "checkedAt": "2026-11-26T13:18:00.915Z",
+ "updatedAt": "2026-11-26T14:17:33.569Z",
+ "checkedAt": "2026-11-26T14:17:33.569Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -741,7 +741,7 @@
    "id": 9200180,
    "name": "Bikso Corpserun",
    "slug": "bikso-corpserun",
-   "level": 57,
+   "level": 58,
    "classId": 1,
    "raceId": 5,
    "rank": 3,
@@ -3279,7 +3279,7 @@
    "id": 126489093,
    "name": "Ex Feris",
    "slug": "ex-feris",
-   "level": 34,
+   "level": 35,
    "classId": 3,
    "raceId": 8,
    "rank": 3,
@@ -6002,16 +6002,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 270081,
-     "name": "Purified Ring",
-     "quality": "RARE",
+     "id": 12038,
+     "name": "Lagrave's Seal",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
-     "icon": "133343"
+     "ilvl": 54,
+     "icon": "133345"
     },
     {
      "slot": "TRINKET_1",
@@ -6028,16 +6028,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 274615,
-     "name": "Heart of the Primeval",
-     "quality": "RARE",
+     "id": 11122,
+     "name": "Carrot on a Stick",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 40,
-     "icon": "132852"
+     "ilvl": 50,
+     "icon": "134010"
     },
     {
      "slot": "BACK",
@@ -6084,7 +6084,7 @@
      "icon": "135471"
     }
    ],
-   "ilvl": 48,
+   "ilvl": 49,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-avatar.jpg",
    "spec": {
@@ -6466,7 +6466,7 @@
    "id": 119754681,
    "name": "Grieg Orius",
    "slug": "grieg-orius",
-   "level": 31,
+   "level": 32,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -10156,7 +10156,7 @@
    "id": 8743920,
    "name": "Kefir Peon",
    "slug": "kefir-peon",
-   "level": 44,
+   "level": 45,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -10311,6 +10311,19 @@
     },
     {
      "slot": "FINGER_1",
+     "id": 275043,
+     "name": "Bloodmaster's Ring",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 45,
+     "icon": "133367"
+    },
+    {
+     "slot": "FINGER_2",
      "id": 9447,
      "name": "Electrocutioner Lagnut",
      "quality": "RARE",
@@ -10321,19 +10334,6 @@
      "set": null,
      "ilvl": 34,
      "icon": "134066"
-    },
-    {
-     "slot": "FINGER_2",
-     "id": 279845,
-     "name": "Solid Gold Band",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 36,
-     "icon": "133345"
     },
     {
      "slot": "TRINKET_1",
@@ -10378,19 +10378,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 9459,
-     "name": "Thermaplugg's Left Arm",
-     "quality": "RARE",
+     "id": 274948,
+     "name": "Bottle of Powderfuse Port",
+     "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "132394",
-     "display": 19298
+     "ilvl": 42,
+     "modelSlot": 21,
+     "icon": "132798",
+     "display": 6530
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 273052,
+     "name": "Ponderous Orb",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 35,
+     "modelSlot": 23,
+     "icon": "134336",
+     "display": 737809
     },
     {
      "slot": "RANGED",
@@ -10406,12 +10420,12 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 35,
+   "ilvl": 36,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/240/8743920-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/240/8743920-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 31, Enhancement 4"
+    "trees": "Restoration 31, Enhancement 5"
    },
    "talents": [
     {
@@ -10419,7 +10433,7 @@
      "name": "Restoration",
      "points": {
       "Restoration": 31,
-      "Enhancement": 4
+      "Enhancement": 5
      },
      "taken": {
       "134185": 1,
@@ -10434,7 +10448,7 @@
       "134195": 3,
       "134199": 4,
       "134200": 5,
-      "134214": 4
+      "134214": 5
      }
     }
    ],
@@ -10477,25 +10491,25 @@
    "id": 3030006,
    "name": "Kefir Warrior",
    "slug": "kefir-warrior",
-   "level": 44,
+   "level": 46,
    "classId": 1,
    "raceId": 8,
    "rank": 3,
    "gear": [
     {
      "slot": "HEAD",
-     "id": 7456,
-     "name": "Knight's Headguard of the Knight",
+     "id": 276105,
+     "name": "Scoutmaster's Eyepatch",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 38,
+     "ilvl": 43,
      "modelSlot": 1,
-     "icon": "132767",
-     "display": 30092
+     "icon": "133148",
+     "display": 734034
     },
     {
      "slot": "NECK",
@@ -10632,16 +10646,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 6414,
-     "name": "Seal of Sylvanas",
+     "id": 275044,
+     "name": "Bloodsport Band",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "icon": "133357"
+     "ilvl": 45,
+     "icon": "133346"
     },
     {
      "slot": "FINGER_2",
@@ -10727,23 +10741,24 @@
      "icon": "135616"
     }
    ],
-   "ilvl": 38,
+   "ilvl": 39,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/246/3030006-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/246/3030006-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 30, Fury 5"
+    "trees": "Arms 32, Fury 5"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 30,
+      "Arms": 32,
       "Fury": 5
      },
      "taken": {
       "135470": 5,
+      "135472": 1,
       "135475": 5,
       "135476": 1,
       "135478": 2,
@@ -10754,7 +10769,7 @@
       "135483": 2,
       "135485": 3,
       "135487": 3,
-      "135488": 4,
+      "135488": 5,
       "141974": 2
      }
     }
@@ -14119,7 +14134,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-26T13:17:54.697Z",
+    "at": "2026-11-26T14:17:28.970Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16976,7 +16991,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-26T13:17:54.696Z",
+    "at": "2026-11-26T14:17:28.970Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17207,7 +17222,7 @@
    "id": 18520804,
    "name": "Quarion Blessyou",
    "slug": "quarion-blessyou",
-   "level": 46,
+   "level": 47,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -17307,8 +17322,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
      "ilvl": 42,
      "modelSlot": 7,
@@ -17317,18 +17332,18 @@
     },
     {
      "slot": "FEET",
-     "id": 271211,
-     "name": "Vilewalkers",
-     "quality": "RARE",
+     "id": 17688,
+     "name": "Jungle Boots",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Spell Power +4 and Armor +24",
-     "enchantId": 8485,
+     "subclass": "Plate",
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
-     "ilvl": 22,
+     "ilvl": 40,
      "modelSlot": 8,
-     "icon": "132551",
-     "display": 734731
+     "icon": "132582",
+     "display": 29022
     },
     {
      "slot": "WRIST",
@@ -17431,7 +17446,7 @@
      "display": 3889
     }
    ],
-   "ilvl": 37,
+   "ilvl": 39,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
@@ -17887,7 +17902,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-26T13:17:54.697Z",
+    "at": "2026-11-26T14:17:28.970Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17912,7 +17927,7 @@
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": null,
+      "ilvl": 53,
       "icon": "133294"
      },
      {
@@ -17951,7 +17966,7 @@
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": null,
+      "ilvl": 48,
       "icon": "132628"
      },
      {
@@ -17964,7 +17979,7 @@
       "enchant": null,
       "enchantId": null,
       "set": "Wildheart Raiment (1/8)",
-      "ilvl": null,
+      "ilvl": 58,
       "icon": "132504"
      },
      {
@@ -17977,7 +17992,7 @@
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": null,
+      "ilvl": 61,
       "icon": "134594"
      },
      {
@@ -17990,7 +18005,7 @@
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": null,
+      "ilvl": 56,
       "icon": "132562"
      },
      {
@@ -18003,7 +18018,7 @@
       "enchant": null,
       "enchantId": null,
       "set": "Vestments of the Devout (1/8)",
-      "ilvl": null,
+      "ilvl": 57,
       "icon": "132520"
      },
      {
@@ -18016,7 +18031,7 @@
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": null,
+      "ilvl": 60,
       "icon": "132963"
      },
      {
@@ -18094,7 +18109,7 @@
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": null,
+      "ilvl": 44,
       "twoHand": true,
       "icon": "132395"
      },
@@ -21104,16 +21119,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 19120,
-     "name": "Rune of the Guard Captain",
+     "id": 13544,
+     "name": "Spectral Essence",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134420"
+     "ilvl": 60,
+     "icon": "134337"
     },
     {
      "slot": "TRINKET_2",
@@ -22905,6 +22920,77 @@
     "penth-eh": 5,
     "progg-ironhorn": 60,
     "quarion-blessyou": 46,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 55,
+    "rykkinn-berger": 21,
+    "saez-blink": 44,
+    "senpraks-hammer": 24,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 56,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 46,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 45,
+    "wayover-time": 50,
+    "went-raw": 44
+   }
+  },
+  {
+   "at": "2026-11-26T14:17:33.569Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 57,
+    "baal-roch": 37,
+    "bikso-corpserun": 58,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 29,
+    "ekta-pus": 29,
+    "er-at": 59,
+    "etiportals-eti": 10,
+    "etirel-eti": 59,
+    "ex-feris": 35,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 45,
+    "faxe-kandi": 27,
+    "fez-kriger": 17,
+    "fezeles-il": 60,
+    "flexi-jr": 54,
+    "frosted-inflames": 12,
+    "funeral-planner": 55,
+    "ginger-marstein": 8,
+    "glim-rande": 23,
+    "grieg-orius": 32,
+    "grisner-lifestomper": 57,
+    "gul-vik": 25,
+    "gull-salami": 25,
+    "henth-eh": 60,
+    "holy-xx": 60,
+    "hvetemel-gibson": 26,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 58,
+    "kala-lala": 37,
+    "kefir-peon": 45,
+    "kefir-warrior": 46,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 55,
+    "lib-nes": 40,
+    "lib-nis": 60,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 21,
+    "ludine-skaar": 54,
+    "melkebart-purseweaver": 24,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 48,
+    "miza-morgoth": 55,
+    "moonkyd-luffy": 36,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 33,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 47,
     "ravi-%C3%A5li": 60,
     "ru-en": 55,
     "rykkinn-berger": 21,
