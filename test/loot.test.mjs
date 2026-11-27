@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
@@ -533,4 +533,17 @@ test('enchantPicks: the list\'s enchant per slot, weaker worn ones marked, later
     FEET: { name: 'Greater Agility', gives: 'Agility +7' },
     MAIN_HAND: { name: 'Crusader', weaker: true },
   });
+});
+
+test("enchantSlots: the slots WoWSims' lists enchant with enchants that are out", () => {
+  const sets = (enchants, phase = 1) => ({ sets: { a: { phase, enchants } } });
+  const at = (slot, id) => Object.assign(Array(17).fill(0), { [slot]: id });
+  const loot = {
+    gamePhase: 1,
+    enchants: { 1: { name: 'Spell Power', phase: 1 }, 2: { name: 'Zandalar Signet of Mojo', phase: 2 }, 3: { name: 'SAF-T', phase: 1 } },
+    specs: { mage: sets(at(1, 1)), shaman: sets(at(2, 2)), hunter: sets(at(16, 3)), later: sets(at(4, 1), 2) },
+  };
+  // Neck yes; shoulder's enchant is phase 2, the scope not out, the chest only in a later list
+  assert.deepEqual(enchantSlots(loot, { enchantsNotOut: ['SAF-T'] }), ['NECK']);
+  assert.equal(enchantSlots({ ...loot, specs: {} }), null);
 });

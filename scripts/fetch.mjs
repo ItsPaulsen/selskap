@@ -14,7 +14,7 @@ import { updateFame } from './fame.mjs';
 import { updateLevelLog } from './levels.mjs';
 import { updateLoot } from './wowsims.mjs';
 import { isRaider, roleOf, inRole } from '../site/officer-rules.mjs';
-import { lootTable, actingPhase, enchantPicks } from '../site/loot-rules.mjs';
+import { lootTable, actingPhase, enchantPicks, enchantSlots } from '../site/loot-rules.mjs';
 import { modelSlot, hiddenByTransmog, slimLook, displayId } from './model.mjs';
 
 const root = new URL('../site/', import.meta.url);
@@ -353,6 +353,10 @@ for (const m of members) {
 // enchant" or a weaker enchant (loot-rules.mjs enchantPicks): the list the Pre-BiS page picks
 // for them (lootTable: spec, playstyle, phase), so raiders at max level whose spec WoWSims
 // has a list for
+// The slots that take an enchant (loot-rules.mjs enchantSlots): the ones WoWSims' lists
+// enchant in the game's phase, for the page's "Mangler enchant" and the officer stats; null
+// without WoWSims, where both fall back to officer-rules.mjs's ENCHANTABLE
+const enchantable = loot ? enchantSlots(loot, cfg) : null;
 if (loot) {
   const config = { ...cfg, faction: roster.guild.faction?.name };
   const { rows } = lootTable({ loot, members, seen: null, phase: actingPhase(loot, config), config });
@@ -366,7 +370,7 @@ if (loot) {
 // Encrypted officer stats (last login, gear over time, the Gear-score tile's scores); runs every
 // time, since logins change even when the public roster doesn't. With the guild's faction, as
 // the Pre-BiS page has it (its BiS lists swap to the guild's side's items)
-await updateOfficerData(members, logins, new URL('data/', root), { ...cfg, faction: roster.guild.faction?.name }, loot);
+await updateOfficerData(members, logins, new URL('data/', root), { ...cfg, faction: roster.guild.faction?.name, enchantSlots: enchantable }, loot);
 
 // A copy of the Loot Council's edits, which live only in Upstash (scripts/loot-backup.mjs)
 await backupLootEdits(new URL('data/', root));
@@ -400,7 +404,7 @@ const levelLog = updateLevelLog(previous, members, now);
 // day it writes anyway, to move checkedAt: the page uses it to tell a quiet roster from
 // a fetch that has stopped running.
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const unchanged = previous && previous.source === source && same(previous.members, members) && same(previous.raid ?? null, raid) && same(previous.pastRaids || [], pastRaids) && same(previous.rankNames, cfg.rankNames || {}) && same(previous.events || [], events) && same(previous.fame ?? null, fame);
+const unchanged = previous && previous.source === source && same(previous.members, members) && same(previous.raid ?? null, raid) && same(previous.pastRaids || [], pastRaids) && same(previous.rankNames, cfg.rankNames || {}) && same(previous.events || [], events) && same(previous.fame ?? null, fame) && same(previous.enchantSlots ?? null, enchantable);
 if (unchanged && previous.checkedAt?.slice(0, 10) === now.slice(0, 10)) {
   console.log('No changes since last run.');
   // Not exit(0): officer.mjs may have set a failing exit code
@@ -415,6 +419,8 @@ const out = {
   guild: { name: roster.guild.name, realm: roster.guild.realm?.name ?? null, faction: roster.guild.faction?.name },
   rankNames: cfg.rankNames || {},
   gearMinLevel: cfg.gearMinLevel,
+  // The slots that take an enchant, from WoWSims (null: officer-rules.mjs's ENCHANTABLE)
+  enchantSlots: enchantable,
   // The raid tier the parses are for (null without Warcraft Logs)
   raid,
   // Older tiers, newest first, for the parse sheet (each member's pastParses, by zone ID)

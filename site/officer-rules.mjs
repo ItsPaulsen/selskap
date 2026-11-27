@@ -12,7 +12,11 @@
 export const STALE_DAYS = 14;
 // Ranks 0 (GM), 1 (officer) and 2 (raider) count as the raid team
 export const RAIDER_MAX_RANK = 2;
-export const ENCHANTABLE = new Set(['HEAD', 'SHOULDER', 'BACK', 'CHEST', 'WRIST', 'HANDS', 'LEGS', 'FEET', 'MAIN_HAND', 'OFF_HAND']);
+// The slots that take an enchant: the ones WoWSims' BiS lists enchant in the game's phase
+// (loot-rules.mjs enchantSlots, in roster.json), else these. No shoulders until their enchants
+// are out (Zandalar signets, phase 2); every spec enchants the neck (Strength, Agility,
+// Deflection, Spell Power, Healing Power)
+export const ENCHANTABLE = ['HEAD', 'NECK', 'BACK', 'CHEST', 'WRIST', 'HANDS', 'LEGS', 'FEET', 'MAIN_HAND', 'OFF_HAND'];
 // Every slot that counts for gear (no shirt or tabard), in paperdoll order
 export const GEAR_SLOTS = ['HEAD', 'NECK', 'SHOULDER', 'BACK', 'CHEST', 'WRIST', 'HANDS', 'WAIST', 'LEGS', 'FEET',
   'FINGER_1', 'FINGER_2', 'TRINKET_1', 'TRINKET_2', 'MAIN_HAND', 'OFF_HAND', 'RANGED'];
@@ -42,18 +46,9 @@ export function inRole(m, config = {}) {
   return roleOfTree === role;
 }
 
-// Physical specs: they also enchant the neck (Forever's +5 Strength or Agility; there's no
-// caster one). Every warrior, hunter and rogue, and these specs of the hybrid classes; a
-// healer never is (config: for roles, specName)
-const PHYSICAL_CLASSES = new Set([1, 3, 4]);
-const PHYSICAL_SPECS = { 2: ['Retribution', 'Protection'], 7: ['Enhancement'], 11: ['Feral', 'Guardian'] };
-export const isPhysical = (m, config = {}) => roleOf(m, config) !== 'healer'
-  && (PHYSICAL_CLASSES.has(m.classId) || Boolean(PHYSICAL_SPECS[m.classId]?.includes(specName(m, config))));
-
-// Whether an item could be enchanted and isn't; the neck only for a physical spec (isPhysical)
-export function needsEnchant(item, physical = false) {
-  if (item?.slot === 'NECK') return physical && !item.enchant;
-  if (!item || !ENCHANTABLE.has(item.slot)) return false;
+// Whether an item could be enchanted and isn't. slots: the enchantable ones (ENCHANTABLE)
+export function needsEnchant(item, slots = ENCHANTABLE) {
+  if (!item || !slots.includes(item.slot)) return false;
   // Off hand: only weapons and shields can be enchanted
   if (item.slot === 'OFF_HAND' && !(item.itemClass === 2 || item.subclass === 'Shield')) return false;
   return !item.enchant;

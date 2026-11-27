@@ -168,6 +168,25 @@ export function enchantPicks(loot, row, config = {}) {
   return out;
 }
 
+// The slots that take an enchant (needsEnchant): those any of WoWSims' BiS lists out in the
+// game's phase enchant, with an enchant that's out too (not a later phase, not in config.json's
+// enchantsNotOut), in GEAR_SLOTS order. No shoulders in phase 1 (their raid enchants are
+// phase 2), no ranged while the only scope in the lists isn't out. Null without lists
+export function enchantSlots(loot, config = {}) {
+  const out = (phase) => !loot.gamePhase || (phase ?? 1) <= loot.gamePhase;
+  const slots = new Set();
+  for (const spec of Object.values(loot.specs || {})) {
+    for (const set of Object.values(spec.sets || {})) {
+      if (!out(set.phase)) continue;
+      (set.enchants || []).forEach((id, i) => {
+        const e = loot.enchants?.[id];
+        if (e && out(e.phase) && !config.enchantsNotOut?.includes(e.name)) slots.add(GEAR_SLOTS[i]);
+      });
+    }
+  }
+  return slots.size ? GEAR_SLOTS.filter((s) => slots.has(s)) : null;
+}
+
 // Each scored raider's score in the acting phase (gearShare), by slug, for the fetch's officer
 // stats; config with the guild's faction, as the page has it
 export function teamScores(loot, members, config) {

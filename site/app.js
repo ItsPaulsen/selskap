@@ -1,5 +1,5 @@
 import {
-  STALE_DAYS, needsEnchant, isPhysical, isRaider, atMaxLevel, behindBy, behindXpShare, teamMedian, teamLevels, levelling,
+  STALE_DAYS, needsEnchant, ENCHANTABLE, isRaider, atMaxLevel, behindBy, behindXpShare, teamMedian, teamLevels, levelling,
   officerLists, KIT_DAYS,
 } from './officer-rules.mjs';
 import { CLASSES, classIcon, TALENT_TREES, specIcon } from './classes.mjs';
@@ -44,15 +44,16 @@ function stats(m) {
   // Enchants only matter at max level (nobody enchants levelling gear), as on the officer
   // tile: below it nothing is marked missing, in the gear or the "Mangler enchant" sort
   const enchants = atMaxLevel(m, config);
-  // Physical specs enchant the neck too
-  const physical = isPhysical(m, config);
-  const missing = enchants ? REAL_SLOTS.filter(([s]) => needsEnchant(bySlot[s], physical)).length : 0;
+  const missing = enchants ? REAL_SLOTS.filter(([s]) => needsEnchant(bySlot[s], enchantable())).length : 0;
   const pieces = m.gear.map((g) => g.id).join(':');
   // The enchant WoWSims' BiS list has for each slot, named on the missing line (scripts/fetch.mjs)
-  return { bySlot, missing, pieces, enchants, physical, bisEnchants: m.bisEnchants || {} };
+  return { bySlot, missing, pieces, enchants, bisEnchants: m.bisEnchants || {} };
 }
 // An item missing an enchant that counts (see stats)
-const lacksEnchant = (st, item) => st.enchants && needsEnchant(item, st.physical);
+const lacksEnchant = (st, item) => st.enchants && needsEnchant(item, enchantable());
+// The slots that take an enchant: WoWSims' (roster.json's enchantSlots, scripts/fetch.mjs), else
+// the default
+const enchantable = () => data?.enchantSlots || ENCHANTABLE;
 
 // Only the raid team for now (the Raiders / Max level tabs were removed); see officer-rules.mjs
 const inView = (m) => isRaider(m, data.gearMinLevel);
