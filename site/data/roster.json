@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-27T01:17:31.623Z",
- "checkedAt": "2026-11-27T01:17:31.623Z",
+ "updatedAt": "2026-11-27T02:12:20.693Z",
+ "checkedAt": "2026-11-27T02:12:20.693Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -16,7 +16,7 @@
    "id": 2398380,
    "name": "Amaokse Kuå",
    "slug": "amaokse-ku%C3%A5",
-   "level": 58,
+   "level": 59,
    "classId": 1,
    "raceId": 6,
    "rank": 2,
@@ -741,7 +741,7 @@
    "id": 9200180,
    "name": "Bikso Corpserun",
    "slug": "bikso-corpserun",
-   "level": 58,
+   "level": 59,
    "classId": 1,
    "raceId": 5,
    "rank": 3,
@@ -5969,7 +5969,7 @@
    "id": 2401182,
    "name": "Funeral Planner",
    "slug": "funeral-planner",
-   "level": 55,
+   "level": 56,
    "classId": 5,
    "raceId": 5,
    "rank": 3,
@@ -6603,7 +6603,7 @@
    "id": 119754681,
    "name": "Grieg Orius",
    "slug": "grieg-orius",
-   "level": 34,
+   "level": 35,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -8252,18 +8252,18 @@
     },
     {
      "slot": "FEET",
-     "id": 254001,
-     "name": "Gilded Slippers",
+     "id": 22247,
+     "name": "Faith Healer's Boots",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Mithril Spurs",
-     "enchantId": 464,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 35,
+     "ilvl": 63,
      "modelSlot": 8,
      "modelItem": 14174,
-     "icon": "132565",
+     "icon": "132560",
      "display": 7458
     },
     {
@@ -8296,16 +8296,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 12545,
-     "name": "Eye of Orgrimmar",
+     "id": 272407,
+     "name": "Blessed Band of Light",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "133347"
+     "ilvl": 65,
+     "icon": "133402"
     },
     {
      "slot": "FINGER_2",
@@ -8322,29 +8322,29 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11122,
-     "name": "Carrot on a Stick",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 50,
-     "icon": "134010"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 274648,
-     "name": "The Desert Rose",
+     "id": 19812,
+     "name": "Rune of the Dawn",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
-     "icon": "134128"
+     "ilvl": 61,
+     "icon": "134419"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 272439,
+     "name": "Serenity Field",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 65,
+     "icon": "465877"
     },
     {
      "slot": "BACK",
@@ -8418,7 +8418,7 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 56,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-avatar.jpg",
    "spec": {
@@ -12604,7 +12604,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-27T01:17:30.556Z",
+    "at": "2026-11-27T02:12:19.790Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17146,7 +17146,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-27T01:17:30.556Z",
+    "at": "2026-11-27T02:12:19.789Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18081,7 +18081,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-27T01:17:30.556Z",
+    "at": "2026-11-27T02:12:19.789Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18171,7 +18171,7 @@
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": null,
+      "ilvl": 62,
       "icon": "134583"
      },
      {
@@ -23125,6 +23125,78 @@
     "ginger-marstein": 8,
     "glim-rande": 23,
     "grieg-orius": 34,
+    "grisner-lifestomper": 58,
+    "gul-vik": 25,
+    "gull-salami": 25,
+    "henth-eh": 60,
+    "holy-xx": 60,
+    "hvetemel-gibson": 26,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 58,
+    "kala-lala": 40,
+    "kefir-peon": 47,
+    "kefir-warrior": 47,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 56,
+    "lib-nes": 40,
+    "lib-nis": 60,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 21,
+    "ludine-skaar": 55,
+    "melkebart-purseweaver": 24,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 49,
+    "miza-morgoth": 56,
+    "moonkyd-luffy": 37,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 33,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 48,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 55,
+    "rykkinn-berger": 21,
+    "saez-blink": 45,
+    "senpraks-hammer": 25,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 56,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 47,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 46,
+    "wayover-time": 50,
+    "went-raw": 44
+   }
+  },
+  {
+   "at": "2026-11-27T02:12:20.693Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 59,
+    "baal-roch": 37,
+    "bikso-corpserun": 59,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 30,
+    "ekta-pus": 30,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "ex-feris": 35,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 45,
+    "faxe-kandi": 27,
+    "fez-kriger": 17,
+    "fezeles-il": 60,
+    "flexi-jr": 54,
+    "frosted-inflames": 12,
+    "funeral-planner": 56,
+    "ginger-marstein": 8,
+    "glim-rande": 23,
+    "grieg-orius": 35,
     "grisner-lifestomper": 58,
     "gul-vik": 25,
     "gull-salami": 25,
