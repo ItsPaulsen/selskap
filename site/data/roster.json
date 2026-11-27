@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-27T15:17:50.940Z",
- "checkedAt": "2026-11-27T15:17:50.940Z",
+ "updatedAt": "2026-11-27T16:00:40.657Z",
+ "checkedAt": "2026-11-27T16:00:40.657Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -9,6 +9,19 @@
  },
  "rankNames": {},
  "gearMinLevel": 1,
+ "enchantSlots": [
+  "HEAD",
+  "NECK",
+  "BACK",
+  "CHEST",
+  "WRIST",
+  "HANDS",
+  "LEGS",
+  "FEET",
+  "MAIN_HAND",
+  "OFF_HAND",
+  "RANGED"
+ ],
  "raid": null,
  "pastRaids": [],
  "members": [
@@ -6636,18 +6649,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 15698,
-     "name": "Wrangling Spaulders",
-     "quality": "UNCOMMON",
+     "id": 7718,
+     "name": "Herod's Shoulder",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 38,
+     "ilvl": 42,
      "modelSlot": 3,
-     "icon": "135045",
-     "display": 26419
+     "icon": "135032",
+     "display": 15575
     },
     {
      "slot": "SHIRT",
@@ -6823,6 +6836,21 @@
      "modelSlot": 17,
      "icon": "135562",
      "display": 22217
+    },
+    {
+     "slot": "TABARD",
+     "id": 23192,
+     "name": "Tabard of the Scarlet Crusade",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 19,
+     "icon": "133770",
+     "display": 700415
     }
    ],
    "ilvl": null,
@@ -6830,14 +6858,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/185/119754681-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 27"
+    "trees": "Retribution 28"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 27
+      "Retribution": 28
      },
      "taken": {
       "135223": 3,
@@ -6851,7 +6879,7 @@
       "135233": 3,
       "135235": 2,
       "135237": 5,
-      "142634": 2
+      "142634": 3
      }
     }
    ],
@@ -7821,8 +7849,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +5",
+     "enchantId": 904,
      "set": null,
      "ilvl": 63,
      "icon": "133440"
@@ -7911,8 +7939,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Minor Speed Increase",
+     "enchantId": 911,
      "set": null,
      "ilvl": 61,
      "modelSlot": 8,
@@ -7927,8 +7955,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+9 Agility",
+     "enchantId": 7656,
      "set": "Beastmaster Armor (1/8)",
      "ilvl": 65,
      "modelSlot": 9,
@@ -7942,8 +7970,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +10",
+     "enchantId": 8206,
      "set": "Devilsaur Armor (2/2)",
      "ilvl": 58,
      "icon": "132960"
@@ -8020,8 +8048,8 @@
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Polearm",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +25",
+     "enchantId": 2646,
      "set": null,
      "ilvl": 62,
      "twoHand": true,
@@ -12643,7 +12671,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-27T15:17:48.412Z",
+    "at": "2026-11-27T16:00:39.731Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17185,7 +17213,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-27T15:17:48.412Z",
+    "at": "2026-11-27T16:00:39.731Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18545,16 +18573,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 19120,
-     "name": "Rune of the Guard Captain",
-     "quality": "UNCOMMON",
+     "id": 12846,
+     "name": "Argent Dawn Commission",
+     "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134420"
+     "ilvl": 1,
+     "icon": "133440"
     },
     {
      "slot": "TRINKET_2",
@@ -18628,7 +18656,7 @@
      "icon": "135463"
     }
    ],
-   "ilvl": 47,
+   "ilvl": 44,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-avatar.jpg",
    "spec": {
