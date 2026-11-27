@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-27T11:17:47.333Z",
- "checkedAt": "2026-11-27T11:17:47.333Z",
+ "updatedAt": "2026-11-27T12:17:57.310Z",
+ "checkedAt": "2026-11-27T12:17:57.310Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -12638,7 +12638,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-27T11:17:45.688Z",
+    "at": "2026-11-27T12:17:53.459Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17186,7 +17186,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-27T11:17:45.688Z",
+    "at": "2026-11-27T12:17:53.458Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17424,18 +17424,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 7922,
-     "name": "Steel Plate Helm",
-     "quality": "UNCOMMON",
+     "id": 275006,
+     "name": "Krol'dok Warplate Helmet",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 43,
+     "set": "Krol'dok Battlegear (2/5)",
+     "ilvl": 46,
      "modelSlot": 1,
-     "icon": "133071",
-     "display": 15380
+     "icon": "133122",
+     "display": 740966
     },
     {
      "slot": "NECK",
@@ -17452,18 +17452,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 19037,
-     "name": "Emerald Peak Spaulders",
-     "quality": "UNCOMMON",
+     "id": 287014,
+     "name": "Krol'dok Warplate Pauldrons",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 48,
+     "set": "Krol'dok Battlegear (2/5)",
+     "ilvl": 46,
      "modelSlot": 3,
-     "icon": "135057",
-     "display": 16458
+     "icon": "135053",
+     "display": 25546
     },
     {
      "slot": "SHIRT",
@@ -17527,18 +17527,18 @@
     },
     {
      "slot": "FEET",
-     "id": 17688,
-     "name": "Jungle Boots",
-     "quality": "UNCOMMON",
+     "id": 275003,
+     "name": "Worgbinder's Treads",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 40,
+     "ilvl": 45,
      "modelSlot": 8,
-     "icon": "132582",
-     "display": 29022
+     "icon": "132585",
+     "display": 740964
     },
     {
      "slot": "WRIST",
@@ -17626,38 +17626,77 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 1639,
-     "name": "Grinning Axe of the Knight",
-     "quality": "UNCOMMON",
+     "id": 10823,
+     "name": "Vanquisher's Sword",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "132395",
-     "display": 3889
+     "ilvl": 44,
+     "modelSlot": 21,
+     "icon": "135345",
+     "display": 1930
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 9899,
+     "name": "Jazeraint Shield of Fire Protection",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 42,
+     "modelSlot": 14,
+     "icon": "134951",
+     "display": 18789
     }
    ],
    "ilvl": 39,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
-    "name": "Retribution",
-    "trees": "Retribution 31, Holy 8"
+    "name": "Protection",
+    "trees": "Protection 31, Retribution 9"
    },
    "talents": [
     {
      "active": true,
+     "name": "Protection",
+     "points": {
+      "Protection": 31,
+      "Retribution": 9
+     },
+     "taken": {
+      "135150": 1,
+      "135151": 5,
+      "135152": 5,
+      "135153": 1,
+      "135155": 4,
+      "135157": 2,
+      "135159": 3,
+      "135163": 3,
+      "135231": 3,
+      "135235": 1,
+      "135236": 5,
+      "142626": 2,
+      "142627": 1,
+      "142630": 1,
+      "142631": 3
+     }
+    },
+    {
+     "active": false,
      "name": "Retribution",
      "points": {
       "Retribution": 31,
-      "Holy": 8
+      "Holy": 9
      },
      "taken": {
-      "134829": 3,
+      "134829": 4,
       "135222": 1,
       "135223": 3,
       "135224": 1,
@@ -17671,30 +17710,6 @@
       "135237": 5,
       "142634": 5,
       "145961": 5
-     }
-    },
-    {
-     "active": false,
-     "name": "Protection",
-     "points": {
-      "Protection": 31,
-      "Retribution": 8
-     },
-     "taken": {
-      "135150": 1,
-      "135151": 5,
-      "135152": 5,
-      "135153": 1,
-      "135155": 4,
-      "135157": 2,
-      "135159": 3,
-      "135163": 3,
-      "135231": 3,
-      "135236": 5,
-      "142626": 2,
-      "142627": 1,
-      "142630": 1,
-      "142631": 3
      }
     }
    ],
@@ -18121,7 +18136,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-27T11:17:45.688Z",
+    "at": "2026-11-27T12:17:53.458Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19195,7 +19210,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/149/3802773-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 31, Fire 3, Frost 2"
+    "trees": "Arcane 31, Fire 4, Frost 2"
    },
    "talents": [
     {
@@ -19203,12 +19218,12 @@
      "name": "Arcane",
      "points": {
       "Arcane": 31,
-      "Fire": 3,
+      "Fire": 4,
       "Frost": 2
      },
      "taken": {
       "135308": 2,
-      "135325": 3,
+      "135325": 4,
       "135329": 3,
       "135330": 5,
       "135331": 1,
