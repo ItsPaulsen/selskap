@@ -44,13 +44,13 @@ function stats(m) {
   // Enchants only matter at max level (nobody enchants levelling gear), as on the officer
   // tile: below it nothing is marked missing, in the gear or the "Mangler enchant" sort
   const enchants = atMaxLevel(m, config);
-  const missing = enchants ? REAL_SLOTS.filter(([s]) => needsEnchant(bySlot[s], enchantable())).length : 0;
+  const missing = enchants ? REAL_SLOTS.filter(([s]) => needsEnchant(bySlot[s], enchantable(), m.classId)).length : 0;
   const pieces = m.gear.map((g) => g.id).join(':');
   // The enchant WoWSims' BiS list has for each slot, named on the missing line (scripts/fetch.mjs)
-  return { bySlot, missing, pieces, enchants, bisEnchants: m.bisEnchants || {} };
+  return { bySlot, missing, pieces, enchants, classId: m.classId, bisEnchants: m.bisEnchants || {} };
 }
 // An item missing an enchant that counts (see stats)
-const lacksEnchant = (st, item) => st.enchants && needsEnchant(item, enchantable());
+const lacksEnchant = (st, item) => st.enchants && needsEnchant(item, enchantable(), st.classId);
 // The slots that take an enchant: WoWSims' (roster.json's enchantSlots, scripts/fetch.mjs), else
 // the default
 const enchantable = () => data?.enchantSlots || ENCHANTABLE;

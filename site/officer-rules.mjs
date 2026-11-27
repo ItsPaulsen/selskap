@@ -46,9 +46,15 @@ export function inRole(m, config = {}) {
   return roleOfTree === role;
 }
 
-// Whether an item could be enchanted and isn't. slots: the enchantable ones (ENCHANTABLE)
-export function needsEnchant(item, slots = ENCHANTABLE) {
+// Ranged: a scope, on a bow, gun or crossbow, and only a hunter's (no other class's WoWSims
+// list scopes; a warrior's pulling bow or a wand isn't missing anything)
+const SCOPED = new Set(['Bow', 'Gun', 'Crossbow']);
+const HUNTER = 3;
+// Whether an item could be enchanted and isn't. slots: the enchantable ones (ENCHANTABLE);
+// classId: the wearer's, for the ranged slot
+export function needsEnchant(item, slots = ENCHANTABLE, classId = null) {
   if (!item || !slots.includes(item.slot)) return false;
+  if (item.slot === 'RANGED' && !(classId === HUNTER && item.itemClass === 2 && SCOPED.has(item.subclass))) return false;
   // Off hand: only weapons and shields can be enchanted
   if (item.slot === 'OFF_HAND' && !(item.itemClass === 2 || item.subclass === 'Shield')) return false;
   return !item.enchant;

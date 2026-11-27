@@ -171,7 +171,7 @@ export function enchantPicks(loot, row, config = {}) {
 // The slots that take an enchant (needsEnchant): those any of WoWSims' BiS lists out in the
 // game's phase enchant, with an enchant that's out too (not a later phase, not in config.json's
 // enchantsNotOut), in GEAR_SLOTS order. No shoulders in phase 1 (their raid enchants are
-// phase 2), no ranged while the only scope in the lists isn't out. Null without lists
+// phase 2), ranged (scopes) for hunters only (needsEnchant). Null without lists
 export function enchantSlots(loot, config = {}) {
   const out = (phase) => !loot.gamePhase || (phase ?? 1) <= loot.gamePhase;
   const slots = new Set();

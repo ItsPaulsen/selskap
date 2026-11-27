@@ -124,9 +124,9 @@ const NEEDS_ENCHANT = 1; // could be enchanted and isn't (needsEnchant)
 const TWO_HAND = 2;      // fills the off hand too
 const RANGED_WEAPON = 4; // a bow, gun, crossbow or thrown weapon (counts in exactIlvl)
 const RANGED_WEAPONS = new Set(['Bow', 'Gun', 'Crossbow', 'Thrown']);
-// slots: the enchantable ones (needsEnchant)
-export const gearMap = (gear, slots = ENCHANTABLE) => Object.fromEntries(gear.filter((g) => GEAR_SLOTS.includes(g.slot)).map((g) => [g.slot,
-  [g.id, g.ilvl ?? null, (needsEnchant(g, slots) ? NEEDS_ENCHANT : 0) | (g.twoHand ? TWO_HAND : 0)
+// slots: the enchantable ones, classId: the wearer's (needsEnchant)
+export const gearMap = (gear, slots = ENCHANTABLE, classId = null) => Object.fromEntries(gear.filter((g) => GEAR_SLOTS.includes(g.slot)).map((g) => [g.slot,
+  [g.id, g.ilvl ?? null, (needsEnchant(g, slots, classId) ? NEEDS_ENCHANT : 0) | (g.twoHand ? TWO_HAND : 0)
     | (g.slot === 'RANGED' && g.itemClass === 2 && RANGED_WEAPONS.has(g.subclass) ? RANGED_WEAPON : 0)]]));
 const level = (e) => e?.[1] ?? -1;
 const PAIRS = ['FINGER', 'TRINKET'];
@@ -285,13 +285,13 @@ export async function updateOfficerData(members, logins, dataDir, config, loot =
   // The level too, for the levelling tile (levels only go up, so the day's highest)
   history.days[today] = Object.fromEntries(
     members.filter((m) => m.gear).map((m) => [m.slug, {
-      gear: bestGear(seenToday[m.slug]?.gear || {}, gearMap(m.gear, slots)),
+      gear: bestGear(seenToday[m.slug]?.gear || {}, gearMap(m.gear, slots, m.classId)),
       level: Math.max(m.level, seenToday[m.slug]?.level ?? 0),
     }])
   );
   history.items ||= {};
   for (const m of members) for (const g of m.gear || []) {
-    if (needsEnchant(g, slots)) history.items[g.id] = [g.name, g.quality, g.icon];
+    if (needsEnchant(g, slots, m.classId)) history.items[g.id] = [g.name, g.quality, g.icon];
   }
   const cutoff = daysAgo(HISTORY_DAYS);
   for (const d of Object.keys(history.days)) if (d < cutoff) delete history.days[d];

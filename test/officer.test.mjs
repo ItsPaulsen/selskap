@@ -132,6 +132,11 @@ describe('officer rules', () => {
   test("needsEnchant: WoWSims' slots when given", () => {
     assert.equal(needsEnchant(item('SHOULDER', 80, { enchant: null }), ['SHOULDER']), true);
     assert.equal(needsEnchant(item('CHEST', 80, { enchant: null }), ['SHOULDER']), false);
+    // Ranged: a hunter's bow, gun or crossbow only
+    const bow = item('RANGED', 80, { enchant: null, itemClass: 2, subclass: 'Bow' });
+    assert.equal(needsEnchant(bow, ['RANGED'], 3), true);
+    assert.equal(needsEnchant(bow, ['RANGED'], 1), false);
+    assert.equal(needsEnchant(item('RANGED', 80, { enchant: null, itemClass: 2, subclass: 'Wand' }), ['RANGED'], 3), false);
   });
 
   test("roles: the spec they play by config.json's roles, and whether they're in it now", () => {
