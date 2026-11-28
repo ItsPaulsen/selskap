@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-28T09:17:42.068Z",
- "checkedAt": "2026-11-28T09:17:42.068Z",
+ "updatedAt": "2026-11-28T10:17:46.132Z",
+ "checkedAt": "2026-11-28T10:17:46.132Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2692,19 +2692,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 26"
+    "trees": "Restoration 27"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 26
+      "Restoration": 27
      },
      "taken": {
       "134372": 3,
       "134373": 1,
-      "134374": 1,
+      "134374": 2,
       "134375": 3,
       "134377": 5,
       "134379": 1,
@@ -2919,16 +2919,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 19065,
-     "name": "Emerald Circle",
+     "id": 13178,
+     "name": "Rosewine Circle",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 59,
-     "icon": "133379"
+     "ilvl": 60,
+     "icon": "133364"
     },
     {
      "slot": "TRINKET_1",
@@ -3063,19 +3063,19 @@
       "134389": 1,
       "134390": 2,
       "134391": 1,
-      "134418": 5
+      "134419": 5
      }
     },
     {
      "active": false,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 31,
-      "Balance": 9,
-      "Restoration": 9
+      "Feral Combat": 32,
+      "Restoration": 10,
+      "Balance": 9
      },
      "taken": {
-      "134383": 4,
+      "134383": 5,
       "134385": 5,
       "134388": 2,
       "134390": 2,
@@ -3090,7 +3090,7 @@
       "134410": 1,
       "134411": 2,
       "134413": 3,
-      "134414": 4,
+      "134414": 5,
       "134416": 1,
       "134417": 1,
       "134419": 5
@@ -7350,16 +7350,16 @@
     },
     {
      "slot": "NECK",
-     "id": 12059,
-     "name": "Conqueror's Medallion",
+     "id": 276740,
+     "name": "Sentimental Locket",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
-     "icon": "133278"
+     "ilvl": 54,
+     "icon": "133300"
     },
     {
      "slot": "SHOULDER",
@@ -7468,18 +7468,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 20369,
-     "name": "Azurite Fists",
+     "id": 13963,
+     "name": "Voone's Vice Grips",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 52,
+     "ilvl": 60,
      "modelSlot": 10,
-     "icon": "132964",
-     "display": 32890
+     "icon": "132949",
+     "display": 3979
     },
     {
      "slot": "FINGER_1",
@@ -7596,11 +7596,41 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/229/12168933-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 31, Elemental Combat 12, Restoration 8"
+    "trees": "Enhancement 32, Elemental Combat 17, Restoration 2"
    },
    "talents": [
     {
      "active": true,
+     "name": "Enhancement",
+     "points": {
+      "Enhancement": 32,
+      "Elemental Combat": 17,
+      "Restoration": 2
+     },
+     "taken": {
+      "134190": 2,
+      "134201": 1,
+      "134202": 5,
+      "134203": 2,
+      "134204": 1,
+      "134205": 2,
+      "134206": 1,
+      "134208": 5,
+      "134210": 1,
+      "134211": 3,
+      "134214": 5,
+      "134216": 3,
+      "134217": 3,
+      "134225": 2,
+      "134228": 3,
+      "134229": 1,
+      "134230": 3,
+      "134231": 3,
+      "134233": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Enhancement",
      "points": {
       "Enhancement": 31,
@@ -12703,46 +12733,46 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 276434,
-     "name": "Black Guard Skullcap",
-     "quality": "RARE",
+     "id": 252482,
+     "name": "Blue Suede Hat",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
+     "ilvl": 61,
      "modelSlot": 1,
-     "icon": "133120",
-     "display": 27042
+     "icon": "5221395",
+     "display": 743294
     },
     {
      "slot": "NECK",
-     "id": 281281,
-     "name": "Frost's Whisper Pendant",
+     "id": 281287,
+     "name": "Windshaper Pendant",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "133303"
+     "ilvl": 57,
+     "icon": "133322"
     },
     {
      "slot": "SHOULDER",
-     "id": 19507,
-     "name": "Inquisitor's Shawl",
+     "id": 18720,
+     "name": "Shroud of the Nathrezim",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 63,
      "modelSlot": 3,
-     "icon": "135058",
-     "display": 28409
+     "icon": "135054",
+     "display": 9574
     },
     {
      "slot": "SHIRT",
@@ -12761,119 +12791,119 @@
     },
     {
      "slot": "CHEST",
-     "id": 15786,
-     "name": "Fernpulse Jerkin",
-     "quality": "UNCOMMON",
+     "id": 14637,
+     "name": "Cadaverous Armor",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 59,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
+     "set": "Cadaverous Garb (1/5)",
+     "ilvl": 61,
      "modelSlot": 5,
-     "icon": "132721",
-     "display": 8158
+     "icon": "132718",
+     "display": 7787
     },
     {
      "slot": "WAIST",
-     "id": 274605,
-     "name": "Briny Sash",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 40,
-     "modelSlot": 6,
-     "icon": "132496",
-     "display": 740811
-    },
-    {
-     "slot": "LEGS",
-     "id": 13383,
-     "name": "Woollies of the Prancing Minstrel",
+     "id": 16673,
+     "name": "Cord of Elements",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
+     "set": "The Elements (1/8)",
      "ilvl": 58,
+     "modelSlot": 6,
+     "icon": "132505",
+     "display": 31413
+    },
+    {
+     "slot": "LEGS",
+     "id": 15065,
+     "name": "Warbear Woolies",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
+     "set": null,
+     "ilvl": 57,
      "modelSlot": 7,
-     "icon": "134594",
-     "display": 8223
+     "icon": "134706",
+     "display": 11014
     },
     {
      "slot": "FEET",
-     "id": 274294,
-     "name": "Library Walkers",
-     "quality": "UNCOMMON",
+     "id": 12470,
+     "name": "Sandstalker Ankleguards",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Leather",
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
-     "ilvl": null,
+     "ilvl": 47,
      "modelSlot": 8,
-     "icon": "132539",
-     "display": 698099
+     "icon": "132603",
+     "display": 17429
     },
     {
      "slot": "WRIST",
-     "id": 13208,
-     "name": "Bleak Howler Armguards",
-     "quality": "RARE",
+     "id": 252559,
+     "name": "Blue Suede Bracers",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
+     "ilvl": 60,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 11654
+     "icon": "236958",
+     "display": 744393
     },
     {
      "slot": "HANDS",
-     "id": 19116,
-     "name": "Greenleaf Handwraps",
-     "quality": "UNCOMMON",
+     "id": 867,
+     "name": "Gloves of Holy Might",
+     "quality": "EPIC",
      "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Leather",
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
-     "ilvl": 50,
+     "ilvl": 42,
      "modelSlot": 10,
-     "icon": "132950",
-     "display": 16633
+     "icon": "132940",
+     "display": 3993
     },
     {
      "slot": "FINGER_1",
-     "id": 13345,
-     "name": "Seal of Rivendare",
-     "quality": "RARE",
+     "id": 275831,
+     "name": "Highfeather Bangle",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133358"
+     "ilvl": 58,
+     "icon": "133365"
     },
     {
      "slot": "FINGER_2",
-     "id": 275043,
-     "name": "Bloodmaster's Ring",
-     "quality": "RARE",
+     "id": 12004,
+     "name": "Obsidian Band of the Bandit",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
-     "icon": "133367"
+     "ilvl": 58,
+     "icon": "133343"
     },
     {
      "slot": "TRINKET_1",
@@ -12903,48 +12933,34 @@
     },
     {
      "slot": "BACK",
-     "id": 19121,
-     "name": "Deep Woodlands Cloak",
-     "quality": "RARE",
+     "id": 274035,
+     "name": "Staghide Drape",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
+     "ilvl": 57,
      "modelSlot": 16,
-     "icon": "133769",
-     "display": 31632
+     "icon": "133762",
+     "display": 23106
     },
     {
      "slot": "MAIN_HAND",
-     "id": 13360,
-     "name": "Gift of the Elven Magi",
+     "id": 276403,
+     "name": "Scarlet Bonebreaker",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Dagger",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "modelSlot": 21,
-     "icon": "135651",
-     "display": 2669
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 276754,
-     "name": "Sunderbark Vigil",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Shield",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 55,
-     "modelSlot": 14,
-     "icon": "134959",
-     "display": 739865
+     "ilvl": 60,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "133488",
+     "display": 739793
     },
     {
      "slot": "RANGED",
@@ -12964,40 +12980,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/190/5828798-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/190/5828798-avatar.jpg",
    "spec": {
-    "name": "Restoration",
-    "trees": "Restoration 34, Enhancement 17"
+    "name": "Enhancement",
+    "trees": "Enhancement 34, Elemental Combat 17"
    },
    "talents": [
     {
      "active": true,
-     "name": "Restoration",
-     "points": {
-      "Restoration": 34,
-      "Enhancement": 17
-     },
-     "taken": {
-      "134185": 1,
-      "134186": 5,
-      "134187": 1,
-      "134188": 3,
-      "134189": 1,
-      "134190": 3,
-      "134192": 3,
-      "134193": 1,
-      "134194": 3,
-      "134195": 3,
-      "134199": 5,
-      "134200": 5,
-      "134210": 1,
-      "134213": 2,
-      "134214": 5,
-      "134215": 2,
-      "134216": 2,
-      "134217": 5
-     }
-    },
-    {
-     "active": false,
      "name": "Enhancement",
      "points": {
       "Enhancement": 34,
@@ -13023,6 +13011,34 @@
       "134230": 3,
       "134231": 3,
       "134233": 5
+     }
+    },
+    {
+     "active": false,
+     "name": "Restoration",
+     "points": {
+      "Restoration": 34,
+      "Enhancement": 17
+     },
+     "taken": {
+      "134185": 1,
+      "134186": 5,
+      "134187": 1,
+      "134188": 3,
+      "134189": 1,
+      "134190": 3,
+      "134192": 3,
+      "134193": 1,
+      "134194": 3,
+      "134195": 3,
+      "134199": 5,
+      "134200": 5,
+      "134210": 1,
+      "134213": 2,
+      "134214": 5,
+      "134215": 2,
+      "134216": 2,
+      "134217": 5
      }
     }
    ],
@@ -17869,7 +17885,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-28T09:17:41.249Z",
+    "at": "2026-11-28T10:17:44.439Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21344,16 +21360,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 278019,
-     "name": "Apology Ring",
-     "quality": "UNCOMMON",
+     "id": 18586,
+     "name": "Lonetree's Circle",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 35,
-     "icon": "133344"
+     "icon": "133355"
     },
     {
      "slot": "FINGER_2",
@@ -23546,78 +23562,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-27T02:12:20.693Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 59,
-    "baal-roch": 37,
-    "bikso-corpserun": 59,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 30,
-    "ekta-pus": 30,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "ex-feris": 35,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 45,
-    "faxe-kandi": 27,
-    "fez-kriger": 17,
-    "fezeles-il": 60,
-    "flexi-jr": 54,
-    "frosted-inflames": 12,
-    "funeral-planner": 56,
-    "ginger-marstein": 8,
-    "glim-rande": 23,
-    "grieg-orius": 35,
-    "grisner-lifestomper": 58,
-    "gul-vik": 25,
-    "gull-salami": 25,
-    "henth-eh": 60,
-    "holy-xx": 60,
-    "hvetemel-gibson": 26,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 58,
-    "kala-lala": 40,
-    "kefir-peon": 47,
-    "kefir-warrior": 47,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 56,
-    "lib-nes": 40,
-    "lib-nis": 60,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 21,
-    "ludine-skaar": 55,
-    "melkebart-purseweaver": 24,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 49,
-    "miza-morgoth": 56,
-    "moonkyd-luffy": 37,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 33,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 48,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 55,
-    "rykkinn-berger": 21,
-    "saez-blink": 45,
-    "senpraks-hammer": 25,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 56,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 47,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 46,
-    "wayover-time": 50,
-    "went-raw": 44
-   }
-  },
   {
    "at": "2026-11-27T09:17:47.872Z",
    "levels": {
