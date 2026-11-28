@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-28T11:17:40.402Z",
- "checkedAt": "2026-11-28T11:17:40.402Z",
+ "updatedAt": "2026-11-28T11:49:22.940Z",
+ "checkedAt": "2026-11-28T11:49:22.940Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2484,18 +2484,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 3732,
-     "name": "Hooded Cowl",
-     "quality": "COMMON",
+     "id": 9859,
+     "name": "Archer's Cap of Spirit",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
+     "ilvl": null,
      "modelSlot": 1,
-     "icon": "133136",
-     "display": 15339
+     "icon": "133117",
+     "display": 26550
     },
     {
      "slot": "SHOULDER",
@@ -2544,18 +2544,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 6903,
-     "name": "Gaze Dreamer Pants",
-     "quality": "RARE",
+     "id": 15151,
+     "name": "Ghostwalker Legguards of the Prophet",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
+     "ilvl": null,
      "modelSlot": 7,
-     "icon": "134582",
-     "display": 7587
+     "icon": "134706",
+     "display": 3442
     },
     {
      "slot": "FEET",
@@ -2589,18 +2589,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 270030,
-     "name": "Tattered Mittens",
+     "id": 9861,
+     "name": "Archer's Gloves of the Owl",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
+     "ilvl": null,
      "modelSlot": 10,
-     "icon": "132961",
-     "display": 27753
+     "icon": "132956",
+     "display": 11467
     },
     {
      "slot": "FINGER_1",
@@ -11198,8 +11198,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
      "ilvl": 45,
      "modelSlot": 5,
@@ -11228,8 +11228,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
      "ilvl": 40,
      "modelSlot": 7,
@@ -11243,8 +11243,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
      "ilvl": 42,
      "modelSlot": 8,
@@ -11273,8 +11273,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
      "ilvl": 40,
      "modelSlot": 10,
@@ -11383,7 +11383,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/246/3030006-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 32, Fury 7"
+    "trees": "Arms 32, Fury 8"
    },
    "talents": [
     {
@@ -11391,10 +11391,10 @@
      "name": "Arms",
      "points": {
       "Arms": 32,
-      "Fury": 7
+      "Fury": 8
      },
      "taken": {
-      "135468": 2,
+      "135468": 3,
       "135470": 5,
       "135472": 1,
       "135475": 5,
@@ -17885,7 +17885,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-28T11:17:39.485Z",
+    "at": "2026-11-28T11:49:21.270Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20083,18 +20083,18 @@
     },
     {
      "slot": "FEET",
-     "id": 3307,
-     "name": "Barbaric Cloth Boots",
-     "quality": "UNCOMMON",
+     "id": 4320,
+     "name": "Spidersilk Boots",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 25,
      "modelSlot": 8,
      "icon": "132539",
-     "display": 11060
+     "display": 4301
     },
     {
      "slot": "WRIST",
@@ -20202,18 +20202,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/51/14052659-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 15, Arcane 2"
+    "trees": "Frost 16, Arcane 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 15,
+      "Frost": 16,
       "Arcane": 2
      },
      "taken": {
       "135297": 1,
+      "135298": 1,
       "135304": 3,
       "135307": 3,
       "135308": 3,
@@ -21305,8 +21306,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
      "ilvl": 30,
      "modelSlot": 7,
@@ -21350,8 +21351,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
      "ilvl": 43,
      "modelSlot": 10,
