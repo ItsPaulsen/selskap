@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-29T00:18:06.266Z",
- "checkedAt": "2026-11-29T00:18:06.266Z",
+ "updatedAt": "2026-11-29T01:17:50.119Z",
+ "checkedAt": "2026-11-29T01:17:50.119Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -9225,8 +9225,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "All Stats +3",
+     "enchantId": 928,
      "set": null,
      "ilvl": 63,
      "modelSlot": 20,
@@ -9264,18 +9264,18 @@
     },
     {
      "slot": "FEET",
-     "id": 254001,
-     "name": "Gilded Slippers",
+     "id": 22247,
+     "name": "Faith Healer's Boots",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Mithril Spurs",
-     "enchantId": 464,
+     "enchant": "Speed Increase",
+     "enchantId": 8737,
      "set": null,
-     "ilvl": 35,
+     "ilvl": 63,
      "modelSlot": 8,
      "modelItem": 14174,
-     "icon": "132565",
+     "icon": "132560",
      "display": 7458
     },
     {
@@ -9285,8 +9285,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Healing Spells +24",
+     "enchantId": 2566,
      "set": "Vestments of the Virtuous (3/8)",
      "ilvl": 65,
      "modelSlot": 9,
@@ -9300,8 +9300,8 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Haste +1%",
+     "enchantId": 931,
      "set": "Vestments of the Virtuous (3/8)",
      "ilvl": 55,
      "icon": "132948"
@@ -9334,29 +9334,29 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11122,
-     "name": "Carrot on a Stick",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 50,
-     "icon": "134010"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 274648,
-     "name": "The Desert Rose",
+     "id": 11819,
+     "name": "Second Wind",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
-     "icon": "134128"
+     "ilvl": 59,
+     "icon": "133439"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 272439,
+     "name": "Serenity Field",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 65,
+     "icon": "465877"
     },
     {
      "slot": "BACK",
@@ -9394,8 +9394,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+6 Intellect and +5 Spirit",
+     "enchantId": 7661,
      "set": null,
      "ilvl": 61,
      "modelSlot": 23,
@@ -9430,7 +9430,7 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 56,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/109/6873453-avatar.jpg",
    "spec": {
@@ -10204,18 +10204,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 10033,
-     "name": "Red Mageweave Headband",
-     "quality": "UNCOMMON",
+     "id": 22267,
+     "name": "Spellweaver's Turban",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 63,
      "modelSlot": 1,
-     "icon": "133694",
-     "display": 16396
+     "icon": "133164",
+     "display": 23410
     },
     {
      "slot": "NECK",
@@ -10232,18 +10232,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 11624,
-     "name": "Kentic Amice",
+     "id": 18681,
+     "name": "Burial Shawl",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 52,
+     "ilvl": 61,
      "modelSlot": 3,
-     "icon": "135056",
-     "display": 17771
+     "icon": "135036",
+     "display": 10177
     },
     {
      "slot": "SHIRT",
@@ -10292,18 +10292,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 14632,
-     "name": "Necropile Leggings",
+     "id": 12965,
+     "name": "Spiritshroud Leggings",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Necropile Raiment (2/5)",
-     "ilvl": 61,
+     "set": null,
+     "ilvl": 63,
      "modelSlot": 7,
-     "icon": "134588",
-     "display": 3173
+     "icon": "134586",
+     "display": 23551
     },
     {
      "slot": "FEET",
@@ -10314,7 +10314,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Necropile Raiment (2/5)",
+     "set": "Necropile Raiment (1/5)",
      "ilvl": 61,
      "modelSlot": 8,
      "icon": "132539",
@@ -10461,7 +10461,7 @@
      "icon": "135469"
     }
    ],
-   "ilvl": 58,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/125/10510205-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/125/10510205-avatar.jpg",
    "spec": {
@@ -12670,7 +12670,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T00:17:58.492Z",
+    "at": "2026-11-29T01:17:49.131Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14273,7 +14273,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T00:17:58.493Z",
+    "at": "2026-11-29T01:17:49.132Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15549,7 +15549,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T00:17:58.493Z",
+    "at": "2026-11-29T01:17:49.132Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18089,18 +18089,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 9479,
-     "name": "Embrace of the Lycan",
+     "id": 13404,
+     "name": "Mask of the Unforgiven",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 57,
      "modelSlot": 1,
-     "icon": "132266",
-     "display": 18392
+     "icon": "133693",
+     "display": 745672
     },
     {
      "slot": "NECK",
@@ -18162,18 +18162,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 13962,
-     "name": "Vosh'gajin's Strand",
+     "id": 226797,
+     "name": "Feralheart Waistguard",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 60,
+     "set": "Feralheart Raiment (3/8)",
+     "ilvl": 65,
      "modelSlot": 6,
      "icon": "132504",
-     "display": 1107
+     "display": 684480
     },
     {
      "slot": "LEGS",
@@ -18214,7 +18214,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Feralheart Raiment (1/8)",
+     "set": "Feralheart Raiment (3/8)",
      "ilvl": 65,
      "modelSlot": 9,
      "icon": "132608",
@@ -18222,18 +18222,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 252549,
-     "name": "Warden's Leather Gauntlets",
-     "quality": "RARE",
+     "id": 226802,
+     "name": "Feralheart Grips",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Agility +10",
-     "enchantId": 8206,
-     "set": null,
+     "enchant": null,
+     "enchantId": null,
+     "set": "Feralheart Raiment (3/8)",
      "ilvl": 55,
      "modelSlot": 10,
-     "icon": "132955",
-     "display": 714577
+     "icon": "132951",
+     "display": 684476
     },
     {
      "slot": "FINGER_1",
@@ -18263,6 +18263,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 13966,
+     "name": "Mark of Tyranny",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "icon": "133442"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 272437,
      "name": "Adaptive Combat Assistant",
      "quality": "RARE",
@@ -18273,19 +18286,6 @@
      "set": null,
      "ilvl": 65,
      "icon": "3610508"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 12846,
-     "name": "Argent Dawn Commission",
-     "quality": "COMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 1,
-     "icon": "133440"
     },
     {
      "slot": "BACK",
@@ -18304,19 +18304,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 11921,
-     "name": "Impervious Giant",
+     "id": 280018,
+     "name": "Hammer of Thundering Hooves",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Mace",
-     "enchant": "Fiery Weapon",
-     "enchantId": 803,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 57,
+     "ilvl": 63,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133045",
-     "display": 25625
+     "icon": "133477",
+     "display": 739797
     },
     {
      "slot": "RANGED",
@@ -18332,7 +18332,7 @@
      "icon": "134912"
     }
    ],
-   "ilvl": 54,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/45/2725933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/45/2725933-avatar.jpg",
    "spec": {
@@ -18441,20 +18441,20 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T00:17:58.493Z",
+    "at": "2026-11-29T01:17:49.131Z",
     "gear": [
      {
       "slot": "HEAD",
-      "id": 9479,
-      "name": "Embrace of the Lycan",
+      "id": 13404,
+      "name": "Mask of the Unforgiven",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Leather",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 49,
-      "icon": "132266"
+      "ilvl": 57,
+      "icon": "133693"
      },
      {
       "slot": "NECK",
@@ -18510,15 +18510,15 @@
      },
      {
       "slot": "WAIST",
-      "id": 13962,
-      "name": "Vosh'gajin's Strand",
+      "id": 226797,
+      "name": "Feralheart Waistguard",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Leather",
       "enchant": null,
       "enchantId": null,
-      "set": null,
-      "ilvl": 60,
+      "set": "Feralheart Raiment (3/8)",
+      "ilvl": null,
       "icon": "132504"
      },
      {
@@ -18556,22 +18556,22 @@
       "subclass": "Leather",
       "enchant": null,
       "enchantId": null,
-      "set": "Feralheart Raiment (1/8)",
+      "set": "Feralheart Raiment (3/8)",
       "ilvl": 65,
       "icon": "132608"
      },
      {
       "slot": "HANDS",
-      "id": 252549,
-      "name": "Warden's Leather Gauntlets",
-      "quality": "RARE",
+      "id": 226802,
+      "name": "Feralheart Grips",
+      "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Leather",
-      "enchant": "Agility +10",
-      "enchantId": 8206,
-      "set": null,
-      "ilvl": 55,
-      "icon": "132955"
+      "enchant": null,
+      "enchantId": null,
+      "set": "Feralheart Raiment (3/8)",
+      "ilvl": null,
+      "icon": "132951"
      },
      {
       "slot": "FINGER_1",
@@ -18601,6 +18601,19 @@
      },
      {
       "slot": "TRINKET_1",
+      "id": 13966,
+      "name": "Mark of Tyranny",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": null,
+      "icon": "133442"
+     },
+     {
+      "slot": "TRINKET_2",
       "id": 272437,
       "name": "Adaptive Combat Assistant",
       "quality": "RARE",
@@ -18611,19 +18624,6 @@
       "set": null,
       "ilvl": 65,
       "icon": "3610508"
-     },
-     {
-      "slot": "TRINKET_2",
-      "id": 12846,
-      "name": "Argent Dawn Commission",
-      "quality": "COMMON",
-      "itemClass": 4,
-      "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
-      "set": null,
-      "ilvl": 1,
-      "icon": "133440"
      },
      {
       "slot": "BACK",
@@ -18640,17 +18640,17 @@
      },
      {
       "slot": "MAIN_HAND",
-      "id": 11921,
-      "name": "Impervious Giant",
+      "id": 280018,
+      "name": "Hammer of Thundering Hooves",
       "quality": "RARE",
       "itemClass": 2,
       "subclass": "Mace",
-      "enchant": "Fiery Weapon",
-      "enchantId": 803,
+      "enchant": null,
+      "enchantId": null,
       "set": null,
-      "ilvl": 57,
+      "ilvl": null,
       "twoHand": true,
-      "icon": "133045"
+      "icon": "133477"
      },
      {
       "slot": "RANGED",
@@ -19405,7 +19405,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T00:17:58.493Z",
+    "at": "2026-11-29T01:17:49.132Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19696,18 +19696,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 4197,
-     "name": "Berylline Pads",
-     "quality": "RARE",
+     "id": 12109,
+     "name": "Azure Moon Amice",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
+     "ilvl": 58,
      "modelSlot": 3,
-     "icon": "135036",
-     "display": 12980
+     "icon": "135033",
+     "display": 21592
     },
     {
      "slot": "CHEST",
@@ -19726,18 +19726,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 10771,
-     "name": "Deathmage Sash",
-     "quality": "RARE",
+     "id": 12083,
+     "name": "Valconian Sash",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 41,
+     "ilvl": 58,
      "modelSlot": 6,
-     "icon": "132513",
-     "display": 13389
+     "icon": "132500",
+     "display": 8241
     },
     {
      "slot": "LEGS",
@@ -19896,12 +19896,12 @@
      "icon": "135469"
     }
    ],
-   "ilvl": 47,
+   "ilvl": 50,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/74/7929418-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 36, Arcane 11"
+    "trees": "Frost 36, Arcane 12"
    },
    "talents": [
     {
@@ -19909,7 +19909,7 @@
      "name": "Frost",
      "points": {
       "Frost": 36,
-      "Arcane": 11
+      "Arcane": 12
      },
      "taken": {
       "135292": 1,
@@ -19926,7 +19926,7 @@
       "135308": 3,
       "135309": 5,
       "135339": 1,
-      "135340": 3,
+      "135340": 4,
       "135342": 2,
       "135343": 5
      }
@@ -22044,7 +22044,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 34, Fire 3, Frost 2"
+    "trees": "Arcane 34, Fire 4, Frost 2"
    },
    "talents": [
     {
@@ -22052,12 +22052,12 @@
      "name": "Arcane",
      "points": {
       "Arcane": 34,
-      "Fire": 3,
+      "Fire": 4,
       "Frost": 2
      },
      "taken": {
       "135308": 2,
-      "135325": 3,
+      "135325": 4,
       "135328": 1,
       "135329": 3,
       "135330": 5,
