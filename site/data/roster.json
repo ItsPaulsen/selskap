@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-29T11:18:17.092Z",
- "checkedAt": "2026-11-29T11:18:17.092Z",
+ "updatedAt": "2026-11-29T12:18:18.902Z",
+ "checkedAt": "2026-11-29T12:18:18.902Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -7062,6 +7062,21 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "SHOULDER",
+     "id": 1769,
+     "name": "Canvas Shoulderpads",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "modelSlot": 3,
+     "icon": "135040",
+     "display": 16786
+    },
+    {
      "slot": "CHEST",
      "id": 3270,
      "name": "Flax Vest",
@@ -7093,18 +7108,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 4309,
-     "name": "Handstitched Linen Britches",
+     "id": 270011,
+     "name": "Embroidered Leggings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 14,
+     "ilvl": 21,
      "modelSlot": 7,
-     "icon": "134587",
-     "display": 2656
+     "icon": "134586",
+     "display": 4310
     },
     {
      "slot": "FEET",
@@ -7123,18 +7138,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 281269,
-     "name": "Mogra's Friendship Bracelet",
+     "id": 14366,
+     "name": "Mystic's Bracelets",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": null,
      "modelSlot": 9,
-     "icon": "132603",
-     "display": 2992
+     "icon": "132606",
+     "display": 12743
     },
     {
      "slot": "HANDS",
@@ -7153,18 +7168,18 @@
     },
     {
      "slot": "BACK",
-     "id": 10638,
-     "name": "Long Draping Cape",
+     "id": 5343,
+     "name": "Barkeeper's Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 18,
      "modelSlot": 16,
-     "icon": "133770",
-     "display": 28209
+     "icon": "133755",
+     "display": 23088
     },
     {
      "slot": "MAIN_HAND",
@@ -7200,16 +7215,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/139/116921483-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 8"
+    "trees": "Affliction 8, Demonology 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 8
+      "Affliction": 8,
+      "Demonology": 2
      },
      "taken": {
+      "135437": 2,
       "135455": 5,
       "135456": 3
      }
@@ -11321,18 +11338,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 6688,
-     "name": "Whisperwind Headdress",
+     "id": 9534,
+     "name": "Engineer's Guild Headpiece",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
+     "ilvl": 49,
      "modelSlot": 1,
-     "icon": "133119",
-     "display": 7009
+     "icon": "133135",
+     "display": 18498
     },
     {
      "slot": "NECK",
@@ -11394,18 +11411,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 277224,
-     "name": "Kurzen Headshrinker's Cinch",
-     "quality": "UNCOMMON",
+     "id": 274653,
+     "name": "Deep Ritual Girdle",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
+     "ilvl": 48,
      "modelSlot": 6,
-     "icon": "132493",
-     "display": 2985
+     "icon": "132504",
+     "display": 22432
     },
     {
      "slot": "LEGS",
@@ -11495,21 +11512,8 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 280766,
-     "name": "Satchel of Potions",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 33,
-     "icon": "133633"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 2820,
-     "name": "Nifty Stopwatch",
+     "id": 11122,
+     "name": "Carrot on a Stick",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -11517,7 +11521,20 @@
      "enchantId": null,
      "set": null,
      "ilvl": 50,
-     "icon": "134376"
+     "icon": "134010"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 274641,
+     "name": "Theka's Last Breath",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 47,
+     "icon": "134457"
     },
     {
      "slot": "BACK",
@@ -11578,7 +11595,7 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 37,
+   "ilvl": 40,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/240/8743920-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/240/8743920-avatar.jpg",
    "spec": {
@@ -11685,18 +11702,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 19037,
-     "name": "Emerald Peak Spaulders",
-     "quality": "UNCOMMON",
+     "id": 9476,
+     "name": "Big Bad Pauldrons",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 50,
      "modelSlot": 3,
-     "icon": "135057",
-     "display": 16458
+     "icon": "135032",
+     "display": 12525
     },
     {
      "slot": "SHIRT",
@@ -11760,18 +11777,18 @@
     },
     {
      "slot": "FEET",
-     "id": 4136,
-     "name": "Darkspear Boots",
-     "quality": "UNCOMMON",
+     "id": 12470,
+     "name": "Sandstalker Ankleguards",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 47,
      "modelSlot": 8,
-     "icon": "132535",
-     "display": 4330
+     "icon": "132603",
+     "display": 17429
     },
     {
      "slot": "WRIST",
@@ -11831,21 +11848,21 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 280766,
-     "name": "Satchel of Potions",
-     "quality": "UNCOMMON",
+     "id": 274648,
+     "name": "The Desert Rose",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 33,
-     "icon": "133633"
+     "ilvl": 47,
+     "icon": "134128"
     },
     {
      "slot": "TRINKET_2",
-     "id": 2820,
-     "name": "Nifty Stopwatch",
+     "id": 11122,
+     "name": "Carrot on a Stick",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -11853,7 +11870,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 50,
-     "icon": "134376"
+     "icon": "134010"
     },
     {
      "slot": "BACK",
@@ -11900,12 +11917,12 @@
      "icon": "135419"
     }
    ],
-   "ilvl": 41,
+   "ilvl": 43,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/246/3030006-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/246/3030006-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 32, Fury 8"
+    "trees": "Arms 32, Fury 9"
    },
    "talents": [
     {
@@ -11913,10 +11930,10 @@
      "name": "Arms",
      "points": {
       "Arms": 32,
-      "Fury": 8
+      "Fury": 9
      },
      "taken": {
-      "135468": 3,
+      "135468": 4,
       "135470": 5,
       "135472": 1,
       "135475": 5,
@@ -12671,7 +12688,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T11:18:14.195Z",
+    "at": "2026-11-29T12:18:16.471Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14106,6 +14123,12 @@
      "icon": "134912"
     }
    ],
+   "held": {
+    "MAIN_HAND": {
+     "id": 19022,
+     "since": "2026-11-29T12:18:06.890Z"
+    }
+   },
    "ilvl": 57,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
@@ -15536,7 +15559,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T11:18:14.196Z",
+    "at": "2026-11-29T12:18:16.471Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16934,18 +16957,18 @@
     },
     {
      "slot": "BACK",
-     "id": 19121,
-     "name": "Deep Woodlands Cloak",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Armor +60",
-     "enchantId": 884,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 51,
+     "ilvl": 65,
      "modelSlot": 16,
-     "icon": "133769",
-     "display": 31632
+     "icon": "133757",
+     "display": 23000
     },
     {
      "slot": "MAIN_HAND",
@@ -16977,7 +17000,7 @@
      "icon": "135469"
     }
    ],
-   "ilvl": 52,
+   "ilvl": 53,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/79/15490383-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/79/15490383-avatar.jpg",
    "spec": {
@@ -17580,16 +17603,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 260308,
-     "name": "Hyjal Postal Clasp",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
-     "icon": "959837"
+     "ilvl": 51,
+     "icon": "134891"
     },
     {
      "slot": "BACK",
@@ -17613,8 +17636,8 @@
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Dagger",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Insight",
+     "enchantId": 8216,
      "set": null,
      "ilvl": 62,
      "modelSlot": 21,
@@ -17628,8 +17651,8 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+6 Intellect and +5 Spirit",
+     "enchantId": 7661,
      "set": null,
      "ilvl": 60,
      "modelSlot": 23,
@@ -17665,16 +17688,47 @@
      "display": 31527
     }
    ],
-   "ilvl": 56,
+   "ilvl": 55,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/28/2594588-avatar.jpg",
    "spec": {
-    "name": "Affliction",
-    "trees": "Affliction 40, Demonology 11"
+    "name": "Demonology",
+    "trees": "Demonology 31, Destruction 13, Affliction 7"
    },
    "talents": [
     {
      "active": true,
+     "name": "Demonology",
+     "points": {
+      "Demonology": 31,
+      "Destruction": 13,
+      "Affliction": 7
+     },
+     "taken": {
+      "135412": 2,
+      "135415": 1,
+      "135416": 5,
+      "135419": 5,
+      "135421": 1,
+      "135422": 5,
+      "135423": 1,
+      "135424": 3,
+      "135425": 1,
+      "135426": 1,
+      "135427": 2,
+      "135428": 2,
+      "135429": 2,
+      "135430": 2,
+      "135431": 1,
+      "135433": 2,
+      "135434": 3,
+      "135438": 5,
+      "135454": 2,
+      "135455": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Affliction",
      "points": {
       "Affliction": 40,
@@ -17701,34 +17755,6 @@
       "135455": 5,
       "135456": 1,
       "142628": 5
-     }
-    },
-    {
-     "active": false,
-     "name": "Demonology",
-     "points": {
-      "Demonology": 34,
-      "Affliction": 17
-     },
-     "taken": {
-      "135421": 1,
-      "135422": 5,
-      "135423": 1,
-      "135424": 3,
-      "135427": 3,
-      "135430": 2,
-      "135431": 1,
-      "135432": 3,
-      "135433": 2,
-      "135434": 3,
-      "135437": 5,
-      "135438": 5,
-      "135447": 1,
-      "135450": 2,
-      "135452": 2,
-      "135455": 5,
-      "135456": 5,
-      "142628": 2
      }
     }
    ],
@@ -18429,7 +18455,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T11:18:14.195Z",
+    "at": "2026-11-29T12:18:16.471Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19393,7 +19419,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T11:18:14.196Z",
+    "at": "2026-11-29T12:18:16.471Z",
     "gear": [
      {
       "slot": "HEAD",
