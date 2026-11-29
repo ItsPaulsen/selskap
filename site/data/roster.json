@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-29T01:18:20.785Z",
- "checkedAt": "2026-11-29T01:18:20.785Z",
+ "updatedAt": "2026-11-29T02:17:50.459Z",
+ "checkedAt": "2026-11-29T02:17:50.459Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1217,18 +1217,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 20517,
-     "name": "Razorsteel Shoulders",
+     "id": 16733,
+     "name": "Spaulders of Valor",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 52,
+     "set": "Battlegear of Valor (5/8)",
+     "ilvl": 60,
      "modelSlot": 3,
-     "icon": "135047",
-     "display": 32052
+     "icon": "135061",
+     "display": 29964
     },
     {
      "slot": "SHIRT",
@@ -1262,18 +1262,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 13959,
-     "name": "Omokk's Girth Restrainer",
+     "id": 16736,
+     "name": "Belt of Valor",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 60,
+     "set": "Battlegear of Valor (5/8)",
+     "ilvl": 58,
      "modelSlot": 6,
-     "icon": "132502",
-     "display": 19178
+     "icon": "132523",
+     "display": 29959
     },
     {
      "slot": "LEGS",
@@ -1284,7 +1284,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (2/8)",
+     "set": "Battlegear of Valor (5/8)",
      "ilvl": 61,
      "modelSlot": 7,
      "icon": "134584",
@@ -1314,7 +1314,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (2/8)",
+     "set": "Battlegear of Valor (5/8)",
      "ilvl": 57,
      "modelSlot": 9,
      "icon": "132617",
@@ -1322,18 +1322,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 18722,
-     "name": "Death Grips",
+     "id": 16737,
+     "name": "Gauntlets of Valor",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 62,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
+     "set": "Battlegear of Valor (5/8)",
+     "ilvl": 59,
      "modelSlot": 10,
-     "icon": "132947",
-     "display": 17934
+     "icon": "132960",
+     "display": 29962
     },
     {
      "slot": "FINGER_1",
@@ -1404,33 +1404,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 17705,
-     "name": "Thrash Blade",
+     "id": 12583,
+     "name": "Blackhand Doomsaw",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": "Fiery Weapon",
-     "enchantId": 803,
-     "set": null,
-     "ilvl": 53,
-     "modelSlot": 21,
-     "icon": "135346",
-     "display": 29769
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 15806,
-     "name": "Mirah's Song",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Sword",
+     "subclass": "Polearm",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "modelSlot": 22,
-     "icon": "135344",
-     "display": 26494
+     "ilvl": 63,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135574",
+     "display": 22404
     },
     {
      "slot": "RANGED",
@@ -1463,41 +1449,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-avatar.jpg",
    "spec": {
-    "name": "Fury",
-    "trees": "Fury 34, Arms 17"
+    "name": "Protection",
+    "trees": "Protection 31, Fury 16, Arms 4"
    },
    "talents": [
     {
      "active": true,
-     "name": "Fury",
-     "points": {
-      "Fury": 34,
-      "Arms": 17
-     },
-     "taken": {
-      "135458": 1,
-      "135459": 3,
-      "135461": 1,
-      "135462": 5,
-      "135463": 1,
-      "135464": 5,
-      "135468": 5,
-      "135470": 5,
-      "135478": 2,
-      "135481": 3,
-      "135482": 1,
-      "135483": 2,
-      "135484": 3,
-      "135485": 3,
-      "135487": 3,
-      "135489": 3,
-      "135508": 2,
-      "135509": 2,
-      "145966": 1
-     }
-    },
-    {
-     "active": false,
      "name": "Protection",
      "points": {
       "Protection": 31,
@@ -1522,6 +1479,35 @@
       "135506": 5,
       "135507": 5,
       "142602": 3,
+      "145966": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Fury",
+     "points": {
+      "Fury": 34,
+      "Arms": 17
+     },
+     "taken": {
+      "135458": 1,
+      "135459": 3,
+      "135461": 1,
+      "135462": 5,
+      "135463": 1,
+      "135464": 5,
+      "135468": 5,
+      "135470": 5,
+      "135478": 2,
+      "135481": 3,
+      "135482": 1,
+      "135483": 2,
+      "135484": 3,
+      "135485": 3,
+      "135487": 3,
+      "135489": 3,
+      "135508": 2,
+      "135509": 2,
       "145966": 1
      }
     }
@@ -3459,18 +3445,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 22241,
-     "name": "Dark Warder's Pauldrons",
+     "id": 16708,
+     "name": "Shadowcraft Spaulders",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 57,
+     "set": "Shadowcraft Armor (3/8)",
+     "ilvl": 60,
      "modelSlot": 3,
      "icon": "135038",
-     "display": 34590
+     "display": 24727
     },
     {
      "slot": "CHEST",
@@ -3496,7 +3482,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (1/8)",
+     "set": "Shadowcraft Armor (3/8)",
      "ilvl": 58,
      "modelSlot": 6,
      "icon": "132492",
@@ -3524,8 +3510,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
      "ilvl": 59,
      "modelSlot": 8,
@@ -3534,18 +3520,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 22204,
-     "name": "Wristguards of Renown",
+     "id": 16710,
+     "name": "Shadowcraft Bracers",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 60,
+     "set": "Shadowcraft Armor (3/8)",
+     "ilvl": 57,
      "modelSlot": 9,
-     "icon": "132609",
-     "display": 11617
+     "icon": "132606",
+     "display": 15609
     },
     {
      "slot": "HANDS",
@@ -3816,7 +3802,8 @@
     },
     "FEET": {
      "name": "Greater Agility",
-     "gives": "Agility +7"
+     "gives": "Agility +7",
+     "weaker": true
     },
     "MAIN_HAND": {
      "name": "Superior Impact",
@@ -12670,7 +12657,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T01:18:19.825Z",
+    "at": "2026-11-29T02:17:49.618Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14273,7 +14260,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T01:18:19.825Z",
+    "at": "2026-11-29T02:17:49.619Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15549,7 +15536,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T01:18:19.825Z",
+    "at": "2026-11-29T02:17:49.618Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18441,7 +18428,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T01:18:19.825Z",
+    "at": "2026-11-29T02:17:49.618Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19405,7 +19392,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T01:18:19.825Z",
+    "at": "2026-11-29T02:17:49.618Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20657,8 +20644,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +3",
+     "enchantId": 66,
      "set": null,
      "ilvl": 25,
      "modelSlot": 8,
@@ -22277,16 +22264,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11815,
-     "name": "Hand of Justice",
+     "id": 272438,
+     "name": "Weakness Analyzer",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
-     "icon": "133434"
+     "ilvl": 65,
+     "icon": "321487"
     },
     {
      "slot": "TRINKET_2",
@@ -22358,7 +22345,7 @@
      "icon": "135026"
     }
    ],
-   "ilvl": 59,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/81/15391569-avatar.jpg",
    "spec": {
