@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-29T06:18:22.183Z",
- "checkedAt": "2026-11-29T06:18:22.183Z",
+ "updatedAt": "2026-11-29T07:18:15.381Z",
+ "checkedAt": "2026-11-29T07:18:15.381Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5433,18 +5433,18 @@
     },
     {
      "slot": "FEET",
-     "id": 20255,
-     "name": "Whisperwalk Boots",
+     "id": 16711,
+     "name": "Shadowcraft Boots",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 52,
+     "set": "Shadowcraft Armor (1/8)",
+     "ilvl": 59,
      "modelSlot": 8,
-     "icon": "132562",
-     "display": 2990
+     "icon": "132542",
+     "display": 28162
     },
     {
      "slot": "WRIST",
@@ -5600,16 +5600,49 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 59,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
    "spec": {
-    "name": "Subtlety",
-    "trees": "Subtlety 32, Combat 19"
+    "name": "Combat",
+    "trees": "Combat 30, Assassination 21"
    },
    "talents": [
     {
      "active": true,
+     "name": "Combat",
+     "points": {
+      "Combat": 30,
+      "Assassination": 21
+     },
+     "taken": {
+      "135238": 3,
+      "135242": 1,
+      "135244": 4,
+      "135245": 1,
+      "135246": 2,
+      "135248": 1,
+      "135250": 1,
+      "135251": 3,
+      "135252": 5,
+      "135256": 2,
+      "135257": 1,
+      "135258": 1,
+      "135260": 3,
+      "135262": 2,
+      "135266": 2,
+      "135267": 3,
+      "135268": 1,
+      "135269": 3,
+      "135270": 5,
+      "135271": 2,
+      "135289": 2,
+      "138268": 1,
+      "145965": 2
+     }
+    },
+    {
+     "active": false,
      "name": "Subtlety",
      "points": {
       "Subtlety": 32,
@@ -5642,39 +5675,6 @@
       "138268": 1,
       "142618": 1,
       "142619": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Combat",
-     "points": {
-      "Combat": 30,
-      "Assassination": 21
-     },
-     "taken": {
-      "135238": 3,
-      "135242": 1,
-      "135244": 4,
-      "135245": 1,
-      "135246": 2,
-      "135248": 1,
-      "135250": 1,
-      "135251": 3,
-      "135252": 5,
-      "135256": 2,
-      "135257": 1,
-      "135258": 1,
-      "135260": 3,
-      "135262": 2,
-      "135266": 2,
-      "135267": 3,
-      "135268": 1,
-      "135269": 3,
-      "135270": 5,
-      "135271": 2,
-      "135289": 2,
-      "138268": 1,
-      "145965": 2
      }
     }
    ],
@@ -12644,7 +12644,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T06:18:17.586Z",
+    "at": "2026-11-29T07:18:14.760Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14247,7 +14247,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T06:18:17.587Z",
+    "at": "2026-11-29T07:18:14.760Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15523,7 +15523,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T06:18:17.587Z",
+    "at": "2026-11-29T07:18:14.760Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18415,7 +18415,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T06:18:17.587Z",
+    "at": "2026-11-29T07:18:14.760Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19379,7 +19379,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T06:18:17.587Z",
+    "at": "2026-11-29T07:18:14.760Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22894,7 +22894,7 @@
    "id": 2755633,
    "name": "Tsar Il",
    "slug": "tsar-il",
-   "level": 50,
+   "level": 51,
    "classId": 2,
    "raceId": 5,
    "rank": 2,
@@ -24577,6 +24577,81 @@
     "tine-meieri": 60,
     "tore-pang": 60,
     "tsar-il": 50,
+    "wayover-time": 51,
+    "went-raw": 45
+   }
+  },
+  {
+   "at": "2026-11-29T07:18:15.381Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrtryne-daddystate": 53,
+    "baal-roch": 37,
+    "bikso-corpserun": 60,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 32,
+    "ekta-pus": 32,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "ex-feris": 35,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 47,
+    "faxe-kandi": 27,
+    "fez-kriger": 17,
+    "fezeles-il": 60,
+    "flexi-jr": 54,
+    "frosted-inflames": 13,
+    "funeral-planner": 57,
+    "ginger-marstein": 8,
+    "glim-rande": 23,
+    "gnar-jungle": 17,
+    "grieg-orius": 37,
+    "grimgors-ardboyz": 31,
+    "grisner-lifestomper": 60,
+    "gul-vik": 25,
+    "gull-salami": 27,
+    "henth-eh": 60,
+    "holy-xx": 60,
+    "hvetemel-gibson": 28,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 44,
+    "kefir-peon": 48,
+    "kefir-warrior": 48,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 57,
+    "lib-nes": 40,
+    "lib-nis": 60,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 21,
+    "ludine-skaar": 57,
+    "melkebart-purseweaver": 24,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 49,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 38,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 34,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 49,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 57,
+    "rykkinn-berger": 21,
+    "saez-blink": 48,
+    "senpraks-hammer": 29,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 49,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 51,
     "wayover-time": 51,
     "went-raw": 45
    }
