@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-29T17:18:17.463Z",
- "checkedAt": "2026-11-29T17:18:17.463Z",
+ "updatedAt": "2026-11-29T18:18:16.017Z",
+ "checkedAt": "2026-11-29T18:18:16.017Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -223,16 +223,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 12846,
-     "name": "Argent Dawn Commission",
-     "quality": "COMMON",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
-     "icon": "133440"
+     "ilvl": 58,
+     "icon": "133434"
     },
     {
      "slot": "BACK",
@@ -319,7 +319,7 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 55,
+   "ilvl": 59,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
@@ -1277,18 +1277,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 16732,
-     "name": "Legplates of Valor",
+     "id": 15062,
+     "name": "Devilsaur Leggings",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Battlegear of Valor (2/8)",
-     "ilvl": 61,
+     "subclass": "Leather",
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
+     "set": "Devilsaur Armor (2/2)",
+     "ilvl": 60,
      "modelSlot": 7,
-     "icon": "134584",
-     "display": 29963
+     "icon": "134706",
+     "display": 8160
     },
     {
      "slot": "FEET",
@@ -1297,8 +1297,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
      "ilvl": 62,
      "modelSlot": 8,
@@ -1314,7 +1314,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (2/8)",
+     "set": "Battlegear of Valor (1/8)",
      "ilvl": 57,
      "modelSlot": 9,
      "icon": "132617",
@@ -1322,31 +1322,31 @@
     },
     {
      "slot": "HANDS",
-     "id": 18722,
-     "name": "Death Grips",
+     "id": 15063,
+     "name": "Devilsaur Gauntlets",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 62,
+     "subclass": "Leather",
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
+     "set": "Devilsaur Armor (2/2)",
+     "ilvl": 58,
      "modelSlot": 10,
-     "icon": "132947",
-     "display": 17934
+     "icon": "132960",
+     "display": 9543
     },
     {
      "slot": "FINGER_1",
-     "id": 13373,
-     "name": "Band of Flesh",
+     "id": 18522,
+     "name": "Band of the Ogre King",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "133721"
+     "ilvl": 63,
+     "icon": "133374"
     },
     {
      "slot": "FINGER_2",
@@ -1389,48 +1389,34 @@
     },
     {
      "slot": "BACK",
-     "id": 20219,
-     "name": "Tattered Hakkari Cape",
+     "id": 272414,
+     "name": "Howler's Furs",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 59,
+     "ilvl": 65,
      "modelSlot": 16,
-     "icon": "133766",
-     "display": 32727
+     "icon": "133762",
+     "display": 23084
     },
     {
      "slot": "MAIN_HAND",
-     "id": 17705,
-     "name": "Thrash Blade",
+     "id": 12583,
+     "name": "Blackhand Doomsaw",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": "Fiery Weapon",
-     "enchantId": 803,
-     "set": null,
-     "ilvl": 53,
-     "modelSlot": 21,
-     "icon": "135346",
-     "display": 29769
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 12602,
-     "name": "Draconian Deflector",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Shield",
+     "subclass": "Polearm",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 63,
-     "modelSlot": 14,
-     "icon": "134966",
-     "display": 23419
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135574",
+     "display": 22404
     },
     {
      "slot": "RANGED",
@@ -1459,7 +1445,7 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 58,
+   "ilvl": 59,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-avatar.jpg",
    "spec": {
@@ -12321,16 +12307,16 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 20521,
-     "name": "Fury Visor",
+     "id": 11746,
+     "name": "Golem Skull Helm",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 52,
-     "icon": "133069"
+     "ilvl": 56,
+     "icon": "133125"
     },
     {
      "slot": "NECK",
@@ -12425,19 +12411,19 @@
     },
     {
      "slot": "FEET",
-     "id": 11731,
-     "name": "Savage Gladiator Greaves",
+     "id": 13381,
+     "name": "Master Cannoneer Boots",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "The Gladiator (1/6)",
-     "ilvl": 57,
+     "set": null,
+     "ilvl": 61,
      "modelSlot": 8,
-     "modelItem": 273646,
-     "icon": "132535",
-     "display": 233
+     "modelItem": 271747,
+     "icon": "132590",
+     "display": 735675
     },
     {
      "slot": "WRIST",
@@ -12511,16 +12497,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 280060,
-     "name": "Lucky Shovelnose Tuft",
-     "quality": "RARE",
+     "id": 17774,
+     "name": "Mark of the Chosen",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "132184"
+     "ilvl": 48,
+     "icon": "133441"
     },
     {
      "slot": "BACK",
@@ -12602,7 +12588,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Fury 16, Arms 1"
+    "trees": "Protection 31, Fury 16, Arms 2"
    },
    "talents": [
     {
@@ -12611,13 +12597,13 @@
      "points": {
       "Protection": 31,
       "Fury": 16,
-      "Arms": 1
+      "Arms": 2
      },
      "taken": {
       "135462": 5,
       "135468": 5,
       "135470": 5,
-      "135488": 1,
+      "135488": 2,
       "135490": 1,
       "135492": 3,
       "135493": 5,
@@ -12703,20 +12689,20 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T17:18:14.538Z",
+    "at": "2026-11-29T18:18:14.920Z",
     "gear": [
      {
       "slot": "HEAD",
-      "id": 20521,
-      "name": "Fury Visor",
+      "id": 11746,
+      "name": "Golem Skull Helm",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 52,
-      "icon": "133069"
+      "ilvl": null,
+      "icon": "133125"
      },
      {
       "slot": "NECK",
@@ -12798,16 +12784,16 @@
      },
      {
       "slot": "FEET",
-      "id": 11731,
-      "name": "Savage Gladiator Greaves",
+      "id": 13381,
+      "name": "Master Cannoneer Boots",
       "quality": "RARE",
       "itemClass": 4,
-      "subclass": "Mail",
+      "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": "The Gladiator (1/6)",
-      "ilvl": 57,
-      "icon": "132535"
+      "set": null,
+      "ilvl": null,
+      "icon": "132590"
      },
      {
       "slot": "WRIST",
@@ -12876,16 +12862,16 @@
      },
      {
       "slot": "TRINKET_2",
-      "id": 280060,
-      "name": "Lucky Shovelnose Tuft",
-      "quality": "RARE",
+      "id": 17774,
+      "name": "Mark of the Chosen",
+      "quality": "UNCOMMON",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 60,
-      "icon": "132184"
+      "ilvl": 48,
+      "icon": "133441"
      },
      {
       "slot": "BACK",
@@ -18464,7 +18450,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T17:18:14.538Z",
+    "at": "2026-11-29T18:18:14.921Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18567,7 +18553,7 @@
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": null,
+      "ilvl": 62,
       "icon": "132539"
      },
      {
@@ -19428,7 +19414,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T17:18:14.538Z",
+    "at": "2026-11-29T18:18:14.921Z",
     "gear": [
      {
       "slot": "HEAD",
