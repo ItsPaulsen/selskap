@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-29T03:18:27.543Z",
- "checkedAt": "2026-11-29T03:18:27.543Z",
+ "updatedAt": "2026-11-29T04:18:12.338Z",
+ "checkedAt": "2026-11-29T04:18:12.338Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -223,16 +223,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 11815,
-     "name": "Hand of Justice",
+     "id": 13965,
+     "name": "Blackhand's Breadth",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
-     "icon": "133434"
+     "ilvl": 63,
+     "icon": "133604"
     },
     {
      "slot": "BACK",
@@ -3460,6 +3460,22 @@
      "icon": "135038"
     },
     {
+     "slot": "SHIRT",
+     "id": 6125,
+     "name": "Brawler's Harness",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 4,
+     "modelItem": 6125,
+     "icon": "132719",
+     "display": 9182
+    },
+    {
      "slot": "CHEST",
      "id": 252484,
      "name": "Timbermaw Tunic",
@@ -3575,16 +3591,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 280065,
-     "name": "Behemoth Bones",
-     "quality": "RARE",
+     "id": 17774,
+     "name": "Mark of the Chosen",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "133718"
+     "ilvl": 48,
+     "icon": "133441"
     },
     {
      "slot": "TRINKET_2",
@@ -5444,18 +5460,18 @@
     },
     {
      "slot": "FEET",
-     "id": 16711,
-     "name": "Shadowcraft Boots",
+     "id": 20255,
+     "name": "Whisperwalk Boots",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (1/8)",
-     "ilvl": 59,
+     "set": null,
+     "ilvl": 52,
      "modelSlot": 8,
-     "icon": "132542",
-     "display": 28162
+     "icon": "132562",
+     "display": 2990
     },
     {
      "slot": "WRIST",
@@ -5611,49 +5627,16 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 60,
+   "ilvl": 59,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
    "spec": {
-    "name": "Combat",
-    "trees": "Combat 30, Assassination 21"
+    "name": "Subtlety",
+    "trees": "Subtlety 32, Combat 19"
    },
    "talents": [
     {
      "active": true,
-     "name": "Combat",
-     "points": {
-      "Combat": 30,
-      "Assassination": 21
-     },
-     "taken": {
-      "135238": 3,
-      "135242": 1,
-      "135244": 4,
-      "135245": 1,
-      "135246": 2,
-      "135248": 1,
-      "135250": 1,
-      "135251": 3,
-      "135252": 5,
-      "135256": 2,
-      "135257": 1,
-      "135258": 1,
-      "135260": 3,
-      "135262": 2,
-      "135266": 2,
-      "135267": 3,
-      "135268": 1,
-      "135269": 3,
-      "135270": 5,
-      "135271": 2,
-      "135289": 2,
-      "138268": 1,
-      "145965": 2
-     }
-    },
-    {
-     "active": false,
      "name": "Subtlety",
      "points": {
       "Subtlety": 32,
@@ -5686,6 +5669,39 @@
       "138268": 1,
       "142618": 1,
       "142619": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Combat",
+     "points": {
+      "Combat": 30,
+      "Assassination": 21
+     },
+     "taken": {
+      "135238": 3,
+      "135242": 1,
+      "135244": 4,
+      "135245": 1,
+      "135246": 2,
+      "135248": 1,
+      "135250": 1,
+      "135251": 3,
+      "135252": 5,
+      "135256": 2,
+      "135257": 1,
+      "135258": 1,
+      "135260": 3,
+      "135262": 2,
+      "135266": 2,
+      "135267": 3,
+      "135268": 1,
+      "135269": 3,
+      "135270": 5,
+      "135271": 2,
+      "135289": 2,
+      "138268": 1,
+      "145965": 2
      }
     }
    ],
@@ -12655,7 +12671,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T03:18:24.556Z",
+    "at": "2026-11-29T04:18:10.761Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14258,7 +14274,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T03:18:24.557Z",
+    "at": "2026-11-29T04:18:10.762Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15534,7 +15550,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T03:18:24.557Z",
+    "at": "2026-11-29T04:18:10.762Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18426,7 +18442,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T03:18:24.556Z",
+    "at": "2026-11-29T04:18:10.762Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19390,7 +19406,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T03:18:24.557Z",
+    "at": "2026-11-29T04:18:10.762Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21442,16 +21458,16 @@
     },
     {
      "slot": "NECK",
-     "id": 279833,
-     "name": "Courier's Clasp",
+     "id": 11933,
+     "name": "Imperial Jewel",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
-     "icon": "133302"
+     "ilvl": 60,
+     "icon": "134131"
     },
     {
      "slot": "SHOULDER",
@@ -21575,16 +21591,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 12001,
-     "name": "Onyx Ring of the Gorilla",
-     "quality": "UNCOMMON",
+     "id": 19325,
+     "name": "Don Julio's Band",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "133343"
+     "ilvl": 60,
+     "icon": "133377"
     },
     {
      "slot": "FINGER_2",
@@ -21601,16 +21617,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11122,
-     "name": "Carrot on a Stick",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "134010"
+     "ilvl": 51,
+     "icon": "134420"
     },
     {
      "slot": "TRINKET_2",
@@ -21657,15 +21673,15 @@
     },
     {
      "slot": "RANGED",
-     "id": 263412,
-     "name": "Totem of Charged Flames",
-     "quality": "UNCOMMON",
+     "id": 22395,
+     "name": "Totem of Rage",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Totem",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 57,
      "icon": "134919"
     },
     {
@@ -21685,7 +21701,7 @@
      "display": 744529
     }
    ],
-   "ilvl": 57,
+   "ilvl": 58,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-avatar.jpg",
    "spec": {
@@ -22912,18 +22928,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 17734,
-     "name": "Helm of the Mountain",
+     "id": 10749,
+     "name": "Avenguard Helm",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 53,
+     "ilvl": 54,
      "modelSlot": 1,
-     "icon": "133122",
-     "display": 15302
+     "icon": "133124",
+     "display": 15304
     },
     {
      "slot": "NECK",
@@ -23161,7 +23177,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/49/2755633-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Holy 10"
+    "trees": "Protection 31, Holy 11"
    },
    "talents": [
     {
@@ -23169,7 +23185,7 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Holy": 10
+      "Holy": 11
      },
      "taken": {
       "134829": 5,
@@ -23182,6 +23198,7 @@
       "135159": 3,
       "135161": 2,
       "135163": 3,
+      "135234": 1,
       "142626": 2,
       "142627": 1,
       "142630": 1,
