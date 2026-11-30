@@ -24,26 +24,36 @@ const DAY = 864e5;
 // How far back the officer stats look for each character's best gear
 export const KIT_DAYS = 14;
 
-// A raider's role in the raid, where config.json's roles names it ({ "Lønne Sirup": "healer" }:
-// healer, tank or dps), else null. Blizzard's spec is the active talents' biggest tree, which
-// can be the levelling or farming spec, not the one raided with
-export const roleOf = (m, config = {}) => config.roles?.[m.name] || null;
-// The spec a raider plays: the role's spec for their class where a role is set (a healing
-// paladin is Holy, a tanking warrior Protection), else Blizzard's (m.spec.name)
+// config.json's roles: a raider's role in the raid ({ "Lønne Sirup": "healer" }: healer, tank or
+// dps), or the spec they play where the role alone doesn't say ({ "Amaokse Kuå": "Fury" }: a
+// Fury warrior who tanks dungeons in Protection talents). Blizzard's spec is the active
+// talents' biggest tree, which can be the levelling, farming or dungeon spec, not the raid one
+const ROLES = ['healer', 'tank', 'dps'];
+const ROLE_TREES = { healer: ['Holy', 'Discipline', 'Restoration'], tank: ['Protection', 'Guardian'] };
+const treeRole = (tree) => Object.keys(ROLE_TREES).find((r) => ROLE_TREES[r].includes(tree)) || 'dps';
+// The raider's role (a spec in roles is its tree's role: Fury is dps), else null
+export function roleOf(m, config = {}) {
+  const set = config.roles?.[m.name];
+  return !set ? null : ROLES.includes(set) ? set : treeRole(set);
+}
+// The spec a raider plays: the one roles names, else the role's spec for their class (a
+// healing paladin is Holy, a tanking warrior Protection), else Blizzard's (m.spec.name)
 const ROLE_SPECS = {
   healer: { 2: 'Holy', 5: 'Holy', 7: 'Restoration', 11: 'Restoration' },
   tank: { 1: 'Protection', 2: 'Protection', 11: 'Guardian' },
 };
-export const specName = (m, config = {}) => ROLE_SPECS[roleOf(m, config)]?.[m.classId] || m.spec?.name || null;
+export function specName(m, config = {}) {
+  const set = config.roles?.[m.name];
+  if (set && !ROLES.includes(set)) return set;
+  return ROLE_SPECS[set]?.[m.classId] || m.spec?.name || null;
+}
 // Whether Blizzard's spec (the active talents) is the raider's role: a healer in a healing tree
 // (Holy, Discipline, Restoration), a tank in a tanking one (Protection, Guardian), a dps in any
 // other. False without a role
-const ROLE_TREES = { healer: ['Holy', 'Discipline', 'Restoration'], tank: ['Protection', 'Guardian'] };
 export function inRole(m, config = {}) {
   const role = roleOf(m, config);
   if (!role || !m.spec?.name) return false;
-  const roleOfTree = Object.keys(ROLE_TREES).find((r) => ROLE_TREES[r].includes(m.spec.name)) || 'dps';
-  return roleOfTree === role;
+  return treeRole(m.spec.name) === role;
 }
 
 // Ranged: a scope, on a bow, gun or crossbow, and only a hunter's (no other class's WoWSims

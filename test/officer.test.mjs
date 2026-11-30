@@ -151,6 +151,13 @@ describe('officer rules', () => {
     assert.equal(inRole(klem, config), true);
     assert.equal(inRole({ name: 'Henth', classId: 3, spec: { name: 'Marksmanship' } }, config), true);
     assert.equal(inRole({ name: 'Nobody', classId: 3, spec: { name: 'Marksmanship' } }, config), false);
+    // A spec named in roles: its tree's role, played whatever the talents say
+    const amao = { name: 'Amao', classId: 1, spec: { name: 'Protection' } };
+    const fury = { roles: { Amao: 'Fury' } };
+    assert.equal(roleOf(amao, fury), 'dps');
+    assert.equal(specName(amao, fury), 'Fury');
+    assert.equal(inRole(amao, fury), false);
+    assert.equal(inRole({ ...amao, spec: { name: 'Arms' } }, fury), true);
   });
 
   const config = { maxLevel: 60, gearMinLevel: 60, behindIlvl: 3 };
