@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-30T15:18:16.904Z",
- "checkedAt": "2026-11-30T15:18:16.904Z",
+ "updatedAt": "2026-11-30T16:17:45.817Z",
+ "checkedAt": "2026-11-30T16:17:45.817Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -7474,7 +7474,7 @@
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Chain of the Scarlet Crusade (1/6)",
+     "set": "Chain of the Scarlet Crusade (2/6)",
      "ilvl": 37,
      "modelSlot": 6,
      "icon": "132495",
@@ -7482,18 +7482,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 14766,
-     "name": "Enduring Breeches",
-     "quality": "UNCOMMON",
+     "id": 10330,
+     "name": "Scarlet Leggings",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
-     "set": null,
-     "ilvl": null,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
+     "set": "Chain of the Scarlet Crusade (2/6)",
+     "ilvl": 44,
      "modelSlot": 7,
      "icon": "134583",
-     "display": 25357
+     "display": 3441
     },
     {
      "slot": "FEET",
@@ -7502,8 +7502,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
      "set": null,
      "ilvl": 33,
      "modelSlot": 8,
@@ -7512,18 +7512,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 270032,
-     "name": "Cultist's Armguards",
-     "quality": "RARE",
+     "id": 4132,
+     "name": "Darkspear Armsplints",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
+     "ilvl": 37,
      "modelSlot": 9,
-     "icon": "132611",
-     "display": 11343
+     "icon": "132608",
+     "display": 4331
     },
     {
      "slot": "HANDS",
@@ -7626,19 +7626,19 @@
      "display": 700415
     }
    ],
-   "ilvl": null,
+   "ilvl": 32,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/185/119754681-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/185/119754681-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 29"
+    "trees": "Retribution 30"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 29
+      "Retribution": 30
      },
      "taken": {
       "135223": 3,
@@ -7652,7 +7652,7 @@
       "135233": 3,
       "135235": 2,
       "135237": 5,
-      "142634": 4
+      "142634": 5
      }
     }
    ],
@@ -12800,7 +12800,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-30T15:18:14.081Z",
+    "at": "2026-11-30T16:17:45.004Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -13756,7 +13756,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-30T15:18:14.082Z",
+    "at": "2026-11-30T16:17:45.004Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15503,16 +15503,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 276744,
-     "name": "Zarla's Snack Pouch",
+     "id": 19812,
+     "name": "Rune of the Dawn",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
-     "icon": "133627"
+     "ilvl": 61,
+     "icon": "134419"
     },
     {
      "slot": "BACK",
@@ -15531,33 +15531,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 17710,
-     "name": "Charstone Dirk",
+     "id": 13249,
+     "name": "Argent Crusader",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Dagger",
+     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 54,
-     "modelSlot": 21,
-     "icon": "135650",
-     "display": 29872
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 273052,
-     "name": "Ponderous Orb",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 35,
-     "modelSlot": 23,
-     "icon": "134336",
-     "display": 737809
+     "ilvl": 62,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135150",
+     "display": 23837
     },
     {
      "slot": "RANGED",
@@ -15573,51 +15559,24 @@
      "icon": "135464"
     }
    ],
-   "ilvl": 54,
+   "ilvl": 57,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-avatar.jpg",
    "spec": {
-    "name": "Shadow Magic",
-    "trees": "Shadow Magic 35, Discipline 14"
+    "name": "Holy",
+    "trees": "Holy 36, Discipline 15"
    },
    "talents": [
     {
      "active": true,
-     "name": "Shadow Magic",
-     "points": {
-      "Shadow Magic": 35,
-      "Discipline": 14
-     },
-     "taken": {
-      "135347": 1,
-      "135348": 5,
-      "135349": 2,
-      "135350": 1,
-      "135351": 3,
-      "135353": 5,
-      "135354": 1,
-      "135355": 2,
-      "135356": 1,
-      "135359": 2,
-      "135360": 2,
-      "135363": 5,
-      "135367": 3,
-      "135373": 3,
-      "135374": 1,
-      "135379": 5,
-      "135380": 2,
-      "142597": 5
-     }
-    },
-    {
-     "active": false,
      "name": "Holy",
      "points": {
       "Holy": 36,
-      "Discipline": 14
+      "Discipline": 15
      },
      "taken": {
       "135367": 5,
+      "135372": 1,
       "135373": 3,
       "135374": 1,
       "135379": 5,
@@ -15634,6 +15593,36 @@
       "135396": 3,
       "135397": 2,
       "142601": 5
+     }
+    },
+    {
+     "active": false,
+     "name": "Shadow Magic",
+     "points": {
+      "Shadow Magic": 37,
+      "Discipline": 14
+     },
+     "taken": {
+      "135347": 1,
+      "135348": 5,
+      "135349": 2,
+      "135350": 1,
+      "135351": 3,
+      "135353": 5,
+      "135354": 1,
+      "135355": 2,
+      "135356": 1,
+      "135359": 2,
+      "135360": 2,
+      "135361": 1,
+      "135363": 5,
+      "135367": 3,
+      "135373": 3,
+      "135374": 1,
+      "135379": 5,
+      "135380": 2,
+      "142597": 5,
+      "142600": 1
      }
     }
    ],
@@ -15680,7 +15669,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-29T13:18:26.410Z",
+    "at": "2026-11-30T16:17:45.004Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15736,16 +15725,16 @@
      },
      {
       "slot": "CHEST",
-      "id": 9415,
-      "name": "Grimlok's Tribal Vestments",
+      "id": 13346,
+      "name": "Robes of the Exalted",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Cloth",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 47,
-      "icon": "135009"
+      "ilvl": 63,
+      "icon": "132649"
      },
      {
       "slot": "WAIST",
@@ -15788,16 +15777,16 @@
      },
      {
       "slot": "WRIST",
-      "id": 16703,
-      "name": "Dreadmist Bracers",
+      "id": 12626,
+      "name": "Funeral Cuffs",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Cloth",
       "enchant": null,
       "enchantId": null,
-      "set": "Dreadmist Raiment (1/8)",
-      "ilvl": 57,
-      "icon": "132612"
+      "set": null,
+      "ilvl": 59,
+      "icon": "132606"
      },
      {
       "slot": "HANDS",
@@ -15814,16 +15803,16 @@
      },
      {
       "slot": "FINGER_1",
-      "id": 12038,
-      "name": "Lagrave's Seal",
-      "quality": "UNCOMMON",
+      "id": 17045,
+      "name": "Blood of the Martyr",
+      "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 54,
-      "icon": "133345"
+      "ilvl": 61,
+      "icon": "133367"
      },
      {
       "slot": "FINGER_2",
@@ -15853,16 +15842,16 @@
      },
      {
       "slot": "TRINKET_2",
-      "id": 12846,
-      "name": "Argent Dawn Commission",
-      "quality": "COMMON",
+      "id": 19812,
+      "name": "Rune of the Dawn",
+      "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 1,
-      "icon": "133440"
+      "ilvl": 61,
+      "icon": "134419"
      },
      {
       "slot": "BACK",
@@ -15879,42 +15868,30 @@
      },
      {
       "slot": "MAIN_HAND",
-      "id": 17710,
-      "name": "Charstone Dirk",
+      "id": 13249,
+      "name": "Argent Crusader",
       "quality": "RARE",
       "itemClass": 2,
-      "subclass": "Dagger",
+      "subclass": "Staff",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 54,
-      "icon": "135650"
-     },
-     {
-      "slot": "OFF_HAND",
-      "id": 273052,
-      "name": "Ponderous Orb",
-      "quality": "RARE",
-      "itemClass": 4,
-      "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
-      "set": null,
-      "ilvl": 35,
-      "icon": "134336"
+      "ilvl": null,
+      "twoHand": true,
+      "icon": "135150"
      },
      {
       "slot": "RANGED",
-      "id": 13289,
-      "name": "Egan's Blaster",
-      "quality": "COMMON",
-      "itemClass": 12,
-      "subclass": "Quest",
+      "id": 22254,
+      "name": "Wand of Eternal Light",
+      "quality": "RARE",
+      "itemClass": 2,
+      "subclass": "Wand",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 1,
-      "icon": "135614"
+      "ilvl": 57,
+      "icon": "135464"
      }
     ]
    }
@@ -17573,7 +17550,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Dreadmist Raiment (4/8)",
+     "set": "Dreadmist Raiment (5/8)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "133732",
@@ -17603,7 +17580,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Necropile Raiment (2/5)",
+     "set": "Necropile Raiment (1/5)",
      "ilvl": 61,
      "modelSlot": 20,
      "icon": "132684",
@@ -17618,7 +17595,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Dreadmist Raiment (4/8)",
+     "set": "Dreadmist Raiment (5/8)",
      "ilvl": 58,
      "modelSlot": 6,
      "icon": "132501",
@@ -17641,18 +17618,18 @@
     },
     {
      "slot": "FEET",
-     "id": 14631,
-     "name": "Necropile Boots",
+     "id": 16704,
+     "name": "Dreadmist Sandals",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Necropile Raiment (2/5)",
-     "ilvl": 61,
+     "enchant": "Minor Speed Increase",
+     "enchantId": 911,
+     "set": "Dreadmist Raiment (5/8)",
+     "ilvl": 59,
      "modelSlot": 8,
      "icon": "132539",
-     "display": 5871
+     "display": 29799
     },
     {
      "slot": "WRIST",
@@ -17663,7 +17640,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Dreadmist Raiment (4/8)",
+     "set": "Dreadmist Raiment (5/8)",
      "ilvl": 57,
      "modelSlot": 9,
      "icon": "132612",
@@ -17678,7 +17655,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Dreadmist Raiment (4/8)",
+     "set": "Dreadmist Raiment (5/8)",
      "ilvl": 59,
      "modelSlot": 10,
      "icon": "132966",
@@ -17712,29 +17689,29 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 20534,
-     "name": "Abyss Shard",
-     "quality": "RARE",
+     "id": 2820,
+     "name": "Nifty Stopwatch",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 52,
-     "icon": "134072"
+     "ilvl": 50,
+     "icon": "134376"
     },
     {
      "slot": "TRINKET_2",
-     "id": 19812,
-     "name": "Rune of the Dawn",
-     "quality": "RARE",
+     "id": 260308,
+     "name": "Hyjal Postal Clasp",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "134419"
+     "ilvl": 58,
+     "icon": "959837"
     },
     {
      "slot": "BACK",
@@ -18563,7 +18540,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-30T15:18:14.082Z",
+    "at": "2026-11-30T16:17:45.004Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24335,81 +24312,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-29T11:18:17.092Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrtryne-daddystate": 53,
-    "baal-roch": 37,
-    "bikso-corpserun": 60,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 32,
-    "ekta-pus": 32,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "ex-feris": 35,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 47,
-    "faxe-kandi": 27,
-    "fez-kriger": 17,
-    "fezeles-il": 60,
-    "flexi-jr": 54,
-    "frosted-inflames": 13,
-    "funeral-planner": 58,
-    "ginger-marstein": 8,
-    "glim-rande": 23,
-    "gnar-jungle": 18,
-    "grieg-orius": 37,
-    "grimgors-ardboyz": 31,
-    "grisner-lifestomper": 60,
-    "gul-vik": 25,
-    "gull-salami": 27,
-    "henth-eh": 60,
-    "holy-xx": 60,
-    "hvetemel-gibson": 28,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 44,
-    "kefir-peon": 49,
-    "kefir-warrior": 49,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 57,
-    "lib-nes": 41,
-    "lib-nis": 60,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 21,
-    "ludine-skaar": 57,
-    "melkebart-purseweaver": 24,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 50,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 38,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 34,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 50,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 57,
-    "rykkinn-berger": 21,
-    "saez-blink": 48,
-    "senpraks-hammer": 29,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 49,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 51,
-    "wayover-time": 51,
-    "went-raw": 45
-   }
-  },
   {
    "at": "2026-11-29T15:18:22.788Z",
    "levels": {
