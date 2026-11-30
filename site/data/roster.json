@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-30T19:18:00.327Z",
- "checkedAt": "2026-11-30T19:18:00.327Z",
+ "updatedAt": "2026-11-30T20:17:54.172Z",
+ "checkedAt": "2026-11-30T20:17:54.172Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -12,6 +12,7 @@
  "enchantSlots": [
   "HEAD",
   "NECK",
+  "SHOULDER",
   "BACK",
   "CHEST",
   "WRIST",
@@ -1203,16 +1204,16 @@
     },
     {
      "slot": "NECK",
-     "id": 12059,
-     "name": "Conqueror's Medallion",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
+     "id": 16787,
+     "name": "Amulet of Draconic Subversion",
+     "quality": "COMMON",
+     "itemClass": 12,
+     "subclass": "Quest",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
-     "icon": "133278"
+     "ilvl": 1,
+     "icon": "133608"
     },
     {
      "slot": "SHOULDER",
@@ -1246,18 +1247,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 10203,
-     "name": "Overlord's Chestplate of the Beast",
-     "quality": "UNCOMMON",
+     "id": 15064,
+     "name": "Warbear Harness",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
-     "enchant": "Stamina +8",
-     "enchantId": 908,
+     "subclass": "Leather",
+     "enchant": "Attack Power +8 and Armor +32",
+     "enchantId": 8488,
      "set": null,
-     "ilvl": 52,
+     "ilvl": 55,
      "modelSlot": 5,
-     "icon": "132739",
-     "display": 27397
+     "icon": "132719",
+     "display": 10883
     },
     {
      "slot": "WAIST",
@@ -1281,8 +1282,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +5 and Armor +40",
-     "enchantId": 8490,
+     "enchant": "Attack Power +8 and Armor +32",
+     "enchantId": 8488,
      "set": "Devilsaur Armor (2/2)",
      "ilvl": 60,
      "modelSlot": 7,
@@ -1296,8 +1297,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +5 and Armor +40",
-     "enchantId": 8490,
+     "enchant": "Attack Power +8 and Armor +32",
+     "enchantId": 8488,
      "set": null,
      "ilvl": 61,
      "modelSlot": 8,
@@ -1306,18 +1307,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 18533,
-     "name": "Gordok Bracers of Power",
+     "id": 12936,
+     "name": "Battleborn Armbraces",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Strength +5",
-     "enchantId": 856,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
      "ilvl": 63,
      "modelSlot": 9,
-     "icon": "132613",
-     "display": 23832
+     "icon": "132616",
+     "display": 22752
     },
     {
      "slot": "HANDS",
@@ -1403,19 +1404,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 18520,
-     "name": "Barbarous Blade",
+     "id": 17705,
+     "name": "Thrash Blade",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
-     "enchant": "Crusader",
-     "enchantId": 1900,
+     "enchant": "Fiery Weapon",
+     "enchantId": 803,
+     "set": null,
+     "ilvl": 53,
+     "modelSlot": 21,
+     "icon": "135346",
+     "display": 29769
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 12602,
+     "name": "Draconian Deflector",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
      "ilvl": 63,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "135291",
-     "display": 30853
+     "modelSlot": 14,
+     "icon": "134966",
+     "display": 23419
     },
     {
      "slot": "RANGED",
@@ -1444,16 +1459,45 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 59,
+   "ilvl": 55,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/52/9200180-avatar.jpg",
    "spec": {
-    "name": "Arms",
-    "trees": "Arms 32, Fury 17, Protection 2"
+    "name": "Protection",
+    "trees": "Protection 31, Fury 16, Arms 4"
    },
    "talents": [
     {
      "active": true,
+     "name": "Protection",
+     "points": {
+      "Protection": 31,
+      "Fury": 16,
+      "Arms": 4
+     },
+     "taken": {
+      "135462": 2,
+      "135465": 3,
+      "135468": 5,
+      "135470": 5,
+      "135488": 4,
+      "135490": 1,
+      "135493": 5,
+      "135494": 2,
+      "135495": 2,
+      "135496": 1,
+      "135497": 1,
+      "135500": 3,
+      "135501": 1,
+      "135502": 2,
+      "135506": 5,
+      "135507": 5,
+      "142602": 3,
+      "145966": 1
+     }
+    },
+    {
+     "active": false,
      "name": "Arms",
      "points": {
       "Arms": 32,
@@ -1480,35 +1524,6 @@
       "141974": 2,
       "142603": 5,
       "142604": 2
-     }
-    },
-    {
-     "active": false,
-     "name": "Protection",
-     "points": {
-      "Protection": 31,
-      "Fury": 16,
-      "Arms": 4
-     },
-     "taken": {
-      "135462": 2,
-      "135465": 3,
-      "135468": 5,
-      "135470": 5,
-      "135488": 4,
-      "135490": 1,
-      "135493": 5,
-      "135494": 2,
-      "135495": 2,
-      "135496": 1,
-      "135497": 1,
-      "135500": 3,
-      "135501": 1,
-      "135502": 2,
-      "135506": 5,
-      "135507": 5,
-      "142602": 3,
-      "145966": 1
      }
     }
    ],
@@ -3826,6 +3841,10 @@
      "name": "Agility",
      "gives": "Agility +5"
     },
+    "SHOULDER": {
+     "name": "Chromatic Mantle of the Dawn",
+     "gives": "Arcane Resistance +5 and Fire Resistance +5 and Frost Resistance +5 and Nature Resistance +5 and Shadow Resistance +5"
+    },
     "BACK": {
      "name": "Agility",
      "gives": "Agility +5"
@@ -3840,8 +3859,8 @@
      "gives": "Agility +9"
     },
     "HANDS": {
-     "name": "Agility",
-     "gives": "Agility +15",
+     "name": "Greater Agility",
+     "gives": "Agility +10",
      "weaker": true
     },
     "LEGS": {
@@ -12522,18 +12541,18 @@
     },
     {
      "slot": "FEET",
-     "id": 13381,
-     "name": "Master Cannoneer Boots",
+     "id": 16734,
+     "name": "Boots of Valor",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 61,
+     "set": "Battlegear of Valor (2/8)",
+     "ilvl": 59,
      "modelSlot": 8,
      "modelItem": 271747,
-     "icon": "132590",
+     "icon": "132584",
      "display": 735675
     },
     {
@@ -12545,7 +12564,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (1/8)",
+     "set": "Battlegear of Valor (2/8)",
      "ilvl": 57,
      "modelSlot": 9,
      "icon": "132617",
@@ -12608,16 +12627,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 12846,
-     "name": "Argent Dawn Commission",
-     "quality": "COMMON",
+     "id": 276743,
+     "name": "Fingerbreaker Stamp",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
-     "icon": "133440"
+     "ilvl": 53,
+     "icon": "133597"
     },
     {
      "slot": "BACK",
@@ -12694,7 +12713,7 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 52,
+   "ilvl": 55,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/125/812669-avatar.jpg",
    "spec": {
@@ -12800,7 +12819,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-30T19:17:57.376Z",
+    "at": "2026-11-30T20:17:52.025Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -12895,16 +12914,16 @@
      },
      {
       "slot": "FEET",
-      "id": 13381,
-      "name": "Master Cannoneer Boots",
+      "id": 16734,
+      "name": "Boots of Valor",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": null,
-      "ilvl": 61,
-      "icon": "132590"
+      "set": "Battlegear of Valor (2/8)",
+      "ilvl": null,
+      "icon": "132584"
      },
      {
       "slot": "WRIST",
@@ -12915,7 +12934,7 @@
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": "Battlegear of Valor (1/8)",
+      "set": "Battlegear of Valor (2/8)",
       "ilvl": 57,
       "icon": "132617"
      },
@@ -12973,16 +12992,16 @@
      },
      {
       "slot": "TRINKET_2",
-      "id": 12846,
-      "name": "Argent Dawn Commission",
-      "quality": "COMMON",
+      "id": 276743,
+      "name": "Fingerbreaker Stamp",
+      "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 1,
-      "icon": "133440"
+      "ilvl": 53,
+      "icon": "133597"
      },
      {
       "slot": "BACK",
@@ -13756,7 +13775,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-30T19:17:57.377Z",
+    "at": "2026-11-30T20:17:52.025Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14180,16 +14199,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13209,
-     "name": "Seal of the Dawn",
-     "quality": "RARE",
+     "id": 11122,
+     "name": "Carrot on a Stick",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "133612"
+     "ilvl": 50,
+     "icon": "134010"
     },
     {
      "slot": "TRINKET_2",
@@ -14673,8 +14692,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +5",
+     "enchantId": 904,
      "set": null,
      "ilvl": 63,
      "icon": "133440"
@@ -14843,16 +14862,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 13209,
-     "name": "Seal of the Dawn",
-     "quality": "RARE",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "133612"
+     "ilvl": 51,
+     "icon": "134420"
     },
     {
      "slot": "BACK",
@@ -14930,7 +14949,7 @@
      "icon": "135661"
     }
    ],
-   "ilvl": 61,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/225/2522593-avatar.jpg",
    "spec": {
@@ -18555,7 +18574,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-30T19:17:57.377Z",
+    "at": "2026-11-30T20:17:52.025Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18780,6 +18799,50 @@
       "icon": "134912"
      }
     ]
+   },
+   "bisEnchants": {
+    "HEAD": {
+     "name": "Lesser Arcane Amalgamation",
+     "gives": "Stamina +8"
+    },
+    "NECK": {
+     "name": "Strength",
+     "gives": "Strength +5"
+    },
+    "SHOULDER": {
+     "name": "Chromatic Mantle of the Dawn",
+     "gives": "Arcane Resistance +5 and Fire Resistance +5 and Frost Resistance +5 and Nature Resistance +5 and Shadow Resistance +5"
+    },
+    "BACK": {
+     "name": "Superior Defense",
+     "gives": "Armor +70"
+    },
+    "CHEST": {
+     "name": "Rugged Armor Kit",
+     "gives": "Stamina +5 and Armor +40",
+     "weaker": true
+    },
+    "WRIST": {
+     "name": "Greater Stamina",
+     "gives": "Stamina +9"
+    },
+    "HANDS": {
+     "name": "Rugged Armor Kit",
+     "gives": "Stamina +5 and Armor +40",
+     "weaker": true
+    },
+    "LEGS": {
+     "name": "Rugged Armor Kit",
+     "gives": "Stamina +5 and Armor +40"
+    },
+    "FEET": {
+     "name": "Minor Speed",
+     "weaker": true
+    },
+    "MAIN_HAND": {
+     "name": "Recovery",
+     "weaker": true
+    }
    }
   },
   {
@@ -21254,18 +21317,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 16708,
-     "name": "Shadowcraft Spaulders",
+     "id": 12927,
+     "name": "Truestrike Shoulders",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (4/8)",
-     "ilvl": 60,
+     "set": null,
+     "ilvl": 61,
      "modelSlot": 3,
-     "icon": "135038",
-     "display": 24727
+     "icon": "135041",
+     "display": 4940
     },
     {
      "slot": "SHIRT",
@@ -21291,7 +21354,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (4/8)",
+     "set": "Shadowcraft Armor (3/8)",
      "ilvl": 63,
      "modelSlot": 5,
      "modelItem": 16721,
@@ -21307,7 +21370,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (4/8)",
+     "set": "Shadowcraft Armor (3/8)",
      "ilvl": 58,
      "modelSlot": 6,
      "icon": "132492",
@@ -21354,7 +21417,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (4/8)",
+     "set": "Shadowcraft Armor (3/8)",
      "ilvl": 57,
      "modelSlot": 9,
      "icon": "132606",
@@ -21501,7 +21564,7 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 58,
+   "ilvl": 59,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-avatar.jpg",
    "spec": {
