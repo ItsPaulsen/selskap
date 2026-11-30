@@ -37,7 +37,8 @@ export function roleOf(m, config = {}) {
   return !set ? null : ROLES.includes(set) ? set : treeRole(set);
 }
 // The spec a raider plays: the one roles names, else the role's spec for their class (a
-// healing paladin is Holy, a tanking warrior Protection), else Blizzard's (m.spec.name)
+// healing paladin is Holy, a tanking warrior Protection), else what their weapons say where
+// it disagrees with the talents (gearSpec), else Blizzard's (m.spec.name)
 const ROLE_SPECS = {
   healer: { 2: 'Holy', 5: 'Holy', 7: 'Restoration', 11: 'Restoration' },
   tank: { 1: 'Protection', 2: 'Protection', 11: 'Guardian' },
@@ -45,7 +46,31 @@ const ROLE_SPECS = {
 export function specName(m, config = {}) {
   const set = config.roles?.[m.name];
   if (set && !ROLES.includes(set)) return set;
-  return ROLE_SPECS[set]?.[m.classId] || m.spec?.name || null;
+  return ROLE_SPECS[set]?.[m.classId] || gearSpec(m) || m.spec?.name || null;
+}
+// The spec a warrior's or paladin's weapons say, where the talents say otherwise, else null:
+// tanking dungeons in Protection talents and raiding as dps (or the other way round) is
+// common. A warrior with a shield tanks (Protection); one without, in Protection talents,
+// is Fury with two weapons and with a two-hander the bigger of Arms and Fury in their
+// talents. A paladin in Protection talents with a two-hander is Retribution (a shield
+// doesn't say tank for a paladin: Holy carries one too). Other classes' gear doesn't tell
+// their specs apart (bear and cat, healing and caster gear), so config.json's roles does
+const WARRIOR = 1;
+const PALADIN = 2;
+export function gearSpec(m) {
+  const at = (slot) => m.gear?.find((g) => g.slot === slot);
+  const [main, off] = [at('MAIN_HAND'), at('OFF_HAND')];
+  const tree = m.spec?.name;
+  if (!main || !tree) return null;
+  if (m.classId === WARRIOR) {
+    if (off?.subclass === 'Shield') return tree === 'Protection' ? null : 'Protection';
+    if (tree !== 'Protection') return null;
+    if (off?.itemClass === 2) return 'Fury';
+    const points = (name) => Number(new RegExp(`${name} (\\d+)`).exec(m.spec.trees || '')?.[1] || 0);
+    return points('Arms') > points('Fury') ? 'Arms' : 'Fury';
+  }
+  if (m.classId === PALADIN && tree === 'Protection' && main.twoHand) return 'Retribution';
+  return null;
 }
 // Whether Blizzard's spec (the active talents) is the raider's role: a healer in a healing tree
 // (Holy, Discipline, Restoration), a tank in a tanking one (Protection, Guardian), a dps in any

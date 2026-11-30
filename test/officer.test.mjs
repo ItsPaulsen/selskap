@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { exactIlvl, gearMap, gearItems, bestGear, upgrades, decrypt, updateOfficerData } from '../scripts/officer.mjs';
-import { needsEnchant, roleOf, specName, inRole, officerCounts, officerLists, teamMedian, teamLevels, levelling, xpAt, GEAR_SLOTS } from '../site/officer-rules.mjs';
+import { needsEnchant, gearSpec, roleOf, specName, inRole, officerCounts, officerLists, teamMedian, teamLevels, levelling, xpAt, GEAR_SLOTS } from '../site/officer-rules.mjs';
 
 const DAY = 864e5;
 
@@ -137,6 +137,26 @@ describe('officer rules', () => {
     assert.equal(needsEnchant(bow, ['RANGED'], 3), true);
     assert.equal(needsEnchant(bow, ['RANGED'], 1), false);
     assert.equal(needsEnchant(item('RANGED', 80, { enchant: null, itemClass: 2, subclass: 'Wand' }), ['RANGED'], 3), false);
+  });
+
+  test("gearSpec: a warrior's or paladin's weapons, where they disagree with the talents", () => {
+    const sword = { slot: 'MAIN_HAND', itemClass: 2, subclass: 'Sword' };
+    const offSword = { slot: 'OFF_HAND', itemClass: 2, subclass: 'Sword' };
+    const shield = { slot: 'OFF_HAND', itemClass: 4, subclass: 'Shield' };
+    const twoHand = { slot: 'MAIN_HAND', itemClass: 2, subclass: 'Sword', twoHand: true };
+    const who = (classId, name, trees, gear) => ({ classId, spec: { name, trees }, gear });
+    assert.equal(gearSpec(who(1, 'Protection', 'Protection 32, Fury 15, Arms 4', [sword, offSword])), 'Fury');
+    assert.equal(gearSpec(who(1, 'Protection', 'Protection 31, Arms 20', [twoHand])), 'Arms');
+    assert.equal(gearSpec(who(1, 'Protection', 'Protection 31, Fury 20', [sword, shield])), null);
+    assert.equal(gearSpec(who(1, 'Fury', 'Fury 31, Protection 20', [sword, shield])), 'Protection');
+    assert.equal(gearSpec(who(1, 'Fury', 'Fury 33, Arms 18', [sword, offSword])), null);
+    assert.equal(gearSpec(who(2, 'Protection', 'Protection 31, Retribution 20', [twoHand])), 'Retribution');
+    assert.equal(gearSpec(who(2, 'Protection', 'Protection 35, Retribution 16', [sword, shield])), null);
+    assert.equal(gearSpec(who(2, 'Holy', 'Holy 31', [sword, shield])), null);
+    assert.equal(gearSpec(who(11, 'Guardian', 'Feral 31', [twoHand])), null);
+    // config.json's roles before the gear
+    assert.equal(specName({ name: 'K', ...who(1, 'Fury', 'Fury 31', [twoHand]) }, { roles: { K: 'tank' } }), 'Protection');
+    assert.equal(specName(who(1, 'Protection', 'Protection 32, Fury 15', [sword, offSword])), 'Fury');
   });
 
   test("roles: the spec they play by config.json's roles, and whether they're in it now", () => {
