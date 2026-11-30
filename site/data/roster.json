@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-30T14:18:11.236Z",
- "checkedAt": "2026-11-30T14:18:11.236Z",
+ "updatedAt": "2026-11-30T15:18:16.904Z",
+ "checkedAt": "2026-11-30T15:18:16.904Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -4781,18 +4781,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 11086,
-     "name": "Jang'thraze the Protector",
+     "id": 9478,
+     "name": "Ripsaw",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Sword",
+     "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 50,
      "modelSlot": 21,
      "modelItem": 6738,
-     "icon": "135353",
+     "icon": "132398",
      "display": 19126
     },
     {
@@ -5297,8 +5297,8 @@
     },
     {
      "slot": "BACK",
-     "id": 14161,
-     "name": "Pagan Cape of the Monkey",
+     "id": 14724,
+     "name": "War Paint Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
@@ -5307,8 +5307,8 @@
      "set": null,
      "ilvl": null,
      "modelSlot": 16,
-     "icon": "133762",
-     "display": 23101
+     "icon": "133770",
+     "display": 26958
     },
     {
      "slot": "MAIN_HAND",
@@ -5325,6 +5325,32 @@
      "modelSlot": 17,
      "icon": "132395",
      "display": 3243
+    },
+    {
+     "slot": "RANGED",
+     "id": 5346,
+     "name": "Orcish Battle Bow",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Bow",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 14,
+     "icon": "135496"
+    },
+    {
+     "slot": "AMMO",
+     "id": 2515,
+     "name": "Sharp Arrow",
+     "quality": "COMMON",
+     "itemClass": 6,
+     "subclass": "Arrow",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 15,
+     "icon": "132382"
     }
    ],
    "ilvl": null,
@@ -5332,17 +5358,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/154/76683674-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 13"
+    "trees": "Arms 14"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 13
+      "Arms": 14
      },
      "taken": {
       "135481": 3,
+      "135482": 1,
       "135483": 2,
       "135485": 3,
       "135487": 3,
@@ -7101,6 +7128,19 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "NECK",
+     "id": 281265,
+     "name": "Roadwatcher's Confidence",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "icon": "133288"
+    },
+    {
      "slot": "SHOULDER",
      "id": 14368,
      "name": "Mystic's Shoulder Pads",
@@ -7162,18 +7202,18 @@
     },
     {
      "slot": "FEET",
-     "id": 4312,
-     "name": "Soft-soled Linen Boots",
+     "id": 6482,
+     "name": "Firewalker Boots",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 16,
+     "ilvl": 24,
      "modelSlot": 8,
-     "icon": "132543",
-     "display": 5840
+     "icon": "132539",
+     "display": 9173
     },
     {
      "slot": "WRIST",
@@ -7207,16 +7247,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 5351,
-     "name": "Bounty Hunter's Ring",
+     "id": 3739,
+     "name": "Skull Ring",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
-     "icon": "133343"
+     "ilvl": 25,
+     "icon": "132501"
     },
     {
      "slot": "FINGER_2",
@@ -7233,18 +7273,18 @@
     },
     {
      "slot": "BACK",
-     "id": 5343,
-     "name": "Barkeeper's Cloak",
+     "id": 9794,
+     "name": "Ivycloth Cloak of the Whale",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": null,
      "modelSlot": 16,
-     "icon": "133755",
-     "display": 23088
+     "icon": "133767",
+     "display": 27752
     },
     {
      "slot": "MAIN_HAND",
@@ -7281,19 +7321,20 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/139/116921483-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 8, Demonology 6"
+    "trees": "Affliction 9, Demonology 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 8,
-      "Demonology": 6
+      "Affliction": 9,
+      "Demonology": 7
      },
      "taken": {
-      "135430": 1,
+      "135430": 2,
       "135437": 5,
+      "135451": 1,
       "135455": 5,
       "135456": 3
      }
@@ -12759,7 +12800,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-30T14:18:10.349Z",
+    "at": "2026-11-30T15:18:14.081Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -13715,7 +13756,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-30T14:18:10.349Z",
+    "at": "2026-11-30T15:18:14.082Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16484,16 +16525,16 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 14658,
-     "name": "Scorpashi Skullcap",
+     "id": 279448,
+     "name": "Bloodsplattered Bandana",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
-     "icon": "133118"
+     "ilvl": 55,
+     "icon": "133694"
     },
     {
      "slot": "NECK",
@@ -16768,7 +16809,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/15/13493263-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 35, Assassination 7"
+    "trees": "Combat 35, Assassination 8"
    },
    "talents": [
     {
@@ -16776,11 +16817,11 @@
      "name": "Combat",
      "points": {
       "Combat": 35,
-      "Assassination": 7
+      "Assassination": 8
      },
      "taken": {
       "135238": 3,
-      "135251": 2,
+      "135251": 3,
       "135252": 5,
       "135254": 1,
       "135256": 2,
@@ -18522,7 +18563,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-30T14:18:10.349Z",
+    "at": "2026-11-30T15:18:14.082Z",
     "gear": [
      {
       "slot": "HEAD",
