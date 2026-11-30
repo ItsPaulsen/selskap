@@ -334,6 +334,7 @@ test("Forever's table: the raid team's specs, and none for what WoWSims doesn't 
   assert.equal(spec(11, 'Guardian').folder, 'specs/druid/feralbear');
   assert.equal(spec(4, 'Combat').folder, 'specs/rogue/dps');
   assert.equal(spec(7, 'Enhancement'), null);
+  assert.equal(spec(7, 'Elemental Combat').folder, 'specs/shaman/elemental');
   assert.equal(spec(5, 'Shadow Magic'), null);
 });
 
