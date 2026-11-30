@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-30T07:18:16.049Z",
- "checkedAt": "2026-11-30T07:18:16.049Z",
+ "updatedAt": "2026-11-30T08:02:28.661Z",
+ "checkedAt": "2026-11-30T08:02:28.661Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -759,7 +759,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/211/3829459-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Fury 11, Arms 3"
+    "trees": "Protection 31, Fury 12, Arms 3"
    },
    "talents": [
     {
@@ -767,11 +767,11 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Fury": 11,
+      "Fury": 12,
       "Arms": 3
      },
      "taken": {
-      "135465": 1,
+      "135465": 2,
       "135468": 5,
       "135470": 5,
       "135487": 3,
@@ -2194,6 +2194,41 @@
       78923
      ]
     ]
+   },
+   "bisEnchants": {
+    "HEAD": {
+     "name": "Arcanum of Focus",
+     "gives": "Healing and Spell Damage +8"
+    },
+    "NECK": {
+     "name": "Spell Power",
+     "gives": "Healing and Spell Damage +6"
+    },
+    "CHEST": {
+     "name": "Mystic Rugged Armor Kit",
+     "gives": "Healing and Spell Damage +6 and Armor +40"
+    },
+    "WRIST": {
+     "name": "Greater Spellpower",
+     "gives": "Healing and Spell Damage +16"
+    },
+    "HANDS": {
+     "name": "Natural Power",
+     "gives": "Nature Damage +20"
+    },
+    "LEGS": {
+     "name": "Arcanum of Focus",
+     "gives": "Healing and Spell Damage +8"
+    },
+    "FEET": {
+     "name": "Mystic Rugged Armor Kit",
+     "gives": "Healing and Spell Damage +6 and Armor +40"
+    },
+    "MAIN_HAND": {
+     "name": "Spellblasting",
+     "gives": "Healing and Spell Damage +65",
+     "weaker": true
+    }
    }
   },
   {
@@ -9082,12 +9117,39 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
-    "name": "Beast Mastery",
-    "trees": "Beast Mastery 31, Marksmanship 20"
+    "name": "Marksmanship",
+    "trees": "Marksmanship 26, Survival 25"
    },
    "talents": [
     {
      "active": true,
+     "name": "Marksmanship",
+     "points": {
+      "Marksmanship": 26,
+      "Survival": 25
+     },
+     "taken": {
+      "134446": 1,
+      "134448": 2,
+      "134452": 3,
+      "134456": 2,
+      "134459": 5,
+      "134461": 5,
+      "134464": 2,
+      "134466": 3,
+      "134467": 5,
+      "134469": 1,
+      "134470": 2,
+      "134472": 1,
+      "134473": 5,
+      "134474": 2,
+      "134476": 5,
+      "142606": 2,
+      "142607": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 31,
@@ -9112,33 +9174,6 @@
       "134473": 5,
       "134476": 5,
       "134478": 3
-     }
-    },
-    {
-     "active": false,
-     "name": "Marksmanship",
-     "points": {
-      "Marksmanship": 26,
-      "Survival": 25
-     },
-     "taken": {
-      "134446": 1,
-      "134448": 2,
-      "134452": 3,
-      "134456": 2,
-      "134459": 5,
-      "134461": 5,
-      "134464": 2,
-      "134466": 3,
-      "134467": 5,
-      "134469": 1,
-      "134470": 2,
-      "134472": 1,
-      "134473": 5,
-      "134474": 2,
-      "134476": 5,
-      "142606": 2,
-      "142607": 5
      }
     }
    ],
@@ -12720,7 +12755,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-30T07:18:13.630Z",
+    "at": "2026-11-30T08:02:27.496Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -13676,7 +13711,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-30T07:18:13.631Z",
+    "at": "2026-11-30T08:02:27.497Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18483,7 +18518,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-30T07:18:13.631Z",
+    "at": "2026-11-30T08:02:27.497Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18736,16 +18771,16 @@
     },
     {
      "slot": "NECK",
-     "id": 9641,
-     "name": "Lifeblood Amulet",
+     "id": 19159,
+     "name": "Woven Ivy Necklace",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "133289"
+     "ilvl": 51,
+     "icon": "134196"
     },
     {
      "slot": "SHOULDER",
@@ -18895,16 +18930,29 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 2820,
-     "name": "Nifty Stopwatch",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "134376"
+     "ilvl": 51,
+     "icon": "134891"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 51,
+     "icon": "134420"
     },
     {
      "slot": "BACK",
@@ -18952,7 +19000,7 @@
      "display": 18789
     }
    ],
-   "ilvl": 41,
+   "ilvl": 44,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/18520804-avatar.jpg",
    "spec": {
