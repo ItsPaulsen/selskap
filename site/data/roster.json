@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-01T19:21:10.760Z",
- "checkedAt": "2026-12-01T19:21:10.760Z",
+ "updatedAt": "2026-12-01T20:18:00.949Z",
+ "checkedAt": "2026-12-01T20:18:00.949Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3443,16 +3443,16 @@
     },
     {
      "slot": "NECK",
-     "id": 13177,
-     "name": "Talisman of Evasion",
+     "id": 18381,
+     "name": "Evil Eye Pendant",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "133279"
+     "ilvl": 62,
+     "icon": "133884"
     },
     {
      "slot": "SHOULDER",
@@ -3599,19 +3599,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 17774,
-     "name": "Mark of the Chosen",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 48,
-     "icon": "133441"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 13209,
      "name": "Seal of the Dawn",
      "quality": "RARE",
@@ -3622,6 +3609,19 @@
      "set": null,
      "ilvl": 61,
      "icon": "133612"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 51,
+     "icon": "134420"
     },
     {
      "slot": "BACK",
@@ -3671,42 +3671,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/184/2867384-avatar.jpg",
    "spec": {
-    "name": "Feral",
-    "trees": "Feral Combat 33, Restoration 10, Balance 8"
+    "name": "Guardian",
+    "trees": "Feral Combat 32, Restoration 10, Balance 9"
    },
    "talents": [
     {
      "active": true,
-     "name": "Feral",
-     "points": {
-      "Feral Combat": 33,
-      "Restoration": 10,
-      "Balance": 8
-     },
-     "taken": {
-      "134383": 5,
-      "134385": 5,
-      "134388": 2,
-      "134390": 1,
-      "134399": 5,
-      "134400": 3,
-      "134404": 2,
-      "134405": 1,
-      "134406": 3,
-      "134407": 2,
-      "134408": 2,
-      "134409": 2,
-      "134411": 2,
-      "134412": 1,
-      "134413": 3,
-      "134414": 5,
-      "134416": 1,
-      "134419": 5,
-      "145859": 1
-     }
-    },
-    {
-     "active": false,
      "name": "Guardian",
      "points": {
       "Feral Combat": 32,
@@ -3733,6 +3703,36 @@
       "134416": 1,
       "134417": 1,
       "134419": 5
+     }
+    },
+    {
+     "active": false,
+     "name": "Feral",
+     "points": {
+      "Feral Combat": 33,
+      "Restoration": 10,
+      "Balance": 8
+     },
+     "taken": {
+      "134383": 5,
+      "134385": 5,
+      "134388": 2,
+      "134390": 1,
+      "134399": 5,
+      "134400": 3,
+      "134404": 2,
+      "134405": 1,
+      "134406": 3,
+      "134407": 2,
+      "134408": 2,
+      "134409": 2,
+      "134411": 2,
+      "134412": 1,
+      "134413": 3,
+      "134414": 5,
+      "134416": 1,
+      "134419": 5,
+      "145859": 1
      }
     }
    ],
@@ -6822,16 +6822,16 @@
     },
     {
      "slot": "NECK",
-     "id": 279833,
-     "name": "Courier's Clasp",
+     "id": 10769,
+     "name": "Glowing Eye of Mordresh",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
-     "icon": "133302"
+     "ilvl": 41,
+     "icon": "134335"
     },
     {
      "slot": "SHOULDER",
@@ -6865,18 +6865,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 11924,
-     "name": "Robes of the Royal Crown",
+     "id": 9623,
+     "name": "Civinad Robes",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
+     "ilvl": 37,
      "modelSlot": 20,
-     "icon": "132657",
-     "display": 17236
+     "icon": "132659",
+     "display": 14760
     },
     {
      "slot": "WAIST",
@@ -6895,8 +6895,8 @@
     },
     {
      "slot": "LEGS",
-     "id": 280066,
-     "name": "Trousers of the Ebon Giant",
+     "id": 13206,
+     "name": "Wolfshear Leggings",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
@@ -6906,7 +6906,7 @@
      "ilvl": 61,
      "modelSlot": 7,
      "icon": "134586",
-     "display": 7520
+     "display": 5870
     },
     {
      "slot": "FEET",
@@ -6925,38 +6925,38 @@
     },
     {
      "slot": "WRIST",
-     "id": 279883,
-     "name": "Mutinous Cuffs",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 42,
-     "modelSlot": 9,
-     "icon": "132606",
-     "display": 14652
-    },
-    {
-     "slot": "HANDS",
-     "id": 254101,
-     "name": "Black Gloves",
+     "id": 12626,
+     "name": "Funeral Cuffs",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
+     "ilvl": 59,
+     "modelSlot": 9,
+     "icon": "132606",
+     "display": 14618
+    },
+    {
+     "slot": "HANDS",
+     "id": 16692,
+     "name": "Devout Gloves",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Vestments of the Devout (1/8)",
+     "ilvl": 59,
      "modelSlot": 10,
-     "icon": "132966",
-     "display": 715346
+     "icon": "132948",
+     "display": 30427
     },
     {
      "slot": "FINGER_1",
-     "id": 275043,
-     "name": "Bloodmaster's Ring",
+     "id": 286428,
+     "name": "Band of Bossman",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -6964,7 +6964,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 45,
-     "icon": "133367"
+     "icon": "133375"
     },
     {
      "slot": "FINGER_2",
@@ -7022,19 +7022,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 10844,
-     "name": "Spire of Hakkar",
+     "id": 22406,
+     "name": "Redemption",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 54,
+     "ilvl": 61,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135169",
-     "display": 20258
+     "icon": "135160",
+     "display": 20384
     },
     {
      "slot": "RANGED",
@@ -7484,18 +7484,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 253885,
-     "name": "Novice Arcanist's Sash",
+     "id": 16975,
+     "name": "Warsong Sash",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 27,
      "modelSlot": 6,
-     "icon": "236919",
-     "display": 715236
+     "icon": "132491",
+     "display": 9401
     },
     {
      "slot": "LEGS",
@@ -7514,18 +7514,18 @@
     },
     {
      "slot": "FEET",
-     "id": 6482,
-     "name": "Firewalker Boots",
-     "quality": "UNCOMMON",
+     "id": 4320,
+     "name": "Spidersilk Boots",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": 25,
      "modelSlot": 8,
      "icon": "132539",
-     "display": 9173
+     "display": 4301
     },
     {
      "slot": "WRIST",
@@ -7544,17 +7544,17 @@
     },
     {
      "slot": "HANDS",
-     "id": 14181,
-     "name": "Watcher's Handwraps of the Whale",
+     "id": 16740,
+     "name": "Shredder Operating Gloves",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": null,
+     "ilvl": 31,
      "modelSlot": 10,
-     "icon": "132939",
+     "icon": "132952",
      "display": 11985
     },
     {
@@ -7584,6 +7584,19 @@
      "icon": "133344"
     },
     {
+     "slot": "TRINKET_1",
+     "id": 276895,
+     "name": "Transformative Cocoon",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "icon": "237431"
+    },
+    {
      "slot": "BACK",
      "id": 6667,
      "name": "Engineer's Cloak",
@@ -7600,19 +7613,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 16889,
-     "name": "Polished Walking Staff",
+     "id": 15242,
+     "name": "Honed Stiletto of the Channeler",
      "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Staff",
+     "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "135157",
-     "display": 28592
+     "ilvl": null,
+     "modelSlot": 21,
+     "icon": "135637",
+     "display": 28568
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 15935,
+     "name": "Durable Rod of the Sorcerer",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 34,
+     "modelSlot": 23,
+     "icon": "135139",
+     "display": 752975
     },
     {
      "slot": "RANGED",
@@ -7633,20 +7660,20 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/139/116921483-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 12, Demonology 7"
+    "trees": "Affliction 13, Demonology 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 12,
+      "Affliction": 13,
       "Demonology": 7
      },
      "taken": {
       "135430": 2,
       "135437": 5,
-      "135448": 2,
+      "135448": 3,
       "135451": 2,
       "135455": 5,
       "135456": 3
@@ -11304,16 +11331,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 22400,
-     "name": "Libram of Truth",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Libram",
+     "id": 13289,
+     "name": "Egan's Blaster",
+     "quality": "COMMON",
+     "itemClass": 12,
+     "subclass": "Quest",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 57,
-     "icon": "134917"
+     "ilvl": 1,
+     "icon": "135614"
     }
    ],
    "ilvl": 50,
@@ -13115,7 +13142,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-01T19:21:09.734Z",
+    "at": "2026-12-01T20:17:58.289Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14113,7 +14140,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-01T19:21:09.734Z",
+    "at": "2026-12-01T20:17:58.290Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18911,7 +18938,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-01T19:21:09.734Z",
+    "at": "2026-12-01T20:17:58.290Z",
     "gear": [
      {
       "slot": "HEAD",
