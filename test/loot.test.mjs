@@ -547,3 +547,24 @@ test("enchantSlots: the slots WoWSims' lists enchant with enchants that are out"
   assert.deepEqual(enchantSlots(loot, { enchantsNotOut: ['SAF-T'] }), ['NECK']);
   assert.equal(enchantSlots({ ...loot, specs: {} }), null);
 });
+
+test('a feral druid without a role: the bear or cat list, whichever their gear is closer to', () => {
+  const w = (stat) => ({ stats: { [stat]: 1 }, mainHandDps: 0, offHandDps: 0, rangedDps: 0 });
+  const druids = {
+    ...loot,
+    source: { repo: 'wowsims/forever' },
+    specs: {
+      'specs/druid/feralcat': { weights: w(1), sets: { cat: { phase: 1, variant: 'cat', items: set({ 0: 300 }) } } },
+      'specs/druid/feralbear': { weights: w(2), sets: { bear: { phase: 1, variant: 'bear', items: set({ 0: 301 }) } } },
+    },
+    items: { ...loot.items, 300: item({ stats: { 1: 20 } }), 301: item({ stats: { 2: 20 } }), 302: item({ stats: { 2: 15 } }) },
+  };
+  // Feral talents in a tanking helm: the bear list
+  const eti = { id: 9, name: 'Eti', slug: 'eti', level: 60, rank: 2, classId: 11, spec: { name: 'Feral' }, gear: [{ slot: 'HEAD', id: 302 }] };
+  const [row] = lootTable({ loot: druids, members: [eti], seen: null, phase: 1, config, now: NOW }).rows;
+  assert.equal(row.spec.folder, 'specs/druid/feralbear');
+  assert.equal(row.bis.share, 15 / 20);
+  // A role in config.json decides it
+  const dps = { ...config, roles: { Eti: 'dps' } };
+  assert.equal(lootTable({ loot: druids, members: [eti], seen: null, phase: 1, config: dps, now: NOW }).rows[0].spec.folder, 'specs/druid/feralcat');
+});

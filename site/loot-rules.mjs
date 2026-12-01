@@ -234,6 +234,10 @@ export function gearShare(loot, weights, worn, targets) {
   return best > 0 ? mine / best : null;
 }
 
+// Specs whose list goes by the gear where config.json's roles doesn't say (see lootTable):
+// feral druids, Feral (cat) or Guardian (bear)
+const GEAR_PICKED = { 11: ['Feral', 'Guardian'] };
+
 // What a raider wears now, by slot index ({ 0: itemId, ... })
 const wornBySlot = (m) => Object.fromEntries((m.gear || []).map((g) => [GEAR_SLOTS.indexOf(g.slot), g.id]).filter(([s]) => s >= 0));
 
@@ -249,32 +253,50 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
 
   const rows = tracked(members, config).sort((a, b) => a.name.localeCompare(b.name, 'nb')).map((m) => {
     const id = String(m.id);
-    const spec = wowsimsSpec(repo, m, config);
-    const specData = spec && loot.specs[spec.folder];
-    const set = specData ? pickSet(specData.sets, phase, { prefer: spec.prefer, only: spec.only, variant: overrides.sets?.[id] }) : null;
     const mine = overrides.targets?.[phase]?.[id] || {};
     const worn = wornBySlot(m);
     const firstSeen = seen?.chars?.[id] || {};
     const marked = overrides.obtained?.[id] || {};
     // Everything they have, as item groups: worn now, ever worn, or marked by an officer
     const owned = new Set([...Object.values(worn), ...Object.keys(firstSeen), ...Object.keys(marked)].map((i) => group(Number(i))));
-
-    const cells = GEAR_SLOTS.map((_, slot) => {
-      const override = mine[slot];
-      // WoWSims' pick, the guild's faction's version of it (forFaction), unless it isn't out
-      // yet (released): then the slot has no target, for an officer to pick one, and hidden
-      // says which and why ('faction': the other side's only; 'later': not out yet). Someone
-      // who has it shows it's out
+    // WoWSims' pick for a slot of a set: the guild's faction's version of it (forFaction),
+    // unless it isn't out yet (released): then the slot has no target, for an officer to pick
+    // one, and hidden says which and why ('faction': the other side's only; 'later': not out
+    // yet). Someone who has it shows it's out
+    const pick = (set, slot) => {
       const listed = set?.items[slot] || 0;
       const ours = listed && forFaction(loot, listed, config);
       const wowsims = ours && (released(loot, ours, config) || owned.has(group(ours))) ? ours : 0;
+      return { wowsims, hidden: listed && !wowsims ? { item: listed, why: ours ? 'later' : 'faction' } : null };
+    };
+    // Their WoWSims spec, set and weights, by the spec they play (specName)
+    const listFor = (who) => {
+      const spec = wowsimsSpec(repo, who, config);
+      const specData = spec && loot.specs[spec.folder];
+      const set = specData ? pickSet(specData.sets, phase, { prefer: spec.prefer, only: spec.only, variant: overrides.sets?.[id] }) : null;
+      return { spec, set, weights: specWeights(specData, spec, specName(who, config)) };
+    };
+    // A feral druid without a role in config.json: the bear or cat list, whichever their gear
+    // is closer to (gearShare, each against its own picks and weights). The talents don't say
+    // (dungeon tanks raid as cat, and the other way round), nor do the weapons (a staff
+    // either way), so the gear does
+    const trees = roleOf(m, config) ? null : GEAR_PICKED[m.classId];
+    const { spec, set, weights } = trees?.includes(m.spec?.name)
+      ? trees.map((name) => listFor({ ...m, spec: { ...m.spec, name } }))
+        .map((list) => ({ ...list, share: gearShare(loot, list.weights, worn, GEAR_SLOTS.map((_, s) => (pick(list.set, s).hidden ? null : pick(list.set, s).wowsims))) ?? -1 }))
+        .reduce((a, b) => (b.share > a.share ? b : a))
+      : listFor(m);
+
+    const cells = GEAR_SLOTS.map((_, slot) => {
+      const override = mine[slot];
+      const { wowsims, hidden } = pick(set, slot);
       const item = override ? override.item : wowsims;
       return {
         slot,
         item,
         override: Boolean(override),
         wowsims,
-        hidden: listed && !wowsims ? { item: listed, why: ours ? 'later' : 'faction' } : null,
+        hidden,
         has: Boolean(item) && owned.has(group(item)),
         wornNow: Boolean(item) && Object.values(worn).some((w) => group(w) === group(item)),
         own: Boolean(item) && isOwn(loot.items[item], raid, raidToken(repo, item)),
@@ -305,7 +327,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     // marked: their officer awards and marks, by item ID ({ at, award }); got: when each item
     // became theirs (ms; none for what they had before we watched); owned: the item groups
     // they have
-    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights: specWeights(specData, spec, specName(m, config)), cells, lockout, marked, got: Object.fromEntries(dates), owned };
+    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights, cells, lockout, marked, got: Object.fromEntries(dates), owned };
   });
 
   // Who still needs each item group (the rows themselves: an ID could be missing, from a
