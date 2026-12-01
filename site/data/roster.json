@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-01T09:17:46.757Z",
- "checkedAt": "2026-12-01T09:17:46.757Z",
+ "updatedAt": "2026-12-01T09:38:30.211Z",
+ "checkedAt": "2026-12-01T09:38:30.211Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -12,7 +12,6 @@
  "enchantSlots": [
   "HEAD",
   "NECK",
-  "SHOULDER",
   "BACK",
   "CHEST",
   "WRIST",
@@ -433,24 +432,24 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%"
+     "name": "Lesser Arcane Amalgamation",
+     "gives": "Health +100"
     },
     "NECK": {
-     "name": "Strength",
-     "gives": "Strength +5"
+     "name": "Agility",
+     "gives": "Agility +5"
     },
     "BACK": {
      "name": "Agility",
      "gives": "Agility +5"
     },
     "CHEST": {
-     "name": "Greater Stats",
-     "gives": "All Stats +4"
+     "name": "Major Stamina",
+     "gives": "Stamina +10"
     },
     "WRIST": {
-     "name": "Superior Strength",
-     "gives": "Strength +9",
+     "name": "Greater Stamina",
+     "gives": "Stamina +9",
      "weaker": true
     },
     "HANDS": {
@@ -458,18 +457,19 @@
      "gives": "Strength +10"
     },
     "LEGS": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%"
+     "name": "Lesser Arcane Amalgamation",
+     "gives": "Health +100"
     },
     "FEET": {
-     "name": "Greater Agility",
-     "gives": "Agility +7"
+     "name": "Stamina",
+     "gives": "Stamina +7"
     },
     "MAIN_HAND": {
      "name": "Crusader"
     },
     "OFF_HAND": {
-     "name": "Crusader"
+     "name": "Excellent Stamina",
+     "gives": "Stamina +12"
     }
    }
   },
@@ -3840,10 +3840,6 @@
     "NECK": {
      "name": "Agility",
      "gives": "Agility +5"
-    },
-    "SHOULDER": {
-     "name": "Chromatic Mantle of the Dawn",
-     "gives": "Arcane Resistance +5 and Fire Resistance +5 and Frost Resistance +5 and Nature Resistance +5 and Shadow Resistance +5"
     },
     "BACK": {
      "name": "Agility",
@@ -13137,7 +13133,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-01T09:17:45.154Z",
+    "at": "2026-12-01T09:38:29.324Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15639,46 +15635,46 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 9940,
-     "name": "Abjurer's Hood of the Prophet",
-     "quality": "UNCOMMON",
+     "id": 11839,
+     "name": "Chief Architect's Monocle",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
+     "ilvl": 55,
      "modelSlot": 1,
-     "icon": "133131",
-     "display": 27799
+     "icon": "133146",
+     "display": 3087
     },
     {
      "slot": "NECK",
-     "id": 17707,
-     "name": "Gemshard Heart",
+     "id": 279833,
+     "name": "Courier's Clasp",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 54,
-     "icon": "135227"
+     "ilvl": 55,
+     "icon": "133302"
     },
     {
      "slot": "SHOULDER",
-     "id": 22234,
-     "name": "Mantle of Lost Hope",
+     "id": 22412,
+     "name": "Thuzadin Mantle",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 53,
+     "ilvl": 63,
      "modelSlot": 3,
-     "icon": "135040",
-     "display": 9077
+     "icon": "135033",
+     "display": 9316
     },
     {
      "slot": "SHIRT",
@@ -15697,18 +15693,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 13346,
-     "name": "Robes of the Exalted",
+     "id": 280057,
+     "name": "Robes of Dark Summons",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Intellect +6",
+     "enchantId": 857,
      "set": null,
-     "ilvl": 63,
+     "ilvl": 59,
      "modelSlot": 20,
-     "icon": "132649",
-     "display": 24024
+     "icon": "132666",
+     "display": 4498
     },
     {
      "slot": "WAIST",
@@ -15727,18 +15723,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 11841,
-     "name": "Senior Designer's Pantaloons",
+     "id": 280066,
+     "name": "Trousers of the Ebon Giant",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
+     "ilvl": 61,
      "modelSlot": 7,
-     "icon": "134589",
-     "display": 7622
+     "icon": "134586",
+     "display": 7520
     },
     {
      "slot": "FEET",
@@ -15757,33 +15753,33 @@
     },
     {
      "slot": "WRIST",
-     "id": 12626,
-     "name": "Funeral Cuffs",
+     "id": 22313,
+     "name": "Ironweave Bracers",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Intellect +5",
-     "enchantId": 905,
-     "set": null,
-     "ilvl": 59,
+     "enchant": "Strength +5",
+     "enchantId": 856,
+     "set": "Ironweave Battlesuit (1/8)",
+     "ilvl": 61,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 14618
+     "icon": "132612",
+     "display": 685447
     },
     {
      "slot": "HANDS",
-     "id": 19116,
-     "name": "Greenleaf Handwraps",
-     "quality": "UNCOMMON",
+     "id": 10787,
+     "name": "Atal'ai Gloves of the Sorcerer",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +7",
+     "enchantId": 1887,
      "set": null,
-     "ilvl": 50,
+     "ilvl": 52,
      "modelSlot": 10,
-     "icon": "132950",
-     "display": 16633
+     "icon": "132617",
+     "display": 17639
     },
     {
      "slot": "FINGER_1",
@@ -15854,72 +15850,58 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 13249,
-     "name": "Argent Crusader",
+     "id": 11922,
+     "name": "Blood-Etched Blade",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Staff",
+     "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 62,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "135150",
-     "display": 23837
+     "ilvl": 57,
+     "modelSlot": 21,
+     "icon": "135651",
+     "display": 25609
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 287016,
+     "name": "Shadow-Seer Orb",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 45,
+     "modelSlot": 23,
+     "icon": "134336",
+     "display": 24122
     },
     {
      "slot": "RANGED",
-     "id": 22254,
-     "name": "Wand of Eternal Light",
+     "id": 20082,
+     "name": "Woestave",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 57,
-     "icon": "135464"
+     "ilvl": 52,
+     "icon": "135471"
     }
    ],
    "ilvl": 57,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/3650102-avatar.jpg",
    "spec": {
-    "name": "Holy",
-    "trees": "Holy 36, Discipline 15"
+    "name": "Shadow Magic",
+    "trees": "Shadow Magic 37, Discipline 14"
    },
    "talents": [
     {
      "active": true,
-     "name": "Holy",
-     "points": {
-      "Holy": 36,
-      "Discipline": 15
-     },
-     "taken": {
-      "135367": 5,
-      "135372": 1,
-      "135373": 3,
-      "135374": 1,
-      "135379": 5,
-      "135381": 1,
-      "135382": 3,
-      "135383": 5,
-      "135384": 1,
-      "135385": 2,
-      "135386": 1,
-      "135388": 3,
-      "135389": 2,
-      "135390": 3,
-      "135393": 5,
-      "135396": 3,
-      "135397": 2,
-      "142601": 5
-     }
-    },
-    {
-     "active": false,
      "name": "Shadow Magic",
      "points": {
       "Shadow Magic": 37,
@@ -15946,6 +15928,34 @@
       "135380": 2,
       "142597": 5,
       "142600": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Holy",
+     "points": {
+      "Holy": 36,
+      "Discipline": 15
+     },
+     "taken": {
+      "135367": 5,
+      "135372": 1,
+      "135373": 3,
+      "135374": 1,
+      "135379": 5,
+      "135381": 1,
+      "135382": 3,
+      "135383": 5,
+      "135384": 1,
+      "135385": 2,
+      "135386": 1,
+      "135388": 3,
+      "135389": 2,
+      "135390": 3,
+      "135393": 5,
+      "135396": 3,
+      "135397": 2,
+      "142601": 5
      }
     }
    ],
@@ -18863,7 +18873,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-01T09:17:45.154Z",
+    "at": "2026-12-01T09:38:29.325Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19097,10 +19107,6 @@
     "NECK": {
      "name": "Strength",
      "gives": "Strength +5"
-    },
-    "SHOULDER": {
-     "name": "Chromatic Mantle of the Dawn",
-     "gives": "Arcane Resistance +5 and Fire Resistance +5 and Frost Resistance +5 and Nature Resistance +5 and Shadow Resistance +5"
     },
     "BACK": {
      "name": "Superior Defense",
