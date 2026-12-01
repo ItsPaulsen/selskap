@@ -361,9 +361,12 @@ if (loot) {
   const config = { ...cfg, faction: roster.guild.faction?.name };
   const { rows } = lootTable({ loot, members, seen: null, phase: actingPhase(loot, config), config });
   const bySlug = new Map(members.map((m) => [m.slug, m]));
+  // Against what they wear now, which the open view shows the hints on: a raider out of
+  // their role is scored in the gear last seen in it (tracked), not what they have on
   for (const row of rows) {
-    const picks = enchantPicks(loot, row, config);
-    if (Object.keys(picks).length) bySlug.get(row.member.slug).bisEnchants = picks;
+    const member = bySlug.get(row.member.slug);
+    const picks = enchantPicks(loot, { ...row, member }, config);
+    if (Object.keys(picks).length) member.bisEnchants = picks;
   }
 }
 
