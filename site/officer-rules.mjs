@@ -36,8 +36,8 @@ export function roleOf(m, config = {}) {
   const set = config.roles?.[m.name];
   return !set ? null : ROLES.includes(set) ? set : treeRole(set);
 }
-// The spec a raider plays: the one roles names, else the role's spec for their class (a
-// healing paladin is Holy, a tanking warrior Protection), else what their weapons say where
+// The spec a raider plays: the one roles names, else their talent group for the role, else
+// the role's spec for their class (a healing paladin is Holy, a tanking warrior Protection), else what their weapons say where
 // it disagrees with the talents (gearSpec), else Blizzard's (m.spec.name)
 const ROLE_SPECS = {
   healer: { 2: 'Holy', 5: 'Holy', 7: 'Restoration', 11: 'Restoration' },
@@ -46,7 +46,10 @@ const ROLE_SPECS = {
 export function specName(m, config = {}) {
   const set = config.roles?.[m.name];
   if (set && !ROLES.includes(set)) return set;
-  return ROLE_SPECS[set]?.[m.classId] || gearSpec(m) || m.spec?.name || null;
+  // A healer's or tank's own talent group for the role, where they have one (a Discipline
+  // priest is Discipline, not the class's usual Holy)
+  const group = Array.isArray(m.talents) ? m.talents.find((g) => ROLE_TREES[set]?.includes(g.name)) : null;
+  return group?.name || ROLE_SPECS[set]?.[m.classId] || gearSpec(m) || m.spec?.name || null;
 }
 // The spec a warrior's or paladin's weapons say, where the talents say otherwise, else null:
 // tanking dungeons in Protection talents and raiding as dps (or the other way round) is

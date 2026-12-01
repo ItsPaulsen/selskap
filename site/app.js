@@ -1222,7 +1222,7 @@ const OFFICER_LISTS = {
     unit: ' %',
     higherIsBetter: true,
     tileValue: (members) => (members.length ? (members.reduce((sum, m) => sum + off(m).score, 0) / members.length) * 100 : null),
-    desc: () => 'Hvor nær gearet er BiS, i snitt for dem WoWSims har ferdige lister og vekter for.',
+    desc: () => 'Snittet av hvor nær BiS gearet er. Teller bare dem WoWSims har vekter for.',
     // Furthest from BiS first
     sort: (a, b) => off(a).score - off(b).score || byName(a, b),
     value: (m) => `${Math.floor(off(m).score * 100)} %`,

@@ -171,6 +171,10 @@ describe('officer rules', () => {
     assert.equal(inRole(klem, config), true);
     assert.equal(inRole({ name: 'Henth', classId: 3, spec: { name: 'Marksmanship' } }, config), true);
     assert.equal(inRole({ name: 'Nobody', classId: 3, spec: { name: 'Marksmanship' } }, config), false);
+    // A healer's own healing talent group says which healing spec
+    const disc = { name: 'Ravi', classId: 5, spec: { name: 'Shadow Magic' }, talents: [{ name: 'Shadow Magic' }, { name: 'Discipline' }] };
+    assert.equal(specName(disc, config), 'Discipline');
+    assert.equal(specName({ ...disc, talents: [{ name: 'Shadow Magic' }] }, config), 'Holy');
     // A spec named in roles: its tree's role, played whatever the talents say
     const amao = { name: 'Amao', classId: 1, spec: { name: 'Protection' } };
     const fury = { roles: { Amao: 'Fury' } };
