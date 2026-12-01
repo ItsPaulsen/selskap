@@ -145,12 +145,15 @@ export const actingPhase = (loot, config) => (!raidZones(loot, config).raiding &
 // from WoWSims for their spec. Slots whose BiS isn't out yet are left out of the score
 export const scored = (row) => Boolean(row.set && row.weights);
 // The enchant a raider's WoWSims list has for each slot, for the open view's info by
-// "Mangler enchant" or by a weaker enchant: { WRIST: { name: 'Superior Agility', gives:
-// 'Agility +9', weaker } }.
+// "Mangler enchant" or by a worn enchant that isn't it: { WRIST: { name: 'Superior Agility',
+// gives: 'Agility +9', weaker } }.
 // Only enchants out in the game's phase and not in config.json's enchantsNotOut (WoWSims calls
-// Forever's SAF-T scope out; the game doesn't have it). weaker: the worn enchant is another
-// that's worth less by the spec's weights, or can't be weighed (no weights, or a proc such
-// as Crusader on one side) and gives something else. row: a lootTable row
+// Forever's SAF-T scope out; the game doesn't have it). A worn enchant that's another:
+//   weaker   provably worth less: by the spec's weights, or without them the same stats but
+//            less of them (Intellect +8 against Major Intellect's +10)
+//   differs  can't be told apart: a proc or run speed on either side (Crusader, Minor
+//            Speed), or other stats without weights. Not called worse: it may not be
+// One as good or better by the weights is neither. row: a lootTable row
 export function enchantPicks(loot, row, config = {}) {
   const out = {};
   const wornBySlotKey = Object.fromEntries((row.member.gear || []).map((g) => [g.slot, g]));
@@ -162,8 +165,14 @@ export function enchantPicks(loot, row, config = {}) {
     const worn = wornBySlotKey[GEAR_SLOTS[i]]?.enchantId;
     const same = worn === e.effect || (stats[worn] && JSON.stringify(stats[worn]) === JSON.stringify(stats[e.effect]));
     const [mine, theirs] = [worth(worn), worth(e.effect)];
-    const weaker = Boolean(worn) && !same && (mine == null || theirs == null || !stats[worn] || !stats[e.effect] || mine < theirs);
-    out[GEAR_SLOTS[i]] = { name: e.name, ...(e.gives && { gives: e.gives }), ...(weaker && { weaker: true }) };
+    const weighed = mine != null && theirs != null;
+    // Without weights: every stat it gives, the list's gives as much of, or more
+    const less = stats[worn] && stats[e.effect]
+      && Object.entries(stats[worn]).every(([k, v]) => v <= (stats[e.effect][k] ?? -Infinity));
+    const other = Boolean(worn) && !same;
+    const weaker = other && (weighed ? mine < theirs : Boolean(less));
+    const differs = other && !weaker && !weighed;
+    out[GEAR_SLOTS[i]] = { name: e.name, ...(e.gives && { gives: e.gives }), ...(weaker && { weaker: true }), ...(differs && { differs: true }) };
   });
   return out;
 }

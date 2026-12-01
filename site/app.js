@@ -145,7 +145,8 @@ const PAPERDOLL = {
 // has for the slot (enchantTipInit): an info icon by "Mangler enchant", a warning icon by a
 // worn enchant that's weaker for the spec (scripts/fetch.mjs bisEnchants), both muted, as a
 // weaker enchant may be close enough. Desktop only (styles.css hides it on phones), so a
-// tooltip, not a button. One line, the text cut short first
+// tooltip, not a button. A worn enchant that can't be told apart from the list's (a proc, run
+// speed) gets the info icon too: different, not called worse. One line, the text cut short first
 const enchantLine = (cls, text, pick, icon) => `<span class="ench${cls} ench--info"><span class="ench__text">${esc(text)}</span><span class="ench__hint" tabindex="0" role="img" aria-label="${icon === 'info' ? 'Enchant i WoWSims-listen' : 'Svakere enn WoWSims-listens enchant'}" data-enchant-pick="${esc(pick.name)}"${pick.gives ? ` data-enchant-gives="${esc(pick.gives)}"` : ''}>${tablerFilled(icon, 'ench__hint-icon')}</span></span>`;
 
 function renderSlot(st, key, hits) {
@@ -154,7 +155,8 @@ function renderSlot(st, key, hits) {
   const hit = hits?.has(item) ? ' is-hit' : '';
   const pick = st.bisEnchants[key];
   const ench = item.enchant
-    ? (pick?.weaker ? enchantLine('', item.enchant, pick, 'alertTriangle') : `<span class="ench">${esc(item.enchant)}</span>`)
+    ? (pick?.weaker ? enchantLine('', item.enchant, pick, 'alertTriangle')
+      : pick?.differs ? enchantLine('', item.enchant, pick, 'info') : `<span class="ench">${esc(item.enchant)}</span>`)
     : lacksEnchant(st, item) ? (pick ? enchantLine(' missing', 'Mangler enchant', pick, 'info') : '<span class="ench missing">Mangler enchant</span>') : '';
   // The icon links to the item's Wowhead page, always in a new tab, and pointing at it (or
   // tabbing to it) shows the tooltip; the name is plain text. On touch a tap on either shows

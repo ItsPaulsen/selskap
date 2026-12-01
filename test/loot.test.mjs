@@ -507,7 +507,7 @@ test('enchantPicks: the list\'s enchant per slot, weaker worn ones marked, later
   const loot = {
     gamePhase: 1,
     enchants: { 1: { name: 'Greater Agility', gives: 'Agility +7', effect: 10, phase: 1 }, 2: { name: 'Crusader', effect: 20, phase: 1 }, 3: { name: 'Accurascope', effect: 30, phase: 2 }, 4: { name: 'SAF-T', effect: 40, phase: 1 } },
-    enchantStats: { 10: { 1: 7 }, 11: { 1: 9 }, 12: { 3: 7 } },
+    enchantStats: { 10: { 1: 7 }, 11: { 1: 9 }, 12: { 3: 7 }, 13: { 1: 5 } },
   };
   const enchants = Array(17).fill(0);
   enchants[6] = 1; // hands
@@ -523,7 +523,7 @@ test('enchantPicks: the list\'s enchant per slot, weaker worn ones marked, later
       { slot: 'HANDS', enchantId: 12 }, // Intellect on an agility spec: weaker
       { slot: 'WRIST', enchantId: 11 }, // more agility than the list's: fine
       { slot: 'FEET', enchantId: 10 }, // the list's own
-      { slot: 'MAIN_HAND', enchantId: 11 }, // a proc on the list's side: can't weigh, so shown
+      { slot: 'MAIN_HAND', enchantId: 11 }, // a proc on the list's side: can't tell, so differs
     ] },
   };
   const picks = enchantPicks(loot, row, { enchantsNotOut: ['SAF-T'] });
@@ -531,8 +531,13 @@ test('enchantPicks: the list\'s enchant per slot, weaker worn ones marked, later
     HANDS: { name: 'Greater Agility', gives: 'Agility +7', weaker: true },
     WRIST: { name: 'Greater Agility', gives: 'Agility +7' },
     FEET: { name: 'Greater Agility', gives: 'Agility +7' },
-    MAIN_HAND: { name: 'Crusader', weaker: true },
+    MAIN_HAND: { name: 'Crusader', differs: true },
   });
+  // Without weights: less of the same stat is weaker, another stat only differs
+  const unweighted = { ...row, weights: null, member: { gear: [{ slot: 'HANDS', enchantId: 13 }, { slot: 'WRIST', enchantId: 12 }] } };
+  const plain = enchantPicks(loot, unweighted);
+  assert.equal(plain.HANDS.weaker, true);
+  assert.equal(plain.WRIST.differs, true);
 });
 
 test("enchantSlots: the slots WoWSims' lists enchant with enchants that are out", () => {
