@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-11-30T23:17:57.913Z",
- "checkedAt": "2026-11-30T23:17:57.913Z",
+ "updatedAt": "2026-12-01T00:17:54.315Z",
+ "checkedAt": "2026-12-01T00:17:54.315Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -9495,16 +9495,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 19812,
-     "name": "Rune of the Dawn",
+     "id": 272439,
+     "name": "Serenity Field",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "134419"
+     "ilvl": 65,
+     "icon": "465877"
     },
     {
      "slot": "BACK",
@@ -12821,7 +12821,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-30T23:17:53.611Z",
+    "at": "2026-12-01T00:17:51.340Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15676,7 +15676,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-30T23:17:53.611Z",
+    "at": "2026-12-01T00:17:51.341Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18548,7 +18548,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-11-30T23:17:53.611Z",
+    "at": "2026-12-01T00:17:51.341Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18716,7 +18716,7 @@
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": null,
+      "ilvl": 60,
       "icon": "135229"
      },
      {
@@ -20728,18 +20728,31 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 284401,
-     "name": "Sorrow's Shroud",
-     "quality": "RARE",
+     "id": 7050,
+     "name": "Silk Headband",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
+     "ilvl": 32,
      "modelSlot": 1,
-     "icon": "133132",
-     "display": 15616
+     "icon": "133693",
+     "display": 15863
+    },
+    {
+     "slot": "NECK",
+     "id": 12019,
+     "name": "Cerulean Talisman of the Gorilla",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "icon": "133288"
     },
     {
      "slot": "SHOULDER",
@@ -20950,18 +20963,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/51/14052659-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 21, Arcane 2"
+    "trees": "Frost 22, Arcane 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 21,
+      "Frost": 22,
       "Arcane": 2
      },
      "taken": {
-      "135294": 1,
+      "135294": 2,
       "135297": 1,
       "135298": 3,
       "135299": 1,
@@ -23379,50 +23392,22 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/49/2755633-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/49/2755633-avatar.jpg",
    "spec": {
-    "name": "Protection",
-    "trees": "Protection 31, Holy 12, Retribution 4"
+    "name": "Retribution",
+    "trees": "Retribution 31, Holy 9, Protection 8"
    },
    "talents": [
     {
      "active": true,
-     "name": "Protection",
-     "points": {
-      "Protection": 31,
-      "Holy": 12,
-      "Retribution": 4
-     },
-     "taken": {
-      "134829": 5,
-      "135150": 1,
-      "135151": 5,
-      "135152": 5,
-      "135153": 1,
-      "135155": 2,
-      "135157": 2,
-      "135159": 3,
-      "135161": 2,
-      "135163": 3,
-      "135234": 2,
-      "135237": 4,
-      "142626": 2,
-      "142627": 1,
-      "142630": 1,
-      "142631": 3,
-      "145961": 5
-     }
-    },
-    {
-     "active": false,
      "name": "Retribution",
      "points": {
       "Retribution": 31,
-      "Protection": 8,
-      "Holy": 7
+      "Holy": 9,
+      "Protection": 8
      },
      "taken": {
       "134826": 1,
       "134827": 5,
-      "134829": 2,
+      "134829": 4,
       "135163": 3,
       "135222": 1,
       "135223": 3,
@@ -23436,6 +23421,34 @@
       "135235": 2,
       "135236": 5,
       "142634": 5,
+      "145961": 5
+     }
+    },
+    {
+     "active": false,
+     "name": "Protection",
+     "points": {
+      "Protection": 31,
+      "Holy": 12,
+      "Retribution": 5
+     },
+     "taken": {
+      "134829": 5,
+      "135150": 1,
+      "135151": 5,
+      "135152": 5,
+      "135153": 1,
+      "135155": 2,
+      "135157": 2,
+      "135159": 3,
+      "135161": 2,
+      "135163": 3,
+      "135234": 2,
+      "135237": 5,
+      "142626": 2,
+      "142627": 1,
+      "142630": 1,
+      "142631": 3,
       "145961": 5
      }
     }
@@ -23557,8 +23570,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "All Stats +1",
+     "enchantId": 847,
      "set": null,
      "ilvl": 45,
      "modelSlot": 5,
@@ -23582,18 +23595,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 253937,
-     "name": "Filigreed Pristine Leggings",
-     "quality": "RARE",
+     "id": 14107,
+     "name": "Felcloth Pants",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Spell Power +4 and Armor +24",
-     "enchantId": 8485,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 25,
+     "ilvl": 55,
      "modelSlot": 7,
-     "icon": "134581",
-     "display": 715248
+     "icon": "134586",
+     "display": 4310
     },
     {
      "slot": "FEET",
@@ -23668,16 +23681,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 17774,
-     "name": "Mark of the Chosen",
+     "id": 11122,
+     "name": "Carrot on a Stick",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
-     "icon": "133441"
+     "ilvl": 50,
+     "icon": "134010"
     },
     {
      "slot": "TRINKET_2",
@@ -23737,12 +23750,12 @@
      "icon": "135463"
     }
    ],
-   "ilvl": 43,
+   "ilvl": 45,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/169/2586025-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 32, Discipline 11"
+    "trees": "Shadow Magic 32, Discipline 12"
    },
    "talents": [
     {
@@ -23750,7 +23763,7 @@
      "name": "Shadow Magic",
      "points": {
       "Shadow Magic": 32,
-      "Discipline": 11
+      "Discipline": 12
      },
      "taken": {
       "135347": 1,
@@ -23766,7 +23779,7 @@
       "135361": 4,
       "135363": 5,
       "135367": 2,
-      "135373": 1,
+      "135373": 2,
       "135378": 3,
       "135379": 3,
       "135380": 2,
@@ -24377,81 +24390,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-29T19:15:31.855Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrtryne-daddystate": 54,
-    "baal-roch": 37,
-    "bikso-corpserun": 60,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 32,
-    "ekta-pus": 32,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "ex-feris": 35,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 47,
-    "faxe-kandi": 27,
-    "fez-kriger": 17,
-    "fezeles-il": 60,
-    "flexi-jr": 54,
-    "frosted-inflames": 13,
-    "funeral-planner": 58,
-    "ginger-marstein": 8,
-    "glim-rande": 23,
-    "gnar-jungle": 21,
-    "grieg-orius": 37,
-    "grimgors-ardboyz": 33,
-    "grisner-lifestomper": 60,
-    "gul-vik": 25,
-    "gull-salami": 27,
-    "henth-eh": 60,
-    "holy-xx": 60,
-    "hvetemel-gibson": 28,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 45,
-    "kefir-peon": 49,
-    "kefir-warrior": 49,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 58,
-    "lib-nes": 43,
-    "lib-nis": 60,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 21,
-    "ludine-skaar": 59,
-    "melkebart-purseweaver": 24,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 51,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 38,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 34,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 50,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 57,
-    "rykkinn-berger": 21,
-    "saez-blink": 48,
-    "senpraks-hammer": 31,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 50,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 52,
-    "wayover-time": 51,
-    "went-raw": 45
-   }
-  },
   {
    "at": "2026-11-29T23:18:24.447Z",
    "levels": {
