@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-01T16:17:50.954Z",
- "checkedAt": "2026-12-01T16:17:50.954Z",
+ "updatedAt": "2026-12-01T17:17:54.897Z",
+ "checkedAt": "2026-12-01T17:17:54.897Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -71,7 +71,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (4/8)",
+     "set": "Battlegear of Valor (3/8)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135061",
@@ -101,7 +101,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (4/8)",
+     "set": "Battlegear of Valor (3/8)",
      "ilvl": 63,
      "modelSlot": 5,
      "icon": "132738",
@@ -146,7 +146,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (4/8)",
+     "set": "Battlegear of Valor (3/8)",
      "ilvl": 59,
      "modelSlot": 8,
      "icon": "132584",
@@ -154,18 +154,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 16735,
-     "name": "Bracers of Valor",
+     "id": 226865,
+     "name": "Wristguards of Heroism",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Strength +5",
-     "enchantId": 856,
-     "set": "Battlegear of Valor (4/8)",
-     "ilvl": 57,
+     "enchant": null,
+     "enchantId": null,
+     "set": "Battlegear of Heroism (1/8)",
+     "ilvl": 65,
      "modelSlot": 9,
      "icon": "132617",
-     "display": 29961
+     "display": 684210
     },
     {
      "slot": "HANDS",
@@ -210,19 +210,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 22321,
-     "name": "Heart of Wyrmthalak",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 61,
-     "icon": "134084"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 17774,
      "name": "Mark of the Chosen",
      "quality": "UNCOMMON",
@@ -233,6 +220,19 @@
      "set": null,
      "ilvl": 48,
      "icon": "133441"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 11122,
+     "name": "Carrot on a Stick",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 50,
+     "icon": "134010"
     },
     {
      "slot": "BACK",
@@ -319,7 +319,7 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 59,
+   "ilvl": 58,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/172/2398380-avatar.jpg",
    "spec": {
@@ -449,8 +449,7 @@
     },
     "WRIST": {
      "name": "Greater Stamina",
-     "gives": "Stamina +9",
-     "weaker": true
+     "gives": "Stamina +9"
     },
     "HANDS": {
      "name": "Greater Strength",
@@ -13157,7 +13156,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-01T16:17:49.906Z",
+    "at": "2026-12-01T17:17:51.643Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14760,7 +14759,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-01T16:17:49.907Z",
+    "at": "2026-12-01T17:17:51.643Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18911,7 +18910,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-01T16:17:49.906Z",
+    "at": "2026-12-01T17:17:51.643Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21854,16 +21853,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13965,
-     "name": "Blackhand's Breadth",
+     "id": 13209,
+     "name": "Seal of the Dawn",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133604"
+     "ilvl": 61,
+     "icon": "133612"
     },
     {
      "slot": "TRINKET_2",
@@ -21940,19 +21939,19 @@
     },
     {
      "slot": "AMMO",
-     "id": 3033,
-     "name": "Solid Shot",
+     "id": 3030,
+     "name": "Razor Arrow",
      "quality": "COMMON",
      "itemClass": 6,
-     "subclass": "Bullet",
+     "subclass": "Arrow",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 30,
-     "icon": "132384"
+     "icon": "132382"
     }
    ],
-   "ilvl": 60,
+   "ilvl": 59,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-avatar.jpg",
    "spec": {
