@@ -96,6 +96,11 @@ Still to do, once each exists:
   doesn't have yet (by the name the open view shows); the "Mangler enchant" line leaves them
   out. Take a name off when it's in the game. Which slots count for "Mangler enchant" follows
   WoWSims too: the slots its lists enchant in the game's phase (no shoulders until phase 2).
+- **Roles:** `roles` names each raider's raid role (`"healer"`, `"tank"`, `"dps"`) or the spec
+  they play (`"Fury"`), for when their active talents say otherwise. Most don't need one: a
+  healer's or tank's other talent group gives the spec, warriors and paladins go by their
+  weapons (shield or not), feral druids by the bear or cat list their gear is closer to.
+  Only add someone whose list comes out wrong on `/loot`.
 - **`site/assets/preview.jpg`:** a new 1200×630 screenshot of the Forever roster.
 
 Until 20 raiders are max level, the roster sorts by level and "Henger etter" goes by XP
