@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-01T08:17:49.748Z",
- "checkedAt": "2026-12-01T08:17:49.748Z",
+ "updatedAt": "2026-12-01T09:17:46.757Z",
+ "checkedAt": "2026-12-01T09:17:46.757Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -9243,8 +9243,8 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +8",
+     "enchantId": 1508,
      "set": null,
      "ilvl": 61,
      "icon": "133077"
@@ -9411,16 +9411,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13965,
-     "name": "Blackhand's Breadth",
+     "id": 280065,
+     "name": "Behemoth Bones",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133604"
+     "ilvl": 61,
+     "icon": "133718"
     },
     {
      "slot": "TRINKET_2",
@@ -9496,12 +9496,39 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
-    "name": "Beast Mastery",
-    "trees": "Beast Mastery 31, Marksmanship 20"
+    "name": "Marksmanship",
+    "trees": "Marksmanship 26, Survival 25"
    },
    "talents": [
     {
      "active": true,
+     "name": "Marksmanship",
+     "points": {
+      "Marksmanship": 26,
+      "Survival": 25
+     },
+     "taken": {
+      "134446": 1,
+      "134448": 2,
+      "134452": 3,
+      "134456": 2,
+      "134459": 5,
+      "134461": 5,
+      "134464": 2,
+      "134466": 3,
+      "134467": 5,
+      "134469": 1,
+      "134470": 2,
+      "134472": 1,
+      "134473": 5,
+      "134474": 2,
+      "134476": 5,
+      "142606": 2,
+      "142607": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 31,
@@ -9526,33 +9553,6 @@
       "134473": 5,
       "134476": 5,
       "134478": 3
-     }
-    },
-    {
-     "active": false,
-     "name": "Marksmanship",
-     "points": {
-      "Marksmanship": 26,
-      "Survival": 25
-     },
-     "taken": {
-      "134446": 1,
-      "134448": 2,
-      "134452": 3,
-      "134456": 2,
-      "134459": 5,
-      "134461": 5,
-      "134464": 2,
-      "134466": 3,
-      "134467": 5,
-      "134469": 1,
-      "134470": 2,
-      "134472": 1,
-      "134473": 5,
-      "134474": 2,
-      "134476": 5,
-      "142606": 2,
-      "142607": 5
      }
     }
    ],
@@ -13137,7 +13137,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-01T08:17:48.916Z",
+    "at": "2026-12-01T09:17:45.154Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15992,7 +15992,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-01T08:17:48.916Z",
+    "at": "2026-12-01T09:17:45.154Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18863,7 +18863,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-01T08:17:48.916Z",
+    "at": "2026-12-01T09:17:45.154Z",
     "gear": [
      {
       "slot": "HEAD",
