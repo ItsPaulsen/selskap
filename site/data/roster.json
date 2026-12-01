@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-01T17:17:54.897Z",
- "checkedAt": "2026-12-01T17:17:54.897Z",
+ "updatedAt": "2026-12-01T18:17:59.467Z",
+ "checkedAt": "2026-12-01T18:17:59.467Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -11472,25 +11472,25 @@
    "id": 3482596,
    "name": "Kala Lala",
    "slug": "kala-lala",
-   "level": 48,
+   "level": 49,
    "classId": 7,
    "raceId": 2,
    "rank": 2,
    "gear": [
     {
      "slot": "HEAD",
-     "id": 15156,
-     "name": "Nocturnal Cap of the Gorilla",
+     "id": 19039,
+     "name": "Zorbin's Water Resistant Hat",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 43,
+     "ilvl": 48,
      "modelSlot": 1,
-     "icon": "133111",
-     "display": 18498
+     "icon": "133153",
+     "display": 15919
     },
     {
      "slot": "NECK",
@@ -11722,19 +11722,19 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 42,
+   "ilvl": 43,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/228/3482596-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 28, Restoration 11"
+    "trees": "Enhancement 29, Restoration 11"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 28,
+      "Enhancement": 29,
       "Restoration": 11
      },
      "taken": {
@@ -11745,7 +11745,7 @@
       "134202": 2,
       "134203": 2,
       "134204": 1,
-      "134205": 1,
+      "134205": 2,
       "134206": 1,
       "134208": 4,
       "134209": 1,
@@ -12767,7 +12767,7 @@
    "id": 812669,
    "name": "Klementin Nen",
    "slug": "klementin-nen",
-   "level": 59,
+   "level": 60,
    "classId": 1,
    "raceId": 5,
    "rank": 0,
@@ -13156,7 +13156,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-01T17:17:51.643Z",
+    "at": "2026-12-01T18:17:55.881Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -13406,6 +13406,48 @@
       "icon": "132384"
      }
     ]
+   },
+   "bisEnchants": {
+    "HEAD": {
+     "name": "Lesser Arcane Amalgamation",
+     "gives": "Health +100"
+    },
+    "NECK": {
+     "name": "Agility",
+     "gives": "Agility +5"
+    },
+    "BACK": {
+     "name": "Agility",
+     "gives": "Agility +5"
+    },
+    "CHEST": {
+     "name": "Major Stamina",
+     "gives": "Stamina +10"
+    },
+    "WRIST": {
+     "name": "Greater Stamina",
+     "gives": "Stamina +9"
+    },
+    "HANDS": {
+     "name": "Greater Strength",
+     "gives": "Strength +10"
+    },
+    "LEGS": {
+     "name": "Lesser Arcane Amalgamation",
+     "gives": "Health +100"
+    },
+    "FEET": {
+     "name": "Stamina",
+     "gives": "Stamina +7"
+    },
+    "MAIN_HAND": {
+     "name": "Crusader"
+    },
+    "OFF_HAND": {
+     "name": "Excellent Stamina",
+     "gives": "Stamina +12",
+     "weaker": true
+    }
    }
   },
   {
@@ -14759,7 +14801,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-01T17:17:51.643Z",
+    "at": "2026-12-01T18:17:55.881Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18910,7 +18952,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-01T17:17:51.643Z",
+    "at": "2026-12-01T18:17:55.881Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19181,7 +19223,7 @@
    "id": 18520804,
    "name": "Quarion Blessyou",
    "slug": "quarion-blessyou",
-   "level": 52,
+   "level": 53,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -22098,19 +22140,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 13257,
-     "name": "Demonic Runed Spaulders",
+     "id": 272489,
+     "name": "Premier Linked Shoulders",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 59,
+     "set": "Champion's Earthshaker (2/6)",
+     "ilvl": 60,
      "modelSlot": 3,
-     "modelItem": 270023,
-     "icon": "135038",
-     "display": 10567
+     "icon": "135035",
+     "display": 28094
     },
     {
      "slot": "SHIRT",
@@ -22123,7 +22164,10 @@
      "enchantId": null,
      "set": null,
      "ilvl": 1,
-     "icon": "135009"
+     "modelSlot": 4,
+     "modelItem": 38,
+     "icon": "135009",
+     "display": 6048
     },
     {
      "slot": "CHEST",
@@ -22136,10 +22180,7 @@
      "enchantId": 1893,
      "set": null,
      "ilvl": 62,
-     "modelSlot": 5,
-     "modelItem": 15825,
-     "icon": "132639",
-     "display": 15607
+     "icon": "132639"
     },
     {
      "slot": "WAIST",
@@ -22153,8 +22194,9 @@
      "set": null,
      "ilvl": 56,
      "modelSlot": 6,
+     "modelItem": 16673,
      "icon": "132507",
-     "display": 12983
+     "display": 31413
     },
     {
      "slot": "LEGS",
@@ -22168,8 +22210,9 @@
      "set": "Bloodmail Regalia (1/5)",
      "ilvl": 61,
      "modelSlot": 7,
+     "modelItem": 279175,
      "icon": "134586",
-     "display": 11308
+     "display": 744646
     },
     {
      "slot": "FEET",
@@ -22178,14 +22221,13 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Champion's Earthshaker (1/6)",
+     "enchant": "Agility +5",
+     "enchantId": 904,
+     "set": "Champion's Earthshaker (2/6)",
      "ilvl": 60,
      "modelSlot": 8,
-     "modelItem": 18694,
      "icon": "132541",
-     "display": 4734
+     "display": 29652
     },
     {
      "slot": "WRIST",
@@ -22214,7 +22256,10 @@
      "enchantId": 927,
      "set": null,
      "ilvl": 51,
-     "icon": "132949"
+     "modelSlot": 10,
+     "modelItem": 279178,
+     "icon": "132949",
+     "display": 744644
     },
     {
      "slot": "FINGER_1",
@@ -22244,19 +22289,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11815,
-     "name": "Hand of Justice",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 58,
-     "icon": "133434"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 13965,
      "name": "Blackhand's Breadth",
      "quality": "RARE",
@@ -22269,34 +22301,49 @@
      "icon": "133604"
     },
     {
+     "slot": "TRINKET_2",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 58,
+     "icon": "133434"
+    },
+    {
      "slot": "BACK",
      "id": 272411,
      "name": "Arcanoweave Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +3",
+     "enchantId": 247,
      "set": null,
      "ilvl": 65,
-     "icon": "133757"
+     "modelSlot": 16,
+     "modelItem": 10776,
+     "icon": "133757",
+     "display": 22994
     },
     {
      "slot": "MAIN_HAND",
-     "id": 1263,
-     "name": "Brain Hacker",
+     "id": 19323,
+     "name": "The Unstoppable Force",
      "quality": "EPIC",
      "itemClass": 2,
-     "subclass": "Axe",
-     "enchant": "Strength +15",
-     "enchantId": 2563,
+     "subclass": "Mace",
+     "enchant": "Crusader",
+     "enchantId": 1900,
      "set": null,
      "ilvl": 60,
      "twoHand": true,
      "modelSlot": 17,
-     "modelItem": 13167,
-     "icon": "135580",
-     "display": 25180
+     "icon": "133050",
+     "display": 31817
     },
     {
      "slot": "RANGED",
@@ -22323,9 +22370,9 @@
      "set": null,
      "ilvl": 1,
      "modelSlot": 19,
-     "modelItem": 280404,
+     "modelItem": 23192,
      "icon": "133770",
-     "display": 744529
+     "display": 700415
     }
    ],
    "ilvl": 60,
@@ -22348,18 +22395,18 @@
       "134190": 5,
       "134195": 3,
       "134201": 1,
-      "134202": 5,
+      "134202": 2,
       "134203": 2,
       "134204": 1,
       "134205": 2,
       "134206": 1,
-      "134208": 2,
+      "134208": 5,
       "134210": 1,
       "134211": 3,
       "134213": 2,
-      "134214": 3,
+      "134214": 5,
       "134216": 3,
-      "134217": 5,
+      "134217": 3,
       "134229": 1,
       "134230": 3,
       "134231": 3,
@@ -22428,16 +22475,16 @@
     },
     {
      "slot": "NECK",
-     "id": 17773,
-     "name": "Prodigious Shadowshard Pendant",
-     "quality": "UNCOMMON",
+     "id": 279833,
+     "name": "Courier's Clasp",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
-     "icon": "133293"
+     "ilvl": 55,
+     "icon": "133302"
     },
     {
      "slot": "SHOULDER",
@@ -22501,18 +22548,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 14183,
-     "name": "Watcher's Leggings of the Eagle",
+     "id": 279826,
+     "name": "Marshdweller's Pants",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 30,
+     "ilvl": 55,
      "modelSlot": 7,
-     "icon": "134581",
-     "display": 10992
+     "icon": "134590",
+     "display": 27598
     },
     {
      "slot": "FEET",
@@ -22628,19 +22675,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 18082,
-     "name": "Zum'rah's Vexing Cane",
+     "id": 287025,
+     "name": "Enchantresses' Spire",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 54,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135147",
-     "display": 2840
+     "icon": "135140",
+     "display": 685401
     },
     {
      "slot": "RANGED",
@@ -22656,7 +22703,7 @@
      "icon": "135473"
     }
    ],
-   "ilvl": 46,
+   "ilvl": 49,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
    "spec": {
@@ -24768,6 +24815,12 @@
    "slug": "ru-en",
    "name": "Ru En",
    "reached": "2026-11-30T22:03:00.000Z"
+  },
+  {
+   "at": "2026-12-01T18:17:59.467Z",
+   "type": "max",
+   "slug": "klementin-nen",
+   "name": "Klementin Nen"
   }
  ],
  "fame": {
@@ -24797,81 +24850,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-11-30T14:18:11.236Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrtryne-daddystate": 55,
-    "baal-roch": 37,
-    "bikso-corpserun": 60,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 32,
-    "ekta-pus": 32,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "ex-feris": 35,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 49,
-    "faxe-kandi": 27,
-    "fez-kriger": 17,
-    "fezeles-il": 60,
-    "flexi-jr": 55,
-    "frosted-inflames": 13,
-    "funeral-planner": 58,
-    "ginger-marstein": 8,
-    "glim-rande": 23,
-    "gnar-jungle": 24,
-    "grieg-orius": 38,
-    "grimgors-ardboyz": 33,
-    "grisner-lifestomper": 60,
-    "gul-vik": 25,
-    "gull-salami": 29,
-    "henth-eh": 60,
-    "holy-xx": 60,
-    "hvetemel-gibson": 28,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 46,
-    "kefir-peon": 50,
-    "kefir-warrior": 50,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 59,
-    "lib-nes": 43,
-    "lib-nis": 60,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 25,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 51,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 38,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 34,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 51,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 58,
-    "rykkinn-berger": 21,
-    "saez-blink": 49,
-    "senpraks-hammer": 32,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 50,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 54,
-    "wayover-time": 52,
-    "went-raw": 45
-   }
-  },
   {
    "at": "2026-11-30T18:17:45.563Z",
    "levels": {
@@ -25158,6 +25136,82 @@
     "penth-eh": 5,
     "progg-ironhorn": 60,
     "quarion-blessyou": 52,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 49,
+    "senpraks-hammer": 33,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 52,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 57,
+    "wayover-time": 53,
+    "went-raw": 46
+   }
+  },
+  {
+   "at": "2026-12-01T18:17:59.467Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrtryne-daddystate": 55,
+    "baal-roch": 37,
+    "bikso-corpserun": 60,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 32,
+    "ekta-pus": 32,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "ex-feris": 35,
+    "ex-lue": 34,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 51,
+    "faxe-kandi": 27,
+    "fez-kriger": 18,
+    "fezeles-il": 60,
+    "flexi-jr": 55,
+    "frosted-inflames": 13,
+    "funeral-planner": 59,
+    "ginger-marstein": 8,
+    "glim-rande": 23,
+    "gnar-jungle": 28,
+    "grieg-orius": 39,
+    "grimgors-ardboyz": 33,
+    "grisner-lifestomper": 60,
+    "gul-vik": 25,
+    "gull-salami": 29,
+    "henth-eh": 60,
+    "holy-xx": 60,
+    "hvetemel-gibson": 28,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 49,
+    "kefir-peon": 51,
+    "kefir-warrior": 51,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "lib-nes": 44,
+    "lib-nis": 60,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 25,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 53,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 39,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 34,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 53,
     "ravi-%C3%A5li": 60,
     "ru-en": 60,
     "rykkinn-berger": 21,
