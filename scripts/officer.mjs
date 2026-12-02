@@ -278,20 +278,21 @@ export async function updateOfficerData(members, logins, dataDir, config, loot =
   const seenMoved = Boolean(oldSeen?.value.source) && oldSeen.value.source !== source;
   const history = moved ? { days: {} } : structuredClone(oldHistory?.value || { days: {} });
   history.source = source;
-  // The enchantable slots WoWSims' lists say (config.enchantSlots, from the fetch), else the default
-  const slots = config.enchantSlots || ENCHANTABLE;
+  // The enchantable slots WoWSims' lists say: the raider's own (m.enchantSlots), else the
+  // guild's (config.enchantSlots, from the fetch), else the default
+  const slotsOf = (m) => m.enchantSlots || config.enchantSlots || ENCHANTABLE;
   const today = day(new Date());
   const seenToday = history.days[today] || {};
   // The level too, for the levelling tile (levels only go up, so the day's highest)
   history.days[today] = Object.fromEntries(
     members.filter((m) => m.gear).map((m) => [m.slug, {
-      gear: bestGear(seenToday[m.slug]?.gear || {}, gearMap(m.gear, slots, m.classId)),
+      gear: bestGear(seenToday[m.slug]?.gear || {}, gearMap(m.gear, slotsOf(m), m.classId)),
       level: Math.max(m.level, seenToday[m.slug]?.level ?? 0),
     }])
   );
   history.items ||= {};
   for (const m of members) for (const g of m.gear || []) {
-    if (needsEnchant(g, slots, m.classId)) history.items[g.id] = [g.name, g.quality, g.icon];
+    if (needsEnchant(g, slotsOf(m), m.classId)) history.items[g.id] = [g.name, g.quality, g.icon];
   }
   const cutoff = daysAgo(HISTORY_DAYS);
   for (const d of Object.keys(history.days)) if (d < cutoff) delete history.days[d];
@@ -335,7 +336,7 @@ export async function updateOfficerData(members, logins, dataDir, config, loot =
     row.upgrades7 = then ? upgrades(kit, then).length : null;
     // Items in the best gear missing an enchant, in paperdoll order, for Mangler enchant: only
     // for those the tile counts (max-level raiders), to keep the file small
-    if (isRaider(m, config.gearMinLevel) && atMaxLevel(m, config)) row.unenchanted = items.filter((g) => g.needsEnchant && slots.includes(g.slot))
+    if (isRaider(m, config.gearMinLevel) && atMaxLevel(m, config)) row.unenchanted = items.filter((g) => g.needsEnchant && slotsOf(m).includes(g.slot))
       .sort((a, b) => GEAR_SLOTS.indexOf(a.slot) - GEAR_SLOTS.indexOf(b.slot))
       .map(({ slot, id }) => {
         const [name, quality, icon] = history.items[id] || [];

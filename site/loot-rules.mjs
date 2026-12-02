@@ -177,23 +177,35 @@ export function enchantPicks(loot, row, config = {}) {
   return out;
 }
 
-// The slots that take an enchant (needsEnchant): those any of WoWSims' BiS lists out in the
-// game's phase enchant, with an enchant that's out too (not a later phase, not in config.json's
-// enchantsNotOut), in GEAR_SLOTS order. No shoulders in phase 1 (their raid enchants are
-// phase 2), ranged (scopes) for hunters only (needsEnchant). Null without lists
-export function enchantSlots(loot, config = {}) {
+// The slots one spec's WoWSims lists enchant (a Set): in its sets out in the game's phase,
+// with an enchant that's out too (not a later phase, not in config.json's enchantsNotOut)
+function listSlots(loot, specData, config) {
   const out = (phase) => !loot.gamePhase || (phase ?? 1) <= loot.gamePhase;
   const slots = new Set();
-  for (const spec of Object.values(loot.specs || {})) {
-    for (const set of Object.values(spec.sets || {})) {
-      if (!out(set.phase)) continue;
-      (set.enchants || []).forEach((id, i) => {
-        const e = loot.enchants?.[id];
-        if (e && out(e.phase) && !config.enchantsNotOut?.includes(e.name)) slots.add(GEAR_SLOTS[i]);
-      });
-    }
+  for (const set of Object.values(specData?.sets || {})) {
+    if (!out(set.phase)) continue;
+    (set.enchants || []).forEach((id, i) => {
+      const e = loot.enchants?.[id];
+      if (e && out(e.phase) && !config.enchantsNotOut?.includes(e.name)) slots.add(GEAR_SLOTS[i]);
+    });
   }
-  return slots.size ? GEAR_SLOTS.filter((s) => slots.has(s)) : null;
+  return slots;
+}
+const inOrder = (slots) => GEAR_SLOTS.filter((s) => slots.has(s));
+
+// The slots that take an enchant for anyone without a list of their own (needsEnchant): the
+// ones every WoWSims list that enchants anything enchants, in GEAR_SLOTS order. No cloak (the
+// caster lists leave it bare: its Agility is for physical specs), no shoulders in phase 1
+// (their raid enchants are phase 2). Null without lists
+export function enchantSlots(loot, config = {}) {
+  const lists = Object.values(loot.specs || {}).map((spec) => listSlots(loot, spec, config)).filter((s) => s.size);
+  return lists.length ? GEAR_SLOTS.filter((slot) => lists.every((s) => s.has(slot))) : null;
+}
+// A raider's own: the slots their spec's lists enchant (a hunter's cloak and scope, a mage's
+// none of those), else null for enchantSlots'. row: a lootTable row
+export function rowEnchantSlots(loot, row, config = {}) {
+  const own = row.spec ? listSlots(loot, loot.specs[row.spec.folder], config) : new Set();
+  return own.size ? inOrder(own) : null;
 }
 
 // Each scored raider's score in the acting phase (gearShare), by slug, for the fetch's officer

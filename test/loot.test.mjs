@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, rowEnchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
@@ -540,16 +540,27 @@ test('enchantPicks: the list\'s enchant per slot, weaker worn ones marked, later
   assert.equal(plain.WRIST.differs, true);
 });
 
-test("enchantSlots: the slots WoWSims' lists enchant with enchants that are out", () => {
+test("enchantSlots: the slots every WoWSims list enchants, and each spec's own", () => {
   const sets = (enchants, phase = 1) => ({ sets: { a: { phase, enchants } } });
-  const at = (slot, id) => Object.assign(Array(17).fill(0), { [slot]: id });
+  const at = (pairs) => Object.assign(Array(17).fill(0), pairs);
   const loot = {
     gamePhase: 1,
-    enchants: { 1: { name: 'Spell Power', phase: 1 }, 2: { name: 'Zandalar Signet of Mojo', phase: 2 }, 3: { name: 'SAF-T', phase: 1 } },
-    specs: { mage: sets(at(1, 1)), shaman: sets(at(2, 2)), hunter: sets(at(16, 3)), later: sets(at(4, 1), 2) },
+    enchants: { 1: { name: 'Spell Power', phase: 1 }, 2: { name: 'Agility', phase: 1 }, 3: { name: 'Zandalar Signet of Mojo', phase: 2 }, 4: { name: 'SAF-T', phase: 1 } },
+    specs: {
+      // A caster: neck only. A hunter: neck, cloak, a scope that isn't out, a later list's chest
+      mage: sets(at({ 1: 1, 2: 3 })),
+      hunter: { sets: { a: { phase: 1, enchants: at({ 1: 2, 3: 2, 16: 4 }) }, later: { phase: 2, enchants: at({ 4: 2 }) } } },
+      healer: sets(at({})),
+    },
   };
-  // Neck yes; shoulder's enchant is phase 2, the scope not out, the chest only in a later list
-  assert.deepEqual(enchantSlots(loot, { enchantsNotOut: ['SAF-T'] }), ['NECK']);
+  const config = { enchantsNotOut: ['SAF-T'] };
+  // Everyone without a list of their own: what every list with enchants enchants
+  assert.deepEqual(enchantSlots(loot, config), ['NECK']);
+  assert.deepEqual(rowEnchantSlots(loot, { spec: { folder: 'hunter' } }, config), ['NECK', 'BACK']);
+  assert.deepEqual(rowEnchantSlots(loot, { spec: { folder: 'mage' } }, config), ['NECK']);
+  // A list without enchants (WoWSims' healers) or no list: the guild's
+  assert.equal(rowEnchantSlots(loot, { spec: { folder: 'healer' } }, config), null);
+  assert.equal(rowEnchantSlots(loot, { spec: null }, config), null);
   assert.equal(enchantSlots({ ...loot, specs: {} }), null);
 });
 

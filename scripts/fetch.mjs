@@ -14,7 +14,7 @@ import { updateFame } from './fame.mjs';
 import { updateLevelLog } from './levels.mjs';
 import { updateLoot } from './wowsims.mjs';
 import { isRaider, roleOf, inRole } from '../site/officer-rules.mjs';
-import { lootTable, actingPhase, enchantPicks, enchantSlots } from '../site/loot-rules.mjs';
+import { lootTable, actingPhase, enchantPicks, enchantSlots, rowEnchantSlots } from '../site/loot-rules.mjs';
 import { modelSlot, hiddenByTransmog, slimLook, displayId } from './model.mjs';
 
 const root = new URL('../site/', import.meta.url);
@@ -353,9 +353,10 @@ for (const m of members) {
 // enchant" or a weaker enchant (loot-rules.mjs enchantPicks): the list the Pre-BiS page picks
 // for them (lootTable: spec, playstyle, phase), so raiders at max level whose spec WoWSims
 // has a list for
-// The slots that take an enchant (loot-rules.mjs enchantSlots): the ones WoWSims' lists
-// enchant in the game's phase, for the page's "Mangler enchant" and the officer stats; null
-// without WoWSims, where both fall back to officer-rules.mjs's ENCHANTABLE
+// The slots that take an enchant (loot-rules.mjs): each raider's own, the ones their spec's
+// WoWSims lists enchant (enchantSlots on them), else enchantSlots in roster.json: the ones every
+// list enchants. For the page's "Mangler enchant" and the officer stats; null without WoWSims,
+// where both fall back to officer-rules.mjs's ENCHANTABLE
 const enchantable = loot ? enchantSlots(loot, cfg) : null;
 if (loot) {
   const config = { ...cfg, faction: roster.guild.faction?.name };
@@ -367,6 +368,8 @@ if (loot) {
     const member = bySlug.get(row.member.slug);
     const picks = enchantPicks(loot, { ...row, member }, config);
     if (Object.keys(picks).length) member.bisEnchants = picks;
+    const slots = rowEnchantSlots(loot, row, config);
+    if (slots) member.enchantSlots = slots;
   }
 }
 
