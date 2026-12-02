@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-02T12:18:23.446Z",
- "checkedAt": "2026-12-02T12:18:23.446Z",
+ "updatedAt": "2026-12-02T13:18:11.194Z",
+ "checkedAt": "2026-12-02T13:18:11.194Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5282,8 +5282,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
      "ilvl": 50,
      "modelSlot": 7,
@@ -9828,12 +9828,39 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/31/786975-avatar.jpg",
    "spec": {
-    "name": "Beast Mastery",
-    "trees": "Beast Mastery 31, Marksmanship 20"
+    "name": "Marksmanship",
+    "trees": "Marksmanship 26, Survival 25"
    },
    "talents": [
     {
      "active": true,
+     "name": "Marksmanship",
+     "points": {
+      "Marksmanship": 26,
+      "Survival": 25
+     },
+     "taken": {
+      "134446": 1,
+      "134448": 2,
+      "134452": 3,
+      "134456": 2,
+      "134459": 5,
+      "134461": 5,
+      "134464": 2,
+      "134466": 3,
+      "134467": 5,
+      "134469": 1,
+      "134470": 2,
+      "134472": 1,
+      "134473": 5,
+      "134474": 2,
+      "134476": 5,
+      "142606": 2,
+      "142607": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 31,
@@ -9858,33 +9885,6 @@
       "134473": 5,
       "134476": 5,
       "134478": 3
-     }
-    },
-    {
-     "active": false,
-     "name": "Marksmanship",
-     "points": {
-      "Marksmanship": 26,
-      "Survival": 25
-     },
-     "taken": {
-      "134446": 1,
-      "134448": 2,
-      "134452": 3,
-      "134456": 2,
-      "134459": 5,
-      "134461": 5,
-      "134464": 2,
-      "134466": 3,
-      "134467": 5,
-      "134469": 1,
-      "134470": 2,
-      "134472": 1,
-      "134473": 5,
-      "134474": 2,
-      "134476": 5,
-      "142606": 2,
-      "142607": 5
      }
     }
    ],
@@ -13486,7 +13486,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-02T12:18:22.379Z",
+    "at": "2026-12-02T13:18:10.343Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14495,7 +14495,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-02T12:18:22.380Z",
+    "at": "2026-12-02T13:18:10.343Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16414,7 +16414,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-02T12:18:22.380Z",
+    "at": "2026-12-02T13:18:10.343Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19305,7 +19305,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-02T12:18:22.380Z",
+    "at": "2026-12-02T13:18:10.343Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20336,7 +20336,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-02T12:18:22.380Z",
+    "at": "2026-12-02T13:18:10.343Z",
     "gear": [
      {
       "slot": "HEAD",
