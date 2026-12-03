@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-03T03:18:17.234Z",
- "checkedAt": "2026-12-03T03:18:17.234Z",
+ "updatedAt": "2026-12-03T04:18:20.535Z",
+ "checkedAt": "2026-12-03T04:18:20.535Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -13540,7 +13540,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T03:18:16.282Z",
+    "at": "2026-12-03T04:18:14.458Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14549,7 +14549,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T03:18:16.283Z",
+    "at": "2026-12-03T04:18:14.459Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16675,7 +16675,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T03:18:16.283Z",
+    "at": "2026-12-03T04:18:14.458Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19567,7 +19567,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T03:18:16.282Z",
+    "at": "2026-12-03T04:18:14.458Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20598,7 +20598,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T03:18:16.283Z",
+    "at": "2026-12-03T04:18:14.458Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20954,8 +20954,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Minor Speed Increase",
+     "enchantId": 911,
      "set": "Ironweave Battlesuit (1/8)",
      "ilvl": 61,
      "modelSlot": 8,
@@ -20984,8 +20984,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +7",
+     "enchantId": 1887,
      "set": "Magister's Regalia (1/8)",
      "ilvl": 59,
      "modelSlot": 10,
@@ -21061,18 +21061,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 276782,
-     "name": "Distant Communication Device",
-     "quality": "COMMON",
+     "id": 287034,
+     "name": "Grove Subjugator's Blade",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Dagger",
+     "enchant": "Revelation",
+     "enchantId": 8217,
      "set": null,
-     "ilvl": 1,
+     "ilvl": 60,
      "modelSlot": 21,
-     "icon": "133015",
-     "display": 5569
+     "icon": "135661",
+     "display": 6451
     },
     {
      "slot": "OFF_HAND",
@@ -21103,7 +21103,7 @@
      "icon": "135469"
     }
    ],
-   "ilvl": 51,
+   "ilvl": 55,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-avatar.jpg",
    "spec": {
@@ -21206,7 +21206,8 @@
     },
     "HANDS": {
      "name": "Frost Power",
-     "gives": "Frost Damage +20"
+     "gives": "Frost Damage +20",
+     "differs": true
     },
     "LEGS": {
      "name": "Arcanum of Focus",
@@ -21214,11 +21215,13 @@
     },
     "FEET": {
      "name": "Mystic Rugged Armor Kit",
-     "gives": "Healing and Spell Damage +6 and Armor +40"
+     "gives": "Healing and Spell Damage +6 and Armor +40",
+     "differs": true
     },
     "MAIN_HAND": {
      "name": "Spellblasting",
-     "gives": "Healing and Spell Damage +65"
+     "gives": "Healing and Spell Damage +65",
+     "differs": true
     }
    },
    "enchantSlots": [
@@ -22771,7 +22774,6 @@
      "set": null,
      "ilvl": 62,
      "modelSlot": 1,
-     "modelItem": 20134,
      "icon": "133159",
      "display": 32735
     },
@@ -22830,7 +22832,10 @@
      "enchantId": 1893,
      "set": null,
      "ilvl": 62,
-     "icon": "132639"
+     "modelSlot": 5,
+     "modelItem": 279173,
+     "icon": "132639",
+     "display": 744643
     },
     {
      "slot": "WAIST",
@@ -22952,16 +22957,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 12846,
-     "name": "Argent Dawn Commission",
-     "quality": "COMMON",
+     "id": 274444,
+     "name": "Greater Insignia of the Horde",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 1,
-     "icon": "133440"
+     "icon": "133453"
     },
     {
      "slot": "BACK",
@@ -23020,14 +23025,13 @@
      "set": null,
      "ilvl": 1,
      "modelSlot": 19,
-     "modelItem": 23192,
      "icon": "133770",
      "display": 700415
     }
    ],
    "ilvl": 56,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/54/5902390-avatar.jpg",
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/54/5902390-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/54/5902390-avatar.jpg",
    "spec": {
     "name": "Enhancement",
     "trees": "Enhancement 31, Elemental Combat 12, Restoration 8"
