@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-03T20:18:45.483Z",
- "checkedAt": "2026-12-03T20:18:45.483Z",
+ "updatedAt": "2026-12-03T21:18:30.133Z",
+ "checkedAt": "2026-12-03T21:18:30.133Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -7885,18 +7885,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 279883,
-     "name": "Mutinous Cuffs",
-     "quality": "UNCOMMON",
+     "id": 13958,
+     "name": "Wyrmthalak's Shackles",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 60,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 14652
+     "icon": "132603",
+     "display": 11222
     },
     {
      "slot": "HANDS",
@@ -8024,9 +8024,9 @@
      "icon": "135471"
     }
    ],
-   "ilvl": 52,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/158/2401182-avatar.jpg",
+   "ilvl": 54,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/158/2401182-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/158/2401182-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
     "trees": "Shadow Magic 37, Discipline 14"
@@ -9230,6 +9230,21 @@
      "modelSlot": 17,
      "icon": "132403",
      "display": 22734
+    },
+    {
+     "slot": "TABARD",
+     "id": 5976,
+     "name": "Guild Tabard",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 19,
+     "icon": "135026",
+     "display": 736793
     }
    ],
    "ilvl": null,
@@ -9237,14 +9252,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/71/14772295-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 25"
+    "trees": "Arms 26"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 25
+      "Arms": 26
      },
      "taken": {
       "135475": 1,
@@ -9259,7 +9274,8 @@
       "135486": 2,
       "135487": 3,
       "135488": 2,
-      "141974": 2
+      "141974": 2,
+      "142604": 1
      }
     }
    ],
@@ -10501,12 +10517,39 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-avatar.jpg",
    "spec": {
-    "name": "Beast Mastery",
-    "trees": "Beast Mastery 31, Marksmanship 20"
+    "name": "Marksmanship",
+    "trees": "Marksmanship 26, Survival 25"
    },
    "talents": [
     {
      "active": true,
+     "name": "Marksmanship",
+     "points": {
+      "Marksmanship": 26,
+      "Survival": 25
+     },
+     "taken": {
+      "134446": 1,
+      "134448": 2,
+      "134452": 3,
+      "134456": 2,
+      "134459": 5,
+      "134461": 5,
+      "134464": 2,
+      "134466": 3,
+      "134467": 5,
+      "134469": 1,
+      "134470": 2,
+      "134472": 1,
+      "134473": 5,
+      "134474": 2,
+      "134476": 5,
+      "142606": 2,
+      "142607": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 31,
@@ -10531,33 +10574,6 @@
       "134473": 5,
       "134476": 5,
       "134478": 3
-     }
-    },
-    {
-     "active": false,
-     "name": "Marksmanship",
-     "points": {
-      "Marksmanship": 26,
-      "Survival": 25
-     },
-     "taken": {
-      "134446": 1,
-      "134448": 2,
-      "134452": 3,
-      "134456": 2,
-      "134459": 5,
-      "134461": 5,
-      "134464": 2,
-      "134466": 3,
-      "134467": 5,
-      "134469": 1,
-      "134470": 2,
-      "134472": 1,
-      "134473": 5,
-      "134474": 2,
-      "134476": 5,
-      "142606": 2,
-      "142607": 5
      }
     }
    ],
@@ -10647,7 +10663,7 @@
     "OFF_HAND",
     "RANGED"
    ],
-   "score": 0.9957,
+   "score": 0.9954,
    "sim": "hunter/dps"
   },
   {
@@ -14186,7 +14202,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T20:18:43.311Z",
+    "at": "2026-12-03T21:18:27.808Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14771,7 +14787,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/201/6873801-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 31, Fury 10"
+    "trees": "Arms 31, Fury 11"
    },
    "talents": [
     {
@@ -14779,9 +14795,10 @@
      "name": "Arms",
      "points": {
       "Arms": 31,
-      "Fury": 10
+      "Fury": 11
      },
      "taken": {
+      "135462": 1,
       "135469": 5,
       "135470": 5,
       "135472": 1,
@@ -15227,7 +15244,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T20:18:43.311Z",
+    "at": "2026-12-03T21:18:27.808Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17402,7 +17419,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T20:18:43.311Z",
+    "at": "2026-12-03T21:18:27.808Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20403,7 +20420,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T20:18:43.311Z",
+    "at": "2026-12-03T21:18:27.808Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21458,7 +21475,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T20:18:43.311Z",
+    "at": "2026-12-03T21:18:27.808Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22716,18 +22733,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 7050,
-     "name": "Silk Headband",
+     "id": 4039,
+     "name": "Nightsky Cowl",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
+     "ilvl": null,
      "modelSlot": 1,
-     "icon": "133693",
-     "display": 15863
+     "icon": "133132",
+     "display": 15298
     },
     {
      "slot": "NECK",
@@ -22834,18 +22851,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 270028,
-     "name": "Harpy Bangles",
+     "id": 2032,
+     "name": "Gallan Cuffs",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +4",
-     "enchantId": 254,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 36,
      "modelSlot": 9,
-     "icon": "132610",
-     "display": 4376
+     "icon": "132609",
+     "display": 11905
     },
     {
      "slot": "HANDS",
@@ -25541,7 +25558,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T20:18:43.311Z",
+    "at": "2026-12-03T21:18:27.808Z",
     "gear": [
      {
       "slot": "HEAD",
