@@ -4,6 +4,12 @@
 
 // A fishing pole, by Blizzard's item subclass (config.json's locale is English)
 export const isFishingPole = (g) => g?.slot === 'MAIN_HAND' && g.subclass === 'Fishing Pole';
+// Trinkets worn for something other than raiding, which never count as real gear either, however
+// long they're worn: Carrot on a Stick (mount speed), Seal and Rune of the Dawn (Scourgestones
+// in the Plaguelands)
+const UTILITY_TRINKETS = new Set([11122, 13209, 19812]);
+// An item the fetch never takes as real gear: a fishing pole, a utility trinket
+export const isUtility = (g) => isFishingPole(g) || UTILITY_TRINKETS.has(g?.id);
 
 // How far below the last run's item an item has to be to count as a utility swap (Carrot on a
 // Stick and Nat Pagle's are item level 50, pre-BiS gear 58 to 65), and how long it's worn before
@@ -17,11 +23,11 @@ const PAIRS = [['FINGER_1', 'FINGER_2'], ['TRINKET_1', 'TRINKET_2']];
 // What isn't gear to measure: shirt, tabard, ammo
 const SKIP = new Set(['SHIRT', 'TABARD', 'AMMO']);
 
-// The gear with the last run's items where today's are a utility swap: a fishing pole in the
-// main hand, or an item DROP or more item levels below the one before. Weapons go as a set (a
+// The gear with the last run's items where today's are a utility swap: a fishing pole or a
+// utility trinket (isUtility), or an item DROP or more item levels below the one before. Weapons go as a set (a
 // fishing pole or a knife leaves the off hand empty); rings and trinkets as pairs, whichever
 // slot they're in, so a swap never shows one item twice. A lower item worn for ACCEPT_DAYS is
-// taken as real.
+// taken as real; a utility item never is.
 // previous: the last run's gear (what the site showed); held: { slot: { id, since } }, the
 // lower items being held back and since when (the last run's); now: ms.
 // Returns { gear, held }: the gear to show, in Blizzard's order, and what's held back now
@@ -30,14 +36,14 @@ export function keepRealGear(gear, previous, held = {}, now = Date.now()) {
   const before = Object.fromEntries(previous.map((g) => [g.slot, g]));
   const out = Object.fromEntries(gear.map((g) => [g.slot, g]));
   const nextHeld = {};
-  // Whether to hold an item back for another: lower by DROP or more (or a fishing pole), and not
-  // worn for ACCEPT_DAYS yet. Notes it in nextHeld
+  // Whether to hold an item back for another: a utility item (for a real one), or lower by DROP
+  // or more and not worn for ACCEPT_DAYS yet. Notes it in nextHeld
   const hold = (slot, item, instead) => {
-    const fishing = isFishingPole(item) && !isFishingPole(instead);
+    const utility = isUtility(item) && !isUtility(instead);
     const lower = item?.ilvl != null && instead?.ilvl != null && instead.ilvl - item.ilvl >= DROP;
-    if (!instead || item?.id === instead.id || !(fishing || lower)) return false;
+    if (!instead || item?.id === instead.id || !(utility || lower)) return false;
     const since = held[slot]?.id === item?.id ? held[slot].since : now;
-    if (!fishing && Date.parse(since) <= now - ACCEPT_DAYS * DAY) return false;
+    if (!utility && Date.parse(since) <= now - ACCEPT_DAYS * DAY) return false;
     nextHeld[slot] = { id: item?.id ?? null, since: typeof since === 'number' ? new Date(since).toISOString() : since };
     return true;
   };
@@ -50,10 +56,11 @@ export function keepRealGear(gear, previous, held = {}, now = Date.now()) {
   } else if (out.OFF_HAND && before.OFF_HAND && hold('OFF_HAND', out.OFF_HAND, before.OFF_HAND)) {
     out.OFF_HAND = before.OFF_HAND;
   }
-  // Rings and trinkets: a low one gives way to the best of the last run's pair it isn't wearing
+  // Rings and trinkets: a low one gives way to the best real item of the last run's pair it isn't
+  // wearing
   for (const pair of PAIRS) {
     const wornIds = new Set(pair.map((s) => out[s]?.id));
-    const spare = pair.map((s) => before[s]).filter((g) => g && !wornIds.has(g.id)).sort((a, b) => (b.ilvl ?? 0) - (a.ilvl ?? 0));
+    const spare = pair.map((s) => before[s]).filter((g) => g && !wornIds.has(g.id) && !isUtility(g)).sort((a, b) => (b.ilvl ?? 0) - (a.ilvl ?? 0));
     for (const s of pair) {
       if (out[s] && spare.length && hold(s, out[s], spare[0])) out[s] = { ...spare.shift(), slot: s };
     }
