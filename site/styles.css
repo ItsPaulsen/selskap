@@ -1811,10 +1811,10 @@ button { -webkit-user-select: none; user-select: none; }
 .sheet-empty strong { display: block; margin-bottom: 4px; color: var(--bone); font-size: 18px; line-height: 24px; font-weight: 500; }
 .sheet-row__value { font-size: 14px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* Desktop item tooltip (app.js, itemTipInit): a Popover panel beside the gear icon,
-   Wowhead's tooltip width; the same body as the item sheet, under the item's name. The
+/* Desktop item tooltip (app.js, itemTipInit): a Popover panel beside the gear icon, as wide
+   as its text up to Wowhead's tooltip width (.popover's max-content and 320px cap); the same body as the item sheet, under the item's name. The
    pointer passes through it (it closes as the pointer leaves the icon, as Wowhead's) */
-.item-pop { width: 320px; max-height: calc(100vh - 16px); overflow: hidden; pointer-events: none; }
+.item-pop { max-height: calc(100vh - 16px); overflow: hidden; pointer-events: none; }
 /* The tooltip surface, shared with the open view's enchant popover (enchant-pop) */
 .item-pop, .enchant-pop {
   /* Tighter than other popovers (16 and 16), towards Wowhead's own (about 8, and 3-4) */
