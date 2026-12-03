@@ -303,6 +303,9 @@ const specName = (m) => m.spec?.name.replace(' Combat', '') || CLASSES[m.classId
 // A plain number and a muted unit. The parse's colour waits for the open view: the row
 // has the class colour already. By level the level is part of the name, so the line says
 // their place ("5. plass", the Norwegian ordinal, number first as the other sorts' lines)
+// WoWSims' healing sims ("paladin/holy", "priest/healer", "druid/restoration")
+const HEALER_SIMS = /\/(holy|healer|restoration)$/;
+
 function subLine(m) {
   if (state.sort === 'level') return `<span class="sub__place"><b>${standings.get(m.slug)}.</b> plass</span>${placeMove(m)}`;
   if (state.sort === 'parse') return `<span title="Beste snitt, ${esc(data.raid.name)}"><b>${parseAvg(m)}</b> parse</span>`;
@@ -313,9 +316,11 @@ function subLine(m) {
   }
   // "BiS: 87 %": their gear's worth against their BiS list's, rounded down as on Pre-BiS
   // (can pass 100). Without weights for the spec (no score), the reason in the same
-  // "source: value" form (user, 2026-12-03)
+  // "source: value" form (user, 2026-12-03). A healer without a score just says Healer: their
+  // sims are gear planners, so no number is coming (m.sim is the spec they raid as)
   if (state.sort === 'score') {
-    return m.score != null ? `BiS: <b>${Math.floor(m.score * 100)} %</b>` : 'WoWSims: ingen stat weights';
+    if (m.score != null) return `BiS: <b>${Math.floor(m.score * 100)} %</b>`;
+    return HEALER_SIMS.test(m.sim || '') ? 'Healer' : 'WoWSims: ingen stat weights';
   }
   return m.ilvl ? `<b>${m.ilvl}</b> ilvl` : '';
 }
