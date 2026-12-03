@@ -11,6 +11,7 @@ import {
 } from './ui.mjs';
 import { touchOnly, itemTooltip, tooltipBody, itemTips, openSheetFor, itemUrl } from './item-tips.mjs';
 import { modelOf, loadViewer, showModel, hideModel } from './model3d.mjs';
+import { simLink, wowsimsBase } from './wowsims-link.mjs';
 import { decryptFile, TILES_FLAG, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 
 // Slot order in the gear strip. null = small visual gap between groups.
@@ -230,11 +231,20 @@ const pictureHtml = (m) => (m.render
   ? `<div class="render" style="background-image:url('${esc(m.render)}')"></div>`
   : m.avatar ? `<img class="avatar" src="${esc(m.avatar)}" alt="">` : '');
 
+// A link that opens the gear shown here in their WoWSims sim (wowsims-link.mjs), in a new
+// tab: under the picture, on phones after the gear; none without a sim for their spec
+function renderSimLink(m) {
+  const href = simLink(wowsimsBase(config.wowsims), m);
+  return href
+    ? `<a class="pill-button doll-sim" href="${esc(href)}" target="_blank" rel="noopener" title="Åpne gearet i WoWSims">WoWSims${tabler('arrowUpRight', 'pill-button__icon')}</a>`
+    : '';
+}
+
 // figureReady: false while the character picture is still loading, which puts hopping dots
 // in its place until it's there. The 3D character (model3d.mjs) takes the picture's place
-// where it can be drawn, with the dots until it's drawn (mountModel). Under the
-// picture, the item level: the row's line only says it when sorting by it (phones have no
-// picture, and so no item level here either)
+// where it can be drawn, with the dots until it's drawn (mountModel). Over the picture, the
+// item level: the row's line only says it when sorting by it (phones have no picture, and so
+// no item level here either)
 function renderDetail(m, st, figureReady = true) {
   // Searching for an item: the gear view lights it up and dims the rest, like the strip
   const hits = itemHits(m);
@@ -246,6 +256,7 @@ function renderDetail(m, st, figureReady = true) {
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
     <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}${m.ilvl ? `<span class="doll-ilvl"><b>${m.ilvl}</b> ilvl</span>` : ''}</div>
     <div class="doll-col right">${col(PAPERDOLL.right)}<div class="jewellery">${col(PAPERDOLL.jewellery)}</div></div>
+    ${renderSimLink(m)}
   </div>${renderTalents(m)}${renderParses(m)}</div>`;
 }
 

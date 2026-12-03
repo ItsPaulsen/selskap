@@ -373,6 +373,9 @@ if (loot) {
     // Their gear against their BiS, 0 to 1 (as Pre-BiS's Score and the officer stats'
     // teamScores), for the front page's BiS sort; none where WoWSims has no weights for the spec
     if (scored(row) && row.bis.share != null) member.score = Math.round(row.bis.share * 1e4) / 1e4;
+    // Their sim's page in WoWSims ("warrior/dps": the spec folder under ui/specs, which is the
+    // sim's path), for the open view's WoWSims link; none where WoWSims has no sim for the spec
+    if (row.spec?.folder) member.sim = row.spec.folder.replace(/^specs\//, '');
   }
 }
 

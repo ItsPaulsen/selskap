@@ -816,6 +816,11 @@ button { -webkit-user-select: none; user-select: none; }
   font-size: 14px;
 }
 .doll-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+/* Each in its own cell, so the WoWSims link can share the picture's (.doll-sim): explicitly
+   placed items go in before auto-placed ones, which would push the picture aside */
+.doll-col.left { grid-area: 1 / 1; }
+.doll-figure { grid-area: 1 / 2; }
+.doll-col.right { grid-area: 1 / 3; }
 /* Weapons (left) and rings and trinkets (right) sit at the bottom of their columns with
    a little extra space above, like the groups in the row's strip */
 .doll .weapons, .doll .jewellery { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
@@ -906,14 +911,25 @@ button { -webkit-user-select: none; user-select: none; }
 .doll-figure .dots { position: absolute; }
 .doll-figure:has(.model3d) .dots { margin-bottom: 40px; }
 .doll-figure:not(.is-loading) .dots { opacity: 0; pointer-events: none; }
-/* The item level at the foot of the picture, as the row's line has it (number and a muted
-   unit), on a pill of the row's own surface (the top three's tints too), solid so a render's
-   feet behind it don't show through the text */
+/* The item level over the picture, as the row's line has it (number and a muted unit), as
+   plain text (user, 2026-12-03: the pill's place at the foot went to the WoWSims link) */
 .doll-ilvl {
-  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-  display: inline-flex; align-items: baseline; gap: 4px; height: 32px; padding: 5px 12px;
-  border: 1px solid var(--line); border-radius: 16px; background: var(--row-surface, var(--surface));
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: baseline; gap: 4px;
   color: var(--muted); font-size: 14px; line-height: 20px; white-space: nowrap;
+  /* Lets the pointer through to the 3D character under it, so a drag that starts on the
+     number still turns the character (user, 2026-12-03) */
+  pointer-events: none; user-select: none;
+}
+/* The WoWSims link at the foot of the picture (the figure's grid cell, over it), where the
+   item level's pill was: a pill button as Detaljer, its field laid on the row's own surface
+   so it's solid and a render's feet don't show through. On phones (no picture) after the gear */
+.doll-sim {
+  grid-area: 1 / 2; align-self: end; justify-self: center; position: relative;
+  background: linear-gradient(var(--field), var(--field)), var(--row-surface, var(--surface));
+}
+@media (hover: hover) and (pointer: fine) {
+  .doll-sim:hover { background: linear-gradient(var(--field-hover), var(--field-hover)), var(--row-surface, var(--surface)); }
 }
 .doll-ilvl b { color: var(--bone); font-weight: 500; font-variant-numeric: tabular-nums; }
 
@@ -1911,6 +1927,9 @@ button { -webkit-user-select: none; user-select: none; }
   /* Single column on phones: nothing to run behind, so let long names wrap */
   .slot-text { flex: 1 1 auto; min-width: 0; max-width: none; }
   .doll-figure { display: none; }
+  /* 16 above it, as between the gear groups (8 gap + 8) */
+  .doll-col.left, .doll-col.right, .doll-sim { grid-area: auto; }
+  .doll-sim { justify-self: start; margin-top: 8px; }
   /* 8px between icons: rows are exactly icon height, text tightened to fit two lines in 32px */
   .doll .icon { width: 32px; height: 32px; }
   .slot { min-height: 32px; }
