@@ -12,6 +12,7 @@ import {
 import { touchOnly, itemTooltip, tooltipBody, itemTips, openSheetFor, itemUrl } from './item-tips.mjs';
 import { modelOf, loadViewer, showModel, hideModel } from './model3d.mjs';
 import { simLink, wowsimsBase } from './wowsims-link.mjs';
+import { simRole } from './loot-specs.mjs';
 import { decryptFile, TILES_FLAG, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 
 // Slot order in the gear strip. null = small visual gap between groups.
@@ -307,9 +308,6 @@ const specName = (m) => m.spec?.name.replace(' Combat', '') || CLASSES[m.classId
 // A plain number and a muted unit. The parse's colour waits for the open view: the row
 // has the class colour already. By level the level is part of the name, so the line says
 // their place ("5. plass", the Norwegian ordinal, number first as the other sorts' lines)
-// WoWSims' healing sims ("paladin/holy", "priest/healer", "druid/restoration")
-const HEALER_SIMS = /\/(holy|healer|restoration)$/;
-
 function subLine(m) {
   if (state.sort === 'level') return `<span class="sub__place"><b>${standings.get(m.slug)}.</b> plass</span>${placeMove(m)}`;
   if (state.sort === 'parse') return `<span title="Beste snitt, ${esc(data.raid.name)}"><b>${parseAvg(m)}</b> parse</span>`;
@@ -320,11 +318,13 @@ function subLine(m) {
   }
   // "BiS: 87 %": their gear's worth against their BiS list's, rounded down as on Pre-BiS
   // (can pass 100). Without weights for the spec (no score), the reason in the same
-  // "source: value" form (user, 2026-12-03). A healer without a score just says Healer: their
-  // sims are gear planners, so no number is coming (m.sim is the spec they raid as)
+  // "source: value" form (user, 2026-12-03). Healers have no score (scripts/fetch.mjs) and
+  // just say Healer (m.sim is the spec they raid as)
   if (state.sort === 'score') {
-    if (m.score != null) return `BiS: <b>${Math.floor(m.score * 100)} %</b>`;
-    return HEALER_SIMS.test(m.sim || '') ? 'Healer' : 'WoWSims: ingen stat weights';
+    // A tank's % is against a tank list, so it says so ("BiS: 91 % · Tank"); dps is the norm
+    // and untagged (user, 2026-12-03)
+    if (m.score != null) return `BiS: <b>${Math.floor(m.score * 100)} %</b>${simRole(m.sim) === 'tank' ? ' · Tank' : ''}`;
+    return simRole(m.sim) === 'healer' ? 'Healer' : 'WoWSims: ingen stat weights';
   }
   return m.ilvl ? `<b>${m.ilvl}</b> ilvl` : '';
 }

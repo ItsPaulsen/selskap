@@ -122,6 +122,11 @@ const FOREVER = {
 
 export const WOWSIMS_SPECS = { 'wowsims/sod': SOD, 'wowsims/forever': FOREVER };
 
+// The role a WoWSims sim is for, by its path ("priest/healer", "specs/druid/feralbear"):
+// healer, tank or dps
+export const simRole = (path = '') => (/\/(holy|healer|restoration)$/.test(path) ? 'healer'
+  : /\/(protection|feralbear)$/.test(path) ? 'tank' : 'dps');
+
 // Items that count as one for the loot council, per repo: the pieces one tier token buys, or
 // the same item on two difficulties (another item ID). Each group is a list of item IDs and
 // a name for it ("Token (2)"). Empty until a game needs it: WoWSims names the finished piece,

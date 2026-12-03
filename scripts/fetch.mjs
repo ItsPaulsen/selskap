@@ -15,6 +15,7 @@ import { updateLevelLog } from './levels.mjs';
 import { updateLoot } from './wowsims.mjs';
 import { isRaider, roleOf, inRole } from '../site/officer-rules.mjs';
 import { lootTable, actingPhase, enchantPicks, enchantSlots, rowEnchantSlots, scored } from '../site/loot-rules.mjs';
+import { simRole } from '../site/loot-specs.mjs';
 import { modelSlot, hiddenByTransmog, slimLook, displayId } from './model.mjs';
 
 const root = new URL('../site/', import.meta.url);
@@ -371,8 +372,11 @@ if (loot) {
     const slots = rowEnchantSlots(loot, row, config);
     if (slots) member.enchantSlots = slots;
     // Their gear against their BiS, 0 to 1 (as Pre-BiS's Score and the officer stats'
-    // teamScores), for the front page's BiS sort; none where WoWSims has no weights for the spec
-    if (scored(row) && row.bis.share != null) member.score = Math.round(row.bis.share * 1e4) / 1e4;
+    // teamScores), for the front page's BiS sort; none where WoWSims has no weights for the
+    // spec, and none for healers: most healing sims have none, so the page says Healer for all
+    // (user, 2026-12-03)
+    const healer = simRole(row.spec?.folder) === 'healer';
+    if (scored(row) && row.bis.share != null && !healer) member.score = Math.round(row.bis.share * 1e4) / 1e4;
     // Their sim's page in WoWSims ("warrior/dps": the spec folder under ui/specs, which is the
     // sim's path), for the open view's WoWSims link; none where WoWSims has no sim for the spec
     if (row.spec?.folder) member.sim = row.spec.folder.replace(/^specs\//, '');
