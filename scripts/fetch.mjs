@@ -293,16 +293,16 @@ if (cfg.modelviewer) {
   console.log(`Display IDs known for ${shown.filter((g) => g.display != null).length} of ${shown.length} items the 3D characters wear.`);
 }
 
-// Gear in the raid role (config.json's roles), for the Pre-BiS page: a healer levelling or
-// farming as feral shouldn't be measured in feral gear. Taken whenever Blizzard's spec is the
-// role's (inRole), else the last run's kept; when it was seen ({ at, gear }, without the 3D
-// fields). Only for raiders with a role
-const MODEL_FIELDS = new Set(['modelSlot', 'modelItem', 'display']);
+// Gear in the raid role (config.json's roles): a healer levelling or farming as feral, or a
+// fury warrior tanking a dungeon, is shown, scored and simmed in the gear last seen in their
+// raid spec (outOfRoleGear). Taken whenever Blizzard's spec is the role's (inRole), else the
+// last run's kept: { at, gear, ilvl }, the gear with its 3D fields (the open view dresses
+// the character in it) and Blizzard's item level for it, which the items alone don't give
+// exactly. Only for raiders with a role
 for (const m of members) {
   if (!roleOf(m, cfg)) continue;
   if (m.gear && inRole(m, cfg)) {
-    const gear = m.gear.map((g) => Object.fromEntries(Object.entries(g).filter(([k]) => !MODEL_FIELDS.has(k))));
-    m.roleGear = { at: new Date().toISOString(), gear };
+    m.roleGear = { at: new Date().toISOString(), gear: m.gear, ...(m.ilvl && { ilvl: m.ilvl }) };
   } else if (before.get(m.slug)?.roleGear) m.roleGear = before.get(m.slug).roleGear;
 }
 
@@ -363,11 +363,11 @@ if (loot) {
   const config = { ...cfg, faction: roster.guild.faction?.name };
   const { rows } = lootTable({ loot, members, seen: null, phase: actingPhase(loot, config), config });
   const bySlug = new Map(members.map((m) => [m.slug, m]));
-  // Against what they wear now, which the open view shows the hints on: a raider out of
-  // their role is scored in the gear last seen in it (tracked), not what they have on
+  // Against the gear the open view shows the hints on: a raider out of their role is shown and
+  // scored in the gear last seen in it (tracked, outOfRoleGear), not what they have on
   for (const row of rows) {
     const member = bySlug.get(row.member.slug);
-    const picks = enchantPicks(loot, { ...row, member }, config);
+    const picks = enchantPicks(loot, row, config);
     if (Object.keys(picks).length) member.bisEnchants = picks;
     const slots = rowEnchantSlots(loot, row, config);
     if (slots) member.enchantSlots = slots;

@@ -238,15 +238,20 @@ const pictureHtml = (m) => (m.render
 
 // A link that opens the gear shown here in their WoWSims sim (wowsims-link.mjs), in a new
 // tab: under the picture, on phones after the gear; none without a sim for their spec
-// The sim is their raid spec's (m.sim), so out of role it gets the gear last seen in that
-// spec, as their BiS % does, and the title says so: it isn't the gear the view shows
+// The gear the view shows: out of role, the raid spec's (inRaidGear), which is the sim's (m.sim)
 function renderSimLink(m) {
-  const saved = outOfRoleGear(m, config);
-  const href = simLink(wowsimsBase(config.wowsims), saved ? { ...m, gear: saved.gear } : m);
-  if (!href) return '';
-  const day = saved && new Date(saved.at).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
-  const title = saved ? `Åpne ${raidSpec(m, config).replace(' Combat', '')}-gearet i WoWSims (sist sett ${day})` : 'Åpne gearet i WoWSims';
-  return `<a class="pill-button doll-sim" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(title)}">WoWSims${tabler('arrowUpRight', 'pill-button__icon')}</a>`;
+  const href = simLink(wowsimsBase(config.wowsims), m);
+  return href
+    ? `<a class="pill-button doll-sim" href="${esc(href)}" target="_blank" rel="noopener" title="Åpne gearet i WoWSims">WoWSims${tabler('arrowUpRight', 'pill-button__icon')}</a>`
+    : '';
+}
+
+// Out of role, which gear the view shows and when it was seen: "Fury-gear, sist sett 29. nov."
+// Under the item level, over the picture; on phones (no picture) above the gear
+function renderRaidGear(m) {
+  if (!m.raidGear) return '';
+  const day = new Date(m.raidGear.at).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
+  return `<p class="doll-note${m.ilvl ? '' : ' is-top'}">${esc(m.raidGear.spec)}-gear, sist sett ${day}</p>`;
 }
 
 // figureReady: false while the character picture is still loading, which puts hopping dots
@@ -265,7 +270,7 @@ function renderDetail(m, st, figureReady = true) {
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
     <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}${m.ilvl ? `<span class="doll-ilvl"><b>${m.ilvl}</b> ilvl</span>` : ''}</div>
     <div class="doll-col right">${col(PAPERDOLL.right)}<div class="jewellery">${col(PAPERDOLL.jewellery)}</div></div>
-    ${renderSimLink(m)}
+    ${renderRaidGear(m)}${renderSimLink(m)}
   </div>${renderTalents(m)}${renderParses(m)}</div>`;
 }
 
@@ -914,6 +919,21 @@ async function loadRoster() {
   return { text, data: JSON.parse(text), config: cfg };
 }
 
+// A raider out of their role (an elemental shaman healing a dungeon, a fury warrior tanking
+// one) is shown in the gear last seen in their raid spec, as their BiS %, Pre-BiS and the
+// WoWSims link have it (outOfRoleGear): its items, its item level (Blizzard's, saved with it;
+// none where it wasn't) and, where it was saved with its looks, the 3D character in it.
+// m.raidGear says so in the open view; m.worn keeps what they have on (user, 2026-12-03)
+function inRaidGear(m) {
+  const saved = outOfRoleGear(m, config);
+  if (!saved) return;
+  m.worn = { gear: m.gear, ilvl: m.ilvl };
+  m.raidGear = { spec: raidSpec(m, config).replace(' Combat', ''), at: saved.at };
+  if (!saved.gear.some((g) => g.display)) m.modelGear = m.gear;
+  m.gear = saved.gear;
+  m.ilvl = saved.ilvl ?? null;
+}
+
 // Everything drawn from roster.json but the list itself: on the first load, and again when
 // a newer file comes in
 let rosterText = '';
@@ -921,7 +941,7 @@ function useRoster(next) {
   rosterText = next.text;
   data = next.data;
   config = next.config;
-  data.members.forEach((m) => (m._stats = stats(m)));
+  data.members.forEach((m) => { inRaidGear(m); m._stats = stats(m); });
 
   document.title = data.guild.name;
   $('#guild-name').textContent = data.guild.name;

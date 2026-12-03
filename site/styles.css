@@ -932,6 +932,15 @@ button { -webkit-user-select: none; user-select: none; }
   .doll-sim:hover { background: linear-gradient(var(--field-hover), var(--field-hover)), var(--row-surface, var(--surface)); }
 }
 .doll-ilvl b { color: var(--bone); font-weight: 500; font-variant-numeric: tabular-nums; }
+/* Out of role, which gear is shown (app.js renderRaidGear): the item level's line under it, in
+   its muted style, over the picture's top (the figure's cell, like the WoWSims link at its
+   foot) and as clear of the character for dragging. is-top: no item level above it */
+.doll-note {
+  grid-area: 1 / 2; align-self: start; justify-self: center; position: relative;
+  margin: 20px 0 0; color: var(--muted); font-size: 14px; line-height: 20px; text-align: center;
+  pointer-events: none; user-select: none;
+}
+.doll-note.is-top { margin-top: 0; }
 
 /* Parse colours (Warcraft Logs' brackets, see app.js): the class sets --parse, .parse uses it */
 .parse { color: var(--parse); }
@@ -1928,8 +1937,10 @@ button { -webkit-user-select: none; user-select: none; }
   .slot-text { flex: 1 1 auto; min-width: 0; max-width: none; }
   .doll-figure { display: none; }
   /* 16 above it, as between the gear groups (8 gap + 8) */
-  .doll-col.left, .doll-col.right, .doll-sim { grid-area: auto; }
+  .doll-col.left, .doll-col.right, .doll-sim, .doll-note { grid-area: auto; }
   .doll-sim { justify-self: start; margin-top: 8px; }
+  /* Above the gear, its first line */
+  .doll-note { order: -1; justify-self: start; margin: 0; text-align: left; }
   /* 8px between icons: rows are exactly icon height, text tightened to fit two lines in 32px */
   .doll .icon { width: 32px; height: 32px; }
   .slot { min-height: 32px; }

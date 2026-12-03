@@ -22,7 +22,8 @@ export function modelOf(m, env) {
   return {
     env,
     id,
-    items: (m.gear || []).filter((g) => g.modelSlot && g.display).map((g) => [g.modelSlot, g.display]),
+    // m.modelGear: what they have on, where the gear shown was saved without its looks (app.js inRaidGear)
+    items: (m.modelGear || m.gear || []).filter((g) => g.modelSlot && g.display).map((g) => [g.modelSlot, g.display]),
     options: m.look.custom.map(([optionId, choiceId]) => ({ optionId, choiceId })),
   };
 }
