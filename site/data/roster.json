@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-03T18:18:11.318Z",
- "checkedAt": "2026-12-03T18:18:11.318Z",
+ "updatedAt": "2026-12-03T19:18:20.109Z",
+ "checkedAt": "2026-12-03T19:18:20.109Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3706,8 +3706,8 @@
     }
    ],
    "ilvl": 53,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/99/5707107-avatar.jpg",
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/99/5707107-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/99/5707107-avatar.jpg",
    "spec": {
     "name": "Restoration",
     "trees": "Restoration 33, Balance 18"
@@ -8629,23 +8629,24 @@
     }
    ],
    "ilvl": 6,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/139/116921483-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/139/116921483-avatar.jpg",
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/139/116921483-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/139/116921483-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 15, Demonology 7"
+    "trees": "Affliction 16, Demonology 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 15,
+      "Affliction": 16,
       "Demonology": 7
      },
      "taken": {
       "135430": 2,
       "135437": 5,
+      "135447": 1,
       "135448": 3,
       "135449": 2,
       "135451": 2,
@@ -11941,6 +11942,12 @@
      "icon": "135469"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 19812,
+     "since": "2026-12-03T19:18:08.545Z"
+    }
+   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/125/10510205-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/125/10510205-avatar.jpg",
@@ -12522,18 +12529,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 8210,
-     "name": "Wild Leather Shoulders of the Gorilla",
+     "id": 10125,
+     "name": "Ornate Pauldrons of the Bear",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
+     "ilvl": 56,
      "modelSlot": 3,
-     "icon": "135049",
-     "display": 9562
+     "icon": "135033",
+     "display": 15663
     },
     {
      "slot": "SHIRT",
@@ -12627,31 +12634,31 @@
     },
     {
      "slot": "HANDS",
-     "id": 270075,
-     "name": "Fists of Impending Doom",
-     "quality": "UNCOMMON",
+     "id": 20369,
+     "name": "Azurite Fists",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 52,
      "modelSlot": 10,
-     "icon": "132946",
-     "display": 16681
+     "icon": "132964",
+     "display": 32890
     },
     {
      "slot": "FINGER_1",
-     "id": 11118,
-     "name": "Archaedic Stone of the Sorcerer",
+     "id": 10634,
+     "name": "Mindseye Circle",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
-     "icon": "135241"
+     "ilvl": 46,
+     "icon": "133352"
     },
     {
      "slot": "FINGER_2",
@@ -12703,9 +12710,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 52,
-     "modelSlot": 16,
-     "icon": "133757",
-     "display": 15121
+     "icon": "133757"
     },
     {
      "slot": "MAIN_HAND",
@@ -12735,21 +12740,36 @@
      "set": null,
      "ilvl": 10,
      "icon": "134919"
+    },
+    {
+     "slot": "TABARD",
+     "id": 5976,
+     "name": "Guild Tabard",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 19,
+     "icon": "135026",
+     "display": 736793
     }
    ],
-   "ilvl": 50,
+   "ilvl": 51,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/228/3482596-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/228/3482596-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 31, Restoration 11"
+    "trees": "Enhancement 32, Restoration 11"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 31,
+      "Enhancement": 32,
       "Restoration": 11
      },
      "taken": {
@@ -12758,7 +12778,7 @@
       "134195": 3,
       "134196": 2,
       "134201": 1,
-      "134202": 3,
+      "134202": 4,
       "134203": 2,
       "134204": 1,
       "134205": 2,
@@ -14150,7 +14170,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T18:18:10.490Z",
+    "at": "2026-12-03T19:18:16.410Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14731,8 +14751,8 @@
     }
    ],
    "ilvl": 37,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/201/6873801-avatar.jpg",
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/201/6873801-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/201/6873801-avatar.jpg",
    "spec": {
     "name": "Arms",
     "trees": "Arms 31, Fury 10"
@@ -15191,7 +15211,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T18:18:10.490Z",
+    "at": "2026-12-03T19:18:16.410Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15917,18 +15937,14 @@
     }
    ],
    "held": {
-    "MAIN_HAND": {
-     "id": 19022,
-     "since": "2026-12-02T22:18:12.564Z"
-    },
     "TRINKET_1": {
      "id": 11122,
      "since": "2026-12-03T15:42:51.222Z"
     }
    },
    "ilvl": 57,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/167/11371687-avatar.jpg",
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/167/11371687-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/167/11371687-avatar.jpg",
    "spec": {
     "name": "Guardian",
     "trees": "Feral Combat 32, Restoration 10, Balance 9"
@@ -17765,18 +17781,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 6565,
-     "name": "Shimmering Gloves of Frozen Wrath",
+     "id": 4319,
+     "name": "Azure Silk Gloves",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 22,
+     "ilvl": 29,
      "modelSlot": 10,
-     "icon": "132950",
-     "display": 16793
+     "icon": "132951",
+     "display": 11226
     },
     {
      "slot": "FINGER_1",
@@ -17862,29 +17878,30 @@
      "icon": "135144"
     }
    ],
-   "ilvl": 22,
+   "ilvl": 23,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/17/17495825-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/17/17495825-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 16"
+    "trees": "Frost 17"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 16
+      "Frost": 17
      },
      "taken": {
       "135297": 1,
       "135299": 1,
+      "135300": 1,
       "135301": 3,
       "135302": 1,
       "135305": 2,
       "135306": 3,
       "135308": 3,
-      "135309": 2
+      "135310": 2
      }
     }
    ],
@@ -20390,7 +20407,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T18:18:10.490Z",
+    "at": "2026-12-03T19:18:16.410Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20952,7 +20969,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/228/18520804-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 35, Retribution 11"
+    "trees": "Protection 35, Retribution 12"
    },
    "talents": [
     {
@@ -20960,7 +20977,7 @@
      "name": "Protection",
      "points": {
       "Protection": 35,
-      "Retribution": 11
+      "Retribution": 12
      },
      "taken": {
       "135150": 1,
@@ -20972,7 +20989,7 @@
       "135159": 3,
       "135161": 5,
       "135163": 3,
-      "135229": 1,
+      "135229": 2,
       "135231": 3,
       "135235": 2,
       "135237": 5,
@@ -22921,8 +22938,8 @@
     }
    ],
    "ilvl": 23,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/51/14052659-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/51/14052659-avatar.jpg",
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/51/14052659-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/51/14052659-avatar.jpg",
    "spec": {
     "name": "Frost",
     "trees": "Frost 23, Arcane 2"
@@ -25508,7 +25525,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T18:18:10.490Z",
+    "at": "2026-12-03T19:18:16.410Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26729,83 +26746,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-12-02T14:18:17.652Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrtryne-daddystate": 56,
-    "baal-roch": 37,
-    "bikso-corpserun": 60,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 33,
-    "ekta-pus": 33,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "ex-feris": 36,
-    "ex-lue": 35,
-    "ex-nocte": 15,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 52,
-    "faxe-kandi": 27,
-    "fez-kriger": 18,
-    "fezeles-il": 60,
-    "flexi-jr": 55,
-    "frosted-inflames": 13,
-    "funeral-planner": 59,
-    "ginger-marstein": 8,
-    "glim-rande": 23,
-    "gnar-jungle": 29,
-    "grieg-orius": 39,
-    "grimgors-ardboyz": 33,
-    "grisner-lifestomper": 60,
-    "gul-vik": 25,
-    "gull-salami": 29,
-    "henth-eh": 60,
-    "holy-xx": 60,
-    "hvetemel-gibson": 28,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 50,
-    "kefir-peon": 51,
-    "kefir-warrior": 52,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "lib-nes": 45,
-    "lib-nis": 60,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 25,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 53,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 40,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 34,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 54,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 50,
-    "senpraks-hammer": 33,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 53,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 59,
-    "wayover-time": 54,
-    "went-raw": 47
-   }
-  },
   {
    "at": "2026-12-02T18:18:27.943Z",
    "levels": {
