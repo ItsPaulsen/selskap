@@ -1,6 +1,6 @@
 import {
   STALE_DAYS, needsEnchant, ENCHANTABLE, isRaider, atMaxLevel, behindBy, behindXpShare, teamMedian, teamLevels, levelling,
-  officerLists, KIT_DAYS,
+  officerLists, KIT_DAYS, outOfRoleGear, specName as raidSpec,
 } from './officer-rules.mjs';
 import { CLASSES, classIcon, TALENT_TREES, specIcon } from './classes.mjs';
 import { linkedMember } from './links.mjs';
@@ -233,11 +233,15 @@ const pictureHtml = (m) => (m.render
 
 // A link that opens the gear shown here in their WoWSims sim (wowsims-link.mjs), in a new
 // tab: under the picture, on phones after the gear; none without a sim for their spec
+// The sim is their raid spec's (m.sim), so out of role it gets the gear last seen in that
+// spec, as their BiS % does, and the title says so: it isn't the gear the view shows
 function renderSimLink(m) {
-  const href = simLink(wowsimsBase(config.wowsims), m);
-  return href
-    ? `<a class="pill-button doll-sim" href="${esc(href)}" target="_blank" rel="noopener" title="Åpne gearet i WoWSims">WoWSims${tabler('arrowUpRight', 'pill-button__icon')}</a>`
-    : '';
+  const saved = outOfRoleGear(m, config);
+  const href = simLink(wowsimsBase(config.wowsims), saved ? { ...m, gear: saved.gear } : m);
+  if (!href) return '';
+  const day = saved && new Date(saved.at).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
+  const title = saved ? `Åpne ${raidSpec(m, config).replace(' Combat', '')}-gearet i WoWSims (sist sett ${day})` : 'Åpne gearet i WoWSims';
+  return `<a class="pill-button doll-sim" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(title)}">WoWSims${tabler('arrowUpRight', 'pill-button__icon')}</a>`;
 }
 
 // figureReady: false while the character picture is still loading, which puts hopping dots

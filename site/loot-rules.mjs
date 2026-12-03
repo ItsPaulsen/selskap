@@ -11,7 +11,7 @@
 //
 // Slots are WoWSims' order, the same as GEAR_SLOTS (HEAD … RANGED).
 
-import { GEAR_SLOTS, isRaider, atMaxLevel, inRole, roleOf, specName } from './officer-rules.mjs';
+import { GEAR_SLOTS, isRaider, atMaxLevel, roleOf, specName, outOfRoleGear } from './officer-rules.mjs';
 import { pickSet, setWords, wowsimsSpec, itemGroup, raidToken, PRE_RAID } from './loot-specs.mjs';
 
 const DAY = 864e5;
@@ -37,7 +37,7 @@ export function lastReset(region, now) {
 // roles) who's in another spec now (a healer farming as feral) is measured in the gear last
 // seen in their role (m.roleGear, from the fetch), where there is some
 export const tracked = (members, config) => members.filter((m) => isRaider(m, config.gearMinLevel) && atMaxLevel(m, config))
-  .map((m) => (m.roleGear && roleOf(m, config) && !inRole(m, config) ? { ...m, gear: m.roleGear.gear } : m));
+  .map((m) => { const saved = outOfRoleGear(m, config); return saved ? { ...m, gear: saved.gear } : m; });
 
 // Whether an item is out in the game yet. WoWSims has every phase's items, the old raids' loot
 // and rank 14 among them: an item from a later phase (WoWSims' item.phase) than the game's
