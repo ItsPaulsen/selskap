@@ -932,12 +932,12 @@ button { -webkit-user-select: none; user-select: none; }
   .doll-sim:hover { background: linear-gradient(var(--field-hover), var(--field-hover)), var(--row-surface, var(--surface)); }
 }
 .doll-ilvl b { color: var(--bone); font-weight: 500; font-variant-numeric: tabular-nums; }
-/* Out of role, which gear is shown (app.js renderRaidGear): the item level's line under it, in
-   its muted style, over the picture's top (the figure's cell, like the WoWSims link at its
+/* Out of role, which gear is shown (app.js renderRaidGear): under the item level, smaller (12/16, as a row's sub line; user, 2026-12-03) and
+   muted, over the picture's top (the figure's cell, like the WoWSims link at its
    foot) and as clear of the character for dragging. is-top: no item level above it */
 .doll-note {
   grid-area: 1 / 2; align-self: start; justify-self: center; position: relative;
-  margin: 20px 0 0; color: var(--muted); font-size: 14px; line-height: 20px; text-align: center;
+  margin: 20px 0 0; color: var(--muted); font-size: 12px; line-height: 16px; text-align: center;
   pointer-events: none; user-select: none;
 }
 .doll-note.is-top { margin-top: 0; }
