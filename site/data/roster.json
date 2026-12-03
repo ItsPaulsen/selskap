@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-03T01:18:19.669Z",
- "checkedAt": "2026-12-03T01:18:19.669Z",
+ "updatedAt": "2026-12-03T02:18:11.082Z",
+ "checkedAt": "2026-12-03T02:18:11.082Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2013,16 +2013,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 17045,
-     "name": "Blood of the Martyr",
+     "id": 272406,
+     "name": "Channeler's Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "133367"
+     "ilvl": 65,
+     "icon": "133366"
     },
     {
      "slot": "TRINKET_1",
@@ -6362,12 +6362,45 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/142/2716046-avatar.jpg",
    "spec": {
-    "name": "Subtlety",
-    "trees": "Subtlety 32, Combat 19"
+    "name": "Combat",
+    "trees": "Combat 30, Assassination 21"
    },
    "talents": [
     {
      "active": true,
+     "name": "Combat",
+     "points": {
+      "Combat": 30,
+      "Assassination": 21
+     },
+     "taken": {
+      "135238": 3,
+      "135242": 1,
+      "135244": 4,
+      "135245": 1,
+      "135246": 2,
+      "135248": 1,
+      "135250": 1,
+      "135251": 3,
+      "135252": 5,
+      "135256": 2,
+      "135257": 1,
+      "135258": 1,
+      "135260": 3,
+      "135262": 2,
+      "135266": 2,
+      "135267": 3,
+      "135268": 1,
+      "135269": 3,
+      "135270": 5,
+      "135271": 2,
+      "135289": 2,
+      "138268": 1,
+      "145965": 2
+     }
+    },
+    {
+     "active": false,
      "name": "Subtlety",
      "points": {
       "Subtlety": 32,
@@ -6400,39 +6433,6 @@
       "138268": 1,
       "142618": 1,
       "142619": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Combat",
-     "points": {
-      "Combat": 30,
-      "Assassination": 21
-     },
-     "taken": {
-      "135238": 3,
-      "135242": 1,
-      "135244": 4,
-      "135245": 1,
-      "135246": 2,
-      "135248": 1,
-      "135250": 1,
-      "135251": 3,
-      "135252": 5,
-      "135256": 2,
-      "135257": 1,
-      "135258": 1,
-      "135260": 3,
-      "135262": 2,
-      "135266": 2,
-      "135267": 3,
-      "135268": 1,
-      "135269": 3,
-      "135270": 5,
-      "135271": 2,
-      "135289": 2,
-      "138268": 1,
-      "145965": 2
      }
     }
    ],
@@ -13540,7 +13540,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T01:18:17.185Z",
+    "at": "2026-12-03T02:18:10.314Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14549,7 +14549,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T01:18:17.186Z",
+    "at": "2026-12-03T02:18:10.315Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16675,7 +16675,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T01:18:17.186Z",
+    "at": "2026-12-03T02:18:10.315Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19567,7 +19567,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T01:18:17.185Z",
+    "at": "2026-12-03T02:18:10.314Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20598,7 +20598,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T01:18:17.186Z",
+    "at": "2026-12-03T02:18:10.315Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22403,7 +22403,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (3/8)",
+     "set": "Shadowcraft Armor (2/8)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135038",
@@ -22426,34 +22426,34 @@
     },
     {
      "slot": "CHEST",
-     "id": 16721,
-     "name": "Shadowcraft Tunic",
-     "quality": "RARE",
+     "id": 252483,
+     "name": "Dawn Armor",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Shadowcraft Armor (3/8)",
-     "ilvl": 63,
+     "enchant": "All Stats +3",
+     "enchantId": 928,
+     "set": null,
+     "ilvl": 61,
      "modelSlot": 5,
      "modelItem": 16721,
-     "icon": "132722",
+     "icon": "132723",
      "display": 15607
     },
     {
      "slot": "WAIST",
-     "id": 16713,
-     "name": "Shadowcraft Belt",
-     "quality": "RARE",
+     "id": 272395,
+     "name": "Assassin's Waistguard",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (3/8)",
-     "ilvl": 58,
+     "set": null,
+     "ilvl": 60,
      "modelSlot": 6,
-     "icon": "132492",
-     "display": 14853
+     "icon": "132515",
+     "display": 34699
     },
     {
      "slot": "LEGS",
@@ -22489,18 +22489,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 226830,
-     "name": "Darkmantle Bracers",
+     "id": 16710,
+     "name": "Shadowcraft Bracers",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Darkmantle Armor (1/8)",
-     "ilvl": 65,
+     "set": "Shadowcraft Armor (2/8)",
+     "ilvl": 57,
      "modelSlot": 9,
      "icon": "132606",
-     "display": 34685
+     "display": 15609
     },
     {
      "slot": "HANDS",
@@ -22576,8 +22576,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+5 Agility",
+     "enchantId": 7667,
      "set": null,
      "ilvl": 65,
      "modelSlot": 16,
@@ -22643,9 +22643,9 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 60,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/237/11495149-avatar.jpg",
+   "ilvl": 59,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6940/237/11495149-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/237/11495149-avatar.jpg",
    "spec": {
     "name": "Combat",
     "trees": "Combat 30, Assassination 21"
@@ -25592,82 +25592,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-12-01T22:18:22.714Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrtryne-daddystate": 56,
-    "baal-roch": 37,
-    "bikso-corpserun": 60,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 32,
-    "ekta-pus": 32,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "ex-feris": 35,
-    "ex-lue": 35,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 51,
-    "faxe-kandi": 27,
-    "fez-kriger": 18,
-    "fezeles-il": 60,
-    "flexi-jr": 55,
-    "frosted-inflames": 13,
-    "funeral-planner": 59,
-    "ginger-marstein": 8,
-    "glim-rande": 23,
-    "gnar-jungle": 29,
-    "grieg-orius": 39,
-    "grimgors-ardboyz": 33,
-    "grisner-lifestomper": 60,
-    "gul-vik": 25,
-    "gull-salami": 29,
-    "henth-eh": 60,
-    "holy-xx": 60,
-    "hvetemel-gibson": 28,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 50,
-    "kefir-peon": 51,
-    "kefir-warrior": 51,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "lib-nes": 45,
-    "lib-nis": 60,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 25,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 53,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 39,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 34,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 53,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 50,
-    "senpraks-hammer": 33,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 53,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 57,
-    "wayover-time": 54,
-    "went-raw": 46
-   }
-  },
   {
    "at": "2026-12-02T02:17:58.361Z",
    "levels": {
