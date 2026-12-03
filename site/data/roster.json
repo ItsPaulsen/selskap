@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-03T15:24:02.772Z",
- "checkedAt": "2026-12-03T15:24:02.772Z",
+ "updatedAt": "2026-12-03T15:34:18.779Z",
+ "checkedAt": "2026-12-03T15:34:18.779Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2210,7 +2210,54 @@
      ]
     ]
    },
-   "sim": "shaman/restoration"
+   "bisEnchants": {
+    "HEAD": {
+     "name": "Arcanum of Focus",
+     "gives": "Healing and Spell Damage +8"
+    },
+    "NECK": {
+     "name": "Spell Power",
+     "gives": "Healing and Spell Damage +6"
+    },
+    "CHEST": {
+     "name": "Mystic Rugged Armor Kit",
+     "gives": "Healing and Spell Damage +6 and Armor +40"
+    },
+    "WRIST": {
+     "name": "Greater Spellpower",
+     "gives": "Healing and Spell Damage +16"
+    },
+    "HANDS": {
+     "name": "Natural Power",
+     "gives": "Nature Damage +20"
+    },
+    "LEGS": {
+     "name": "Arcanum of Focus",
+     "gives": "Healing and Spell Damage +8",
+     "weaker": true
+    },
+    "FEET": {
+     "name": "Mystic Rugged Armor Kit",
+     "gives": "Healing and Spell Damage +6 and Armor +40"
+    },
+    "MAIN_HAND": {
+     "name": "Spellblasting",
+     "gives": "Healing and Spell Damage +65",
+     "differs": true
+    }
+   },
+   "enchantSlots": [
+    "HEAD",
+    "NECK",
+    "CHEST",
+    "WRIST",
+    "HANDS",
+    "LEGS",
+    "FEET",
+    "MAIN_HAND"
+   ],
+   "score": 0.5877,
+   "sim": "shaman/elemental"
   },
   {
    "id": 48366544,
@@ -13535,7 +13582,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T15:24:01.934Z",
+    "at": "2026-12-03T15:34:17.714Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14546,7 +14593,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T15:24:01.934Z",
+    "at": "2026-12-03T15:34:17.715Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16672,7 +16719,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T15:24:01.934Z",
+    "at": "2026-12-03T15:34:17.714Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19568,7 +19615,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T15:24:01.934Z",
+    "at": "2026-12-03T15:34:17.714Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24603,6 +24650,233 @@
      ]
     ]
    },
+   "roleGear": {
+    "at": "2026-12-03T15:34:17.714Z",
+    "gear": [
+     {
+      "slot": "HEAD",
+      "id": 16727,
+      "name": "Lightforge Helm",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Plate",
+      "enchant": null,
+      "enchantId": null,
+      "set": "Lightforge Armor (5/8)",
+      "ilvl": 62,
+      "icon": "133076"
+     },
+     {
+      "slot": "NECK",
+      "id": 279833,
+      "name": "Courier's Clasp",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 55,
+      "icon": "133302"
+     },
+     {
+      "slot": "SHOULDER",
+      "id": 16729,
+      "name": "Lightforge Spaulders",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Plate",
+      "enchant": null,
+      "enchantId": null,
+      "set": "Lightforge Armor (5/8)",
+      "ilvl": 60,
+      "icon": "135041"
+     },
+     {
+      "slot": "SHIRT",
+      "id": 6125,
+      "name": "Brawler's Harness",
+      "quality": "COMMON",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 1,
+      "icon": "132719"
+     },
+     {
+      "slot": "CHEST",
+      "id": 12108,
+      "name": "Basaltscale Armor",
+      "quality": "UNCOMMON",
+      "itemClass": 4,
+      "subclass": "Mail",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 58,
+      "icon": "132638"
+     },
+     {
+      "slot": "WAIST",
+      "id": 16723,
+      "name": "Lightforge Belt",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Plate",
+      "enchant": null,
+      "enchantId": null,
+      "set": "Lightforge Armor (5/8)",
+      "ilvl": 58,
+      "icon": "132500"
+     },
+     {
+      "slot": "LEGS",
+      "id": 10280,
+      "name": "Emerald Legplates of the Knight",
+      "quality": "UNCOMMON",
+      "itemClass": 4,
+      "subclass": "Plate",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 59,
+      "icon": "134583"
+     },
+     {
+      "slot": "FEET",
+      "id": 14616,
+      "name": "Bloodmail Boots",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Mail",
+      "enchant": null,
+      "enchantId": null,
+      "set": "Bloodmail Regalia (1/5)",
+      "ilvl": 61,
+      "icon": "132535"
+     },
+     {
+      "slot": "WRIST",
+      "id": 16722,
+      "name": "Lightforge Bracers",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Plate",
+      "enchant": null,
+      "enchantId": null,
+      "set": "Lightforge Armor (5/8)",
+      "ilvl": 57,
+      "icon": "132613"
+     },
+     {
+      "slot": "HANDS",
+      "id": 16724,
+      "name": "Lightforge Gauntlets",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Plate",
+      "enchant": null,
+      "enchantId": null,
+      "set": "Lightforge Armor (5/8)",
+      "ilvl": 59,
+      "icon": "132953"
+     },
+     {
+      "slot": "FINGER_1",
+      "id": 12545,
+      "name": "Eye of Orgrimmar",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 60,
+      "icon": "133347"
+     },
+     {
+      "slot": "FINGER_2",
+      "id": 17768,
+      "name": "Woodseed Hoop",
+      "quality": "UNCOMMON",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 49,
+      "icon": "133360"
+     },
+     {
+      "slot": "TRINKET_1",
+      "id": 13965,
+      "name": "Blackhand's Breadth",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 63,
+      "icon": "133604"
+     },
+     {
+      "slot": "TRINKET_2",
+      "id": 11815,
+      "name": "Hand of Justice",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 58,
+      "icon": "133434"
+     },
+     {
+      "slot": "BACK",
+      "id": 11623,
+      "name": "Spritecaster Cape",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Cloth",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 52,
+      "icon": "133772"
+     },
+     {
+      "slot": "MAIN_HAND",
+      "id": 1982,
+      "name": "Nightblade",
+      "quality": "EPIC",
+      "itemClass": 2,
+      "subclass": "Sword",
+      "enchant": "Fiery Weapon",
+      "enchantId": 803,
+      "set": null,
+      "ilvl": 44,
+      "twoHand": true,
+      "icon": "135272"
+     },
+     {
+      "slot": "RANGED",
+      "id": 22400,
+      "name": "Libram of Truth",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Libram",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 57,
+      "icon": "134917"
+     }
+    ]
+   },
    "bisEnchants": {
     "HEAD": {
      "name": "Arcanum of Rapidity",
@@ -24853,16 +25127,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 17774,
-     "name": "Mark of the Chosen",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
-     "icon": "133441"
+     "ilvl": 51,
+     "icon": "134891"
     },
     {
      "slot": "BACK",
