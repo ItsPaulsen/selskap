@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-03T10:18:18.666Z",
- "checkedAt": "2026-12-03T10:18:18.666Z",
+ "updatedAt": "2026-12-03T11:18:14.024Z",
+ "checkedAt": "2026-12-03T11:18:14.024Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -479,7 +479,8 @@
     "FEET",
     "MAIN_HAND",
     "OFF_HAND"
-   ]
+   ],
+   "score": 0.9215
   },
   {
    "id": 3829459,
@@ -2254,7 +2255,8 @@
     "LEGS",
     "FEET",
     "MAIN_HAND"
-   ]
+   ],
+   "score": 0.8856
   },
   {
    "id": 48366544,
@@ -3922,7 +3924,8 @@
     "LEGS",
     "FEET",
     "MAIN_HAND"
-   ]
+   ],
+   "score": 0.9276
   },
   {
    "id": 126489093,
@@ -4560,6 +4563,21 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "SHOULDER",
+     "id": 10287,
+     "name": "Greenweave Mantle of the Hierophant",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "modelSlot": 3,
+     "icon": "135044",
+     "display": 16470
+    },
+    {
      "slot": "SHIRT",
      "id": 53,
      "name": "Neophyte's Shirt",
@@ -4591,8 +4609,8 @@
     },
     {
      "slot": "WAIST",
-     "id": 6539,
-     "name": "Willow Belt of Arcane Wrath",
+     "id": 9799,
+     "name": "Ivycloth Sash of the Sorcerer",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
@@ -4601,8 +4619,8 @@
      "set": null,
      "ilvl": null,
      "modelSlot": 6,
-     "icon": "132494",
-     "display": 8347
+     "icon": "132514",
+     "display": 28477
     },
     {
      "slot": "LEGS",
@@ -4636,33 +4654,33 @@
     },
     {
      "slot": "WRIST",
-     "id": 14160,
-     "name": "Pagan Bands of the Eagle",
+     "id": 14177,
+     "name": "Watcher's Cuffs of the Hierophant",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 19,
+     "ilvl": null,
      "modelSlot": 9,
-     "icon": "132610",
-     "display": 11145
+     "icon": "132605",
+     "display": 11188
     },
     {
      "slot": "HANDS",
-     "id": 4310,
-     "name": "Heavy Woolen Gloves",
+     "id": 4318,
+     "name": "Gloves of Meditation",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 17,
+     "ilvl": 26,
      "modelSlot": 10,
      "icon": "132939",
-     "display": 11036
+     "display": 4620
     },
     {
      "slot": "FINGER_1",
@@ -4679,84 +4697,85 @@
     },
     {
      "slot": "BACK",
-     "id": 4701,
-     "name": "Inscribed Cloak",
+     "id": 5343,
+     "name": "Barkeeper's Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": null,
+     "ilvl": 18,
      "modelSlot": 16,
-     "icon": "133763",
-     "display": 23044
+     "icon": "133755",
+     "display": 23088
     },
     {
      "slot": "MAIN_HAND",
-     "id": 2079,
-     "name": "Sergeant's Warhammer of Magic",
+     "id": 15241,
+     "name": "Battle Knife of the Sorcerer",
      "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Dagger",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": null,
      "modelSlot": 21,
-     "icon": "133048",
-     "display": 19637
+     "icon": "135637",
+     "display": 20414
     },
     {
      "slot": "OFF_HAND",
-     "id": 15926,
-     "name": "Spellbinder Orb",
+     "id": 15974,
+     "name": "Pagan Rod of the Sorcerer",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 17,
+     "ilvl": 26,
      "modelSlot": 23,
-     "icon": "134333",
-     "display": 27556
+     "icon": "135144",
+     "display": 5072
     },
     {
      "slot": "RANGED",
-     "id": 11288,
-     "name": "Greater Magic Wand",
+     "id": 8186,
+     "name": "Dire Wand",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
-     "icon": "135144"
+     "ilvl": null,
+     "icon": "135468"
     }
    ],
    "ilvl": null,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/194/126508226-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/194/126508226-avatar.jpg",
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/194/126508226-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/194/126508226-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 13, Discipline 2"
+    "trees": "Shadow Magic 16, Discipline 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 13,
+      "Shadow Magic": 16,
       "Discipline": 2
      },
      "taken": {
+      "135355": 1,
       "135356": 1,
       "135359": 2,
       "135360": 2,
       "135361": 2,
-      "135362": 1,
+      "135362": 3,
       "135363": 5,
       "135380": 2
      }
@@ -6529,7 +6548,8 @@
     "FEET",
     "MAIN_HAND",
     "OFF_HAND"
-   ]
+   ],
+   "score": 0.8584
   },
   {
    "id": 7909648,
@@ -10026,7 +10046,8 @@
     "MAIN_HAND",
     "OFF_HAND",
     "RANGED"
-   ]
+   ],
+   "score": 0.9957
   },
   {
    "id": 6873453,
@@ -10195,16 +10216,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 18469,
-     "name": "Royal Seal of Eldre'Thalas",
+     "id": 19812,
+     "name": "Rune of the Dawn",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 62,
-     "icon": "133443"
+     "ilvl": 61,
+     "icon": "134419"
     },
     {
      "slot": "TRINKET_2",
@@ -13540,7 +13561,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T10:18:17.577Z",
+    "at": "2026-12-03T11:18:11.634Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -13843,7 +13864,8 @@
     "FEET",
     "MAIN_HAND",
     "OFF_HAND"
-   ]
+   ],
+   "score": 0.7787
   },
   {
    "id": 6873801,
@@ -14549,7 +14571,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T10:18:17.578Z",
+    "at": "2026-12-03T11:18:11.634Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16674,7 +16696,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T10:18:17.577Z",
+    "at": "2026-12-03T11:18:11.634Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16899,7 +16921,8 @@
       "icon": "135464"
      }
     ]
-   }
+   },
+   "score": 0.8691
   },
   {
    "id": 17495825,
@@ -19566,7 +19589,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T10:18:17.577Z",
+    "at": "2026-12-03T11:18:11.634Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19842,7 +19865,8 @@
     "LEGS",
     "FEET",
     "MAIN_HAND"
-   ]
+   ],
+   "score": 0.8842
   },
   {
    "id": 18520804,
@@ -20597,7 +20621,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T10:18:17.577Z",
+    "at": "2026-12-03T11:18:11.634Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24259,7 +24283,8 @@
     "FEET",
     "MAIN_HAND",
     "OFF_HAND"
-   ]
+   ],
+   "score": 0.9018
   },
   {
    "id": 2755633,
@@ -24672,7 +24697,8 @@
     "LEGS",
     "FEET",
     "MAIN_HAND"
-   ]
+   ],
+   "score": 0.559
   },
   {
    "id": 2586025,
