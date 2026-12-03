@@ -247,9 +247,12 @@ function renderSimLink(m) {
 }
 
 // Out of role, which gear the view shows and when it was seen: "Fury-gear, sist sett 29. nov."
-// Under the item level, over the picture; on phones (no picture) above the gear
+// Only once it's a raid week old (RAID_GEAR_OLD_DAYS): fresher, it's as good as what they
+// have on, and a date of today or yesterday says nothing (user, 2026-12-03). Under the item
+// level, over the picture; on phones (no picture) above the gear
+const RAID_GEAR_OLD_DAYS = 7;
 function renderRaidGear(m) {
-  if (!m.raidGear) return '';
+  if (!m.raidGear || Date.now() - Date.parse(m.raidGear.at) < RAID_GEAR_OLD_DAYS * 864e5) return '';
   const day = new Date(m.raidGear.at).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
   return `<p class="doll-note${m.ilvl ? '' : ' is-top'}">${esc(m.raidGear.spec)}-gear, sist sett ${day}</p>`;
 }
