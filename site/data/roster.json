@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-03T15:45:02.603Z",
- "checkedAt": "2026-12-03T15:45:02.603Z",
+ "updatedAt": "2026-12-03T15:50:53.310Z",
+ "checkedAt": "2026-12-03T15:50:53.310Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -732,11 +732,13 @@
     },
     "CHEST": {
      "name": "Greater Stats",
-     "gives": "All Stats +4"
+     "gives": "All Stats +4",
+     "weaker": true
     },
     "WRIST": {
      "name": "Superior Strength",
-     "gives": "Strength +9"
+     "gives": "Strength +9",
+     "weaker": true
     },
     "HANDS": {
      "name": "Greater Strength",
@@ -748,7 +750,8 @@
     },
     "FEET": {
      "name": "Greater Agility",
-     "gives": "Agility +7"
+     "gives": "Agility +7",
+     "differs": true
     },
     "MAIN_HAND": {
      "name": "Crusader"
@@ -13907,7 +13910,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T15:45:01.539Z",
+    "at": "2026-12-03T15:50:52.293Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -13946,7 +13949,10 @@
       "enchantId": null,
       "set": null,
       "ilvl": 52,
-      "icon": "135047"
+      "modelSlot": 3,
+      "modelItem": 271754,
+      "icon": "135047",
+      "display": 735658
      },
      {
       "slot": "SHIRT",
@@ -13959,7 +13965,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 1,
-      "icon": "135009"
+      "modelSlot": 4,
+      "icon": "135009",
+      "display": 740276
      },
      {
       "slot": "CHEST",
@@ -13972,7 +13980,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 61,
-      "icon": "132742"
+      "modelSlot": 5,
+      "icon": "132742",
+      "display": 7804
      },
      {
       "slot": "WAIST",
@@ -13985,7 +13995,10 @@
       "enchantId": null,
       "set": "Battlegear of Valor (3/8)",
       "ilvl": 58,
-      "icon": "132523"
+      "modelSlot": 6,
+      "modelItem": 271746,
+      "icon": "132523",
+      "display": 755502
      },
      {
       "slot": "LEGS",
@@ -13998,7 +14011,10 @@
       "enchantId": null,
       "set": null,
       "ilvl": 57,
-      "icon": "134584"
+      "modelSlot": 7,
+      "modelItem": 271752,
+      "icon": "134584",
+      "display": 735661
      },
      {
       "slot": "FEET",
@@ -14011,7 +14027,10 @@
       "enchantId": null,
       "set": "Battlegear of Valor (3/8)",
       "ilvl": 59,
-      "icon": "132584"
+      "modelSlot": 8,
+      "modelItem": 271747,
+      "icon": "132584",
+      "display": 735675
      },
      {
       "slot": "WRIST",
@@ -14024,7 +14043,9 @@
       "enchantId": 1886,
       "set": "Battlegear of Heroism (1/8)",
       "ilvl": 65,
-      "icon": "132617"
+      "modelSlot": 9,
+      "icon": "132617",
+      "display": 684210
      },
      {
       "slot": "HANDS",
@@ -14037,7 +14058,10 @@
       "enchantId": null,
       "set": "Battlegear of Valor (3/8)",
       "ilvl": 59,
-      "icon": "132960"
+      "modelSlot": 10,
+      "modelItem": 271750,
+      "icon": "132960",
+      "display": 735663
      },
      {
       "slot": "FINGER_1",
@@ -14102,7 +14126,10 @@
       "enchantId": null,
       "set": null,
       "ilvl": 60,
-      "icon": "133763"
+      "modelSlot": 16,
+      "modelItem": 271748,
+      "icon": "133763",
+      "display": 735664
      },
      {
       "slot": "MAIN_HAND",
@@ -14115,7 +14142,10 @@
       "enchantId": null,
       "set": null,
       "ilvl": 62,
-      "icon": "132394"
+      "modelSlot": 21,
+      "modelItem": 281293,
+      "icon": "132394",
+      "display": 28458
      },
      {
       "slot": "OFF_HAND",
@@ -14128,7 +14158,10 @@
       "enchantId": null,
       "set": null,
       "ilvl": 60,
-      "icon": "134965"
+      "modelSlot": 14,
+      "modelItem": 9661,
+      "icon": "134965",
+      "display": 20900
      },
      {
       "slot": "RANGED",
@@ -14918,7 +14951,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T15:45:01.540Z",
+    "at": "2026-12-03T15:50:52.294Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14931,7 +14964,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 60,
-      "icon": "133120"
+      "modelSlot": 1,
+      "icon": "133120",
+      "display": 27042
      },
      {
       "slot": "NECK",
@@ -14957,7 +14992,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 54,
-      "icon": "135049"
+      "modelSlot": 3,
+      "icon": "135049",
+      "display": 11622
      },
      {
       "slot": "SHIRT",
@@ -14970,7 +15007,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 1,
-      "icon": "135009"
+      "modelSlot": 4,
+      "icon": "135009",
+      "display": 740276
      },
      {
       "slot": "CHEST",
@@ -14983,7 +15022,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 61,
-      "icon": "132628"
+      "modelSlot": 5,
+      "icon": "132628",
+      "display": 17862
      },
      {
       "slot": "WAIST",
@@ -14996,7 +15037,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 60,
-      "icon": "236918"
+      "modelSlot": 6,
+      "icon": "236918",
+      "display": 684447
      },
      {
       "slot": "LEGS",
@@ -15009,7 +15052,9 @@
       "enchantId": null,
       "set": "Vestments of the Devout (2/8)",
       "ilvl": 61,
-      "icon": "134588"
+      "modelSlot": 7,
+      "icon": "134588",
+      "display": 30424
      },
      {
       "slot": "FEET",
@@ -15022,7 +15067,9 @@
       "enchantId": null,
       "set": "Vestments of the Devout (2/8)",
       "ilvl": 59,
-      "icon": "132539"
+      "modelSlot": 8,
+      "icon": "132539",
+      "display": 30430
      },
      {
       "slot": "WRIST",
@@ -15035,7 +15082,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 61,
-      "icon": "132606"
+      "modelSlot": 9,
+      "icon": "132606",
+      "display": 11654
      },
      {
       "slot": "HANDS",
@@ -15048,7 +15097,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 48,
-      "icon": "132943"
+      "modelSlot": 10,
+      "icon": "132943",
+      "display": 30474
      },
      {
       "slot": "FINGER_1",
@@ -15113,7 +15164,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 61,
-      "icon": "133762"
+      "modelSlot": 16,
+      "icon": "133762",
+      "display": 32371
      },
      {
       "slot": "MAIN_HAND",
@@ -15126,7 +15179,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 63,
-      "icon": "135651"
+      "modelSlot": 21,
+      "icon": "135651",
+      "display": 2669
      },
      {
       "slot": "OFF_HAND",
@@ -15139,7 +15194,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 55,
-      "icon": "134959"
+      "modelSlot": 14,
+      "icon": "134959",
+      "display": 739865
      },
      {
       "slot": "RANGED",
@@ -17073,7 +17130,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T15:45:01.540Z",
+    "at": "2026-12-03T15:50:52.294Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17086,7 +17143,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 56,
-      "icon": "133152"
+      "modelSlot": 1,
+      "icon": "133152",
+      "display": 15907
      },
      {
       "slot": "NECK",
@@ -17112,7 +17171,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 53,
-      "icon": "135040"
+      "modelSlot": 3,
+      "icon": "135040",
+      "display": 9077
      },
      {
       "slot": "SHIRT",
@@ -17125,7 +17186,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 1,
-      "icon": "135005"
+      "modelSlot": 4,
+      "icon": "135005",
+      "display": 8370
      },
      {
       "slot": "CHEST",
@@ -17138,7 +17201,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 63,
-      "icon": "132649"
+      "modelSlot": 20,
+      "icon": "132649",
+      "display": 24024
      },
      {
       "slot": "WAIST",
@@ -17151,7 +17216,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 60,
-      "icon": "236896"
+      "modelSlot": 6,
+      "icon": "236896",
+      "display": 684388
      },
      {
       "slot": "LEGS",
@@ -17164,7 +17231,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 55,
-      "icon": "134589"
+      "modelSlot": 7,
+      "icon": "134589",
+      "display": 7622
      },
      {
       "slot": "FEET",
@@ -17177,7 +17246,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 63,
-      "icon": "132560"
+      "modelSlot": 8,
+      "icon": "132560",
+      "display": 34605
      },
      {
       "slot": "WRIST",
@@ -17190,7 +17261,9 @@
       "enchantId": 905,
       "set": null,
       "ilvl": 59,
-      "icon": "132606"
+      "modelSlot": 9,
+      "icon": "132606",
+      "display": 14618
      },
      {
       "slot": "HANDS",
@@ -17203,7 +17276,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 50,
-      "icon": "132950"
+      "modelSlot": 10,
+      "icon": "132950",
+      "display": 16633
      },
      {
       "slot": "FINGER_1",
@@ -17268,7 +17343,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 51,
-      "icon": "133769"
+      "modelSlot": 16,
+      "icon": "133769",
+      "display": 31632
      },
      {
       "slot": "MAIN_HAND",
@@ -17282,7 +17359,9 @@
       "set": null,
       "ilvl": 62,
       "twoHand": true,
-      "icon": "135150"
+      "modelSlot": 17,
+      "icon": "135150",
+      "display": 23837
      },
      {
       "slot": "RANGED",
@@ -20057,7 +20136,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T15:45:01.540Z",
+    "at": "2026-12-03T15:50:52.294Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20070,7 +20149,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 57,
-      "icon": "133693"
+      "modelSlot": 1,
+      "icon": "133693",
+      "display": 745672
      },
      {
       "slot": "NECK",
@@ -20096,7 +20177,9 @@
       "enchantId": null,
       "set": "Feralheart Raiment (6/8)",
       "ilvl": 65,
-      "icon": "135032"
+      "modelSlot": 3,
+      "icon": "135032",
+      "display": 684493
      },
      {
       "slot": "SHIRT",
@@ -20109,7 +20192,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 1,
-      "icon": "135009"
+      "modelSlot": 4,
+      "icon": "135009",
+      "display": 740276
      },
      {
       "slot": "CHEST",
@@ -20122,7 +20207,9 @@
       "enchantId": 850,
       "set": null,
       "ilvl": 52,
-      "icon": "132723"
+      "modelSlot": 5,
+      "icon": "132723",
+      "display": 16868
      },
      {
       "slot": "WAIST",
@@ -20135,7 +20222,9 @@
       "enchantId": null,
       "set": "Feralheart Raiment (6/8)",
       "ilvl": 65,
-      "icon": "132504"
+      "modelSlot": 6,
+      "icon": "132504",
+      "display": 684480
      },
      {
       "slot": "LEGS",
@@ -20148,7 +20237,9 @@
       "enchantId": null,
       "set": "Feralheart Raiment (6/8)",
       "ilvl": 66,
-      "icon": "134588"
+      "modelSlot": 7,
+      "icon": "134588",
+      "display": 684478
      },
      {
       "slot": "FEET",
@@ -20161,7 +20252,9 @@
       "enchantId": 929,
       "set": "Feralheart Raiment (6/8)",
       "ilvl": 60,
-      "icon": "132542"
+      "modelSlot": 8,
+      "icon": "132542",
+      "display": 684475
      },
      {
       "slot": "WRIST",
@@ -20174,7 +20267,9 @@
       "enchantId": 1886,
       "set": "Feralheart Raiment (6/8)",
       "ilvl": 65,
-      "icon": "132608"
+      "modelSlot": 9,
+      "icon": "132608",
+      "display": 684481
      },
      {
       "slot": "HANDS",
@@ -20187,7 +20282,9 @@
       "enchantId": 8206,
       "set": "Feralheart Raiment (6/8)",
       "ilvl": 55,
-      "icon": "132951"
+      "modelSlot": 10,
+      "icon": "132951",
+      "display": 684476
      },
      {
       "slot": "FINGER_1",
@@ -20252,7 +20349,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 65,
-      "icon": "133768"
+      "modelSlot": 16,
+      "icon": "133768",
+      "display": 28303
      },
      {
       "slot": "MAIN_HAND",
@@ -20266,7 +20365,9 @@
       "set": null,
       "ilvl": 62,
       "twoHand": true,
-      "icon": "133059"
+      "modelSlot": 17,
+      "icon": "133059",
+      "display": 8585
      },
      {
       "slot": "RANGED",
@@ -25138,7 +25239,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-03T15:45:01.540Z",
+    "at": "2026-12-03T15:50:52.294Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25151,7 +25252,9 @@
       "enchantId": null,
       "set": "Lightforge Armor (5/8)",
       "ilvl": 62,
-      "icon": "133076"
+      "modelSlot": 1,
+      "icon": "133076",
+      "display": 31207
      },
      {
       "slot": "NECK",
@@ -25177,7 +25280,9 @@
       "enchantId": null,
       "set": "Lightforge Armor (5/8)",
       "ilvl": 60,
-      "icon": "135041"
+      "modelSlot": 3,
+      "icon": "135041",
+      "display": 29971
      },
      {
       "slot": "SHIRT",
@@ -25190,7 +25295,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 1,
-      "icon": "132719"
+      "modelSlot": 4,
+      "icon": "132719",
+      "display": 9182
      },
      {
       "slot": "CHEST",
@@ -25203,7 +25310,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 58,
-      "icon": "132638"
+      "modelSlot": 5,
+      "icon": "132638",
+      "display": 23187
      },
      {
       "slot": "WAIST",
@@ -25216,7 +25325,9 @@
       "enchantId": null,
       "set": "Lightforge Armor (5/8)",
       "ilvl": 58,
-      "icon": "132500"
+      "modelSlot": 6,
+      "icon": "132500",
+      "display": 29966
      },
      {
       "slot": "LEGS",
@@ -25229,7 +25340,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 59,
-      "icon": "134583"
+      "modelSlot": 7,
+      "icon": "134583",
+      "display": 13206
      },
      {
       "slot": "FEET",
@@ -25242,7 +25355,9 @@
       "enchantId": null,
       "set": "Bloodmail Regalia (1/5)",
       "ilvl": 61,
-      "icon": "132535"
+      "modelSlot": 8,
+      "icon": "132535",
+      "display": 14727
      },
      {
       "slot": "WRIST",
@@ -25255,7 +25370,9 @@
       "enchantId": null,
       "set": "Lightforge Armor (5/8)",
       "ilvl": 57,
-      "icon": "132613"
+      "modelSlot": 9,
+      "icon": "132613",
+      "display": 29968
      },
      {
       "slot": "HANDS",
@@ -25268,7 +25385,9 @@
       "enchantId": null,
       "set": "Lightforge Armor (5/8)",
       "ilvl": 59,
-      "icon": "132953"
+      "modelSlot": 10,
+      "icon": "132953",
+      "display": 29970
      },
      {
       "slot": "FINGER_1",
@@ -25333,7 +25452,9 @@
       "enchantId": null,
       "set": null,
       "ilvl": 52,
-      "icon": "133772"
+      "modelSlot": 16,
+      "icon": "133772",
+      "display": 23097
      },
      {
       "slot": "MAIN_HAND",
@@ -25347,7 +25468,9 @@
       "set": null,
       "ilvl": 44,
       "twoHand": true,
-      "icon": "135272"
+      "modelSlot": 17,
+      "icon": "135272",
+      "display": 20191
      },
      {
       "slot": "RANGED",
