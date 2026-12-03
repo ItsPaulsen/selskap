@@ -277,24 +277,33 @@ function renderDetail(m, st, figureReady = true) {
 // A talent group's points per tree, in the game's order
 const talentSplit = (m, g) => (TALENT_TREES[m.classId] || []).map(([tree]) => g.points[tree] || 0);
 
-// The talents under the gear, above the parses: a card per talent group, as
-// the armory has them, the active first; with no dual spec yet, an empty second card, as an
-// empty gear slot shows. Each opens its trees: the spec's icon, its name under Aktiv or
-// Inaktiv, then on the right the points in the class's three trees in the game's order
-// (0/20/31, as players write it; the trees by name on hover) and a chevron
+// Their talent groups with each one's index in m.talents, the spec they raid as first (the
+// role's tree for a healer or tank, the spec config.json's roles names, as the gear shown):
+// which one is active doesn't matter, the gear follows the raid spec. Else as Blizzard has
+// them (user, 2026-12-03)
+function talentGroups(m) {
+  const plain = (name) => name?.replace(' Combat', '');
+  const raid = plain(raidSpec(m, config));
+  return (m.talents || []).map((g, i) => ({ g, i })).sort((a, b) => (plain(b.g.name) === raid) - (plain(a.g.name) === raid));
+}
+
+// The talents under the gear, above the parses: a card per talent group, the raid spec's
+// first (talentGroups); with no dual spec yet, an empty second card, as an empty gear slot
+// shows. Each opens its trees: the spec's icon, its name with the points in the class's three
+// trees under it in the game's order (0/20/31, as players write it; the trees by name on
+// hover), and a chevron
 function renderTalents(m) {
-  const groups = m.talents || [];
+  const groups = talentGroups(m);
   if (!groups.length) return '';
   const trees = TALENT_TREES[m.classId] || [];
-  const card = (g, i) => {
+  const card = ({ g, i }) => {
     const points = talentSplit(m, g);
     return `<button class="talent-card" type="button" data-talents="${esc(m.slug)}" data-group="${i}">
       <span class="talent-card__icon" style="background-image:url('${ICON_URL(specIcon(m.classId, g.name))}')"></span>
       <span class="talent-card__text">
-        <span class="talent-card__state${g.active ? ' is-active' : ''}">${g.active ? 'Aktiv' : 'Inaktiv'}</span>
         <span class="talent-card__name">${esc(g.name.replace(' Combat', ''))}</span>
+        <span class="talent-card__points" title="${esc(trees.map(([tree], j) => `${tree} ${points[j]}`).join(', '))}">${points.join('/')}</span>
       </span>
-      <span class="talent-card__points" title="${esc(trees.map(([tree], j) => `${tree} ${points[j]}`).join(', '))}">${points.join('/')}</span>
       ${tabler('chevronRight', 'talent-card__chevron')}
     </button>`;
   };
@@ -1597,12 +1606,12 @@ async function openTalents(slug, index = 0) {
   talentMember = m;
   const sheet = $('#talent-sheet');
   sheet.querySelector('.sheet__title').innerHTML = `<span style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span>`;
-  // A chip per group with dual spec: the spec's icon and its split (two of a spec tell apart by
-  // it), named in full for screen readers and on hover; the one opened pressed
+  // A chip per group with dual spec, in the cards' order: the spec's icon and its split (two of
+  // a spec tell apart by it), named in full for screen readers and on hover; the one opened pressed
   const chips = $('#talent-chips');
   chips.parentElement.hidden = groups.length < 2;
   const trees = TALENT_TREES[m.classId] || [];
-  chips.innerHTML = groups.map((g, i) => {
+  chips.innerHTML = talentGroups(m).map(({ g, i }) => {
     const points = talentSplit(m, g);
     const label = `${g.name.replace(' Combat', '')}: ${trees.map(([tree], j) => `${tree} ${points[j]}`).join(', ')}`;
     return `<button class="chip" type="button" data-group="${i}" aria-pressed="${i === index}" aria-label="${esc(label)}" title="${esc(label)}">
