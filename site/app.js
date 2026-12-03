@@ -32,7 +32,7 @@ function whData(item, st) {
 }
 const REAL_SLOTS = SLOTS.filter(Boolean);
 
-// sort: set by sortMenu to the default for where the guild is (level, item level, parse)
+// sort: set by sortMenu to the default for where the guild is (level, BiS, parse)
 const state = { search: '', classId: '', sort: null, open: null };
 let data = null;
 let config = {};
@@ -71,6 +71,8 @@ function matches(m) {
   // When sorting by missing enchants, only show the ones that have something to fix; by
   // parse, only the ones who have parses
   if (state.sort === 'enchants' && !m._stats?.missing) return false;
+  // By BiS, only max level: levelling gear isn't measured against a raid's BiS
+  if (state.sort === 'score' && !atMaxLevel(m, config)) return false;
   if (state.sort === 'parse' && !hasParses(m)) return false;
   return true;
 }
@@ -109,6 +111,8 @@ function filtered() {
     // Best parse average, high to low (only those with parses are listed, see matches)
     parse: (a, b) => b.parses.avg - a.parses.avg || sorters.ilvl(a, b),
     enchants: (a, b) => s(b).missing - s(a).missing || byName(a, b),
+    // Closest to BiS first; those WoWSims has no weights for yet (no score) last, by name
+    score: (a, b) => (b.score ?? -1) - (a.score ?? -1) || byName(a, b),
   };
   return list.sort(sorters[state.sort]);
 }
@@ -296,6 +300,12 @@ function subLine(m) {
     const n = m._stats.missing;
     return `<b>${n}</b> ${n === 1 ? 'item' : 'items'} mangler enchant`;
   }
+  // "BiS: 87 %": their gear's worth against their BiS list's, rounded down as on Pre-BiS
+  // (can pass 100). Without weights for the spec (no score), the reason in the same
+  // "source: value" form (user, 2026-12-03)
+  if (state.sort === 'score') {
+    return m.score != null ? `BiS: <b>${Math.floor(m.score * 100)} %</b>` : 'WoWSims: ingen stat weights';
+  }
   return m.ilvl ? `<b>${m.ilvl}</b> ilvl` : '';
 }
 
@@ -369,19 +379,13 @@ function placeMove(m) {
   const n = Math.abs(before - now);
   return `<span class="move ${up ? 'is-better' : 'is-worse'}" title="${up ? 'Opp' : 'Ned'} ${n} siste døgn">${tabler(up ? 'arrowUp' : 'arrowDown', 'move__icon')}${n}<span class="sr-only"> ${up ? 'opp' : 'ned'} siste døgn</span></span>`;
 }
-const RACE_WORDS = { 1: 'først', 2: 'nummer to', 3: 'nummer tre' };
 
-// Who has the gold, silver and bronze lights, and what a screen reader says about it. By
-// parse once parses rank the team; before that (levelling, then the first raids) the level
-// sort's top three, with those first to max level ahead of everyone (levelStandings), so
-// it's the race while it runs and its winners once it's done. Ties share a place, as there
+// Who has the gold, silver and bronze lights, and what a screen reader says about it: the
+// top three by parse, once parses rank the team; ties share a place. Until then nobody (the
+// level race's top three had them until 2026-12-03, when the page turned to BiS; git
+// history has that)
 function podium() {
-  if (parsesReady()) return { places: parsePlaces(), words: (place) => `${PLACE_WORDS[place]} på parse i raidteamet` };
-  const max = maxLevel();
-  return {
-    places: new Map([...levelStandings()].filter(([, place]) => place <= 3)),
-    words: (place, m) => (m.level >= max ? `${RACE_WORDS[place]} til level ${max} i raidteamet` : `${PLACE_WORDS[place]} på level i raidteamet`),
-  };
+  return { places: parsesReady() ? parsePlaces() : new Map(), words: (place) => `${PLACE_WORDS[place]} på parse i raidteamet` };
 }
 
 // The top three's light (.podium__ring in styles.css) runs round the character's edge: a
@@ -949,25 +953,29 @@ function refreshOnReturn() {
 // The same for everyone; officer insights live in the summary card, not here. It follows
 // the guild through a new game (WoW Forever starts everyone at level 1). Each sort appears
 // once it has something to go by, and the newest one is the default:
+//   BiS              once anyone is at max level (only they are listed by it); the default
+//                    until parses come (user, 2026-12-03: the page leads with gear, not the race)
+//   Mangler enchant  from then too (enchants only count at max level)
 //   Level            while levelling (fewer than a raid, config.raidSize (20), at max level:
-//                    officer-rules.mjs's levelling, which the officer tiles follow too),
-//                    alone, so the menu is hidden; after that while levels differ, until the
-//                    guild has parses: then levelling alts don't matter
-//   Item level       once a raid is at max level; the default then
+//                    officer-rules.mjs's levelling, which the officer tiles follow too); after
+//                    that while levels differ, until the guild has parses: then levelling
+//                    alts don't matter; the default only while nobody is at max level
+//   Item level       once a raid is at max level
 //   Parse            once a raid's worth of characters have parses; then the default
-//   Mangler enchant  from then too: enchants matter once the guild is raiding for real
 function sortMenu() {
   const team = data.members.filter(inView);
   const byParse = parsesReady();
   const raidReady = !levelling(data.members, rulesConfig());
+  const anyMax = team.some((m) => atMaxLevel(m, config));
   const byLevel = !byParse && (!raidReady || new Set(team.map((m) => m.level)).size > 1);
   const options = [
+    anyMax && { value: 'score', label: 'BiS' },
     byParse && { value: 'parse', label: 'Parse' },
+    anyMax && { value: 'enchants', label: 'Mangler enchant' },
     raidReady && { value: 'ilvl', label: 'Item level' },
     byLevel && { value: 'level', label: 'Level' },
-    byParse && { value: 'enchants', label: 'Mangler enchant' },
   ].filter(Boolean);
-  const fallback = byParse ? 'parse' : raidReady ? 'ilvl' : 'level';
+  const fallback = byParse ? 'parse' : anyMax ? 'score' : 'level';
   if (!options.some((o) => o.value === state.sort)) state.sort = fallback;
   // Nothing to choose between while levelling
   $('#sort-menu').hidden = options.length < 2;
@@ -1225,7 +1233,7 @@ const OFFICER_LISTS = {
     unit: ' %',
     higherIsBetter: true,
     tileValue: (members) => (members.length ? (members.reduce((sum, m) => sum + off(m).score, 0) / members.length) * 100 : null),
-    desc: () => 'Snittet av hvor nær BiS gearet er. Teller bare dem WoWSims har vekter for.',
+    desc: () => 'Snittet av hvor nær BiS gearet er. Teller bare dem WoWSims har stat weights for.',
     // Furthest from BiS first
     sort: (a, b) => off(a).score - off(b).score || byName(a, b),
     value: (m) => `${Math.floor(off(m).score * 100)} %`,

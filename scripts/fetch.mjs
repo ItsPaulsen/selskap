@@ -14,7 +14,7 @@ import { updateFame } from './fame.mjs';
 import { updateLevelLog } from './levels.mjs';
 import { updateLoot } from './wowsims.mjs';
 import { isRaider, roleOf, inRole } from '../site/officer-rules.mjs';
-import { lootTable, actingPhase, enchantPicks, enchantSlots, rowEnchantSlots } from '../site/loot-rules.mjs';
+import { lootTable, actingPhase, enchantPicks, enchantSlots, rowEnchantSlots, scored } from '../site/loot-rules.mjs';
 import { modelSlot, hiddenByTransmog, slimLook, displayId } from './model.mjs';
 
 const root = new URL('../site/', import.meta.url);
@@ -370,6 +370,9 @@ if (loot) {
     if (Object.keys(picks).length) member.bisEnchants = picks;
     const slots = rowEnchantSlots(loot, row, config);
     if (slots) member.enchantSlots = slots;
+    // Their gear against their BiS, 0 to 1 (as Pre-BiS's Score and the officer stats'
+    // teamScores), for the front page's BiS sort; none where WoWSims has no weights for the spec
+    if (scored(row) && row.bis.share != null) member.score = Math.round(row.bis.share * 1e4) / 1e4;
   }
 }
 

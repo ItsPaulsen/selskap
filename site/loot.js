@@ -200,7 +200,7 @@ function bisInfo(pop) {
       <dt>BiS</dt>
       <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a>${esc(stop(loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''))}</dd>
       <dt>Score</dt>
-      <dd>Hvor nær gearet er BiS, etter WoWSims' stat-vekter. Uten enchants og trinkets.</dd>
+      <dd>Hvor nær gearet er BiS, etter WoWSims' stat weights. Uten enchants og trinkets.</dd>
     </dl>`;
 }
 
@@ -531,7 +531,7 @@ let gridFade = () => {};
 function renderGridNote() {
   const note = $('#loot-meta');
   note.hidden = table.rows.every(inGrid);
-  note.textContent = 'Kun specs WoWSims har BiS-lister og vekter for';
+  note.textContent = 'Kun specs WoWSims har BiS-lister og stat weights for';
 }
 
 function renderGrid() {
