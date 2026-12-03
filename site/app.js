@@ -15,6 +15,9 @@ import { simLink, wowsimsBase } from './wowsims-link.mjs';
 import { simRole } from './loot-specs.mjs';
 import { decryptFile, TILES_FLAG, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 
+// Whether they raid as a healer, by their WoWSims sim (scripts/fetch.mjs m.sim)
+const isHealer = (m) => simRole(m.sim) === 'healer';
+
 // Slot order in the gear strip. null = small visual gap between groups.
 const SLOTS = [
   ['HEAD', 'Head'], ['NECK', 'Neck'], ['SHOULDER', 'Shoulders'], ['BACK', 'Back'],
@@ -113,8 +116,9 @@ function filtered() {
     // Best parse average, high to low (only those with parses are listed, see matches)
     parse: (a, b) => b.parses.avg - a.parses.avg || sorters.ilvl(a, b),
     enchants: (a, b) => s(b).missing - s(a).missing || byName(a, b),
-    // Closest to BiS first; those WoWSims has no weights for yet (no score) last, by name
-    score: (a, b) => (b.score ?? -1) - (a.score ?? -1) || byName(a, b),
+    // Closest to BiS first; those WoWSims has no weights for yet (no score) after, by name, and
+    // healers (never scored) at the very bottom (user, 2026-12-03)
+    score: (a, b) => (b.score ?? -1) - (a.score ?? -1) || isHealer(a) - isHealer(b) || byName(a, b),
   };
   return list.sort(sorters[state.sort]);
 }
@@ -324,7 +328,7 @@ function subLine(m) {
     // A tank's % is against a tank list, so it says so ("BiS: 91 % · Tank"); dps is the norm
     // and untagged (user, 2026-12-03)
     if (m.score != null) return `BiS: <b>${Math.floor(m.score * 100)} %</b>${simRole(m.sim) === 'tank' ? ' · Tank' : ''}`;
-    return simRole(m.sim) === 'healer' ? 'Healer' : 'WoWSims: ingen stat weights';
+    return isHealer(m) ? 'Healer' : 'WoWSims: ingen stat weights';
   }
   return m.ilvl ? `<b>${m.ilvl}</b> ilvl` : '';
 }
