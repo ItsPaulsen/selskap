@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-02T23:18:32.454Z",
- "checkedAt": "2026-12-02T23:18:32.454Z",
+ "updatedAt": "2026-12-03T00:18:15.485Z",
+ "checkedAt": "2026-12-03T00:18:15.485Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1916,8 +1916,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Spell Power +6 and Armor +40",
+     "enchantId": 8492,
      "set": null,
      "ilvl": 59,
      "modelSlot": 20,
@@ -1940,16 +1940,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 12965,
-     "name": "Spiritshroud Leggings",
-     "quality": "RARE",
+     "id": 252486,
+     "name": "Ironfeather Leggings",
+     "quality": "EPIC",
      "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Leather",
+     "enchant": "Spell Power +6 and Armor +40",
+     "enchantId": 8492,
      "set": null,
-     "ilvl": 63,
-     "icon": "134586"
+     "ilvl": 61,
+     "modelSlot": 7,
+     "icon": "134651",
+     "display": 714420
     },
     {
      "slot": "FEET",
@@ -1958,8 +1960,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Spell Power +6 and Armor +40",
+     "enchantId": 8492,
      "set": null,
      "ilvl": 53,
      "modelSlot": 8,
@@ -1988,8 +1990,8 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Spell Power +6 and Armor +40",
+     "enchantId": 8492,
      "set": null,
      "ilvl": 62,
      "modelSlot": 10,
@@ -2095,8 +2097,8 @@
     },
     {
      "slot": "RANGED",
-     "id": 23200,
-     "name": "Totem of Sustaining",
+     "id": 23199,
+     "name": "Totem of the Storm",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Totem",
@@ -2104,12 +2106,12 @@
      "enchantId": null,
      "set": null,
      "ilvl": 65,
-     "icon": "134918"
+     "icon": "134919"
     }
    ],
    "ilvl": 60,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/35/3700003-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/35/3700003-avatar.jpg",
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/35/3700003-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/35/3700003-avatar.jpg",
    "spec": {
     "name": "Elemental Combat",
     "trees": "Elemental Combat 31, Restoration 11, Enhancement 9"
@@ -2225,11 +2227,13 @@
     },
     "HANDS": {
      "name": "Natural Power",
-     "gives": "Nature Damage +20"
+     "gives": "Nature Damage +20",
+     "weaker": true
     },
     "LEGS": {
      "name": "Arcanum of Focus",
-     "gives": "Healing and Spell Damage +8"
+     "gives": "Healing and Spell Damage +8",
+     "weaker": true
     },
     "FEET": {
      "name": "Mystic Rugged Armor Kit",
@@ -2494,8 +2498,8 @@
     }
    ],
    "ilvl": null,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/208/48366544-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/208/48366544-avatar.jpg",
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/208/48366544-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/208/48366544-avatar.jpg",
    "spec": {
     "name": "Arms",
     "trees": "Arms 29"
@@ -2797,8 +2801,8 @@
     }
    ],
    "ilvl": 21,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/181/117456053-avatar.jpg",
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/181/117456053-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/181/117456053-avatar.jpg",
    "spec": {
     "name": "Restoration",
     "trees": "Restoration 29"
@@ -6011,8 +6015,8 @@
     }
    ],
    "ilvl": null,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/154/76683674-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/154/76683674-avatar.jpg",
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/154/76683674-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/154/76683674-avatar.jpg",
    "spec": {
     "name": "Arms",
     "trees": "Arms 14"
@@ -6175,7 +6179,7 @@
      "subclass": "Leather",
      "enchant": "Attack Power +10 and Armor +40",
      "enchantId": 8491,
-     "set": "Devilsaur Armor (2/2)",
+     "set": "Devilsaur Armor (1/2)",
      "ilvl": 60,
      "modelSlot": 7,
      "icon": "134706",
@@ -6213,18 +6217,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 15063,
-     "name": "Devilsaur Gauntlets",
+     "id": 287010,
+     "name": "Outrider's Gloves",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Attack Power +10 and Armor +40",
-     "enchantId": 8491,
-     "set": "Devilsaur Armor (2/2)",
-     "ilvl": 58,
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 44,
      "modelSlot": 10,
-     "icon": "132960",
-     "display": 9543
+     "icon": "132953",
+     "display": 714483
     },
     {
      "slot": "FINGER_1",
@@ -6350,49 +6354,16 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 60,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/142/2716046-avatar.jpg",
+   "ilvl": 59,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/142/2716046-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/142/2716046-avatar.jpg",
    "spec": {
-    "name": "Combat",
-    "trees": "Combat 30, Assassination 21"
+    "name": "Subtlety",
+    "trees": "Subtlety 32, Combat 19"
    },
    "talents": [
     {
      "active": true,
-     "name": "Combat",
-     "points": {
-      "Combat": 30,
-      "Assassination": 21
-     },
-     "taken": {
-      "135238": 3,
-      "135242": 1,
-      "135244": 4,
-      "135245": 1,
-      "135246": 2,
-      "135248": 1,
-      "135250": 1,
-      "135251": 3,
-      "135252": 5,
-      "135256": 2,
-      "135257": 1,
-      "135258": 1,
-      "135260": 3,
-      "135262": 2,
-      "135266": 2,
-      "135267": 3,
-      "135268": 1,
-      "135269": 3,
-      "135270": 5,
-      "135271": 2,
-      "135289": 2,
-      "138268": 1,
-      "145965": 2
-     }
-    },
-    {
-     "active": false,
      "name": "Subtlety",
      "points": {
       "Subtlety": 32,
@@ -6425,6 +6396,39 @@
       "138268": 1,
       "142618": 1,
       "142619": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Combat",
+     "points": {
+      "Combat": 30,
+      "Assassination": 21
+     },
+     "taken": {
+      "135238": 3,
+      "135242": 1,
+      "135244": 4,
+      "135245": 1,
+      "135246": 2,
+      "135248": 1,
+      "135250": 1,
+      "135251": 3,
+      "135252": 5,
+      "135256": 2,
+      "135257": 1,
+      "135258": 1,
+      "135260": 3,
+      "135262": 2,
+      "135266": 2,
+      "135267": 3,
+      "135268": 1,
+      "135269": 3,
+      "135270": 5,
+      "135271": 2,
+      "135289": 2,
+      "138268": 1,
+      "145965": 2
      }
     }
    ],
@@ -6493,8 +6497,7 @@
     },
     "HANDS": {
      "name": "Greater Agility",
-     "gives": "Agility +10",
-     "weaker": true
+     "gives": "Agility +10"
     },
     "LEGS": {
      "name": "Lesser Arcane Amalgamation",
@@ -10668,7 +10671,7 @@
      "subclass": "Cloth",
      "enchant": "Healing and Spell Damage +8",
      "enchantId": 2544,
-     "set": "Sorcerer's Regalia (7/8)",
+     "set": "Sorcerer's Regalia (6/8)",
      "ilvl": 60,
      "modelSlot": 1,
      "modelItem": 16698,
@@ -10697,7 +10700,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Sorcerer's Regalia (7/8)",
+     "set": "Sorcerer's Regalia (6/8)",
      "ilvl": 65,
      "modelSlot": 3,
      "modelItem": 16701,
@@ -10734,16 +10737,16 @@
     },
     {
      "slot": "WAIST",
-     "id": 226934,
-     "name": "Sorcerer's Belt",
-     "quality": "RARE",
+     "id": 272393,
+     "name": "Magician's Cord",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Sorcerer's Regalia (7/8)",
-     "ilvl": 65,
-     "icon": "132497"
+     "set": null,
+     "ilvl": 60,
+     "icon": "236919"
     },
     {
      "slot": "LEGS",
@@ -10754,7 +10757,7 @@
      "subclass": "Cloth",
      "enchant": "Healing and Spell Damage +8",
      "enchantId": 2544,
-     "set": "Sorcerer's Regalia (7/8)",
+     "set": "Sorcerer's Regalia (6/8)",
      "ilvl": 66,
      "modelSlot": 7,
      "modelItem": 16699,
@@ -10770,7 +10773,7 @@
      "subclass": "Cloth",
      "enchant": "Spell Power +6 and Armor +40",
      "enchantId": 8492,
-     "set": "Sorcerer's Regalia (7/8)",
+     "set": "Sorcerer's Regalia (6/8)",
      "ilvl": 60,
      "modelSlot": 8,
      "modelItem": 16704,
@@ -10786,7 +10789,7 @@
      "subclass": "Cloth",
      "enchant": "+16 Spell Power",
      "enchantId": 7665,
-     "set": "Sorcerer's Regalia (7/8)",
+     "set": "Sorcerer's Regalia (6/8)",
      "ilvl": 65,
      "modelSlot": 9,
      "icon": "133365",
@@ -10801,7 +10804,7 @@
      "subclass": "Cloth",
      "enchant": "Spell Power +6 and Armor +40",
      "enchantId": 8492,
-     "set": "Sorcerer's Regalia (7/8)",
+     "set": "Sorcerer's Regalia (6/8)",
      "ilvl": 55,
      "modelSlot": 10,
      "modelItem": 16705,
@@ -13533,7 +13536,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-02T23:18:30.681Z",
+    "at": "2026-12-03T00:18:14.423Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14542,7 +14545,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-02T23:18:30.682Z",
+    "at": "2026-12-03T00:18:14.424Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16668,7 +16671,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-02T23:18:30.682Z",
+    "at": "2026-12-03T00:18:14.424Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19560,7 +19563,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-02T23:18:30.682Z",
+    "at": "2026-12-03T00:18:14.423Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20591,7 +20594,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-02T23:18:30.682Z",
+    "at": "2026-12-03T00:18:14.424Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23524,8 +23527,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Spell Power +6 and Armor +40",
+     "enchantId": 8492,
      "set": null,
      "ilvl": 63,
      "modelSlot": 8,
@@ -23840,18 +23843,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 277117,
-     "name": "Savage Gladiator Shoulders",
+     "id": 12927,
+     "name": "Truestrike Shoulders",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "The Gladiator (1/6)",
-     "ilvl": 57,
+     "set": null,
+     "ilvl": 61,
      "modelSlot": 3,
-     "icon": "135033",
-     "display": 24509
+     "icon": "135041",
+     "display": 4940
     },
     {
      "slot": "SHIRT",
@@ -23930,18 +23933,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 13211,
-     "name": "Slashclaw Bracers",
+     "id": 280061,
+     "name": "Spike Crested Bracers",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 60,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 22938
+     "icon": "132607",
+     "display": 2880
     },
     {
      "slot": "HANDS",
@@ -24097,7 +24100,7 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 60,
+   "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/42/582442-avatar.jpg",
    "spec": {
