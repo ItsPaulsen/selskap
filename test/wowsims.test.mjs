@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseEnum, parseWeights, slimSources, slimItem, buildLoot, classIds, simlGear, specWeightsTs, parseCurrentPhase, fillFromWowhead, factionTwins, parseWowheadSources, fillSourcesFromWowhead, parsePresetWeights, parseGearGroups, enchantName, enchantGives } from '../scripts/wowsims.mjs';
+import { parseEnum, parseWeights, slimSources, slimItem, buildLoot, classIds, simlGear, specWeightsTs, parseCurrentPhase, fillFromWowhead, factionTwins, parseWowheadSources, fillSourcesFromWowhead, parsePresetWeights, parseGearGroups, enchantName, enchantGives, defaultsGear } from '../scripts/wowsims.mjs';
 import { parseSetName, pickSet, wowsimsSpec, WOWSIMS_SPECS } from '../site/loot-specs.mjs';
 
 const PROTO = `
@@ -333,9 +333,35 @@ test("Forever's table: the raid team's specs, and none for what WoWSims doesn't 
   assert.equal(pickSet(hunter, 0, spec(3, 'Survival')).file, 'prebis_melee');
   assert.equal(spec(11, 'Guardian').folder, 'specs/druid/feralbear');
   assert.equal(spec(4, 'Combat').folder, 'specs/rogue/dps');
-  assert.equal(spec(7, 'Enhancement'), null);
+  assert.equal(spec(7, 'Enhancement').folder, 'specs/shaman/enhancement');
   assert.equal(spec(7, 'Elemental Combat').folder, 'specs/shaman/elemental');
-  assert.equal(spec(5, 'Shadow Magic'), null);
+  // Forever's tree name and the plain one both, as the API or config.json's roles say it
+  assert.equal(spec(5, 'Shadow Magic').folder, 'specs/priest/dps');
+  assert.equal(spec(5, 'Shadow').folder, 'specs/priest/dps');
+  // Gear planners only: the WoWSims link, no BiS
+  assert.equal(spec(11, 'Restoration').folder, 'specs/druid/restoration');
+  assert.equal(spec(1, 'Gladiator'), null);
+});
+
+test('defaultsGear: a spec without gear sets takes its default build\'s gear, by preset label', async () => {
+  const files = {
+    'builds/default.build.json': JSON.stringify({ player: { equipment: { items: [{ id: 1, enchant: 2 }, {}, { id: 3 }] } } }),
+    'defaults.siml': 'siml 1\nspec dps_priest\n\ngear:\n  head       spellweavers_turban + arcanum_of_focus\n  neck       nacreous_shell_necklace\n\nconsumables:\n  flask flask_of_supreme_power\n',
+  };
+  const read = async (p) => { if (!(p in files)) throw new Error(p); return files[p]; };
+  const enh = `import DefaultBuildJson from './builds/default.build.json';
+export const DefaultGear = PresetUtils.makePresetGear('Default', DefaultBuildJson.player.equipment);`;
+  assert.deepEqual(await defaultsGear(enh, read), { default: { items: [{ id: 1, enchant: 2 }, {}, { id: 3 }] } });
+  // The siml's gear: block only, unindented as a .gear.siml; "Pre-BiS" is the pre-raid's name
+  const balance = `import DefaultsJson from './defaults.siml';
+export const DefaultGear = PresetUtils.makePresetGear('Pre-BiS', DefaultsJson.player.equipment);`;
+  const sets = await defaultsGear(balance, read);
+  assert.deepEqual(Object.keys(sets), ['pre_bis']);
+  assert.equal(sets.pre_bis, 'head       spellweavers_turban + arcanum_of_focus\nneck       nacreous_shell_necklace\n');
+  assert.equal(parseSetName('pre_bis').phase, 0);
+  // Gear sets' presets aren't builds: nothing
+  assert.deepEqual(await defaultsGear(`import G from './gear_sets/p1.gear.json';
+export const P1 = PresetUtils.makePresetGear('P1', G);`, read), {});
 });
 
 test("WoWSims' class numbers become Blizzard's", () => {
