@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-04T21:18:29.189Z",
- "checkedAt": "2026-12-04T21:18:29.189Z",
+ "updatedAt": "2026-12-04T22:18:15.928Z",
+ "checkedAt": "2026-12-04T22:18:15.928Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -7955,6 +7955,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 12930,
+     "name": "Briarwood Reed",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 60,
+     "icon": "134413"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 270225,
      "name": "Jewel of the Guard Captain",
      "quality": "UNCOMMON",
@@ -7965,19 +7978,6 @@
      "set": null,
      "ilvl": 51,
      "icon": "134891"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 19990,
-     "name": "Blessed Prayer Beads",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 52,
-     "icon": "133298"
     },
     {
      "slot": "BACK",
@@ -8422,7 +8422,7 @@
    "id": 116921483,
    "name": "Gnar Jungle",
    "slug": "gnar-jungle",
-   "level": 32,
+   "level": 33,
    "classId": 9,
    "raceId": 5,
    "rank": 3,
@@ -10022,7 +10022,7 @@
    "id": 124211148,
    "name": "Gull Salami",
    "slug": "gull-salami",
-   "level": 30,
+   "level": 33,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -12925,7 +12925,7 @@
    "id": 8743920,
    "name": "Kefir Peon",
    "slug": "kefir-peon",
-   "level": 53,
+   "level": 54,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -13255,25 +13255,25 @@
    "id": 3030006,
    "name": "Kefir Warrior",
    "slug": "kefir-warrior",
-   "level": 53,
+   "level": 54,
    "classId": 1,
    "raceId": 8,
    "rank": 3,
    "gear": [
     {
      "slot": "HEAD",
-     "id": 20640,
-     "name": "Southsea Head Bucket",
-     "quality": "UNCOMMON",
+     "id": 11735,
+     "name": "Ragefury Eyepatch",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
+     "ilvl": 57,
      "modelSlot": 1,
-     "icon": "133122",
-     "display": 15304
+     "icon": "133148",
+     "display": 1166
     },
     {
      "slot": "NECK",
@@ -13290,18 +13290,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 9476,
-     "name": "Big Bad Pauldrons",
+     "id": 277117,
+     "name": "Savage Gladiator Shoulders",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 50,
+     "set": "The Gladiator (1/6)",
+     "ilvl": 57,
      "modelSlot": 3,
-     "icon": "135032",
-     "display": 12525
+     "icon": "135033",
+     "display": 24509
     },
     {
      "slot": "SHIRT",
@@ -13320,18 +13320,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 277221,
-     "name": "Grimtotem Naturalist's Tunic",
-     "quality": "UNCOMMON",
+     "id": 11820,
+     "name": "Royal Decorated Armor",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 45,
+     "ilvl": 58,
      "modelSlot": 5,
-     "icon": "132721",
-     "display": 743317
+     "icon": "132739",
+     "display": 15579
     },
     {
      "slot": "WAIST",
@@ -13370,8 +13370,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
      "ilvl": 45,
      "modelSlot": 8,
@@ -13477,19 +13477,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 9475,
-     "name": "Diabolic Skiver",
+     "id": 22208,
+     "name": "Lavastone Hammer",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Polearm",
+     "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 58,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135124",
-     "display": 7437
+     "icon": "133047",
+     "display": 34556
     },
     {
      "slot": "RANGED",
@@ -13505,7 +13505,7 @@
      "icon": "135427"
     }
    ],
-   "ilvl": 47,
+   "ilvl": 50,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/246/3030006-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/246/3030006-avatar.jpg",
    "spec": {
@@ -14275,7 +14275,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T21:18:26.868Z",
+    "at": "2026-12-04T22:18:14.942Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15310,7 +15310,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T21:18:26.869Z",
+    "at": "2026-12-04T22:18:14.942Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17485,7 +17485,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T21:18:26.869Z",
+    "at": "2026-12-04T22:18:14.942Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18723,8 +18723,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Healing and Spell Damage +8",
+     "enchantId": 2544,
      "set": null,
      "ilvl": 63,
      "modelSlot": 1,
@@ -18796,8 +18796,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Healing and Spell Damage +8",
+     "enchantId": 2544,
      "set": null,
      "ilvl": 63,
      "modelSlot": 7,
@@ -18877,16 +18877,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13968,
-     "name": "Eye of the Beast",
+     "id": 20534,
+     "name": "Abyss Shard",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133441"
+     "ilvl": 52,
+     "icon": "134072"
     },
     {
      "slot": "TRINKET_2",
@@ -18960,7 +18960,7 @@
      "icon": "133732"
     }
    ],
-   "ilvl": 59,
+   "ilvl": 58,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/79/15490383-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/79/15490383-avatar.jpg",
    "spec": {
@@ -20484,7 +20484,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T21:18:26.869Z",
+    "at": "2026-12-04T22:18:14.942Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21539,7 +21539,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T21:18:26.869Z",
+    "at": "2026-12-04T22:18:14.942Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21829,18 +21829,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 10041,
-     "name": "Dreamweave Circlet",
+     "id": 16698,
+     "name": "Dreadmist Mask",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 50,
+     "set": "Dreadmist Raiment (1/8)",
+     "ilvl": 62,
      "modelSlot": 1,
-     "icon": "132767",
-     "display": 19000
+     "icon": "133131",
+     "display": 31263
     },
     {
      "slot": "NECK",
@@ -22071,7 +22071,13 @@
      "icon": "135469"
     }
    ],
-   "ilvl": 56,
+   "held": {
+    "TRINKET_1": {
+     "id": 19812,
+     "since": "2026-12-04T22:18:04.696Z"
+    }
+   },
+   "ilvl": 57,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-avatar.jpg",
    "spec": {
@@ -22741,6 +22747,12 @@
      "icon": "135469"
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 11122,
+     "since": "2026-12-04T22:18:03.130Z"
+    }
+   },
    "ilvl": 49,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/149/3802773-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/149/3802773-avatar.jpg",
@@ -22812,7 +22824,7 @@
    "id": 14052659,
    "name": "Senpraks Hammer",
    "slug": "senpraks-hammer",
-   "level": 34,
+   "level": 35,
    "classId": 8,
    "raceId": 2,
    "rank": 3,
@@ -24160,7 +24172,7 @@
    "id": 6660414,
    "name": "Thomas Andre",
    "slug": "thomas-andre",
-   "level": 53,
+   "level": 54,
    "classId": 8,
    "raceId": 8,
    "rank": 3,
@@ -25667,7 +25679,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T21:18:26.869Z",
+    "at": "2026-12-04T22:18:14.942Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27428,6 +27440,84 @@
     "shrouded-vanish": 60,
     "the%C3%9Figcheese-eternal": 60,
     "thomas-andre": 53,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "wayover-time": 56,
+    "went-raw": 47
+   }
+  },
+  {
+   "at": "2026-12-04T22:18:15.928Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrtryne-daddystate": 59,
+    "baal-roch": 37,
+    "bikso-corpserun": 60,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 34,
+    "ekta-pus": 34,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "ex-feris": 36,
+    "ex-lue": 35,
+    "ex-nocte": 26,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 53,
+    "faxe-kandi": 27,
+    "fez-kriger": 18,
+    "fezeles-il": 60,
+    "flexi-jr": 57,
+    "frosted-inflames": 13,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 23,
+    "gnar-jungle": 33,
+    "grieg-orius": 39,
+    "grimgors-ardboyz": 35,
+    "grisner-lifestomper": 60,
+    "gul-vik": 26,
+    "gull-salami": 33,
+    "henth-eh": 60,
+    "holy-xx": 60,
+    "hvetemel-gibson": 28,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 53,
+    "kefir-peon": 54,
+    "kefir-warrior": 54,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "lib-nes": 46,
+    "lib-nis": 60,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 26,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 53,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 43,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 34,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 57,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 54,
+    "senpraks-hammer": 35,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 54,
     "tine-meieri": 60,
     "tore-pang": 60,
     "tsar-il": 60,
