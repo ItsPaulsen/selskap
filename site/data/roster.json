@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-04T13:18:16.216Z",
- "checkedAt": "2026-12-04T13:18:16.216Z",
+ "updatedAt": "2026-12-04T14:18:18.143Z",
+ "checkedAt": "2026-12-04T14:18:18.143Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -779,7 +779,7 @@
    "id": 3829459,
    "name": "Arrtryne Daddystate",
    "slug": "arrtryne-daddystate",
-   "level": 58,
+   "level": 59,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -1001,33 +1001,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 13286,
-     "name": "Rivenspike",
+     "id": 13027,
+     "name": "Bonesnapper",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Mace",
+     "enchant": "Weapon Chain - Immune Disarm",
+     "enchantId": 37,
      "set": null,
-     "ilvl": 58,
+     "ilvl": 53,
      "modelSlot": 21,
-     "icon": "134710",
-     "display": 23909
+     "icon": "133057",
+     "display": 28689
     },
     {
      "slot": "OFF_HAND",
-     "id": 17705,
-     "name": "Thrash Blade",
+     "id": 12602,
+     "name": "Draconian Deflector",
      "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Sword",
+     "itemClass": 4,
+     "subclass": "Shield",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 53,
-     "modelSlot": 22,
-     "icon": "135346",
-     "display": 29769
+     "ilvl": 63,
+     "modelSlot": 14,
+     "icon": "134966",
+     "display": 23419
     },
     {
      "slot": "RANGED",
@@ -1060,46 +1060,20 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/211/3829459-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/211/3829459-avatar.jpg",
    "spec": {
-    "name": "Fury",
-    "trees": "Fury 36, Arms 13"
+    "name": "Protection",
+    "trees": "Protection 31, Fury 16, Arms 3"
    },
    "talents": [
     {
      "active": true,
-     "name": "Fury",
-     "points": {
-      "Fury": 36,
-      "Arms": 13
-     },
-     "taken": {
-      "135458": 1,
-      "135459": 3,
-      "135461": 1,
-      "135462": 5,
-      "135464": 5,
-      "135465": 3,
-      "135468": 5,
-      "135470": 5,
-      "135481": 3,
-      "135484": 3,
-      "135485": 2,
-      "135487": 3,
-      "135488": 5,
-      "135508": 2,
-      "145863": 2,
-      "145966": 1
-     }
-    },
-    {
-     "active": false,
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Fury": 15,
+      "Fury": 16,
       "Arms": 3
      },
      "taken": {
-      "135462": 2,
+      "135462": 3,
       "135465": 3,
       "135468": 5,
       "135470": 5,
@@ -1116,6 +1090,32 @@
       "135503": 3,
       "135507": 5,
       "142602": 3
+     }
+    },
+    {
+     "active": false,
+     "name": "Fury",
+     "points": {
+      "Fury": 36,
+      "Arms": 14
+     },
+     "taken": {
+      "135458": 1,
+      "135459": 3,
+      "135461": 1,
+      "135462": 5,
+      "135464": 5,
+      "135465": 3,
+      "135468": 5,
+      "135470": 5,
+      "135481": 3,
+      "135484": 3,
+      "135485": 3,
+      "135487": 3,
+      "135488": 5,
+      "135508": 2,
+      "145863": 2,
+      "145966": 1
      }
     }
    ],
@@ -2822,7 +2822,7 @@
    "id": 48366544,
    "name": "Ekta Kriger",
    "slug": "ekta-kriger",
-   "level": 33,
+   "level": 34,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -3141,7 +3141,7 @@
    "id": 117456053,
    "name": "Ekta Pus",
    "slug": "ekta-pus",
-   "level": 33,
+   "level": 34,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -5119,11 +5119,24 @@
    "id": 126508226,
    "name": "Ex Nocte",
    "slug": "ex-nocte",
-   "level": 24,
+   "level": 26,
    "classId": 5,
    "raceId": 5,
    "rank": 3,
    "gear": [
+    {
+     "slot": "NECK",
+     "id": 281265,
+     "name": "Roadwatcher's Confidence",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "icon": "133288"
+    },
     {
      "slot": "SHOULDER",
      "id": 10287,
@@ -5259,31 +5272,31 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 17692,
-     "name": "Horn Ring",
+     "id": 5313,
+     "name": "Totemic Clan Ring",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
-     "icon": "133344"
+     "ilvl": 25,
+     "icon": "134413"
     },
     {
      "slot": "BACK",
-     "id": 5343,
-     "name": "Barkeeper's Cloak",
+     "id": 6667,
+     "name": "Engineer's Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 27,
      "modelSlot": 16,
-     "icon": "133755",
-     "display": 23088
+     "icon": "133765",
+     "display": 23110
     },
     {
      "slot": "MAIN_HAND",
@@ -5334,19 +5347,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/194/126508226-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 18, Discipline 2"
+    "trees": "Shadow Magic 20, Discipline 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 18,
+      "Shadow Magic": 20,
       "Discipline": 2
      },
      "taken": {
       "135350": 1,
-      "135351": 1,
+      "135351": 3,
       "135355": 1,
       "135356": 1,
       "135359": 2,
@@ -9202,19 +9215,32 @@
      "icon": "133370"
     },
     {
-     "slot": "BACK",
-     "id": 279848,
-     "name": "Construct Cloak",
+     "slot": "TRINKET_1",
+     "id": 280766,
+     "name": "Satchel of Potions",
      "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 33,
+     "icon": "133633"
+    },
+    {
+     "slot": "BACK",
+     "id": 271719,
+     "name": "Furs of the Earthen Ring",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 36,
+     "ilvl": 33,
      "modelSlot": 16,
-     "icon": "133754",
-     "display": 23137
+     "icon": "133756",
+     "display": 27088
     },
     {
      "slot": "MAIN_HAND",
@@ -9231,21 +9257,6 @@
      "modelSlot": 17,
      "icon": "132403",
      "display": 22734
-    },
-    {
-     "slot": "TABARD",
-     "id": 5976,
-     "name": "Guild Tabard",
-     "quality": "COMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 1,
-     "modelSlot": 19,
-     "icon": "135026",
-     "display": 736793
     }
    ],
    "ilvl": null,
@@ -12573,10 +12584,10 @@
    "id": 3482596,
    "name": "Kala Lala",
    "slug": "kala-lala",
-   "level": 52,
+   "level": 53,
    "classId": 7,
    "raceId": 2,
-   "rank": 2,
+   "rank": 3,
    "gear": [
     {
      "slot": "HEAD",
@@ -14270,7 +14281,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T13:18:14.022Z",
+    "at": "2026-12-04T14:18:17.061Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15312,7 +15323,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T13:18:14.022Z",
+    "at": "2026-12-04T14:18:17.061Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17487,7 +17498,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T13:18:14.022Z",
+    "at": "2026-12-04T14:18:17.061Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20490,7 +20501,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T13:18:14.022Z",
+    "at": "2026-12-04T14:18:17.061Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21545,7 +21556,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T13:18:14.022Z",
+    "at": "2026-12-04T14:18:17.061Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22483,7 +22494,7 @@
    "id": 3802773,
    "name": "Saez Blink",
    "slug": "saez-blink",
-   "level": 52,
+   "level": 54,
    "classId": 8,
    "raceId": 2,
    "rank": 3,
@@ -22563,18 +22574,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 279473,
-     "name": "Makeshift Belt",
-     "quality": "UNCOMMON",
+     "id": 16685,
+     "name": "Magister's Belt",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 55,
+     "set": "Magister's Regalia (3/8)",
+     "ilvl": 58,
      "modelSlot": 6,
-     "icon": "237277",
-     "display": 3553
+     "icon": "132497",
+     "display": 29596
     },
     {
      "slot": "LEGS",
@@ -22608,33 +22619,33 @@
     },
     {
      "slot": "WRIST",
-     "id": 279883,
-     "name": "Mutinous Cuffs",
-     "quality": "UNCOMMON",
+     "id": 16683,
+     "name": "Magister's Bindings",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 42,
+     "set": "Magister's Regalia (3/8)",
+     "ilvl": 57,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 14652
+     "icon": "133365",
+     "display": 29595
     },
     {
      "slot": "HANDS",
-     "id": 14253,
-     "name": "Lunar Handwraps of the Elder",
-     "quality": "UNCOMMON",
+     "id": 16684,
+     "name": "Magister's Gloves",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 43,
+     "set": "Magister's Regalia (3/8)",
+     "ilvl": 59,
      "modelSlot": 10,
-     "icon": "132954",
-     "display": 11532
+     "icon": "132951",
+     "display": 29593
     },
     {
      "slot": "FINGER_1",
@@ -22753,12 +22764,12 @@
      "since": "2026-12-03T15:42:48.617Z"
     }
    },
-   "ilvl": 46,
+   "ilvl": 48,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/149/3802773-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/149/3802773-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 32, Fire 10, Frost 2"
+    "trees": "Arcane 32, Fire 11, Frost 2"
    },
    "talents": [
     {
@@ -22766,13 +22777,14 @@
      "name": "Arcane",
      "points": {
       "Arcane": 32,
-      "Fire": 10,
+      "Fire": 11,
       "Frost": 2
      },
      "taken": {
       "135308": 2,
       "135325": 5,
       "135326": 5,
+      "135327": 1,
       "135328": 1,
       "135329": 3,
       "135330": 5,
@@ -23654,12 +23666,6 @@
      "icon": "132382"
     }
    ],
-   "held": {
-    "TRINKET_1": {
-     "id": 13209,
-     "since": "2026-12-03T15:42:51.380Z"
-    }
-   },
    "ilvl": 59,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6940/237/11495149-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/237/11495149-avatar.jpg",
@@ -23774,7 +23780,7 @@
    "level": 60,
    "classId": 7,
    "raceId": 2,
-   "rank": 3,
+   "rank": 2,
    "gear": [
     {
      "slot": "HEAD",
@@ -24115,7 +24121,63 @@
       78929
      ]
     ]
-   }
+   },
+   "bisEnchants": {
+    "HEAD": {
+     "name": "Arcanum of Rapidity",
+     "gives": "Attack Speed +1%"
+    },
+    "NECK": {
+     "name": "Strength",
+     "gives": "Strength +5"
+    },
+    "BACK": {
+     "name": "Agility",
+     "gives": "Agility +5",
+     "weaker": true
+    },
+    "CHEST": {
+     "name": "Greater Stats",
+     "gives": "All Stats +4",
+     "weaker": true
+    },
+    "WRIST": {
+     "name": "Superior Strength",
+     "gives": "Strength +9",
+     "weaker": true
+    },
+    "HANDS": {
+     "name": "Minor Haste",
+     "gives": "Haste +1%",
+     "differs": true
+    },
+    "LEGS": {
+     "name": "Arcanum of Rapidity",
+     "gives": "Attack Speed +1%",
+     "differs": true
+    },
+    "FEET": {
+     "name": "Greater Agility",
+     "gives": "Agility +7",
+     "weaker": true
+    },
+    "MAIN_HAND": {
+     "name": "Crusader"
+    }
+   },
+   "enchantSlots": [
+    "HEAD",
+    "NECK",
+    "BACK",
+    "CHEST",
+    "WRIST",
+    "HANDS",
+    "LEGS",
+    "FEET",
+    "MAIN_HAND"
+   ],
+   "score": 0.8362,
+   "sim": "shaman/enhancement"
   },
   {
    "id": 6660414,
@@ -25649,7 +25711,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T13:18:14.022Z",
+    "at": "2026-12-04T14:18:17.061Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27404,6 +27466,84 @@
     "ru-en": 60,
     "rykkinn-berger": 21,
     "saez-blink": 52,
+    "senpraks-hammer": 34,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 53,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "wayover-time": 56,
+    "went-raw": 47
+   }
+  },
+  {
+   "at": "2026-12-04T14:18:18.143Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrtryne-daddystate": 59,
+    "baal-roch": 37,
+    "bikso-corpserun": 60,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 34,
+    "ekta-pus": 34,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "ex-feris": 36,
+    "ex-lue": 35,
+    "ex-nocte": 26,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 53,
+    "faxe-kandi": 27,
+    "fez-kriger": 18,
+    "fezeles-il": 60,
+    "flexi-jr": 57,
+    "frosted-inflames": 13,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 23,
+    "gnar-jungle": 32,
+    "grieg-orius": 39,
+    "grimgors-ardboyz": 35,
+    "grisner-lifestomper": 60,
+    "gul-vik": 26,
+    "gull-salami": 29,
+    "henth-eh": 60,
+    "holy-xx": 60,
+    "hvetemel-gibson": 28,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 53,
+    "kefir-peon": 53,
+    "kefir-warrior": 53,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "lib-nes": 46,
+    "lib-nis": 60,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 26,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 53,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 42,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 34,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 57,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 54,
     "senpraks-hammer": 34,
     "sham-shoepile": 23,
     "shrouded-vanish": 60,
