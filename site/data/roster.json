@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-04T17:18:21.924Z",
- "checkedAt": "2026-12-04T17:18:21.924Z",
+ "updatedAt": "2026-12-04T18:18:15.186Z",
+ "checkedAt": "2026-12-04T18:18:15.186Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -10008,7 +10008,7 @@
    "id": 124211148,
    "name": "Gull Salami",
    "slug": "gull-salami",
-   "level": 29,
+   "level": 30,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -10490,16 +10490,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 280065,
-     "name": "Behemoth Bones",
+     "id": 13965,
+     "name": "Blackhand's Breadth",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "133718"
+     "ilvl": 63,
+     "icon": "133604"
     },
     {
      "slot": "TRINKET_2",
@@ -10571,22 +10571,43 @@
      "icon": "132383"
     }
    ],
-   "held": {
-    "TRINKET_1": {
-     "id": 13209,
-     "since": "2026-12-03T15:42:46.550Z"
-    }
-   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-avatar.jpg",
    "spec": {
-    "name": "Beast Mastery",
-    "trees": "Beast Mastery 31, Marksmanship 20"
+    "name": "Marksmanship",
+    "trees": "Marksmanship 26, Survival 25"
    },
    "talents": [
     {
      "active": true,
+     "name": "Marksmanship",
+     "points": {
+      "Marksmanship": 26,
+      "Survival": 25
+     },
+     "taken": {
+      "134446": 1,
+      "134448": 2,
+      "134452": 3,
+      "134456": 2,
+      "134459": 5,
+      "134461": 5,
+      "134464": 2,
+      "134466": 3,
+      "134467": 5,
+      "134469": 1,
+      "134470": 2,
+      "134472": 1,
+      "134473": 5,
+      "134474": 2,
+      "134476": 5,
+      "142606": 2,
+      "142607": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 31,
@@ -10611,33 +10632,6 @@
       "134473": 5,
       "134476": 5,
       "134478": 3
-     }
-    },
-    {
-     "active": false,
-     "name": "Marksmanship",
-     "points": {
-      "Marksmanship": 26,
-      "Survival": 25
-     },
-     "taken": {
-      "134446": 1,
-      "134448": 2,
-      "134452": 3,
-      "134456": 2,
-      "134459": 5,
-      "134461": 5,
-      "134464": 2,
-      "134466": 3,
-      "134467": 5,
-      "134469": 1,
-      "134470": 2,
-      "134472": 1,
-      "134473": 5,
-      "134474": 2,
-      "134476": 5,
-      "142606": 2,
-      "142607": 5
      }
     }
    ],
@@ -14269,7 +14263,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T17:18:18.884Z",
+    "at": "2026-12-04T18:18:12.082Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15311,7 +15305,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T17:18:18.884Z",
+    "at": "2026-12-04T18:18:12.082Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17486,7 +17480,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T17:18:18.884Z",
+    "at": "2026-12-04T18:18:12.082Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19084,7 +19078,7 @@
    "id": 14113094,
    "name": "Moonkyd Luffy",
    "slug": "moonkyd-luffy",
-   "level": 42,
+   "level": 43,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -19179,18 +19173,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 7455,
-     "name": "Knight's Legguards of the Beast",
+     "id": 10091,
+     "name": "Gothic Plate Leggings of Power",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": null,
+     "ilvl": 47,
      "modelSlot": 7,
-     "icon": "134584",
-     "display": 25868
+     "icon": "134589",
+     "display": 5513
     },
     {
      "slot": "FEET",
@@ -19326,16 +19320,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/70/14113094-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 33"
+    "trees": "Arms 33, Fury 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 33
+      "Arms": 33,
+      "Fury": 1
      },
      "taken": {
+      "135470": 1,
       "135472": 1,
       "135475": 5,
       "135476": 1,
@@ -20146,16 +20142,16 @@
     },
     {
      "slot": "NECK",
-     "id": 22150,
-     "name": "Beads of Ogre Might",
+     "id": 275736,
+     "name": "Horn of Ve'han",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133280"
+     "ilvl": 61,
+     "icon": "134229"
     },
     {
      "slot": "SHOULDER",
@@ -20305,16 +20301,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 19120,
-     "name": "Rune of the Guard Captain",
+     "id": 10455,
+     "name": "Chained Essence of Eranikus",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134420"
+     "ilvl": 60,
+     "icon": "135229"
     },
     {
      "slot": "TRINKET_2",
@@ -20374,12 +20370,6 @@
      "icon": "134912"
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 11122,
-     "since": "2026-12-03T22:18:04.009Z"
-    }
-   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/45/2725933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/45/2725933-avatar.jpg",
@@ -20489,7 +20479,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T17:18:18.884Z",
+    "at": "2026-12-04T18:18:12.082Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20508,16 +20498,16 @@
      },
      {
       "slot": "NECK",
-      "id": 22150,
-      "name": "Beads of Ogre Might",
+      "id": 275736,
+      "name": "Horn of Ve'han",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 63,
-      "icon": "133280"
+      "ilvl": 61,
+      "icon": "134229"
      },
      {
       "slot": "SHOULDER",
@@ -20667,16 +20657,16 @@
      },
      {
       "slot": "TRINKET_1",
-      "id": 19120,
-      "name": "Rune of the Guard Captain",
+      "id": 10455,
+      "name": "Chained Essence of Eranikus",
       "quality": "UNCOMMON",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 51,
-      "icon": "134420"
+      "ilvl": 60,
+      "icon": "135229"
      },
      {
       "slot": "TRINKET_2",
@@ -20787,7 +20777,7 @@
     "FEET",
     "MAIN_HAND"
    ],
-   "score": 0.9379,
+   "score": 0.9412,
    "sim": "druid/feralbear"
   },
   {
@@ -21544,7 +21534,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T17:18:18.884Z",
+    "at": "2026-12-04T18:18:12.082Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25684,7 +25674,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T17:18:18.884Z",
+    "at": "2026-12-04T18:18:12.082Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26113,18 +26103,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 276884,
-     "name": "Verek's Loyal Wraps",
+     "id": 11962,
+     "name": "Manacle Cuffs",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 56,
+     "ilvl": 55,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 12741
+     "icon": "132612",
+     "display": 7522
     },
     {
      "slot": "HANDS",
@@ -26907,84 +26897,6 @@
  },
  "levelLog": [
   {
-   "at": "2026-12-03T14:18:19.574Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrtryne-daddystate": 57,
-    "baal-roch": 37,
-    "bikso-corpserun": 60,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 33,
-    "ekta-pus": 33,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "ex-feris": 36,
-    "ex-lue": 35,
-    "ex-nocte": 22,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 52,
-    "faxe-kandi": 27,
-    "fez-kriger": 18,
-    "fezeles-il": 60,
-    "flexi-jr": 55,
-    "frosted-inflames": 13,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 23,
-    "gnar-jungle": 31,
-    "grieg-orius": 39,
-    "grimgors-ardboyz": 34,
-    "grisner-lifestomper": 60,
-    "gul-vik": 26,
-    "gull-salami": 29,
-    "henth-eh": 60,
-    "holy-xx": 60,
-    "hvetemel-gibson": 28,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 51,
-    "kefir-peon": 52,
-    "kefir-warrior": 52,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "lib-nes": 45,
-    "lib-nis": 60,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 25,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 53,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 40,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 34,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 55,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 52,
-    "senpraks-hammer": 34,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 53,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "wayover-time": 55,
-    "went-raw": 47
-   }
-  },
-  {
    "at": "2026-12-03T18:12:27.702Z",
    "levels": {
     "amaokse-ku%C3%A5": 60,
@@ -27431,6 +27343,84 @@
     "metoprolol-sandoz": 53,
     "miza-morgoth": 60,
     "moonkyd-luffy": 42,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 34,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 57,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 54,
+    "senpraks-hammer": 34,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 53,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "wayover-time": 56,
+    "went-raw": 47
+   }
+  },
+  {
+   "at": "2026-12-04T18:18:15.186Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrtryne-daddystate": 59,
+    "baal-roch": 37,
+    "bikso-corpserun": 60,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 34,
+    "ekta-pus": 34,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "ex-feris": 36,
+    "ex-lue": 35,
+    "ex-nocte": 26,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 53,
+    "faxe-kandi": 27,
+    "fez-kriger": 18,
+    "fezeles-il": 60,
+    "flexi-jr": 57,
+    "frosted-inflames": 13,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 23,
+    "gnar-jungle": 32,
+    "grieg-orius": 39,
+    "grimgors-ardboyz": 35,
+    "grisner-lifestomper": 60,
+    "gul-vik": 26,
+    "gull-salami": 30,
+    "henth-eh": 60,
+    "holy-xx": 60,
+    "hvetemel-gibson": 28,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 53,
+    "kefir-peon": 53,
+    "kefir-warrior": 53,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "lib-nes": 46,
+    "lib-nis": 60,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 26,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 53,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 43,
     "morgana-skullflame": 60,
     "paladin-haugen": 34,
     "penth-eh": 5,
