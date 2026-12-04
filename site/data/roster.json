@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-04T16:18:25.458Z",
- "checkedAt": "2026-12-04T16:18:25.458Z",
+ "updatedAt": "2026-12-04T17:18:21.924Z",
+ "checkedAt": "2026-12-04T17:18:21.924Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1001,33 +1001,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 13027,
-     "name": "Bonesnapper",
+     "id": 13286,
+     "name": "Rivenspike",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
-     "enchant": "Weapon Chain - Immune Disarm",
-     "enchantId": 37,
-     "set": null,
-     "ilvl": 53,
-     "modelSlot": 21,
-     "icon": "133057",
-     "display": 28689
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 12602,
-     "name": "Draconian Deflector",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Shield",
+     "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "modelSlot": 14,
-     "icon": "134966",
-     "display": 23419
+     "ilvl": 58,
+     "modelSlot": 21,
+     "icon": "134710",
+     "display": 23909
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 17705,
+     "name": "Thrash Blade",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Sword",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 53,
+     "modelSlot": 22,
+     "icon": "135346",
+     "display": 29769
     },
     {
      "slot": "RANGED",
@@ -1060,12 +1060,38 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/211/3829459-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/211/3829459-avatar.jpg",
    "spec": {
-    "name": "Protection",
-    "trees": "Protection 31, Fury 16, Arms 3"
+    "name": "Fury",
+    "trees": "Fury 36, Arms 14"
    },
    "talents": [
     {
      "active": true,
+     "name": "Fury",
+     "points": {
+      "Fury": 36,
+      "Arms": 14
+     },
+     "taken": {
+      "135458": 1,
+      "135459": 3,
+      "135461": 1,
+      "135462": 5,
+      "135464": 5,
+      "135465": 3,
+      "135468": 5,
+      "135470": 5,
+      "135481": 3,
+      "135484": 3,
+      "135485": 3,
+      "135487": 3,
+      "135488": 5,
+      "135508": 2,
+      "145863": 2,
+      "145966": 1
+     }
+    },
+    {
+     "active": false,
      "name": "Protection",
      "points": {
       "Protection": 31,
@@ -1090,32 +1116,6 @@
       "135503": 3,
       "135507": 5,
       "142602": 3
-     }
-    },
-    {
-     "active": false,
-     "name": "Fury",
-     "points": {
-      "Fury": 36,
-      "Arms": 14
-     },
-     "taken": {
-      "135458": 1,
-      "135459": 3,
-      "135461": 1,
-      "135462": 5,
-      "135464": 5,
-      "135465": 3,
-      "135468": 5,
-      "135470": 5,
-      "135481": 3,
-      "135484": 3,
-      "135485": 3,
-      "135487": 3,
-      "135488": 5,
-      "135508": 2,
-      "145863": 2,
-      "145966": 1
      }
     }
    ],
@@ -5638,33 +5638,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 280085,
-     "name": "Tunnelweb Pincer",
-     "quality": "RARE",
+     "id": 811,
+     "name": "Axe of the Deep Woods",
+     "quality": "EPIC",
      "itemClass": 2,
-     "subclass": "Dagger",
+     "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 57,
      "modelSlot": 21,
-     "icon": "135311",
-     "display": 739798
+     "icon": "132398",
+     "display": 19137
     },
     {
      "slot": "OFF_HAND",
-     "id": 14024,
-     "name": "Frightalon",
+     "id": 18310,
+     "name": "Fiendish Machete",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Dagger",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Sword",
+     "enchant": "Beastslaying +2",
+     "enchantId": 249,
      "set": null,
-     "ilvl": 61,
+     "ilvl": 59,
      "modelSlot": 22,
-     "icon": "135652",
-     "display": 20592
+     "icon": "135316",
+     "display": 1121
     },
     {
      "slot": "RANGED",
@@ -5712,42 +5712,42 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/69/1288005-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/69/1288005-avatar.jpg",
    "spec": {
-    "name": "Subtlety",
-    "trees": "Subtlety 32, Assassination 14, Combat 5"
+    "name": "Combat",
+    "trees": "Combat 27, Subtlety 24"
    },
    "talents": [
     {
      "active": true,
-     "name": "Subtlety",
+     "name": "Combat",
      "points": {
-      "Subtlety": 32,
-      "Assassination": 14,
-      "Combat": 5
+      "Combat": 27,
+      "Subtlety": 24
      },
      "taken": {
       "135238": 3,
-      "135248": 1,
-      "135250": 2,
-      "135251": 3,
-      "135252": 5,
+      "135256": 2,
+      "135257": 5,
+      "135260": 2,
+      "135265": 1,
+      "135266": 2,
+      "135267": 3,
+      "135268": 3,
       "135271": 2,
-      "135272": 3,
       "135273": 1,
       "135275": 2,
       "135276": 1,
-      "135277": 2,
       "135278": 1,
-      "135280": 5,
+      "135281": 3,
       "135282": 3,
-      "135283": 2,
       "135284": 1,
       "135285": 3,
-      "135286": 2,
+      "135286": 3,
       "135287": 2,
+      "135289": 1,
       "135290": 2,
-      "135291": 3,
-      "142618": 1,
-      "142619": 1
+      "138268": 1,
+      "142619": 2,
+      "145965": 2
      }
     },
     {
@@ -14269,7 +14269,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T16:18:24.433Z",
+    "at": "2026-12-04T17:18:18.884Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15311,7 +15311,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T16:18:24.433Z",
+    "at": "2026-12-04T17:18:18.884Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17486,7 +17486,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T16:18:24.433Z",
+    "at": "2026-12-04T17:18:18.884Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20489,7 +20489,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T16:18:24.433Z",
+    "at": "2026-12-04T17:18:18.884Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21544,7 +21544,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T16:18:24.433Z",
+    "at": "2026-12-04T17:18:18.884Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24428,8 +24428,8 @@
     }
    },
    "ilvl": 49,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/62/6660414-avatar.jpg",
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/62/6660414-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/62/6660414-avatar.jpg",
    "spec": {
     "name": "Arcane",
     "trees": "Arcane 34, Fire 6, Frost 3"
@@ -25684,7 +25684,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T16:18:24.433Z",
+    "at": "2026-12-04T17:18:18.884Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26156,16 +26156,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 286428,
-     "name": "Band of Bossman",
-     "quality": "RARE",
+     "id": 12038,
+     "name": "Lagrave's Seal",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
-     "icon": "133375"
+     "ilvl": 54,
+     "icon": "133345"
     },
     {
      "slot": "TRINKET_1",
@@ -26210,33 +26210,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 17710,
-     "name": "Charstone Dirk",
+     "id": 11750,
+     "name": "Kindling Stave",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Dagger",
-     "enchant": "Insight",
-     "enchantId": 8216,
-     "set": null,
-     "ilvl": 54,
-     "modelSlot": 21,
-     "icon": "135650",
-     "display": 29872
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 11928,
-     "name": "Thaurissan's Royal Scepter",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
+     "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "modelSlot": 23,
-     "icon": "133488",
-     "display": 19729
+     "ilvl": 53,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135155",
+     "display": 21251
     },
     {
      "slot": "RANGED",
