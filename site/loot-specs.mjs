@@ -62,10 +62,10 @@ const SOD = {
 };
 
 // WoW Forever (wowsims/forever, since 2026-11): a folder per class and role under specs/, and
-// sets named by kind ("p1_arms", "prebis_turret", "sinister"). Some specs have a sim but no
-// gear sets or weights yet (balance, enhancement, shadow), or are gear planners only
-// (restoration shaman and druid): they get the WoWSims link but no BiS score. Forever renamed
-// some trees (Shadow Magic, Elemental Combat)
+// sets named by kind ("p1_arms", "prebis_turret", "sinister"); balance, enhancement and
+// shadow have no gear sets but a default build's gear (scripts/wowsims.mjs defaultsGear).
+// Restoration shaman and druid are gear planners only: the WoWSims link, no BiS score.
+// Forever renamed some trees (Shadow Magic, Elemental Combat)
 const FOREVER = {
   1: {
     Arms: { folder: 'specs/warrior/dps', prefer: ['arms'] },

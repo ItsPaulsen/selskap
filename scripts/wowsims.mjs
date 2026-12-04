@@ -11,6 +11,10 @@
 //   ui/specs/**/*.ts                 repos name a preset in spec.ts (specWeightsTs)
 // A spec is any folder under ui/ with a gear_sets folder, at any depth: SoD has ui/mage/,
 // newer repos ui/specs/mage/fire/ (that spec is "specs/mage/fire" in loot-specs.mjs).
+//   ui/<spec>/builds/*.build.json    newer Forever specs without gear_sets keep their gear in
+//   ui/<spec>/defaults.siml          a build (player.equipment, as a .gear.json) or the
+//                                    defaults' gear: block (as a .gear.siml), the gear
+//                                    "Restore defaults" loads (enhancement, shadow, balance)
 //   assets/database/db.json          every item: slot, stats, sources (drop, token, craft);
 //                                    newer repos keep stats, item level and weapon damage
 //                                    under scalingOptions[0] and the level as reqLvl
@@ -39,8 +43,8 @@ import { CLASSES } from '../site/classes.mjs';
 const exec = promisify(execFile);
 
 // Bumped when the file's shape changes, so the next run rewrites it even without a new commit
-const FORMAT = 15;
-const SPARSE = ['/ui/**/gear_sets/', '/ui/**/sim.ts', '/ui/specs/**/*.ts', '/assets/database/db.json', '/proto/common.proto', '/sim/siml/names.json', '/ui/sim/constants/other.ts'];
+const FORMAT = 16;
+const SPARSE = ['/ui/**/gear_sets/', '/ui/**/builds/', '/ui/**/defaults.siml', '/ui/**/sim.ts', '/ui/specs/**/*.ts', '/assets/database/db.json', '/proto/common.proto', '/sim/siml/names.json', '/ui/sim/constants/other.ts'];
 const GEAR_SLOTS = 17;
 const sparseStats = (list = []) => Object.fromEntries(list.map((v, i) => [i, v]).filter(([, v]) => v));
 
@@ -173,6 +177,33 @@ export function simlGear(text, slots, itemIds, enchantIds = {}) {
     items[i] = { id: itemIds[name], ...(effect && { enchant: effect }) };
   }
   return { items, unknown };
+}
+
+// A spec's gear presets made from a build or its defaults rather than a gear set:
+// `makePresetGear('Default', DefaultBuildJson.player.equipment)`, where DefaultBuildJson is
+// imported from ./builds/<name>.build.json (JSON: its player.equipment is a .gear.json's
+// { items }) or ./defaults.siml (text: its gear: block, read as a .gear.siml). Returns
+// { set name: JSON or siml text }, named by the preset's label ("Pre-BiS": "pre_bis")
+export async function defaultsGear(presetsTs, read) {
+  const text = presetsTs || '';
+  const sources = Object.fromEntries([...text.matchAll(/import\s+(\w+)\s+from\s+'\.\/(builds\/[^']+\.build\.json|defaults\.siml)'/g)].map((m) => [m[1], m[2]]));
+  const out = {};
+  for (const [, label, source] of text.matchAll(/makePresetGear\(\s*'([^']+)'\s*,\s*(\w+)\.player\.equipment\s*[,)]/g)) {
+    const file = sources[source];
+    if (!file) continue;
+    const name = label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    const content = await read(file).catch(() => null);
+    if (!content) continue;
+    if (file.endsWith('.json')) {
+      const items = JSON.parse(content).player?.equipment?.items;
+      if (items?.length) out[name] = { items };
+    } else {
+      // The indented lines under gear:, unindented as a .gear.siml's
+      const block = /^gear:\s*\n((?:[ \t]+\S.*\n?)+)/m.exec(content)?.[1];
+      if (block) out[name] = block.split('\n').map((line) => line.trim()).join('\n');
+    }
+  }
+  return out;
 }
 
 // The game's current phase from WoWSims' constants (`CURRENT_PHASE = Phase.Phase1`), or null
@@ -516,6 +547,19 @@ async function readRepo(repo) {
       };
       // A .gear.siml stays text: buildLoot reads it with names.json
       folders[folder].sets[name] = kind === 'json' ? JSON.parse(await read(`ui/${f}`)) : await read(`ui/${f}`);
+    }
+    // A spec without gear sets: the gear its presets.ts makes a gear preset of from a build or
+    // its defaults (defaultsGear), as a set named by the preset ("Pre-BiS": pre_bis, the
+    // pre-raid). Specs with gear sets keep just those: their builds are the same sets again,
+    // or testing ones (priest/healer's holy_testing)
+    for (const f of files.map((f) => f.split(path.sep).join('/')).sort()) {
+      const m = /^(.+)\/presets\.ts$/.exec(f);
+      if (!m || folders[m[1]]) continue;
+      const folder = m[1];
+      const presetsTs = await read(`ui/${f}`);
+      const sets = await defaultsGear(presetsTs, (p) => read(`ui/${folder}/${p}`));
+      if (!Object.keys(sets).length) continue;
+      folders[folder] = { sets, simTs: await read(`ui/${folder}/sim.ts`).catch(() => specWeightsTs(read, folder)), presetsTs };
     }
     return {
       sha,
