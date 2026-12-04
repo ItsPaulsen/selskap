@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-04T04:18:17.309Z",
- "checkedAt": "2026-12-04T04:18:17.309Z",
+ "updatedAt": "2026-12-04T05:18:29.528Z",
+ "checkedAt": "2026-12-04T05:18:29.528Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -14213,7 +14213,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T04:18:15.393Z",
+    "at": "2026-12-04T05:18:28.469Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15255,7 +15255,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T04:18:15.393Z",
+    "at": "2026-12-04T05:18:28.469Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17430,7 +17430,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T04:18:15.393Z",
+    "at": "2026-12-04T05:18:28.469Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20432,7 +20432,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T04:18:15.393Z",
+    "at": "2026-12-04T05:18:28.469Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21486,7 +21486,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T04:18:15.393Z",
+    "at": "2026-12-04T05:18:28.469Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21804,18 +21804,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 12109,
-     "name": "Azure Moon Amice",
-     "quality": "UNCOMMON",
+     "id": 18720,
+     "name": "Shroud of the Nathrezim",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
+     "ilvl": 63,
      "modelSlot": 3,
-     "icon": "135033",
-     "display": 21592
+     "icon": "135054",
+     "display": 9574
     },
     {
      "slot": "CHEST",
@@ -21894,18 +21894,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 16684,
-     "name": "Magister's Gloves",
+     "id": 18730,
+     "name": "Shadowy Laced Handwraps",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Agility +7",
-     "enchantId": 1887,
-     "set": "Magister's Regalia (1/8)",
-     "ilvl": 59,
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 60,
      "modelSlot": 10,
-     "icon": "132951",
-     "display": 29593
+     "icon": "132950",
+     "display": 10376
     },
     {
      "slot": "FINGER_1",
@@ -21961,18 +21961,18 @@
     },
     {
      "slot": "BACK",
-     "id": 19121,
-     "name": "Deep Woodlands Cloak",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
+     "ilvl": 65,
      "modelSlot": 16,
-     "icon": "133769",
-     "display": 31632
+     "icon": "133757",
+     "display": 23000
     },
     {
      "slot": "MAIN_HAND",
@@ -22006,19 +22006,19 @@
     },
     {
      "slot": "RANGED",
-     "id": 287036,
-     "name": "Satyr's Touch",
+     "id": 22408,
+     "name": "Ritssyn's Wand of Bad Mojo",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 59,
+     "ilvl": 63,
      "icon": "135469"
     }
    ],
-   "ilvl": 55,
+   "ilvl": 56,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-avatar.jpg",
    "spec": {
@@ -22042,19 +22042,46 @@
       "135297": 1,
       "135298": 3,
       "135299": 1,
-      "135300": 2,
-      "135301": 1,
+      "135301": 3,
       "135307": 5,
       "135308": 3,
       "135309": 5,
       "135332": 3,
       "135333": 3,
-      "135337": 1,
-      "135338": 1,
-      "135339": 1,
+      "135337": 3,
       "135340": 5,
       "135342": 2,
       "135345": 2
+     }
+    },
+    {
+     "active": false,
+     "name": "Arcane",
+     "points": {
+      "Arcane": 32,
+      "Fire": 16,
+      "Frost": 3
+     },
+     "taken": {
+      "135308": 3,
+      "135316": 1,
+      "135320": 1,
+      "135324": 5,
+      "135325": 2,
+      "135326": 5,
+      "135327": 2,
+      "135328": 1,
+      "135329": 3,
+      "135330": 5,
+      "135331": 1,
+      "135333": 3,
+      "135336": 1,
+      "135337": 3,
+      "135339": 2,
+      "135340": 5,
+      "135342": 2,
+      "135343": 5,
+      "145958": 1
      }
     }
    ],
@@ -22121,8 +22148,7 @@
     },
     "HANDS": {
      "name": "Frost Power",
-     "gives": "Frost Damage +20",
-     "differs": true
+     "gives": "Frost Damage +20"
     },
     "LEGS": {
      "name": "Arcanum of Focus",
@@ -25548,7 +25574,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T04:18:15.393Z",
+    "at": "2026-12-04T05:18:28.469Z",
     "gear": [
      {
       "slot": "HEAD",
