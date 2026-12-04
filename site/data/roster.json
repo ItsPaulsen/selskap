@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-04T19:18:11.045Z",
- "checkedAt": "2026-12-04T19:18:11.045Z",
+ "updatedAt": "2026-12-04T20:18:24.074Z",
+ "checkedAt": "2026-12-04T20:18:24.074Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -9228,6 +9228,19 @@
      "icon": "133633"
     },
     {
+     "slot": "TRINKET_2",
+     "id": 273298,
+     "name": "Lookie's Spyglass",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "icon": "134440"
+    },
+    {
      "slot": "BACK",
      "id": 271719,
      "name": "Furs of the Earthen Ring",
@@ -13894,16 +13907,16 @@
     },
     {
      "slot": "NECK",
-     "id": 11755,
-     "name": "Verek's Collar",
+     "id": 275736,
+     "name": "Horn of Ve'han",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Defense +5",
+     "enchantId": 925,
      "set": null,
-     "ilvl": 56,
-     "icon": "133684"
+     "ilvl": 61,
+     "icon": "134229"
     },
     {
      "slot": "SHOULDER",
@@ -13916,10 +13929,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 52,
-     "modelSlot": 3,
-     "modelItem": 271754,
-     "icon": "135047",
-     "display": 735658
+     "icon": "135047"
     },
     {
      "slot": "SHIRT",
@@ -13948,8 +13958,9 @@
      "set": null,
      "ilvl": 61,
      "modelSlot": 5,
+     "modelItem": 271753,
      "icon": "132742",
-     "display": 7804
+     "display": 735665
     },
     {
      "slot": "WAIST",
@@ -13994,10 +14005,7 @@
      "enchantId": null,
      "set": "Battlegear of Valor (3/8)",
      "ilvl": 59,
-     "modelSlot": 8,
-     "modelItem": 271747,
-     "icon": "132584",
-     "display": 735675
+     "icon": "132584"
     },
     {
      "slot": "WRIST",
@@ -14045,16 +14053,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 13217,
-     "name": "Band of the Penitent",
-     "quality": "UNCOMMON",
+     "id": 22331,
+     "name": "Band of the Steadfast Hero",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "133372"
+     "ilvl": 62,
+     "icon": "133375"
     },
     {
      "slot": "TRINKET_1",
@@ -14093,26 +14101,23 @@
      "enchantId": null,
      "set": null,
      "ilvl": 60,
-     "modelSlot": 16,
-     "modelItem": 271748,
-     "icon": "133763",
-     "display": 735664
+     "icon": "133763"
     },
     {
      "slot": "MAIN_HAND",
-     "id": 280029,
-     "name": "Cinderedge Crescent",
+     "id": 13952,
+     "name": "Iceblade Hacker",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Axe",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Crusader",
+     "enchantId": 1900,
      "set": null,
-     "ilvl": 63,
+     "ilvl": 62,
      "modelSlot": 21,
-     "modelItem": 281293,
-     "icon": "132400",
-     "display": 28458
+     "modelItem": 13953,
+     "icon": "132394",
+     "display": 24756
     },
     {
      "slot": "OFF_HAND",
@@ -14126,22 +14131,22 @@
      "set": null,
      "ilvl": 60,
      "modelSlot": 14,
-     "modelItem": 9661,
+     "modelItem": 4115,
      "icon": "134965",
-     "display": 20900
+     "display": 17888
     },
     {
      "slot": "RANGED",
-     "id": 18738,
-     "name": "Carapace Spine Crossbow",
-     "quality": "RARE",
+     "id": 270106,
+     "name": "Vicious Throwing Stars",
+     "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Crossbow",
+     "subclass": "Thrown",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "135533"
+     "ilvl": 50,
+     "icon": "135427"
     },
     {
      "slot": "AMMO",
@@ -14157,6 +14162,12 @@
      "icon": "135661"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 13209,
+     "since": "2026-12-04T20:18:05.299Z"
+    }
+   },
    "ilvl": 59,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/125/812669-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/125/812669-avatar.jpg",
@@ -14263,7 +14274,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T19:18:10.117Z",
+    "at": "2026-12-04T20:18:20.976Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14280,16 +14291,16 @@
      },
      {
       "slot": "NECK",
-      "id": 11755,
-      "name": "Verek's Collar",
+      "id": 275736,
+      "name": "Horn of Ve'han",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "Defense +5",
+      "enchantId": 925,
       "set": null,
-      "ilvl": 56,
-      "icon": "133684"
+      "ilvl": 61,
+      "icon": "134229"
      },
      {
       "slot": "SHOULDER",
@@ -14302,10 +14313,7 @@
       "enchantId": null,
       "set": null,
       "ilvl": 52,
-      "modelSlot": 3,
-      "modelItem": 271754,
-      "icon": "135047",
-      "display": 735658
+      "icon": "135047"
      },
      {
       "slot": "SHIRT",
@@ -14334,8 +14342,9 @@
       "set": null,
       "ilvl": 61,
       "modelSlot": 5,
+      "modelItem": 271753,
       "icon": "132742",
-      "display": 7804
+      "display": 735665
      },
      {
       "slot": "WAIST",
@@ -14380,10 +14389,7 @@
       "enchantId": null,
       "set": "Battlegear of Valor (3/8)",
       "ilvl": 59,
-      "modelSlot": 8,
-      "modelItem": 271747,
-      "icon": "132584",
-      "display": 735675
+      "icon": "132584"
      },
      {
       "slot": "WRIST",
@@ -14431,16 +14437,16 @@
      },
      {
       "slot": "FINGER_2",
-      "id": 13217,
-      "name": "Band of the Penitent",
-      "quality": "UNCOMMON",
+      "id": 22331,
+      "name": "Band of the Steadfast Hero",
+      "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 61,
-      "icon": "133372"
+      "ilvl": 62,
+      "icon": "133375"
      },
      {
       "slot": "TRINKET_1",
@@ -14479,26 +14485,23 @@
       "enchantId": null,
       "set": null,
       "ilvl": 60,
-      "modelSlot": 16,
-      "modelItem": 271748,
-      "icon": "133763",
-      "display": 735664
+      "icon": "133763"
      },
      {
       "slot": "MAIN_HAND",
-      "id": 280029,
-      "name": "Cinderedge Crescent",
+      "id": 13952,
+      "name": "Iceblade Hacker",
       "quality": "RARE",
       "itemClass": 2,
       "subclass": "Axe",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "Crusader",
+      "enchantId": 1900,
       "set": null,
-      "ilvl": 63,
+      "ilvl": 62,
       "modelSlot": 21,
-      "modelItem": 281293,
-      "icon": "132400",
-      "display": 28458
+      "modelItem": 13953,
+      "icon": "132394",
+      "display": 24756
      },
      {
       "slot": "OFF_HAND",
@@ -14512,22 +14515,22 @@
       "set": null,
       "ilvl": 60,
       "modelSlot": 14,
-      "modelItem": 9661,
+      "modelItem": 4115,
       "icon": "134965",
-      "display": 20900
+      "display": 17888
      },
      {
       "slot": "RANGED",
-      "id": 18738,
-      "name": "Carapace Spine Crossbow",
-      "quality": "RARE",
+      "id": 270106,
+      "name": "Vicious Throwing Stars",
+      "quality": "UNCOMMON",
       "itemClass": 2,
-      "subclass": "Crossbow",
+      "subclass": "Thrown",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 61,
-      "icon": "135533"
+      "ilvl": 50,
+      "icon": "135427"
      },
      {
       "slot": "AMMO",
@@ -14551,7 +14554,8 @@
     },
     "NECK": {
      "name": "Agility",
-     "gives": "Agility +5"
+     "gives": "Agility +5",
+     "weaker": true
     },
     "BACK": {
      "name": "Agility",
@@ -14597,7 +14601,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.8157,
+   "score": 0.7926,
    "sim": "warrior/protection"
   },
   {
@@ -15054,18 +15058,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 13208,
-     "name": "Bleak Howler Armguards",
+     "id": 13969,
+     "name": "Loomguard Armbraces",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 61,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 11654
+     "icon": "132615",
+     "display": 24793
     },
     {
      "slot": "HANDS",
@@ -15305,7 +15309,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T19:18:10.117Z",
+    "at": "2026-12-04T20:18:20.976Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15427,18 +15431,18 @@
      },
      {
       "slot": "WRIST",
-      "id": 13208,
-      "name": "Bleak Howler Armguards",
+      "id": 13969,
+      "name": "Loomguard Armbraces",
       "quality": "RARE",
       "itemClass": 4,
-      "subclass": "Leather",
+      "subclass": "Mail",
       "enchant": null,
       "enchantId": null,
       "set": null,
       "ilvl": 61,
       "modelSlot": 9,
-      "icon": "132606",
-      "display": 11654
+      "icon": "132615",
+      "display": 24793
      },
      {
       "slot": "HANDS",
@@ -15830,8 +15834,8 @@
     },
     {
      "slot": "SHIRT",
-     "id": 271668,
-     "name": "Thendal Survivalist's Shirt",
+     "id": 14617,
+     "name": "Sawbones Shirt",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -15840,8 +15844,8 @@
      "set": null,
      "ilvl": 1,
      "modelSlot": 4,
-     "icon": "7813752",
-     "display": 741946
+     "icon": "135029",
+     "display": 13072
     },
     {
      "slot": "CHEST",
@@ -15987,18 +15991,18 @@
     },
     {
      "slot": "BACK",
-     "id": 18328,
-     "name": "Shadewood Cloak",
+     "id": 18689,
+     "name": "Phantasmal Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 59,
+     "ilvl": 62,
      "modelSlot": 16,
-     "icon": "133769",
-     "display": 26015
+     "icon": "133772",
+     "display": 23000
     },
     {
      "slot": "MAIN_HAND",
@@ -17480,7 +17484,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T19:18:10.117Z",
+    "at": "2026-12-04T20:18:20.976Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20479,7 +20483,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T19:18:10.117Z",
+    "at": "2026-12-04T20:18:20.976Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21534,7 +21538,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T19:18:10.117Z",
+    "at": "2026-12-04T20:18:20.976Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25481,16 +25485,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 17768,
-     "name": "Woodseed Hoop",
-     "quality": "UNCOMMON",
+     "id": 272406,
+     "name": "Channeler's Ring",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
-     "icon": "133360"
+     "ilvl": 65,
+     "icon": "133366"
     },
     {
      "slot": "TRINKET_1",
@@ -25563,7 +25567,7 @@
      "icon": "134917"
     }
    ],
-   "ilvl": 56,
+   "ilvl": 57,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/49/2755633-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/49/2755633-avatar.jpg",
    "spec": {
@@ -25674,7 +25678,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-04T19:18:10.117Z",
+    "at": "2026-12-04T20:18:20.976Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25839,16 +25843,16 @@
      },
      {
       "slot": "FINGER_2",
-      "id": 17768,
-      "name": "Woodseed Hoop",
-      "quality": "UNCOMMON",
+      "id": 272406,
+      "name": "Channeler's Ring",
+      "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 49,
-      "icon": "133360"
+      "ilvl": 65,
+      "icon": "133366"
      },
      {
       "slot": "TRINKET_1",
@@ -25971,7 +25975,7 @@
     "FEET",
     "MAIN_HAND"
    ],
-   "score": 0.5755,
+   "score": 0.6142,
    "sim": "paladin/retribution"
   },
   {
