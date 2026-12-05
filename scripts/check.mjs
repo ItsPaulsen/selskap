@@ -146,8 +146,8 @@ if (members.length) {
   info(`With gearMinLevel ${cfg.gearMinLevel}: ${listed.length} raider(s) listed${listed.length ? '' : ' (set gearMinLevel to 1 while everyone is levelling)'}`);
   if (listed.length) {
     info(levelling(listed.map((m) => ({ ...m, gear: true })), cfg)
-      ? `Levelling (fewer than ${cfg.raidSize || 20} at max level): sorted by level, and Henger etter goes by level`
-      : 'A raid at max level: sorted by item level, and Henger etter goes by gear');
+      ? `Levelling (fewer than ${cfg.raidSize || 20} at max level): sorted by level, no Mangler enchant tile`
+      : 'A raid at max level: sorted by item level, with the Mangler enchant tile');
   }
 }
 

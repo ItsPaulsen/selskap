@@ -1,4 +1,4 @@
-// Tests for the officer stats: the item level average, best gear, levels and the tile rules.
+// Tests for the officer stats: the item level average, best gear and the tile rules.
 // Run: node --test (no packages needed)
 
 import { test, describe, mock } from 'node:test';
@@ -7,8 +7,8 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { exactIlvl, gearMap, gearItems, bestGear, upgrades, decrypt, updateOfficerData } from '../scripts/officer.mjs';
-import { needsEnchant, gearSpec, roleOf, specName, inRole, officerCounts, officerLists, teamMedian, teamLevels, levelling, xpAt, GEAR_SLOTS } from '../site/officer-rules.mjs';
+import { exactIlvl, gearMap, gearItems, bestGear, decrypt, updateOfficerData } from '../scripts/officer.mjs';
+import { needsEnchant, gearSpec, roleOf, specName, inRole, officerCounts, levelling, GEAR_SLOTS } from '../site/officer-rules.mjs';
 
 const DAY = 864e5;
 
@@ -110,15 +110,6 @@ describe('bestGear', () => {
   });
 });
 
-describe('upgrades', () => {
-  test('a new item with a higher item level is one; a lower one or a swap between slots is not', () => {
-    const map = (pairs) => Object.fromEntries(pairs);
-    assert.equal(upgrades(map([['CHEST', [2, 90]]]), map([['CHEST', [1, 80]]])).length, 1);
-    assert.equal(upgrades(map([['CHEST', [2, 70]]]), map([['CHEST', [1, 80]]])).length, 0);
-    assert.equal(upgrades(map([['FINGER_1', [2, 80]], ['FINGER_2', [1, 90]]]), map([['FINGER_1', [1, 90]], ['FINGER_2', [2, 80]]])).length, 0);
-  });
-});
-
 describe('officer rules', () => {
   test('needsEnchant: enchantable slots only, and an off hand only when it is a weapon or shield', () => {
     assert.equal(needsEnchant(item('CHEST', 80, { enchant: null })), true);
@@ -184,30 +175,21 @@ describe('officer rules', () => {
     assert.equal(inRole({ ...amao, spec: { name: 'Arms' } }, fury), true);
   });
 
-  const config = { maxLevel: 60, gearMinLevel: 60, behindIlvl: 3 };
+  const config = { maxLevel: 60, gearMinLevel: 60 };
   const now = Date.now();
   const raider = (name, extra = {}) => ({ name, slug: name, level: 60, rank: 2, gear: kit(80), ...extra });
 
-  test('teamMedian leaves out the inactive and anyone below max level', () => {
-    const members = [raider('a'), raider('b'), raider('c'), raider('gone'), raider('low', { level: 40 })];
-    const stats = { a: { ilvlExact: 80 }, b: { ilvlExact: 82 }, c: { ilvlExact: 90 }, gone: { ilvlExact: 10, lastLogin: now - 30 * DAY }, low: { ilvlExact: 5 } };
-    assert.equal(teamMedian(members, (m) => stats[m.slug], config, now), 82);
-  });
-
-  test('the tiles: behind, missing enchants and inactive', () => {
-    const members = [raider('a'), raider('b'), raider('c'), raider('slacker'), raider('unlucky'), raider('gone'), raider('alt', { rank: 4 })];
+  test('the tiles: missing enchants (not the inactive or levelling) and Gear-score', () => {
+    const members = [raider('a'), raider('b'), raider('gone'), raider('low', { level: 50 }), raider('alt', { rank: 4 })];
+    const chest = [{ slot: 'CHEST' }];
     const stats = {
-      a: { ilvlExact: 90, upgrades7: 0, lastLogin: now },
-      b: { ilvlExact: 90, upgrades7: 1, lastLogin: now },
-      c: { ilvlExact: 90, upgrades7: 1, lastLogin: now, unenchanted: [{ slot: 'CHEST' }] },
-      // Behind and not upgrading: counted
-      slacker: { ilvlExact: 80, upgrades7: 0, lastLogin: now },
-      // Behind but upgrading: fine
-      unlucky: { ilvlExact: 80, upgrades7: 2, lastLogin: now },
-      gone: { ilvlExact: 50, upgrades7: 0, lastLogin: now - 20 * DAY },
-      alt: { ilvlExact: 10, upgrades7: 0, lastLogin: now - 90 * DAY },
+      a: { lastLogin: now, unenchanted: chest, score: 0.8 },
+      b: { lastLogin: now, unenchanted: [], score: 0.9 },
+      gone: { lastLogin: now - 20 * DAY, unenchanted: chest },
+      low: { lastLogin: now, unenchanted: chest },
+      alt: { lastLogin: now, unenchanted: chest, score: 0.5 },
     };
-    assert.deepEqual(officerCounts(members, (m) => stats[m.slug], config, now), { behind: 1, enchants: 1, levelling: 0, stale: 1, score: 0 });
+    assert.deepEqual(officerCounts(members, (m) => stats[m.slug], config, now), { enchants: 1, score: 2 });
   });
 
   test('levelling: until a raid (raidSize) of the raid team is at max level', () => {
@@ -217,82 +199,17 @@ describe('officer rules', () => {
     assert.equal(levelling([...team, raider('d')], cfg), false);
   });
 
-  test('xpAt: Classic\'s XP to reach a level', () => {
-    assert.deepEqual([xpAt(1), xpAt(2), xpAt(10), xpAt(60)], [0, 400, 27600, 4084700]);
-  });
-
-  test('the levelling tile: well below the team in XP and gaining less than the others', () => {
-    const cfg = { ...config, gearMinLevel: 1, behindXp: 0.6 };
-    const members = [
-      raider('max'), raider('a', { level: 40 }), raider('b', { level: 40 }), raider('c', { level: 38 }),
-      raider('slacker', { level: 30 }), raider('catching', { level: 30 }), raider('close', { level: 34 }),
-      raider('gone', { level: 10 }),
-    ];
-    const stats = {
-      max: { lastLogin: now },
-      a: { levels7: 6, lastLogin: now },
-      b: { levels7: 5, lastLogin: now },
-      c: { levels7: 4, lastLogin: now },
-      // Under 60% of the median's XP (38: 30 is about 50%) and gaining less: counted
-      slacker: { levels7: 2, lastLogin: now },
-      // As far behind, but gaining more XP than the team: catching up
-      catching: { levels7: 9, lastLogin: now },
-      // Slow, but about 75% of the median's XP
-      close: { levels7: 0, lastLogin: now },
-      gone: { levels7: 0, lastLogin: now - 20 * DAY },
-    };
-    const statOf = (m) => stats[m.slug];
-    const levels = teamLevels(members, statOf, cfg, now);
-    assert.deepEqual([levels.median, levels.xp], [38, xpAt(38)]);
-    assert.deepEqual(officerLists(members, statOf, cfg, now).levelling.map((m) => m.name), ['slacker']);
-  });
-
-  test('the levelling tile: a few who play day and night move nothing', () => {
-    const cfg = { ...config, gearMinLevel: 1, behindXp: 0.6 };
-    const members = [];
-    const stats = {};
-    const add = (name, level, levels7) => {
-      members.push(raider(name, { level }));
-      stats[name] = { levels7, lastLogin: now };
-    };
-    for (let i = 0; i < 20; i++) add(`mid${i}`, 30 + (i % 7), 4 + (i % 3));
-    for (let i = 0; i < 5; i++) add(`slack${i}`, 18 + i, 1);
-    const behind = () => officerLists(members, (m) => stats[m.slug], cfg, now).levelling.map((m) => m.name);
-    const before = behind();
-    assert.deepEqual(before, ['slack0', 'slack1', 'slack2', 'slack3', 'slack4']);
-    for (let i = 0; i < 3; i++) add(`nonstop${i}`, 58, 20);
-    assert.deepEqual(behind(), before);
-  });
-
-  test('the levelling tile: the same number of levels counts less late than early', () => {
-    const cfg = { ...config, gearMinLevel: 1, behindXp: 0.6 };
-    const team = (median, low) => {
-      const members = [raider('a', { level: median }), raider('b', { level: median }), raider('low', { level: low })];
-      const stats = { a: { levels7: 5, lastLogin: now }, b: { levels7: 5, lastLogin: now }, low: { levels7: 1, lastLogin: now } };
-      return officerCounts(members, (m) => stats[m.slug], cfg, now).levelling;
-    };
-    // 4 levels behind at 20 is well under 60% of the XP; 6 behind at 50 isn't
-    assert.equal(team(20, 16), 1);
-    assert.equal(team(50, 44), 0);
-  });
-
-  test('the levelling tile counts nobody without a week of levels to compare', () => {
-    const cfg = { ...config, gearMinLevel: 1 };
-    const members = [raider('a', { level: 40 }), raider('b', { level: 40 }), raider('low', { level: 20 })];
-    const stats = { a: { levels7: 0, lastLogin: now }, b: { levels7: 0, lastLogin: now }, low: { levels7: 0, lastLogin: now } };
-    assert.equal(officerCounts(members, (m) => stats[m.slug], cfg, now).levelling, 0);
-  });
 });
 
 describe('updateOfficerData, hour by hour', () => {
   const password = 'test-only';
-  const config = { maxLevel: 60, gearMinLevel: 60, behindIlvl: 3 };
+  const config = { maxLevel: 60, gearMinLevel: 60 };
   const start = Date.parse('2026-10-01T12:00:00Z');
 
-  async function run(dir, at, gear, cfg = config, level = 60) {
+  async function run(dir, at, gear, cfg = config) {
     mock.timers.enable({ apis: ['Date'], now: at });
     try {
-      await updateOfficerData([{ name: 'Hunter', slug: 'hunter', level, rank: 2, ilvl: null, gear }], { hunter: start - 8 * DAY }, pathToFileURL(dir + path.sep), cfg);
+      await updateOfficerData([{ name: 'Hunter', slug: 'hunter', level: 60, rank: 2, ilvl: null, gear }], { hunter: start - 8 * DAY }, pathToFileURL(dir + path.sep), cfg);
     } finally {
       mock.timers.reset();
     }
@@ -307,18 +224,15 @@ describe('updateOfficerData, hour by hour', () => {
     t.after(() => delete process.env.OFFICER_PASSWORD);
     const real = [...kit(80, [twoHander(90)]), bow(95)];
 
-    const week = await run(dir, start - 8 * DAY, real);
     await run(dir, start - DAY, real);
     const before = await run(dir, start, real);
-    assert.deepEqual([before.ilvlExact, before.upgrades7, before.unenchanted], [week.ilvlExact, 0, []]);
+    assert.deepEqual(before.unenchanted, []);
 
     const fishing = await run(dir, start + 3600e3, swap(swap(real, 'MAIN_HAND', fishingPole()), 'RANGED'));
     assert.deepEqual(fishing, before);
 
     const chest = item('CHEST', 96, { enchant: null });
     const upgraded = await run(dir, start + 2 * 3600e3, swap(real, 'CHEST', chest));
-    assert.equal(upgraded.upgrades7, 1);
-    assert.ok(upgraded.ilvlExact > before.ilvlExact);
     assert.deepEqual(upgraded.unenchanted.map((g) => [g.slot, g.name]), [['CHEST', 'CHEST item']]);
   });
 
@@ -330,29 +244,13 @@ describe('updateOfficerData, hour by hour', () => {
     const era = { ...config, namespace: 'profile-classic1x-eu', realm: 'living-flame' };
     const forever = { ...config, namespace: 'profile-forever-eu', realm: 'new-realm' };
 
-    await run(dir, start - DAY, kit(90), era);
+    // The old character's better chest lacks an enchant; the new one's has one
+    const bare = (ilvl) => swap(kit(ilvl), 'CHEST', item('CHEST', ilvl, { enchant: null }));
+    await run(dir, start - DAY, bare(90), era);
     const fresh = await run(dir, start, kit(30), forever);
-    assert.equal(fresh.ilvlExact, 30);
-    // Unchanged config: the history carries on
-    const later = await run(dir, start + 3600e3, kit(20), forever);
-    assert.equal(later.ilvlExact, 30);
-  });
-
-  test('levels gained in the last 7 days, for those still levelling', async (t) => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'officer-'));
-    t.after(() => fs.rm(dir, { recursive: true, force: true }));
-    process.env.OFFICER_PASSWORD = password;
-    t.after(() => delete process.env.OFFICER_PASSWORD);
-    const cfg = { ...config, gearMinLevel: 1 };
-
-    // The first day has nothing older to compare with
-    assert.equal((await run(dir, start - 9 * DAY, kit(20), cfg, 20)).levels7, 0);
-    await run(dir, start - 6 * DAY, kit(20), cfg, 24);
-    await run(dir, start - 6 * DAY + 3600e3, kit(20), cfg, 25);
-    await run(dir, start - DAY, kit(30), cfg, 31);
-    // Against the oldest day in the last 7 (the day's highest level, 25), not the 20 before them
-    assert.equal((await run(dir, start, kit(30), cfg, 33)).levels7, 8);
-    // At max level, nothing more to gain: not kept
-    assert.equal((await run(dir, start + 3600e3, kit(30), cfg, 60)).levels7, undefined);
+    assert.deepEqual(fresh.unenchanted, []);
+    // Unchanged config: the history carries on, so a worse chest without one changes nothing
+    const later = await run(dir, start + 3600e3, bare(20), forever);
+    assert.deepEqual(later.unenchanted, []);
   });
 });

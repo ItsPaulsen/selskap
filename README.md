@@ -103,7 +103,7 @@ Still to do, once each exists:
   Only add someone whose list comes out wrong on `/loot`.
 - **`site/assets/preview.jpg`:** a new 1200×630 screenshot of the Forever roster.
 
-Until 20 raiders are max level, the roster sorts by level and "Henger etter" goes by XP
-instead of gear. Both switch back on their own.
+Until 20 raiders are max level, the roster sorts by level and the officers' "Mangler enchant"
+tile is left out. Both switch back on their own.
 
 To go back, restore `site/config.json` and `site/data/history.enc.json` from the last commit before the switch.

@@ -79,39 +79,6 @@ export async function writeBox(file, password, value, previous) {
   return true;
 }
 
-// Gear upgrades: slots that now hold an item they didn't, with a higher item level
-// than what was there. Rings and trinkets go in either of their two slots, so each
-// pair is compared as a group; shirt and tabard don't count.
-const SKIP_SLOTS = new Set(['SHIRT', 'TABARD']);
-const slotGroup = (slot) => slot.replace(/_[12]$/, '');
-function groupGear(gear) {
-  const groups = {};
-  for (const [slot, [id, ilvl]] of Object.entries(gear)) {
-    if (SKIP_SLOTS.has(slot)) continue;
-    (groups[slotGroup(slot)] ||= []).push({ id, ilvl });
-  }
-  return groups;
-}
-// now/then: { slot: [id, ilvl] }. Returns the ids of the items that are upgrades.
-export function upgrades(now, then) {
-  const before = groupGear(then);
-  const ids = [];
-  for (const [group, items] of Object.entries(groupGear(now))) {
-    const old = before[group] || [];
-    const oldIds = new Set(old.map((g) => g.id));
-    const nowIds = new Set(items.map((g) => g.id));
-    // New items against the ones they replaced, weakest with weakest; an empty
-    // slot counts as item level 0
-    const added = items.filter((g) => !oldIds.has(g.id)).sort((a, b) => (a.ilvl ?? 0) - (b.ilvl ?? 0));
-    const replaced = old.filter((g) => !nowIds.has(g.id)).sort((a, b) => (a.ilvl ?? 0) - (b.ilvl ?? 0));
-    added.forEach((g, i) => {
-      const was = replaced[i]?.ilvl ?? 0;
-      if (g.ilvl != null && g.ilvl > was) ids.push(g.id);
-    });
-  }
-  return ids;
-}
-
 // ── Best gear ──────────────────────────────────────────────────────────────
 // What a character wears at the hourly fetch can be fishing, fire resistance or PvP gear,
 // which would make them look behind (or upgraded, once the real gear is back on). So each
@@ -263,7 +230,7 @@ export async function updateOfficerData(members, logins, dataDir, config, loot =
     return;
   }
 
-  // History: { source, days: { 'YYYY-MM-DD': { slug: { gear, level } } }, counts, items }. gear is the best
+  // History: { source, days: { 'YYYY-MM-DD': { slug: { gear } } }, counts, items }. gear is the best
   // seen that day (see bestGear); days from before that hold the day's last fetch, with
   // Blizzard's ilvl too, and some have items: [ids] instead, from before item levels.
   // items: what the officer list shows for items seen missing an enchant, { id: [name, quality, icon] }
@@ -283,11 +250,9 @@ export async function updateOfficerData(members, logins, dataDir, config, loot =
   const slotsOf = (m) => m.enchantSlots || config.enchantSlots || ENCHANTABLE;
   const today = day(new Date());
   const seenToday = history.days[today] || {};
-  // The level too, for the levelling tile (levels only go up, so the day's highest)
   history.days[today] = Object.fromEntries(
     members.filter((m) => m.gear).map((m) => [m.slug, {
       gear: bestGear(seenToday[m.slug]?.gear || {}, gearMap(m.gear, slotsOf(m), m.classId)),
-      level: Math.max(m.level, seenToday[m.slug]?.level ?? 0),
     }])
   );
   history.items ||= {};
@@ -303,12 +268,7 @@ export async function updateOfficerData(members, logins, dataDir, config, loot =
     .flatMap((c) => Object.values(c.gear || {})).filter((e) => e[2] & NEEDS_ENCHANT).map((e) => String(e[0])));
   for (const id of Object.keys(history.items)) if (!inHistory.has(id)) delete history.items[id];
 
-  // The oldest snapshot on or after a date (so "7 days" still works while history is young)
   const dates = Object.keys(history.days).sort();
-  const since = (n) => dates.find((d) => d >= daysAgo(n));
-
-  // How many days back each window really reaches (less than asked while history is young)
-  const covered = (n) => (since(n) ? Math.round((Date.parse(today) - Date.parse(since(n))) / 864e5) : 0);
 
   // A character's best gear in the KIT_DAYS days up to a date, oldest first so the newer
   // wins ties; null when they're in none of them (or only in snapshots without gear)
@@ -319,21 +279,13 @@ export async function updateOfficerData(members, logins, dataDir, config, loot =
   };
 
   const stats = {};
-  let mismatches = 0;
   for (const m of members) {
     if (!m.gear) continue;
     const kit = kitAt(m.slug, today);
     const items = gearItems(kit);
     // A failed profile lookup this run keeps the last login we had
     const lastLogin = logins[m.slug] ?? oldOfficer?.value.stats?.[m.slug]?.lastLogin ?? null;
-    const row = { lastLogin, ilvlExact: exactIlvl(items) };
-    // A check on the formula, on what's worn now (what Blizzard's goes by), which rounds down
-    const worn = exactIlvl(gearItems(gearMap(m.gear)));
-    if (worn != null && m.ilvl != null && Math.floor(worn) !== m.ilvl) mismatches++;
-    // Slots upgraded in the last 7 days (null without item levels to compare), for Henger etter:
-    // best gear now against the best gear then, so swapping between gear they have isn't one
-    const then = since(7) && kitAt(m.slug, since(7));
-    row.upgrades7 = then ? upgrades(kit, then).length : null;
+    const row = { lastLogin };
     // Items in the best gear missing an enchant, in paperdoll order, for Mangler enchant: only
     // for those the tile counts (max-level raiders), to keep the file small
     if (isRaider(m, config.gearMinLevel) && atMaxLevel(m, config)) row.unenchanted = items.filter((g) => g.needsEnchant && slotsOf(m).includes(g.slot))
@@ -342,13 +294,6 @@ export async function updateOfficerData(members, logins, dataDir, config, loot =
         const [name, quality, icon] = history.items[id] || [];
         return { slot, id, name, quality, icon };
       });
-    // Levels gained in the last 7 days, for the levelling tile: since the first day in them
-    // that has their level (snapshots from before levels were kept have none). Only for
-    // raiders still levelling, the ones that tile counts
-    if (isRaider(m, config.gearMinLevel) && !atMaxLevel(m, config)) {
-      const from = dates.find((d) => d >= since(7) && history.days[d][m.slug]?.level != null);
-      row.levels7 = from ? m.level - history.days[from][m.slug].level : null;
-    }
     stats[m.slug] = row;
   }
   // Each scored raider's score against their BiS (loot-rules.mjs teamScores, as the Pre-BiS
@@ -363,14 +308,11 @@ export async function updateOfficerData(members, logins, dataDir, config, loot =
   counts.score = shares.length ? Math.round((shares.reduce((a, b) => a + b, 0) / shares.length) * 1000) / 10 : null;
   history.counts[today] = counts;
 
-  // A few are normal (two wand users are a fraction off); many more means Blizzard changed theirs
-  if (mismatches) console.log(`Exact item level, rounded down, isn't Blizzard's for ${mismatches} character(s).`);
-
   // Opened with the previous password: always rewrite, so they move to the new one
   const kept = (box) => (box?.current ? box.value : null);
   const wroteHistory = await writeBox(historyFile, password, history, kept(oldHistory));
   const seen = { ...updateSeen(seenMoved ? null : oldSeen?.value, members, moved ? {} : oldHistory?.value.days, new Date().toISOString()), source };
   const wroteSeen = await writeBox(seenFile, password, seen, kept(oldSeen));
-  const wroteOfficer = await writeBox(officerFile, password, { stats, days7: covered(7), counts: history.counts }, kept(oldOfficer));
+  const wroteOfficer = await writeBox(officerFile, password, { stats, counts: history.counts }, kept(oldOfficer));
   console.log(`Officer data: history ${wroteHistory ? 'updated' : 'unchanged'}, stats ${wroteOfficer ? 'updated' : 'unchanged'}, seen items ${wroteSeen ? 'updated' : 'unchanged'} (${dates.length} day(s) of history).`);
 }

@@ -1,5 +1,5 @@
 import {
-  STALE_DAYS, needsEnchant, ENCHANTABLE, isRaider, atMaxLevel, behindBy, behindXpShare, teamMedian, teamLevels, levelling,
+  STALE_DAYS, needsEnchant, ENCHANTABLE, isRaider, atMaxLevel, levelling,
   officerLists, KIT_DAYS, outOfRoleGear, specName as raidSpec,
 } from './officer-rules.mjs';
 import { CLASSES, classIcon, TALENT_TREES, specIcon } from './classes.mjs';
@@ -1053,22 +1053,11 @@ function sortMenu() {
 // Last login and gear progress live in data/officer.enc.json, encrypted by the fetch
 // script with OFFICER_PASSWORD (see scripts/officer.mjs). The password is asked for
 // here and the file is decrypted in the browser; it's remembered for this tab only.
-let officer = null; // { slug: { lastLogin, ilvlExact, upgrades7, unenchanted, levels7 } }, from each one's best gear
-let officerDays = { 7: 0 }; // how many days of history the 7-day window really reaches
-let officerSeries = {}; // { 'YYYY-MM-DD': { behind, enchants, levelling, stale } }, one per day
+let officer = null; // { slug: { lastLogin, unenchanted, score } }, from each one's best gear
+let officerSeries = {}; // { 'YYYY-MM-DD': { enchants, score } }, one per day
 const off = (m) => officer?.[m.slug] || {};
-// { stats, days7, counts }
+// { stats, counts }
 const decryptOfficer = (key) => decryptFile('data/officer.enc.json', key);
-
-// "i dag", "i går", "3 d", "2 uker", "3 mnd"
-function since(ts) {
-  const d = Math.floor((Date.now() - ts) / 864e5);
-  if (d <= 0) return 'i dag';
-  if (d === 1) return 'i går';
-  if (d < 14) return `${d} d`;
-  if (d < 60) return `${Math.floor(d / 7)} uker`;
-  return `${Math.floor(d / 30)} mnd`;
-}
 
 const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
 
@@ -1213,11 +1202,9 @@ function renderOfficerSummary() {
       ${n == null ? '' : sparkline(key, n)}
     </button>`;
   };
-  // While levelling, Henger etter goes by level instead of gear (nobody's gear is behind yet),
-  // and Mangler enchant is left out: nobody enchants levelling gear, and it only counts max
-  // level. Both come back by themselves once a raid's worth is at max level
-  // Gear-score before Inaktive, which phones leave out
-  const tiles = levelling(data.members, rulesConfig()) ? ['levelling', 'score', 'stale'] : ['behind', 'enchants', 'score', 'stale'];
+  // While levelling, Mangler enchant is left out: nobody enchants levelling gear, and it only
+  // counts max level. It comes back by itself once a raid's worth is at max level
+  const tiles = levelling(data.members, rulesConfig()) ? ['score'] : ['enchants', 'score'];
   box.innerHTML = tiles.map(tile).join('');
   sparkSizes.disconnect();
   box.querySelectorAll('.stat__spark[data-spark]').forEach((el) => sparkSizes.observe(el));
@@ -1225,55 +1212,21 @@ function renderOfficerSummary() {
 }
 
 // ── Officer lists (the sheet) ──────────────────────────────────────────────
-const newestLogin = (a, b) => (off(b).lastLogin || 0) - (off(a).lastLogin || 0);
-const loginValue = (m) => `<span title="Sist innlogget ${new Date(off(m).lastLogin).toLocaleString('nb-NO')}">${since(off(m).lastLogin)}</span>`;
-const exact = (n) => n.toFixed(2);
 
-// The tile thresholds (config.json) and the team's median, for the lists and their rules
+// The tile rules' config (config.json), for the lists
 const rulesConfig = () => ({ ...config, gearMinLevel: data.gearMinLevel });
-const gap = (m, med) => off(m).ilvlExact - med;
-// A real minus sign, as wide as the plus
-const minus = (s) => String(s).replace('-', '−');
-// Who the gear tiles leave out (officer-rules.mjs)
-const notCounted = () => `Inaktive spillere og karakterer under level ${config.maxLevel || 60} er ikke med.`;
-// The gear tiles go by each one's best gear lately (scripts/officer.mjs), not what they wear now
+// Who the enchant tile leaves out (officer-rules.mjs)
+const notCounted = () => `Spillere som ikke har logget inn på ${STALE_DAYS} dager, og karakterer under level ${config.maxLevel || 60}, er ikke med.`;
+// The enchant tile goes by each one's best gear lately (scripts/officer.mjs), not what they wear now
 const bestGearNote = `Går etter det beste utstyret hver spiller har hatt på seg de siste ${KIT_DAYS} dagene, så fiskeutstyr og lignende teller ikke.`;
-// While history is younger than the window, say how much there is
-const days = (n) => `${n} ${n === 1 ? 'dag' : 'dager'}`;
-const young = (n) => (officerDays[n] < n ? ` Bygger på ${days(officerDays[n])} med historikk så langt.` : '');
 
 // One item in a row's details: icon and name in its quality colour
 const sheetItem = (g) =>
   `<li class="sheet-item"><span class="icon q-${g.quality}"${iconStyle(g)}></span><span class="sheet-item__name t-${g.quality}">${esc(g.name)}</span></li>`;
 
 // Which raiders each tile counts, in what order the sheet lists them, and what each
-// row shows before the name (lead), on the right (value) and, when it opens, below (items). ctx: what the list
-// measures against, handed to desc, sort and value
+// row shows on the right (value) and, when it opens, below (items)
 const OFFICER_LISTS = {
-  // Not progressing and behind the team (upgrades = slots that got a new item with a
-  // higher item level, see scripts/officer.mjs): bad luck is fine when you're already geared,
-  // not when you're far behind (the inactive are listed on their own)
-  behind: {
-    title: 'Henger etter',
-    ctx: () => teamMedian(data.members, off, rulesConfig()),
-    desc: (med) => `Ingen oppgraderinger de siste 7 dagene og minst ${behindBy(config)} item level under medianen${med != null ? ` (${exact(med)})` : ''}. ${bestGearNote} ${notCounted()}${young(7)}`,
-    // Furthest behind first
-    sort: (a, b, med) => gap(a, med) - gap(b, med) || byName(a, b),
-    value: (m, med) => minus(exact(gap(m, med))),
-  },
-  // Henger etter while levelling (officer-rules.mjs): well below the team in XP and gaining
-  // less XP than the others still levelling, so not catching up. XP, since higher levels take
-  // longer; the rows still say the gap in levels, which reads easier
-  levelling: {
-    title: 'Henger etter',
-    ctx: () => teamLevels(data.members, off, rulesConfig()),
-    desc: ({ median }) => `Under ${Math.round(behindXpShare(config) * 100)} % av XP-en medianen har${median != null ? ` (level ${median})` : ''}, og mindre XP de siste 7 dagene enn de andre som levler. Inaktive spillere er ikke med.${young(7)}`,
-    // Their level before the name, so the gap on the right has something to go by
-    lead: (m) => m.level,
-    // Furthest behind first
-    sort: (a, b) => a.level - b.level || byName(a, b),
-    value: (m, { median }) => minus(m.level - median),
-  },
   enchants: {
     title: 'Mangler enchant',
     desc: () => `Slots som kan enchantes, men ikke er det. ${bestGearNote} ${notCounted()}`,
@@ -1294,47 +1247,29 @@ const OFFICER_LISTS = {
     sort: (a, b) => off(a).score - off(b).score || byName(a, b),
     value: (m) => `${Math.floor(off(m).score * 100)} %`,
   },
-  // Just the names (in class colour) and how long they've been gone
-  stale: {
-    title: 'Inaktive',
-    desc: () => `Ikke logget inn på ${STALE_DAYS} dager eller mer.`,
-    // Longest gone first
-    sort: (a, b) => newestLogin(b, a),
-    value: loginValue,
-  },
 };
 // Who's in each list comes from the shared rules (officer-rules.mjs); the order is ours
-const officerList = (key) => {
-  const list = OFFICER_LISTS[key];
-  const ctx = list.ctx?.();
-  return officerLists(data.members, off, rulesConfig())[key].sort((a, b) => list.sort(a, b, ctx));
-};
-
+const officerList = (key) => officerLists(data.members, off, rulesConfig())[key].sort(OFFICER_LISTS[key].sort);
 
 let sheetList = null; // the list the sheet shows, for opening a row's details
-let sheetCtx = null; // and what it measures against (see OFFICER_LISTS)
 
 function openOfficerSheet(key) {
   const sheet = $('#officer-sheet');
   const list = OFFICER_LISTS[key];
   const members = officerList(key);
-  const ctx = list.ctx?.();
   sheet.querySelector('.sheet__title').innerHTML = `${list.title}<span class="sheet__count">${members.length}</span>`;
   // What the list means lives behind the info button (see officerSheetInit)
   sheet.querySelector('[data-sheet-info]').hidden = !list.desc;
   // Name (in class colour) and the number on the right. Rows are info only, except in a
   // list with details, where a row opens to them
   const row = (m) => {
-    // The lead is read out with what it is ("Level 30, Runaldo"), not run into the name
-    const lead = list.lead ? `<span class="name-level" aria-hidden="true">${list.lead(m)}</span><span class="sr-only">Level ${list.lead(m)}, </span>` : '';
-    const inner = `<span class="who">${lead}<span class="name" style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span></span>
-      <span class="sheet-row__value">${list.value(m, ctx)}</span>`;
+    const inner = `<span class="who"><span class="name" style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span></span>
+      <span class="sheet-row__value">${list.value(m)}</span>`;
     return list.items
       ? `<li><button class="sheet-row sheet-row--button" type="button" aria-expanded="false" data-slug="${esc(m.slug)}">${inner}${tabler('chevron', 'sheet-row__chevron')}</button></li>`
       : `<li class="sheet-row">${inner}</li>`;
   };
   sheetList = list;
-  sheetCtx = ctx;
   sheet.querySelector('.sheet-list').innerHTML = members.length ? members.map(row).join('')
     : '<li class="sheet-empty"><span class="sheet-empty__emoji" aria-hidden="true">🎉</span><strong>Woho!</strong>Ingenting å se her</li>';
   showSheet(sheet);
@@ -1374,7 +1309,7 @@ async function toggleSheetRow(row) {
 function officerSheetInit() {
   const sheet = $('#officer-sheet');
   sheet.querySelector('[data-sheet-info]').innerHTML = tabler('info', 'sheet__close-icon');
-  infoPopover(sheet.querySelector('[data-sheet-info]'), $('#sheet-info'), (pop) => { pop.textContent = sheetList.desc(sheetCtx); }, { align: 'end' });
+  infoPopover(sheet.querySelector('[data-sheet-info]'), $('#sheet-info'), (pop) => { pop.textContent = sheetList.desc(); }, { align: 'end' });
   $('#officer-summary').addEventListener('click', (e) => {
     const opener = e.target.closest('[data-list]');
     if (opener) openOfficerSheet(opener.dataset.list);
@@ -1798,7 +1733,6 @@ function officerInit(login) {
   const setMode = (payload, draw = true) => {
     current = payload;
     officer = payload?.stats || null;
-    officerDays = { 7: payload?.days7 ?? 0 };
     officerSeries = payload?.counts || {};
     document.body.classList.toggle('is-officer', Boolean(payload));
     // The corner button turns from lock (log in) to logout; CSS swaps the icon

@@ -29,7 +29,7 @@ export async function decryptFile(path, base) {
 // logout icon from the first paint. Logging out removes both.
 const REMEMBER_DAYS = 30;
 export const REMEMBER_FLAG = 'officer-remembered';
-// How many tiles the summary showed last (3, or 2 while levelling), so index.html shows as many
+// How many tiles the summary showed last (2, or 1 while levelling), so index.html shows as many
 // skeletons and the list doesn't move when the real ones arrive
 export const TILES_FLAG = 'officer-tiles';
 export function loginStore(mode, fn) {
