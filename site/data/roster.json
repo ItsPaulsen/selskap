@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-05T17:17:44.879Z",
- "checkedAt": "2026-12-05T17:17:44.879Z",
+ "updatedAt": "2026-12-05T18:17:42.273Z",
+ "checkedAt": "2026-12-05T18:17:42.273Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2508,7 +2508,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T17:17:41.459Z",
+    "at": "2026-12-05T18:17:38.774Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -2890,18 +2890,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 6627,
-     "name": "Mutant Scale Breastplate",
+     "id": 273035,
+     "name": "Mana-Warped Chain Shirt",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 32,
      "modelSlot": 5,
-     "icon": "132743",
-     "display": 12595
+     "icon": "132626",
+     "display": 737489
     },
     {
      "slot": "WAIST",
@@ -3372,14 +3372,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/181/117456053-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 31"
+    "trees": "Restoration 32"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 31
+      "Restoration": 32
      },
      "taken": {
       "134371": 1,
@@ -3390,7 +3390,7 @@
       "134377": 5,
       "134379": 1,
       "134381": 3,
-      "134383": 2,
+      "134383": 3,
       "134418": 2,
       "134419": 5
      }
@@ -6449,7 +6449,7 @@
    "id": 76683674,
    "name": "Fez Kriger",
    "slug": "fez-kriger",
-   "level": 19,
+   "level": 21,
    "classId": 1,
    "raceId": 2,
    "rank": 3,
@@ -6471,18 +6471,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 3283,
-     "name": "Battle Chain Tunic",
-     "quality": "UNCOMMON",
+     "id": 271205,
+     "name": "Abomination Bones",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 13,
+     "ilvl": 20,
      "modelSlot": 5,
-     "icon": "132719",
-     "display": 25272
+     "icon": "132637",
+     "display": 734728
     },
     {
      "slot": "WAIST",
@@ -6574,8 +6574,8 @@
     },
     {
      "slot": "BACK",
-     "id": 14724,
-     "name": "War Paint Cloak",
+     "id": 279865,
+     "name": "Grave Shroud",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
@@ -6584,24 +6584,38 @@
      "set": null,
      "ilvl": null,
      "modelSlot": 16,
-     "icon": "133770",
-     "display": 26958
+     "icon": "133762",
+     "display": 27653
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15424,
-     "name": "Axe of Orgrimmar",
-     "quality": "RARE",
+     "id": 279876,
+     "name": "Plaguefang",
+     "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "132395",
-     "display": 3243
+     "ilvl": null,
+     "modelSlot": 21,
+     "icon": "135689",
+     "display": 741000
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 251485,
+     "name": "Edward's Knife",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Dagger",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 24,
+     "modelSlot": 22,
+     "icon": "135650",
+     "display": 741036
     },
     {
      "slot": "RANGED",
@@ -6635,16 +6649,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/154/76683674-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 15"
+    "trees": "Arms 17"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 15
+      "Arms": 17
      },
      "taken": {
+      "135478": 2,
       "135481": 3,
       "135482": 1,
       "135483": 2,
@@ -8429,7 +8444,7 @@
    "id": 116921483,
    "name": "Gnar Jungle",
    "slug": "gnar-jungle",
-   "level": 33,
+   "level": 34,
    "classId": 9,
    "raceId": 5,
    "rank": 3,
@@ -8670,14 +8685,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/139/116921483-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 17, Demonology 7"
+    "trees": "Affliction 18, Demonology 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 17,
+      "Affliction": 18,
       "Demonology": 7
      },
      "taken": {
@@ -8686,7 +8701,7 @@
       "135444": 1,
       "135447": 1,
       "135448": 3,
-      "135449": 2,
+      "135449": 3,
       "135451": 2,
       "135455": 5,
       "135456": 3
@@ -9056,7 +9071,7 @@
    "id": 14772295,
    "name": "Grimgors Ardboyz",
    "slug": "grimgors-ardboyz",
-   "level": 35,
+   "level": 36,
    "classId": 1,
    "raceId": 2,
    "rank": 3,
@@ -10760,7 +10775,7 @@
    "id": 3650748,
    "name": "Hjørdis Skaar",
    "slug": "hj%C3%B8rdis-skaar",
-   "level": 17,
+   "level": 18,
    "classId": 9,
    "raceId": 5,
    "rank": 3,
@@ -11325,7 +11340,7 @@
    "id": 15378137,
    "name": "Hvetemel Gibson",
    "slug": "hvetemel-gibson",
-   "level": 28,
+   "level": 29,
    "classId": 5,
    "raceId": 5,
    "rank": 3,
@@ -13153,7 +13168,7 @@
    "id": 8743920,
    "name": "Kefir Peon",
    "slug": "kefir-peon",
-   "level": 54,
+   "level": 55,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -14525,7 +14540,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T17:17:41.459Z",
+    "at": "2026-12-05T18:17:38.774Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17719,7 +17734,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T17:17:41.459Z",
+    "at": "2026-12-05T18:17:38.774Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20725,7 +20740,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T17:17:41.459Z",
+    "at": "2026-12-05T18:17:38.774Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25952,7 +25967,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T17:17:41.459Z",
+    "at": "2026-12-05T18:17:38.774Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26256,7 +26271,7 @@
    "id": 2586025,
    "name": "Wayover Time",
    "slug": "wayover-time",
-   "level": 56,
+   "level": 57,
    "classId": 5,
    "raceId": 5,
    "rank": 3,
@@ -27726,6 +27741,85 @@
     "tore-pang": 60,
     "tsar-il": 60,
     "wayover-time": 56,
+    "went-raw": 47
+   }
+  },
+  {
+   "at": "2026-12-05T18:17:42.273Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrtryne-daddystate": 59,
+    "baal-roch": 37,
+    "bikso-corpserun": 60,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 36,
+    "ekta-pus": 36,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "ex-feris": 36,
+    "ex-lue": 35,
+    "ex-nocte": 26,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 53,
+    "faxe-kandi": 27,
+    "fez-kriger": 21,
+    "fezeles-il": 60,
+    "flexi-jr": 57,
+    "frosted-inflames": 13,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 23,
+    "gnar-jungle": 34,
+    "grieg-orius": 39,
+    "grimgors-ardboyz": 36,
+    "grisner-lifestomper": 60,
+    "gul-vik": 26,
+    "gull-salami": 35,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 18,
+    "holy-xx": 60,
+    "hvetemel-gibson": 29,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 53,
+    "kefir-peon": 55,
+    "kefir-warrior": 55,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "lib-nes": 46,
+    "lib-nis": 60,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 26,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 53,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 44,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 34,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 58,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 55,
+    "senpraks-hammer": 36,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 55,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "wayover-time": 57,
     "went-raw": 47
    }
   }
