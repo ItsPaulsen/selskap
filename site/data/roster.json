@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-05T18:17:42.273Z",
- "checkedAt": "2026-12-05T18:17:42.273Z",
+ "updatedAt": "2026-12-05T19:16:19.442Z",
+ "checkedAt": "2026-12-05T19:16:19.442Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2508,7 +2508,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T18:17:38.774Z",
+    "at": "2026-12-05T19:16:15.586Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -4315,6 +4315,12 @@
      "icon": "134912"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 13209,
+     "since": "2026-12-05T19:16:02.615Z"
+    }
+   },
    "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6940/184/2867384-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/184/2867384-avatar.jpg",
@@ -6589,33 +6595,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 279876,
-     "name": "Plaguefang",
-     "quality": "UNCOMMON",
+     "id": 251533,
+     "name": "Forsaken Greataxe",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": null,
-     "modelSlot": 21,
-     "icon": "135689",
-     "display": 741000
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 251485,
-     "name": "Edward's Knife",
-     "quality": "UNCOMMON",
-     "itemClass": 2,
-     "subclass": "Dagger",
+     "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 24,
-     "modelSlot": 22,
-     "icon": "135650",
-     "display": 741036
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "132409",
+     "display": 741014
     },
     {
      "slot": "RANGED",
@@ -11012,7 +11004,7 @@
      "subclass": "Cloth",
      "enchant": "Healing and Spell Damage +8",
      "enchantId": 2544,
-     "set": "Vestments of the Virtuous (7/8)",
+     "set": "Vestments of the Virtuous (6/8)",
      "ilvl": 60,
      "icon": "132767"
     },
@@ -11038,7 +11030,7 @@
      "subclass": "Cloth",
      "enchant": "+5 Nature Resistance",
      "enchantId": 2486,
-     "set": "Vestments of the Virtuous (7/8)",
+     "set": "Vestments of the Virtuous (6/8)",
      "ilvl": 65,
      "modelSlot": 3,
      "modelItem": 3324,
@@ -11054,7 +11046,7 @@
      "subclass": "Cloth",
      "enchant": "All Stats +3",
      "enchantId": 928,
-     "set": "Vestments of the Virtuous (7/8)",
+     "set": "Vestments of the Virtuous (6/8)",
      "ilvl": 60,
      "modelSlot": 20,
      "modelItem": 6324,
@@ -11083,7 +11075,7 @@
      "subclass": "Cloth",
      "enchant": "Healing and Spell Damage +8",
      "enchantId": 2544,
-     "set": "Vestments of the Virtuous (7/8)",
+     "set": "Vestments of the Virtuous (6/8)",
      "ilvl": 66,
      "modelSlot": 7,
      "icon": "134588",
@@ -11091,18 +11083,18 @@
     },
     {
      "slot": "FEET",
-     "id": 226952,
-     "name": "Virtuous Sandals",
-     "quality": "EPIC",
+     "id": 254001,
+     "name": "Gilded Slippers",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Speed Increase",
-     "enchantId": 8737,
-     "set": "Vestments of the Virtuous (7/8)",
-     "ilvl": 60,
+     "enchant": "Mithril Spurs",
+     "enchantId": 464,
+     "set": null,
+     "ilvl": 35,
      "modelSlot": 8,
      "modelItem": 14174,
-     "icon": "132539",
+     "icon": "132565",
      "display": 7458
     },
     {
@@ -11114,7 +11106,7 @@
      "subclass": "Cloth",
      "enchant": "Healing Spells +24",
      "enchantId": 2566,
-     "set": "Vestments of the Virtuous (7/8)",
+     "set": "Vestments of the Virtuous (6/8)",
      "ilvl": 65,
      "modelSlot": 9,
      "icon": "132520",
@@ -11129,7 +11121,7 @@
      "subclass": "Cloth",
      "enchant": "Haste +1%",
      "enchantId": 931,
-     "set": "Vestments of the Virtuous (7/8)",
+     "set": "Vestments of the Virtuous (6/8)",
      "ilvl": 55,
      "icon": "132948"
     },
@@ -11161,16 +11153,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 18469,
-     "name": "Royal Seal of Eldre'Thalas",
+     "id": 274648,
+     "name": "The Desert Rose",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 62,
-     "icon": "133443"
+     "ilvl": 47,
+     "icon": "134128"
     },
     {
      "slot": "TRINKET_2",
@@ -11257,7 +11249,13 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 61,
+   "held": {
+    "TRINKET_2": {
+     "id": 11122,
+     "since": "2026-12-05T19:16:04.795Z"
+    }
+   },
+   "ilvl": 59,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/109/6873453-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/109/6873453-avatar.jpg",
    "spec": {
@@ -14540,7 +14538,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T18:17:38.774Z",
+    "at": "2026-12-05T19:16:15.586Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15118,7 +15116,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/201/6873801-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 31, Fury 11"
+    "trees": "Arms 31, Fury 12"
    },
    "talents": [
     {
@@ -15126,10 +15124,10 @@
      "name": "Arms",
      "points": {
       "Arms": 31,
-      "Fury": 11
+      "Fury": 12
      },
      "taken": {
-      "135462": 1,
+      "135462": 2,
       "135469": 5,
       "135470": 5,
       "135472": 1,
@@ -17734,7 +17732,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T18:17:38.774Z",
+    "at": "2026-12-05T19:16:15.586Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18169,18 +18167,18 @@
     },
     {
      "slot": "BACK",
-     "id": 6378,
-     "name": "Seer's Cape",
+     "id": 7356,
+     "name": "Elder's Cloak of the Physician",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 17,
+     "ilvl": null,
      "modelSlot": 16,
-     "icon": "133757",
-     "display": 23110
+     "icon": "133754",
+     "display": 23100
     },
     {
      "slot": "MAIN_HAND",
@@ -18217,21 +18215,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/17/17495825-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 17"
+    "trees": "Frost 18"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 17
+      "Frost": 18
      },
      "taken": {
       "135297": 1,
       "135299": 1,
       "135300": 1,
       "135301": 3,
-      "135302": 1,
+      "135302": 2,
       "135305": 2,
       "135306": 3,
       "135308": 3,
@@ -19519,18 +19517,18 @@
     },
     {
      "slot": "BACK",
-     "id": 9919,
-     "name": "Tracker's Cloak of Power",
+     "id": 15643,
+     "name": "Ironhide Cloak of the Tiger",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 43,
+     "ilvl": 49,
      "modelSlot": 16,
-     "icon": "133753",
-     "display": 23073
+     "icon": "133774",
+     "display": 23553
     },
     {
      "slot": "MAIN_HAND",
@@ -20740,7 +20738,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T18:17:38.774Z",
+    "at": "2026-12-05T19:16:15.586Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21154,18 +21152,18 @@
     },
     {
      "slot": "FEET",
-     "id": 275003,
-     "name": "Worgbinder's Treads",
+     "id": 16734,
+     "name": "Boots of Valor",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Mithril Spurs",
-     "enchantId": 464,
-     "set": null,
-     "ilvl": 45,
+     "enchant": null,
+     "enchantId": null,
+     "set": "Battlegear of Valor (1/8)",
+     "ilvl": 59,
      "modelSlot": 8,
-     "icon": "132585",
-     "display": 740964
+     "icon": "132584",
+     "display": 29960
     },
     {
      "slot": "WRIST",
@@ -21295,7 +21293,7 @@
      "display": 21613
     }
    ],
-   "ilvl": 48,
+   "ilvl": 49,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/228/18520804-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/228/18520804-avatar.jpg",
    "spec": {
@@ -22070,18 +22068,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 16698,
-     "name": "Dreadmist Mask",
+     "id": 22267,
+     "name": "Spellweaver's Turban",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Dreadmist Raiment (1/8)",
-     "ilvl": 62,
+     "set": null,
+     "ilvl": 63,
      "modelSlot": 1,
-     "icon": "133131",
-     "display": 31263
+     "icon": "133164",
+     "display": 23410
     },
     {
      "slot": "NECK",
@@ -22203,19 +22201,6 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 270081,
-     "name": "Purified Ring",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 44,
-     "icon": "133343"
-    },
-    {
-     "slot": "FINGER_2",
      "id": 275043,
      "name": "Bloodmaster's Ring",
      "quality": "RARE",
@@ -22226,6 +22211,19 @@
      "set": null,
      "ilvl": 45,
      "icon": "133367"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 272406,
+     "name": "Channeler's Ring",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 65,
+     "icon": "133366"
     },
     {
      "slot": "TRINKET_1",
@@ -22312,7 +22310,7 @@
      "icon": "135469"
     }
    ],
-   "ilvl": 57,
+   "ilvl": 58,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-avatar.jpg",
    "spec": {
@@ -25967,7 +25965,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T18:17:38.774Z",
+    "at": "2026-12-05T19:16:15.586Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27196,84 +27194,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-12-04T14:18:18.143Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrtryne-daddystate": 59,
-    "baal-roch": 37,
-    "bikso-corpserun": 60,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 34,
-    "ekta-pus": 34,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "ex-feris": 36,
-    "ex-lue": 35,
-    "ex-nocte": 26,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 53,
-    "faxe-kandi": 27,
-    "fez-kriger": 18,
-    "fezeles-il": 60,
-    "flexi-jr": 57,
-    "frosted-inflames": 13,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 23,
-    "gnar-jungle": 32,
-    "grieg-orius": 39,
-    "grimgors-ardboyz": 35,
-    "grisner-lifestomper": 60,
-    "gul-vik": 26,
-    "gull-salami": 29,
-    "henth-eh": 60,
-    "holy-xx": 60,
-    "hvetemel-gibson": 28,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 53,
-    "kefir-peon": 53,
-    "kefir-warrior": 53,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "lib-nes": 46,
-    "lib-nis": 60,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 26,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 53,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 42,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 34,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 57,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 54,
-    "senpraks-hammer": 34,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 53,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "wayover-time": 56,
-    "went-raw": 47
-   }
-  },
   {
    "at": "2026-12-04T18:18:15.186Z",
    "levels": {
