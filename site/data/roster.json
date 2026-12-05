@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-05T12:18:15.803Z",
- "checkedAt": "2026-12-05T12:18:15.803Z",
+ "updatedAt": "2026-12-05T13:17:30.923Z",
+ "checkedAt": "2026-12-05T13:17:30.923Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -33,18 +33,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 10749,
-     "name": "Avenguard Helm",
+     "id": 16731,
+     "name": "Helm of Valor",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 54,
+     "set": "Battlegear of Valor (4/8)",
+     "ilvl": 62,
      "modelSlot": 1,
-     "icon": "133124",
-     "display": 15304
+     "icon": "133070",
+     "display": 31284
     },
     {
      "slot": "NECK",
@@ -68,7 +68,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (3/8)",
+     "set": "Battlegear of Valor (4/8)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135061",
@@ -98,7 +98,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (3/8)",
+     "set": "Battlegear of Valor (4/8)",
      "ilvl": 63,
      "modelSlot": 5,
      "icon": "132738",
@@ -143,7 +143,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (3/8)",
+     "set": "Battlegear of Valor (4/8)",
      "ilvl": 59,
      "modelSlot": 8,
      "icon": "132584",
@@ -207,6 +207,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 17774,
+     "name": "Mark of the Chosen",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 48,
+     "icon": "133441"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 22321,
      "name": "Heart of Wyrmthalak",
      "quality": "RARE",
@@ -219,45 +232,32 @@
      "icon": "134084"
     },
     {
-     "slot": "TRINKET_2",
-     "id": 11815,
-     "name": "Hand of Justice",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 58,
-     "icon": "133434"
-    },
-    {
      "slot": "BACK",
-     "id": 18734,
-     "name": "Pale Moon Cloak",
+     "id": 272414,
+     "name": "Howler's Furs",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 62,
-     "icon": "133763"
+     "ilvl": 65,
+     "icon": "133762"
     },
     {
      "slot": "MAIN_HAND",
-     "id": 280022,
-     "name": "Scaleguard Scimitar",
+     "id": 13246,
+     "name": "Argent Avenger",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
+     "ilvl": 62,
      "modelSlot": 21,
-     "icon": "135343",
-     "display": 28586
+     "icon": "135275",
+     "display": 23836
     },
     {
      "slot": "OFF_HAND",
@@ -316,6 +316,12 @@
      "icon": "132169"
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 13209,
+     "since": "2026-12-05T13:17:19.835Z"
+    }
+   },
    "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/172/2398380-avatar.jpg",
@@ -13412,12 +13418,6 @@
      "icon": "134919"
     }
    ],
-   "held": {
-    "TRINKET_1": {
-     "id": 11122,
-     "since": "2026-12-03T23:18:15.848Z"
-    }
-   },
    "ilvl": 44,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/240/8743920-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/240/8743920-avatar.jpg",
@@ -13742,12 +13742,6 @@
      "icon": "135427"
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 11122,
-     "since": "2026-12-05T09:18:05.323Z"
-    }
-   },
    "ilvl": 52,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/246/3030006-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/246/3030006-avatar.jpg",
@@ -14518,7 +14512,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T12:18:14.942Z",
+    "at": "2026-12-05T13:17:30.056Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16124,18 +16118,18 @@
     },
     {
      "slot": "FEET",
-     "id": 19969,
-     "name": "Nat Pagle's Extreme Anglin' Boots",
-     "quality": "UNCOMMON",
+     "id": 11675,
+     "name": "Shadefiend Boots",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 40,
+     "ilvl": 55,
      "modelSlot": 8,
-     "icon": "132543",
-     "display": 32449
+     "icon": "132535",
+     "display": 9653
     },
     {
      "slot": "WRIST",
@@ -16265,16 +16259,12 @@
     }
    ],
    "held": {
-    "MAIN_HAND": {
-     "id": 19022,
-     "since": "2026-12-05T10:18:04.389Z"
-    },
     "TRINKET_1": {
-     "id": 11122,
-     "since": "2026-12-05T10:18:04.389Z"
+     "id": 13209,
+     "since": "2026-12-05T13:17:23.424Z"
     }
    },
-   "ilvl": 57,
+   "ilvl": 58,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/167/11371687-avatar.jpg",
    "spec": {
@@ -17716,7 +17706,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T12:18:14.942Z",
+    "at": "2026-12-05T13:17:30.056Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19683,7 +19673,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Dreadmist Raiment (3/8)",
+     "set": "Dreadmist Raiment (4/8)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "133732",
@@ -19758,7 +19748,7 @@
      "subclass": "Cloth",
      "enchant": "Minor Speed Increase",
      "enchantId": 911,
-     "set": "Dreadmist Raiment (3/8)",
+     "set": "Dreadmist Raiment (4/8)",
      "ilvl": 59,
      "modelSlot": 8,
      "icon": "132539",
@@ -19773,7 +19763,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Dreadmist Raiment (3/8)",
+     "set": "Dreadmist Raiment (4/8)",
      "ilvl": 57,
      "modelSlot": 9,
      "icon": "132612",
@@ -19781,18 +19771,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 272553,
-     "name": "Premier Felweave Gloves",
+     "id": 16705,
+     "name": "Dreadmist Wraps",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Champion's Threads (1/6)",
-     "ilvl": 60,
+     "set": "Dreadmist Raiment (4/8)",
+     "ilvl": 59,
      "modelSlot": 10,
-     "icon": "132953",
-     "display": 27256
+     "icon": "132966",
+     "display": 29800
     },
     {
      "slot": "FINGER_1",
@@ -19848,18 +19838,18 @@
     },
     {
      "slot": "BACK",
-     "id": 19085,
-     "name": "Frostwolf Advisor's Cloak",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
+     "ilvl": 65,
      "modelSlot": 16,
-     "icon": "133768",
-     "display": 31592
+     "icon": "133757",
+     "display": 23000
     },
     {
      "slot": "MAIN_HAND",
@@ -20727,7 +20717,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T12:18:14.942Z",
+    "at": "2026-12-05T13:17:30.056Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24473,18 +24463,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 17775,
-     "name": "Acumen Robes",
-     "quality": "UNCOMMON",
+     "id": 11924,
+     "name": "Robes of the Royal Crown",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 60,
      "modelSlot": 20,
-     "icon": "132690",
-     "display": 29950
+     "icon": "132657",
+     "display": 17236
     },
     {
      "slot": "WAIST",
@@ -24615,18 +24605,18 @@
     },
     {
      "slot": "BACK",
-     "id": 277206,
-     "name": "Brilliant Cloak",
-     "quality": "UNCOMMON",
+     "id": 19121,
+     "name": "Deep Woodlands Cloak",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 41,
+     "ilvl": 51,
      "modelSlot": 16,
-     "icon": "133768",
-     "display": 15181
+     "icon": "133769",
+     "display": 31632
     },
     {
      "slot": "MAIN_HAND",
@@ -24658,7 +24648,7 @@
      "icon": "135473"
     }
    ],
-   "ilvl": 49,
+   "ilvl": 50,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/62/6660414-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/62/6660414-avatar.jpg",
    "spec": {
@@ -25915,7 +25905,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T12:18:14.942Z",
+    "at": "2026-12-05T13:17:30.056Z",
     "gear": [
      {
       "slot": "HEAD",
