@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-05T14:17:42.633Z",
- "checkedAt": "2026-12-05T14:17:42.633Z",
+ "updatedAt": "2026-12-05T15:17:44.456Z",
+ "checkedAt": "2026-12-05T15:17:44.456Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -4003,8 +4003,8 @@
     }
    ],
    "ilvl": 5,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/8/119930376-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/8/119930376-avatar.jpg",
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/8/119930376-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/8/119930376-avatar.jpg",
    "spec": {
     "name": "Arcane",
     "trees": "Arcane 4"
@@ -13418,6 +13418,12 @@
      "icon": "134919"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 11122,
+     "since": "2026-12-05T15:17:29.232Z"
+    }
+   },
    "ilvl": 44,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/240/8743920-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/240/8743920-avatar.jpg",
@@ -13714,19 +13720,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 22208,
-     "name": "Lavastone Hammer",
-     "quality": "RARE",
+     "id": 2244,
+     "name": "Krol Blade",
+     "quality": "EPIC",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "133047",
-     "display": 34556
+     "ilvl": 56,
+     "modelSlot": 21,
+     "icon": "135316",
+     "display": 3447
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 9467,
+     "name": "Gahz'rilla Fang",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Dagger",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 48,
+     "modelSlot": 22,
+     "icon": "134298",
+     "display": 20311
     },
     {
      "slot": "RANGED",
@@ -13742,12 +13762,18 @@
      "icon": "135427"
     }
    ],
-   "ilvl": 52,
+   "held": {
+    "TRINKET_2": {
+     "id": 11122,
+     "since": "2026-12-05T15:17:26.412Z"
+    }
+   },
+   "ilvl": 51,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/246/3030006-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/246/3030006-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 32, Fury 12"
+    "trees": "Arms 32, Fury 15"
    },
    "talents": [
     {
@@ -13755,10 +13781,10 @@
      "name": "Arms",
      "points": {
       "Arms": 32,
-      "Fury": 12
+      "Fury": 15
      },
      "taken": {
-      "135462": 2,
+      "135462": 5,
       "135468": 5,
       "135470": 5,
       "135472": 1,
@@ -14512,7 +14538,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T14:17:38.309Z",
+    "at": "2026-12-05T15:17:42.216Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15178,18 +15204,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 276434,
-     "name": "Black Guard Skullcap",
+     "id": 12960,
+     "name": "Tribal War Feathers of Nature Resistance",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 60,
      "modelSlot": 1,
-     "icon": "133120",
-     "display": 27042
+     "icon": "133126",
+     "display": 23544
     },
     {
      "slot": "NECK",
@@ -15273,7 +15299,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Vestments of the Devout (2/8)",
+     "set": "Vestments of the Devout (1/8)",
      "ilvl": 61,
      "modelSlot": 7,
      "icon": "134588",
@@ -15281,33 +15307,33 @@
     },
     {
      "slot": "FEET",
-     "id": 16691,
-     "name": "Devout Sandals",
+     "id": 22247,
+     "name": "Faith Healer's Boots",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Vestments of the Devout (2/8)",
-     "ilvl": 59,
+     "set": null,
+     "ilvl": 63,
      "modelSlot": 8,
-     "icon": "132539",
-     "display": 30430
+     "icon": "132560",
+     "display": 34605
     },
     {
      "slot": "WRIST",
-     "id": 16671,
-     "name": "Bindings of Elements",
+     "id": 13969,
+     "name": "Loomguard Armbraces",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "The Elements (1/8)",
-     "ilvl": 57,
+     "set": null,
+     "ilvl": 61,
      "modelSlot": 9,
-     "icon": "132601",
-     "display": 31411
+     "icon": "132615",
+     "display": 24793
     },
     {
      "slot": "HANDS",
@@ -15435,7 +15461,7 @@
      "icon": "134918"
     }
    ],
-   "ilvl": 57,
+   "ilvl": 58,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/190/5828798-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/190/5828798-avatar.jpg",
    "spec": {
@@ -15547,22 +15573,22 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T14:17:38.309Z",
+    "at": "2026-12-05T15:17:42.216Z",
     "gear": [
      {
       "slot": "HEAD",
-      "id": 276434,
-      "name": "Black Guard Skullcap",
+      "id": 12960,
+      "name": "Tribal War Feathers of Nature Resistance",
       "quality": "RARE",
       "itemClass": 4,
-      "subclass": "Mail",
+      "subclass": "Leather",
       "enchant": null,
       "enchantId": null,
       "set": null,
       "ilvl": 60,
       "modelSlot": 1,
-      "icon": "133120",
-      "display": 27042
+      "icon": "133126",
+      "display": 23544
      },
      {
       "slot": "NECK",
@@ -15646,7 +15672,7 @@
       "subclass": "Cloth",
       "enchant": null,
       "enchantId": null,
-      "set": "Vestments of the Devout (2/8)",
+      "set": "Vestments of the Devout (1/8)",
       "ilvl": 61,
       "modelSlot": 7,
       "icon": "134588",
@@ -15654,33 +15680,33 @@
      },
      {
       "slot": "FEET",
-      "id": 16691,
-      "name": "Devout Sandals",
+      "id": 22247,
+      "name": "Faith Healer's Boots",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Cloth",
       "enchant": null,
       "enchantId": null,
-      "set": "Vestments of the Devout (2/8)",
-      "ilvl": 59,
+      "set": null,
+      "ilvl": 63,
       "modelSlot": 8,
-      "icon": "132539",
-      "display": 30430
+      "icon": "132560",
+      "display": 34605
      },
      {
       "slot": "WRIST",
-      "id": 16671,
-      "name": "Bindings of Elements",
+      "id": 13969,
+      "name": "Loomguard Armbraces",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Mail",
       "enchant": null,
       "enchantId": null,
-      "set": "The Elements (1/8)",
-      "ilvl": 57,
+      "set": null,
+      "ilvl": 61,
       "modelSlot": 9,
-      "icon": "132601",
-      "display": 31411
+      "icon": "132615",
+      "display": 24793
      },
      {
       "slot": "HANDS",
@@ -17720,7 +17746,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T14:17:38.309Z",
+    "at": "2026-12-05T15:17:42.216Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20732,7 +20758,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T14:17:38.309Z",
+    "at": "2026-12-05T15:17:42.216Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23621,18 +23647,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 12587,
-     "name": "Eye of Rend",
+     "id": 16707,
+     "name": "Shadowcraft Cap",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 63,
+     "set": "Shadowcraft Armor (3/8)",
+     "ilvl": 62,
      "modelSlot": 1,
-     "icon": "133148",
-     "display": 2457
+     "icon": "133143",
+     "display": 16056
     },
     {
      "slot": "NECK",
@@ -23656,7 +23682,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (2/8)",
+     "set": "Shadowcraft Armor (3/8)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135038",
@@ -23749,7 +23775,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (2/8)",
+     "set": "Shadowcraft Armor (3/8)",
      "ilvl": 57,
      "modelSlot": 9,
      "icon": "132606",
@@ -23896,6 +23922,12 @@
      "icon": "132382"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 13209,
+     "since": "2026-12-05T15:17:30.240Z"
+    }
+   },
    "ilvl": 59,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6940/237/11495149-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/237/11495149-avatar.jpg",
@@ -25920,7 +25952,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T14:17:38.309Z",
+    "at": "2026-12-05T15:17:42.216Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27142,84 +27174,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-12-04T10:08:51.069Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrtryne-daddystate": 58,
-    "baal-roch": 37,
-    "bikso-corpserun": 60,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 33,
-    "ekta-pus": 33,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "ex-feris": 36,
-    "ex-lue": 35,
-    "ex-nocte": 24,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 53,
-    "faxe-kandi": 27,
-    "fez-kriger": 18,
-    "fezeles-il": 60,
-    "flexi-jr": 57,
-    "frosted-inflames": 13,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 23,
-    "gnar-jungle": 32,
-    "grieg-orius": 39,
-    "grimgors-ardboyz": 35,
-    "grisner-lifestomper": 60,
-    "gul-vik": 26,
-    "gull-salami": 29,
-    "henth-eh": 60,
-    "holy-xx": 60,
-    "hvetemel-gibson": 28,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 52,
-    "kefir-peon": 53,
-    "kefir-warrior": 53,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "lib-nes": 46,
-    "lib-nis": 60,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 26,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 53,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 42,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 34,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 57,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 52,
-    "senpraks-hammer": 34,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 53,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "wayover-time": 56,
-    "went-raw": 47
-   }
-  },
   {
    "at": "2026-12-04T14:18:18.143Z",
    "levels": {
