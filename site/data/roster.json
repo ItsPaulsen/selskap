@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-05T10:44:22.345Z",
- "checkedAt": "2026-12-05T10:44:22.345Z",
+ "updatedAt": "2026-12-05T11:18:18.275Z",
+ "checkedAt": "2026-12-05T11:18:18.275Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -10525,16 +10525,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13965,
-     "name": "Blackhand's Breadth",
+     "id": 274444,
+     "name": "Greater Insignia of the Horde",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133604"
+     "ilvl": 1,
+     "icon": "133453"
     },
     {
      "slot": "TRINKET_2",
@@ -10606,16 +10606,43 @@
      "icon": "132383"
     }
    ],
-   "ilvl": 61,
+   "ilvl": 57,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-avatar.jpg",
    "spec": {
-    "name": "Beast Mastery",
-    "trees": "Beast Mastery 31, Marksmanship 20"
+    "name": "Marksmanship",
+    "trees": "Marksmanship 26, Survival 25"
    },
    "talents": [
     {
      "active": true,
+     "name": "Marksmanship",
+     "points": {
+      "Marksmanship": 26,
+      "Survival": 25
+     },
+     "taken": {
+      "134446": 1,
+      "134448": 2,
+      "134452": 3,
+      "134456": 2,
+      "134459": 5,
+      "134461": 5,
+      "134464": 2,
+      "134466": 3,
+      "134467": 5,
+      "134469": 1,
+      "134470": 2,
+      "134472": 1,
+      "134473": 5,
+      "134474": 2,
+      "134476": 5,
+      "142606": 2,
+      "142607": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Beast Mastery",
      "points": {
       "Beast Mastery": 31,
@@ -10640,33 +10667,6 @@
       "134473": 5,
       "134476": 5,
       "134478": 3
-     }
-    },
-    {
-     "active": false,
-     "name": "Marksmanship",
-     "points": {
-      "Marksmanship": 26,
-      "Survival": 25
-     },
-     "taken": {
-      "134446": 1,
-      "134448": 2,
-      "134452": 3,
-      "134456": 2,
-      "134459": 5,
-      "134461": 5,
-      "134464": 2,
-      "134466": 3,
-      "134467": 5,
-      "134469": 1,
-      "134470": 2,
-      "134472": 1,
-      "134473": 5,
-      "134474": 2,
-      "134476": 5,
-      "142606": 2,
-      "142607": 5
      }
     }
    ],
@@ -14518,7 +14518,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T10:44:21.377Z",
+    "at": "2026-12-05T11:18:14.687Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14917,18 +14917,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 4119,
-     "name": "Raptor Hunter Tunic",
+     "id": 14655,
+     "name": "Scorpashi Breastplate",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 43,
+     "ilvl": 49,
      "modelSlot": 5,
      "icon": "132722",
-     "display": 4451
+     "display": 12598
     },
     {
      "slot": "WAIST",
@@ -17716,7 +17716,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T10:44:21.377Z",
+    "at": "2026-12-05T11:18:14.688Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20727,7 +20727,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T10:44:21.377Z",
+    "at": "2026-12-05T11:18:14.688Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21212,16 +21212,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
-     "quality": "UNCOMMON",
+     "id": 12846,
+     "name": "Argent Dawn Commission",
+     "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134891"
+     "ilvl": 1,
+     "icon": "133440"
     },
     {
      "slot": "TRINKET_2",
@@ -21282,12 +21282,12 @@
      "display": 21613
     }
    ],
-   "ilvl": 52,
+   "ilvl": 48,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/228/18520804-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/228/18520804-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 35, Retribution 13"
+    "trees": "Protection 35, Retribution 14"
    },
    "talents": [
     {
@@ -21295,7 +21295,7 @@
      "name": "Protection",
      "points": {
       "Protection": 35,
-      "Retribution": 13
+      "Retribution": 14
      },
      "taken": {
       "135150": 1,
@@ -21309,7 +21309,7 @@
       "135163": 3,
       "135229": 2,
       "135231": 3,
-      "135233": 1,
+      "135233": 2,
       "135235": 2,
       "135237": 5,
       "142626": 2,
@@ -25915,7 +25915,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T10:44:21.377Z",
+    "at": "2026-12-05T11:18:14.688Z",
     "gear": [
      {
       "slot": "HEAD",
