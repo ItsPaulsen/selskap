@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-05T20:17:28.321Z",
- "checkedAt": "2026-12-05T20:17:28.321Z",
+ "updatedAt": "2026-12-05T21:17:28.917Z",
+ "checkedAt": "2026-12-05T21:17:28.917Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2508,7 +2508,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T20:17:27.399Z",
+    "at": "2026-12-05T21:17:27.125Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -8681,14 +8681,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/139/116921483-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 18, Demonology 7"
+    "trees": "Affliction 19, Demonology 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 18,
+      "Affliction": 19,
       "Demonology": 7
      },
      "taken": {
@@ -8700,7 +8700,8 @@
       "135449": 3,
       "135451": 2,
       "135455": 5,
-      "135456": 3
+      "135456": 3,
+      "142628": 1
      }
     }
    ],
@@ -9088,6 +9089,19 @@
      "display": 15492
     },
     {
+     "slot": "NECK",
+     "id": 15690,
+     "name": "Kodobone Necklace",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 41,
+     "icon": "133296"
+    },
+    {
      "slot": "SHOULDER",
      "id": 279842,
      "name": "Battle Spaulders",
@@ -9179,18 +9193,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 15459,
-     "name": "Grimtoll Wristguards",
+     "id": 16794,
+     "name": "Gripsteel Wristguards",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 28,
+     "ilvl": 38,
      "modelSlot": 9,
-     "icon": "132601",
-     "display": 23366
+     "icon": "132606",
+     "display": 23729
     },
     {
      "slot": "HANDS",
@@ -9296,17 +9310,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/71/14772295-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 26"
+    "trees": "Arms 28"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 26
+      "Arms": 28
      },
      "taken": {
-      "135475": 1,
+      "135475": 2,
       "135476": 1,
       "135478": 1,
       "135479": 3,
@@ -9319,7 +9333,7 @@
       "135487": 3,
       "135488": 2,
       "141974": 2,
-      "142604": 1
+      "142604": 2
      }
     }
    ],
@@ -14549,7 +14563,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T20:17:27.399Z",
+    "at": "2026-12-05T21:17:27.124Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16759,7 +16773,7 @@
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Champion's Pursuit (4/6)",
+     "set": "Champion's Pursuit (3/6)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135032",
@@ -16782,18 +16796,19 @@
     },
     {
      "slot": "CHEST",
-     "id": 272490,
-     "name": "Premier Chain Breastplate",
+     "id": 14637,
+     "name": "Cadaverous Armor",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": "Attack Power +8 and Armor +32",
      "enchantId": 8488,
-     "set": "Champion's Pursuit (4/6)",
-     "ilvl": 60,
+     "set": "Cadaverous Garb (1/5)",
+     "ilvl": 61,
      "modelSlot": 5,
-     "icon": "132626",
-     "display": 30365
+     "modelItem": 271753,
+     "icon": "132718",
+     "display": 735665
     },
     {
      "slot": "WAIST",
@@ -16834,7 +16849,7 @@
      "subclass": "Mail",
      "enchant": "Attack Power +8 and Armor +32",
      "enchantId": 8488,
-     "set": "Champion's Pursuit (4/6)",
+     "set": "Champion's Pursuit (3/6)",
      "ilvl": 60,
      "modelSlot": 8,
      "icon": "132539",
@@ -16864,7 +16879,7 @@
      "subclass": "Mail",
      "enchant": "Agility +10",
      "enchantId": 8206,
-     "set": "Champion's Pursuit (4/6)",
+     "set": "Champion's Pursuit (3/6)",
      "ilvl": 60,
      "modelSlot": 10,
      "icon": "132951",
@@ -16998,43 +17013,22 @@
      "icon": "135661"
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 13209,
+     "since": "2026-12-05T21:17:19.585Z"
+    }
+   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/225/2522593-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/225/2522593-avatar.jpg",
    "spec": {
     "name": "Marksmanship",
-    "trees": "Marksmanship 32, Survival 19"
+    "trees": "Marksmanship 33, Survival 13, Beast Mastery 5"
    },
    "talents": [
     {
      "active": true,
-     "name": "Marksmanship",
-     "points": {
-      "Marksmanship": 32,
-      "Survival": 19
-     },
-     "taken": {
-      "134451": 1,
-      "134452": 3,
-      "134457": 5,
-      "134459": 5,
-      "134461": 5,
-      "134462": 1,
-      "134463": 5,
-      "134464": 2,
-      "134465": 1,
-      "134466": 1,
-      "134467": 5,
-      "134469": 1,
-      "134470": 2,
-      "134472": 1,
-      "134473": 5,
-      "134476": 5,
-      "142622": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Marksmanship",
      "points": {
       "Marksmanship": 33,
@@ -17056,6 +17050,33 @@
       "134472": 1,
       "134473": 5,
       "134474": 2,
+      "134476": 5,
+      "142622": 3
+     }
+    },
+    {
+     "active": false,
+     "name": "Marksmanship",
+     "points": {
+      "Marksmanship": 32,
+      "Survival": 19
+     },
+     "taken": {
+      "134451": 1,
+      "134452": 3,
+      "134457": 5,
+      "134459": 5,
+      "134461": 5,
+      "134462": 1,
+      "134463": 5,
+      "134464": 2,
+      "134465": 1,
+      "134466": 1,
+      "134467": 5,
+      "134469": 1,
+      "134470": 2,
+      "134472": 1,
+      "134473": 5,
       "134476": 5,
       "142622": 3
      }
@@ -17743,7 +17764,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T20:17:27.399Z",
+    "at": "2026-12-05T21:17:27.125Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20749,7 +20770,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T20:17:27.399Z",
+    "at": "2026-12-05T21:17:27.125Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21678,6 +21699,12 @@
      "display": 700415
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 13209,
+     "since": "2026-12-05T21:17:20.666Z"
+    }
+   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/59/3705659-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/59/3705659-avatar.jpg",
@@ -23223,8 +23250,8 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 11995,
-     "name": "Ivory Band of the Eagle",
+     "id": 6750,
+     "name": "Snake Hoop",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -23232,7 +23259,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": null,
-     "icon": "133347"
+     "icon": "133348"
     },
     {
      "slot": "FINGER_2",
@@ -25976,7 +26003,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-05T20:17:27.399Z",
+    "at": "2026-12-05T21:17:27.125Z",
     "gear": [
      {
       "slot": "HEAD",
