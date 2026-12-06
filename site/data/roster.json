@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-06T18:17:32.507Z",
- "checkedAt": "2026-12-06T18:17:32.507Z",
+ "updatedAt": "2026-12-06T19:17:31.632Z",
+ "checkedAt": "2026-12-06T19:17:31.632Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -207,19 +207,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 22321,
-     "name": "Heart of Wyrmthalak",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 61,
-     "icon": "134084"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 11815,
      "name": "Hand of Justice",
      "quality": "RARE",
@@ -230,6 +217,19 @@
      "set": null,
      "ilvl": 58,
      "icon": "133434"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 22321,
+     "name": "Heart of Wyrmthalak",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 61,
+     "icon": "134084"
     },
     {
      "slot": "BACK",
@@ -2521,7 +2521,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T18:17:31.434Z",
+    "at": "2026-12-06T19:17:30.724Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -5860,7 +5860,7 @@
    "id": 12968030,
    "name": "Farsmelk Adolfsen",
    "slug": "farsmelk-adolfsen",
-   "level": 54,
+   "level": 55,
    "classId": 1,
    "raceId": 8,
    "rank": 3,
@@ -8461,7 +8461,7 @@
    "id": 116921483,
    "name": "Gnar Jungle",
    "slug": "gnar-jungle",
-   "level": 35,
+   "level": 36,
    "classId": 9,
    "raceId": 5,
    "rank": 3,
@@ -10504,9 +10504,9 @@
      "set": null,
      "ilvl": 60,
      "modelSlot": 6,
-     "modelItem": 279174,
+     "modelItem": 272397,
      "icon": "132514",
-     "display": 744639
+     "display": 34646
     },
     {
      "slot": "LEGS",
@@ -10552,6 +10552,7 @@
      "set": "Beastmaster Armor (1/8)",
      "ilvl": 65,
      "modelSlot": 9,
+     "modelItem": 226885,
      "icon": "132616",
      "display": 34647
     },
@@ -10765,7 +10766,7 @@
      ],
      [
       28,
-      512
+      506
      ],
      [
       825,
@@ -11063,7 +11064,7 @@
    "id": 15378137,
    "name": "Hvetemel Gibson",
    "slug": "hvetemel-gibson",
-   "level": 29,
+   "level": 30,
    "classId": 5,
    "raceId": 5,
    "rank": 3,
@@ -11561,8 +11562,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+3 All Resistances",
+     "enchantId": 903,
      "set": null,
      "ilvl": 65,
      "icon": "133757"
@@ -11590,8 +11591,8 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+6 Intellect and +5 Spirit",
+     "enchantId": 7661,
      "set": null,
      "ilvl": 60,
      "modelSlot": 23,
@@ -11629,6 +11630,12 @@
      "display": 700415
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 19812,
+     "since": "2026-12-06T19:17:21.792Z"
+    }
+   },
    "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/73/6570057-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/73/6570057-avatar.jpg",
@@ -12568,7 +12575,7 @@
    "id": 3482596,
    "name": "Kala Lala",
    "slug": "kala-lala",
-   "level": 54,
+   "level": 55,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -14294,7 +14301,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T18:17:31.433Z",
+    "at": "2026-12-06T19:17:30.724Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17741,7 +17748,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T18:17:31.434Z",
+    "at": "2026-12-06T19:17:30.724Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18591,7 +18598,7 @@
    "id": 13493263,
    "name": "Metoprolol Sandoz",
    "slug": "metoprolol-sandoz",
-   "level": 53,
+   "level": 54,
    "classId": 4,
    "raceId": 5,
    "rank": 3,
@@ -19324,7 +19331,7 @@
    "id": 14113094,
    "name": "Moonkyd Luffy",
    "slug": "moonkyd-luffy",
-   "level": 45,
+   "level": 46,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -20738,7 +20745,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T18:17:31.434Z",
+    "at": "2026-12-06T19:17:30.724Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21796,7 +21803,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T18:17:31.434Z",
+    "at": "2026-12-06T19:17:30.724Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22204,8 +22211,8 @@
     },
     {
      "slot": "HANDS",
-     "id": 18730,
-     "name": "Shadowy Laced Handwraps",
+     "id": 13253,
+     "name": "Hands of Power",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
@@ -22214,8 +22221,8 @@
      "set": null,
      "ilvl": 60,
      "modelSlot": 10,
-     "icon": "132950",
-     "display": 10376
+     "icon": "132948",
+     "display": 17680
     },
     {
      "slot": "FINGER_1",
@@ -22329,18 +22336,18 @@
     },
     {
      "slot": "TABARD",
-     "id": 19031,
-     "name": "Frostwolf Battle Tabard",
+     "id": 5976,
+     "name": "Guild Tabard",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 1,
      "modelSlot": 19,
      "icon": "135026",
-     "display": 31527
+     "display": 736793
     }
    ],
    "ilvl": 58,
@@ -23091,7 +23098,7 @@
    "id": 14052659,
    "name": "Senpraks Hammer",
    "slug": "senpraks-hammer",
-   "level": 37,
+   "level": 38,
    "classId": 8,
    "raceId": 2,
    "rank": 3,
@@ -24492,7 +24499,7 @@
    "id": 6660414,
    "name": "Thomas Andre",
    "slug": "thomas-andre",
-   "level": 57,
+   "level": 58,
    "classId": 8,
    "raceId": 8,
    "rank": 3,
@@ -25438,18 +25445,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 15806,
-     "name": "Mirah's Song",
-     "quality": "RARE",
+     "id": 871,
+     "name": "Flurry Axe",
+     "quality": "EPIC",
      "itemClass": 2,
-     "subclass": "Sword",
+     "subclass": "Axe",
      "enchant": "Crusader",
      "enchantId": 1900,
      "set": null,
-     "ilvl": 61,
+     "ilvl": 47,
      "modelSlot": 22,
-     "icon": "135344",
-     "display": 26494
+     "icon": "132408",
+     "display": 19235
     },
     {
      "slot": "RANGED",
@@ -25648,7 +25655,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9771,
+   "score": 0.9764,
    "sim": "warrior/dps"
   },
   {
@@ -26016,7 +26023,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T18:17:31.434Z",
+    "at": "2026-12-06T19:17:30.724Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27267,85 +27274,6 @@
  },
  "levelLog": [
   {
-   "at": "2026-12-05T14:17:42.633Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrtryne-daddystate": 59,
-    "baal-roch": 37,
-    "bikso-corpserun": 60,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 36,
-    "ekta-pus": 36,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "ex-feris": 36,
-    "ex-lue": 35,
-    "ex-nocte": 26,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 53,
-    "faxe-kandi": 27,
-    "fez-kriger": 19,
-    "fezeles-il": 60,
-    "flexi-jr": 57,
-    "frosted-inflames": 13,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 23,
-    "gnar-jungle": 33,
-    "grieg-orius": 39,
-    "grimgors-ardboyz": 35,
-    "grisner-lifestomper": 60,
-    "gul-vik": 26,
-    "gull-salami": 35,
-    "henth-eh": 60,
-    "hj%C3%B8rdis-skaar": 17,
-    "holy-xx": 60,
-    "hvetemel-gibson": 28,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 53,
-    "kefir-peon": 54,
-    "kefir-warrior": 55,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "lib-nes": 46,
-    "lib-nis": 60,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 26,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 53,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 44,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 34,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 58,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 55,
-    "senpraks-hammer": 36,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 55,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "wayover-time": 56,
-    "went-raw": 47
-   }
-  },
-  {
    "at": "2026-12-05T18:17:42.273Z",
    "levels": {
     "amaokse-ku%C3%A5": 60,
@@ -27734,6 +27662,85 @@
     "shrouded-vanish": 60,
     "the%C3%9Figcheese-eternal": 60,
     "thomas-andre": 57,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "wayover-time": 58,
+    "went-raw": 47
+   }
+  },
+  {
+   "at": "2026-12-06T19:17:31.632Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrtryne-daddystate": 60,
+    "baal-roch": 37,
+    "bikso-corpserun": 60,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 36,
+    "ekta-pus": 36,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "ex-feris": 36,
+    "ex-lue": 35,
+    "ex-nocte": 26,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 55,
+    "faxe-kandi": 27,
+    "fez-kriger": 21,
+    "fezeles-il": 60,
+    "flexi-jr": 57,
+    "frosted-inflames": 13,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 25,
+    "gnar-jungle": 36,
+    "grieg-orius": 39,
+    "grimgors-ardboyz": 37,
+    "grisner-lifestomper": 60,
+    "gul-vik": 27,
+    "gull-salami": 35,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 18,
+    "hvetemel-gibson": 30,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 55,
+    "kefir-peon": 55,
+    "kefir-warrior": 55,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "lib-nes": 47,
+    "lib-nis": 60,
+    "l%C3%B8nne-bue": 13,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 54,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 46,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 34,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 58,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 55,
+    "senpraks-hammer": 38,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 58,
     "tine-meieri": 60,
     "tore-pang": 60,
     "tsar-il": 60,
