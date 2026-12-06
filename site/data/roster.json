@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-06T10:17:27.711Z",
- "checkedAt": "2026-12-06T10:17:27.711Z",
+ "updatedAt": "2026-12-06T11:17:32.966Z",
+ "checkedAt": "2026-12-06T11:17:32.966Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -785,7 +785,7 @@
    "id": 3829459,
    "name": "Arrtryne Daddystate",
    "slug": "arrtryne-daddystate",
-   "level": 59,
+   "level": 60,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -2508,7 +2508,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T10:17:26.250Z",
+    "at": "2026-12-06T11:17:31.226Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -4247,16 +4247,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 19120,
-     "name": "Rune of the Guard Captain",
-     "quality": "UNCOMMON",
+     "id": 280065,
+     "name": "Behemoth Bones",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134420"
+     "ilvl": 61,
+     "icon": "133718"
     },
     {
      "slot": "TRINKET_2",
@@ -4315,7 +4315,7 @@
      "icon": "134912"
     }
    ],
-   "ilvl": 59,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6940/184/2867384-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/184/2867384-avatar.jpg",
    "spec": {
@@ -5834,7 +5834,7 @@
    "id": 12968030,
    "name": "Farsmelk Adolfsen",
    "slug": "farsmelk-adolfsen",
-   "level": 53,
+   "level": 54,
    "classId": 1,
    "raceId": 8,
    "rank": 3,
@@ -6119,7 +6119,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/94/12968030-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 32, Fury 8, Arms 4"
+    "trees": "Protection 32, Fury 9, Arms 4"
    },
    "talents": [
     {
@@ -6127,11 +6127,11 @@
      "name": "Protection",
      "points": {
       "Protection": 32,
-      "Fury": 8,
+      "Fury": 9,
       "Arms": 4
      },
      "taken": {
-      "135468": 3,
+      "135468": 4,
       "135470": 5,
       "135488": 4,
       "135490": 1,
@@ -7788,31 +7788,31 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 10041,
-     "name": "Dreamweave Circlet",
+     "id": 16698,
+     "name": "Dreadmist Mask",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 50,
+     "set": "Dreadmist Raiment (1/8)",
+     "ilvl": 62,
      "modelSlot": 1,
-     "icon": "132767",
-     "display": 19000
+     "icon": "133131",
+     "display": 31263
     },
     {
      "slot": "NECK",
-     "id": 18728,
-     "name": "Anastari Heirloom",
+     "id": 279833,
+     "name": "Courier's Clasp",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "133298"
+     "ilvl": 55,
+     "icon": "133302"
     },
     {
      "slot": "SHOULDER",
@@ -8484,6 +8484,21 @@
      "display": 12980
     },
     {
+     "slot": "SHIRT",
+     "id": 4334,
+     "name": "Formal White Shirt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 34,
+     "modelSlot": 4,
+     "icon": "135012",
+     "display": 4638
+    },
+    {
      "slot": "CHEST",
      "id": 7058,
      "name": "Crimson Silk Vest",
@@ -8515,15 +8530,15 @@
     },
     {
      "slot": "LEGS",
-     "id": 270011,
-     "name": "Embroidered Leggings",
+     "id": 7062,
+     "name": "Crimson Silk Pantaloons",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 21,
+     "ilvl": 39,
      "modelSlot": 7,
      "icon": "134586",
      "display": 4310
@@ -10555,8 +10570,8 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 280065,
-     "name": "Behemoth Bones",
+     "id": 22321,
+     "name": "Heart of Wyrmthalak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -10564,7 +10579,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 61,
-     "icon": "133718"
+     "icon": "134084"
     },
     {
      "slot": "BACK",
@@ -10623,6 +10638,12 @@
      "icon": "132383"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 274444,
+     "since": "2026-12-06T11:17:19.061Z"
+    }
+   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-avatar.jpg",
@@ -13097,25 +13118,19 @@
      "icon": "134919"
     }
    ],
-   "held": {
-    "TRINKET_1": {
-     "id": 11122,
-     "since": "2026-12-05T15:17:29.232Z"
-    }
-   },
    "ilvl": 44,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/240/8743920-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/240/8743920-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 31, Enhancement 11"
+    "trees": "Restoration 35, Enhancement 11"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 31,
+      "Restoration": 35,
       "Enhancement": 11
      },
      "taken": {
@@ -13125,6 +13140,7 @@
       "134188": 3,
       "134189": 1,
       "134190": 3,
+      "134191": 4,
       "134192": 3,
       "134193": 1,
       "134194": 1,
@@ -13441,12 +13457,6 @@
      "icon": "135427"
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 11122,
-     "since": "2026-12-05T15:17:26.412Z"
-    }
-   },
    "ilvl": 51,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/246/3030006-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/246/3030006-avatar.jpg",
@@ -14237,7 +14247,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T10:17:26.250Z",
+    "at": "2026-12-06T11:17:31.226Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15287,7 +15297,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T10:17:26.250Z",
+    "at": "2026-12-06T11:17:31.226Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17697,7 +17707,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T10:17:26.250Z",
+    "at": "2026-12-06T11:17:31.226Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19623,18 +19633,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 22302,
-     "name": "Ironweave Cowl",
+     "id": 22267,
+     "name": "Spellweaver's Turban",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Ironweave Battlesuit (5/8)",
+     "enchant": "Healing and Spell Damage +8",
+     "enchantId": 2544,
+     "set": null,
      "ilvl": 63,
      "modelSlot": 1,
-     "icon": "133132",
-     "display": 34781
+     "icon": "133164",
+     "display": 23410
     },
     {
      "slot": "NECK",
@@ -19658,7 +19668,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Dreadmist Raiment (1/8)",
+     "set": "Dreadmist Raiment (4/8)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "133732",
@@ -19696,91 +19706,91 @@
     },
     {
      "slot": "WAIST",
-     "id": 22306,
-     "name": "Ironweave Belt",
+     "id": 19090,
+     "name": "Frostwolf Cloth Belt",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Ironweave Battlesuit (5/8)",
-     "ilvl": 61,
+     "set": null,
+     "ilvl": 60,
      "modelSlot": 6,
-     "icon": "132492",
-     "display": 740691
+     "icon": "132493",
+     "display": 6062
     },
     {
      "slot": "LEGS",
-     "id": 22303,
-     "name": "Ironweave Pants",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": "Stamina +5 and Armor +40",
-     "enchantId": 8490,
-     "set": "Ironweave Battlesuit (5/8)",
-     "ilvl": 62,
-     "modelSlot": 7,
-     "icon": "134588",
-     "display": 34788
-    },
-    {
-     "slot": "FEET",
-     "id": 22311,
-     "name": "Ironweave Boots",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": "Stamina +5 and Armor +40",
-     "enchantId": 8490,
-     "set": "Ironweave Battlesuit (5/8)",
-     "ilvl": 61,
-     "modelSlot": 8,
-     "icon": "132562",
-     "display": 34792
-    },
-    {
-     "slot": "WRIST",
-     "id": 22313,
-     "name": "Ironweave Bracers",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Ironweave Battlesuit (5/8)",
-     "ilvl": 61,
-     "modelSlot": 9,
-     "icon": "132612",
-     "display": 685447
-    },
-    {
-     "slot": "HANDS",
-     "id": 272553,
-     "name": "Premier Felweave Gloves",
+     "id": 13170,
+     "name": "Skyshroud Leggings",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": "Spell Power +5 and Armor +32",
      "enchantId": 8489,
-     "set": "Champion's Threads (1/6)",
+     "set": null,
      "ilvl": 60,
+     "modelSlot": 7,
+     "icon": "134593",
+     "display": 25208
+    },
+    {
+     "slot": "FEET",
+     "id": 16704,
+     "name": "Dreadmist Sandals",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": "Minor Speed Increase",
+     "enchantId": 911,
+     "set": "Dreadmist Raiment (4/8)",
+     "ilvl": 59,
+     "modelSlot": 8,
+     "icon": "132539",
+     "display": 29799
+    },
+    {
+     "slot": "WRIST",
+     "id": 16703,
+     "name": "Dreadmist Bracers",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Dreadmist Raiment (4/8)",
+     "ilvl": 57,
+     "modelSlot": 9,
+     "icon": "132612",
+     "display": 29795
+    },
+    {
+     "slot": "HANDS",
+     "id": 16705,
+     "name": "Dreadmist Wraps",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Dreadmist Raiment (4/8)",
+     "ilvl": 59,
      "modelSlot": 10,
-     "icon": "132953",
-     "display": 27256
+     "icon": "132966",
+     "display": 29800
     },
     {
      "slot": "FINGER_1",
-     "id": 275043,
-     "name": "Bloodmaster's Ring",
+     "id": 12545,
+     "name": "Eye of Orgrimmar",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
-     "icon": "133367"
+     "ilvl": 60,
+     "icon": "133347"
     },
     {
      "slot": "FINGER_2",
@@ -19823,18 +19833,18 @@
     },
     {
      "slot": "BACK",
-     "id": 19085,
-     "name": "Frostwolf Advisor's Cloak",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
+     "ilvl": 65,
      "modelSlot": 16,
-     "icon": "133768",
-     "display": 31592
+     "icon": "133757",
+     "display": 23000
     },
     {
      "slot": "MAIN_HAND",
@@ -19881,16 +19891,46 @@
      "display": 31527
     }
    ],
-   "ilvl": 59,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/28/2594588-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/28/2594588-avatar.jpg",
    "spec": {
-    "name": "Demonology",
-    "trees": "Demonology 31, Destruction 13, Affliction 7"
+    "name": "Affliction",
+    "trees": "Affliction 40, Demonology 11"
    },
    "talents": [
     {
      "active": true,
+     "name": "Affliction",
+     "points": {
+      "Affliction": 40,
+      "Demonology": 11
+     },
+     "taken": {
+      "135431": 1,
+      "135433": 2,
+      "135434": 3,
+      "135438": 5,
+      "135440": 1,
+      "135441": 5,
+      "135442": 3,
+      "135443": 1,
+      "135444": 1,
+      "135445": 2,
+      "135447": 1,
+      "135448": 3,
+      "135449": 3,
+      "135450": 2,
+      "135451": 3,
+      "135452": 2,
+      "135454": 2,
+      "135455": 5,
+      "135456": 1,
+      "142628": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Demonology",
      "points": {
       "Demonology": 31,
@@ -19918,36 +19958,6 @@
       "135438": 5,
       "135454": 2,
       "135455": 5
-     }
-    },
-    {
-     "active": false,
-     "name": "Affliction",
-     "points": {
-      "Affliction": 40,
-      "Demonology": 11
-     },
-     "taken": {
-      "135431": 1,
-      "135433": 2,
-      "135434": 3,
-      "135438": 5,
-      "135440": 1,
-      "135441": 5,
-      "135442": 3,
-      "135443": 1,
-      "135444": 1,
-      "135445": 2,
-      "135447": 1,
-      "135448": 3,
-      "135449": 3,
-      "135450": 2,
-      "135451": 3,
-      "135452": 2,
-      "135454": 2,
-      "135455": 5,
-      "135456": 1,
-      "142628": 5
      }
     }
    ],
@@ -20001,8 +20011,7 @@
     },
     "HANDS": {
      "name": "Mystic Rugged Armor Kit",
-     "gives": "Healing and Spell Damage +6 and Armor +40",
-     "weaker": true
+     "gives": "Healing and Spell Damage +6 and Armor +40"
     },
     "LEGS": {
      "name": "Arcanum of Focus",
@@ -20703,7 +20712,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T10:17:26.250Z",
+    "at": "2026-12-06T11:17:31.226Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21757,7 +21766,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T10:17:26.250Z",
+    "at": "2026-12-06T11:17:31.226Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25454,12 +25463,6 @@
      "icon": "132169"
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 13209,
-     "since": "2026-12-05T22:17:20.793Z"
-    }
-   },
    "ilvl": 57,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/42/582442-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/42/582442-avatar.jpg",
@@ -25983,7 +25986,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T10:17:26.250Z",
+    "at": "2026-12-06T11:17:31.226Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27192,6 +27195,12 @@
    "type": "max",
    "slug": "tsar-il",
    "name": "Tsar Il"
+  },
+  {
+   "at": "2026-12-06T11:17:32.966Z",
+   "type": "max",
+   "slug": "arrtryne-daddystate",
+   "name": "Arrtryne Daddystate"
   }
  ],
  "fame": {
@@ -27221,84 +27230,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-12-05T06:18:18.030Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrtryne-daddystate": 59,
-    "baal-roch": 37,
-    "bikso-corpserun": 60,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 36,
-    "ekta-pus": 36,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "ex-feris": 36,
-    "ex-lue": 35,
-    "ex-nocte": 26,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 53,
-    "faxe-kandi": 27,
-    "fez-kriger": 19,
-    "fezeles-il": 60,
-    "flexi-jr": 57,
-    "frosted-inflames": 13,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 23,
-    "gnar-jungle": 33,
-    "grieg-orius": 39,
-    "grimgors-ardboyz": 35,
-    "grisner-lifestomper": 60,
-    "gul-vik": 26,
-    "gull-salami": 35,
-    "henth-eh": 60,
-    "holy-xx": 60,
-    "hvetemel-gibson": 28,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 53,
-    "kefir-peon": 54,
-    "kefir-warrior": 54,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "lib-nes": 46,
-    "lib-nis": 60,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 26,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 53,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 43,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 34,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 57,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 55,
-    "senpraks-hammer": 35,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 54,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "wayover-time": 56,
-    "went-raw": 47
-   }
-  },
   {
    "at": "2026-12-05T10:18:18.558Z",
    "levels": {
@@ -27636,6 +27567,85 @@
     "ex-nocte": 26,
     "ex-umbris": 60,
     "farsmelk-adolfsen": 53,
+    "faxe-kandi": 27,
+    "fez-kriger": 21,
+    "fezeles-il": 60,
+    "flexi-jr": 57,
+    "frosted-inflames": 13,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 25,
+    "gnar-jungle": 35,
+    "grieg-orius": 39,
+    "grimgors-ardboyz": 37,
+    "grisner-lifestomper": 60,
+    "gul-vik": 27,
+    "gull-salami": 35,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 18,
+    "hvetemel-gibson": 29,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 53,
+    "kefir-peon": 55,
+    "kefir-warrior": 55,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "lib-nes": 47,
+    "lib-nis": 60,
+    "l%C3%B8nne-bue": 12,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 53,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 45,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 34,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 58,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 55,
+    "senpraks-hammer": 37,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 57,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "wayover-time": 58,
+    "went-raw": 47
+   }
+  },
+  {
+   "at": "2026-12-06T11:17:32.966Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrtryne-daddystate": 60,
+    "baal-roch": 37,
+    "bikso-corpserun": 60,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 36,
+    "ekta-pus": 36,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "ex-feris": 36,
+    "ex-lue": 35,
+    "ex-nocte": 26,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 54,
     "faxe-kandi": 27,
     "fez-kriger": 21,
     "fezeles-il": 60,
