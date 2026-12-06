@@ -1,5 +1,5 @@
 // Gear the fetch shouldn't take at face value. Logged out with a fishing pole in hand, Carrot on
-// a Stick as a trinket or a skinning knife out, a character isn't wearing that in a raid:
+// a Stick or the PvP trinket on, or a skinning knife out, a character isn't wearing that in a raid:
 // their real gear stays what the last run saw (keepRealGear).
 
 // A fishing pole, by Blizzard's item subclass (config.json's locale is English)
@@ -8,8 +8,11 @@ export const isFishingPole = (g) => g?.slot === 'MAIN_HAND' && g.subclass === 'F
 // long they're worn: Carrot on a Stick (mount speed), Seal and Rune of the Dawn (Scourgestones
 // in the Plaguelands)
 const UTILITY_TRINKETS = new Set([11122, 13209, 19812]);
-// An item the fetch never takes as real gear: a fishing pole, a utility trinket
-export const isUtility = (g) => isFishingPole(g) || UTILITY_TRINKETS.has(g?.id);
+// The PvP trinket (breaks stuns), by name: Forever's Greater Insignia of the Horde/Alliance and
+// Classic's class versions (Insignia of the Horde/Alliance) share it
+const isPvpTrinket = (g) => /^TRINKET_/.test(g?.slot) && /^(Greater )?Insignia of the (Horde|Alliance)$/.test(g.name);
+// An item the fetch never takes as real gear: a fishing pole, a utility or PvP trinket
+export const isUtility = (g) => isFishingPole(g) || UTILITY_TRINKETS.has(g?.id) || isPvpTrinket(g);
 
 // How far below the last run's item an item has to be to count as a utility swap (Carrot on a
 // Stick and Nat Pagle's are item level 50, pre-BiS gear 58 to 65), and how long it's worn before

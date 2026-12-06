@@ -33,6 +33,14 @@ test('Carrot on a Stick gives way to the trinket it replaced, never showing one 
   assert.deepEqual(gear.map((g) => [g.slot, g.id]), [['HEAD', 3], ['TRINKET_1', 22321], ['TRINKET_2', 13965]]);
 });
 
+test('the PvP trinket (Greater Insignia of the Horde) gives way to the trinket it replaced, however long', () => {
+  const insignia = it('TRINKET_2', 274444, 1, { name: 'Greater Insignia of the Horde' });
+  const first = keepRealGear([head, heart, insignia], [head, heart, breadth], {}, NOW);
+  assert.deepEqual(first.gear.map((g) => g.id), [3, 22321, 13965]);
+  const later = keepRealGear([head, heart, insignia], first.gear, first.held, NOW + 7 * DAY);
+  assert.deepEqual(later.gear.map((g) => g.id), [3, 22321, 13965]);
+});
+
 test('a much lower item worn for 3 days is taken as real; a small step down at once', () => {
   const low = it('HEAD', 9, 48);
   const day1 = keepRealGear([low], [head], {}, NOW);
