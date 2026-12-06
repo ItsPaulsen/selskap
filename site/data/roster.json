@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-06T01:01:37.440Z",
- "checkedAt": "2026-12-06T01:01:37.440Z",
+ "updatedAt": "2026-12-06T01:17:31.001Z",
+ "checkedAt": "2026-12-06T01:17:31.001Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2508,7 +2508,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T01:01:33.653Z",
+    "at": "2026-12-06T01:17:30.103Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -9524,6 +9524,19 @@
     },
     {
      "slot": "FINGER_1",
+     "id": 272406,
+     "name": "Channeler's Ring",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 65,
+     "icon": "133366"
+    },
+    {
+     "slot": "FINGER_2",
      "id": 13098,
      "name": "Painweaver Band",
      "quality": "RARE",
@@ -9536,56 +9549,43 @@
      "icon": "133360"
     },
     {
-     "slot": "FINGER_2",
-     "id": 18522,
-     "name": "Band of the Ogre King",
+     "slot": "TRINKET_1",
+     "id": 22321,
+     "name": "Heart of Wyrmthalak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133374"
-    },
-    {
-     "slot": "TRINKET_1",
-     "id": 12846,
-     "name": "Argent Dawn Commission",
-     "quality": "COMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 1,
-     "icon": "133440"
+     "ilvl": 61,
+     "icon": "134084"
     },
     {
      "slot": "TRINKET_2",
-     "id": 13515,
-     "name": "Ramstein's Lightning Bolts",
+     "id": 13965,
+     "name": "Blackhand's Breadth",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "134068"
+     "ilvl": 63,
+     "icon": "133604"
     },
     {
      "slot": "BACK",
-     "id": 280045,
-     "name": "Regal Direhorn Drape",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +3",
+     "enchantId": 849,
      "set": null,
-     "ilvl": 63,
-     "icon": "133770"
+     "ilvl": 65,
+     "icon": "133757"
     },
     {
      "slot": "MAIN_HAND",
@@ -9632,7 +9632,7 @@
      "display": 700415
     }
    ],
-   "ilvl": 57,
+   "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/229/12168933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/229/12168933-avatar.jpg",
    "spec": {
@@ -9743,7 +9743,8 @@
     },
     "BACK": {
      "name": "Agility",
-     "gives": "Agility +5"
+     "gives": "Agility +5",
+     "weaker": true
     },
     "CHEST": {
      "name": "Greater Stats",
@@ -9783,7 +9784,7 @@
     "FEET",
     "MAIN_HAND"
    ],
-   "score": 0.7885,
+   "score": 0.8741,
    "sim": "shaman/enhancement"
   },
   {
@@ -14584,7 +14585,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T01:01:33.653Z",
+    "at": "2026-12-06T01:17:30.103Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15634,7 +15635,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T01:01:33.653Z",
+    "at": "2026-12-06T01:17:30.103Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17761,8 +17762,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Intellect +8",
+     "enchantId": 913,
      "set": null,
      "ilvl": 63,
      "modelSlot": 20,
@@ -17801,18 +17802,18 @@
     },
     {
      "slot": "FEET",
-     "id": 22247,
-     "name": "Faith Healer's Boots",
+     "id": 13282,
+     "name": "Ogreseer Tower Boots",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
+     "ilvl": 59,
      "modelSlot": 8,
-     "icon": "132560",
-     "display": 34605
+     "icon": "132539",
+     "display": 2204
     },
     {
      "slot": "WRIST",
@@ -17941,12 +17942,6 @@
      "icon": "135464"
     }
    ],
-   "held": {
-    "TRINKET_1": {
-     "id": 19812,
-     "since": "2026-12-05T20:17:19.893Z"
-    }
-   },
    "ilvl": 57,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/54/3650102-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/54/3650102-avatar.jpg",
@@ -18057,7 +18052,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T01:01:33.653Z",
+    "at": "2026-12-06T01:17:30.103Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18124,8 +18119,8 @@
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Cloth",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "Intellect +8",
+      "enchantId": 913,
       "set": null,
       "ilvl": 63,
       "modelSlot": 20,
@@ -18164,18 +18159,18 @@
      },
      {
       "slot": "FEET",
-      "id": 22247,
-      "name": "Faith Healer's Boots",
+      "id": 13282,
+      "name": "Ogreseer Tower Boots",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Cloth",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 63,
+      "ilvl": 59,
       "modelSlot": 8,
-      "icon": "132560",
-      "display": 34605
+      "icon": "132539",
+      "display": 2204
      },
      {
       "slot": "WRIST",
@@ -21057,7 +21052,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T01:01:33.653Z",
+    "at": "2026-12-06T01:17:30.103Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22111,7 +22106,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T01:01:33.653Z",
+    "at": "2026-12-06T01:17:30.103Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25522,16 +25517,16 @@
     },
     {
      "slot": "NECK",
-     "id": 15411,
-     "name": "Mark of Fordring",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": "Strength +5",
-     "enchantId": 856,
+     "id": 16787,
+     "name": "Amulet of Draconic Subversion",
+     "quality": "COMMON",
+     "itemClass": 12,
+     "subclass": "Quest",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133440"
+     "ilvl": 1,
+     "icon": "133608"
     },
     {
      "slot": "SHOULDER",
@@ -25798,7 +25793,7 @@
      "since": "2026-12-05T22:17:20.793Z"
     }
    },
-   "ilvl": 61,
+   "ilvl": 57,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/42/582442-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/42/582442-avatar.jpg",
    "spec": {
@@ -25953,7 +25948,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9382,
+   "score": 0.9359,
    "sim": "warrior/dps"
   },
   {
