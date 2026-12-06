@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-06T14:17:32.262Z",
- "checkedAt": "2026-12-06T14:17:32.262Z",
+ "updatedAt": "2026-12-06T15:17:41.777Z",
+ "checkedAt": "2026-12-06T15:17:41.777Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -207,19 +207,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11815,
-     "name": "Hand of Justice",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 58,
-     "icon": "133434"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 22321,
      "name": "Heart of Wyrmthalak",
      "quality": "RARE",
@@ -230,6 +217,19 @@
      "set": null,
      "ilvl": 61,
      "icon": "134084"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 58,
+     "icon": "133434"
     },
     {
      "slot": "BACK",
@@ -2502,7 +2502,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T14:17:30.566Z",
+    "at": "2026-12-06T15:17:36.992Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -9079,18 +9079,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 6686,
-     "name": "Tusken Helm",
+     "id": 7719,
+     "name": "Raging Berserker's Helm",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
+     "ilvl": 42,
      "modelSlot": 1,
-     "icon": "133077",
-     "display": 15492
+     "icon": "133127",
+     "display": 15562
     },
     {
      "slot": "NECK",
@@ -9182,18 +9182,18 @@
     },
     {
      "slot": "FEET",
-     "id": 270009,
-     "name": "Safety Boots",
+     "id": 7490,
+     "name": "Captain's Boots of the Beast",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": null,
+     "ilvl": 42,
      "modelSlot": 8,
-     "icon": "132535",
-     "display": 2928
+     "icon": "132590",
+     "display": 21187
     },
     {
      "slot": "WRIST",
@@ -9288,9 +9288,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 33,
-     "modelSlot": 16,
-     "icon": "133756",
-     "display": 27088
+     "icon": "133756"
     },
     {
      "slot": "MAIN_HAND",
@@ -9307,9 +9305,24 @@
      "modelSlot": 17,
      "icon": "132403",
      "display": 22734
+    },
+    {
+     "slot": "TABARD",
+     "id": 5976,
+     "name": "Guild Tabard",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 19,
+     "icon": "135026",
+     "display": 736793
     }
    ],
-   "ilvl": null,
+   "ilvl": 34,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/71/14772295-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/71/14772295-avatar.jpg",
    "spec": {
@@ -12523,7 +12536,7 @@
    "id": 3482596,
    "name": "Kala Lala",
    "slug": "kala-lala",
-   "level": 53,
+   "level": 54,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -14241,7 +14254,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T14:17:30.566Z",
+    "at": "2026-12-06T15:17:36.992Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15291,7 +15304,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T14:17:30.566Z",
+    "at": "2026-12-06T15:17:36.992Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15559,7 +15572,7 @@
    "id": 175109095,
    "name": "Lønne Bue",
    "slug": "l%C3%B8nne-bue",
-   "level": 12,
+   "level": 13,
    "classId": 3,
    "raceId": 6,
    "rank": 3,
@@ -16723,7 +16736,7 @@
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Champion's Pursuit (4/6)",
+     "set": "Champion's Pursuit (3/6)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135032",
@@ -16746,18 +16759,19 @@
     },
     {
      "slot": "CHEST",
-     "id": 272490,
-     "name": "Premier Chain Breastplate",
+     "id": 14637,
+     "name": "Cadaverous Armor",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": "Attack Power +8 and Armor +32",
      "enchantId": 8488,
-     "set": "Champion's Pursuit (4/6)",
-     "ilvl": 60,
+     "set": "Cadaverous Garb (1/5)",
+     "ilvl": 61,
      "modelSlot": 5,
-     "icon": "132626",
-     "display": 30365
+     "modelItem": 271753,
+     "icon": "132718",
+     "display": 735665
     },
     {
      "slot": "WAIST",
@@ -16798,7 +16812,7 @@
      "subclass": "Mail",
      "enchant": "Attack Power +8 and Armor +32",
      "enchantId": 8488,
-     "set": "Champion's Pursuit (4/6)",
+     "set": "Champion's Pursuit (3/6)",
      "ilvl": 60,
      "modelSlot": 8,
      "icon": "132539",
@@ -16828,7 +16842,7 @@
      "subclass": "Mail",
      "enchant": "Agility +10",
      "enchantId": 8206,
-     "set": "Champion's Pursuit (4/6)",
+     "set": "Champion's Pursuit (3/6)",
      "ilvl": 60,
      "modelSlot": 10,
      "icon": "132951",
@@ -16967,38 +16981,11 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/225/2522593-avatar.jpg",
    "spec": {
     "name": "Marksmanship",
-    "trees": "Marksmanship 32, Survival 19"
+    "trees": "Marksmanship 33, Survival 13, Beast Mastery 5"
    },
    "talents": [
     {
      "active": true,
-     "name": "Marksmanship",
-     "points": {
-      "Marksmanship": 32,
-      "Survival": 19
-     },
-     "taken": {
-      "134451": 1,
-      "134452": 3,
-      "134457": 5,
-      "134459": 5,
-      "134461": 5,
-      "134462": 1,
-      "134463": 5,
-      "134464": 2,
-      "134465": 1,
-      "134466": 1,
-      "134467": 5,
-      "134469": 1,
-      "134470": 2,
-      "134472": 1,
-      "134473": 5,
-      "134476": 5,
-      "142622": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Marksmanship",
      "points": {
       "Marksmanship": 33,
@@ -17020,6 +17007,33 @@
       "134472": 1,
       "134473": 5,
       "134474": 2,
+      "134476": 5,
+      "142622": 3
+     }
+    },
+    {
+     "active": false,
+     "name": "Marksmanship",
+     "points": {
+      "Marksmanship": 32,
+      "Survival": 19
+     },
+     "taken": {
+      "134451": 1,
+      "134452": 3,
+      "134457": 5,
+      "134459": 5,
+      "134461": 5,
+      "134462": 1,
+      "134463": 5,
+      "134464": 2,
+      "134465": 1,
+      "134466": 1,
+      "134467": 5,
+      "134469": 1,
+      "134470": 2,
+      "134472": 1,
+      "134473": 5,
       "134476": 5,
       "142622": 3
      }
@@ -17496,21 +17510,8 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 17045,
-     "name": "Blood of the Martyr",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 61,
-     "icon": "133367"
-    },
-    {
-     "slot": "FINGER_2",
-     "id": 12545,
-     "name": "Eye of Orgrimmar",
+     "id": 13178,
+     "name": "Rosewine Circle",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -17518,7 +17519,20 @@
      "enchantId": null,
      "set": null,
      "ilvl": 60,
-     "icon": "133347"
+     "icon": "133364"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 272407,
+     "name": "Blessed Band of Light",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 65,
+     "icon": "133402"
     },
     {
      "slot": "TRINKET_1",
@@ -17701,7 +17715,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T14:17:30.566Z",
+    "at": "2026-12-06T15:17:36.992Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17853,21 +17867,8 @@
      },
      {
       "slot": "FINGER_1",
-      "id": 17045,
-      "name": "Blood of the Martyr",
-      "quality": "RARE",
-      "itemClass": 4,
-      "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
-      "set": null,
-      "ilvl": 61,
-      "icon": "133367"
-     },
-     {
-      "slot": "FINGER_2",
-      "id": 12545,
-      "name": "Eye of Orgrimmar",
+      "id": 13178,
+      "name": "Rosewine Circle",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
@@ -17875,7 +17876,20 @@
       "enchantId": null,
       "set": null,
       "ilvl": 60,
-      "icon": "133347"
+      "icon": "133364"
+     },
+     {
+      "slot": "FINGER_2",
+      "id": 272407,
+      "name": "Blessed Band of Light",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 65,
+      "icon": "133402"
      },
      {
       "slot": "TRINKET_1",
@@ -20706,7 +20720,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T14:17:30.566Z",
+    "at": "2026-12-06T15:17:36.992Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21760,7 +21774,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T14:17:30.566Z",
+    "at": "2026-12-06T15:17:36.992Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24060,7 +24074,7 @@
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Champion's Earthshaker (1/6)",
+     "set": "Champion's Earthshaker (2/6)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135035",
@@ -24084,19 +24098,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 13944,
-     "name": "Tombstone Breastplate",
+     "id": 272625,
+     "name": "Premier Linked Hauberk",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Intellect +10",
-     "enchantId": 1893,
-     "set": null,
-     "ilvl": 62,
+     "subclass": "Mail",
+     "enchant": "+10 Stamina",
+     "enchantId": 1892,
+     "set": "Champion's Earthshaker (2/6)",
+     "ilvl": 60,
      "modelSlot": 5,
-     "modelItem": 279173,
-     "icon": "132639",
-     "display": 744643
+     "icon": "132638",
+     "display": 27282
     },
     {
      "slot": "WAIST",
@@ -24294,41 +24307,11 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/54/5902390-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 31, Elemental Combat 12, Restoration 8"
+    "trees": "Enhancement 32, Elemental Combat 16, Restoration 3"
    },
    "talents": [
     {
      "active": true,
-     "name": "Enhancement",
-     "points": {
-      "Enhancement": 31,
-      "Elemental Combat": 12,
-      "Restoration": 8
-     },
-     "taken": {
-      "134190": 5,
-      "134195": 3,
-      "134201": 1,
-      "134202": 2,
-      "134203": 2,
-      "134204": 1,
-      "134205": 2,
-      "134206": 1,
-      "134208": 5,
-      "134210": 1,
-      "134211": 3,
-      "134213": 2,
-      "134214": 5,
-      "134216": 3,
-      "134217": 3,
-      "134229": 1,
-      "134230": 3,
-      "134231": 3,
-      "134233": 5
-     }
-    },
-    {
-     "active": false,
      "name": "Enhancement",
      "points": {
       "Enhancement": 32,
@@ -24357,6 +24340,36 @@
       "134228": 3,
       "134229": 1,
       "134230": 3,
+      "134233": 5
+     }
+    },
+    {
+     "active": false,
+     "name": "Enhancement",
+     "points": {
+      "Enhancement": 31,
+      "Elemental Combat": 12,
+      "Restoration": 8
+     },
+     "taken": {
+      "134190": 5,
+      "134195": 3,
+      "134201": 1,
+      "134202": 2,
+      "134203": 2,
+      "134204": 1,
+      "134205": 2,
+      "134206": 1,
+      "134208": 5,
+      "134210": 1,
+      "134211": 3,
+      "134213": 2,
+      "134214": 5,
+      "134216": 3,
+      "134217": 3,
+      "134229": 1,
+      "134230": 3,
+      "134231": 3,
       "134233": 5
      }
     }
@@ -24449,7 +24462,7 @@
     "FEET",
     "MAIN_HAND"
    ],
-   "score": 0.828,
+   "score": 0.8092,
    "sim": "shaman/enhancement"
   },
   {
@@ -25980,7 +25993,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T14:17:30.566Z",
+    "at": "2026-12-06T15:17:36.992Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26547,6 +26560,12 @@
      "icon": "133732"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 11122,
+     "since": "2026-12-06T15:17:22.907Z"
+    }
+   },
    "ilvl": 54,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/169/2586025-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/169/2586025-avatar.jpg",
@@ -27225,85 +27244,6 @@
  },
  "levelLog": [
   {
-   "at": "2026-12-05T10:18:18.558Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrtryne-daddystate": 59,
-    "baal-roch": 37,
-    "bikso-corpserun": 60,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 36,
-    "ekta-pus": 36,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "ex-feris": 36,
-    "ex-lue": 35,
-    "ex-nocte": 26,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 53,
-    "faxe-kandi": 27,
-    "fez-kriger": 19,
-    "fezeles-il": 60,
-    "flexi-jr": 57,
-    "frosted-inflames": 13,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 23,
-    "gnar-jungle": 33,
-    "grieg-orius": 39,
-    "grimgors-ardboyz": 35,
-    "grisner-lifestomper": 60,
-    "gul-vik": 26,
-    "gull-salami": 35,
-    "henth-eh": 60,
-    "hj%C3%B8rdis-skaar": 17,
-    "holy-xx": 60,
-    "hvetemel-gibson": 28,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 53,
-    "kefir-peon": 54,
-    "kefir-warrior": 54,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "lib-nes": 46,
-    "lib-nis": 60,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 26,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 53,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 44,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 34,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 57,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 55,
-    "senpraks-hammer": 35,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 54,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "wayover-time": 56,
-    "went-raw": 47
-   }
-  },
-  {
    "at": "2026-12-05T14:17:42.633Z",
    "levels": {
     "amaokse-ku%C3%A5": 60,
@@ -27668,6 +27608,85 @@
     "lib-nes": 47,
     "lib-nis": 60,
     "l%C3%B8nne-bue": 12,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 53,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 45,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 34,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 58,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 55,
+    "senpraks-hammer": 37,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 57,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "wayover-time": 58,
+    "went-raw": 47
+   }
+  },
+  {
+   "at": "2026-12-06T15:17:41.777Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrtryne-daddystate": 60,
+    "baal-roch": 37,
+    "bikso-corpserun": 60,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 36,
+    "ekta-pus": 36,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "ex-feris": 36,
+    "ex-lue": 35,
+    "ex-nocte": 26,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 54,
+    "faxe-kandi": 27,
+    "fez-kriger": 21,
+    "fezeles-il": 60,
+    "flexi-jr": 57,
+    "frosted-inflames": 13,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 25,
+    "gnar-jungle": 35,
+    "grieg-orius": 39,
+    "grimgors-ardboyz": 37,
+    "grisner-lifestomper": 60,
+    "gul-vik": 27,
+    "gull-salami": 35,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 18,
+    "hvetemel-gibson": 29,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 54,
+    "kefir-peon": 55,
+    "kefir-warrior": 55,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "lib-nes": 47,
+    "lib-nis": 60,
+    "l%C3%B8nne-bue": 13,
     "l%C3%B8nne-mage": 10,
     "l%C3%B8nne-sirup": 60,
     "lucky-doomhowl": 60,
