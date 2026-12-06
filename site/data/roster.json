@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-06T20:17:33.571Z",
- "checkedAt": "2026-12-06T20:17:33.571Z",
+ "updatedAt": "2026-12-06T21:17:34.293Z",
+ "checkedAt": "2026-12-06T21:17:34.293Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2521,7 +2521,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T20:17:31.505Z",
+    "at": "2026-12-06T21:17:31.356Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -3495,16 +3495,16 @@
     },
     {
      "slot": "NECK",
-     "id": 10829,
-     "name": "Dragon's Eye",
+     "id": 13960,
+     "name": "Heart of the Fiend",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 56,
-     "icon": "133279"
+     "ilvl": 61,
+     "icon": "134335"
     },
     {
      "slot": "SHOULDER",
@@ -3568,18 +3568,18 @@
     },
     {
      "slot": "FEET",
-     "id": 16715,
-     "name": "Wildheart Boots",
-     "quality": "RARE",
+     "id": 10146,
+     "name": "Mighty Boots of Healing",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Wildheart Raiment (1/8)",
-     "ilvl": 59,
+     "set": null,
+     "ilvl": 61,
      "modelSlot": 8,
-     "icon": "132542",
-     "display": 29981
+     "icon": "132541",
+     "display": 18958
     },
     {
      "slot": "WRIST",
@@ -3665,8 +3665,8 @@
     },
     {
      "slot": "BACK",
-     "id": 275711,
-     "name": "Chimaera Wing Cape",
+     "id": 276072,
+     "name": "Soulwoven Drape",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
@@ -3675,8 +3675,8 @@
      "set": null,
      "ilvl": 61,
      "modelSlot": 16,
-     "icon": "133762",
-     "display": 32371
+     "icon": "133772",
+     "display": 13963
     },
     {
      "slot": "MAIN_HAND",
@@ -3710,16 +3710,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 263411,
-     "name": "Idol of Shifting Tides",
-     "quality": "UNCOMMON",
+     "id": 272429,
+     "name": "Idol of Synthesis",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Idol",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 16,
-     "icon": "134914"
+     "ilvl": 65,
+     "icon": "132848"
     },
     {
      "slot": "TABARD",
@@ -3737,7 +3737,7 @@
      "display": 700415
     }
    ],
-   "ilvl": 54,
+   "ilvl": 55,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/99/5707107-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/99/5707107-avatar.jpg",
    "spec": {
@@ -5867,16 +5867,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 7719,
-     "name": "Raging Berserker's Helm",
+     "id": 20521,
+     "name": "Fury Visor",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
-     "icon": "133127"
+     "ilvl": 52,
+     "modelSlot": 1,
+     "icon": "133069",
+     "display": 32908
     },
     {
      "slot": "NECK",
@@ -5893,18 +5895,19 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 287014,
-     "name": "Krol'dok Warplate Pauldrons",
+     "id": 20517,
+     "name": "Razorsteel Shoulders",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Krol'dok Battlegear (3/5)",
-     "ilvl": 46,
+     "set": null,
+     "ilvl": 52,
      "modelSlot": 3,
-     "icon": "135053",
-     "display": 25546
+     "modelItem": 19037,
+     "icon": "135047",
+     "display": 16458
     },
     {
      "slot": "SHIRT",
@@ -5929,9 +5932,9 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Krol'dok Battlegear (3/5)",
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
+     "set": "Krol'dok Battlegear (2/5)",
      "ilvl": 46,
      "modelSlot": 5,
      "modelItem": 10775,
@@ -6004,9 +6007,9 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Krol'dok Battlegear (3/5)",
+     "enchant": "Stamina +4 and Armor +32",
+     "enchantId": 8487,
+     "set": "Krol'dok Battlegear (2/5)",
      "ilvl": 45,
      "modelSlot": 10,
      "modelItem": 287012,
@@ -6028,16 +6031,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 275044,
-     "name": "Bloodsport Band",
-     "quality": "RARE",
+     "id": 10780,
+     "name": "Mark of Hakkar",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
-     "icon": "133346"
+     "ilvl": 51,
+     "icon": "133347"
     },
     {
      "slot": "TRINKET_1",
@@ -6054,16 +6057,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 4130,
-     "name": "Smotts' Compass",
-     "quality": "UNCOMMON",
+     "id": 20130,
+     "name": "Diamond Flask",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "134377"
+     "ilvl": 52,
+     "icon": "132788"
     },
     {
      "slot": "BACK",
@@ -6099,18 +6102,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 11915,
-     "name": "Shizzle's Drizzle Blocker",
-     "quality": "UNCOMMON",
+     "id": 10835,
+     "name": "Crest of Supremacy",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Shield",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
+     "ilvl": 56,
      "modelSlot": 14,
      "modelItem": 16788,
-     "icon": "134953",
+     "icon": "134950",
      "display": 18456
     },
     {
@@ -6140,12 +6143,12 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 47,
+   "ilvl": 49,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/94/12968030-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/94/12968030-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 32, Fury 9, Arms 4"
+    "trees": "Protection 32, Fury 10, Arms 4"
    },
    "talents": [
     {
@@ -6153,11 +6156,11 @@
      "name": "Protection",
      "points": {
       "Protection": 32,
-      "Fury": 9,
+      "Fury": 10,
       "Arms": 4
      },
      "taken": {
-      "135468": 4,
+      "135468": 5,
       "135470": 5,
       "135488": 4,
       "135490": 1,
@@ -8071,12 +8074,6 @@
      "icon": "135471"
     }
    ],
-   "held": {
-    "TRINKET_1": {
-     "id": 11122,
-     "since": "2026-12-06T20:17:19.108Z"
-    }
-   },
    "ilvl": 56,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/158/2401182-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/158/2401182-avatar.jpg",
@@ -8676,18 +8673,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15213,
-     "name": "Mercenary Blade of the Sorcerer",
+     "id": 15214,
+     "name": "Nobles Brand of the Channeler",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": null,
+     "ilvl": 40,
      "modelSlot": 21,
-     "icon": "135346",
-     "display": 28570
+     "icon": "135321",
+     "display": 23692
     },
     {
      "slot": "OFF_HAND",
@@ -8706,16 +8703,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 5214,
-     "name": "Wand of Eventide",
+     "id": 5215,
+     "name": "Ember Wand of the Elder",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": null,
-     "icon": "135463"
+     "ilvl": 41,
+     "icon": "135473"
     }
    ],
    "ilvl": 6,
@@ -8723,14 +8720,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/139/116921483-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 19, Demonology 7"
+    "trees": "Affliction 20, Demonology 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 19,
+      "Affliction": 20,
       "Demonology": 7
      },
      "taken": {
@@ -8743,7 +8740,7 @@
       "135451": 2,
       "135455": 5,
       "135456": 3,
-      "142628": 1
+      "142628": 2
      }
     }
    ],
@@ -9034,8 +9031,8 @@
     }
    ],
    "ilvl": 32,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/185/119754681-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/185/119754681-avatar.jpg",
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/185/119754681-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/185/119754681-avatar.jpg",
    "spec": {
     "name": "Retribution",
     "trees": "Retribution 30"
@@ -12855,7 +12852,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/228/3482596-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 33, Restoration 11, Elemental Combat 1"
+    "trees": "Enhancement 33, Restoration 11, Elemental Combat 2"
    },
    "talents": [
     {
@@ -12864,7 +12861,7 @@
      "points": {
       "Enhancement": 33,
       "Restoration": 11,
-      "Elemental Combat": 1
+      "Elemental Combat": 2
      },
      "taken": {
       "134190": 5,
@@ -12885,7 +12882,7 @@
       "134214": 5,
       "134216": 3,
       "134217": 2,
-      "134233": 1
+      "134233": 2
      }
     }
    ],
@@ -14307,7 +14304,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T20:17:31.505Z",
+    "at": "2026-12-06T21:17:31.356Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16305,12 +16302,6 @@
      "icon": "134912"
     }
    ],
-   "held": {
-    "TRINKET_1": {
-     "id": 13209,
-     "since": "2026-12-05T23:17:26.851Z"
-    }
-   },
    "ilvl": 58,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/167/11371687-avatar.jpg",
@@ -17754,7 +17745,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T20:17:31.505Z",
+    "at": "2026-12-06T21:17:31.356Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18611,16 +18602,16 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 279448,
-     "name": "Bloodsplattered Bandana",
-     "quality": "UNCOMMON",
+     "id": 19984,
+     "name": "Ebon Mask",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
-     "icon": "133694"
+     "ilvl": 52,
+     "icon": "133132"
     },
     {
      "slot": "NECK",
@@ -18716,18 +18707,18 @@
     },
     {
      "slot": "FEET",
-     "id": 9633,
-     "name": "Jangdor's Handcrafted Boots",
-     "quality": "UNCOMMON",
+     "id": 20255,
+     "name": "Whisperwalk Boots",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Stamina +4 and Armor +32",
      "enchantId": 8487,
      "set": null,
-     "ilvl": 45,
+     "ilvl": 52,
      "modelSlot": 8,
      "modelItem": 251963,
-     "icon": "132539",
+     "icon": "132562",
      "display": 737788
     },
     {
@@ -18815,15 +18806,15 @@
     },
     {
      "slot": "BACK",
-     "id": 10060,
-     "name": "Duskwoven Cape of the Bandit",
-     "quality": "UNCOMMON",
+     "id": 19982,
+     "name": "Duskbat Drape",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 52,
      "modelSlot": 16,
      "modelItem": 286744,
      "icon": "133772",
@@ -18901,7 +18892,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/15/13493263-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 35, Assassination 9"
+    "trees": "Combat 35, Assassination 10"
    },
    "talents": [
     {
@@ -18909,7 +18900,7 @@
      "name": "Combat",
      "points": {
       "Combat": 35,
-      "Assassination": 9
+      "Assassination": 10
      },
      "taken": {
       "135238": 3,
@@ -18924,7 +18915,7 @@
       "135266": 2,
       "135267": 3,
       "135268": 3,
-      "135269": 1,
+      "135269": 2,
       "135270": 5,
       "135271": 2,
       "138268": 1,
@@ -20751,7 +20742,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T20:17:31.505Z",
+    "at": "2026-12-06T21:17:31.356Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21809,7 +21800,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T20:17:31.505Z",
+    "at": "2026-12-06T21:17:31.356Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26029,7 +26020,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T20:17:31.505Z",
+    "at": "2026-12-06T21:17:31.356Z",
     "gear": [
      {
       "slot": "HEAD",
