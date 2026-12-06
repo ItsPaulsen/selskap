@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-06T19:17:31.632Z",
- "checkedAt": "2026-12-06T19:17:31.632Z",
+ "updatedAt": "2026-12-06T20:17:33.571Z",
+ "checkedAt": "2026-12-06T20:17:33.571Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2521,7 +2521,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T19:17:30.724Z",
+    "at": "2026-12-06T20:17:31.505Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -8071,16 +8071,50 @@
      "icon": "135471"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 11122,
+     "since": "2026-12-06T20:17:19.108Z"
+    }
+   },
    "ilvl": 56,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/158/2401182-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/158/2401182-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 31, Discipline 17, Holy 3"
+    "trees": "Shadow Magic 37, Discipline 14"
    },
    "talents": [
     {
      "active": true,
+     "name": "Shadow Magic",
+     "points": {
+      "Shadow Magic": 37,
+      "Discipline": 14
+     },
+     "taken": {
+      "135347": 1,
+      "135348": 5,
+      "135349": 2,
+      "135350": 1,
+      "135351": 3,
+      "135353": 5,
+      "135354": 1,
+      "135355": 2,
+      "135356": 1,
+      "135359": 2,
+      "135360": 2,
+      "135361": 4,
+      "135363": 3,
+      "135367": 5,
+      "135373": 3,
+      "135374": 1,
+      "135379": 5,
+      "142597": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Shadow Magic",
      "points": {
       "Shadow Magic": 31,
@@ -8109,34 +8143,6 @@
       "135379": 5,
       "135397": 3,
       "142597": 3
-     }
-    },
-    {
-     "active": false,
-     "name": "Shadow Magic",
-     "points": {
-      "Shadow Magic": 37,
-      "Discipline": 14
-     },
-     "taken": {
-      "135347": 1,
-      "135348": 5,
-      "135349": 2,
-      "135350": 1,
-      "135351": 3,
-      "135353": 5,
-      "135354": 1,
-      "135355": 2,
-      "135356": 1,
-      "135359": 2,
-      "135360": 2,
-      "135361": 4,
-      "135363": 3,
-      "135367": 5,
-      "135373": 3,
-      "135374": 1,
-      "135379": 5,
-      "142597": 5
      }
     }
    ],
@@ -14301,7 +14307,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T19:17:30.724Z",
+    "at": "2026-12-06T20:17:31.505Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17748,7 +17754,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T19:17:30.724Z",
+    "at": "2026-12-06T20:17:31.505Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20387,18 +20393,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 12587,
-     "name": "Eye of Rend",
-     "quality": "RARE",
+     "id": 226801,
+     "name": "Feralheart Faceguard",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 63,
+     "set": "Feralheart Raiment (8/8)",
+     "ilvl": 60,
      "modelSlot": 1,
-     "icon": "133148",
-     "display": 2457
+     "icon": "133129",
+     "display": 684477
     },
     {
      "slot": "NECK",
@@ -20422,7 +20428,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Feralheart Raiment (6/8)",
+     "set": "Feralheart Raiment (8/8)",
      "ilvl": 65,
      "modelSlot": 3,
      "icon": "135032",
@@ -20452,7 +20458,7 @@
      "subclass": "Leather",
      "enchant": "+10 Stamina",
      "enchantId": 1892,
-     "set": "Feralheart Raiment (6/8)",
+     "set": "Feralheart Raiment (8/8)",
      "ilvl": 60,
      "modelSlot": 5,
      "icon": "132741",
@@ -20460,18 +20466,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 13252,
-     "name": "Cloudrunner Girdle",
+     "id": 226797,
+     "name": "Feralheart Waistguard",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 60,
+     "set": "Feralheart Raiment (8/8)",
+     "ilvl": 65,
      "modelSlot": 6,
-     "icon": "132499",
-     "display": 8133
+     "icon": "132504",
+     "display": 684480
     },
     {
      "slot": "LEGS",
@@ -20482,7 +20488,7 @@
      "subclass": "Leather",
      "enchant": "Stamina +5 and Armor +40",
      "enchantId": 8490,
-     "set": "Feralheart Raiment (6/8)",
+     "set": "Feralheart Raiment (8/8)",
      "ilvl": 66,
      "modelSlot": 7,
      "icon": "134588",
@@ -20497,7 +20503,7 @@
      "subclass": "Leather",
      "enchant": "Stamina +7",
      "enchantId": 929,
-     "set": "Feralheart Raiment (6/8)",
+     "set": "Feralheart Raiment (8/8)",
      "ilvl": 60,
      "modelSlot": 8,
      "icon": "132542",
@@ -20512,7 +20518,7 @@
      "subclass": "Leather",
      "enchant": "Stamina +9",
      "enchantId": 1886,
-     "set": "Feralheart Raiment (6/8)",
+     "set": "Feralheart Raiment (8/8)",
      "ilvl": 65,
      "modelSlot": 9,
      "icon": "132608",
@@ -20527,7 +20533,7 @@
      "subclass": "Leather",
      "enchant": "Agility +10",
      "enchantId": 8206,
-     "set": "Feralheart Raiment (6/8)",
+     "set": "Feralheart Raiment (8/8)",
      "ilvl": 55,
      "modelSlot": 10,
      "icon": "132951",
@@ -20548,16 +20554,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 13098,
-     "name": "Painweaver Band",
+     "id": 272408,
+     "name": "Cutthroat's Signet",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133360"
+     "ilvl": 65,
+     "icon": "133343"
     },
     {
      "slot": "TRINKET_1",
@@ -20631,9 +20637,9 @@
     }
    ],
    "held": {
-    "TRINKET_1": {
-     "id": 13209,
-     "since": "2026-12-06T16:17:21.640Z"
+    "TRINKET_2": {
+     "id": 11122,
+     "since": "2026-12-06T20:17:19.958Z"
     }
    },
    "ilvl": 61,
@@ -20745,22 +20751,22 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T19:17:30.724Z",
+    "at": "2026-12-06T20:17:31.505Z",
     "gear": [
      {
       "slot": "HEAD",
-      "id": 12587,
-      "name": "Eye of Rend",
-      "quality": "RARE",
+      "id": 226801,
+      "name": "Feralheart Faceguard",
+      "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Leather",
       "enchant": null,
       "enchantId": null,
-      "set": null,
-      "ilvl": 63,
+      "set": "Feralheart Raiment (8/8)",
+      "ilvl": 60,
       "modelSlot": 1,
-      "icon": "133148",
-      "display": 2457
+      "icon": "133129",
+      "display": 684477
      },
      {
       "slot": "NECK",
@@ -20784,7 +20790,7 @@
       "subclass": "Leather",
       "enchant": null,
       "enchantId": null,
-      "set": "Feralheart Raiment (6/8)",
+      "set": "Feralheart Raiment (8/8)",
       "ilvl": 65,
       "modelSlot": 3,
       "icon": "135032",
@@ -20814,7 +20820,7 @@
       "subclass": "Leather",
       "enchant": "+10 Stamina",
       "enchantId": 1892,
-      "set": "Feralheart Raiment (6/8)",
+      "set": "Feralheart Raiment (8/8)",
       "ilvl": 60,
       "modelSlot": 5,
       "icon": "132741",
@@ -20822,18 +20828,18 @@
      },
      {
       "slot": "WAIST",
-      "id": 13252,
-      "name": "Cloudrunner Girdle",
+      "id": 226797,
+      "name": "Feralheart Waistguard",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Leather",
       "enchant": null,
       "enchantId": null,
-      "set": null,
-      "ilvl": 60,
+      "set": "Feralheart Raiment (8/8)",
+      "ilvl": 65,
       "modelSlot": 6,
-      "icon": "132499",
-      "display": 8133
+      "icon": "132504",
+      "display": 684480
      },
      {
       "slot": "LEGS",
@@ -20844,7 +20850,7 @@
       "subclass": "Leather",
       "enchant": "Stamina +5 and Armor +40",
       "enchantId": 8490,
-      "set": "Feralheart Raiment (6/8)",
+      "set": "Feralheart Raiment (8/8)",
       "ilvl": 66,
       "modelSlot": 7,
       "icon": "134588",
@@ -20859,7 +20865,7 @@
       "subclass": "Leather",
       "enchant": "Stamina +7",
       "enchantId": 929,
-      "set": "Feralheart Raiment (6/8)",
+      "set": "Feralheart Raiment (8/8)",
       "ilvl": 60,
       "modelSlot": 8,
       "icon": "132542",
@@ -20874,7 +20880,7 @@
       "subclass": "Leather",
       "enchant": "Stamina +9",
       "enchantId": 1886,
-      "set": "Feralheart Raiment (6/8)",
+      "set": "Feralheart Raiment (8/8)",
       "ilvl": 65,
       "modelSlot": 9,
       "icon": "132608",
@@ -20889,7 +20895,7 @@
       "subclass": "Leather",
       "enchant": "Agility +10",
       "enchantId": 8206,
-      "set": "Feralheart Raiment (6/8)",
+      "set": "Feralheart Raiment (8/8)",
       "ilvl": 55,
       "modelSlot": 10,
       "icon": "132951",
@@ -20910,16 +20916,16 @@
      },
      {
       "slot": "FINGER_2",
-      "id": 13098,
-      "name": "Painweaver Band",
+      "id": 272408,
+      "name": "Cutthroat's Signet",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 63,
-      "icon": "133360"
+      "ilvl": 65,
+      "icon": "133343"
      },
      {
       "slot": "TRINKET_1",
@@ -21046,7 +21052,7 @@
     "FEET",
     "MAIN_HAND"
    ],
-   "score": 0.9014,
+   "score": 0.9297,
    "sim": "druid/feralbear"
   },
   {
@@ -21803,7 +21809,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T19:17:30.724Z",
+    "at": "2026-12-06T20:17:31.505Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23305,18 +23311,18 @@
     },
     {
      "slot": "BACK",
-     "id": 15468,
-     "name": "Windsong Drape",
+     "id": 7053,
+     "name": "Azure Silk Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": "Armor +20",
      "enchantId": 744,
      "set": null,
-     "ilvl": 29,
+     "ilvl": 35,
      "modelSlot": 16,
-     "icon": "133757",
-     "display": 28303
+     "icon": "132655",
+     "display": 23092
     },
     {
      "slot": "MAIN_HAND",
@@ -23336,16 +23342,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 13062,
-     "name": "Thunderwood",
-     "quality": "RARE",
+     "id": 6806,
+     "name": "Dancing Flame",
+     "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
-     "icon": "135139"
+     "ilvl": null,
+     "icon": "135466"
     }
    ],
    "ilvl": 23,
@@ -26023,7 +26029,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-06T19:17:30.724Z",
+    "at": "2026-12-06T20:17:31.505Z",
     "gear": [
      {
       "slot": "HEAD",
