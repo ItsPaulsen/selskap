@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-07T01:17:34.570Z",
- "checkedAt": "2026-12-07T01:17:34.570Z",
+ "updatedAt": "2026-12-07T02:17:42.373Z",
+ "checkedAt": "2026-12-07T02:17:42.373Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2529,7 +2529,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T01:17:33.540Z",
+    "at": "2026-12-07T02:17:38.289Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -3101,16 +3101,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/208/48366544-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 32"
+    "trees": "Arms 32, Fury 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 32
+      "Arms": 32,
+      "Fury": 1
      },
      "taken": {
+      "135470": 1,
       "135472": 1,
       "135475": 5,
       "135476": 1,
@@ -3406,14 +3408,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/181/117456053-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 32"
+    "trees": "Restoration 33"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 32
+      "Restoration": 33
      },
      "taken": {
       "134371": 1,
@@ -3424,7 +3426,7 @@
       "134377": 5,
       "134379": 1,
       "134381": 3,
-      "134383": 3,
+      "134383": 4,
       "134418": 2,
       "134419": 5
      }
@@ -8812,31 +8814,31 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 6686,
-     "name": "Tusken Helm",
-     "quality": "RARE",
+     "id": 8142,
+     "name": "Chromite Barbute",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
+     "ilvl": 44,
      "modelSlot": 1,
-     "icon": "133077",
-     "display": 15492
+     "icon": "133124",
+     "display": 16115
     },
     {
      "slot": "NECK",
-     "id": 5003,
-     "name": "Crystal Starfire Medallion",
-     "quality": "UNCOMMON",
+     "id": 274385,
+     "name": "Abomination Chain",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 31,
-     "icon": "133289"
+     "ilvl": 42,
+     "icon": "132507"
     },
     {
      "slot": "SHOULDER",
@@ -8870,18 +8872,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 273035,
-     "name": "Mana-Warped Chain Shirt",
-     "quality": "RARE",
+     "id": 14821,
+     "name": "Symbolic Breastplate",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
+     "ilvl": 43,
      "modelSlot": 5,
-     "icon": "132626",
-     "display": 737489
+     "icon": "132746",
+     "display": 17659
     },
     {
      "slot": "WAIST",
@@ -8930,18 +8932,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 4132,
-     "name": "Darkspear Armsplints",
+     "id": 279883,
+     "name": "Mutinous Cuffs",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 37,
+     "ilvl": 42,
      "modelSlot": 9,
-     "icon": "132608",
-     "display": 4331
+     "icon": "132606",
+     "display": 14652
     },
     {
      "slot": "HANDS",
@@ -8960,16 +8962,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 6321,
-     "name": "Silverlaine's Family Seal",
+     "id": 270081,
+     "name": "Purified Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 26,
-     "icon": "132518"
+     "ilvl": 44,
+     "icon": "133343"
     },
     {
      "slot": "FINGER_2",
@@ -9014,19 +9016,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 6687,
-     "name": "Corpsemaker",
-     "quality": "RARE",
+     "id": 1982,
+     "name": "Nightblade",
+     "quality": "EPIC",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 34,
+     "ilvl": 44,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135562",
-     "display": 22217
+     "icon": "135272",
+     "display": 20191
     },
     {
      "slot": "TABARD",
@@ -9044,21 +9046,24 @@
      "display": 700415
     }
    ],
-   "ilvl": 32,
+   "ilvl": 37,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/185/119754681-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/185/119754681-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 30"
+    "trees": "Retribution 31, Holy 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Retribution",
      "points": {
-      "Retribution": 30
+      "Retribution": 31,
+      "Holy": 1
      },
      "taken": {
+      "134826": 1,
+      "135222": 1,
       "135223": 3,
       "135224": 1,
       "135226": 1,
@@ -9066,11 +9071,11 @@
       "135229": 2,
       "135230": 1,
       "135231": 3,
-      "135232": 1,
       "135233": 3,
       "135235": 2,
-      "135237": 5,
-      "142634": 5
+      "135236": 5,
+      "142634": 5,
+      "145961": 1
      }
     }
    ],
@@ -10378,16 +10383,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/204/124211148-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 31"
+    "trees": "Enhancement 31, Restoration 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 31
+      "Enhancement": 31,
+      "Restoration": 1
      },
      "taken": {
+      "134190": 1,
       "134201": 1,
       "134202": 4,
       "134203": 2,
@@ -14325,7 +14332,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T01:17:33.540Z",
+    "at": "2026-12-07T02:17:38.288Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17771,7 +17778,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T01:17:33.540Z",
+    "at": "2026-12-07T02:17:38.289Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20767,7 +20774,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T01:17:33.540Z",
+    "at": "2026-12-07T02:17:38.288Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21825,7 +21832,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T01:17:33.540Z",
+    "at": "2026-12-07T02:17:38.289Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24289,16 +24296,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 13965,
-     "name": "Blackhand's Breadth",
-     "quality": "RARE",
+     "id": 10455,
+     "name": "Chained Essence of Eranikus",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133604"
+     "ilvl": 60,
+     "icon": "135229"
     },
     {
      "slot": "BACK",
@@ -24361,13 +24368,7 @@
      "display": 748878
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 11122,
-     "since": "2026-12-07T00:16:04.558Z"
-    }
-   },
-   "ilvl": 61,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/54/5902390-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/54/5902390-avatar.jpg",
    "spec": {
@@ -25704,18 +25705,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 22411,
-     "name": "Helm of the Executioner",
+     "id": 16727,
+     "name": "Lightforge Helm",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 63,
+     "set": "Lightforge Armor (5/8)",
+     "ilvl": 62,
      "modelSlot": 1,
-     "icon": "133069",
-     "display": 15512
+     "icon": "133076",
+     "display": 31207
     },
     {
      "slot": "NECK",
@@ -25739,7 +25740,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Lightforge Armor (4/8)",
+     "set": "Lightforge Armor (5/8)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135041",
@@ -25769,7 +25770,7 @@
      "subclass": "Plate",
      "enchant": "Stamina +8",
      "enchantId": 908,
-     "set": "Lightforge Armor (4/8)",
+     "set": "Lightforge Armor (5/8)",
      "ilvl": 63,
      "modelSlot": 5,
      "icon": "132738",
@@ -25784,7 +25785,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Lightforge Armor (4/8)",
+     "set": "Lightforge Armor (5/8)",
      "ilvl": 58,
      "modelSlot": 6,
      "icon": "132500",
@@ -25844,7 +25845,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Lightforge Armor (4/8)",
+     "set": "Lightforge Armor (5/8)",
      "ilvl": 59,
      "modelSlot": 10,
      "icon": "132953",
@@ -26058,22 +26059,22 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T01:17:33.540Z",
+    "at": "2026-12-07T02:17:38.288Z",
     "gear": [
      {
       "slot": "HEAD",
-      "id": 22411,
-      "name": "Helm of the Executioner",
+      "id": 16727,
+      "name": "Lightforge Helm",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": null,
-      "ilvl": 63,
+      "set": "Lightforge Armor (5/8)",
+      "ilvl": 62,
       "modelSlot": 1,
-      "icon": "133069",
-      "display": 15512
+      "icon": "133076",
+      "display": 31207
      },
      {
       "slot": "NECK",
@@ -26097,7 +26098,7 @@
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": "Lightforge Armor (4/8)",
+      "set": "Lightforge Armor (5/8)",
       "ilvl": 60,
       "modelSlot": 3,
       "icon": "135041",
@@ -26127,7 +26128,7 @@
       "subclass": "Plate",
       "enchant": "Stamina +8",
       "enchantId": 908,
-      "set": "Lightforge Armor (4/8)",
+      "set": "Lightforge Armor (5/8)",
       "ilvl": 63,
       "modelSlot": 5,
       "icon": "132738",
@@ -26142,7 +26143,7 @@
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": "Lightforge Armor (4/8)",
+      "set": "Lightforge Armor (5/8)",
       "ilvl": 58,
       "modelSlot": 6,
       "icon": "132500",
@@ -26202,7 +26203,7 @@
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": "Lightforge Armor (4/8)",
+      "set": "Lightforge Armor (5/8)",
       "ilvl": 59,
       "modelSlot": 10,
       "icon": "132953",
@@ -26356,7 +26357,7 @@
     "FEET",
     "MAIN_HAND"
    ],
-   "score": 0.7786,
+   "score": 0.7412,
    "sim": "paladin/retribution"
   },
   {
