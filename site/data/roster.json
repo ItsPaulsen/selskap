@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-07T13:17:37.430Z",
- "checkedAt": "2026-12-07T13:17:37.430Z",
+ "updatedAt": "2026-12-07T14:17:34.599Z",
+ "checkedAt": "2026-12-07T14:17:34.599Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2531,7 +2531,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T13:17:36.274Z",
+    "at": "2026-12-07T14:17:32.548Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -8009,16 +8009,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13968,
-     "name": "Eye of the Beast",
-     "quality": "RARE",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133441"
+     "ilvl": 51,
+     "icon": "134891"
     },
     {
      "slot": "TRINKET_2",
@@ -8092,7 +8092,7 @@
      "icon": "135471"
     }
    ],
-   "ilvl": 56,
+   "ilvl": 55,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/158/2401182-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/158/2401182-avatar.jpg",
    "spec": {
@@ -9053,7 +9053,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/185/119754681-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 31, Holy 1"
+    "trees": "Retribution 31, Holy 2"
    },
    "talents": [
     {
@@ -9061,7 +9061,7 @@
      "name": "Retribution",
      "points": {
       "Retribution": 31,
-      "Holy": 1
+      "Holy": 2
      },
      "taken": {
       "134826": 1,
@@ -9077,7 +9077,7 @@
       "135235": 2,
       "135236": 5,
       "142634": 5,
-      "145961": 1
+      "145961": 2
      }
     }
    ],
@@ -14331,7 +14331,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T13:17:36.274Z",
+    "at": "2026-12-07T14:17:32.548Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16327,6 +16327,12 @@
      "icon": "134912"
     }
    ],
+   "held": {
+    "MAIN_HAND": {
+     "id": 19022,
+     "since": "2026-12-07T14:17:19.403Z"
+    }
+   },
    "ilvl": 58,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/167/11371687-avatar.jpg",
@@ -17775,7 +17781,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T13:17:36.274Z",
+    "at": "2026-12-07T14:17:32.548Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20768,7 +20774,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T13:17:36.274Z",
+    "at": "2026-12-07T14:17:32.548Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25684,18 +25690,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 16727,
-     "name": "Lightforge Helm",
+     "id": 22411,
+     "name": "Helm of the Executioner",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Lightforge Armor (3/8)",
-     "ilvl": 62,
+     "set": null,
+     "ilvl": 63,
      "modelSlot": 1,
-     "icon": "133076",
-     "display": 31207
+     "icon": "133069",
+     "display": 15512
     },
     {
      "slot": "NECK",
@@ -25719,7 +25725,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Lightforge Armor (3/8)",
+     "set": "Lightforge Armor (2/8)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135041",
@@ -25749,7 +25755,7 @@
      "subclass": "Plate",
      "enchant": "Stamina +8",
      "enchantId": 908,
-     "set": "Lightforge Armor (3/8)",
+     "set": "Lightforge Armor (2/8)",
      "ilvl": 63,
      "modelSlot": 5,
      "icon": "132738",
@@ -25858,19 +25864,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13382,
-     "name": "Cannonball Runner",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 61,
-     "icon": "133712"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 11815,
      "name": "Hand of Justice",
      "quality": "RARE",
@@ -25881,6 +25874,19 @@
      "set": null,
      "ilvl": 58,
      "icon": "133434"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 13382,
+     "name": "Cannonball Runner",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 61,
+     "icon": "133712"
     },
     {
      "slot": "BACK",
@@ -25927,6 +25933,12 @@
      "icon": "133736"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 19812,
+     "since": "2026-12-07T14:17:16.090Z"
+    }
+   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/49/2755633-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/49/2755633-avatar.jpg",
@@ -26038,22 +26050,22 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T13:17:36.274Z",
+    "at": "2026-12-07T14:17:32.548Z",
     "gear": [
      {
       "slot": "HEAD",
-      "id": 16727,
-      "name": "Lightforge Helm",
+      "id": 22411,
+      "name": "Helm of the Executioner",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": "Lightforge Armor (3/8)",
-      "ilvl": 62,
+      "set": null,
+      "ilvl": 63,
       "modelSlot": 1,
-      "icon": "133076",
-      "display": 31207
+      "icon": "133069",
+      "display": 15512
      },
      {
       "slot": "NECK",
@@ -26077,7 +26089,7 @@
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": "Lightforge Armor (3/8)",
+      "set": "Lightforge Armor (2/8)",
       "ilvl": 60,
       "modelSlot": 3,
       "icon": "135041",
@@ -26107,7 +26119,7 @@
       "subclass": "Plate",
       "enchant": "Stamina +8",
       "enchantId": 908,
-      "set": "Lightforge Armor (3/8)",
+      "set": "Lightforge Armor (2/8)",
       "ilvl": 63,
       "modelSlot": 5,
       "icon": "132738",
@@ -26216,19 +26228,6 @@
      },
      {
       "slot": "TRINKET_1",
-      "id": 13382,
-      "name": "Cannonball Runner",
-      "quality": "RARE",
-      "itemClass": 4,
-      "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
-      "set": null,
-      "ilvl": 61,
-      "icon": "133712"
-     },
-     {
-      "slot": "TRINKET_2",
       "id": 11815,
       "name": "Hand of Justice",
       "quality": "RARE",
@@ -26239,6 +26238,19 @@
       "set": null,
       "ilvl": 58,
       "icon": "133434"
+     },
+     {
+      "slot": "TRINKET_2",
+      "id": 13382,
+      "name": "Cannonball Runner",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 61,
+      "icon": "133712"
      },
      {
       "slot": "BACK",
@@ -26336,7 +26348,7 @@
     "FEET",
     "MAIN_HAND"
    ],
-   "score": 0.7786,
+   "score": 0.8159,
    "sim": "paladin/retribution"
   },
   {
@@ -26438,18 +26450,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 14315,
-     "name": "Celestial Kilt of the Prophet",
+     "id": 14107,
+     "name": "Felcloth Pants",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": "Spell Power +5 and Armor +32",
      "enchantId": 8489,
      "set": null,
-     "ilvl": 59,
+     "ilvl": 55,
      "modelSlot": 7,
-     "icon": "134593",
-     "display": 26260
+     "icon": "134586",
+     "display": 4310
     },
     {
      "slot": "FEET",
@@ -26511,16 +26523,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 286428,
-     "name": "Band of Bossman",
+     "id": 281635,
+     "name": "Philanthropist's Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
-     "icon": "133375"
+     "ilvl": 35,
+     "icon": "133356"
     },
     {
      "slot": "TRINKET_1",
@@ -26613,7 +26625,7 @@
      "since": "2026-12-06T15:17:22.907Z"
     }
    },
-   "ilvl": 55,
+   "ilvl": 54,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/169/2586025-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/169/2586025-avatar.jpg",
    "spec": {
