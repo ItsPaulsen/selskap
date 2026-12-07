@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-07T10:17:27.258Z",
- "checkedAt": "2026-12-07T10:17:27.258Z",
+ "updatedAt": "2026-12-07T11:17:23.503Z",
+ "checkedAt": "2026-12-07T11:17:23.503Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2531,7 +2531,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T10:17:26.122Z",
+    "at": "2026-12-07T11:17:22.699Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14331,7 +14331,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T10:17:26.122Z",
+    "at": "2026-12-07T11:17:22.698Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17775,7 +17775,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T10:17:26.122Z",
+    "at": "2026-12-07T11:17:22.699Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18918,7 +18918,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/15/13493263-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 35, Assassination 10"
+    "trees": "Combat 35, Assassination 11"
    },
    "talents": [
     {
@@ -18926,10 +18926,11 @@
      "name": "Combat",
      "points": {
       "Combat": 35,
-      "Assassination": 10
+      "Assassination": 11
      },
      "taken": {
       "135238": 3,
+      "135246": 1,
       "135251": 3,
       "135252": 5,
       "135254": 1,
@@ -20767,7 +20768,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T10:17:26.122Z",
+    "at": "2026-12-07T11:17:22.699Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21825,7 +21826,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T10:17:26.122Z",
+    "at": "2026-12-07T11:17:22.699Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25472,18 +25473,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 871,
-     "name": "Flurry Axe",
-     "quality": "EPIC",
-     "itemClass": 2,
-     "subclass": "Axe",
-     "enchant": "Crusader",
-     "enchantId": 1900,
+     "id": 12602,
+     "name": "Draconian Deflector",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 47,
-     "modelSlot": 22,
-     "icon": "132408",
-     "display": 19235
+     "ilvl": 63,
+     "modelSlot": 14,
+     "icon": "134966",
+     "display": 23419
     },
     {
      "slot": "RANGED",
@@ -25628,24 +25629,25 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%"
+     "name": "Lesser Arcane Amalgamation",
+     "gives": "Health +100"
     },
     "NECK": {
-     "name": "Strength",
-     "gives": "Strength +5"
+     "name": "Agility",
+     "gives": "Agility +5"
     },
     "BACK": {
      "name": "Agility",
      "gives": "Agility +5"
     },
     "CHEST": {
-     "name": "Greater Stats",
-     "gives": "All Stats +4"
+     "name": "Major Stamina",
+     "gives": "Stamina +10",
+     "weaker": true
     },
     "WRIST": {
-     "name": "Superior Strength",
-     "gives": "Strength +9",
+     "name": "Greater Stamina",
+     "gives": "Stamina +9",
      "weaker": true
     },
     "HANDS": {
@@ -25654,20 +25656,20 @@
      "weaker": true
     },
     "LEGS": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%",
-     "differs": true
+     "name": "Lesser Arcane Amalgamation",
+     "gives": "Health +100"
     },
     "FEET": {
-     "name": "Greater Agility",
-     "gives": "Agility +7",
+     "name": "Stamina",
+     "gives": "Stamina +7",
      "weaker": true
     },
     "MAIN_HAND": {
      "name": "Crusader"
     },
     "OFF_HAND": {
-     "name": "Crusader"
+     "name": "Excellent Stamina",
+     "gives": "Stamina +12"
     }
    },
    "enchantSlots": [
@@ -25682,8 +25684,8 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9764,
-   "sim": "warrior/dps"
+   "score": 0.7189,
+   "sim": "warrior/protection"
   },
   {
    "id": 2755633,
@@ -26050,7 +26052,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T10:17:26.122Z",
+    "at": "2026-12-07T11:17:22.699Z",
     "gear": [
      {
       "slot": "HEAD",
