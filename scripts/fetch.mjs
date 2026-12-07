@@ -16,7 +16,7 @@ import { updateLoot } from './wowsims.mjs';
 import { isRaider, roleOf, inRole } from '../site/officer-rules.mjs';
 import { lootTable, actingPhase, enchantPicks, enchantSlots, rowEnchantSlots, scored } from '../site/loot-rules.mjs';
 import { simRole } from '../site/loot-specs.mjs';
-import { modelSlot, hiddenByTransmog, slimLook, displayId } from './model.mjs';
+import { modelSlot, hiddenByTransmog, looksLikeGuildTabard, slimLook, displayId } from './model.mjs';
 
 const root = new URL('../site/', import.meta.url);
 const cfg = JSON.parse(await fs.readFile(new URL('config.json', root), 'utf8'));
@@ -63,8 +63,9 @@ function slimItem(it) {
     // A two-hander fills the off hand too, which counts toward average item level
     ...(it.inventory_type?.type === 'TWOHWEAPON' && { twoHand: true }),
     // How the 3D character wears it (scripts/model.mjs): where, for what it draws, and what it
-    // looks like when transmogged to another item (modelItem); not at all when hidden
-    ...(cfg.modelviewer && modelSlot(it) && !hiddenByTransmog(it) && {
+    // looks like when transmogged to another item (modelItem); not at all when hidden, nor
+    // as a guild tabard (no crest in the viewer)
+    ...(cfg.modelviewer && modelSlot(it) && !hiddenByTransmog(it) && !looksLikeGuildTabard(it) && {
       modelSlot: modelSlot(it),
       ...(it.transmog?.item && { modelItem: it.transmog.item.id }),
     }),

@@ -21,6 +21,11 @@ export function modelSlot(it) {
 // config.json's English locale), so the 3D character shows that slot bare, as in the game
 export const hiddenByTransmog = (it) => /^Hidden /.test(it.transmog?.item?.name || '');
 
+// The Guild Tabard (worn, or as a transmog): the game paints the guild's crest on it, and
+// Wowhead's viewer can't take a crest, so it would show a blank tabard. Left off instead
+const GUILD_TABARD = 5976;
+export const looksLikeGuildTabard = (it) => (it.transmog?.item?.id ?? it.item?.id) === GUILD_TABARD;
+
 // A character's look: race, gender and every customization choice (skin, face, hair...)
 export function slimLook(appearance) {
   if (!appearance?.playable_race) return null;
