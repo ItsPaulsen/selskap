@@ -5,9 +5,8 @@
 // A character is the public roster entry; its officer row ("o") comes from the
 // encrypted officer data: { lastLogin, unenchanted, score }.
 //
-// The gear in the officer row is each character's best from the last KIT_DAYS days (see
-// scripts/officer.mjs), not what they wear right now: an hour in fishing or fire
-// resistance gear doesn't make anyone look missing enchants.
+// The enchant list is what they wear now, as the fetch keeps it (scripts/gear.mjs
+// keepRealGear): a fishing pole or a short swap to much lower gear shows the real gear.
 
 export const STALE_DAYS = 14;
 // Ranks 0 (GM), 1 (officer) and 2 (raider) count as the raid team
@@ -21,8 +20,6 @@ export const ENCHANTABLE = ['HEAD', 'NECK', 'BACK', 'CHEST', 'WRIST', 'HANDS', '
 export const GEAR_SLOTS = ['HEAD', 'NECK', 'SHOULDER', 'BACK', 'CHEST', 'WRIST', 'HANDS', 'WAIST', 'LEGS', 'FEET',
   'FINGER_1', 'FINGER_2', 'TRINKET_1', 'TRINKET_2', 'MAIN_HAND', 'OFF_HAND', 'RANGED'];
 const DAY = 864e5;
-// How far back the officer stats look for each character's best gear
-export const KIT_DAYS = 14;
 
 // config.json's roles: a raider's role in the raid ({ "Lønne Sirup": "healer" }: healer, tank or
 // dps), or the spec they play where the role alone doesn't say ({ "Amaokse Kuå": "Fury" }: a

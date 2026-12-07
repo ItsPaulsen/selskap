@@ -217,40 +217,20 @@ describe('updateOfficerData, hour by hour', () => {
     return (await decrypt(password, box)).stats.hunter;
   }
 
-  test('fishing for an hour changes nothing; a real upgrade counts, and its missing enchant shows', async (t) => {
+  test('the enchant list is what they wear now, not a better item worn earlier', async (t) => {
     const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'officer-'));
     t.after(() => fs.rm(dir, { recursive: true, force: true }));
     process.env.OFFICER_PASSWORD = password;
     t.after(() => delete process.env.OFFICER_PASSWORD);
     const real = [...kit(80, [twoHander(90)]), bow(95)];
 
-    await run(dir, start - DAY, real);
-    const before = await run(dir, start, real);
-    assert.deepEqual(before.unenchanted, []);
-
-    const fishing = await run(dir, start + 3600e3, swap(swap(real, 'MAIN_HAND', fishingPole()), 'RANGED'));
-    assert.deepEqual(fishing, before);
+    // Yesterday a higher, unenchanted head; today a lower one with an enchant: nothing missing
+    await run(dir, start - DAY, swap(real, 'HEAD', item('HEAD', 90, { enchant: null })));
+    const now = await run(dir, start, real);
+    assert.deepEqual(now.unenchanted, []);
 
     const chest = item('CHEST', 96, { enchant: null });
-    const upgraded = await run(dir, start + 2 * 3600e3, swap(real, 'CHEST', chest));
+    const upgraded = await run(dir, start + 3600e3, swap(real, 'CHEST', chest));
     assert.deepEqual(upgraded.unenchanted.map((g) => [g.slot, g.name]), [['CHEST', 'CHEST item']]);
-  });
-
-  test('moving to another realm starts over: the old character\'s gear does not count for the new one', async (t) => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'officer-'));
-    t.after(() => fs.rm(dir, { recursive: true, force: true }));
-    process.env.OFFICER_PASSWORD = password;
-    t.after(() => delete process.env.OFFICER_PASSWORD);
-    const era = { ...config, namespace: 'profile-classic1x-eu', realm: 'living-flame' };
-    const forever = { ...config, namespace: 'profile-forever-eu', realm: 'new-realm' };
-
-    // The old character's better chest lacks an enchant; the new one's has one
-    const bare = (ilvl) => swap(kit(ilvl), 'CHEST', item('CHEST', ilvl, { enchant: null }));
-    await run(dir, start - DAY, bare(90), era);
-    const fresh = await run(dir, start, kit(30), forever);
-    assert.deepEqual(fresh.unenchanted, []);
-    // Unchanged config: the history carries on, so a worse chest without one changes nothing
-    const later = await run(dir, start + 3600e3, bare(20), forever);
-    assert.deepEqual(later.unenchanted, []);
   });
 });

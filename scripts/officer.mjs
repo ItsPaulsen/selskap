@@ -14,7 +14,7 @@
 import fs from 'node:fs/promises';
 import { webcrypto as crypto } from 'node:crypto';
 import { teamScores } from '../site/loot-rules.mjs';
-import { officerCounts, needsEnchant, isRaider, atMaxLevel, GEAR_SLOTS, KIT_DAYS, ENCHANTABLE } from '../site/officer-rules.mjs';
+import { officerCounts, needsEnchant, isRaider, atMaxLevel, GEAR_SLOTS, ENCHANTABLE } from '../site/officer-rules.mjs';
 
 const HISTORY_DAYS = 45;
 const ITERATIONS = 250000;
@@ -82,8 +82,8 @@ export async function writeBox(file, password, value, previous) {
 // ── Best gear ──────────────────────────────────────────────────────────────
 // What a character wears at the hourly fetch can be fishing, fire resistance or PvP gear,
 // which would make them look behind (or upgraded, once the real gear is back on). So each
-// day keeps the best gear seen in any of that day's fetches, and the stats go by the best
-// of the last KIT_DAYS days (officer-rules.mjs); a sold or binned item drops out after that.
+// day keeps the best gear seen in any of that day's fetches (the history, which the seen
+// items start from). The tiles go by what they wear now, as the fetch keeps it (gear.mjs).
 //
 // Gear: { slot: [id, ilvl, flags] }, the slots in GEAR_SLOTS (no shirt or tabard). Flags
 // are what's known when the item is seen; snapshots from before them have none.
@@ -194,7 +194,7 @@ export function updateSeen(seen, members, history, now) {
 
 // Which guild the data is for. Moving to another realm or game (config.json) starts the
 // history over: a character with the same name there is someone new, and their gear from
-// here would count as their best for KIT_DAYS days
+// here would count as theirs
 export const dataSource = (cfg) => [cfg.region, cfg.namespace, cfg.realm, cfg.guild].join('/');
 
 const day = (d) => d.toISOString().slice(0, 10);
@@ -230,10 +230,9 @@ export async function updateOfficerData(members, logins, dataDir, config, loot =
     return;
   }
 
-  // History: { source, days: { 'YYYY-MM-DD': { slug: { gear } } }, counts, items }. gear is the best
+  // History: { source, days: { 'YYYY-MM-DD': { slug: { gear } } }, counts }. gear is the best
   // seen that day (see bestGear); days from before that hold the day's last fetch, with
   // Blizzard's ilvl too, and some have items: [ids] instead, from before item levels.
-  // items: what the officer list shows for items seen missing an enchant, { id: [name, quality, icon] }
   // Files from before the source was kept are for this guild (it never moved)
   const source = dataSource(config);
   const moved = Boolean(oldHistory?.value.source) && oldHistory.value.source !== source;
@@ -255,45 +254,29 @@ export async function updateOfficerData(members, logins, dataDir, config, loot =
       gear: bestGear(seenToday[m.slug]?.gear || {}, gearMap(m.gear, slotsOf(m), m.classId)),
     }])
   );
-  history.items ||= {};
-  for (const m of members) for (const g of m.gear || []) {
-    if (needsEnchant(g, slotsOf(m), m.classId)) history.items[g.id] = [g.name, g.quality, g.icon];
-  }
+  // The item names the enchant list once took from here: the list now has them itself
+  delete history.items;
   const cutoff = daysAgo(HISTORY_DAYS);
   for (const d of Object.keys(history.days)) if (d < cutoff) delete history.days[d];
   history.counts ||= {};
   for (const d of Object.keys(history.counts)) if (d < cutoff) delete history.counts[d];
-  // Only the items still in the history
-  const inHistory = new Set(Object.values(history.days).flatMap((snap) => Object.values(snap))
-    .flatMap((c) => Object.values(c.gear || {})).filter((e) => e[2] & NEEDS_ENCHANT).map((e) => String(e[0])));
-  for (const id of Object.keys(history.items)) if (!inHistory.has(id)) delete history.items[id];
 
   const dates = Object.keys(history.days).sort();
-
-  // A character's best gear in the KIT_DAYS days up to a date, oldest first so the newer
-  // wins ties; null when they're in none of them (or only in snapshots without gear)
-  const kitAt = (slug, date) => {
-    const from = day(new Date(Date.parse(date) - (KIT_DAYS - 1) * 864e5));
-    const maps = dates.filter((d) => d >= from && d <= date).map((d) => history.days[d][slug]?.gear).filter(Boolean);
-    return maps.length ? maps.reduce(bestGear) : null;
-  };
 
   const stats = {};
   for (const m of members) {
     if (!m.gear) continue;
-    const kit = kitAt(m.slug, today);
-    const items = gearItems(kit);
     // A failed profile lookup this run keeps the last login we had
     const lastLogin = logins[m.slug] ?? oldOfficer?.value.stats?.[m.slug]?.lastLogin ?? null;
     const row = { lastLogin };
-    // Items in the best gear missing an enchant, in paperdoll order, for Mangler enchant: only
-    // for those the tile counts (max-level raiders), to keep the file small
-    if (isRaider(m, config.gearMinLevel) && atMaxLevel(m, config)) row.unenchanted = items.filter((g) => g.needsEnchant && slotsOf(m).includes(g.slot))
+    // Items they wear missing an enchant, in paperdoll order, for Mangler enchant: only for
+    // those the tile counts (max-level raiders), to keep the file small. What they wear now,
+    // as the fetch keeps it (scripts/gear.mjs keepRealGear: a fishing pole, a PvP trinket or
+    // a short swap to much lower gear shows the real gear instead)
+    if (isRaider(m, config.gearMinLevel) && atMaxLevel(m, config)) row.unenchanted = m.gear
+      .filter((g) => GEAR_SLOTS.includes(g.slot) && needsEnchant(g, slotsOf(m), m.classId))
       .sort((a, b) => GEAR_SLOTS.indexOf(a.slot) - GEAR_SLOTS.indexOf(b.slot))
-      .map(({ slot, id }) => {
-        const [name, quality, icon] = history.items[id] || [];
-        return { slot, id, name, quality, icon };
-      });
+      .map(({ slot, id, name, quality, icon }) => ({ slot, id, name, quality, icon }));
     stats[m.slug] = row;
   }
   // Each scored raider's score against their BiS (loot-rules.mjs teamScores, as the Pre-BiS

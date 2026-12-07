@@ -1,6 +1,6 @@
 import {
   STALE_DAYS, needsEnchant, ENCHANTABLE, isRaider, atMaxLevel, levelling,
-  officerLists, KIT_DAYS, outOfRoleGear, specName as raidSpec,
+  officerLists, outOfRoleGear, specName as raidSpec,
 } from './officer-rules.mjs';
 import { CLASSES, classIcon, TALENT_TREES, specIcon } from './classes.mjs';
 import { linkedMember } from './links.mjs';
@@ -1053,7 +1053,7 @@ function sortMenu() {
 // Last login and gear progress live in data/officer.enc.json, encrypted by the fetch
 // script with OFFICER_PASSWORD (see scripts/officer.mjs). The password is asked for
 // here and the file is decrypted in the browser; it's remembered for this tab only.
-let officer = null; // { slug: { lastLogin, unenchanted, score } }, from each one's best gear
+let officer = null; // { slug: { lastLogin, unenchanted, score } }
 let officerSeries = {}; // { 'YYYY-MM-DD': { enchants, score } }, one per day
 const off = (m) => officer?.[m.slug] || {};
 // { stats, counts }
@@ -1217,8 +1217,6 @@ function renderOfficerSummary() {
 const rulesConfig = () => ({ ...config, gearMinLevel: data.gearMinLevel });
 // Who the enchant tile leaves out (officer-rules.mjs)
 const notCounted = () => `Spillere som ikke har logget inn på ${STALE_DAYS} dager, og karakterer under level ${config.maxLevel || 60}, er ikke med.`;
-// The enchant tile goes by each one's best gear lately (scripts/officer.mjs), not what they wear now
-const bestGearNote = `Går etter det beste utstyret hver spiller har hatt på seg de siste ${KIT_DAYS} dagene, så fiskeutstyr og lignende teller ikke.`;
 
 // One item in a row's details: icon and name in its quality colour
 const sheetItem = (g) =>
@@ -1229,7 +1227,7 @@ const sheetItem = (g) =>
 const OFFICER_LISTS = {
   enchants: {
     title: 'Mangler enchant',
-    desc: () => `Slots som kan enchantes, men ikke er det. ${bestGearNote} ${notCounted()}`,
+    desc: () => `Slots som kan enchantes, men ikke er det. ${notCounted()}`,
     sort: (a, b) => off(b).unenchanted.length - off(a).unenchanted.length || byName(a, b),
     value: (m) => off(m).unenchanted.length,
     // Opens to the items that lack one
