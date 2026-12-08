@@ -232,7 +232,9 @@ export function teamScores(loot, members, config) {
 
 // The weights for a raider's playstyle: the spec's WoWSims preset whose label has one of its
 // `prefer` words or its spec's name ("Turret" for a ranged hunter, "Pre-BiS - Arms", "Combat
-// Sinister", "Subtlety"), the shortest label when several do; else the spec's default
+// Sinister", "Subtlety"), the shortest label when several do; else the spec's default; else,
+// while WoWSims has none for the spec, our stand-in (loot-specs.mjs standIn), marked standIn
+// so the score can say whose they are
 export function specWeights(specData, spec, name) {
   const words = [...(spec?.prefer || []), String(name || '').toLowerCase()].filter(Boolean);
   const labels = Object.keys(specData?.presets || {}).sort((a, b) => a.length - b.length);
@@ -240,7 +242,8 @@ export function specWeights(specData, spec, name) {
     const label = labels.find((l) => l.split(/[^a-z0-9]+/).includes(w));
     if (label) return specData.presets[label];
   }
-  return specData?.weights || null;
+  if (specData?.weights) return specData.weights;
+  return specData && spec?.standIn ? { ...spec.standIn, standIn: true } : null;
 }
 
 // How close what they wear is to their BiS, as a share of its worth (0.97 = 97 %): both scored

@@ -12,7 +12,11 @@ const UTILITY_TRINKETS = new Set([11122, 13209, 19812]);
 // Classic's class versions (Insignia of the Horde/Alliance) share it
 const isPvpTrinket = (g) => /^TRINKET_/.test(g?.slot) && /^(Greater )?Insignia of the (Horde|Alliance)$/.test(g.name);
 // An item the fetch never takes as real gear: a fishing pole, a utility or PvP trinket
-export const isUtility = (g) => isFishingPole(g) || UTILITY_TRINKETS.has(g?.id) || isPvpTrinket(g);
+// Necks worn for a quest or a door, not raiding: Amulet of Draconic Subversion (the Onyxia
+// attunement's disguise) and Drakefire Amulet (Onyxia's key) (user, 2026-12-08)
+const UTILITY_NECKS = new Set([16787, 16309]);
+const isUtilityNeck = (g) => g?.slot === 'NECK' && UTILITY_NECKS.has(g.id);
+export const isUtility = (g) => isFishingPole(g) || UTILITY_TRINKETS.has(g?.id) || isPvpTrinket(g) || isUtilityNeck(g);
 
 // How far below the last run's item an item has to be to count as a utility swap (Carrot on a
 // Stick and Nat Pagle's are item level 50, pre-BiS gear 58 to 65), and how long it's worn before

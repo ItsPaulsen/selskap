@@ -266,6 +266,18 @@ test("a playstyle's weights: the preset named for the spec's prefer word or name
   assert.equal(specWeights({ weights: w(7) }, { prefer: ['turret'] }, 'Marksmanship').stats[0], 7);
 });
 
+test("our stand-in weights only while WoWSims has none for the spec, marked as ours", () => {
+  const w = (n) => ({ stats: { 0: n } });
+  const mage = { prefer: ['arcane'], standIn: w(9) };
+  // WoWSims' mage sim ships empty weights: ours, marked
+  assert.deepEqual(specWeights({ weights: null, sets: {} }, mage, 'Arcane'), { stats: { 0: 9 }, standIn: true });
+  // Once WoWSims has weights (or a preset), theirs win
+  assert.equal(specWeights({ weights: w(1) }, mage, 'Arcane').stats[0], 1);
+  assert.equal(specWeights({ weights: null, presets: { arcane: w(2) } }, mage, 'Arcane').stats[0], 2);
+  // No spec data: nothing to score
+  assert.equal(specWeights(undefined, mage, 'Arcane'), null);
+});
+
 test("the officers' Gear-score: each scored raider's share, in the phase the page acts in", () => {
   const a = mage(1, 'Ana', [{ slot: 'HEAD', id: 100 }]);
   const phased = { ...loot, phases: [1] };

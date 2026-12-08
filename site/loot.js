@@ -12,7 +12,7 @@ import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutD
 import { GEAR_SLOTS } from './officer-rules.mjs';
 import { lootTable, wantedBy, targetItems, takers, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
-import { raidToken, phaseLabel } from './loot-specs.mjs';
+import { raidToken, phaseLabel, standInNote } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
 import { CLASSES } from './classes.mjs';
 import { themeInit } from './themes.mjs';
@@ -200,7 +200,7 @@ function bisInfo(pop) {
       <dt>BiS</dt>
       <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a>${esc(stop(loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''))}</dd>
       <dt>Score</dt>
-      <dd>Hvor nær gearet er BiS, etter WoWSims' stat weights. Uten enchants og trinkets.</dd>
+      <dd>Hvor nær gearet er BiS, etter WoWSims' stat weights. Uten enchants og trinkets.${table?.rows.some((r) => r.weights?.standIn) ? ' Med ⓘ: Claudes egne vekter, til WoWSims har sine.' : ''}</dd>
     </dl>`;
 }
 
@@ -309,8 +309,14 @@ function bisCell(r) {
   if (!r.bis.of) return '<span class="g-dash" aria-label="Ingen BiS"></span>';
   const pieces = `${r.bis.have} av ${r.bis.of} BiS-items`;
   if (r.bis.share == null) return `<span title="${pieces}"><b class="g-have">${r.bis.have}</b><span class="g-of">/${r.bis.of}</span></span>`;
-  return `<span title="${pieces}" aria-label="${Math.floor(r.bis.share * 100)} % av BiS, ${pieces}"><b class="g-have">${Math.floor(r.bis.share * 100)}</b><span class="g-of">&#8239;%</span></span>`;
+  return `${r.weights?.standIn ? standInButton(r) : ''}<span title="${pieces}" aria-label="${Math.floor(r.bis.share * 100)} % av BiS, ${pieces}"><b class="g-have">${Math.floor(r.bis.share * 100)}</b><span class="g-of">&#8239;%</span></span>`;
 }
+// A score from our stand-in weights (WoWSims has none for the spec yet): an info button saying
+// so, before the number so the numbers stay right-aligned in their column; one shared panel
+// (#standin-info), filled for the button that opened it
+const standInButton = (r) =>
+  `<button class="info-btn info-btn--small g-standin" type="button" aria-label="Om scoren" popovertarget="standin-info" data-standin="${r.member.classId}">${tabler('info', 'info-btn__icon')}</button>`;
+let standInFor = null;
 
 // The chips: all, then each armour type the search leaves someone in (a type with none drops
 // out, unless it's the one selected)
@@ -1052,6 +1058,9 @@ async function init() {
   // An old link to the item dropped view (?drop): the page has one view now
   if (location.search === '?drop') history.replaceState(null, '', location.pathname);
   infoPopover(() => document.querySelector('[popovertarget="bis-info"]'), $('#bis-info'), bisInfo);
+  // The stand-in scores' info buttons share one panel: the one clicked is its button
+  $('#loot').addEventListener('click', (e) => { standInFor = e.target.closest('[data-standin]') || standInFor; });
+  infoPopover(() => standInFor, $('#standin-info'), (pop) => { pop.textContent = standInNote(CLASSES[standInFor?.dataset.standin]?.name); });
   // The slot list's ranking, by its heading in the cell sheet (redrawn with the sheet)
   infoPopover(() => document.querySelector('[popovertarget="rank-info"]'), $('#rank-info'), (pop) => {
     pop.textContent = 'WoWSims\' valg øverst, så resten etter hvor mye statsene er verdt for speccen.';

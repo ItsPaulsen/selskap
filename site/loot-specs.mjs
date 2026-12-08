@@ -66,6 +66,25 @@ const SOD = {
 // shadow have no gear sets but a default build's gear (scripts/wowsims.mjs defaultsGear).
 // Restoration shaman and druid are gear planners only: the WoWSims link, no BiS score.
 // Forever renamed some trees (Shadow Magic, Elemental Combat)
+//
+// `standIn`: weights of our own (Claude's, 2026-12-08) for a spec WoWSims has none for yet
+// (its mage and warlock sims ship empty epWeights). Used only while WoWSims has none
+// (loot-rules.mjs specWeights), and said so by the score. By WoWSims' stat indexes (loot.json
+// stats: 3 Intellect, 5 Spell Damage, 6–11 a school's damage, 12 Spell Penetration, 13 Spirit,
+// 17 Hit, 18 Crit, 19 Haste, 31 MP5; hit, crit and haste as ratings, 14 to 1 %), scaled as
+// WoWSims' own caster weights are (shadow priest, balance, elemental: spell damage 1)
+// What the score's info button says for a stand-in (front page and Pre-BiS). className: the
+// class's name ("Mage")
+export const standInNote = (className) =>
+  `Claude + WoWSims: WoWSims har ikke stat weights for ${String(className || 'speccen').toLowerCase()} ennå, så scoren regnes med Claudes egne til de kommer. Da bytter den av seg selv.`;
+const casterWeights = (stats) => ({ stats: { 3: 0.25, 5: 1, 12: 1.5, 17: 1.2, 18: 0.8, 19: 1, 31: 0.03, ...stats }, mainHandDps: 0, offHandDps: 0, rangedDps: 0 });
+// Arcane scales with Intellect (Arcane Power, mana); Fire's crit feeds Ignite; Frost crits least
+const ARCANE = casterWeights({ 3: 0.35, 6: 1, 13: 0.03 });
+const FIRE = casterWeights({ 7: 1, 18: 0.95, 19: 0.9 });
+const FROST = casterWeights({ 8: 1, 18: 0.7, 19: 0.9 });
+// Warlocks cast mostly Shadow Bolt whatever the tree (Forever's fire-brand demo too, its
+// Immolate and Soul Fire a share of fire)
+const WARLOCK = casterWeights({ 3: 0.22, 7: 0.2, 11: 1, 12: 1.8, 18: 0.85 });
 const FOREVER = {
   1: {
     Arms: { folder: 'specs/warrior/dps', prefer: ['arms'] },
@@ -103,14 +122,14 @@ const FOREVER = {
     Restoration: { folder: 'specs/shaman/restoration' },
   },
   8: {
-    Arcane: { folder: 'specs/mage/dps', prefer: ['arcane'] },
-    Fire: { folder: 'specs/mage/dps', prefer: ['fire'] },
-    Frost: { folder: 'specs/mage/dps', prefer: ['frost'] },
+    Arcane: { folder: 'specs/mage/dps', prefer: ['arcane'], standIn: ARCANE },
+    Fire: { folder: 'specs/mage/dps', prefer: ['fire'], standIn: FIRE },
+    Frost: { folder: 'specs/mage/dps', prefer: ['frost'], standIn: FROST },
   },
   9: {
-    Affliction: { folder: 'specs/warlock/dps', prefer: ['aff'] },
-    Demonology: { folder: 'specs/warlock/dps', prefer: ['demo'] },
-    Destruction: { folder: 'specs/warlock/dps', prefer: ['destro'] },
+    Affliction: { folder: 'specs/warlock/dps', prefer: ['aff'], standIn: WARLOCK },
+    Demonology: { folder: 'specs/warlock/dps', prefer: ['demo'], standIn: WARLOCK },
+    Destruction: { folder: 'specs/warlock/dps', prefer: ['destro'], standIn: WARLOCK },
   },
   11: {
     Balance: { folder: 'specs/druid/balance' },

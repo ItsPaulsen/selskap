@@ -377,7 +377,11 @@ if (loot) {
     // spec, and none for healers: most healing sims have none, so the page says Healer for all
     // (user, 2026-12-03)
     const healer = simRole(row.spec?.folder) === 'healer';
-    if (scored(row) && row.bis.share != null && !healer) member.score = Math.round(row.bis.share * 1e4) / 1e4;
+    if (scored(row) && row.bis.share != null && !healer) {
+      member.score = Math.round(row.bis.share * 1e4) / 1e4;
+      // Scored with our stand-in weights (loot-specs.mjs standIn), which the page says
+      if (row.weights.standIn) member.scoreStandIn = true;
+    }
     // Their sim's page in WoWSims ("warrior/dps": the spec folder under ui/specs, which is the
     // sim's path), for the open view's WoWSims link; none where WoWSims has no sim for the spec
     if (row.spec?.folder) member.sim = row.spec.folder.replace(/^specs\//, '');

@@ -160,6 +160,9 @@ body.loot-page { max-width: 1280px; }
 thead .g-num { font-size: 11px; line-height: 14px; }
 /* BiS: what they have in the name's weight, out of how many in muted */
 .g-have { font-weight: 500; }
+/* A stand-in score's info button, before the number so the column's numbers stay aligned:
+   2px from it (as the heading's), its 24px box overhanging the 18px line to the left */
+.g-standin { margin: -6px 2px -6px -6px; vertical-align: middle; }
 .g-of { color: var(--muted); }
 .loot-empty { padding: 32px 0; color: var(--muted); font-size: 14px; text-align: center; }
 /* No BiS lists from WoWSims (a new game it hasn't covered yet): a line over the grid */

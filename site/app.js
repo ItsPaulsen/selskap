@@ -12,7 +12,7 @@ import {
 import { touchOnly, itemTooltip, tooltipBody, itemTips, openSheetFor, itemUrl } from './item-tips.mjs';
 import { modelOf, loadViewer, showModel, hideModel } from './model3d.mjs';
 import { simLink, wowsimsBase } from './wowsims-link.mjs';
-import { simRole } from './loot-specs.mjs';
+import { simRole, standInNote } from './loot-specs.mjs';
 import { decryptFile, TILES_FLAG, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 
 // Whether they raid as a healer, by their WoWSims sim (scripts/fetch.mjs m.sim)
@@ -344,10 +344,20 @@ function subLine(m) {
   if (state.sort === 'score') {
     // A tank's % is against a tank list, so it says so ("BiS: 91 % · Tank"); dps is the norm
     // and untagged (user, 2026-12-03)
-    if (m.score != null) return `BiS: <b>${Math.floor(m.score * 100)} %</b>${simRole(m.sim) === 'tank' ? ' · Tank' : ''}`;
+    if (m.score != null) return `BiS: <b>${Math.floor(m.score * 100)} %</b>${simRole(m.sim) === 'tank' ? ' · Tank' : ''}${m.scoreStandIn ? standInButton(m.classId) : ''}`;
     return isHealer(m) ? 'Healer' : 'WoWSims: ingen stat weights';
   }
   return m.ilvl ? `<b>${m.ilvl}</b> ilvl` : '';
+}
+
+// After a score from our stand-in weights (WoWSims has none for the spec yet): an info button
+// saying so, its panel shared (#standin-info, standInInit). In the row's line, so the click
+// that opens it doesn't open the row (the roster's click handler)
+const standInButton = (classId) =>
+  `<button class="info-btn info-btn--small sub__info" type="button" aria-label="Om scoren" popovertarget="standin-info" data-standin="${classId}">${tabler('info', 'info-btn__icon')}</button>`;
+let standInFor = null; // the info button whose panel is open (or opening)
+function standInInit() {
+  infoPopover(() => standInFor, $('#standin-info'), (pop) => { pop.textContent = standInNote(CLASSES[standInFor?.dataset.standin]?.name); });
 }
 
 // Parses only count once a raid's worth (config.raidSize, 20) of the team has them: before
@@ -851,6 +861,9 @@ function bind() {
   });
   $('[data-search-clear]').addEventListener('click', () => { search.value = ''; setSearch(''); search.focus(); });
   $('#roster').addEventListener('click', (e) => {
+    // The stand-in score's info: its panel opens (popovertarget), not the row
+    const standIn = e.target.closest('[data-standin]');
+    if (standIn) { standInFor = standIn; return; }
     const parses = e.target.closest('[data-parses]');
     if (parses) return openParseSheet(parses.dataset.parses);
     const talents = e.target.closest('[data-talents]');
@@ -892,6 +905,7 @@ async function init() {
   fameInit();
   talentsInit();
   enchantTipInit();
+  standInInit();
   sheetInit($('#item-sheet'));
   itemTipInit();
   let next;
