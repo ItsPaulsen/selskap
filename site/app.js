@@ -727,7 +727,8 @@ async function openLinked(slug) {
     state.search = '';
     $('#search').value = '';
     state.classId = '';
-    if (!filtered().includes(m)) state.sort = levelling(data.members, rulesConfig()) ? 'level' : 'ilvl';
+    // BiS lists everyone at max level; an alt below it shows by level
+    if (!filtered().includes(m)) state.sort = !levelling(data.members, rulesConfig()) && atMaxLevel(m, config) ? 'score' : 'level';
     sortMenu();
     drawChips();
     render();
@@ -1015,20 +1016,20 @@ function refreshOnReturn() {
 //   Level            only while levelling (fewer than a raid, config.raidSize (20), at max
 //                    level: officer-rules.mjs's levelling, which the officer tiles follow
 //                    too); after that a few alts below max level don't make it worth a sort
-//                    (user, 2026-12-08); the default only while nobody is at max level
-//   Item level       once a raid is at max level
+//                    (user, 2026-12-08), except while a link to one of them has it on; the
+//                    default only while nobody is at max level
+//   (Item level was one; dropped 2026-12-08: BiS is the one to follow, user)
 //   Parse            once a raid's worth of characters have parses; then the default
 function sortMenu() {
   const team = data.members.filter(inView);
   const byParse = parsesReady();
   const raidReady = !levelling(data.members, rulesConfig());
   const anyMax = team.some((m) => atMaxLevel(m, config));
-  const byLevel = !byParse && !raidReady;
+  const byLevel = (!byParse && !raidReady) || state.sort === 'level';
   const options = [
     anyMax && { value: 'score', label: 'BiS' },
     byParse && { value: 'parse', label: 'Parse' },
     anyMax && { value: 'enchants', label: 'Mangler enchant' },
-    raidReady && { value: 'ilvl', label: 'Item level' },
     byLevel && { value: 'level', label: 'Level' },
   ].filter(Boolean);
   const fallback = byParse ? 'parse' : anyMax ? 'score' : 'level';
