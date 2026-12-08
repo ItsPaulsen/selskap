@@ -89,13 +89,18 @@ export const outOfRoleGear = (m, config = {}) => (m.roleGear && roleOf(m, config
 // list scopes; a warrior's pulling bow or a wand isn't missing anything)
 const SCOPED = new Set(['Bow', 'Gun', 'Crossbow']);
 const HUNTER = 3;
-// Whether an item could be enchanted and isn't. slots: the enchantable ones (ENCHANTABLE);
-// classId: the wearer's, for the ranged slot
+// Whether an item could be enchanted and isn't. slots: the enchantable ones (WoWSims' lists
+// for the spec, else ENCHANTABLE); classId: the wearer's, for the ranged slot
 export function needsEnchant(item, slots = ENCHANTABLE, classId = null) {
-  if (!item || !slots.includes(item.slot)) return false;
+  if (!item) return false;
+  // A shield always takes one (Stamina, Spirit...), whoever holds it, also where the spec's
+  // lists have no shield (elemental) or no enchants at all (healers)
+  if (item.slot === 'OFF_HAND' && item.subclass === 'Shield') return !item.enchant;
+  if (!slots.includes(item.slot)) return false;
   if (item.slot === 'RANGED' && !(classId === HUNTER && item.itemClass === 2 && SCOPED.has(item.subclass))) return false;
-  // Off hand: only weapons and shields can be enchanted
-  if (item.slot === 'OFF_HAND' && !(item.itemClass === 2 || item.subclass === 'Shield')) return false;
+  // Off hand: weapons, and a held off-hand item where WoWSims' lists enchant it (Forever's
+  // Enchant Off-Hand, on a mage's), not by the default slots (Classic has no such enchant)
+  if (item.slot === 'OFF_HAND' && item.itemClass !== 2 && slots === ENCHANTABLE) return false;
   return !item.enchant;
 }
 

@@ -564,6 +564,27 @@ test("enchantSlots: the slots every WoWSims list enchants, and each spec's own",
   assert.equal(enchantSlots({ ...loot, specs: {} }), null);
 });
 
+test("enchantSlots: once a list enchants a held off-hand item (Forever's mage tome), everyone's off hand counts", () => {
+  const at = (pairs) => Object.assign(Array(17).fill(0), pairs);
+  const loot = {
+    gamePhase: 1,
+    items: { 10: { type: 13, weapon: 5 }, 11: { type: 13, weapon: 7 } },
+    enchants: { 1: { name: 'Spell Power', phase: 1 }, 5: { name: 'Enchant Off-Hand - Superior Intellect', phase: 1 } },
+    specs: {
+      mage: { sets: { a: { phase: 1, items: at({ 15: 10 }), enchants: at({ 1: 1, 15: 5 }) } } },
+      warlock: { sets: { a: { phase: 1, items: at({}), enchants: at({ 1: 1 }) } } },
+      healer: { sets: { a: { phase: 1, items: at({}), enchants: at({}) } } },
+    },
+  };
+  // Healers (the guild's slots) and warlocks (their own list leaves it bare) too
+  assert.deepEqual(enchantSlots(loot), ['NECK', 'OFF_HAND']);
+  assert.deepEqual(rowEnchantSlots(loot, { spec: { folder: 'warlock' } }), ['NECK', 'OFF_HAND']);
+  // A shield's enchant says nothing about held items
+  const shieldOnly = { ...loot, specs: { ...loot.specs, mage: { sets: { a: { phase: 1, items: at({ 15: 11 }), enchants: at({ 1: 1, 15: 5 }) } } } } };
+  assert.deepEqual(rowEnchantSlots(shieldOnly, { spec: { folder: 'warlock' } }), ['NECK']);
+  assert.deepEqual(enchantSlots(shieldOnly), ['NECK']);
+});
+
 test('a feral druid without a role: the bear or cat list, whichever their gear is closer to', () => {
   const w = (stat) => ({ stats: { [stat]: 1 }, mainHandDps: 0, offHandDps: 0, rangedDps: 0 });
   const druids = {

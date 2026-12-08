@@ -180,31 +180,46 @@ export function enchantPicks(loot, row, config = {}) {
 // The slots one spec's WoWSims lists enchant (a Set): in its sets out in the game's phase,
 // with an enchant that's out too (not a later phase, not in config.json's enchantsNotOut)
 function listSlots(loot, specData, config) {
-  const out = (phase) => !loot.gamePhase || (phase ?? 1) <= loot.gamePhase;
   const slots = new Set();
-  for (const set of Object.values(specData?.sets || {})) {
-    if (!out(set.phase)) continue;
-    (set.enchants || []).forEach((id, i) => {
-      const e = loot.enchants?.[id];
-      if (e && out(e.phase) && !config.enchantsNotOut?.includes(e.name)) slots.add(GEAR_SLOTS[i]);
-    });
-  }
+  for (const set of Object.values(specData?.sets || {})) for (const i of outEnchants(loot, set, config)) slots.add(GEAR_SLOTS[i]);
   return slots;
+}
+// The slot indexes a set enchants, if the set and the enchant are out in the game's phase
+function outEnchants(loot, set, config) {
+  const out = (phase) => !loot.gamePhase || (phase ?? 1) <= loot.gamePhase;
+  if (!out(set.phase)) return [];
+  return (set.enchants || []).flatMap((id, i) => {
+    const e = loot.enchants?.[id];
+    return e && out(e.phase) && !config.enchantsNotOut?.includes(e.name) ? [i] : [];
+  });
+}
+// Whether a held off-hand item (a tome, an orb) can be enchanted: some list out now enchants
+// one (Forever's Enchant Off-Hand - Superior Intellect, on the mage's). Then every caster's
+// held item counts (needsEnchant), also where their own list leaves it bare (warlocks) or
+// has no enchants at all (healers)
+const HELD = 5; // WoWSims' WeaponType for a held off-hand item
+function heldEnchantOut(loot, config) {
+  return Object.values(loot.specs || {}).some((spec) => Object.values(spec.sets || {}).some((set) =>
+    loot.items?.[set.items?.[OFF_HAND]]?.weapon === HELD && outEnchants(loot, set, config).includes(OFF_HAND)));
 }
 const inOrder = (slots) => GEAR_SLOTS.filter((s) => slots.has(s));
 
 // The slots that take an enchant for anyone without a list of their own (needsEnchant): the
 // ones every WoWSims list that enchants anything enchants, in GEAR_SLOTS order. No cloak (the
 // caster lists leave it bare: its Agility is for physical specs), no shoulders in phase 1
-// (their raid enchants are phase 2). Null without lists
+// (their raid enchants are phase 2); the off hand when a held item takes one
+// (heldEnchantOut). Null without lists
 export function enchantSlots(loot, config = {}) {
   const lists = Object.values(loot.specs || {}).map((spec) => listSlots(loot, spec, config)).filter((s) => s.size);
-  return lists.length ? GEAR_SLOTS.filter((slot) => lists.every((s) => s.has(slot))) : null;
+  if (!lists.length) return null;
+  const held = heldEnchantOut(loot, config);
+  return GEAR_SLOTS.filter((slot) => lists.every((s) => s.has(slot)) || (held && slot === 'OFF_HAND'));
 }
 // A raider's own: the slots their spec's lists enchant (a hunter's cloak and scope, a mage's
 // none of those), else null for enchantSlots'. row: a lootTable row
 export function rowEnchantSlots(loot, row, config = {}) {
   const own = row.spec ? listSlots(loot, loot.specs[row.spec.folder], config) : new Set();
+  if (own.size && heldEnchantOut(loot, config)) own.add('OFF_HAND');
   return own.size ? inOrder(own) : null;
 }
 

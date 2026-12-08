@@ -120,6 +120,19 @@ describe('officer rules', () => {
     assert.equal(needsEnchant(item('OFF_HAND', 80, { enchant: null, itemClass: 4, subclass: 'Shield' })), true);
   });
 
+  test("needsEnchant: a shield always; a held off-hand item where WoWSims' lists enchant the off hand", () => {
+    const shield = item('OFF_HAND', 80, { enchant: null, itemClass: 4, subclass: 'Shield' });
+    const held = item('OFF_HAND', 80, { enchant: null, itemClass: 4, subclass: 'Miscellaneous' });
+    const caster = ['HEAD', 'NECK', 'CHEST', 'WRIST', 'HANDS', 'LEGS', 'FEET', 'MAIN_HAND'];
+    // A healer or elemental shaman, whose lists don't enchant the off hand
+    assert.equal(needsEnchant(shield, caster), true);
+    assert.equal(needsEnchant({ ...shield, enchant: 'Spirit +7' }, caster), false);
+    // A mage, whose list has Enchant Off-Hand - Superior Intellect
+    assert.equal(needsEnchant(held, [...caster, 'OFF_HAND']), true);
+    assert.equal(needsEnchant({ ...held, enchant: '+6 Intellect and +5 Spirit' }, [...caster, 'OFF_HAND']), false);
+    assert.equal(needsEnchant(held, caster), false);
+  });
+
   test("needsEnchant: WoWSims' slots when given", () => {
     assert.equal(needsEnchant(item('SHOULDER', 80, { enchant: null }), ['SHOULDER']), true);
     assert.equal(needsEnchant(item('CHEST', 80, { enchant: null }), ['SHOULDER']), false);
