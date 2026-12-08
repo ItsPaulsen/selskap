@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-08T01:17:38.725Z",
- "checkedAt": "2026-12-08T01:17:38.725Z",
+ "updatedAt": "2026-12-08T02:17:27.101Z",
+ "checkedAt": "2026-12-08T02:17:27.101Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2535,7 +2535,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T01:17:37.119Z",
+    "at": "2026-12-08T02:17:25.103Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14388,7 +14388,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T01:17:37.119Z",
+    "at": "2026-12-08T02:17:25.103Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15448,7 +15448,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T01:17:37.119Z",
+    "at": "2026-12-08T02:17:25.103Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16882,7 +16882,7 @@
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Champion's Pursuit (4/6)",
+     "set": "Champion's Pursuit (2/6)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135032",
@@ -16905,18 +16905,19 @@
     },
     {
      "slot": "CHEST",
-     "id": 272490,
-     "name": "Premier Chain Breastplate",
-     "quality": "RARE",
+     "id": 252483,
+     "name": "Dawn Armor",
+     "quality": "EPIC",
      "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Attack Power +8 and Armor +32",
-     "enchantId": 8488,
-     "set": "Champion's Pursuit (4/6)",
-     "ilvl": 60,
+     "subclass": "Leather",
+     "enchant": "All Stats +3",
+     "enchantId": 928,
+     "set": null,
+     "ilvl": 61,
      "modelSlot": 5,
-     "icon": "132626",
-     "display": 30365
+     "modelItem": 271753,
+     "icon": "132723",
+     "display": 735665
     },
     {
      "slot": "WAIST",
@@ -16950,18 +16951,18 @@
     },
     {
      "slot": "FEET",
-     "id": 272496,
-     "name": "Premier Chain Boots",
+     "id": 13967,
+     "name": "Windreaver Greaves",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Attack Power +8 and Armor +32",
-     "enchantId": 8488,
-     "set": "Champion's Pursuit (4/6)",
-     "ilvl": 60,
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 61,
      "modelSlot": 8,
-     "icon": "132539",
-     "display": 30361
+     "icon": "132585",
+     "display": 28604
     },
     {
      "slot": "WRIST",
@@ -16987,7 +16988,7 @@
      "subclass": "Mail",
      "enchant": "Agility +10",
      "enchantId": 8206,
-     "set": "Champion's Pursuit (4/6)",
+     "set": "Champion's Pursuit (2/6)",
      "ilvl": 60,
      "modelSlot": 10,
      "icon": "132951",
@@ -17052,8 +17053,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+5 Agility",
+     "enchantId": 7667,
      "set": null,
      "ilvl": 63,
      "modelSlot": 16,
@@ -17126,38 +17127,11 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/225/2522593-avatar.jpg",
    "spec": {
     "name": "Marksmanship",
-    "trees": "Marksmanship 32, Survival 19"
+    "trees": "Marksmanship 33, Survival 13, Beast Mastery 5"
    },
    "talents": [
     {
      "active": true,
-     "name": "Marksmanship",
-     "points": {
-      "Marksmanship": 32,
-      "Survival": 19
-     },
-     "taken": {
-      "134451": 1,
-      "134452": 3,
-      "134457": 5,
-      "134459": 5,
-      "134461": 5,
-      "134462": 1,
-      "134463": 5,
-      "134464": 2,
-      "134465": 1,
-      "134466": 1,
-      "134467": 5,
-      "134469": 1,
-      "134470": 2,
-      "134472": 1,
-      "134473": 5,
-      "134476": 5,
-      "142622": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Marksmanship",
      "points": {
       "Marksmanship": 33,
@@ -17179,6 +17153,33 @@
       "134472": 1,
       "134473": 5,
       "134474": 2,
+      "134476": 5,
+      "142622": 3
+     }
+    },
+    {
+     "active": false,
+     "name": "Marksmanship",
+     "points": {
+      "Marksmanship": 32,
+      "Survival": 19
+     },
+     "taken": {
+      "134451": 1,
+      "134452": 3,
+      "134457": 5,
+      "134459": 5,
+      "134461": 5,
+      "134462": 1,
+      "134463": 5,
+      "134464": 2,
+      "134465": 1,
+      "134466": 1,
+      "134467": 5,
+      "134469": 1,
+      "134470": 2,
+      "134472": 1,
+      "134473": 5,
       "134476": 5,
       "142622": 3
      }
@@ -17860,7 +17861,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T01:17:37.119Z",
+    "at": "2026-12-08T02:17:25.103Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20840,7 +20841,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T01:17:37.119Z",
+    "at": "2026-12-08T02:17:25.103Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21912,7 +21913,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T01:17:37.119Z",
+    "at": "2026-12-08T02:17:25.103Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22230,18 +22231,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 18720,
-     "name": "Shroud of the Nathrezim",
+     "id": 16689,
+     "name": "Magister's Mantle",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 63,
+     "set": "Magister's Regalia (3/8)",
+     "ilvl": 60,
      "modelSlot": 3,
      "icon": "135054",
-     "display": 9574
+     "display": 30211
     },
     {
      "slot": "CHEST",
@@ -22252,7 +22253,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Magister's Regalia (2/8)",
+     "set": "Magister's Regalia (3/8)",
      "ilvl": 63,
      "modelSlot": 20,
      "icon": "132666",
@@ -22260,18 +22261,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 12083,
-     "name": "Valconian Sash",
-     "quality": "UNCOMMON",
+     "id": 272393,
+     "name": "Magician's Cord",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
+     "ilvl": 60,
      "modelSlot": 6,
-     "icon": "132500",
-     "display": 8241
+     "icon": "236919",
+     "display": 34599
     },
     {
      "slot": "LEGS",
@@ -22282,7 +22283,7 @@
      "subclass": "Cloth",
      "enchant": "Spell Power +6 and Armor +40",
      "enchantId": 8492,
-     "set": "Magister's Regalia (2/8)",
+     "set": "Magister's Regalia (3/8)",
      "ilvl": 61,
      "modelSlot": 7,
      "icon": "134586",
@@ -22325,8 +22326,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Spell Power +6 and Armor +40",
+     "enchantId": 8492,
      "set": null,
      "ilvl": 60,
      "modelSlot": 10,
@@ -22592,7 +22593,8 @@
     },
     "HANDS": {
      "name": "Frost Power",
-     "gives": "Frost Damage +20"
+     "gives": "Frost Damage +20",
+     "differs": true
     },
     "LEGS": {
      "name": "Arcanum of Focus",
@@ -26130,7 +26132,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T01:17:37.119Z",
+    "at": "2026-12-08T02:17:25.103Z",
     "gear": [
      {
       "slot": "HEAD",
