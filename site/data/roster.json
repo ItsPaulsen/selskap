@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-08T10:17:39.481Z",
- "checkedAt": "2026-12-08T10:17:39.481Z",
+ "updatedAt": "2026-12-08T11:17:36.423Z",
+ "checkedAt": "2026-12-08T11:17:36.423Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2536,7 +2536,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T10:17:38.461Z",
+    "at": "2026-12-08T11:17:35.270Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -10526,16 +10526,16 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 18686,
-     "name": "Bone Golem Shoulders",
+     "id": 272640,
+     "name": "Premier Chain Shoulders",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 62,
-     "icon": "135034"
+     "set": "Champion's Pursuit (4/6)",
+     "ilvl": 60,
+     "icon": "135032"
     },
     {
      "slot": "SHIRT",
@@ -10581,34 +10581,34 @@
     },
     {
      "slot": "LEGS",
-     "id": 15062,
-     "name": "Devilsaur Leggings",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Attack Power +10 and Armor +40",
-     "enchantId": 8491,
-     "set": "Devilsaur Armor (2/2)",
-     "ilvl": 60,
-     "modelSlot": 7,
-     "modelItem": 15303,
-     "icon": "134706",
-     "display": 5947
-    },
-    {
-     "slot": "FEET",
-     "id": 13967,
-     "name": "Windreaver Greaves",
+     "id": 272492,
+     "name": "Premier Chain Leggings",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Minor Speed Increase",
-     "enchantId": 911,
-     "set": null,
-     "ilvl": 61,
+     "enchant": null,
+     "enchantId": null,
+     "set": "Champion's Pursuit (4/6)",
+     "ilvl": 60,
+     "modelSlot": 7,
+     "modelItem": 279175,
+     "icon": "134583",
+     "display": 744646
+    },
+    {
+     "slot": "FEET",
+     "id": 272496,
+     "name": "Premier Chain Boots",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Champion's Pursuit (4/6)",
+     "ilvl": 60,
      "modelSlot": 8,
      "modelItem": 279176,
-     "icon": "132585",
+     "icon": "132539",
      "display": 744640
     },
     {
@@ -10629,16 +10629,16 @@
     },
     {
      "slot": "HANDS",
-     "id": 15063,
-     "name": "Devilsaur Gauntlets",
+     "id": 272495,
+     "name": "Premier Chain Gauntlets",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Agility +10",
-     "enchantId": 8206,
-     "set": "Devilsaur Armor (2/2)",
-     "ilvl": 58,
-     "icon": "132960"
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Champion's Pursuit (4/6)",
+     "ilvl": 60,
+     "icon": "132951"
     },
     {
      "slot": "FINGER_1",
@@ -10707,35 +10707,20 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 280029,
-     "name": "Cinderedge Crescent",
+     "id": 279910,
+     "name": "Beastslayer's Trident",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 63,
-     "modelSlot": 21,
-     "modelItem": 13246,
-     "icon": "132400",
-     "display": 23836
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 13368,
-     "name": "Bonescraper",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Dagger",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Polearm",
+     "enchant": "Agility +25",
+     "enchantId": 2646,
      "set": null,
      "ilvl": 62,
-     "modelSlot": 22,
-     "modelItem": 13246,
-     "icon": "135648",
-     "display": 23836
+     "twoHand": true,
+     "modelSlot": 17,
+     "modelItem": 280059,
+     "icon": "135127",
+     "display": 740101
     },
     {
      "slot": "RANGED",
@@ -10777,16 +10762,50 @@
      "icon": "132383"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 274444,
+     "since": "2026-12-08T11:17:20.105Z"
+    }
+   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-avatar.jpg",
    "spec": {
-    "name": "Survival",
-    "trees": "Survival 27, Beast Mastery 16, Marksmanship 8"
+    "name": "Beast Mastery",
+    "trees": "Beast Mastery 31, Marksmanship 20"
    },
    "talents": [
     {
      "active": true,
+     "name": "Beast Mastery",
+     "points": {
+      "Beast Mastery": 31,
+      "Marksmanship": 20
+     },
+     "taken": {
+      "134422": 5,
+      "134423": 1,
+      "134424": 5,
+      "134425": 2,
+      "134426": 1,
+      "134428": 1,
+      "134429": 5,
+      "134431": 5,
+      "134432": 1,
+      "134434": 2,
+      "134437": 2,
+      "134438": 1,
+      "134467": 4,
+      "134469": 1,
+      "134470": 2,
+      "134473": 5,
+      "134476": 5,
+      "134478": 3
+     }
+    },
+    {
+     "active": false,
      "name": "Survival",
      "points": {
       "Survival": 27,
@@ -10812,34 +10831,6 @@
       "134476": 5,
       "142606": 2,
       "142607": 5
-     }
-    },
-    {
-     "active": false,
-     "name": "Beast Mastery",
-     "points": {
-      "Beast Mastery": 31,
-      "Marksmanship": 20
-     },
-     "taken": {
-      "134422": 5,
-      "134423": 1,
-      "134424": 5,
-      "134425": 2,
-      "134426": 1,
-      "134428": 1,
-      "134429": 5,
-      "134431": 5,
-      "134432": 1,
-      "134434": 2,
-      "134437": 2,
-      "134438": 1,
-      "134467": 4,
-      "134469": 1,
-      "134470": 2,
-      "134473": 5,
-      "134476": 5,
-      "134478": 3
      }
     }
    ],
@@ -10875,9 +10866,8 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%",
-     "differs": true
+     "name": "Lesser Arcane Amalgamation",
+     "gives": "Agility +8"
     },
     "NECK": {
      "name": "Agility",
@@ -10897,24 +10887,19 @@
      "gives": "Agility +9"
     },
     "HANDS": {
-     "name": "Minor Haste",
-     "gives": "Haste +1%",
-     "differs": true
+     "name": "Greater Agility",
+     "gives": "Agility +10"
     },
     "LEGS": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%",
-     "differs": true
+     "name": "Lesser Arcane Amalgamation",
+     "gives": "Agility +8"
     },
     "FEET": {
      "name": "Minor Speed"
     },
     "MAIN_HAND": {
-     "name": "Crusader"
-    },
-    "OFF_HAND": {
      "name": "Agility",
-     "gives": "Agility +15"
+     "gives": "Agility +25"
     },
     "RANGED": {
      "name": "Sniper Scope",
@@ -10934,7 +10919,7 @@
     "OFF_HAND",
     "RANGED"
    ],
-   "score": 0.9756,
+   "score": 0.9226,
    "sim": "hunter/dps"
   },
   {
@@ -14415,7 +14400,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T10:17:38.461Z",
+    "at": "2026-12-08T11:17:35.270Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15475,7 +15460,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T10:17:38.461Z",
+    "at": "2026-12-08T11:17:35.270Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17888,7 +17873,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T10:17:38.461Z",
+    "at": "2026-12-08T11:17:35.270Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20874,7 +20859,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T10:17:38.461Z",
+    "at": "2026-12-08T11:17:35.270Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25797,31 +25782,31 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 22411,
-     "name": "Helm of the Executioner",
+     "id": 16727,
+     "name": "Lightforge Helm",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 63,
+     "set": "Lightforge Armor (3/8)",
+     "ilvl": 62,
      "modelSlot": 1,
-     "icon": "133069",
-     "display": 15512
+     "icon": "133076",
+     "display": 31207
     },
     {
      "slot": "NECK",
-     "id": 15411,
-     "name": "Mark of Fordring",
+     "id": 10711,
+     "name": "Dragon's Blood Necklace",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133440"
+     "ilvl": 44,
+     "icon": "133289"
     },
     {
      "slot": "SHOULDER",
@@ -25885,8 +25870,8 @@
     },
     {
      "slot": "LEGS",
-     "id": 280024,
-     "name": "Legplates of Reinforced Crystal",
+     "id": 22328,
+     "name": "Legplates of Vigilance",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
@@ -25895,23 +25880,23 @@
      "set": null,
      "ilvl": 63,
      "modelSlot": 7,
-     "icon": "134677",
-     "display": 29878
+     "icon": "134584",
+     "display": 7808
     },
     {
      "slot": "FEET",
-     "id": 16725,
-     "name": "Lightforge Boots",
+     "id": 14616,
+     "name": "Bloodmail Boots",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Lightforge Armor (3/8)",
-     "ilvl": 59,
+     "set": "Bloodmail Regalia (1/5)",
+     "ilvl": 61,
      "modelSlot": 8,
-     "icon": "132584",
-     "display": 29967
+     "icon": "132535",
+     "display": 14727
     },
     {
      "slot": "WRIST",
@@ -25945,29 +25930,29 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 12545,
-     "name": "Eye of Orgrimmar",
+     "id": 11669,
+     "name": "Naglering",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
+     "ilvl": 59,
      "icon": "133347"
     },
     {
      "slot": "FINGER_2",
-     "id": 272406,
-     "name": "Channeler's Ring",
+     "id": 276396,
+     "name": "Ezra's Seal of Authenticity",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 65,
-     "icon": "133366"
+     "ilvl": 59,
+     "icon": "133363"
     },
     {
      "slot": "TRINKET_1",
@@ -25997,34 +25982,48 @@
     },
     {
      "slot": "BACK",
-     "id": 272411,
-     "name": "Arcanoweave Cloak",
+     "id": 12967,
+     "name": "Bloodmoon Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Agility +3",
-     "enchantId": 849,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 65,
+     "ilvl": 63,
      "modelSlot": 16,
      "icon": "133757",
-     "display": 23000
+     "display": 23553
     },
     {
      "slot": "MAIN_HAND",
-     "id": 13285,
-     "name": "The Blackrock Slicer",
+     "id": 17719,
+     "name": "Inventor's Focal Sword",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
-     "enchant": "Crusader",
-     "enchantId": 1900,
+     "subclass": "Sword",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 58,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "135581",
-     "display": 23908
+     "ilvl": 53,
+     "modelSlot": 21,
+     "icon": "135312",
+     "display": 29897
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 12602,
+     "name": "Draconian Deflector",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": "Thorium Spike (20-30)",
+     "enchantId": 1704,
+     "set": null,
+     "ilvl": 63,
+     "modelSlot": 14,
+     "icon": "134966",
+     "display": 23419
     },
     {
      "slot": "RANGED",
@@ -26046,45 +26045,16 @@
      "since": "2026-12-07T14:17:16.090Z"
     }
    },
-   "ilvl": 61,
+   "ilvl": 59,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/49/2755633-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/49/2755633-avatar.jpg",
    "spec": {
-    "name": "Retribution",
-    "trees": "Retribution 31, Holy 12, Protection 8"
+    "name": "Protection",
+    "trees": "Protection 31, Holy 12, Retribution 8"
    },
    "talents": [
     {
      "active": true,
-     "name": "Retribution",
-     "points": {
-      "Retribution": 31,
-      "Holy": 12,
-      "Protection": 8
-     },
-     "taken": {
-      "134826": 1,
-      "134827": 5,
-      "134829": 5,
-      "135163": 3,
-      "135222": 1,
-      "135223": 3,
-      "135224": 1,
-      "135226": 1,
-      "135227": 3,
-      "135229": 2,
-      "135230": 1,
-      "135231": 3,
-      "135233": 3,
-      "135234": 2,
-      "135235": 2,
-      "135236": 5,
-      "142634": 5,
-      "145961": 5
-     }
-    },
-    {
-     "active": false,
      "name": "Protection",
      "points": {
       "Protection": 31,
@@ -26110,6 +26080,35 @@
       "142627": 1,
       "142630": 1,
       "142631": 3,
+      "145961": 5
+     }
+    },
+    {
+     "active": false,
+     "name": "Retribution",
+     "points": {
+      "Retribution": 31,
+      "Holy": 12,
+      "Protection": 8
+     },
+     "taken": {
+      "134826": 1,
+      "134827": 5,
+      "134829": 5,
+      "135163": 3,
+      "135222": 1,
+      "135223": 3,
+      "135224": 1,
+      "135226": 1,
+      "135227": 3,
+      "135229": 2,
+      "135230": 1,
+      "135231": 3,
+      "135233": 3,
+      "135234": 2,
+      "135235": 2,
+      "135236": 5,
+      "142634": 5,
       "145961": 5
      }
     }
