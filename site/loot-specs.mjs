@@ -97,12 +97,13 @@ const FOREVER = {
     Retribution: { folder: 'specs/paladin/retribution' },
   },
   // Hunters by playstyle: Beast Mastery and Marksmanship stand at range ("turret"), Survival
-  // weaves into melee. `only`: the sets that are theirs at all, so another playstyle's gear
+  // fights in melee: WoWSims' melee list first (its haste enchants on head, hands and legs; user,
+  // 2026-12-08), the weave list besides. `only`: the sets that are theirs at all, so another playstyle's gear
   // (Darkmoon Card: Maelstrom procs in melee only) isn't offered as an alternative
   3: {
     'Beast Mastery': { folder: 'specs/hunter/dps', prefer: ['turret'], only: ['turret'] },
     Marksmanship: { folder: 'specs/hunter/dps', prefer: ['turret'], only: ['turret'] },
-    Survival: { folder: 'specs/hunter/dps', prefer: ['weave', 'melee'], only: ['weave', 'melee'] },
+    Survival: { folder: 'specs/hunter/dps', prefer: ['melee', 'weave'], only: ['weave', 'melee'] },
   },
   4: {
     Assassination: { folder: 'specs/rogue/dps', prefer: ['muti'] },

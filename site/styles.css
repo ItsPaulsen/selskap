@@ -718,8 +718,9 @@ button { -webkit-user-select: none; user-select: none; }
 .who .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 16px; }
 .who .sub b { color: var(--bone); font-weight: 500; }
 /* The stand-in score's info button after the %: 2px from it, as the Pre-BiS Score heading's,
-   its 24px box overhanging the 16px line (info-btn--small) */
-.who .sub .sub__info { margin: -6px -6px -6px 2px; vertical-align: middle; }
+   its 24px box overhanging the 16px line (info-btn--small); middle sits it on the x-height,
+   1px under the digits' centre, so it's lifted 1px (user, 2026-12-08) */
+.who .sub .sub__info { position: relative; top: -1px; margin: -6px -6px -6px 2px; vertical-align: middle; }
 /* The level sort's place, all of it in secondary ink: its sorted number (the level) is in the
    name already, so the place is context, and the coloured arrow after it is the one thing on
    the line that stands out. One ink plus the arrow, not white, grey and a colour (the other
