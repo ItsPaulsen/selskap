@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-08T22:17:37.344Z",
- "checkedAt": "2026-12-08T22:17:37.344Z",
+ "updatedAt": "2026-12-08T23:17:34.414Z",
+ "checkedAt": "2026-12-08T23:17:34.414Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -429,7 +429,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T22:17:35.722Z",
+    "at": "2026-12-08T23:17:31.293Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -1492,18 +1492,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 20521,
-     "name": "Fury Visor",
-     "quality": "RARE",
+     "id": 12640,
+     "name": "Lionheart Helm",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 52,
+     "ilvl": 61,
      "modelSlot": 1,
-     "icon": "133069",
-     "display": 32908
+     "icon": "133138",
+     "display": 22855
     },
     {
      "slot": "NECK",
@@ -1615,8 +1615,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Strength +7",
+     "enchantId": 927,
      "set": null,
      "ilvl": 63,
      "modelSlot": 9,
@@ -1706,19 +1706,34 @@
      "display": 23084
     },
     {
-     "slot": "OFF_HAND",
-     "id": 12602,
-     "name": "Draconian Deflector",
+     "slot": "MAIN_HAND",
+     "id": 12940,
+     "name": "Dal'Rend's Sacred Charge",
      "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Shield",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
+     "itemClass": 2,
+     "subclass": "Sword",
+     "enchant": "Crusader",
+     "enchantId": 1900,
+     "set": "Dal'Rend's Arms (2/2)",
      "ilvl": 63,
-     "modelSlot": 14,
-     "icon": "134966",
-     "display": 23419
+     "modelSlot": 21,
+     "icon": "135353",
+     "display": 25646
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 12939,
+     "name": "Dal'Rend's Tribal Guardian",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Sword",
+     "enchant": "Crusader",
+     "enchantId": 1900,
+     "set": "Dal'Rend's Arms (2/2)",
+     "ilvl": 63,
+     "modelSlot": 22,
+     "icon": "135350",
+     "display": 25647
     },
     {
      "slot": "RANGED",
@@ -1747,7 +1762,7 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 59,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/52/9200180-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/52/9200180-avatar.jpg",
    "spec": {
@@ -2517,7 +2532,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T22:17:35.722Z",
+    "at": "2026-12-08T23:17:31.293Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -2958,18 +2973,18 @@
     },
     {
      "slot": "FEET",
-     "id": 15534,
-     "name": "Wicked Chain Boots of the Beast",
+     "id": 9973,
+     "name": "Embossed Plate Boots of the Beast",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "subclass": "Plate",
+     "enchant": "Attack Power +6 and Armor +24",
+     "enchantId": 8486,
      "set": null,
-     "ilvl": null,
+     "ilvl": 42,
      "modelSlot": 8,
-     "icon": "132541",
-     "display": 23365
+     "icon": "132588",
+     "display": 11239
     },
     {
      "slot": "WRIST",
@@ -2988,18 +3003,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 4253,
-     "name": "Toughened Leather Gloves",
-     "quality": "RARE",
+     "id": 8158,
+     "name": "Jouster's Gauntlets",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "subclass": "Plate",
+     "enchant": "Attack Power +6 and Armor +24",
+     "enchantId": 8486,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 40,
      "modelSlot": 10,
-     "icon": "132958",
-     "display": 2361
+     "icon": "132951",
+     "display": 27341
     },
     {
      "slot": "FINGER_1",
@@ -3177,18 +3192,31 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 279930,
-     "name": "Saltseer's Helm",
-     "quality": "UNCOMMON",
+     "id": 7720,
+     "name": "Whitemane's Chapeau",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 44,
      "modelSlot": 1,
-     "icon": "133117",
-     "display": 15307
+     "icon": "133101",
+     "display": 16224
+    },
+    {
+     "slot": "NECK",
+     "id": 10824,
+     "name": "Amberglow Talisman",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 44,
+     "icon": "133294"
     },
     {
      "slot": "SHOULDER",
@@ -3310,16 +3338,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 279845,
-     "name": "Solid Gold Band",
-     "quality": "UNCOMMON",
+     "id": 274295,
+     "name": "Band of Crimson Light",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": null,
-     "icon": "133345"
+     "ilvl": 42,
+     "icon": "133367"
     },
     {
      "slot": "TRINKET_1",
@@ -3397,14 +3425,15 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/181/117456053-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 35"
+    "trees": "Restoration 35, Balance 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 35
+      "Restoration": 35,
+      "Balance": 1
      },
      "taken": {
       "134371": 1,
@@ -3417,6 +3446,7 @@
       "134381": 3,
       "134382": 1,
       "134383": 5,
+      "134385": 1,
       "134418": 2,
       "134419": 5
      }
@@ -5634,8 +5664,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +7",
+     "enchantId": 1887,
      "set": "Devilsaur Armor (2/2)",
      "ilvl": 58,
      "modelSlot": 10,
@@ -11683,16 +11713,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 280031,
-     "name": "Sparklance Wand",
+     "id": 13938,
+     "name": "Bonecreeper Stylus",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "135466"
+     "ilvl": 62,
+     "icon": "133732"
     },
     {
      "slot": "TABARD",
@@ -11715,38 +11745,37 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/73/6570057-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/73/6570057-avatar.jpg",
    "spec": {
-    "name": "Arcane",
-    "trees": "Arcane 32, Fire 16, Frost 3"
+    "name": "Fire",
+    "trees": "Fire 32, Arcane 16, Frost 3"
    },
    "talents": [
     {
      "active": true,
-     "name": "Arcane",
+     "name": "Fire",
      "points": {
-      "Arcane": 32,
-      "Fire": 16,
+      "Fire": 32,
+      "Arcane": 16,
       "Frost": 3
      },
      "taken": {
       "135308": 3,
+      "135311": 1,
+      "135312": 3,
+      "135314": 3,
+      "135315": 3,
       "135316": 1,
+      "135318": 3,
       "135320": 1,
       "135324": 5,
-      "135325": 2,
+      "135325": 5,
       "135326": 5,
       "135327": 2,
-      "135328": 1,
-      "135329": 3,
-      "135330": 5,
-      "135331": 1,
-      "135333": 3,
-      "135336": 1,
-      "135337": 3,
+      "135333": 1,
       "135339": 2,
       "135340": 5,
+      "135341": 1,
       "135342": 2,
-      "135343": 5,
-      "145958": 1
+      "135343": 5
      }
     }
    ],
@@ -11794,17 +11823,16 @@
      "gives": "Healing and Spell Damage +6"
     },
     "CHEST": {
-     "name": "Major Intellect",
-     "gives": "Intellect +10"
+     "name": "Mystic Rugged Armor Kit",
+     "gives": "Healing and Spell Damage +6 and Armor +40"
     },
     "WRIST": {
      "name": "Greater Spellpower",
      "gives": "Healing and Spell Damage +16"
     },
     "HANDS": {
-     "name": "Arcane Power",
-     "gives": "Arcane Damage +20",
-     "weaker": true
+     "name": "Mystic Rugged Armor Kit",
+     "gives": "Healing and Spell Damage +6 and Armor +40"
     },
     "LEGS": {
      "name": "Arcanum of Focus",
@@ -11815,12 +11843,9 @@
      "gives": "Healing and Spell Damage +6 and Armor +40"
     },
     "MAIN_HAND": {
-     "name": "Revelation"
-    },
-    "OFF_HAND": {
-     "name": "Enchant Off-Hand - Superior Intellect",
-     "gives": "Intellect +9",
-     "weaker": true
+     "name": "Spellblasting",
+     "gives": "Healing and Spell Damage +65",
+     "differs": true
     }
    },
    "enchantSlots": [
@@ -11834,7 +11859,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9775,
+   "score": 0.9516,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -12107,13 +12132,9 @@
     }
    ],
    "held": {
-    "TRINKET_1": {
-     "id": 11122,
-     "since": "2026-12-07T10:17:19.114Z"
-    },
-    "NECK": {
-     "id": 16787,
-     "since": "2026-12-08T09:23:30.373Z"
+    "TRINKET_2": {
+     "id": 19812,
+     "since": "2026-12-08T23:17:19.881Z"
     }
    },
    "ilvl": 61,
@@ -14400,7 +14421,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T22:17:35.722Z",
+    "at": "2026-12-08T23:17:31.293Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15463,7 +15484,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T22:17:35.722Z",
+    "at": "2026-12-08T23:17:31.293Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17932,7 +17953,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T22:17:35.722Z",
+    "at": "2026-12-08T23:17:31.293Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20826,9 +20847,9 @@
     }
    ],
    "held": {
-    "TRINKET_2": {
+    "TRINKET_1": {
      "id": 11122,
-     "since": "2026-12-08T17:17:15.210Z"
+     "since": "2026-12-08T23:17:16.586Z"
     }
    },
    "ilvl": 61,
@@ -20940,7 +20961,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T22:17:35.722Z",
+    "at": "2026-12-08T23:17:31.293Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22296,7 +22317,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T22:17:35.722Z",
+    "at": "2026-12-08T23:17:31.293Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23450,16 +23471,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
+     "id": 260308,
+     "name": "Hyjal Postal Clasp",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134891"
+     "ilvl": 58,
+     "icon": "959837"
     },
     {
      "slot": "BACK",
@@ -23531,7 +23552,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/149/3802773-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 32, Fire 16, Frost 2"
+    "trees": "Arcane 32, Fire 16, Frost 3"
    },
    "talents": [
     {
@@ -23540,14 +23561,14 @@
      "points": {
       "Arcane": 32,
       "Fire": 16,
-      "Frost": 2
+      "Frost": 3
      },
      "taken": {
-      "135308": 2,
+      "135308": 3,
       "135316": 1,
       "135320": 1,
-      "135324": 2,
-      "135325": 5,
+      "135324": 5,
+      "135325": 2,
       "135326": 5,
       "135327": 2,
       "135328": 1,
@@ -26351,16 +26372,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 10455,
-     "name": "Chained Essence of Eranikus",
-     "quality": "UNCOMMON",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "135229"
+     "ilvl": 58,
+     "icon": "133434"
     },
     {
      "slot": "BACK",
@@ -26524,7 +26545,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-08T22:17:35.722Z",
+    "at": "2026-12-08T23:17:31.293Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26715,16 +26736,16 @@
      },
      {
       "slot": "TRINKET_2",
-      "id": 10455,
-      "name": "Chained Essence of Eranikus",
-      "quality": "UNCOMMON",
+      "id": 11815,
+      "name": "Hand of Justice",
+      "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 60,
-      "icon": "135229"
+      "ilvl": 58,
+      "icon": "133434"
      },
      {
       "slot": "BACK",
