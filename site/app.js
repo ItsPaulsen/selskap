@@ -1012,10 +1012,10 @@ function refreshOnReturn() {
 //   BiS              once anyone is at max level (only they are listed by it); the default
 //                    until parses come (user, 2026-12-03: the page leads with gear, not the race)
 //   Mangler enchant  from then too (enchants only count at max level)
-//   Level            while levelling (fewer than a raid, config.raidSize (20), at max level:
-//                    officer-rules.mjs's levelling, which the officer tiles follow too); after
-//                    that while levels differ, until the guild has parses: then levelling
-//                    alts don't matter; the default only while nobody is at max level
+//   Level            only while levelling (fewer than a raid, config.raidSize (20), at max
+//                    level: officer-rules.mjs's levelling, which the officer tiles follow
+//                    too); after that a few alts below max level don't make it worth a sort
+//                    (user, 2026-12-08); the default only while nobody is at max level
 //   Item level       once a raid is at max level
 //   Parse            once a raid's worth of characters have parses; then the default
 function sortMenu() {
@@ -1023,7 +1023,7 @@ function sortMenu() {
   const byParse = parsesReady();
   const raidReady = !levelling(data.members, rulesConfig());
   const anyMax = team.some((m) => atMaxLevel(m, config));
-  const byLevel = !byParse && (!raidReady || new Set(team.map((m) => m.level)).size > 1);
+  const byLevel = !byParse && !raidReady;
   const options = [
     anyMax && { value: 'score', label: 'BiS' },
     byParse && { value: 'parse', label: 'Parse' },
