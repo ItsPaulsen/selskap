@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-07T23:17:23.525Z",
- "checkedAt": "2026-12-07T23:17:23.525Z",
+ "updatedAt": "2026-12-08T00:17:28.196Z",
+ "checkedAt": "2026-12-08T00:17:28.196Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2539,7 +2539,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T23:17:22.807Z",
+    "at": "2026-12-08T00:17:24.649Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -4736,6 +4736,19 @@
      "icon": "133722"
     },
     {
+     "slot": "TRINKET_1",
+     "id": 280766,
+     "name": "Satchel of Potions",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 33,
+     "icon": "133633"
+    },
+    {
      "slot": "BACK",
      "id": 273045,
      "name": "Drape of Shifting Energy",
@@ -4768,16 +4781,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 15285,
-     "name": "Archer's Longbow",
-     "quality": "UNCOMMON",
+     "id": 2825,
+     "name": "Bow of Searing Arrows",
+     "quality": "EPIC",
      "itemClass": 2,
      "subclass": "Bow",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 32,
-     "icon": "135491"
+     "ilvl": 42,
+     "icon": "135497"
     },
     {
      "slot": "AMMO",
@@ -4798,14 +4811,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/5/126489093-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 32"
+    "trees": "Beast Mastery 33"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 32
+      "Beast Mastery": 33
      },
      "taken": {
       "134422": 5,
@@ -4819,7 +4832,7 @@
       "134431": 5,
       "134432": 1,
       "134437": 2,
-      "134438": 3
+      "134438": 4
      }
     }
    ],
@@ -9847,22 +9860,21 @@
      "weaker": true
     },
     "WRIST": {
-     "name": "Superior Strength",
-     "gives": "Strength +9",
+     "name": "Greater Spellpower",
+     "gives": "Healing and Spell Damage +16",
      "weaker": true
     },
     "HANDS": {
-     "name": "Minor Haste",
-     "gives": "Haste +1%"
+     "name": "Lesser Strength",
+     "gives": "Strength +15",
+     "differs": true
     },
     "LEGS": {
      "name": "Arcanum of Rapidity",
      "gives": "Attack Speed +1%"
     },
     "FEET": {
-     "name": "Greater Agility",
-     "gives": "Agility +7",
-     "differs": true
+     "name": "Speed"
     },
     "MAIN_HAND": {
      "name": "Crusader"
@@ -9879,7 +9891,7 @@
     "FEET",
     "MAIN_HAND"
    ],
-   "score": 0.8973,
+   "score": 0.8731,
    "sim": "shaman/enhancement"
   },
   {
@@ -12277,18 +12289,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 16727,
-     "name": "Lightforge Helm",
+     "id": 22411,
+     "name": "Helm of the Executioner",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Lightforge Armor (1/8)",
-     "ilvl": 62,
+     "set": null,
+     "ilvl": 63,
      "modelSlot": 1,
-     "icon": "133076",
-     "display": 31207
+     "icon": "133069",
+     "display": 15512
     },
     {
      "slot": "NECK",
@@ -14380,7 +14392,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T23:17:22.806Z",
+    "at": "2026-12-08T00:17:24.648Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15440,7 +15452,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T23:17:22.807Z",
+    "at": "2026-12-08T00:17:24.649Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17852,7 +17864,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T23:17:22.807Z",
+    "at": "2026-12-08T00:17:24.649Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20832,7 +20844,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T23:17:22.807Z",
+    "at": "2026-12-08T00:17:24.649Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24168,16 +24180,16 @@
     },
     {
      "slot": "NECK",
-     "id": 11933,
-     "name": "Imperial Jewel",
+     "id": 15411,
+     "name": "Mark of Fordring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "134131"
+     "ilvl": 63,
+     "icon": "133440"
     },
     {
      "slot": "SHOULDER",
@@ -24188,7 +24200,7 @@
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Champion's Earthshaker (2/6)",
+     "set": "Champion's Earthshaker (1/6)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135035",
@@ -24212,33 +24224,34 @@
     },
     {
      "slot": "CHEST",
-     "id": 272625,
-     "name": "Premier Linked Hauberk",
+     "id": 13944,
+     "name": "Tombstone Breastplate",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "+10 Stamina",
-     "enchantId": 1892,
-     "set": "Champion's Earthshaker (2/6)",
-     "ilvl": 60,
+     "subclass": "Leather",
+     "enchant": "Intellect +10",
+     "enchantId": 1893,
+     "set": null,
+     "ilvl": 62,
      "modelSlot": 5,
-     "icon": "132638",
-     "display": 27282
+     "modelItem": 279173,
+     "icon": "132639",
+     "display": 744643
     },
     {
      "slot": "WAIST",
-     "id": 272540,
-     "name": "Premier Legionnaire's Linked Waistband",
-     "quality": "EPIC",
+     "id": 22242,
+     "name": "Verek's Leash",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 65,
+     "ilvl": 56,
      "modelSlot": 6,
      "modelItem": 16673,
-     "icon": "132503",
+     "icon": "132507",
      "display": 31413
     },
     {
@@ -24274,18 +24287,19 @@
     },
     {
      "slot": "WRIST",
-     "id": 272541,
-     "name": "Premier Legionnaire's Linked Bracers",
-     "quality": "EPIC",
+     "id": 12966,
+     "name": "Blackmist Armguards",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Stamina +9",
-     "enchantId": 1886,
+     "subclass": "Leather",
+     "enchant": "Intellect +7",
+     "enchantId": 1883,
      "set": null,
-     "ilvl": 65,
+     "ilvl": 63,
      "modelSlot": 9,
-     "icon": "132615",
-     "display": 30362
+     "modelItem": 277222,
+     "icon": "132606",
+     "display": 743318
     },
     {
      "slot": "HANDS",
@@ -24344,16 +24358,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 14022,
-     "name": "Barov Peasant Caller",
+     "id": 13965,
+     "name": "Blackhand's Breadth",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 62,
-     "icon": "133706"
+     "ilvl": 63,
+     "icon": "133604"
     },
     {
      "slot": "BACK",
@@ -24416,7 +24430,7 @@
      "display": 748878
     }
    ],
-   "ilvl": 61,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/54/5902390-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/54/5902390-avatar.jpg",
    "spec": {
@@ -24542,14 +24556,14 @@
      "weaker": true
     },
     "WRIST": {
-     "name": "Superior Strength",
-     "gives": "Strength +9",
+     "name": "Greater Spellpower",
+     "gives": "Healing and Spell Damage +16",
      "weaker": true
     },
     "HANDS": {
-     "name": "Minor Haste",
-     "gives": "Haste +1%",
-     "differs": true
+     "name": "Lesser Strength",
+     "gives": "Strength +15",
+     "weaker": true
     },
     "LEGS": {
      "name": "Arcanum of Rapidity",
@@ -24557,9 +24571,8 @@
      "differs": true
     },
     "FEET": {
-     "name": "Greater Agility",
-     "gives": "Agility +7",
-     "weaker": true
+     "name": "Speed",
+     "differs": true
     },
     "MAIN_HAND": {
      "name": "Crusader"
@@ -24576,7 +24589,7 @@
     "FEET",
     "MAIN_HAND"
    ],
-   "score": 0.8092,
+   "score": 0.8239,
    "sim": "shaman/enhancement"
   },
   {
@@ -26113,7 +26126,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-07T23:17:22.807Z",
+    "at": "2026-12-08T00:17:24.649Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27373,85 +27386,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-12-06T19:17:31.632Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrtryne-daddystate": 60,
-    "baal-roch": 37,
-    "bikso-corpserun": 60,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 36,
-    "ekta-pus": 36,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "ex-feris": 36,
-    "ex-lue": 35,
-    "ex-nocte": 26,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 55,
-    "faxe-kandi": 27,
-    "fez-kriger": 21,
-    "fezeles-il": 60,
-    "flexi-jr": 57,
-    "frosted-inflames": 13,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 25,
-    "gnar-jungle": 36,
-    "grieg-orius": 39,
-    "grimgors-ardboyz": 37,
-    "grisner-lifestomper": 60,
-    "gul-vik": 27,
-    "gull-salami": 35,
-    "henth-eh": 60,
-    "hj%C3%B8rdis-skaar": 18,
-    "hvetemel-gibson": 30,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 55,
-    "kefir-peon": 55,
-    "kefir-warrior": 55,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "lib-nes": 47,
-    "lib-nis": 60,
-    "l%C3%B8nne-bue": 13,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 27,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 54,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 46,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 34,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 58,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 55,
-    "senpraks-hammer": 38,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 58,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "wayover-time": 58,
-    "went-raw": 47
-   }
-  },
   {
    "at": "2026-12-06T23:17:38.814Z",
    "levels": {
