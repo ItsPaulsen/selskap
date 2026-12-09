@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-09T13:17:31.942Z",
- "checkedAt": "2026-12-09T13:17:31.942Z",
+ "updatedAt": "2026-12-09T14:17:39.589Z",
+ "checkedAt": "2026-12-09T14:17:39.589Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2548,7 +2548,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T13:17:30.274Z",
+    "at": "2026-12-09T14:17:36.720Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -10589,7 +10589,7 @@
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Champion's Pursuit (4/6)",
+     "set": "Champion's Pursuit (2/6)",
      "ilvl": 60,
      "icon": "135032"
     },
@@ -10644,7 +10644,7 @@
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Champion's Pursuit (4/6)",
+     "set": "Champion's Pursuit (2/6)",
      "ilvl": 60,
      "modelSlot": 7,
      "modelItem": 279175,
@@ -10653,48 +10653,48 @@
     },
     {
      "slot": "FEET",
-     "id": 272496,
-     "name": "Premier Chain Boots",
-     "quality": "RARE",
+     "id": 272534,
+     "name": "Premier Centurion's Chain Sabatons",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Champion's Pursuit (4/6)",
-     "ilvl": 60,
+     "set": "Warlord's Pursuit (2/6)",
+     "ilvl": 65,
      "modelSlot": 8,
      "modelItem": 279176,
-     "icon": "132539",
+     "icon": "132587",
      "display": 744640
     },
     {
      "slot": "WRIST",
-     "id": 226885,
-     "name": "Beastmaster's Bindings",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "+9 Agility",
-     "enchantId": 7656,
-     "set": "Beastmaster Armor (1/8)",
-     "ilvl": 65,
-     "modelSlot": 9,
-     "modelItem": 226885,
-     "icon": "132616",
-     "display": 34647
-    },
-    {
-     "slot": "HANDS",
-     "id": 272495,
-     "name": "Premier Chain Gauntlets",
-     "quality": "RARE",
+     "id": 272535,
+     "name": "Premier Legionnaire's Chain Wristguards",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Champion's Pursuit (4/6)",
-     "ilvl": 60,
-     "icon": "132951"
+     "set": null,
+     "ilvl": 65,
+     "modelSlot": 9,
+     "modelItem": 226885,
+     "icon": "132615",
+     "display": 34647
+    },
+    {
+     "slot": "HANDS",
+     "id": 272536,
+     "name": "Premier Champion's Chain Gloves",
+     "quality": "EPIC",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Warlord's Pursuit (2/6)",
+     "ilvl": 65,
+     "icon": "132945"
     },
     {
      "slot": "FINGER_1",
@@ -10824,7 +10824,7 @@
      "since": "2026-12-08T11:17:20.105Z"
     }
    },
-   "ilvl": 61,
+   "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-avatar.jpg",
    "spec": {
@@ -10975,7 +10975,7 @@
     "OFF_HAND",
     "RANGED"
    ],
-   "score": 0.9045,
+   "score": 0.9065,
    "sim": "hunter/dps"
   },
   {
@@ -14434,7 +14434,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T13:17:30.274Z",
+    "at": "2026-12-09T14:17:36.720Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14794,13 +14794,186 @@
    "classId": 11,
    "raceId": 6,
    "rank": 3,
-   "gear": null,
+   "gear": [
+    {
+     "slot": "CHEST",
+     "id": 2961,
+     "name": "Burnt Leather Vest",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
+     "set": null,
+     "ilvl": null,
+     "modelSlot": 5,
+     "icon": "135013",
+     "display": 16875
+    },
+    {
+     "slot": "WAIST",
+     "id": 281266,
+     "name": "Furred Belt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 8,
+     "modelSlot": 6,
+     "icon": "132492",
+     "display": 4591
+    },
+    {
+     "slot": "LEGS",
+     "id": 15303,
+     "name": "Grizzly Pants of Spirit",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
+     "set": null,
+     "ilvl": null,
+     "modelSlot": 7,
+     "icon": "134589",
+     "display": 5947
+    },
+    {
+     "slot": "FEET",
+     "id": 1367,
+     "name": "Ragged Leather Boots",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
+     "set": null,
+     "ilvl": 3,
+     "modelSlot": 8,
+     "icon": "132540",
+     "display": 4463
+    },
+    {
+     "slot": "WRIST",
+     "id": 7281,
+     "name": "Light Leather Bracers",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 14,
+     "modelSlot": 9,
+     "icon": "132603",
+     "display": 14002
+    },
+    {
+     "slot": "HANDS",
+     "id": 10636,
+     "name": "Nomadic Gloves",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": "Stamina +1 and Armor +8",
+     "enchantId": 15,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 10,
+     "icon": "132939",
+     "display": 9366
+    },
+    {
+     "slot": "BACK",
+     "id": 4963,
+     "name": "Thunderhorn Cloak",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 8,
+     "modelSlot": 16,
+     "icon": "133755",
+     "display": 23071
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 4566,
+     "name": "Sturdy Quarterstaff of the Boar",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Staff",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 13,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135145",
+     "display": 20420
+    }
+   ],
    "ilvl": null,
-   "render": null,
-   "avatar": null,
-   "spec": null,
-   "talents": [],
-   "look": null
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/231/191470055-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/231/191470055-avatar.jpg",
+   "spec": {
+    "name": "Feral",
+    "trees": "Feral Combat 4"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Feral",
+     "points": {
+      "Feral Combat": 4
+     },
+     "taken": {
+      "134399": 4
+     }
+    }
+   ],
+   "look": {
+    "race": 6,
+    "female": true,
+    "custom": [
+     [
+      74,
+      1121
+     ],
+     [
+      77,
+      1153
+     ],
+     [
+      78,
+      1161
+     ],
+     [
+      79,
+      1172
+     ],
+     [
+      379,
+      1136
+     ],
+     [
+      647,
+      7286
+     ],
+     [
+      673,
+      7433
+     ],
+     [
+      805,
+      9019
+     ]
+    ]
+   }
   },
   {
    "id": 6873801,
@@ -15513,7 +15686,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T13:17:30.274Z",
+    "at": "2026-12-09T14:17:36.720Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16991,7 +17164,7 @@
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Champion's Pursuit (2/6)",
+     "set": "Champion's Pursuit (3/6)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135032",
@@ -17014,34 +17187,33 @@
     },
     {
      "slot": "CHEST",
-     "id": 252483,
-     "name": "Dawn Armor",
-     "quality": "EPIC",
+     "id": 272490,
+     "name": "Premier Chain Breastplate",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "All Stats +3",
-     "enchantId": 928,
-     "set": null,
-     "ilvl": 61,
+     "subclass": "Mail",
+     "enchant": "Attack Power +8 and Armor +32",
+     "enchantId": 8488,
+     "set": "Champion's Pursuit (3/6)",
+     "ilvl": 60,
      "modelSlot": 5,
-     "modelItem": 271753,
-     "icon": "132723",
-     "display": 735665
+     "icon": "132626",
+     "display": 30365
     },
     {
      "slot": "WAIST",
-     "id": 272397,
-     "name": "Ranger's Belt",
+     "id": 272537,
+     "name": "Premier Legionnaire's Chain Girdle",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
+     "ilvl": 65,
      "modelSlot": 6,
-     "icon": "132514",
-     "display": 34646
+     "icon": "132503",
+     "display": 30364
     },
     {
      "slot": "LEGS",
@@ -17060,33 +17232,33 @@
     },
     {
      "slot": "FEET",
-     "id": 13967,
-     "name": "Windreaver Greaves",
-     "quality": "RARE",
+     "id": 272534,
+     "name": "Premier Centurion's Chain Sabatons",
+     "quality": "EPIC",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Warlord's Pursuit (1/6)",
+     "ilvl": 65,
+     "modelSlot": 8,
+     "icon": "132587",
+     "display": 32124
+    },
+    {
+     "slot": "WRIST",
+     "id": 272535,
+     "name": "Premier Legionnaire's Chain Wristguards",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "modelSlot": 8,
-     "icon": "132585",
-     "display": 28604
-    },
-    {
-     "slot": "WRIST",
-     "id": 18375,
-     "name": "Bracers of the Eclipse",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "+9 Agility",
-     "enchantId": 7656,
-     "set": null,
-     "ilvl": 62,
+     "ilvl": 65,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 18331
+     "icon": "132615",
+     "display": 30362
     },
     {
      "slot": "HANDS",
@@ -17097,7 +17269,7 @@
      "subclass": "Mail",
      "enchant": "Agility +10",
      "enchantId": 8206,
-     "set": "Champion's Pursuit (2/6)",
+     "set": "Champion's Pursuit (3/6)",
      "ilvl": 60,
      "modelSlot": 10,
      "icon": "132951",
@@ -17236,38 +17408,11 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/225/2522593-avatar.jpg",
    "spec": {
     "name": "Marksmanship",
-    "trees": "Marksmanship 33, Survival 13, Beast Mastery 5"
+    "trees": "Marksmanship 32, Survival 19"
    },
    "talents": [
     {
      "active": true,
-     "name": "Marksmanship",
-     "points": {
-      "Marksmanship": 33,
-      "Survival": 13,
-      "Beast Mastery": 5
-     },
-     "taken": {
-      "134422": 5,
-      "134452": 3,
-      "134457": 5,
-      "134461": 5,
-      "134462": 1,
-      "134463": 5,
-      "134464": 2,
-      "134466": 1,
-      "134467": 5,
-      "134469": 1,
-      "134470": 2,
-      "134472": 1,
-      "134473": 5,
-      "134474": 2,
-      "134476": 5,
-      "142622": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Marksmanship",
      "points": {
       "Marksmanship": 32,
@@ -17289,6 +17434,33 @@
       "134470": 2,
       "134472": 1,
       "134473": 5,
+      "134476": 5,
+      "142622": 3
+     }
+    },
+    {
+     "active": false,
+     "name": "Marksmanship",
+     "points": {
+      "Marksmanship": 33,
+      "Survival": 13,
+      "Beast Mastery": 5
+     },
+     "taken": {
+      "134422": 5,
+      "134452": 3,
+      "134457": 5,
+      "134461": 5,
+      "134462": 1,
+      "134463": 5,
+      "134464": 2,
+      "134466": 1,
+      "134467": 5,
+      "134469": 1,
+      "134470": 2,
+      "134472": 1,
+      "134473": 5,
+      "134474": 2,
       "134476": 5,
       "142622": 3
      }
@@ -17976,7 +18148,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T13:17:30.274Z",
+    "at": "2026-12-09T14:17:36.720Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20984,7 +21156,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T13:17:30.274Z",
+    "at": "2026-12-09T14:17:36.720Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22340,7 +22512,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T13:17:30.274Z",
+    "at": "2026-12-09T14:17:36.720Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25759,8 +25931,8 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Attack Speed +1%",
+     "enchantId": 2543,
      "set": null,
      "ilvl": 61,
      "modelSlot": 1,
@@ -26568,7 +26740,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T13:17:30.274Z",
+    "at": "2026-12-09T14:17:36.720Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27840,86 +28012,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-12-08T10:17:39.481Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrtryne-daddystate": 60,
-    "baal-roch": 37,
-    "bikso-corpserun": 60,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 39,
-    "ekta-pus": 39,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "etisham-eti": 9,
-    "ex-feris": 37,
-    "ex-lue": 35,
-    "ex-nocte": 26,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 56,
-    "faxe-kandi": 27,
-    "fez-kriger": 21,
-    "fezeles-il": 60,
-    "flexi-jr": 57,
-    "frosted-inflames": 13,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 25,
-    "gnar-jungle": 37,
-    "grieg-orius": 42,
-    "grimgors-ardboyz": 37,
-    "grisner-lifestomper": 60,
-    "gul-vik": 28,
-    "gull-salami": 38,
-    "henth-eh": 60,
-    "hj%C3%B8rdis-skaar": 18,
-    "hvetemel-gibson": 30,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 55,
-    "kefir-peon": 56,
-    "kefir-warrior": 57,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "lib-nes": 47,
-    "lib-nis": 60,
-    "l%C3%B8nne-bue": 16,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 27,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 56,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 47,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 34,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 60,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 58,
-    "senpraks-hammer": 39,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 59,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "wayover-time": 60,
-    "went-raw": 49
-   }
-  },
   {
    "at": "2026-12-08T14:17:35.767Z",
    "levels": {
