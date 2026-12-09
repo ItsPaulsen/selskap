@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-09T11:17:25.054Z",
- "checkedAt": "2026-12-09T11:17:25.054Z",
+ "updatedAt": "2026-12-09T12:17:25.743Z",
+ "checkedAt": "2026-12-09T12:17:25.743Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1720,7 +1720,7 @@
      "subclass": "Sword",
      "enchant": "Crusader",
      "enchantId": 1900,
-     "set": "Dal'Rend's Arms (2/2)",
+     "set": "Dal'Rend's Arms (1/2)",
      "ilvl": 63,
      "modelSlot": 21,
      "icon": "135353",
@@ -1728,18 +1728,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 12939,
-     "name": "Dal'Rend's Tribal Guardian",
+     "id": 12602,
+     "name": "Draconian Deflector",
      "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": "Crusader",
-     "enchantId": 1900,
-     "set": "Dal'Rend's Arms (2/2)",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": "Stamina +9",
+     "enchantId": 1886,
+     "set": null,
      "ilvl": 63,
-     "modelSlot": 22,
-     "icon": "135350",
-     "display": 25647
+     "modelSlot": 14,
+     "icon": "134966",
+     "display": 23419
     },
     {
      "slot": "RANGED",
@@ -1768,45 +1768,22 @@
      "icon": "132169"
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 13209,
+     "since": "2026-12-09T12:17:18.795Z"
+    }
+   },
    "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/52/9200180-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/52/9200180-avatar.jpg",
    "spec": {
-    "name": "Fury",
-    "trees": "Fury 34, Arms 17"
+    "name": "Protection",
+    "trees": "Protection 31, Fury 16, Arms 4"
    },
    "talents": [
     {
      "active": true,
-     "name": "Fury",
-     "points": {
-      "Fury": 34,
-      "Arms": 17
-     },
-     "taken": {
-      "135458": 1,
-      "135459": 3,
-      "135461": 1,
-      "135462": 4,
-      "135463": 2,
-      "135464": 5,
-      "135468": 5,
-      "135470": 5,
-      "135478": 2,
-      "135481": 3,
-      "135482": 1,
-      "135483": 2,
-      "135484": 3,
-      "135485": 3,
-      "135487": 3,
-      "135489": 3,
-      "135508": 2,
-      "135509": 2,
-      "145966": 1
-     }
-    },
-    {
-     "active": false,
      "name": "Protection",
      "points": {
       "Protection": 31,
@@ -1831,6 +1808,35 @@
       "135506": 5,
       "135507": 5,
       "142602": 3,
+      "145966": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Fury",
+     "points": {
+      "Fury": 34,
+      "Arms": 17
+     },
+     "taken": {
+      "135458": 1,
+      "135459": 3,
+      "135461": 1,
+      "135462": 4,
+      "135463": 2,
+      "135464": 5,
+      "135468": 5,
+      "135470": 5,
+      "135478": 2,
+      "135481": 3,
+      "135482": 1,
+      "135483": 2,
+      "135484": 3,
+      "135485": 3,
+      "135487": 3,
+      "135489": 3,
+      "135508": 2,
+      "135509": 2,
       "145966": 1
      }
     }
@@ -2542,7 +2548,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T11:17:23.296Z",
+    "at": "2026-12-09T12:17:24.116Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14428,7 +14434,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T11:17:23.296Z",
+    "at": "2026-12-09T12:17:24.116Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15507,7 +15513,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T11:17:23.296Z",
+    "at": "2026-12-09T12:17:24.116Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17970,7 +17976,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T11:17:23.296Z",
+    "at": "2026-12-09T12:17:24.116Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20978,7 +20984,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T11:17:23.296Z",
+    "at": "2026-12-09T12:17:24.116Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22334,7 +22340,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T11:17:23.296Z",
+    "at": "2026-12-09T12:17:24.116Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26562,7 +26568,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T11:17:23.296Z",
+    "at": "2026-12-09T12:17:24.116Z",
     "gear": [
      {
       "slot": "HEAD",
