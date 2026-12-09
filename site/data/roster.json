@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-09T18:17:34.465Z",
- "checkedAt": "2026-12-09T18:17:34.465Z",
+ "updatedAt": "2026-12-09T19:17:24.893Z",
+ "checkedAt": "2026-12-09T19:17:24.893Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2548,7 +2548,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T18:17:31.428Z",
+    "at": "2026-12-09T19:17:24.148Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -10725,16 +10725,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13965,
-     "name": "Blackhand's Breadth",
+     "id": 280065,
+     "name": "Behemoth Bones",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133604"
+     "ilvl": 61,
+     "icon": "133718"
     },
     {
      "slot": "TRINKET_2",
@@ -10764,20 +10764,35 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 279910,
-     "name": "Beastslayer's Trident",
+     "id": 12940,
+     "name": "Dal'Rend's Sacred Charge",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Polearm",
-     "enchant": "Agility +25",
-     "enchantId": 2646,
+     "subclass": "Sword",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Dal'Rend's Arms (1/2)",
+     "ilvl": 63,
+     "modelSlot": 21,
+     "modelItem": 13246,
+     "icon": "135353",
+     "display": 23836
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 13368,
+     "name": "Bonescraper",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Dagger",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
      "ilvl": 62,
-     "twoHand": true,
-     "modelSlot": 17,
-     "modelItem": 280059,
-     "icon": "135127",
-     "display": 740101
+     "modelSlot": 22,
+     "modelItem": 13246,
+     "icon": "135648",
+     "display": 23836
     },
     {
      "slot": "RANGED",
@@ -10823,40 +10838,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-avatar.jpg",
    "spec": {
-    "name": "Beast Mastery",
-    "trees": "Beast Mastery 31, Marksmanship 20"
+    "name": "Survival",
+    "trees": "Survival 27, Beast Mastery 16, Marksmanship 8"
    },
    "talents": [
     {
      "active": true,
-     "name": "Beast Mastery",
-     "points": {
-      "Beast Mastery": 31,
-      "Marksmanship": 20
-     },
-     "taken": {
-      "134422": 5,
-      "134423": 1,
-      "134424": 5,
-      "134425": 2,
-      "134426": 1,
-      "134428": 1,
-      "134429": 5,
-      "134431": 5,
-      "134432": 1,
-      "134434": 2,
-      "134437": 2,
-      "134438": 1,
-      "134467": 4,
-      "134469": 1,
-      "134470": 2,
-      "134473": 5,
-      "134476": 5,
-      "134478": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Survival",
      "points": {
       "Survival": 27,
@@ -10882,6 +10869,34 @@
       "134476": 5,
       "142606": 2,
       "142607": 5
+     }
+    },
+    {
+     "active": false,
+     "name": "Beast Mastery",
+     "points": {
+      "Beast Mastery": 31,
+      "Marksmanship": 20
+     },
+     "taken": {
+      "134422": 5,
+      "134423": 1,
+      "134424": 5,
+      "134425": 2,
+      "134426": 1,
+      "134428": 1,
+      "134429": 5,
+      "134431": 5,
+      "134432": 1,
+      "134434": 2,
+      "134437": 2,
+      "134438": 1,
+      "134467": 4,
+      "134469": 1,
+      "134470": 2,
+      "134473": 5,
+      "134476": 5,
+      "134478": 3
      }
     }
    ],
@@ -10917,8 +10932,9 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Lesser Arcane Amalgamation",
-     "gives": "Agility +8"
+     "name": "Arcanum of Rapidity",
+     "gives": "Attack Speed +1%",
+     "differs": true
     },
     "NECK": {
      "name": "Agility",
@@ -10938,20 +10954,24 @@
      "gives": "Agility +9"
     },
     "HANDS": {
-     "name": "Greater Agility",
-     "gives": "Agility +10"
+     "name": "Minor Haste",
+     "gives": "Haste +1%",
+     "differs": true
     },
     "LEGS": {
-     "name": "Lesser Arcane Amalgamation",
-     "gives": "Agility +8",
-     "weaker": true
+     "name": "Arcanum of Rapidity",
+     "gives": "Attack Speed +1%",
+     "differs": true
     },
     "FEET": {
      "name": "Minor Speed"
     },
     "MAIN_HAND": {
+     "name": "Crusader"
+    },
+    "OFF_HAND": {
      "name": "Agility",
-     "gives": "Agility +25"
+     "gives": "Agility +15"
     },
     "RANGED": {
      "name": "Sniper Scope",
@@ -10971,7 +10991,7 @@
     "OFF_HAND",
     "RANGED"
    ],
-   "score": 0.9954,
+   "score": 0.9797,
    "sim": "hunter/dps"
   },
   {
@@ -12712,7 +12732,7 @@
    "id": 3482596,
    "name": "Kala Lala",
    "slug": "kala-lala",
-   "level": 55,
+   "level": 56,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -14430,7 +14450,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T18:17:31.428Z",
+    "at": "2026-12-09T19:17:24.148Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15681,7 +15701,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T18:17:31.428Z",
+    "at": "2026-12-09T19:17:24.148Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18143,7 +18163,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T18:17:31.428Z",
+    "at": "2026-12-09T19:17:24.148Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19725,7 +19745,7 @@
    "id": 14113094,
    "name": "Moonkyd Luffy",
    "slug": "moonkyd-luffy",
-   "level": 48,
+   "level": 49,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -21146,7 +21166,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T18:17:31.428Z",
+    "at": "2026-12-09T19:17:24.148Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21693,18 +21713,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 13529,
-     "name": "Husk of Nerub'enkan",
+     "id": 12602,
+     "name": "Draconian Deflector",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Shield",
      "enchant": "Mithril Spike (16-20)",
      "enchantId": 463,
      "set": null,
-     "ilvl": 61,
+     "ilvl": 63,
      "modelSlot": 14,
-     "icon": "134948",
-     "display": 2456
+     "icon": "134966",
+     "display": 23419
     },
     {
      "slot": "RANGED",
@@ -22518,7 +22538,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T18:17:31.428Z",
+    "at": "2026-12-09T19:17:24.148Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25221,7 +25241,7 @@
    "id": 6660414,
    "name": "Thomas Andre",
    "slug": "thomas-andre",
-   "level": 59,
+   "level": 60,
    "classId": 8,
    "raceId": 8,
    "rank": 3,
@@ -26738,7 +26758,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T18:17:31.428Z",
+    "at": "2026-12-09T19:17:24.148Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27039,6 +27059,22 @@
    ],
    "score": 0.8147,
    "sim": "paladin/retribution"
+  },
+  {
+   "id": 185673084,
+   "name": "Tsar Ill",
+   "slug": "tsar-ill",
+   "level": 3,
+   "classId": 1,
+   "raceId": 2,
+   "rank": 3,
+   "gear": null,
+   "ilvl": null,
+   "render": null,
+   "avatar": null,
+   "spec": null,
+   "talents": [],
+   "look": null
   },
   {
    "id": 2586025,
@@ -27994,6 +28030,13 @@
    "type": "max",
    "slug": "saez-blink",
    "name": "Saez Blink"
+  },
+  {
+   "at": "2026-12-09T19:17:24.893Z",
+   "type": "max",
+   "slug": "thomas-andre",
+   "name": "Thomas Andre",
+   "reached": "2026-12-09T17:42:00.000Z"
   }
  ],
  "fame": {
@@ -28345,6 +28388,89 @@
     "tine-meieri": 60,
     "tore-pang": 60,
     "tsar-il": 60,
+    "wayover-time": 60,
+    "went-raw": 50
+   }
+  },
+  {
+   "at": "2026-12-09T19:17:24.893Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrtryne-daddystate": 60,
+    "baal-roch": 37,
+    "bikso-corpserun": 60,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 40,
+    "ekta-pus": 40,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "etisham-eti": 9,
+    "ex-feris": 37,
+    "ex-lue": 35,
+    "ex-nocte": 26,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 56,
+    "faxe-kandi": 28,
+    "fez-kriger": 21,
+    "fezeles-il": 60,
+    "flexi-jr": 57,
+    "frosted-inflames": 13,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 25,
+    "gnar-jungle": 38,
+    "grieg-orius": 42,
+    "grimgors-ardboyz": 37,
+    "grisner-lifestomper": 60,
+    "gul-vik": 28,
+    "gull-salami": 39,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 18,
+    "hvetemel-gibson": 30,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 56,
+    "kefir-peon": 58,
+    "kefir-warrior": 58,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "kose-ku": 10,
+    "lib-nes": 47,
+    "lib-nis": 60,
+    "l%C3%B8nne-bue": 20,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 56,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 49,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 34,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 60,
+    "quezter-forever": 18,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 60,
+    "senpraks-hammer": 39,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 60,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "tsar-ill": 3,
     "wayover-time": 60,
     "went-raw": 50
    }
