@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-09T15:17:29.287Z",
- "checkedAt": "2026-12-09T15:17:29.287Z",
+ "updatedAt": "2026-12-09T16:17:25.873Z",
+ "checkedAt": "2026-12-09T16:17:25.873Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2548,7 +2548,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T15:17:28.306Z",
+    "at": "2026-12-09T16:17:24.231Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14435,7 +14435,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T15:17:28.306Z",
+    "at": "2026-12-09T16:17:24.231Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15687,7 +15687,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T15:17:28.306Z",
+    "at": "2026-12-09T16:17:24.231Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18149,7 +18149,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T15:17:28.306Z",
+    "at": "2026-12-09T16:17:24.231Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21157,7 +21157,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T15:17:28.306Z",
+    "at": "2026-12-09T16:17:24.231Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21411,8 +21411,8 @@
      "gives": "Stamina +8"
     },
     "NECK": {
-     "name": "Strength",
-     "gives": "Strength +5",
+     "name": "Lesser Deflection",
+     "gives": "Defense Rating +5",
      "weaker": true
     },
     "BACK": {
@@ -21426,8 +21426,9 @@
      "weaker": true
     },
     "WRIST": {
-     "name": "Greater Stamina",
-     "gives": "Stamina +9"
+     "name": "Superior Deflection",
+     "gives": "Defense Rating +9",
+     "weaker": true
     },
     "HANDS": {
      "name": "Rugged Armor Kit",
@@ -21459,7 +21460,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9259,
+   "score": 0.9349,
    "sim": "druid/feralbear"
   },
   {
@@ -22513,7 +22514,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T15:17:28.306Z",
+    "at": "2026-12-09T16:17:24.231Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24547,16 +24548,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 13098,
-     "name": "Painweaver Band",
+     "id": 272408,
+     "name": "Cutthroat's Signet",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133360"
+     "ilvl": 65,
+     "icon": "133343"
     },
     {
      "slot": "TRINKET_1",
@@ -24601,34 +24602,34 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 280068,
-     "name": "Bloody Claws of Attack",
-     "quality": "RARE",
+     "id": 811,
+     "name": "Axe of the Deep Woods",
+     "quality": "EPIC",
      "itemClass": 2,
-     "subclass": "Fist Weapon",
+     "subclass": "Axe",
      "enchant": "Crusader",
      "enchantId": 1900,
      "set": null,
-     "ilvl": 61,
+     "ilvl": 57,
      "modelSlot": 21,
      "modelItem": 15216,
-     "icon": "134294",
+     "icon": "132398",
      "display": 28530
     },
     {
      "slot": "OFF_HAND",
-     "id": 280012,
-     "name": "Talon of Tor'Rel",
+     "id": 13368,
+     "name": "Bonescraper",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Sword",
+     "subclass": "Dagger",
      "enchant": "Crusader",
      "enchantId": 1900,
      "set": null,
-     "ilvl": 63,
+     "ilvl": 62,
      "modelSlot": 22,
      "modelItem": 15216,
-     "icon": "135345",
+     "icon": "135648",
      "display": 28530
     },
     {
@@ -24658,12 +24659,6 @@
      "icon": "132382"
     }
    ],
-   "held": {
-    "TRINKET_1": {
-     "id": 13209,
-     "since": "2026-12-08T20:17:30.925Z"
-    }
-   },
    "ilvl": 59,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6940/237/11495149-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/237/11495149-avatar.jpg",
@@ -24706,33 +24701,35 @@
     },
     {
      "active": false,
-     "name": "Combat",
+     "name": "Subtlety",
      "points": {
-      "Combat": 35,
-      "Assassination": 16
+      "Subtlety": 31,
+      "Assassination": 12,
+      "Combat": 8
      },
      "taken": {
       "135238": 3,
-      "135245": 1,
-      "135246": 2,
-      "135250": 2,
+      "135248": 1,
       "135251": 3,
       "135252": 5,
-      "135254": 1,
-      "135256": 2,
-      "135257": 5,
-      "135258": 1,
-      "135260": 3,
-      "135262": 2,
-      "135266": 2,
       "135267": 3,
-      "135268": 1,
       "135269": 3,
-      "135270": 5,
       "135271": 2,
-      "135289": 2,
-      "138268": 1,
-      "145965": 2
+      "135273": 1,
+      "135275": 2,
+      "135276": 1,
+      "135278": 1,
+      "135280": 5,
+      "135282": 3,
+      "135283": 2,
+      "135284": 1,
+      "135285": 3,
+      "135286": 1,
+      "135287": 2,
+      "135290": 5,
+      "135291": 2,
+      "142618": 1,
+      "142619": 1
      }
     }
    ],
@@ -26741,7 +26738,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-09T15:17:28.306Z",
+    "at": "2026-12-09T16:17:24.231Z",
     "gear": [
      {
       "slot": "HEAD",
