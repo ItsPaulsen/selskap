@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-10T05:17:22.259Z",
- "checkedAt": "2026-12-10T05:17:22.259Z",
+ "updatedAt": "2026-12-10T06:17:28.801Z",
+ "checkedAt": "2026-12-10T06:17:28.801Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -429,7 +429,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T05:17:21.585Z",
+    "at": "2026-12-10T06:17:26.604Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -2526,7 +2526,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T05:17:21.585Z",
+    "at": "2026-12-10T06:17:26.604Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -7000,18 +7000,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 13404,
-     "name": "Mask of the Unforgiven",
-     "quality": "RARE",
+     "id": 226829,
+     "name": "Darkmantle Cap",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 57,
+     "enchant": "Agility +8",
+     "enchantId": 1508,
+     "set": "Darkmantle Armor (5/8)",
+     "ilvl": 60,
      "modelSlot": 1,
-     "icon": "133693",
-     "display": 745672
+     "icon": "133143",
+     "display": 34700
     },
     {
      "slot": "NECK",
@@ -7035,7 +7035,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Darkmantle Armor (4/8)",
+     "set": "Darkmantle Armor (5/8)",
      "ilvl": 65,
      "modelSlot": 3,
      "icon": "135038",
@@ -7058,32 +7058,32 @@
     },
     {
      "slot": "CHEST",
-     "id": 16721,
-     "name": "Shadowcraft Tunic",
-     "quality": "RARE",
+     "id": 226825,
+     "name": "Darkmantle Tunic",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (1/8)",
-     "ilvl": 63,
+     "set": "Darkmantle Armor (5/8)",
+     "ilvl": 60,
      "modelSlot": 5,
      "icon": "132722",
-     "display": 15607
+     "display": 34689
     },
     {
      "slot": "WAIST",
-     "id": 226832,
-     "name": "Darkmantle Belt",
-     "quality": "RARE",
+     "id": 272395,
+     "name": "Assassin's Waistguard",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Darkmantle Armor (4/8)",
-     "ilvl": 65,
+     "set": null,
+     "ilvl": 60,
      "modelSlot": 6,
-     "icon": "132492",
+     "icon": "132515",
      "display": 34699
     },
     {
@@ -7093,8 +7093,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Attack Power +10 and Armor +40",
-     "enchantId": 8491,
+     "enchant": "Agility +8",
+     "enchantId": 1508,
      "set": "Devilsaur Armor (2/2)",
      "ilvl": 60,
      "modelSlot": 7,
@@ -7110,7 +7110,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Darkmantle Armor (4/8)",
+     "set": "Darkmantle Armor (5/8)",
      "ilvl": 60,
      "modelSlot": 8,
      "icon": "132542",
@@ -7125,7 +7125,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Darkmantle Armor (4/8)",
+     "set": "Darkmantle Armor (5/8)",
      "ilvl": 65,
      "modelSlot": 9,
      "icon": "132606",
@@ -7148,16 +7148,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 9533,
-     "name": "Masons Fraternity Ring",
+     "id": 17713,
+     "name": "Blackstone Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
-     "icon": "133345"
+     "ilvl": 54,
+     "icon": "133359"
     },
     {
      "slot": "FINGER_2",
@@ -7187,16 +7187,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 11815,
-     "name": "Hand of Justice",
-     "quality": "RARE",
+     "id": 19289,
+     "name": "Darkmoon Card: Maelstrom",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
-     "icon": "133434"
+     "ilvl": 65,
+     "icon": "134491"
     },
     {
      "slot": "BACK",
@@ -7274,41 +7274,41 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/142/2716046-avatar.jpg",
    "spec": {
-    "name": "Combat",
-    "trees": "Combat 30, Assassination 21"
+    "name": "Subtlety",
+    "trees": "Subtlety 31, Assassination 12, Combat 8"
    },
    "talents": [
     {
      "active": true,
-     "name": "Combat",
+     "name": "Subtlety",
      "points": {
-      "Combat": 30,
-      "Assassination": 21
+      "Subtlety": 31,
+      "Assassination": 12,
+      "Combat": 8
      },
      "taken": {
       "135238": 3,
-      "135242": 1,
-      "135244": 4,
-      "135245": 1,
-      "135246": 2,
       "135248": 1,
-      "135250": 1,
       "135251": 3,
       "135252": 5,
-      "135256": 2,
-      "135257": 1,
-      "135258": 1,
-      "135260": 3,
-      "135262": 2,
-      "135266": 2,
       "135267": 3,
-      "135268": 1,
       "135269": 3,
-      "135270": 5,
       "135271": 2,
-      "135289": 2,
-      "138268": 1,
-      "145965": 2
+      "135273": 1,
+      "135275": 2,
+      "135276": 1,
+      "135278": 1,
+      "135280": 5,
+      "135282": 3,
+      "135283": 2,
+      "135284": 1,
+      "135285": 3,
+      "135286": 1,
+      "135287": 2,
+      "135290": 5,
+      "135291": 2,
+      "142618": 1,
+      "142619": 1
      }
     },
     {
@@ -7418,8 +7418,7 @@
     },
     "LEGS": {
      "name": "Lesser Arcane Amalgamation",
-     "gives": "Agility +8",
-     "weaker": true
+     "gives": "Agility +8"
     },
     "FEET": {
      "name": "Speed"
@@ -7443,7 +7442,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.8644,
+   "score": 0.9456,
    "sim": "rogue/dps"
   },
   {
@@ -14572,7 +14571,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T05:17:21.585Z",
+    "at": "2026-12-10T06:17:26.604Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16979,7 +16978,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T05:17:21.585Z",
+    "at": "2026-12-10T06:17:26.604Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18274,7 +18273,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T05:17:21.585Z",
+    "at": "2026-12-10T06:17:26.604Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21278,7 +21277,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T05:17:21.585Z",
+    "at": "2026-12-10T06:17:26.604Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22649,7 +22648,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T05:17:21.585Z",
+    "at": "2026-12-10T06:17:26.604Z",
     "gear": [
      {
       "slot": "HEAD",
