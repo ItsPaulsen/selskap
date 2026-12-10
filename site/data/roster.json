@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-10T13:17:29.932Z",
- "checkedAt": "2026-12-10T13:17:29.932Z",
+ "updatedAt": "2026-12-10T14:17:31.171Z",
+ "checkedAt": "2026-12-10T14:17:31.171Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -429,7 +429,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T13:17:29.046Z",
+    "at": "2026-12-10T14:17:28.665Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -2526,7 +2526,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T13:17:29.046Z",
+    "at": "2026-12-10T14:17:28.665Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -8087,18 +8087,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 10041,
-     "name": "Dreamweave Circlet",
+     "id": 16698,
+     "name": "Dreadmist Mask",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 50,
+     "set": "Dreadmist Raiment (1/8)",
+     "ilvl": 62,
      "modelSlot": 1,
      "modelItem": 16698,
-     "icon": "132767",
+     "icon": "133131",
      "display": 31263
     },
     {
@@ -8145,18 +8145,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 11924,
-     "name": "Robes of the Royal Crown",
+     "id": 14136,
+     "name": "Robe of Winter Night",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
+     "ilvl": 57,
      "modelSlot": 20,
      "modelItem": 14225,
-     "icon": "132657",
+     "icon": "132690",
      "display": 26053
     },
     {
@@ -8209,34 +8209,34 @@
     },
     {
      "slot": "WRIST",
-     "id": 254123,
-     "name": "Runecloth Cuffs",
-     "quality": "UNCOMMON",
+     "id": 16683,
+     "name": "Magister's Bindings",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
+     "set": "Magister's Regalia (1/8)",
      "ilvl": 57,
      "modelSlot": 9,
      "modelItem": 13409,
-     "icon": "132612",
+     "icon": "133365",
      "display": 11848
     },
     {
      "slot": "HANDS",
-     "id": 254101,
-     "name": "Black Gloves",
+     "id": 18407,
+     "name": "Felcloth Gloves",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
+     "ilvl": 62,
      "modelSlot": 10,
      "modelItem": 3308,
-     "icon": "132966",
+     "icon": "132953",
      "display": 11061
     },
     {
@@ -8267,19 +8267,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 51,
-     "icon": "134891"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 12930,
      "name": "Briarwood Reed",
      "quality": "RARE",
@@ -8290,6 +8277,19 @@
      "set": null,
      "ilvl": 60,
      "icon": "134413"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 51,
+     "icon": "134891"
     },
     {
      "slot": "BACK",
@@ -8351,44 +8351,22 @@
      "icon": "135471"
     }
    ],
-   "ilvl": 55,
+   "held": {
+    "TRINKET_1": {
+     "id": 274444,
+     "since": "2026-12-10T14:17:16.621Z"
+    }
+   },
+   "ilvl": 56,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/158/2401182-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/158/2401182-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 37, Discipline 14"
+    "trees": "Shadow Magic 31, Discipline 17, Holy 3"
    },
    "talents": [
     {
      "active": true,
-     "name": "Shadow Magic",
-     "points": {
-      "Shadow Magic": 37,
-      "Discipline": 14
-     },
-     "taken": {
-      "135347": 1,
-      "135348": 5,
-      "135349": 2,
-      "135350": 1,
-      "135351": 3,
-      "135353": 5,
-      "135354": 1,
-      "135355": 2,
-      "135356": 1,
-      "135359": 2,
-      "135360": 2,
-      "135361": 4,
-      "135363": 3,
-      "135367": 5,
-      "135373": 3,
-      "135374": 1,
-      "135379": 5,
-      "142597": 5
-     }
-    },
-    {
-     "active": false,
      "name": "Shadow Magic",
      "points": {
       "Shadow Magic": 31,
@@ -8417,6 +8395,34 @@
       "135379": 5,
       "135397": 3,
       "142597": 3
+     }
+    },
+    {
+     "active": false,
+     "name": "Shadow Magic",
+     "points": {
+      "Shadow Magic": 37,
+      "Discipline": 14
+     },
+     "taken": {
+      "135347": 1,
+      "135348": 5,
+      "135349": 2,
+      "135350": 1,
+      "135351": 3,
+      "135353": 5,
+      "135354": 1,
+      "135355": 2,
+      "135356": 1,
+      "135359": 2,
+      "135360": 2,
+      "135361": 4,
+      "135363": 3,
+      "135367": 5,
+      "135373": 3,
+      "135374": 1,
+      "135379": 5,
+      "142597": 5
      }
     }
    ],
@@ -8651,8 +8657,8 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 251534,
-     "name": "Gnarled Necromancer's Staff",
+     "id": 6505,
+     "name": "Crescent Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
@@ -8662,8 +8668,8 @@
      "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135153",
-     "display": 741073
+     "icon": "135141",
+     "display": 12286
     },
     {
      "slot": "RANGED",
@@ -10614,7 +10620,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/204/124211148-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 31, Restoration 5"
+    "trees": "Enhancement 31, Restoration 6"
    },
    "talents": [
     {
@@ -10622,10 +10628,11 @@
      "name": "Enhancement",
      "points": {
       "Enhancement": 31,
-      "Restoration": 5
+      "Restoration": 6
      },
      "taken": {
       "134190": 5,
+      "134196": 1,
       "134201": 1,
       "134202": 4,
       "134203": 2,
@@ -14572,7 +14579,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T13:17:29.045Z",
+    "at": "2026-12-10T14:17:28.665Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14979,18 +14986,18 @@
     },
     {
      "slot": "FEET",
-     "id": 1367,
-     "name": "Ragged Leather Boots",
-     "quality": "POOR",
+     "id": 15004,
+     "name": "Primal Boots",
+     "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 3,
+     "ilvl": 9,
      "modelSlot": 8,
-     "icon": "132540",
-     "display": 4463
+     "icon": "132542",
+     "display": 7537
     },
     {
      "slot": "WRIST",
@@ -16980,7 +16987,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T13:17:29.046Z",
+    "at": "2026-12-10T14:17:28.665Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18275,7 +18282,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T13:17:29.046Z",
+    "at": "2026-12-10T14:17:28.665Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21279,7 +21286,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T13:17:29.046Z",
+    "at": "2026-12-10T14:17:28.665Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23597,31 +23604,31 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 10033,
-     "name": "Red Mageweave Headband",
-     "quality": "UNCOMMON",
+     "id": 22267,
+     "name": "Spellweaver's Turban",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
+     "ilvl": 63,
      "modelSlot": 1,
-     "icon": "133694",
-     "display": 16396
+     "icon": "133164",
+     "display": 23410
     },
     {
      "slot": "NECK",
-     "id": 279833,
-     "name": "Courier's Clasp",
+     "id": 20037,
+     "name": "Arcane Crystal Pendant",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
-     "icon": "133302"
+     "ilvl": 52,
+     "icon": "134135"
     },
     {
      "slot": "SHOULDER",
@@ -23655,18 +23662,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 20642,
-     "name": "Antiquated Nobleman's Tunic",
+     "id": 15824,
+     "name": "Astoria Robes",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
-     "modelSlot": 5,
-     "icon": "132688",
-     "display": 4270
+     "ilvl": 59,
+     "modelSlot": 20,
+     "icon": "132648",
+     "display": 26513
     },
     {
      "slot": "WAIST",
@@ -23771,19 +23778,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 20036,
-     "name": "Fire Ruby",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 52,
-     "icon": "134085"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 260308,
      "name": "Hyjal Postal Clasp",
      "quality": "UNCOMMON",
@@ -23794,6 +23788,19 @@
      "set": null,
      "ilvl": 58,
      "icon": "959837"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 274648,
+     "name": "The Desert Rose",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 47,
+     "icon": "134128"
     },
     {
      "slot": "BACK",
@@ -23860,7 +23867,7 @@
      "since": "2026-12-08T14:17:16.646Z"
     }
    },
-   "ilvl": 52,
+   "ilvl": 53,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/149/3802773-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/149/3802773-avatar.jpg",
    "spec": {
