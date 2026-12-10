@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-10T18:18:25.812Z",
- "checkedAt": "2026-12-10T18:18:25.812Z",
+ "updatedAt": "2026-12-10T19:18:02.426Z",
+ "checkedAt": "2026-12-10T19:18:02.426Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -429,7 +429,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T18:18:22.794Z",
+    "at": "2026-12-10T19:18:01.213Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -1497,8 +1497,8 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Attack Speed +1%",
+     "enchantId": 2543,
      "set": null,
      "ilvl": 61,
      "modelSlot": 1,
@@ -2526,7 +2526,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T18:18:22.794Z",
+    "at": "2026-12-10T19:18:01.213Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14584,7 +14584,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T18:18:22.794Z",
+    "at": "2026-12-10T19:18:01.212Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17534,38 +17534,11 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/225/2522593-avatar.jpg",
    "spec": {
     "name": "Marksmanship",
-    "trees": "Marksmanship 32, Survival 19"
+    "trees": "Marksmanship 33, Survival 13, Beast Mastery 5"
    },
    "talents": [
     {
      "active": true,
-     "name": "Marksmanship",
-     "points": {
-      "Marksmanship": 32,
-      "Survival": 19
-     },
-     "taken": {
-      "134451": 1,
-      "134452": 3,
-      "134457": 5,
-      "134459": 5,
-      "134461": 5,
-      "134462": 1,
-      "134463": 5,
-      "134464": 2,
-      "134465": 1,
-      "134466": 1,
-      "134467": 5,
-      "134469": 1,
-      "134470": 2,
-      "134472": 1,
-      "134473": 5,
-      "134476": 5,
-      "142622": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Marksmanship",
      "points": {
       "Marksmanship": 33,
@@ -17587,6 +17560,33 @@
       "134472": 1,
       "134473": 5,
       "134474": 2,
+      "134476": 5,
+      "142622": 3
+     }
+    },
+    {
+     "active": false,
+     "name": "Marksmanship",
+     "points": {
+      "Marksmanship": 32,
+      "Survival": 19
+     },
+     "taken": {
+      "134451": 1,
+      "134452": 3,
+      "134457": 5,
+      "134459": 5,
+      "134461": 5,
+      "134462": 1,
+      "134463": 5,
+      "134464": 2,
+      "134465": 1,
+      "134466": 1,
+      "134467": 5,
+      "134469": 1,
+      "134470": 2,
+      "134472": 1,
+      "134473": 5,
       "134476": 5,
       "142622": 3
      }
@@ -18274,7 +18274,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T18:18:22.794Z",
+    "at": "2026-12-10T19:18:01.213Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21278,7 +21278,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T18:18:22.794Z",
+    "at": "2026-12-10T19:18:01.213Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26861,7 +26861,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T18:18:22.794Z",
+    "at": "2026-12-10T19:18:01.213Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -28164,88 +28164,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-12-09T15:17:29.287Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrtryne-daddystate": 60,
-    "baal-roch": 37,
-    "bikso-corpserun": 60,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 40,
-    "ekta-pus": 40,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "etisham-eti": 9,
-    "ex-feris": 37,
-    "ex-lue": 35,
-    "ex-nocte": 26,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 56,
-    "faxe-kandi": 28,
-    "fez-kriger": 21,
-    "fezeles-il": 60,
-    "flexi-jr": 57,
-    "frosted-inflames": 13,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 25,
-    "gnar-jungle": 38,
-    "grieg-orius": 42,
-    "grimgors-ardboyz": 37,
-    "grisner-lifestomper": 60,
-    "gul-vik": 28,
-    "gull-salami": 39,
-    "henth-eh": 60,
-    "hj%C3%B8rdis-skaar": 18,
-    "hvetemel-gibson": 30,
-    "iwearcape-irl": 60,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 55,
-    "kefir-peon": 58,
-    "kefir-warrior": 58,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "kose-ku": 10,
-    "lib-nes": 47,
-    "lib-nis": 60,
-    "l%C3%B8nne-bue": 20,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 27,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 56,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 48,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 34,
-    "penth-eh": 5,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 60,
-    "quezter-forever": 18,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 60,
-    "senpraks-hammer": 39,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 59,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "wayover-time": 60,
-    "went-raw": 50
-   }
-  },
   {
    "at": "2026-12-09T19:17:24.893Z",
    "levels": {
