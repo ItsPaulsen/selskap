@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-10T16:17:29.242Z",
- "checkedAt": "2026-12-10T16:17:29.242Z",
+ "updatedAt": "2026-12-10T17:17:33.414Z",
+ "checkedAt": "2026-12-10T17:17:33.414Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -429,7 +429,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T16:17:28.269Z",
+    "at": "2026-12-10T17:17:30.000Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -2526,7 +2526,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T16:17:28.269Z",
+    "at": "2026-12-10T17:17:30.000Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -8230,8 +8230,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +7",
+     "enchantId": 1887,
      "set": null,
      "ilvl": 62,
      "modelSlot": 10,
@@ -8747,7 +8747,7 @@
    "id": 116921483,
    "name": "Gnar Jungle",
    "slug": "gnar-jungle",
-   "level": 38,
+   "level": 39,
    "classId": 9,
    "raceId": 5,
    "rank": 3,
@@ -10363,7 +10363,7 @@
    "id": 124211148,
    "name": "Gull Salami",
    "slug": "gull-salami",
-   "level": 40,
+   "level": 41,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -14572,7 +14572,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T16:17:28.269Z",
+    "at": "2026-12-10T17:17:30.000Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16072,7 +16072,7 @@
    "id": 175109095,
    "name": "Lønne Bue",
    "slug": "l%C3%B8nne-bue",
-   "level": 20,
+   "level": 21,
    "classId": 3,
    "raceId": 6,
    "rank": 3,
@@ -16154,18 +16154,18 @@
     },
     {
      "slot": "FEET",
-     "id": 15012,
-     "name": "Lupine Slippers of Power",
+     "id": 11853,
+     "name": "Rambling Boots",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": null,
+     "ilvl": 18,
      "modelSlot": 8,
-     "icon": "132539",
-     "display": 3713
+     "icon": "132537",
+     "display": 10115
     },
     {
      "slot": "WRIST",
@@ -16225,18 +16225,18 @@
     },
     {
      "slot": "BACK",
-     "id": 10821,
-     "name": "Sower's Cloak",
+     "id": 5314,
+     "name": "Boar Hunter's Cape",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 20,
      "modelSlot": 16,
      "icon": "133762",
-     "display": 28298
+     "display": 23012
     },
     {
      "slot": "MAIN_HAND",
@@ -16286,19 +16286,20 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/231/175109095-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 11"
+    "trees": "Beast Mastery 12"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 11
+      "Beast Mastery": 12
      },
      "taken": {
       "134422": 5,
       "134432": 1,
       "134434": 2,
+      "134435": 1,
       "134437": 2,
       "134438": 1
      }
@@ -16980,7 +16981,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T16:17:28.269Z",
+    "at": "2026-12-10T17:17:30.000Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18275,7 +18276,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T16:17:28.269Z",
+    "at": "2026-12-10T17:17:30.000Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21279,7 +21280,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T16:17:28.269Z",
+    "at": "2026-12-10T17:17:30.000Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -28560,6 +28561,89 @@
     "lib-nes": 47,
     "lib-nis": 60,
     "l%C3%B8nne-bue": 20,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 56,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 49,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 34,
+    "penth-eh": 5,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 60,
+    "quezter-forever": 19,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 60,
+    "senpraks-hammer": 39,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 60,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "tsar-ill": 5,
+    "wayover-time": 60,
+    "went-raw": 51
+   }
+  },
+  {
+   "at": "2026-12-10T17:17:33.414Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrtryne-daddystate": 60,
+    "baal-roch": 37,
+    "bikso-corpserun": 60,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 41,
+    "ekta-pus": 41,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "etisham-eti": 10,
+    "ex-feris": 37,
+    "ex-lue": 35,
+    "ex-nocte": 27,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 56,
+    "faxe-kandi": 28,
+    "fez-kriger": 21,
+    "fezeles-il": 60,
+    "flexi-jr": 57,
+    "frosted-inflames": 13,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 25,
+    "gnar-jungle": 39,
+    "grieg-orius": 42,
+    "grimgors-ardboyz": 37,
+    "grisner-lifestomper": 60,
+    "gul-vik": 28,
+    "gull-salami": 41,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 18,
+    "hvetemel-gibson": 30,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 57,
+    "kefir-peon": 58,
+    "kefir-warrior": 58,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "kose-ku": 12,
+    "lib-nes": 47,
+    "lib-nis": 60,
+    "l%C3%B8nne-bue": 21,
     "l%C3%B8nne-mage": 10,
     "l%C3%B8nne-sirup": 60,
     "lucky-doomhowl": 60,
