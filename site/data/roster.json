@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-11T18:18:12.435Z",
- "checkedAt": "2026-12-11T18:18:12.435Z",
+ "updatedAt": "2026-12-11T19:18:05.920Z",
+ "checkedAt": "2026-12-11T19:18:05.920Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -208,16 +208,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 11815,
-     "name": "Hand of Justice",
+     "id": 20130,
+     "name": "Diamond Flask",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
-     "icon": "133434"
+     "ilvl": 52,
+     "icon": "132788"
     },
     {
      "slot": "TRINKET_2",
@@ -321,39 +321,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/172/2398380-avatar.jpg",
    "spec": {
-    "name": "Protection",
-    "trees": "Protection 32, Fury 15, Arms 4"
+    "name": "Fury",
+    "trees": "Fury 31, Protection 15, Arms 5"
    },
    "talents": [
     {
      "active": true,
-     "name": "Protection",
-     "points": {
-      "Protection": 32,
-      "Fury": 15,
-      "Arms": 4
-     },
-     "taken": {
-      "135462": 5,
-      "135468": 5,
-      "135470": 5,
-      "135488": 4,
-      "135490": 1,
-      "135492": 3,
-      "135493": 5,
-      "135495": 2,
-      "135496": 1,
-      "135497": 1,
-      "135500": 3,
-      "135501": 1,
-      "135502": 2,
-      "135506": 5,
-      "135507": 5,
-      "142602": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Fury",
      "points": {
       "Fury": 31,
@@ -379,6 +352,33 @@
       "135509": 2,
       "145863": 2,
       "145966": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Protection",
+     "points": {
+      "Protection": 32,
+      "Fury": 15,
+      "Arms": 4
+     },
+     "taken": {
+      "135462": 5,
+      "135468": 5,
+      "135470": 5,
+      "135488": 4,
+      "135490": 1,
+      "135492": 3,
+      "135493": 5,
+      "135495": 2,
+      "135496": 1,
+      "135497": 1,
+      "135500": 3,
+      "135501": 1,
+      "135502": 2,
+      "135506": 5,
+      "135507": 5,
+      "142602": 3
      }
     }
    ],
@@ -429,22 +429,22 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-10T20:18:13.715Z",
+    "at": "2026-12-11T19:18:02.399Z",
     "gear": [
      {
       "slot": "HEAD",
-      "id": 16731,
-      "name": "Helm of Valor",
-      "quality": "RARE",
+      "id": 12640,
+      "name": "Lionheart Helm",
+      "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": "Battlegear of Valor (5/8)",
-      "ilvl": 62,
+      "set": null,
+      "ilvl": 61,
       "modelSlot": 1,
-      "icon": "133070",
-      "display": 31284
+      "icon": "133138",
+      "display": 22855
      },
      {
       "slot": "NECK",
@@ -468,7 +468,7 @@
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": "Battlegear of Valor (5/8)",
+      "set": "Battlegear of Valor (3/8)",
       "ilvl": 60,
       "modelSlot": 3,
       "icon": "135061",
@@ -498,7 +498,7 @@
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": "Battlegear of Valor (5/8)",
+      "set": "Battlegear of Valor (3/8)",
       "ilvl": 63,
       "modelSlot": 5,
       "icon": "132738",
@@ -521,18 +521,18 @@
      },
      {
       "slot": "LEGS",
-      "id": 16732,
-      "name": "Legplates of Valor",
+      "id": 13498,
+      "name": "Handcrafted Mastersmith Leggings",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": "Battlegear of Valor (5/8)",
-      "ilvl": 61,
+      "set": null,
+      "ilvl": 60,
       "modelSlot": 7,
       "icon": "134584",
-      "display": 29963
+      "display": 24162
      },
      {
       "slot": "FEET",
@@ -543,7 +543,7 @@
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": "Battlegear of Valor (5/8)",
+      "set": "Battlegear of Valor (3/8)",
       "ilvl": 59,
       "modelSlot": 8,
       "icon": "132584",
@@ -607,29 +607,29 @@
      },
      {
       "slot": "TRINKET_1",
-      "id": 19141,
-      "name": "Luffa",
-      "quality": "UNCOMMON",
-      "itemClass": 4,
-      "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
-      "set": null,
-      "ilvl": 50,
-      "icon": "132911"
-     },
-     {
-      "slot": "TRINKET_2",
-      "id": 276743,
-      "name": "Fingerbreaker Stamp",
+      "id": 20130,
+      "name": "Diamond Flask",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 53,
-      "icon": "133597"
+      "ilvl": 52,
+      "icon": "132788"
+     },
+     {
+      "slot": "TRINKET_2",
+      "id": 22321,
+      "name": "Heart of Wyrmthalak",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 61,
+      "icon": "134084"
      },
      {
       "slot": "BACK",
@@ -651,8 +651,8 @@
       "quality": "RARE",
       "itemClass": 2,
       "subclass": "Axe",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "Crusader",
+      "enchantId": 1900,
       "set": null,
       "ilvl": 62,
       "modelSlot": 21,
@@ -770,7 +770,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.5387,
+   "score": 0.5994,
    "sim": "warrior/dps"
   },
   {
@@ -2526,7 +2526,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-11T18:18:04.737Z",
+    "at": "2026-12-11T19:18:02.399Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -10833,8 +10833,8 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Lotus Claw",
+     "enchantId": 8695,
      "set": "Warlord's Pursuit (2/6)",
      "ilvl": 65,
      "icon": "132945"
@@ -11087,7 +11087,8 @@
     },
     "HANDS": {
      "name": "Greater Agility",
-     "gives": "Agility +10"
+     "gives": "Agility +10",
+     "differs": true
     },
     "LEGS": {
      "name": "Lesser Arcane Amalgamation",
@@ -14577,7 +14578,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-11T18:18:04.737Z",
+    "at": "2026-12-11T19:18:02.399Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16120,33 +16121,33 @@
     },
     {
      "slot": "CHEST",
-     "id": 5341,
-     "name": "Spore-covered Tunic",
+     "id": 6473,
+     "name": "Armor of the Fang",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Embrace of the Viper (1/5)",
+     "ilvl": 23,
+     "modelSlot": 5,
+     "icon": "135020",
+     "display": 11840
+    },
+    {
+     "slot": "WAIST",
+     "id": 6581,
+     "name": "Scouting Belt of Stamina",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
-     "modelSlot": 5,
-     "icon": "135011",
-     "display": 7551
-    },
-    {
-     "slot": "WAIST",
-     "id": 14113,
-     "name": "Aboriginal Sash of Intellect",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
      "ilvl": null,
      "modelSlot": 6,
-     "icon": "132494",
-     "display": 7820
+     "icon": "132505",
+     "display": 14853
     },
     {
      "slot": "LEGS",
@@ -16267,16 +16268,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 3036,
-     "name": "Heavy Shortbow",
-     "quality": "UNCOMMON",
+     "id": 285347,
+     "name": "Alliance Outrunner Bow",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Bow",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": null,
-     "icon": "135500"
+     "ilvl": 27,
+     "icon": "135493"
     },
     {
      "slot": "AMMO",
@@ -16297,20 +16298,20 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/231/175109095-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 12"
+    "trees": "Beast Mastery 13"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 12
+      "Beast Mastery": 13
      },
      "taken": {
       "134422": 5,
       "134432": 1,
       "134434": 2,
-      "134435": 1,
+      "134435": 2,
       "134437": 2,
       "134438": 1
      }
@@ -16984,7 +16985,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-11T18:18:04.737Z",
+    "at": "2026-12-11T19:18:02.399Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18265,7 +18266,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-11T18:18:04.737Z",
+    "at": "2026-12-11T19:18:02.399Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21265,7 +21266,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-11T18:18:04.737Z",
+    "at": "2026-12-11T19:18:02.399Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22637,7 +22638,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-11T18:18:04.737Z",
+    "at": "2026-12-11T19:18:02.399Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23060,16 +23061,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 275043,
-     "name": "Bloodmaster's Ring",
+     "id": 12545,
+     "name": "Eye of Orgrimmar",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
-     "icon": "133367"
+     "ilvl": 60,
+     "icon": "133347"
     },
     {
      "slot": "FINGER_2",
@@ -23182,7 +23183,7 @@
      "icon": "135026"
     }
    ],
-   "ilvl": 59,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-avatar.jpg",
    "spec": {
@@ -23340,7 +23341,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.7952,
+   "score": 0.819,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -27176,7 +27177,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-11T18:18:04.737Z",
+    "at": "2026-12-11T19:18:02.399Z",
     "gear": [
      {
       "slot": "HEAD",
