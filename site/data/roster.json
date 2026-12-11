@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-11T19:18:05.920Z",
- "checkedAt": "2026-12-11T19:18:05.920Z",
+ "updatedAt": "2026-12-11T20:18:03.051Z",
+ "checkedAt": "2026-12-11T20:18:03.051Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -208,16 +208,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 20130,
-     "name": "Diamond Flask",
-     "quality": "RARE",
+     "id": 17774,
+     "name": "Mark of the Chosen",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 52,
-     "icon": "132788"
+     "ilvl": 48,
+     "icon": "133441"
     },
     {
      "slot": "TRINKET_2",
@@ -317,16 +317,43 @@
      "icon": "135661"
     }
    ],
-   "ilvl": 61,
+   "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/172/2398380-avatar.jpg",
    "spec": {
-    "name": "Fury",
-    "trees": "Fury 31, Protection 15, Arms 5"
+    "name": "Protection",
+    "trees": "Protection 32, Fury 15, Arms 4"
    },
    "talents": [
     {
      "active": true,
+     "name": "Protection",
+     "points": {
+      "Protection": 32,
+      "Fury": 15,
+      "Arms": 4
+     },
+     "taken": {
+      "135462": 5,
+      "135468": 5,
+      "135470": 5,
+      "135488": 4,
+      "135490": 1,
+      "135492": 3,
+      "135493": 5,
+      "135495": 2,
+      "135496": 1,
+      "135497": 1,
+      "135500": 3,
+      "135501": 1,
+      "135502": 2,
+      "135506": 5,
+      "135507": 5,
+      "142602": 3
+     }
+    },
+    {
+     "active": false,
      "name": "Fury",
      "points": {
       "Fury": 31,
@@ -352,33 +379,6 @@
       "135509": 2,
       "145863": 2,
       "145966": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Protection",
-     "points": {
-      "Protection": 32,
-      "Fury": 15,
-      "Arms": 4
-     },
-     "taken": {
-      "135462": 5,
-      "135468": 5,
-      "135470": 5,
-      "135488": 4,
-      "135490": 1,
-      "135492": 3,
-      "135493": 5,
-      "135495": 2,
-      "135496": 1,
-      "135497": 1,
-      "135500": 3,
-      "135501": 1,
-      "135502": 2,
-      "135506": 5,
-      "135507": 5,
-      "142602": 3
      }
     }
    ],
@@ -2526,7 +2526,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-11T19:18:02.399Z",
+    "at": "2026-12-11T20:18:00.151Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -12053,16 +12053,16 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 22267,
-     "name": "Spellweaver's Turban",
-     "quality": "RARE",
+     "id": 226935,
+     "name": "Sorcerer's Crown",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 63,
-     "icon": "133164"
+     "set": "Sorcerer's Regalia (6/8)",
+     "ilvl": 60,
+     "icon": "132768"
     },
     {
      "slot": "NECK",
@@ -12086,7 +12086,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Sorcerer's Regalia (5/8)",
+     "set": "Sorcerer's Regalia (6/8)",
      "ilvl": 65,
      "modelSlot": 3,
      "modelItem": 11782,
@@ -12145,7 +12145,7 @@
      "subclass": "Cloth",
      "enchant": "Spell Power +5 and Armor +32",
      "enchantId": 8489,
-     "set": "Sorcerer's Regalia (5/8)",
+     "set": "Sorcerer's Regalia (6/8)",
      "ilvl": 66,
      "modelSlot": 7,
      "icon": "134586",
@@ -12160,7 +12160,7 @@
      "subclass": "Cloth",
      "enchant": "Spell Power +6 and Armor +40",
      "enchantId": 8492,
-     "set": "Sorcerer's Regalia (5/8)",
+     "set": "Sorcerer's Regalia (6/8)",
      "ilvl": 60,
      "modelSlot": 8,
      "icon": "132536",
@@ -12175,7 +12175,7 @@
      "subclass": "Cloth",
      "enchant": "+16 Spell Power",
      "enchantId": 7665,
-     "set": "Sorcerer's Regalia (5/8)",
+     "set": "Sorcerer's Regalia (6/8)",
      "ilvl": 65,
      "modelSlot": 9,
      "icon": "133365",
@@ -12190,7 +12190,7 @@
      "subclass": "Cloth",
      "enchant": "Haste +1%",
      "enchantId": 931,
-     "set": "Sorcerer's Regalia (5/8)",
+     "set": "Sorcerer's Regalia (6/8)",
      "ilvl": 55,
      "modelSlot": 10,
      "modelItem": 16684,
@@ -12225,19 +12225,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13968,
-     "name": "Eye of the Beast",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 63,
-     "icon": "133441"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 12930,
      "name": "Briarwood Reed",
      "quality": "RARE",
@@ -12248,6 +12235,19 @@
      "set": null,
      "ilvl": 60,
      "icon": "134413"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 13968,
+     "name": "Eye of the Beast",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "icon": "133441"
     },
     {
      "slot": "BACK",
@@ -12471,7 +12471,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9623,
+   "score": 0.9625,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -14578,7 +14578,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-11T19:18:02.399Z",
+    "at": "2026-12-11T20:18:00.150Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16985,7 +16985,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-11T19:18:02.399Z",
+    "at": "2026-12-11T20:18:00.151Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18266,7 +18266,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-11T19:18:02.399Z",
+    "at": "2026-12-11T20:18:00.151Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21266,7 +21266,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-11T19:18:02.399Z",
+    "at": "2026-12-11T20:18:00.151Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22638,7 +22638,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-11T19:18:02.399Z",
+    "at": "2026-12-11T20:18:00.151Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27177,7 +27177,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-11T19:18:02.399Z",
+    "at": "2026-12-11T20:18:00.151Z",
     "gear": [
      {
       "slot": "HEAD",
