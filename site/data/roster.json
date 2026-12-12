@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-12T13:18:17.041Z",
- "checkedAt": "2026-12-12T13:18:17.041Z",
+ "updatedAt": "2026-12-12T14:18:00.789Z",
+ "checkedAt": "2026-12-12T14:18:00.789Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -789,7 +789,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (6/8)",
+     "set": "Battlegear of Valor (4/8)",
      "ilvl": 62,
      "modelSlot": 1,
      "icon": "133070",
@@ -817,7 +817,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (6/8)",
+     "set": "Battlegear of Valor (4/8)",
      "ilvl": 60,
      "modelSlot": 3,
      "icon": "135061",
@@ -855,18 +855,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 16736,
-     "name": "Belt of Valor",
+     "id": 226866,
+     "name": "Waistguard of Heroism",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (6/8)",
-     "ilvl": 58,
+     "set": "Battlegear of Heroism (3/8)",
+     "ilvl": 65,
      "modelSlot": 6,
      "icon": "132523",
-     "display": 29959
+     "display": 684211
     },
     {
      "slot": "LEGS",
@@ -877,7 +877,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (6/8)",
+     "set": "Battlegear of Valor (4/8)",
      "ilvl": 61,
      "modelSlot": 7,
      "icon": "134584",
@@ -892,7 +892,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (6/8)",
+     "set": "Battlegear of Valor (4/8)",
      "ilvl": 59,
      "modelSlot": 8,
      "icon": "132584",
@@ -907,7 +907,7 @@
      "subclass": "Plate",
      "enchant": "Strength +7",
      "enchantId": 927,
-     "set": "Battlegear of Heroism (1/8)",
+     "set": "Battlegear of Heroism (3/8)",
      "ilvl": 65,
      "modelSlot": 9,
      "icon": "132617",
@@ -915,18 +915,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 16737,
-     "name": "Gauntlets of Valor",
-     "quality": "RARE",
+     "id": 226870,
+     "name": "Handguards of Heroism",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (6/8)",
-     "ilvl": 59,
+     "set": "Battlegear of Heroism (3/8)",
+     "ilvl": 55,
      "modelSlot": 10,
      "icon": "132960",
-     "display": 29962
+     "display": 684215
     },
     {
      "slot": "FINGER_1",
@@ -2867,7 +2867,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T13:18:11.190Z",
+    "at": "2026-12-12T14:17:58.748Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -3440,7 +3440,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/208/48366544-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 32, Fury 5"
+    "trees": "Arms 32, Fury 6"
    },
    "talents": [
     {
@@ -3448,9 +3448,10 @@
      "name": "Arms",
      "points": {
       "Arms": 32,
-      "Fury": 5
+      "Fury": 6
      },
      "taken": {
+      "135468": 1,
       "135470": 5,
       "135472": 1,
       "135475": 5,
@@ -14931,7 +14932,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T13:18:11.190Z",
+    "at": "2026-12-12T14:17:58.748Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15616,18 +15617,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 4107,
-     "name": "Tiger Hunter Gloves",
-     "quality": "UNCOMMON",
+     "id": 17736,
+     "name": "Rockgrip Gauntlets",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 37,
+     "ilvl": 53,
      "modelSlot": 10,
-     "icon": "132938",
-     "display": 4438
+     "icon": "132962",
+     "display": 28288
     },
     {
      "slot": "FINGER_1",
@@ -15741,7 +15742,7 @@
      "display": 700415
     }
    ],
-   "ilvl": 45,
+   "ilvl": 46,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/201/6873801-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/201/6873801-avatar.jpg",
    "spec": {
@@ -16671,18 +16672,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/231/175109095-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 14"
+    "trees": "Beast Mastery 15"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 14
+      "Beast Mastery": 15
      },
      "taken": {
       "134422": 5,
-      "134431": 1,
+      "134431": 2,
       "134432": 1,
       "134434": 2,
       "134435": 2,
@@ -17373,7 +17374,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T13:18:11.190Z",
+    "at": "2026-12-12T14:17:58.748Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21707,7 +21708,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T13:18:11.190Z",
+    "at": "2026-12-12T14:17:58.748Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27999,7 +28000,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T13:18:11.190Z",
+    "at": "2026-12-12T14:17:58.748Z",
     "gear": [
      {
       "slot": "HEAD",
