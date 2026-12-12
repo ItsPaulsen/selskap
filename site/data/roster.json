@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-12T22:18:04.478Z",
- "checkedAt": "2026-12-12T22:18:04.478Z",
+ "updatedAt": "2026-12-12T23:18:04.270Z",
+ "checkedAt": "2026-12-12T23:18:04.270Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1522,18 +1522,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 16733,
-     "name": "Spaulders of Valor",
+     "id": 12927,
+     "name": "Truestrike Shoulders",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (4/8)",
-     "ilvl": 60,
+     "set": null,
+     "ilvl": 61,
      "modelSlot": 3,
-     "icon": "135061",
-     "display": 29964
+     "icon": "135041",
+     "display": 4940
     },
     {
      "slot": "SHIRT",
@@ -1567,78 +1567,78 @@
     },
     {
      "slot": "WAIST",
-     "id": 13142,
-     "name": "Brigam Girdle",
+     "id": 13959,
+     "name": "Omokk's Girth Restrainer",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
+     "ilvl": 60,
      "modelSlot": 6,
-     "icon": "132522",
-     "display": 23628
+     "icon": "132502",
+     "display": 19178
     },
     {
      "slot": "LEGS",
-     "id": 16732,
-     "name": "Legplates of Valor",
+     "id": 15062,
+     "name": "Devilsaur Leggings",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Battlegear of Valor (4/8)",
-     "ilvl": 61,
+     "subclass": "Leather",
+     "enchant": "Attack Power +8 and Armor +32",
+     "enchantId": 8488,
+     "set": "Devilsaur Armor (2/2)",
+     "ilvl": 60,
      "modelSlot": 7,
-     "icon": "134584",
-     "display": 29963
+     "icon": "134706",
+     "display": 8160
     },
     {
      "slot": "FEET",
-     "id": 278439,
-     "name": "Monolith Sabatons",
-     "quality": "EPIC",
+     "id": 12553,
+     "name": "Swiftwalker Boots",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Leather",
+     "enchant": "Attack Power +8 and Armor +32",
+     "enchantId": 8488,
      "set": null,
-     "ilvl": 65,
+     "ilvl": 59,
      "modelSlot": 8,
-     "icon": "132590",
-     "display": 741995
+     "icon": "132536",
+     "display": 18958
     },
     {
      "slot": "WRIST",
-     "id": 16735,
-     "name": "Bracers of Valor",
+     "id": 12936,
+     "name": "Battleborn Armbraces",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Battlegear of Valor (4/8)",
-     "ilvl": 57,
+     "enchant": "Strength +7",
+     "enchantId": 927,
+     "set": null,
+     "ilvl": 63,
      "modelSlot": 9,
-     "icon": "132617",
-     "display": 29961
+     "icon": "132616",
+     "display": 22752
     },
     {
      "slot": "HANDS",
-     "id": 16737,
-     "name": "Gauntlets of Valor",
+     "id": 15063,
+     "name": "Devilsaur Gauntlets",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
-     "set": "Battlegear of Valor (4/8)",
-     "ilvl": 59,
+     "subclass": "Leather",
+     "enchant": "Strength +7",
+     "enchantId": 927,
+     "set": "Devilsaur Armor (2/2)",
+     "ilvl": 58,
      "modelSlot": 10,
      "icon": "132960",
-     "display": 29962
+     "display": 9543
     },
     {
      "slot": "FINGER_1",
@@ -1750,40 +1750,41 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 62,
+   "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/52/9200180-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/52/9200180-avatar.jpg",
    "spec": {
     "name": "Fury",
-    "trees": "Fury 34, Arms 17"
+    "trees": "Fury 31, Arms 20"
    },
    "talents": [
     {
      "active": true,
      "name": "Fury",
      "points": {
-      "Fury": 34,
-      "Arms": 17
+      "Fury": 31,
+      "Arms": 20
      },
      "taken": {
       "135458": 1,
       "135459": 3,
       "135461": 1,
-      "135462": 4,
+      "135462": 5,
       "135463": 2,
-      "135464": 5,
+      "135465": 3,
       "135468": 5,
       "135470": 5,
       "135478": 2,
+      "135479": 3,
       "135481": 3,
       "135482": 1,
       "135483": 2,
-      "135484": 3,
       "135485": 3,
       "135487": 3,
       "135489": 3,
       "135508": 2,
       "135509": 2,
+      "145863": 1,
       "145966": 1
      }
     },
@@ -2851,7 +2852,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T22:18:03.530Z",
+    "at": "2026-12-12T23:18:03.279Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -10309,12 +10310,6 @@
      "icon": "135026"
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 13209,
-     "since": "2026-12-12T22:17:52.979Z"
-    }
-   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/229/12168933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/229/12168933-avatar.jpg",
@@ -14968,7 +14963,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T22:18:03.530Z",
+    "at": "2026-12-12T23:18:03.279Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17689,7 +17684,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T22:18:03.530Z",
+    "at": "2026-12-12T23:18:03.279Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18978,7 +18973,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T22:18:03.530Z",
+    "at": "2026-12-12T23:18:03.279Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22009,7 +22004,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T22:18:03.530Z",
+    "at": "2026-12-12T23:18:03.279Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24965,6 +24960,12 @@
      "icon": "135469"
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 11122,
+     "since": "2026-12-12T23:17:49.161Z"
+    }
+   },
    "ilvl": 54,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/149/3802773-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/149/3802773-avatar.jpg",
@@ -28315,7 +28316,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T22:18:03.530Z",
+    "at": "2026-12-12T23:18:03.279Z",
     "gear": [
      {
       "slot": "HEAD",
