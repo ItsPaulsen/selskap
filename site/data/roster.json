@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-12T16:18:05.169Z",
- "checkedAt": "2026-12-12T16:18:05.169Z",
+ "updatedAt": "2026-12-12T17:18:05.014Z",
+ "checkedAt": "2026-12-12T17:18:05.014Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2861,7 +2861,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T16:18:04.034Z",
+    "at": "2026-12-12T17:18:04.046Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -3192,7 +3192,7 @@
    "id": 48366544,
    "name": "Ekta Kriger",
    "slug": "ekta-kriger",
-   "level": 41,
+   "level": 42,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -3515,7 +3515,7 @@
    "id": 117456053,
    "name": "Ekta Pus",
    "slug": "ekta-pus",
-   "level": 41,
+   "level": 42,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -7080,6 +7080,22 @@
      ]
     ]
    }
+  },
+  {
+   "id": 2719775,
+   "name": "Fez Bank",
+   "slug": "fez-bank",
+   "level": 5,
+   "classId": 3,
+   "raceId": 6,
+   "rank": 3,
+   "gear": null,
+   "ilvl": null,
+   "render": null,
+   "avatar": null,
+   "spec": null,
+   "talents": [],
+   "look": null
   },
   {
    "id": 76683674,
@@ -14591,8 +14607,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Defense +4 and Stamina +10",
+     "enchantId": 8719,
      "set": null,
      "ilvl": 61,
      "modelSlot": 5,
@@ -14602,18 +14618,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 13142,
-     "name": "Brigam Girdle",
+     "id": 226866,
+     "name": "Waistguard of Heroism",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 63,
+     "set": "Battlegear of Heroism (2/8)",
+     "ilvl": 65,
      "modelSlot": 6,
      "modelItem": 21994,
-     "icon": "132522",
+     "icon": "132523",
      "display": 34610
     },
     {
@@ -14623,8 +14639,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Defense +4 and Stamina +10",
+     "enchantId": 8719,
      "set": null,
      "ilvl": 57,
      "modelSlot": 7,
@@ -14650,18 +14666,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 226865,
-     "name": "Wristguards of Heroism",
+     "id": 13951,
+     "name": "Vigorsteel Vambraces",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Stamina +9",
-     "enchantId": 1886,
-     "set": "Battlegear of Heroism (2/8)",
-     "ilvl": 65,
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 62,
      "modelSlot": 9,
      "icon": "132617",
-     "display": 684210
+     "display": 24749
     },
     {
      "slot": "HANDS",
@@ -14733,16 +14749,16 @@
     },
     {
      "slot": "BACK",
-     "id": 13340,
-     "name": "Cape of the Black Baron",
+     "id": 272415,
+     "name": "Stalwart Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +3",
+     "enchantId": 849,
      "set": null,
-     "ilvl": 63,
-     "icon": "133772"
+     "ilvl": 65,
+     "icon": "133768"
     },
     {
      "slot": "MAIN_HAND",
@@ -14762,18 +14778,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 279831,
-     "name": "Fatebound Buckler",
+     "id": 13375,
+     "name": "Crest of Retribution",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Shield",
-     "enchant": "Stamina +5",
-     "enchantId": 852,
+     "enchant": "Stamina +9",
+     "enchantId": 1886,
      "set": null,
-     "ilvl": 55,
+     "ilvl": 60,
      "modelSlot": 14,
      "modelItem": 7002,
-     "icon": "134948",
+     "icon": "134965",
      "display": 4108
     },
     {
@@ -14816,12 +14832,18 @@
      "icon": "135661"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 13209,
+     "since": "2026-12-12T17:17:47.675Z"
+    }
+   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/125/812669-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/125/812669-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 31, Fury 16, Arms 4"
+    "trees": "Protection 31, Fury 15, Arms 5"
    },
    "talents": [
     {
@@ -14829,27 +14851,26 @@
      "name": "Protection",
      "points": {
       "Protection": 31,
-      "Fury": 16,
-      "Arms": 4
+      "Fury": 15,
+      "Arms": 5
      },
      "taken": {
       "135462": 5,
-      "135468": 5,
       "135470": 5,
-      "135488": 4,
+      "135488": 5,
       "135490": 1,
-      "135492": 3,
+      "135492": 2,
       "135493": 5,
+      "135495": 2,
       "135496": 1,
       "135497": 1,
       "135500": 3,
       "135501": 1,
       "135502": 2,
-      "135503": 3,
-      "135506": 3,
+      "135506": 5,
       "135507": 5,
       "142602": 3,
-      "145966": 1
+      "142603": 5
      }
     },
     {
@@ -14925,7 +14946,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T16:18:04.034Z",
+    "at": "2026-12-12T17:18:04.046Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14991,8 +15012,8 @@
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Plate",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "Defense +4 and Stamina +10",
+      "enchantId": 8719,
       "set": null,
       "ilvl": 61,
       "modelSlot": 5,
@@ -15002,18 +15023,18 @@
      },
      {
       "slot": "WAIST",
-      "id": 13142,
-      "name": "Brigam Girdle",
+      "id": 226866,
+      "name": "Waistguard of Heroism",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": null,
-      "ilvl": 63,
+      "set": "Battlegear of Heroism (2/8)",
+      "ilvl": 65,
       "modelSlot": 6,
       "modelItem": 21994,
-      "icon": "132522",
+      "icon": "132523",
       "display": 34610
      },
      {
@@ -15023,8 +15044,8 @@
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Plate",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "Defense +4 and Stamina +10",
+      "enchantId": 8719,
       "set": null,
       "ilvl": 57,
       "modelSlot": 7,
@@ -15050,18 +15071,18 @@
      },
      {
       "slot": "WRIST",
-      "id": 226865,
-      "name": "Wristguards of Heroism",
+      "id": 13951,
+      "name": "Vigorsteel Vambraces",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Plate",
-      "enchant": "Stamina +9",
-      "enchantId": 1886,
-      "set": "Battlegear of Heroism (2/8)",
-      "ilvl": 65,
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 62,
       "modelSlot": 9,
       "icon": "132617",
-      "display": 684210
+      "display": 24749
      },
      {
       "slot": "HANDS",
@@ -15133,16 +15154,16 @@
      },
      {
       "slot": "BACK",
-      "id": 13340,
-      "name": "Cape of the Black Baron",
+      "id": 272415,
+      "name": "Stalwart Cloak",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Cloth",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "Agility +3",
+      "enchantId": 849,
       "set": null,
-      "ilvl": 63,
-      "icon": "133772"
+      "ilvl": 65,
+      "icon": "133768"
      },
      {
       "slot": "MAIN_HAND",
@@ -15162,18 +15183,18 @@
      },
      {
       "slot": "OFF_HAND",
-      "id": 279831,
-      "name": "Fatebound Buckler",
+      "id": 13375,
+      "name": "Crest of Retribution",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Shield",
-      "enchant": "Stamina +5",
-      "enchantId": 852,
+      "enchant": "Stamina +9",
+      "enchantId": 1886,
       "set": null,
-      "ilvl": 55,
+      "ilvl": 60,
       "modelSlot": 14,
       "modelItem": 7002,
-      "icon": "134948",
+      "icon": "134965",
       "display": 4108
      },
      {
@@ -15229,7 +15250,8 @@
     },
     "BACK": {
      "name": "Agility",
-     "gives": "Agility +5"
+     "gives": "Agility +5",
+     "weaker": true
     },
     "CHEST": {
      "name": "Major Stamina",
@@ -15257,8 +15279,7 @@
     },
     "OFF_HAND": {
      "name": "Greater Stamina",
-     "gives": "Stamina +9",
-     "weaker": true
+     "gives": "Stamina +9"
     }
    },
    "enchantSlots": [
@@ -15273,7 +15294,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.8275,
+   "score": 0.8331,
    "sim": "warrior/protection"
   },
   {
@@ -15470,7 +15491,7 @@
    "id": 6873801,
    "name": "Lib Nes",
    "slug": "lib-nes",
-   "level": 48,
+   "level": 49,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -16457,7 +16478,7 @@
    "id": 175109095,
    "name": "Lønne Bue",
    "slug": "l%C3%B8nne-bue",
-   "level": 23,
+   "level": 25,
    "classId": 3,
    "raceId": 6,
    "rank": 3,
@@ -17373,7 +17394,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T16:18:04.034Z",
+    "at": "2026-12-12T17:18:04.046Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21707,7 +21728,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T16:18:04.034Z",
+    "at": "2026-12-12T17:18:04.046Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -28013,7 +28034,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-12T16:18:04.034Z",
+    "at": "2026-12-12T17:18:04.046Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29893,6 +29914,93 @@
     "lib-nes": 48,
     "lib-nis": 60,
     "l%C3%B8nne-bue": 23,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 56,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 50,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 34,
+    "penth-eh": 6,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 60,
+    "quezter-forever": 19,
+    "ransol-einherjar": 60,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 60,
+    "senpraks-hammer": 39,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "testo-drylar": 38,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 60,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "tsar-ill": 6,
+    "wayover-time": 60,
+    "went-raw": 51
+   }
+  },
+  {
+   "at": "2026-12-12T17:18:05.014Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrtryne-daddystate": 60,
+    "baal-roch": 37,
+    "bikso-corpserun": 60,
+    "brus-pulvern": 39,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 42,
+    "ekta-pus": 42,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "etisham-eti": 10,
+    "ex-feris": 37,
+    "ex-lue": 35,
+    "ex-nocte": 27,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 56,
+    "faxe-kandi": 28,
+    "fez-bank": 5,
+    "fez-kriger": 21,
+    "fezeles-il": 60,
+    "flexi-jr": 59,
+    "frosted-inflames": 13,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 25,
+    "gnar-jungle": 41,
+    "grieg-orius": 42,
+    "grimgors-ardboyz": 39,
+    "grisner-lifestomper": 60,
+    "gul-vik": 29,
+    "gull-salami": 43,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 18,
+    "hvetemel-gibson": 30,
+    "iwearcape-irl": 60,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 60,
+    "kefir-peon": 58,
+    "kefir-warrior": 59,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "kose-ku": 12,
+    "lib-nes": 49,
+    "lib-nis": 60,
+    "l%C3%B8nne-bue": 25,
     "l%C3%B8nne-mage": 10,
     "l%C3%B8nne-sirup": 60,
     "lucky-doomhowl": 60,
