@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-13T19:18:06.266Z",
- "checkedAt": "2026-12-13T19:18:06.266Z",
+ "updatedAt": "2026-12-13T20:18:10.067Z",
+ "checkedAt": "2026-12-13T20:18:10.067Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -427,7 +427,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-13T19:18:04.051Z",
+    "at": "2026-12-13T20:18:08.078Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -1545,7 +1545,7 @@
    "id": 169062166,
    "name": "Avls Stut",
    "slug": "avls-stut",
-   "level": 31,
+   "level": 32,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -2851,7 +2851,7 @@
    "id": 21791037,
    "name": "Brus Pulvern",
    "slug": "brus-pulvern",
-   "level": 41,
+   "level": 42,
    "classId": 4,
    "raceId": 2,
    "rank": 3,
@@ -3839,7 +3839,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-13T19:18:04.051Z",
+    "at": "2026-12-13T20:18:08.078Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -9445,18 +9445,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 22267,
-     "name": "Spellweaver's Turban",
+     "id": 16698,
+     "name": "Dreadmist Mask",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 63,
+     "set": "Dreadmist Raiment (1/8)",
+     "ilvl": 62,
      "modelSlot": 1,
      "modelItem": 16698,
-     "icon": "133164",
+     "icon": "133131",
      "display": 31263
     },
     {
@@ -9567,18 +9567,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 254123,
-     "name": "Runecloth Cuffs",
-     "quality": "UNCOMMON",
+     "id": 16683,
+     "name": "Magister's Bindings",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
+     "set": "Magister's Regalia (1/8)",
      "ilvl": 57,
      "modelSlot": 9,
      "modelItem": 13409,
-     "icon": "132612",
+     "icon": "133365",
      "display": 11848
     },
     {
@@ -9599,15 +9599,15 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 17045,
-     "name": "Blood of the Martyr",
+     "id": 275043,
+     "name": "Bloodmaster's Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
+     "ilvl": 45,
      "icon": "133367"
     },
     {
@@ -9638,16 +9638,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 12930,
-     "name": "Briarwood Reed",
-     "quality": "RARE",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "134413"
+     "ilvl": 51,
+     "icon": "134891"
     },
     {
      "slot": "BACK",
@@ -9682,18 +9682,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 6803,
-     "name": "Prophetic Cane",
+     "id": 22329,
+     "name": "Scepter of Interminable Focus",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
+     "ilvl": 63,
      "modelSlot": 23,
-     "icon": "135138",
-     "display": 15430
+     "icon": "135469",
+     "display": 34807
     },
     {
      "slot": "RANGED",
@@ -9709,44 +9709,22 @@
      "icon": "135471"
     }
    ],
-   "ilvl": 59,
+   "held": {
+    "TRINKET_1": {
+     "id": 274444,
+     "since": "2026-12-13T20:17:45.194Z"
+    }
+   },
+   "ilvl": 58,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/158/2401182-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/158/2401182-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 37, Discipline 14"
+    "trees": "Shadow Magic 31, Discipline 17, Holy 3"
    },
    "talents": [
     {
      "active": true,
-     "name": "Shadow Magic",
-     "points": {
-      "Shadow Magic": 37,
-      "Discipline": 14
-     },
-     "taken": {
-      "135347": 1,
-      "135348": 5,
-      "135349": 2,
-      "135350": 1,
-      "135351": 3,
-      "135353": 5,
-      "135354": 1,
-      "135355": 2,
-      "135356": 1,
-      "135359": 2,
-      "135360": 2,
-      "135361": 4,
-      "135363": 3,
-      "135367": 5,
-      "135373": 3,
-      "135374": 1,
-      "135379": 5,
-      "142597": 5
-     }
-    },
-    {
-     "active": false,
      "name": "Shadow Magic",
      "points": {
       "Shadow Magic": 31,
@@ -9775,6 +9753,34 @@
       "135379": 5,
       "135397": 3,
       "142597": 3
+     }
+    },
+    {
+     "active": false,
+     "name": "Shadow Magic",
+     "points": {
+      "Shadow Magic": 37,
+      "Discipline": 14
+     },
+     "taken": {
+      "135347": 1,
+      "135348": 5,
+      "135349": 2,
+      "135350": 1,
+      "135351": 3,
+      "135353": 5,
+      "135354": 1,
+      "135355": 2,
+      "135356": 1,
+      "135359": 2,
+      "135360": 2,
+      "135361": 4,
+      "135363": 3,
+      "135367": 5,
+      "135373": 3,
+      "135374": 1,
+      "135379": 5,
+      "142597": 5
      }
     }
    ],
@@ -10325,16 +10331,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 15692,
-     "name": "Kodo Brander",
+     "id": 270084,
+     "name": "Master Hunter's Wand",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 38,
-     "icon": "135469"
+     "ilvl": 43,
+     "icon": "135465"
     }
    ],
    "ilvl": 6,
@@ -11716,7 +11722,7 @@
    "id": 124211148,
    "name": "Gull Salami",
    "slug": "gull-salami",
-   "level": 43,
+   "level": 44,
    "classId": 7,
    "raceId": 2,
    "rank": 3,
@@ -12716,18 +12722,31 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 3732,
-     "name": "Hooded Cowl",
-     "quality": "COMMON",
+     "id": 14178,
+     "name": "Watcher's Cap of Spirit",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
+     "ilvl": null,
      "modelSlot": 1,
-     "icon": "133136",
-     "display": 15339
+     "icon": "133134",
+     "display": 26302
+    },
+    {
+     "slot": "NECK",
+     "id": 12047,
+     "name": "Spectral Necklace of Spirit",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "icon": "133291"
     },
     {
      "slot": "SHOULDER",
@@ -12892,18 +12911,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 279874,
-     "name": "The Stitcher",
+     "id": 15225,
+     "name": "Sequoia Hammer of Healing",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Mace",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 24,
+     "ilvl": null,
      "modelSlot": 21,
-     "icon": "133483",
-     "display": 741028
+     "icon": "133045",
+     "display": 28521
     },
     {
      "slot": "OFF_HAND",
@@ -13421,7 +13440,7 @@
    "id": 24141856,
    "name": "Jax Farming",
    "slug": "jax-farming",
-   "level": 24,
+   "level": 27,
    "classId": 3,
    "raceId": 96,
    "rank": 3,
@@ -14905,6 +14924,338 @@
    }
   },
   {
+   "id": 7862929,
+   "name": "Kassa Novus",
+   "slug": "kassa-novus",
+   "level": 60,
+   "classId": 2,
+   "raceId": 5,
+   "rank": 3,
+   "gear": [
+    {
+     "slot": "HEAD",
+     "id": 13359,
+     "name": "Crown of Tyranny",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "modelSlot": 1,
+     "icon": "133071",
+     "display": 21908
+    },
+    {
+     "slot": "NECK",
+     "id": 15411,
+     "name": "Mark of Fordring",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "icon": "133440"
+    },
+    {
+     "slot": "SHOULDER",
+     "id": 12082,
+     "name": "Wyrmhide Spaulders",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 58,
+     "modelSlot": 3,
+     "icon": "135047",
+     "display": 4324
+    },
+    {
+     "slot": "CHEST",
+     "id": 276739,
+     "name": "Cutthroat Chestguard",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 54,
+     "modelSlot": 5,
+     "icon": "132747",
+     "display": 2968
+    },
+    {
+     "slot": "WAIST",
+     "id": 13959,
+     "name": "Omokk's Girth Restrainer",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Plate",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 60,
+     "modelSlot": 6,
+     "icon": "132502",
+     "display": 19178
+    },
+    {
+     "slot": "LEGS",
+     "id": 11802,
+     "name": "Lavacrest Leggings",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Plate",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 58,
+     "modelSlot": 7,
+     "icon": "134584",
+     "display": 19267
+    },
+    {
+     "slot": "FEET",
+     "id": 13967,
+     "name": "Windreaver Greaves",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 61,
+     "modelSlot": 8,
+     "icon": "132585",
+     "display": 28604
+    },
+    {
+     "slot": "WRIST",
+     "id": 270124,
+     "name": "Warpwood Bracers",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 57,
+     "modelSlot": 9,
+     "icon": "132615",
+     "display": 18978
+    },
+    {
+     "slot": "HANDS",
+     "id": 11745,
+     "name": "Fists of Phalanx",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Plate",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 56,
+     "modelSlot": 10,
+     "icon": "132956",
+     "display": 21718
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 17045,
+     "name": "Blood of the Martyr",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 61,
+     "icon": "133367"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 275043,
+     "name": "Bloodmaster's Ring",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 45,
+     "icon": "133367"
+    },
+    {
+     "slot": "TRINKET_1",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 58,
+     "icon": "133434"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 51,
+     "icon": "134420"
+    },
+    {
+     "slot": "BACK",
+     "id": 18734,
+     "name": "Pale Moon Cloak",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 62,
+     "modelSlot": 16,
+     "icon": "133763",
+     "display": 23000
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 13167,
+     "name": "Fist of Omokk",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Mace",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 60,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "133041",
+     "display": 25180
+    }
+   ],
+   "ilvl": 57,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/145/7862929-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/145/7862929-avatar.jpg",
+   "spec": {
+    "name": "Retribution",
+    "trees": "Retribution 31, Holy 12, Protection 8"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Retribution",
+     "points": {
+      "Retribution": 31,
+      "Holy": 12,
+      "Protection": 8
+     },
+     "taken": {
+      "134826": 1,
+      "134827": 5,
+      "134829": 5,
+      "135163": 3,
+      "135222": 1,
+      "135223": 3,
+      "135224": 1,
+      "135226": 1,
+      "135227": 3,
+      "135229": 2,
+      "135230": 1,
+      "135231": 3,
+      "135233": 3,
+      "135234": 2,
+      "135235": 2,
+      "135237": 5,
+      "142634": 5,
+      "145961": 5
+     }
+    },
+    {
+     "active": false,
+     "name": "Holy",
+     "points": {
+      "Holy": 31,
+      "Retribution": 8
+     },
+     "taken": {
+      "134815": 1,
+      "134816": 5,
+      "134818": 1,
+      "134819": 2,
+      "134820": 1,
+      "134822": 1,
+      "134824": 5,
+      "134825": 1,
+      "134828": 3,
+      "134830": 5,
+      "135233": 3,
+      "135236": 5,
+      "142623": 2,
+      "142625": 2,
+      "145962": 2
+     }
+    }
+   ],
+   "look": {
+    "race": 5,
+    "female": false,
+    "custom": [
+     [
+      58,
+      913
+     ],
+     [
+      59,
+      922
+     ],
+     [
+      60,
+      952
+     ],
+     [
+      61,
+      965
+     ],
+     [
+      62,
+      975
+     ],
+     [
+      534,
+      6304
+     ],
+     [
+      563,
+      6287
+     ],
+     [
+      567,
+      6527
+     ],
+     [
+      6346,
+      45118
+     ]
+    ]
+   }
+  },
+  {
    "id": 8743920,
    "name": "Kefir Peon",
    "slug": "kefir-peon",
@@ -16291,7 +16642,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-13T19:18:04.051Z",
+    "at": "2026-12-13T20:18:08.078Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17563,7 +17914,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-13T19:18:04.051Z",
+    "at": "2026-12-13T20:18:08.078Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18075,7 +18426,7 @@
    "id": 188386938,
    "name": "Longines Conquest",
    "slug": "longines-conquest",
-   "level": 17,
+   "level": 18,
    "classId": 11,
    "raceId": 96,
    "rank": 3,
@@ -18354,7 +18705,7 @@
    "id": 175109095,
    "name": "Lønne Bue",
    "slug": "l%C3%B8nne-bue",
-   "level": 28,
+   "level": 29,
    "classId": 3,
    "raceId": 6,
    "rank": 3,
@@ -20569,7 +20920,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-13T19:18:04.051Z",
+    "at": "2026-12-13T20:18:08.078Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23231,7 +23582,7 @@
    "id": 843115,
    "name": "Penth Eh",
    "slug": "penth-eh",
-   "level": 6,
+   "level": 8,
    "classId": 5,
    "raceId": 5,
    "rank": 3,
@@ -23611,7 +23962,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-13T19:18:04.051Z",
+    "at": "2026-12-13T20:18:08.078Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27934,6 +28285,377 @@
    }
   },
   {
+   "id": 19217083,
+   "name": "Thelonesome Traveler",
+   "slug": "thelonesome-traveler",
+   "level": 60,
+   "classId": 8,
+   "raceId": 8,
+   "rank": 3,
+   "gear": [
+    {
+     "slot": "HEAD",
+     "id": 22267,
+     "name": "Spellweaver's Turban",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "modelSlot": 1,
+     "icon": "133164",
+     "display": 23410
+    },
+    {
+     "slot": "NECK",
+     "id": 20037,
+     "name": "Arcane Crystal Pendant",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 52,
+     "icon": "134135"
+    },
+    {
+     "slot": "SHOULDER",
+     "id": 22412,
+     "name": "Thuzadin Mantle",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "modelSlot": 3,
+     "icon": "135033",
+     "display": 9316
+    },
+    {
+     "slot": "SHIRT",
+     "id": 221316,
+     "name": "Premo's Poise-Demanding Uniform",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 55,
+     "modelSlot": 4,
+     "icon": "135022",
+     "display": 747018
+    },
+    {
+     "slot": "CHEST",
+     "id": 16688,
+     "name": "Magister's Robes",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": "Intellect +8",
+     "enchantId": 913,
+     "set": "Magister's Regalia (3/8)",
+     "ilvl": 63,
+     "modelSlot": 20,
+     "icon": "132666",
+     "display": 29591
+    },
+    {
+     "slot": "WAIST",
+     "id": 16685,
+     "name": "Magister's Belt",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Magister's Regalia (3/8)",
+     "ilvl": 58,
+     "modelSlot": 6,
+     "icon": "132497",
+     "display": 29596
+    },
+    {
+     "slot": "LEGS",
+     "id": 280025,
+     "name": "Leggings of Curation",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": "Spell Power +4 and Armor +24",
+     "enchantId": 8485,
+     "set": null,
+     "ilvl": 63,
+     "modelSlot": 7,
+     "icon": "134612",
+     "display": 737498
+    },
+    {
+     "slot": "FEET",
+     "id": 18102,
+     "name": "Dragonrider Boots",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": "Speed Increase",
+     "enchantId": 8737,
+     "set": null,
+     "ilvl": 63,
+     "modelSlot": 8,
+     "icon": "132539",
+     "display": 7776
+    },
+    {
+     "slot": "WRIST",
+     "id": 226929,
+     "name": "Sorcerer's Bindings",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": "Intellect +5",
+     "enchantId": 905,
+     "set": "Sorcerer's Regalia (1/8)",
+     "ilvl": 65,
+     "modelSlot": 9,
+     "icon": "133365",
+     "display": 34601
+    },
+    {
+     "slot": "HANDS",
+     "id": 16684,
+     "name": "Magister's Gloves",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": "Spell Power +4 and Armor +24",
+     "enchantId": 8485,
+     "set": "Magister's Regalia (3/8)",
+     "ilvl": 59,
+     "modelSlot": 10,
+     "icon": "132951",
+     "display": 29593
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 17045,
+     "name": "Blood of the Martyr",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 61,
+     "icon": "133367"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 272406,
+     "name": "Channeler's Ring",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 65,
+     "icon": "133366"
+    },
+    {
+     "slot": "TRINKET_1",
+     "id": 22268,
+     "name": "Draconic Infused Emblem",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "icon": "133442"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 51,
+     "icon": "134891"
+    },
+    {
+     "slot": "BACK",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 65,
+     "modelSlot": 16,
+     "icon": "133757",
+     "display": 23000
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 276632,
+     "name": "Wit's Edge",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Sword",
+     "enchant": "Revelation",
+     "enchantId": 8217,
+     "set": null,
+     "ilvl": 65,
+     "modelSlot": 21,
+     "icon": "135291",
+     "display": 739776
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 22253,
+     "name": "Tome of the Lost",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "modelSlot": 23,
+     "icon": "133738",
+     "display": 753021
+    },
+    {
+     "slot": "RANGED",
+     "id": 18301,
+     "name": "Lethtendris's Wand",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Wand",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 58,
+     "icon": "135468"
+    }
+   ],
+   "ilvl": 61,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/187/19217083-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/187/19217083-avatar.jpg",
+   "spec": {
+    "name": "Arcane",
+    "trees": "Arcane 32, Fire 16, Frost 3"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Arcane",
+     "points": {
+      "Arcane": 32,
+      "Fire": 16,
+      "Frost": 3
+     },
+     "taken": {
+      "135308": 3,
+      "135316": 1,
+      "135320": 1,
+      "135324": 5,
+      "135325": 2,
+      "135326": 5,
+      "135327": 2,
+      "135328": 1,
+      "135329": 3,
+      "135330": 5,
+      "135331": 1,
+      "135333": 3,
+      "135336": 1,
+      "135337": 3,
+      "135339": 2,
+      "135340": 5,
+      "135342": 2,
+      "135343": 5,
+      "145958": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Frost",
+     "points": {
+      "Frost": 44,
+      "Arcane": 7
+     },
+     "taken": {
+      "135292": 1,
+      "135293": 5,
+      "135294": 2,
+      "135295": 3,
+      "135296": 1,
+      "135297": 1,
+      "135298": 3,
+      "135299": 1,
+      "135300": 2,
+      "135301": 3,
+      "135302": 3,
+      "135304": 3,
+      "135306": 3,
+      "135307": 5,
+      "135308": 3,
+      "135309": 5,
+      "135332": 3,
+      "135339": 2,
+      "135345": 2
+     }
+    }
+   ],
+   "look": {
+    "race": 8,
+    "female": true,
+    "custom": [
+     [
+      95,
+      1367
+     ],
+     [
+      96,
+      1384
+     ],
+     [
+      97,
+      1405
+     ],
+     [
+      98,
+      1408
+     ],
+     [
+      99,
+      1423
+     ],
+     [
+      757,
+      8460
+     ],
+     [
+      766,
+      8510
+     ]
+    ]
+   }
+  },
+  {
    "id": 172052693,
    "name": "Thelonesome Walker",
    "slug": "thelonesome-walker",
@@ -29861,16 +30583,16 @@
     },
     {
      "slot": "NECK",
-     "id": 22150,
-     "name": "Beads of Ogre Might",
+     "id": 15411,
+     "name": "Mark of Fordring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+6 Spell Power",
+     "enchantId": 8218,
      "set": null,
      "ilvl": 63,
-     "icon": "133280"
+     "icon": "133440"
     },
     {
      "slot": "SHOULDER",
@@ -30033,16 +30755,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 272437,
-     "name": "Adaptive Combat Assistant",
-     "quality": "RARE",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 65,
-     "icon": "3610508"
+     "ilvl": 51,
+     "icon": "134420"
     },
     {
      "slot": "BACK",
@@ -30101,7 +30823,7 @@
      "icon": "135026"
     }
    ],
-   "ilvl": 62,
+   "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/49/2755633-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/49/2755633-avatar.jpg",
    "spec": {
@@ -30212,7 +30934,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-13T19:18:04.051Z",
+    "at": "2026-12-13T20:18:08.078Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -30229,16 +30951,16 @@
      },
      {
       "slot": "NECK",
-      "id": 22150,
-      "name": "Beads of Ogre Might",
+      "id": 15411,
+      "name": "Mark of Fordring",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "+6 Spell Power",
+      "enchantId": 8218,
       "set": null,
       "ilvl": 63,
-      "icon": "133280"
+      "icon": "133440"
      },
      {
       "slot": "SHOULDER",
@@ -30401,16 +31123,16 @@
      },
      {
       "slot": "TRINKET_2",
-      "id": 272437,
-      "name": "Adaptive Combat Assistant",
-      "quality": "RARE",
+      "id": 19120,
+      "name": "Rune of the Guard Captain",
+      "quality": "UNCOMMON",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 65,
-      "icon": "3610508"
+      "ilvl": 51,
+      "icon": "134420"
      },
      {
       "slot": "BACK",
@@ -30522,7 +31244,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.8817,
+   "score": 0.8798,
    "sim": "paladin/retribution"
   },
   {
@@ -32421,6 +33143,103 @@
     "sham-shoepile": 23,
     "shrouded-vanish": 60,
     "testo-drylar": 38,
+    "thelonesome-walker": 31,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 60,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "tsar-ill": 6,
+    "wayover-time": 60,
+    "went-raw": 52,
+    "your-future": 60
+   }
+  },
+  {
+   "at": "2026-12-13T20:18:10.067Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrow-vaulter": 60,
+    "arrtryne-daddystate": 60,
+    "avls-stut": 32,
+    "baal-roch": 37,
+    "bikso-corpserun": 60,
+    "brus-pulver": 60,
+    "brus-pulvern": 42,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 42,
+    "ekta-pus": 42,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "etisham-eti": 10,
+    "ex-feris": 37,
+    "ex-lue": 35,
+    "ex-nocte": 27,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 56,
+    "faxe-kandi": 28,
+    "fez-bank": 5,
+    "fez-kriger": 21,
+    "fezeles-il": 60,
+    "flexi-jr": 60,
+    "frosted-inflames": 13,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 27,
+    "gnar-jungle": 44,
+    "grieg-orius": 42,
+    "grimgors-ardboyz": 39,
+    "grisner-lifestomper": 60,
+    "gul-vik": 31,
+    "gull-salami": 44,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 19,
+    "hvetemel-gibson": 31,
+    "iwearcape-irl": 60,
+    "jax-farming": 27,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 60,
+    "kassa-novus": 60,
+    "kefir-peon": 59,
+    "kefir-warrior": 60,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "kose-ku": 12,
+    "lib-nes": 50,
+    "lib-nis": 60,
+    "lifeline-northern": 20,
+    "longines-conquest": 18,
+    "l%C3%B8nne-bue": 29,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 56,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 50,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 35,
+    "penth-eh": 8,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 60,
+    "quezter-forever": 19,
+    "ransol-einherjar": 60,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 60,
+    "senpraks-hammer": 39,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "testo-drylar": 38,
+    "thelonesome-traveler": 60,
     "thelonesome-walker": 31,
     "the%C3%9Figcheese-eternal": 60,
     "thomas-andre": 60,
