@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-14T20:18:43.104Z",
- "checkedAt": "2026-12-14T20:18:43.104Z",
+ "updatedAt": "2026-12-14T21:18:22.539Z",
+ "checkedAt": "2026-12-14T21:18:22.539Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -427,7 +427,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T20:18:42.170Z",
+    "at": "2026-12-14T21:18:20.060Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -2790,6 +2790,12 @@
      "icon": "132382"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 13209,
+     "since": "2026-12-14T21:18:02.330Z"
+    }
+   },
    "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/208/2236112-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/208/2236112-avatar.jpg",
@@ -2821,6 +2827,35 @@
       "134473": 5,
       "134474": 4,
       "134476": 5,
+      "142622": 3
+     }
+    },
+    {
+     "active": false,
+     "name": "Survival",
+     "points": {
+      "Survival": 31,
+      "Marksmanship": 19,
+      "Beast Mastery": 1
+     },
+     "taken": {
+      "134422": 1,
+      "134448": 2,
+      "134449": 1,
+      "134450": 2,
+      "134452": 3,
+      "134456": 2,
+      "134457": 3,
+      "134458": 2,
+      "134461": 5,
+      "134467": 4,
+      "134472": 1,
+      "134473": 5,
+      "134474": 1,
+      "134476": 5,
+      "142605": 5,
+      "142606": 1,
+      "142607": 5,
       "142622": 3
      }
     }
@@ -3852,7 +3887,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T20:18:42.170Z",
+    "at": "2026-12-14T21:18:20.060Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -11094,44 +11129,44 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 252605,
-     "name": "Black Dragonscale Helm",
+     "id": 20134,
+     "name": "Skyfury Helm",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": "Attack Speed +1%",
      "enchantId": 2543,
      "set": null,
-     "ilvl": 61,
-     "icon": "133077"
+     "ilvl": 62,
+     "icon": "133159"
     },
     {
      "slot": "NECK",
-     "id": 15411,
-     "name": "Mark of Fordring",
+     "id": 12059,
+     "name": "Conqueror's Medallion",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": "Strength +5",
-     "enchantId": 856,
-     "set": null,
-     "ilvl": 63,
-     "icon": "133440"
-    },
-    {
-     "slot": "SHOULDER",
-     "id": 13374,
-     "name": "Soulstealer Mantle",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
+     "ilvl": 58,
+     "icon": "133278"
+    },
+    {
+     "slot": "SHOULDER",
+     "id": 14503,
+     "name": "Death's Clutch",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 62,
      "modelSlot": 3,
-     "icon": "135033",
-     "display": 11318
+     "icon": "135056",
+     "display": 25104
     },
     {
      "slot": "SHIRT",
@@ -11150,18 +11185,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 18530,
-     "name": "Ogre Forged Hauberk",
+     "id": 276739,
+     "name": "Cutthroat Chestguard",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "All Stats +3",
-     "enchantId": 928,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 62,
+     "ilvl": 54,
      "modelSlot": 5,
-     "icon": "132634",
-     "display": 12168
+     "icon": "132747",
+     "display": 2968
     },
     {
      "slot": "WAIST",
@@ -11180,18 +11215,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 252486,
-     "name": "Ironfeather Leggings",
-     "quality": "EPIC",
+     "id": 18524,
+     "name": "Leggings of Destruction",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Attack Speed +1%",
-     "enchantId": 2543,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 61,
+     "ilvl": 63,
      "modelSlot": 7,
-     "icon": "134651",
-     "display": 714420
+     "icon": "134583",
+     "display": 30856
     },
     {
      "slot": "FEET",
@@ -11240,68 +11275,68 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 272406,
-     "name": "Channeler's Ring",
+     "id": 18522,
+     "name": "Band of the Ogre King",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 65,
-     "icon": "133366"
+     "ilvl": 63,
+     "icon": "133374"
     },
     {
      "slot": "FINGER_2",
-     "id": 18314,
-     "name": "Ring of Demonic Guile",
+     "id": 13373,
+     "name": "Band of Flesh",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 59,
-     "icon": "133373"
+     "ilvl": 60,
+     "icon": "133721"
     },
     {
      "slot": "TRINKET_1",
-     "id": 13171,
-     "name": "Smokey's Lighter",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 61,
-     "icon": "135825"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 13382,
-     "name": "Cannonball Runner",
+     "id": 275009,
+     "name": "Emblem of Slamming",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "133712"
+     "ilvl": 47,
+     "icon": "133793"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 58,
+     "icon": "133434"
     },
     {
      "slot": "BACK",
-     "id": 280045,
-     "name": "Regal Direhorn Drape",
+     "id": 13397,
+     "name": "Stoneskin Gargoyle Cape",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133770"
+     "ilvl": 62,
+     "icon": "133771"
     },
     {
      "slot": "MAIN_HAND",
@@ -11346,17 +11381,7 @@
      "icon": "135026"
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 13209,
-     "since": "2026-12-13T23:17:49.784Z"
-    },
-    "NECK": {
-     "id": 16309,
-     "since": "2026-12-14T17:18:07.515Z"
-    }
-   },
-   "ilvl": 61,
+   "ilvl": 59,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/229/12168933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/229/12168933-avatar.jpg",
    "spec": {
@@ -11440,8 +11465,7 @@
     },
     "CHEST": {
      "name": "Greater Stats",
-     "gives": "All Stats +4",
-     "weaker": true
+     "gives": "All Stats +4"
     },
     "WRIST": {
      "name": "Greater Spellpower",
@@ -11478,7 +11502,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.7941,
+   "score": 0.6768,
    "sim": "shaman/enhancement"
   },
   {
@@ -16708,7 +16732,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T20:18:42.170Z",
+    "at": "2026-12-14T21:18:20.060Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19746,7 +19770,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T20:18:42.170Z",
+    "at": "2026-12-14T21:18:20.060Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21049,7 +21073,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T20:18:42.170Z",
+    "at": "2026-12-14T21:18:20.060Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23277,12 +23301,6 @@
      "display": 31527
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 19812,
-     "since": "2026-12-13T23:17:46.183Z"
-    }
-   },
    "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/28/2594588-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/28/2594588-avatar.jpg",
@@ -23920,29 +23938,29 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 17909,
-     "name": "Frostwolf Insignia Rank 6",
-     "quality": "EPIC",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 60,
-     "icon": "133287"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 272437,
-     "name": "Adaptive Combat Assistant",
+     "id": 280065,
+     "name": "Behemoth Bones",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 65,
-     "icon": "3610508"
+     "ilvl": 61,
+     "icon": "133718"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 22321,
+     "name": "Heart of Wyrmthalak",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 61,
+     "icon": "134084"
     },
     {
      "slot": "BACK",
@@ -23989,12 +24007,6 @@
      "icon": "134912"
     }
    ],
-   "held": {
-    "TRINKET_1": {
-     "id": 13209,
-     "since": "2026-12-14T19:18:03.281Z"
-    }
-   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/45/2725933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/45/2725933-avatar.jpg",
@@ -24103,7 +24115,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T20:18:42.170Z",
+    "at": "2026-12-14T21:18:20.060Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24281,29 +24293,29 @@
      },
      {
       "slot": "TRINKET_1",
-      "id": 17909,
-      "name": "Frostwolf Insignia Rank 6",
-      "quality": "EPIC",
-      "itemClass": 4,
-      "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
-      "set": null,
-      "ilvl": 60,
-      "icon": "133287"
-     },
-     {
-      "slot": "TRINKET_2",
-      "id": 272437,
-      "name": "Adaptive Combat Assistant",
+      "id": 280065,
+      "name": "Behemoth Bones",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 65,
-      "icon": "3610508"
+      "ilvl": 61,
+      "icon": "133718"
+     },
+     {
+      "slot": "TRINKET_2",
+      "id": 22321,
+      "name": "Heart of Wyrmthalak",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 61,
+      "icon": "134084"
      },
      {
       "slot": "BACK",
@@ -25853,7 +25865,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T20:18:42.170Z",
+    "at": "2026-12-14T21:18:20.060Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -28720,6 +28732,12 @@
      "icon": "135468"
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 19812,
+     "since": "2026-12-14T21:18:10.478Z"
+    }
+   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/187/19217083-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/187/19217083-avatar.jpg",
@@ -30927,16 +30945,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 13382,
-     "name": "Cannonball Runner",
+     "id": 272437,
+     "name": "Adaptive Combat Assistant",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "133712"
+     "ilvl": 65,
+     "icon": "3610508"
     },
     {
      "slot": "BACK",
@@ -30995,7 +31013,7 @@
      "icon": "135026"
     }
    ],
-   "ilvl": 61,
+   "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/49/2755633-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/49/2755633-avatar.jpg",
    "spec": {
@@ -31106,7 +31124,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T20:18:42.170Z",
+    "at": "2026-12-14T21:18:20.060Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -31295,16 +31313,16 @@
      },
      {
       "slot": "TRINKET_2",
-      "id": 13382,
-      "name": "Cannonball Runner",
+      "id": 272437,
+      "name": "Adaptive Combat Assistant",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 61,
-      "icon": "133712"
+      "ilvl": 65,
+      "icon": "3610508"
      },
      {
       "slot": "BACK",
