@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-14T10:18:18.423Z",
- "checkedAt": "2026-12-14T10:18:18.423Z",
+ "updatedAt": "2026-12-14T11:18:24.794Z",
+ "checkedAt": "2026-12-14T11:18:24.794Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -433,7 +433,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T10:18:17.566Z",
+    "at": "2026-12-14T11:18:23.860Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -2551,9 +2551,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 61,
-     "modelSlot": 1,
-     "icon": "133077",
-     "display": 760282
+     "icon": "133077"
     },
     {
      "slot": "NECK",
@@ -2580,8 +2578,9 @@
      "set": "Beaststalker Armor (1/8)",
      "ilvl": 60,
      "modelSlot": 3,
+     "modelItem": 15647,
      "icon": "135041",
-     "display": 31409
+     "display": 27177
     },
     {
      "slot": "SHIRT",
@@ -2610,8 +2609,9 @@
      "set": null,
      "ilvl": 61,
      "modelSlot": 5,
+     "modelItem": 6584,
      "icon": "132723",
-     "display": 714396
+     "display": 2019
     },
     {
      "slot": "WAIST",
@@ -2624,9 +2624,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 61,
-     "modelSlot": 6,
-     "icon": "132507",
-     "display": 13165
+     "icon": "132507"
     },
     {
      "slot": "LEGS",
@@ -2640,8 +2638,9 @@
      "set": "Devilsaur Armor (2/2)",
      "ilvl": 60,
      "modelSlot": 7,
+     "modelItem": 6587,
      "icon": "134706",
-     "display": 8160
+     "display": 2018
     },
     {
      "slot": "FEET",
@@ -2655,8 +2654,9 @@
      "set": null,
      "ilvl": 61,
      "modelSlot": 8,
+     "modelItem": 11731,
      "icon": "132585",
-     "display": 28604
+     "display": 17860
     },
     {
      "slot": "WRIST",
@@ -2669,9 +2669,7 @@
      "enchantId": 1887,
      "set": null,
      "ilvl": 60,
-     "modelSlot": 9,
-     "icon": "132606",
-     "display": 22938
+     "icon": "132606"
     },
     {
      "slot": "HANDS",
@@ -2685,8 +2683,9 @@
      "set": "Devilsaur Armor (2/2)",
      "ilvl": 58,
      "modelSlot": 10,
+     "modelItem": 270008,
      "icon": "132960",
-     "display": 9543
+     "display": 14843
     },
     {
      "slot": "FINGER_1",
@@ -2751,9 +2750,7 @@
      "enchantId": 7667,
      "set": null,
      "ilvl": 63,
-     "modelSlot": 16,
-     "icon": "133772",
-     "display": 24013
+     "icon": "133772"
     },
     {
      "slot": "MAIN_HAND",
@@ -2768,8 +2765,9 @@
      "ilvl": 62,
      "twoHand": true,
      "modelSlot": 17,
+     "modelItem": 11809,
      "icon": "135127",
-     "display": 741042
+     "display": 22031
     },
     {
      "slot": "RANGED",
@@ -2987,8 +2985,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
+     "enchant": "Agility +5",
+     "enchantId": 904,
      "set": null,
      "ilvl": 41,
      "modelSlot": 8,
@@ -3002,8 +3000,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +7",
+     "enchantId": 1887,
      "set": null,
      "ilvl": 39,
      "modelSlot": 9,
@@ -3017,8 +3015,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +7",
+     "enchantId": 1887,
      "set": null,
      "ilvl": 41,
      "modelSlot": 10,
@@ -3084,8 +3082,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +3",
+     "enchantId": 849,
      "set": null,
      "ilvl": null,
      "modelSlot": 16,
@@ -3664,6 +3662,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 18471,
+     "name": "Royal Seal of Eldre'Thalas",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 62,
+     "icon": "133443"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 272438,
      "name": "Weakness Analyzer",
      "quality": "RARE",
@@ -3674,19 +3685,6 @@
      "set": null,
      "ilvl": 65,
      "icon": "321487"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 13382,
-     "name": "Cannonball Runner",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 61,
-     "icon": "133712"
     },
     {
      "slot": "BACK",
@@ -3760,12 +3758,6 @@
      "icon": "135026"
     }
    ],
-   "held": {
-    "TRINKET_1": {
-     "id": 19812,
-     "since": "2026-12-13T22:17:51.645Z"
-    }
-   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/35/3700003-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/35/3700003-avatar.jpg",
@@ -3866,7 +3858,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T10:18:17.566Z",
+    "at": "2026-12-14T11:18:23.860Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -4045,6 +4037,19 @@
      },
      {
       "slot": "TRINKET_1",
+      "id": 18471,
+      "name": "Royal Seal of Eldre'Thalas",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 62,
+      "icon": "133443"
+     },
+     {
+      "slot": "TRINKET_2",
       "id": 272438,
       "name": "Weakness Analyzer",
       "quality": "RARE",
@@ -4055,19 +4060,6 @@
       "set": null,
       "ilvl": 65,
       "icon": "321487"
-     },
-     {
-      "slot": "TRINKET_2",
-      "id": 13382,
-      "name": "Cannonball Runner",
-      "quality": "RARE",
-      "itemClass": 4,
-      "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
-      "set": null,
-      "ilvl": 61,
-      "icon": "133712"
      },
      {
       "slot": "BACK",
@@ -7455,7 +7447,7 @@
    "id": 12968030,
    "name": "Farsmelk Adolfsen",
    "slug": "farsmelk-adolfsen",
-   "level": 56,
+   "level": 57,
    "classId": 1,
    "raceId": 8,
    "rank": 3,
@@ -16683,7 +16675,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T10:18:17.565Z",
+    "at": "2026-12-14T11:18:23.860Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17956,7 +17948,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T10:18:17.566Z",
+    "at": "2026-12-14T11:18:23.860Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18780,11 +18772,26 @@
    "id": 175109095,
    "name": "Lønne Bue",
    "slug": "l%C3%B8nne-bue",
-   "level": 29,
+   "level": 30,
    "classId": 3,
    "raceId": 6,
    "rank": 3,
    "gear": [
+    {
+     "slot": "HEAD",
+     "id": 3732,
+     "name": "Hooded Cowl",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "modelSlot": 1,
+     "icon": "133136",
+     "display": 15339
+    },
     {
      "slot": "SHOULDER",
      "id": 15457,
@@ -18932,6 +18939,19 @@
      "icon": "133343"
     },
     {
+     "slot": "TRINKET_1",
+     "id": 280766,
+     "name": "Satchel of Potions",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 33,
+     "icon": "133633"
+    },
+    {
      "slot": "BACK",
      "id": 16658,
      "name": "Wildhunter Cloak",
@@ -18989,22 +19009,23 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 20,
+   "ilvl": 24,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/231/175109095-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/231/175109095-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 20"
+    "trees": "Beast Mastery 21"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 20
+      "Beast Mastery": 21
      },
      "taken": {
       "134422": 5,
+      "134426": 1,
       "134428": 1,
       "134429": 3,
       "134431": 3,
@@ -19692,7 +19713,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T10:18:17.566Z",
+    "at": "2026-12-14T11:18:23.860Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20995,7 +21016,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T10:18:17.566Z",
+    "at": "2026-12-14T11:18:23.860Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24043,7 +24064,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T10:18:17.566Z",
+    "at": "2026-12-14T11:18:23.860Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25794,7 +25815,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T10:18:17.566Z",
+    "at": "2026-12-14T11:18:23.860Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -31054,7 +31075,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-14T10:18:17.566Z",
+    "at": "2026-12-14T11:18:23.860Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -33372,6 +33393,103 @@
     "lifeline-northern": 20,
     "longines-conquest": 21,
     "l%C3%B8nne-bue": 29,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 56,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 50,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 35,
+    "penth-eh": 8,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 60,
+    "quezter-forever": 19,
+    "ransol-einherjar": 60,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 60,
+    "senpraks-hammer": 39,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "testo-drylar": 38,
+    "thelonesome-traveler": 60,
+    "thelonesome-walker": 32,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 60,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "tsar-ill": 6,
+    "wayover-time": 60,
+    "went-raw": 52,
+    "your-future": 60
+   }
+  },
+  {
+   "at": "2026-12-14T11:18:24.794Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrow-vaulter": 60,
+    "arrtryne-daddystate": 60,
+    "avls-stut": 32,
+    "baal-roch": 37,
+    "bikso-corpserun": 60,
+    "brus-pulver": 60,
+    "brus-pulvern": 43,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 42,
+    "ekta-pus": 42,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "etisham-eti": 10,
+    "ex-feris": 37,
+    "ex-lue": 35,
+    "ex-nocte": 27,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 57,
+    "faxe-kandi": 28,
+    "fez-bank": 5,
+    "fez-kriger": 21,
+    "fezeles-il": 60,
+    "flexi-jr": 60,
+    "frosted-inflames": 13,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 27,
+    "gnar-jungle": 44,
+    "grieg-orius": 42,
+    "grimgors-ardboyz": 39,
+    "grisner-lifestomper": 60,
+    "gul-vik": 32,
+    "gull-salami": 44,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 19,
+    "hvetemel-gibson": 31,
+    "iwearcape-irl": 60,
+    "jax-farming": 27,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 60,
+    "kassa-novus": 60,
+    "kefir-peon": 60,
+    "kefir-warrior": 60,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "kose-ku": 12,
+    "lib-nes": 50,
+    "lib-nis": 60,
+    "lifeline-northern": 20,
+    "longines-conquest": 21,
+    "l%C3%B8nne-bue": 30,
     "l%C3%B8nne-mage": 10,
     "l%C3%B8nne-sirup": 60,
     "lucky-doomhowl": 60,
