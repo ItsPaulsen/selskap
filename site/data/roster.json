@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-15T02:18:33.807Z",
- "checkedAt": "2026-12-15T02:18:33.807Z",
+ "updatedAt": "2026-12-15T03:18:20.755Z",
+ "checkedAt": "2026-12-15T03:18:20.755Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -427,7 +427,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T02:18:28.907Z",
+    "at": "2026-12-15T03:18:19.769Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -4284,7 +4284,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T02:18:28.907Z",
+    "at": "2026-12-15T03:18:19.769Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -4615,7 +4615,7 @@
    "id": 48366544,
    "name": "Ekta Kriger",
    "slug": "ekta-kriger",
-   "level": 43,
+   "level": 44,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -4951,7 +4951,7 @@
    "id": 117456053,
    "name": "Ekta Pus",
    "slug": "ekta-pus",
-   "level": 43,
+   "level": 44,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -10238,6 +10238,374 @@
      [
       6347,
       45122
+     ]
+    ]
+   }
+  },
+  {
+   "id": 7430725,
+   "name": "Fry Rice",
+   "slug": "fry-rice",
+   "level": 60,
+   "classId": 8,
+   "raceId": 5,
+   "rank": 3,
+   "gear": [
+    {
+     "slot": "HEAD",
+     "id": 22267,
+     "name": "Spellweaver's Turban",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "modelSlot": 1,
+     "modelItem": 9878,
+     "icon": "133164",
+     "display": 28067
+    },
+    {
+     "slot": "NECK",
+     "id": 12929,
+     "name": "Emberfury Talisman",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 61,
+     "icon": "133292"
+    },
+    {
+     "slot": "SHOULDER",
+     "id": 18720,
+     "name": "Shroud of the Nathrezim",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "modelSlot": 3,
+     "modelItem": 270046,
+     "icon": "135054",
+     "display": 4904
+    },
+    {
+     "slot": "SHIRT",
+     "id": 6096,
+     "name": "Apprentice's Shirt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 4,
+     "icon": "135005",
+     "display": 2163
+    },
+    {
+     "slot": "CHEST",
+     "id": 16688,
+     "name": "Magister's Robes",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Magister's Regalia (5/8)",
+     "ilvl": 63,
+     "modelSlot": 20,
+     "modelItem": 6427,
+     "icon": "132666",
+     "display": 11634
+    },
+    {
+     "slot": "WAIST",
+     "id": 16685,
+     "name": "Magister's Belt",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Magister's Regalia (5/8)",
+     "ilvl": 58,
+     "icon": "132497"
+    },
+    {
+     "slot": "LEGS",
+     "id": 12965,
+     "name": "Spiritshroud Leggings",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "modelSlot": 7,
+     "modelItem": 271752,
+     "icon": "134586",
+     "display": 735661
+    },
+    {
+     "slot": "FEET",
+     "id": 16682,
+     "name": "Magister's Boots",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": "Speed Increase",
+     "enchantId": 8737,
+     "set": "Magister's Regalia (5/8)",
+     "ilvl": 59,
+     "modelSlot": 8,
+     "modelItem": 1374,
+     "icon": "132536",
+     "display": 12850
+    },
+    {
+     "slot": "WRIST",
+     "id": 16683,
+     "name": "Magister's Bindings",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Magister's Regalia (5/8)",
+     "ilvl": 57,
+     "icon": "133365"
+    },
+    {
+     "slot": "HANDS",
+     "id": 16684,
+     "name": "Magister's Gloves",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Magister's Regalia (5/8)",
+     "ilvl": 59,
+     "modelSlot": 10,
+     "modelItem": 6428,
+     "icon": "132951",
+     "display": 10447
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 18314,
+     "name": "Ring of Demonic Guile",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 59,
+     "icon": "133373"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 18103,
+     "name": "Band of Rumination",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "icon": "133358"
+    },
+    {
+     "slot": "TRINKET_1",
+     "id": 13968,
+     "name": "Eye of the Beast",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "icon": "133441"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 22268,
+     "name": "Draconic Infused Emblem",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "icon": "133442"
+    },
+    {
+     "slot": "BACK",
+     "id": 12968,
+     "name": "Frostweaver Cape",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "modelSlot": 16,
+     "modelItem": 15468,
+     "icon": "133770",
+     "display": 28303
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 22335,
+     "name": "Lord Valthalak's Staff of Command",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Staff",
+     "enchant": "Revelation",
+     "enchantId": 8217,
+     "set": null,
+     "ilvl": 63,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135144",
+     "display": 34891
+    },
+    {
+     "slot": "RANGED",
+     "id": 275837,
+     "name": "Felflick's Fire Flicker",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Wand",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 58,
+     "icon": "135473"
+    }
+   ],
+   "ilvl": 61,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/69/7430725-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/69/7430725-avatar.jpg",
+   "spec": {
+    "name": "Arcane",
+    "trees": "Arcane 32, Fire 16, Frost 3"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Arcane",
+     "points": {
+      "Arcane": 32,
+      "Fire": 16,
+      "Frost": 3
+     },
+     "taken": {
+      "135308": 3,
+      "135316": 1,
+      "135320": 1,
+      "135324": 5,
+      "135325": 2,
+      "135326": 5,
+      "135327": 2,
+      "135328": 1,
+      "135329": 3,
+      "135330": 5,
+      "135331": 1,
+      "135333": 3,
+      "135336": 1,
+      "135337": 3,
+      "135339": 2,
+      "135340": 5,
+      "135342": 2,
+      "135343": 5,
+      "145958": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Frost",
+     "points": {
+      "Frost": 33,
+      "Arcane": 18
+     },
+     "taken": {
+      "135292": 1,
+      "135293": 5,
+      "135294": 2,
+      "135295": 3,
+      "135296": 1,
+      "135297": 1,
+      "135298": 3,
+      "135301": 1,
+      "135304": 3,
+      "135307": 5,
+      "135308": 3,
+      "135309": 5,
+      "135332": 3,
+      "135333": 3,
+      "135338": 1,
+      "135340": 5,
+      "135341": 2,
+      "135342": 2,
+      "135345": 2
+     }
+    }
+   ],
+   "look": {
+    "race": 5,
+    "female": false,
+    "custom": [
+     [
+      58,
+      913
+     ],
+     [
+      59,
+      920
+     ],
+     [
+      60,
+      949
+     ],
+     [
+      61,
+      965
+     ],
+     [
+      62,
+      967
+     ],
+     [
+      534,
+      5330
+     ],
+     [
+      563,
+      6287
+     ],
+     [
+      567,
+      6527
+     ],
+     [
+      6346,
+      45118
      ]
     ]
    }
@@ -17471,7 +17839,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T02:18:28.907Z",
+    "at": "2026-12-15T03:18:19.769Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20940,7 +21308,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T02:18:28.907Z",
+    "at": "2026-12-15T03:18:19.769Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21490,6 +21858,12 @@
      "icon": "135661"
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 13209,
+     "since": "2026-12-15T03:18:01.901Z"
+    }
+   },
    "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/225/2522593-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/225/2522593-avatar.jpg",
@@ -22243,7 +22617,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T02:18:28.907Z",
+    "at": "2026-12-15T03:18:19.769Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25279,7 +25653,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T02:18:28.907Z",
+    "at": "2026-12-15T03:18:19.769Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -34932,6 +35306,108 @@
     "flexi-jr": 60,
     "frelseren-durek": 57,
     "frosted-inflames": 13,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 27,
+    "gnar-jungle": 44,
+    "grieg-orius": 42,
+    "grimgors-ardboyz": 39,
+    "grisner-lifestomper": 60,
+    "gul-vik": 32,
+    "gull-salami": 44,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 20,
+    "hvetemel-gibson": 31,
+    "iwearcape-irl": 60,
+    "jax-farming": 27,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 60,
+    "kassa-novus": 60,
+    "kefir-peon": 60,
+    "kefir-warrior": 60,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "kose-ku": 12,
+    "kug-ost": 60,
+    "lib-nes": 51,
+    "lib-nis": 60,
+    "lifeline-northern": 20,
+    "longines-conquest": 25,
+    "l%C3%B8nne-bue": 33,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 56,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 50,
+    "morgana-skullflame": 60,
+    "paladin-haugen": 35,
+    "penth-eh": 8,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 60,
+    "quezter-forever": 19,
+    "ransol-einherjar": 60,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 60,
+    "senpraks-hammer": 40,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "testo-drylar": 38,
+    "the-magerage": 60,
+    "thelonesome-traveler": 60,
+    "thelonesome-walker": 32,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 60,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "tsar-ill": 6,
+    "wayover-time": 60,
+    "went-raw": 52,
+    "your-future": 60
+   }
+  },
+  {
+   "at": "2026-12-15T03:18:20.755Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrow-vaulter": 60,
+    "arrtryne-daddystate": 60,
+    "avls-stut": 34,
+    "baal-roch": 37,
+    "beef-earthwhisper": 60,
+    "bikso-corpserun": 60,
+    "brus-pulver": 60,
+    "brus-pulvern": 44,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 44,
+    "ekta-pus": 44,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "etisham-eti": 10,
+    "ex-feris": 37,
+    "ex-lue": 35,
+    "ex-nocte": 27,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 57,
+    "faxe-kandi": 28,
+    "fez-bank": 5,
+    "fez-kriger": 21,
+    "fezeles-il": 60,
+    "flexi-jr": 60,
+    "frelseren-durek": 57,
+    "frosted-inflames": 13,
+    "fry-rice": 60,
     "funeral-planner": 60,
     "ginger-marstein": 8,
     "glim-rande": 27,
