@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-15T03:18:20.755Z",
- "checkedAt": "2026-12-15T03:18:20.755Z",
+ "updatedAt": "2026-12-15T04:18:13.347Z",
+ "checkedAt": "2026-12-15T04:18:13.347Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -427,7 +427,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T03:18:19.769Z",
+    "at": "2026-12-15T04:18:12.630Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -4284,7 +4284,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T03:18:19.769Z",
+    "at": "2026-12-15T04:18:12.630Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -9090,11 +9090,46 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/142/2716046-avatar.jpg",
    "spec": {
     "name": "Subtlety",
-    "trees": "Subtlety 31, Assassination 12, Combat 8"
+    "trees": "Subtlety 28, Assassination 16, Combat 7"
    },
    "talents": [
     {
      "active": true,
+     "name": "Subtlety",
+     "points": {
+      "Subtlety": 28,
+      "Assassination": 16,
+      "Combat": 7
+     },
+     "taken": {
+      "135238": 3,
+      "135245": 1,
+      "135246": 2,
+      "135247": 2,
+      "135248": 1,
+      "135250": 2,
+      "135252": 5,
+      "135262": 2,
+      "135271": 2,
+      "135272": 3,
+      "135273": 1,
+      "135275": 2,
+      "135276": 1,
+      "135277": 2,
+      "135278": 1,
+      "135282": 3,
+      "135283": 2,
+      "135284": 1,
+      "135285": 3,
+      "135286": 3,
+      "135287": 2,
+      "135290": 3,
+      "135291": 3,
+      "142619": 1
+     }
+    },
+    {
+     "active": false,
      "name": "Subtlety",
      "points": {
       "Subtlety": 31,
@@ -9125,39 +9160,6 @@
       "135291": 2,
       "142618": 1,
       "142619": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Combat",
-     "points": {
-      "Combat": 30,
-      "Assassination": 21
-     },
-     "taken": {
-      "135238": 3,
-      "135242": 1,
-      "135244": 4,
-      "135245": 1,
-      "135246": 2,
-      "135248": 1,
-      "135250": 1,
-      "135251": 3,
-      "135252": 5,
-      "135256": 2,
-      "135257": 1,
-      "135258": 1,
-      "135260": 3,
-      "135262": 2,
-      "135266": 2,
-      "135267": 3,
-      "135268": 1,
-      "135269": 3,
-      "135270": 5,
-      "135271": 2,
-      "135289": 2,
-      "138268": 1,
-      "145965": 2
      }
     }
    ],
@@ -17839,7 +17841,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T03:18:19.769Z",
+    "at": "2026-12-15T04:18:12.630Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21308,7 +21310,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T03:18:19.769Z",
+    "at": "2026-12-15T04:18:12.630Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22617,7 +22619,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T03:18:19.769Z",
+    "at": "2026-12-15T04:18:12.630Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25653,7 +25655,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T03:18:19.769Z",
+    "at": "2026-12-15T04:18:12.630Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27844,16 +27846,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13213,
-     "name": "Smolderweb's Eye",
+     "id": 13968,
+     "name": "Eye of the Beast",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "134120"
+     "ilvl": 63,
+     "icon": "133441"
     },
     {
      "slot": "TRINKET_2",
@@ -27915,8 +27917,8 @@
     },
     {
      "slot": "RANGED",
-     "id": 19108,
-     "name": "Wand of Biting Cold",
+     "id": 22408,
+     "name": "Ritssyn's Wand of Bad Mojo",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
@@ -27924,7 +27926,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 63,
-     "icon": "135463"
+     "icon": "135469"
     },
     {
      "slot": "TABARD",
@@ -27940,12 +27942,6 @@
      "icon": "135026"
     }
    ],
-   "held": {
-    "TRINKET_1": {
-     "id": 19812,
-     "since": "2026-12-14T22:18:08.633Z"
-    }
-   },
    "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-avatar.jpg",
@@ -27969,16 +27965,17 @@
       "135296": 1,
       "135297": 1,
       "135298": 3,
-      "135300": 2,
+      "135299": 1,
+      "135301": 1,
       "135302": 2,
       "135307": 5,
       "135308": 3,
       "135309": 5,
       "135332": 3,
       "135333": 3,
-      "135338": 1,
+      "135337": 1,
+      "135338": 2,
       "135340": 5,
-      "135341": 2,
       "135342": 2,
       "135345": 2
      }
@@ -28106,7 +28103,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.8287,
+   "score": 0.819,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -34788,103 +34785,6 @@
   "raids": []
  },
  "levelLog": [
-  {
-   "at": "2026-12-14T00:18:03.054Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrow-vaulter": 60,
-    "arrtryne-daddystate": 60,
-    "avls-stut": 32,
-    "baal-roch": 37,
-    "bikso-corpserun": 60,
-    "brus-pulver": 60,
-    "brus-pulvern": 42,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 42,
-    "ekta-pus": 42,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "etisham-eti": 10,
-    "ex-feris": 37,
-    "ex-lue": 35,
-    "ex-nocte": 27,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 56,
-    "faxe-kandi": 28,
-    "fez-bank": 5,
-    "fez-kriger": 21,
-    "fezeles-il": 60,
-    "flexi-jr": 60,
-    "frosted-inflames": 13,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 27,
-    "gnar-jungle": 44,
-    "grieg-orius": 42,
-    "grimgors-ardboyz": 39,
-    "grisner-lifestomper": 60,
-    "gul-vik": 32,
-    "gull-salami": 44,
-    "henth-eh": 60,
-    "hj%C3%B8rdis-skaar": 19,
-    "hvetemel-gibson": 31,
-    "iwearcape-irl": 60,
-    "jax-farming": 27,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 60,
-    "kassa-novus": 60,
-    "kefir-peon": 60,
-    "kefir-warrior": 60,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "kose-ku": 12,
-    "lib-nes": 50,
-    "lib-nis": 60,
-    "lifeline-northern": 20,
-    "longines-conquest": 20,
-    "l%C3%B8nne-bue": 29,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 27,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 56,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 50,
-    "morgana-skullflame": 60,
-    "paladin-haugen": 35,
-    "penth-eh": 8,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 60,
-    "quezter-forever": 19,
-    "ransol-einherjar": 60,
-    "ravi-%C3%A5li": 60,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 60,
-    "senpraks-hammer": 39,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "testo-drylar": 38,
-    "thelonesome-traveler": 60,
-    "thelonesome-walker": 32,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 60,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "tsar-ill": 6,
-    "wayover-time": 60,
-    "went-raw": 52,
-    "your-future": 60
-   }
-  },
   {
    "at": "2026-12-14T04:17:58.874Z",
    "levels": {
