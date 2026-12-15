@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-15T22:18:38.143Z",
- "checkedAt": "2026-12-15T22:18:38.143Z",
+ "updatedAt": "2026-12-15T23:18:22.853Z",
+ "checkedAt": "2026-12-15T23:18:22.853Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -427,7 +427,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T22:18:34.561Z",
+    "at": "2026-12-15T23:18:20.327Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -3673,7 +3673,7 @@
    "id": 21791037,
    "name": "Brus Pulvern",
    "slug": "brus-pulvern",
-   "level": 45,
+   "level": 46,
    "classId": 4,
    "raceId": 2,
    "rank": 3,
@@ -4498,19 +4498,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 18471,
-     "name": "Royal Seal of Eldre'Thalas",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 62,
-     "icon": "133443"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 272438,
      "name": "Weakness Analyzer",
      "quality": "RARE",
@@ -4521,6 +4508,19 @@
      "set": null,
      "ilvl": 65,
      "icon": "321487"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 10455,
+     "name": "Chained Essence of Eranikus",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 60,
+     "icon": "135229"
     },
     {
      "slot": "BACK",
@@ -4594,6 +4594,12 @@
      "icon": "135026"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 19812,
+     "since": "2026-12-15T23:18:03.004Z"
+    }
+   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/35/3700003-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/35/3700003-avatar.jpg",
@@ -4694,7 +4700,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T22:18:34.561Z",
+    "at": "2026-12-15T23:18:20.327Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -4873,19 +4879,6 @@
      },
      {
       "slot": "TRINKET_1",
-      "id": 18471,
-      "name": "Royal Seal of Eldre'Thalas",
-      "quality": "RARE",
-      "itemClass": 4,
-      "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
-      "set": null,
-      "ilvl": 62,
-      "icon": "133443"
-     },
-     {
-      "slot": "TRINKET_2",
       "id": 272438,
       "name": "Weakness Analyzer",
       "quality": "RARE",
@@ -4896,6 +4889,19 @@
       "set": null,
       "ilvl": 65,
       "icon": "321487"
+     },
+     {
+      "slot": "TRINKET_2",
+      "id": 10455,
+      "name": "Chained Essence of Eranikus",
+      "quality": "UNCOMMON",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 60,
+      "icon": "135229"
      },
      {
       "slot": "BACK",
@@ -5273,6 +5279,19 @@
      "set": null,
      "ilvl": null,
      "icon": "135610"
+    },
+    {
+     "slot": "TABARD",
+     "id": 5976,
+     "name": "Guild Tabard",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "icon": "135026"
     }
    ],
    "ilvl": null,
@@ -18301,7 +18320,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T22:18:34.561Z",
+    "at": "2026-12-15T23:18:20.327Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19990,7 +20009,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T22:18:34.561Z",
+    "at": "2026-12-15T23:18:20.327Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20258,11 +20277,26 @@
    "id": 189937634,
    "name": "Lifeline Northern",
    "slug": "lifeline-northern",
-   "level": 20,
+   "level": 21,
    "classId": 3,
    "raceId": 8,
    "rank": 3,
    "gear": [
+    {
+     "slot": "SHOULDER",
+     "id": 5404,
+     "name": "Serpent's Shoulders",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 3,
+     "icon": "135039",
+     "display": 4594
+    },
     {
      "slot": "SHIRT",
      "id": 127,
@@ -20340,8 +20374,8 @@
     },
     {
      "slot": "WRIST",
-     "id": 14561,
-     "name": "Prospector's Cuffs",
+     "id": 14569,
+     "name": "Bristlebark Bindings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
@@ -20350,8 +20384,8 @@
      "set": null,
      "ilvl": null,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 10971
+     "icon": "132607",
+     "display": 3704
     },
     {
      "slot": "HANDS",
@@ -20567,8 +20601,8 @@
     },
     {
      "slot": "CHEST",
-     "id": 6584,
-     "name": "Scouting Tunic of the Eagle",
+     "id": 9809,
+     "name": "Superior Tunic of the Eagle",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
@@ -20578,7 +20612,7 @@
      "ilvl": null,
      "modelSlot": 5,
      "icon": "132725",
-     "display": 2019
+     "display": 17572
     },
     {
      "slot": "WAIST",
@@ -20845,7 +20879,7 @@
    "id": 175109095,
    "name": "Lønne Bue",
    "slug": "l%C3%B8nne-bue",
-   "level": 33,
+   "level": 34,
    "classId": 3,
    "raceId": 6,
    "rank": 3,
@@ -23089,7 +23123,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T22:18:34.561Z",
+    "at": "2026-12-15T23:18:20.327Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24686,7 +24720,7 @@
    "id": 14113094,
    "name": "Moonkyd Luffy",
    "slug": "moonkyd-luffy",
-   "level": 50,
+   "level": 51,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -26105,7 +26139,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Feralheart Raiment (6/8)",
+     "set": "Feralheart Raiment (7/8)",
      "ilvl": 60,
      "modelSlot": 1,
      "icon": "133129",
@@ -26113,31 +26147,31 @@
     },
     {
      "slot": "NECK",
-     "id": 19159,
-     "name": "Woven Ivy Necklace",
+     "id": 275736,
+     "name": "Horn of Ve'han",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +5",
+     "enchantId": 904,
      "set": null,
-     "ilvl": 51,
-     "icon": "134196"
+     "ilvl": 61,
+     "icon": "134229"
     },
     {
      "slot": "SHOULDER",
-     "id": 278421,
-     "name": "Spaulders of Lost Paths",
-     "quality": "EPIC",
+     "id": 226798,
+     "name": "Feralheart Pauldrons",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": null,
+     "set": "Feralheart Raiment (7/8)",
      "ilvl": 65,
      "modelSlot": 3,
-     "icon": "135043",
-     "display": 741814
+     "icon": "135032",
+     "display": 684493
     },
     {
      "slot": "SHIRT",
@@ -26163,7 +26197,7 @@
      "subclass": "Leather",
      "enchant": "+10 Stamina",
      "enchantId": 1892,
-     "set": "Feralheart Raiment (6/8)",
+     "set": "Feralheart Raiment (7/8)",
      "ilvl": 60,
      "modelSlot": 5,
      "icon": "132741",
@@ -26193,7 +26227,7 @@
      "subclass": "Leather",
      "enchant": "Stamina +5 and Armor +40",
      "enchantId": 8490,
-     "set": "Feralheart Raiment (6/8)",
+     "set": "Feralheart Raiment (7/8)",
      "ilvl": 66,
      "modelSlot": 7,
      "icon": "134588",
@@ -26208,7 +26242,7 @@
      "subclass": "Leather",
      "enchant": "Stamina +7",
      "enchantId": 929,
-     "set": "Feralheart Raiment (6/8)",
+     "set": "Feralheart Raiment (7/8)",
      "ilvl": 60,
      "modelSlot": 8,
      "icon": "132542",
@@ -26223,7 +26257,7 @@
      "subclass": "Leather",
      "enchant": "Stamina +9",
      "enchantId": 1886,
-     "set": "Feralheart Raiment (6/8)",
+     "set": "Feralheart Raiment (7/8)",
      "ilvl": 65,
      "modelSlot": 9,
      "icon": "132608",
@@ -26238,7 +26272,7 @@
      "subclass": "Leather",
      "enchant": "Agility +10",
      "enchantId": 8206,
-     "set": "Feralheart Raiment (6/8)",
+     "set": "Feralheart Raiment (7/8)",
      "ilvl": 55,
      "modelSlot": 10,
      "icon": "132951",
@@ -26246,8 +26280,8 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 13098,
-     "name": "Painweaver Band",
+     "id": 275971,
+     "name": "Initiate's Signet of Vigilance",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -26255,61 +26289,61 @@
      "enchantId": null,
      "set": null,
      "ilvl": 63,
-     "icon": "133360"
+     "icon": "133352"
     },
     {
      "slot": "FINGER_2",
-     "id": 2246,
-     "name": "Myrmidon's Signet",
-     "quality": "EPIC",
+     "id": 272408,
+     "name": "Cutthroat's Signet",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
-     "icon": "133347"
+     "ilvl": 65,
+     "icon": "133343"
     },
     {
      "slot": "TRINKET_1",
-     "id": 280065,
-     "name": "Behemoth Bones",
+     "id": 272437,
+     "name": "Adaptive Combat Assistant",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "133718"
+     "ilvl": 65,
+     "icon": "3610508"
     },
     {
      "slot": "TRINKET_2",
-     "id": 22321,
-     "name": "Heart of Wyrmthalak",
-     "quality": "RARE",
+     "id": 19120,
+     "name": "Rune of the Guard Captain",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "134084"
+     "ilvl": 51,
+     "icon": "134420"
     },
     {
      "slot": "BACK",
-     "id": 13340,
-     "name": "Cape of the Black Baron",
+     "id": 272415,
+     "name": "Stalwart Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+5 Agility",
+     "enchantId": 7667,
      "set": null,
-     "ilvl": 63,
+     "ilvl": 65,
      "modelSlot": 16,
-     "icon": "133772",
-     "display": 24013
+     "icon": "133768",
+     "display": 28303
     },
     {
      "slot": "MAIN_HAND",
@@ -26449,7 +26483,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T22:18:34.561Z",
+    "at": "2026-12-15T23:18:20.327Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26460,7 +26494,7 @@
       "subclass": "Leather",
       "enchant": null,
       "enchantId": null,
-      "set": "Feralheart Raiment (6/8)",
+      "set": "Feralheart Raiment (7/8)",
       "ilvl": 60,
       "modelSlot": 1,
       "icon": "133129",
@@ -26468,31 +26502,31 @@
      },
      {
       "slot": "NECK",
-      "id": 19159,
-      "name": "Woven Ivy Necklace",
+      "id": 275736,
+      "name": "Horn of Ve'han",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "Agility +5",
+      "enchantId": 904,
       "set": null,
-      "ilvl": 51,
-      "icon": "134196"
+      "ilvl": 61,
+      "icon": "134229"
      },
      {
       "slot": "SHOULDER",
-      "id": 278421,
-      "name": "Spaulders of Lost Paths",
-      "quality": "EPIC",
+      "id": 226798,
+      "name": "Feralheart Pauldrons",
+      "quality": "RARE",
       "itemClass": 4,
       "subclass": "Leather",
       "enchant": null,
       "enchantId": null,
-      "set": null,
+      "set": "Feralheart Raiment (7/8)",
       "ilvl": 65,
       "modelSlot": 3,
-      "icon": "135043",
-      "display": 741814
+      "icon": "135032",
+      "display": 684493
      },
      {
       "slot": "SHIRT",
@@ -26518,7 +26552,7 @@
       "subclass": "Leather",
       "enchant": "+10 Stamina",
       "enchantId": 1892,
-      "set": "Feralheart Raiment (6/8)",
+      "set": "Feralheart Raiment (7/8)",
       "ilvl": 60,
       "modelSlot": 5,
       "icon": "132741",
@@ -26548,7 +26582,7 @@
       "subclass": "Leather",
       "enchant": "Stamina +5 and Armor +40",
       "enchantId": 8490,
-      "set": "Feralheart Raiment (6/8)",
+      "set": "Feralheart Raiment (7/8)",
       "ilvl": 66,
       "modelSlot": 7,
       "icon": "134588",
@@ -26563,7 +26597,7 @@
       "subclass": "Leather",
       "enchant": "Stamina +7",
       "enchantId": 929,
-      "set": "Feralheart Raiment (6/8)",
+      "set": "Feralheart Raiment (7/8)",
       "ilvl": 60,
       "modelSlot": 8,
       "icon": "132542",
@@ -26578,7 +26612,7 @@
       "subclass": "Leather",
       "enchant": "Stamina +9",
       "enchantId": 1886,
-      "set": "Feralheart Raiment (6/8)",
+      "set": "Feralheart Raiment (7/8)",
       "ilvl": 65,
       "modelSlot": 9,
       "icon": "132608",
@@ -26593,7 +26627,7 @@
       "subclass": "Leather",
       "enchant": "Agility +10",
       "enchantId": 8206,
-      "set": "Feralheart Raiment (6/8)",
+      "set": "Feralheart Raiment (7/8)",
       "ilvl": 55,
       "modelSlot": 10,
       "icon": "132951",
@@ -26601,8 +26635,8 @@
      },
      {
       "slot": "FINGER_1",
-      "id": 13098,
-      "name": "Painweaver Band",
+      "id": 275971,
+      "name": "Initiate's Signet of Vigilance",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
@@ -26610,61 +26644,61 @@
       "enchantId": null,
       "set": null,
       "ilvl": 63,
-      "icon": "133360"
+      "icon": "133352"
      },
      {
       "slot": "FINGER_2",
-      "id": 2246,
-      "name": "Myrmidon's Signet",
-      "quality": "EPIC",
+      "id": 272408,
+      "name": "Cutthroat's Signet",
+      "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 58,
-      "icon": "133347"
+      "ilvl": 65,
+      "icon": "133343"
      },
      {
       "slot": "TRINKET_1",
-      "id": 280065,
-      "name": "Behemoth Bones",
+      "id": 272437,
+      "name": "Adaptive Combat Assistant",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 61,
-      "icon": "133718"
+      "ilvl": 65,
+      "icon": "3610508"
      },
      {
       "slot": "TRINKET_2",
-      "id": 22321,
-      "name": "Heart of Wyrmthalak",
-      "quality": "RARE",
+      "id": 19120,
+      "name": "Rune of the Guard Captain",
+      "quality": "UNCOMMON",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 61,
-      "icon": "134084"
+      "ilvl": 51,
+      "icon": "134420"
      },
      {
       "slot": "BACK",
-      "id": 13340,
-      "name": "Cape of the Black Baron",
+      "id": 272415,
+      "name": "Stalwart Cloak",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Cloth",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "+5 Agility",
+      "enchantId": 7667,
       "set": null,
-      "ilvl": 63,
+      "ilvl": 65,
       "modelSlot": 16,
-      "icon": "133772",
-      "display": 24013
+      "icon": "133768",
+      "display": 28303
      },
      {
       "slot": "MAIN_HAND",
@@ -26704,11 +26738,13 @@
     },
     "NECK": {
      "name": "Lesser Deflection",
-     "gives": "Defense Rating +5"
+     "gives": "Defense Rating +5",
+     "weaker": true
     },
     "BACK": {
      "name": "Superior Defense",
-     "gives": "Armor +70"
+     "gives": "Armor +70",
+     "weaker": true
     },
     "CHEST": {
      "name": "Rugged Armor Kit",
@@ -26750,7 +26786,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9006,
+   "score": 0.9671,
    "sim": "druid/feralbear"
   },
   {
@@ -27597,16 +27633,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 22331,
-     "name": "Band of the Steadfast Hero",
+     "id": 275971,
+     "name": "Initiate's Signet of Vigilance",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 62,
-     "icon": "133375"
+     "ilvl": 63,
+     "icon": "133352"
     },
     {
      "slot": "FINGER_2",
@@ -30681,7 +30717,7 @@
    "id": 15967986,
    "name": "Testo Drylar",
    "slug": "testo-drylar",
-   "level": 38,
+   "level": 39,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -34039,7 +34075,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-15T22:18:34.561Z",
+    "at": "2026-12-15T23:18:20.327Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36414,6 +36450,111 @@
     "sham-shoepile": 23,
     "shrouded-vanish": 60,
     "testo-drylar": 38,
+    "the-magerage": 60,
+    "thelonesome-traveler": 60,
+    "thelonesome-walker": 32,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 60,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "tsar-ill": 6,
+    "wayover-time": 60,
+    "went-raw": 52,
+    "your-future": 60
+   }
+  },
+  {
+   "at": "2026-12-15T23:18:22.853Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrow-vaulter": 60,
+    "arrtryne-daddystate": 60,
+    "avls-stut": 34,
+    "baal-roch": 37,
+    "beef-earthwhisper": 60,
+    "belobog-artavazda": 60,
+    "bikso-corpserun": 60,
+    "brus-pulver": 60,
+    "brus-pulvern": 46,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 45,
+    "ekta-pus": 45,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "etisham-eti": 10,
+    "ex-feris": 37,
+    "ex-lue": 35,
+    "ex-nocte": 27,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 57,
+    "faxe-kandi": 29,
+    "fez-bank": 5,
+    "fez-kriger": 21,
+    "fezeles-il": 60,
+    "flexi-jr": 60,
+    "frelseren-durek": 57,
+    "frosted-inflames": 13,
+    "fry-rice": 60,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 27,
+    "gnar-jungle": 45,
+    "grieg-orius": 42,
+    "grimgors-ardboyz": 39,
+    "grisner-lifestomper": 60,
+    "gul-vik": 32,
+    "gull-salami": 45,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 20,
+    "hvetemel-gibson": 31,
+    "iwearcape-irl": 60,
+    "jax-farming": 27,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 60,
+    "kassa-novus": 60,
+    "kefir-peon": 60,
+    "kefir-warrior": 60,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "kose-ku": 12,
+    "kug-ost": 60,
+    "lib-nes": 51,
+    "lib-nis": 60,
+    "lifeline-northern": 21,
+    "longines-conquest": 26,
+    "l%C3%B8nne-bue": 34,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 56,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 51,
+    "morgana-skullflame": 60,
+    "orcer-ikkee": 51,
+    "paladin-haugen": 35,
+    "penth-eh": 8,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 60,
+    "quezter-forever": 21,
+    "ransol-einherjar": 60,
+    "ranzol-einherjar": 15,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 60,
+    "senpraks-hammer": 40,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "testo-drylar": 39,
     "the-magerage": 60,
     "thelonesome-traveler": 60,
     "thelonesome-walker": 32,
