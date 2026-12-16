@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-16T16:18:20.622Z",
- "checkedAt": "2026-12-16T16:18:20.622Z",
+ "updatedAt": "2026-12-16T17:18:12.924Z",
+ "checkedAt": "2026-12-16T17:18:12.924Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -4694,7 +4694,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T16:18:17.420Z",
+    "at": "2026-12-16T17:18:12.007Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15669,12 +15669,41 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/125/10510205-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/125/10510205-avatar.jpg",
    "spec": {
-    "name": "Arcane",
-    "trees": "Arcane 32, Fire 16, Frost 3"
+    "name": "Frost",
+    "trees": "Frost 33, Arcane 18"
    },
    "talents": [
     {
      "active": true,
+     "name": "Frost",
+     "points": {
+      "Frost": 33,
+      "Arcane": 18
+     },
+     "taken": {
+      "135292": 1,
+      "135294": 2,
+      "135295": 3,
+      "135296": 1,
+      "135297": 1,
+      "135298": 3,
+      "135299": 1,
+      "135300": 2,
+      "135301": 3,
+      "135302": 3,
+      "135306": 3,
+      "135307": 5,
+      "135309": 5,
+      "135332": 3,
+      "135333": 3,
+      "135337": 3,
+      "135340": 5,
+      "135342": 2,
+      "135345": 2
+     }
+    },
+    {
+     "active": false,
      "name": "Arcane",
      "points": {
       "Arcane": 32,
@@ -15701,35 +15730,6 @@
       "135342": 2,
       "135343": 5,
       "145958": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Frost",
-     "points": {
-      "Frost": 33,
-      "Arcane": 18
-     },
-     "taken": {
-      "135292": 1,
-      "135294": 2,
-      "135295": 3,
-      "135296": 1,
-      "135297": 1,
-      "135298": 3,
-      "135299": 1,
-      "135300": 2,
-      "135301": 3,
-      "135302": 3,
-      "135306": 3,
-      "135307": 5,
-      "135309": 5,
-      "135332": 3,
-      "135333": 3,
-      "135337": 3,
-      "135340": 5,
-      "135342": 2,
-      "135345": 2
      }
     }
    ],
@@ -15785,8 +15785,8 @@
      "gives": "Healing and Spell Damage +6"
     },
     "CHEST": {
-     "name": "Major Intellect",
-     "gives": "Intellect +10",
+     "name": "Mystic Rugged Armor Kit",
+     "gives": "Healing and Spell Damage +6 and Armor +40",
      "weaker": true
     },
     "WRIST": {
@@ -15794,9 +15794,8 @@
      "gives": "Healing and Spell Damage +16"
     },
     "HANDS": {
-     "name": "Arcane Power",
-     "gives": "Arcane Damage +20",
-     "differs": true
+     "name": "Minor Haste",
+     "gives": "Haste +1%"
     },
     "LEGS": {
      "name": "Arcanum of Focus",
@@ -15807,11 +15806,9 @@
      "gives": "Healing and Spell Damage +6 and Armor +40"
     },
     "MAIN_HAND": {
-     "name": "Revelation"
-    },
-    "OFF_HAND": {
-     "name": "Enchant Off-Hand - Wisdom",
-     "gives": "Intellect +6 and Spirit +5"
+     "name": "Spellblasting",
+     "gives": "Healing and Spell Damage +65",
+     "differs": true
     }
    },
    "enchantSlots": [
@@ -15825,7 +15822,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9625,
+   "score": 0.9468,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -18289,7 +18286,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T16:18:17.420Z",
+    "at": "2026-12-16T17:18:12.006Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19978,7 +19975,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T16:18:17.420Z",
+    "at": "2026-12-16T17:18:12.007Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23097,7 +23094,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T16:18:17.420Z",
+    "at": "2026-12-16T17:18:12.007Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26458,7 +26455,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T16:18:17.420Z",
+    "at": "2026-12-16T17:18:12.007Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26782,7 +26779,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Krol'dok Battlegear (2/5)",
+     "set": "Krol'dok Battlegear (4/5)",
      "ilvl": 46,
      "modelSlot": 1,
      "icon": "133122",
@@ -26803,18 +26800,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 14552,
-     "name": "Stockade Pauldrons",
-     "quality": "EPIC",
+     "id": 287014,
+     "name": "Krol'dok Warplate Pauldrons",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 55,
+     "set": "Krol'dok Battlegear (4/5)",
+     "ilvl": 46,
      "modelSlot": 3,
-     "icon": "135051",
-     "display": 28282
+     "icon": "135053",
+     "display": 25546
     },
     {
      "slot": "SHIRT",
@@ -26870,7 +26867,7 @@
      "subclass": "Plate",
      "enchant": "Stamina +5 and Armor +40",
      "enchantId": 8490,
-     "set": "Krol'dok Battlegear (2/5)",
+     "set": "Krol'dok Battlegear (4/5)",
      "ilvl": 46,
      "modelSlot": 7,
      "icon": "134584",
@@ -26908,34 +26905,21 @@
     },
     {
      "slot": "HANDS",
-     "id": 14622,
-     "name": "Deathbone Gauntlets",
+     "id": 287012,
+     "name": "Krol'dok Warplate Gauntlets",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Deathbone Guardian (1/5)",
-     "ilvl": 61,
+     "set": "Krol'dok Battlegear (4/5)",
+     "ilvl": 45,
      "modelSlot": 10,
-     "icon": "132962",
-     "display": 23404
+     "icon": "132956",
+     "display": 755306
     },
     {
      "slot": "FINGER_1",
-     "id": 272409,
-     "name": "Ring of Awareness",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 65,
-     "icon": "133343"
-    },
-    {
-     "slot": "FINGER_2",
      "id": 11669,
      "name": "Naglering",
      "quality": "RARE",
@@ -26946,6 +26930,19 @@
      "set": null,
      "ilvl": 59,
      "icon": "133347"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 22339,
+     "name": "Rune Band of Wizardry",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "icon": "133377"
     },
     {
      "slot": "TRINKET_1",
@@ -26962,16 +26959,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 12846,
-     "name": "Argent Dawn Commission",
-     "quality": "COMMON",
+     "id": 10455,
+     "name": "Chained Essence of Eranikus",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
-     "icon": "133440"
+     "ilvl": 60,
+     "icon": "135229"
     },
     {
      "slot": "BACK",
@@ -27005,18 +27002,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 12602,
-     "name": "Draconian Deflector",
+     "id": 13375,
+     "name": "Crest of Retribution",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Shield",
      "enchant": "Mithril Spike (16-20)",
      "enchantId": 463,
      "set": null,
-     "ilvl": 63,
+     "ilvl": 60,
      "modelSlot": 14,
-     "icon": "134966",
-     "display": 23419
+     "icon": "134965",
+     "display": 23825
     },
     {
      "slot": "RANGED",
@@ -27032,7 +27029,7 @@
      "icon": "134916"
     }
    ],
-   "ilvl": 53,
+   "ilvl": 55,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/228/18520804-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/228/18520804-avatar.jpg",
    "spec": {
@@ -34120,7 +34117,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T16:18:17.420Z",
+    "at": "2026-12-16T17:18:12.007Z",
     "gear": [
      {
       "slot": "HEAD",
