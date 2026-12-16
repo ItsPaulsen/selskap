@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-16T13:18:12.452Z",
- "checkedAt": "2026-12-16T13:18:12.452Z",
+ "updatedAt": "2026-12-16T14:18:25.130Z",
+ "checkedAt": "2026-12-16T14:18:25.130Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -427,7 +427,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T13:18:11.602Z",
+    "at": "2026-12-16T14:18:22.200Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -3552,18 +3552,24 @@
     },
     {
      "slot": "AMMO",
-     "id": 12654,
-     "name": "Doomshot",
-     "quality": "RARE",
+     "id": 18042,
+     "name": "Thorium Headed Arrow",
+     "quality": "UNCOMMON",
      "itemClass": 6,
      "subclass": "Arrow",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 59,
-     "icon": "132169"
+     "ilvl": 57,
+     "icon": "132382"
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 11122,
+     "since": "2026-12-16T14:18:04.982Z"
+    }
+   },
    "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/208/2236112-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/208/2236112-avatar.jpg",
@@ -4492,6 +4498,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 18471,
+     "name": "Royal Seal of Eldre'Thalas",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 62,
+     "icon": "133443"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 272438,
      "name": "Weakness Analyzer",
      "quality": "RARE",
@@ -4502,19 +4521,6 @@
      "set": null,
      "ilvl": 65,
      "icon": "321487"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 10455,
-     "name": "Chained Essence of Eranikus",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 60,
-     "icon": "135229"
     },
     {
      "slot": "BACK",
@@ -4588,12 +4594,6 @@
      "icon": "135026"
     }
    ],
-   "held": {
-    "TRINKET_1": {
-     "id": 19812,
-     "since": "2026-12-15T23:18:03.004Z"
-    }
-   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/35/3700003-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/35/3700003-avatar.jpg",
@@ -4694,7 +4694,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T13:18:11.602Z",
+    "at": "2026-12-16T14:18:22.200Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -4873,6 +4873,19 @@
      },
      {
       "slot": "TRINKET_1",
+      "id": 18471,
+      "name": "Royal Seal of Eldre'Thalas",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 62,
+      "icon": "133443"
+     },
+     {
+      "slot": "TRINKET_2",
       "id": 272438,
       "name": "Weakness Analyzer",
       "quality": "RARE",
@@ -4883,19 +4896,6 @@
       "set": null,
       "ilvl": 65,
       "icon": "321487"
-     },
-     {
-      "slot": "TRINKET_2",
-      "id": 10455,
-      "name": "Chained Essence of Eranikus",
-      "quality": "UNCOMMON",
-      "itemClass": 4,
-      "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
-      "set": null,
-      "ilvl": 60,
-      "icon": "135229"
      },
      {
       "slot": "BACK",
@@ -18288,7 +18288,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T13:18:11.602Z",
+    "at": "2026-12-16T14:18:22.200Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19977,7 +19977,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T13:18:11.602Z",
+    "at": "2026-12-16T14:18:22.200Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23096,7 +23096,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T13:18:11.602Z",
+    "at": "2026-12-16T14:18:22.200Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26457,7 +26457,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T13:18:11.602Z",
+    "at": "2026-12-16T14:18:22.200Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29438,8 +29438,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "All Stats +2",
-     "enchantId": 866,
+     "enchant": "Intellect +8",
+     "enchantId": 913,
      "set": null,
      "ilvl": 59,
      "modelSlot": 20,
@@ -29478,18 +29478,18 @@
     },
     {
      "slot": "FEET",
-     "id": 20641,
-     "name": "Southsea Mojo Boots",
-     "quality": "UNCOMMON",
+     "id": 13101,
+     "name": "Wolfrunner Shoes",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +5",
-     "enchantId": 852,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 45,
+     "ilvl": 59,
      "modelSlot": 8,
      "icon": "132539",
-     "display": 5871
+     "display": 28597
     },
     {
      "slot": "WRIST",
@@ -29549,19 +29549,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 274648,
-     "name": "The Desert Rose",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 47,
-     "icon": "134128"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 13968,
      "name": "Eye of the Beast",
      "quality": "RARE",
@@ -29572,6 +29559,19 @@
      "set": null,
      "ilvl": 63,
      "icon": "133441"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 274648,
+     "name": "The Desert Rose",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 47,
+     "icon": "134128"
     },
     {
      "slot": "BACK",
@@ -29595,8 +29595,8 @@
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Weapon Damage +3",
+     "enchantId": 943,
      "set": null,
      "ilvl": 53,
      "modelSlot": 21,
@@ -29620,16 +29620,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 11263,
-     "name": "Nether Force Wand",
+     "id": 18338,
+     "name": "Wand of Arcane Potency",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 40,
-     "icon": "135469"
+     "ilvl": 59,
+     "icon": "135464"
     }
    ],
    "held": {
@@ -33859,19 +33859,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 22321,
-     "name": "Heart of Wyrmthalak",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 61,
-     "icon": "134084"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 272437,
      "name": "Adaptive Combat Assistant",
      "quality": "RARE",
@@ -33882,6 +33869,19 @@
      "set": null,
      "ilvl": 65,
      "icon": "3610508"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 13382,
+     "name": "Cannonball Runner",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 61,
+     "icon": "133712"
     },
     {
      "slot": "BACK",
@@ -33903,8 +33903,8 @@
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Polearm",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Crusader",
+     "enchantId": 1900,
      "set": null,
      "ilvl": 56,
      "twoHand": true,
@@ -33940,6 +33940,12 @@
      "icon": "135026"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 19812,
+     "since": "2026-12-16T14:18:06.594Z"
+    }
+   },
    "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/49/2755633-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/49/2755633-avatar.jpg",
@@ -34050,7 +34056,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T13:18:11.602Z",
+    "at": "2026-12-16T14:18:22.200Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -34227,19 +34233,6 @@
      },
      {
       "slot": "TRINKET_1",
-      "id": 22321,
-      "name": "Heart of Wyrmthalak",
-      "quality": "RARE",
-      "itemClass": 4,
-      "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
-      "set": null,
-      "ilvl": 61,
-      "icon": "134084"
-     },
-     {
-      "slot": "TRINKET_2",
       "id": 272437,
       "name": "Adaptive Combat Assistant",
       "quality": "RARE",
@@ -34250,6 +34243,19 @@
       "set": null,
       "ilvl": 65,
       "icon": "3610508"
+     },
+     {
+      "slot": "TRINKET_2",
+      "id": 13382,
+      "name": "Cannonball Runner",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 61,
+      "icon": "133712"
      },
      {
       "slot": "BACK",
@@ -34271,8 +34277,8 @@
       "quality": "RARE",
       "itemClass": 2,
       "subclass": "Polearm",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "Crusader",
+      "enchantId": 1900,
       "set": null,
       "ilvl": 56,
       "twoHand": true,
