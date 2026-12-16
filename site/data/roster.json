@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-16T06:18:19.733Z",
- "checkedAt": "2026-12-16T06:18:19.733Z",
+ "updatedAt": "2026-12-16T07:18:29.520Z",
+ "checkedAt": "2026-12-16T07:18:29.520Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -427,7 +427,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T06:18:18.582Z",
+    "at": "2026-12-16T07:18:26.552Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -3667,7 +3667,7 @@
    "id": 21791037,
    "name": "Brus Pulvern",
    "slug": "brus-pulvern",
-   "level": 46,
+   "level": 47,
    "classId": 4,
    "raceId": 2,
    "rank": 3,
@@ -4694,7 +4694,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T06:18:18.582Z",
+    "at": "2026-12-16T07:18:26.552Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -13976,12 +13976,40 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/31/786975-avatar.jpg",
    "spec": {
-    "name": "Survival",
-    "trees": "Survival 27, Beast Mastery 16, Marksmanship 8"
+    "name": "Beast Mastery",
+    "trees": "Beast Mastery 31, Marksmanship 20"
    },
    "talents": [
     {
      "active": true,
+     "name": "Beast Mastery",
+     "points": {
+      "Beast Mastery": 31,
+      "Marksmanship": 20
+     },
+     "taken": {
+      "134422": 5,
+      "134423": 1,
+      "134424": 5,
+      "134425": 2,
+      "134426": 1,
+      "134428": 1,
+      "134429": 5,
+      "134431": 5,
+      "134432": 1,
+      "134434": 2,
+      "134437": 2,
+      "134438": 1,
+      "134467": 4,
+      "134469": 1,
+      "134470": 2,
+      "134473": 5,
+      "134476": 5,
+      "134478": 3
+     }
+    },
+    {
+     "active": false,
      "name": "Survival",
      "points": {
       "Survival": 27,
@@ -14007,34 +14035,6 @@
       "134476": 5,
       "142606": 2,
       "142607": 5
-     }
-    },
-    {
-     "active": false,
-     "name": "Beast Mastery",
-     "points": {
-      "Beast Mastery": 31,
-      "Marksmanship": 20
-     },
-     "taken": {
-      "134422": 5,
-      "134423": 1,
-      "134424": 5,
-      "134425": 2,
-      "134426": 1,
-      "134428": 1,
-      "134429": 5,
-      "134431": 5,
-      "134432": 1,
-      "134434": 2,
-      "134437": 2,
-      "134438": 1,
-      "134467": 4,
-      "134469": 1,
-      "134470": 2,
-      "134473": 5,
-      "134476": 5,
-      "134478": 3
      }
     }
    ],
@@ -14070,9 +14070,8 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%",
-     "differs": true
+     "name": "Lesser Arcane Amalgamation",
+     "gives": "Agility +8"
     },
     "NECK": {
      "name": "Agility",
@@ -14092,25 +14091,22 @@
      "gives": "Agility +9"
     },
     "HANDS": {
-     "name": "Minor Haste",
-     "gives": "Haste +1%",
-     "differs": true
+     "name": "Greater Agility",
+     "gives": "Agility +10"
     },
     "LEGS": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%",
-     "differs": true
+     "name": "Lesser Arcane Amalgamation",
+     "gives": "Agility +8",
+     "weaker": true
     },
     "FEET": {
      "name": "Minor Speed",
      "differs": true
     },
     "MAIN_HAND": {
-     "name": "Crusader"
-    },
-    "OFF_HAND": {
      "name": "Agility",
-     "gives": "Agility +15"
+     "gives": "Agility +25",
+     "differs": true
     },
     "RANGED": {
      "name": "Sniper Scope",
@@ -14130,7 +14126,7 @@
     "OFF_HAND",
     "RANGED"
    ],
-   "score": 0.9882,
+   "score": 0.9345,
    "sim": "hunter/dps"
   },
   {
@@ -18314,7 +18310,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T06:18:18.582Z",
+    "at": "2026-12-16T07:18:26.552Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20003,7 +19999,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T06:18:18.582Z",
+    "at": "2026-12-16T07:18:26.552Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22089,18 +22085,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 252605,
-     "name": "Black Dragonscale Helm",
-     "quality": "EPIC",
+     "id": 272491,
+     "name": "Premier Chain Headguard",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 61,
+     "set": "Champion's Pursuit (3/6)",
+     "ilvl": 60,
      "modelSlot": 1,
-     "icon": "133077",
-     "display": 760282
+     "icon": "133071",
+     "display": 31184
     },
     {
      "slot": "NECK",
@@ -22117,18 +22113,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 18686,
-     "name": "Bone Golem Shoulders",
+     "id": 272640,
+     "name": "Premier Chain Shoulders",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 62,
+     "set": "Champion's Pursuit (3/6)",
+     "ilvl": 60,
      "modelSlot": 3,
-     "icon": "135034",
-     "display": 4455
+     "icon": "135032",
+     "display": 30368
     },
     {
      "slot": "SHIRT",
@@ -22147,34 +22143,33 @@
     },
     {
      "slot": "CHEST",
-     "id": 252483,
-     "name": "Dawn Armor",
-     "quality": "EPIC",
+     "id": 272490,
+     "name": "Premier Chain Breastplate",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "All Stats +3",
-     "enchantId": 928,
-     "set": null,
-     "ilvl": 61,
+     "subclass": "Mail",
+     "enchant": "Attack Power +8 and Armor +32",
+     "enchantId": 8488,
+     "set": "Champion's Pursuit (3/6)",
+     "ilvl": 60,
      "modelSlot": 5,
-     "modelItem": 271753,
-     "icon": "132723",
-     "display": 735665
+     "icon": "132626",
+     "display": 30365
     },
     {
      "slot": "WAIST",
-     "id": 272397,
-     "name": "Ranger's Belt",
+     "id": 272537,
+     "name": "Premier Legionnaire's Chain Girdle",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
+     "ilvl": 68,
      "modelSlot": 6,
-     "icon": "132514",
-     "display": 34646
+     "icon": "132503",
+     "display": 30364
     },
     {
      "slot": "LEGS",
@@ -22193,33 +22188,33 @@
     },
     {
      "slot": "FEET",
-     "id": 13967,
-     "name": "Windreaver Greaves",
-     "quality": "RARE",
+     "id": 272534,
+     "name": "Premier Centurion's Chain Sabatons",
+     "quality": "EPIC",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Warlord's Pursuit (2/6)",
+     "ilvl": 68,
+     "modelSlot": 8,
+     "icon": "132587",
+     "display": 32124
+    },
+    {
+     "slot": "WRIST",
+     "id": 272535,
+     "name": "Premier Legionnaire's Chain Wristguards",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "modelSlot": 8,
-     "icon": "132585",
-     "display": 28604
-    },
-    {
-     "slot": "WRIST",
-     "id": 18375,
-     "name": "Bracers of the Eclipse",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "+9 Agility",
-     "enchantId": 7656,
-     "set": null,
-     "ilvl": 62,
+     "ilvl": 68,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 18331
+     "icon": "132615",
+     "display": 30362
     },
     {
      "slot": "HANDS",
@@ -22230,7 +22225,7 @@
      "subclass": "Mail",
      "enchant": "Agility +10",
      "enchantId": 8206,
-     "set": "Warlord's Pursuit (1/6)",
+     "set": "Warlord's Pursuit (2/6)",
      "ilvl": 65,
      "modelSlot": 10,
      "icon": "132945",
@@ -22364,43 +22359,22 @@
      "icon": "135661"
     }
    ],
-   "ilvl": 61,
+   "held": {
+    "TRINKET_2": {
+     "id": 274444,
+     "since": "2026-12-16T07:18:03.432Z"
+    }
+   },
+   "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/225/2522593-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/225/2522593-avatar.jpg",
    "spec": {
     "name": "Marksmanship",
-    "trees": "Marksmanship 33, Survival 13, Beast Mastery 5"
+    "trees": "Marksmanship 32, Survival 19"
    },
    "talents": [
     {
      "active": true,
-     "name": "Marksmanship",
-     "points": {
-      "Marksmanship": 33,
-      "Survival": 13,
-      "Beast Mastery": 5
-     },
-     "taken": {
-      "134422": 5,
-      "134452": 3,
-      "134457": 5,
-      "134461": 5,
-      "134462": 1,
-      "134463": 5,
-      "134464": 2,
-      "134466": 1,
-      "134467": 5,
-      "134469": 1,
-      "134470": 2,
-      "134472": 1,
-      "134473": 5,
-      "134474": 2,
-      "134476": 5,
-      "142622": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Marksmanship",
      "points": {
       "Marksmanship": 32,
@@ -22422,6 +22396,33 @@
       "134470": 2,
       "134472": 1,
       "134473": 5,
+      "134476": 5,
+      "142622": 3
+     }
+    },
+    {
+     "active": false,
+     "name": "Marksmanship",
+     "points": {
+      "Marksmanship": 33,
+      "Survival": 13,
+      "Beast Mastery": 5
+     },
+     "taken": {
+      "134422": 5,
+      "134452": 3,
+      "134457": 5,
+      "134461": 5,
+      "134462": 1,
+      "134463": 5,
+      "134464": 2,
+      "134466": 1,
+      "134467": 5,
+      "134469": 1,
+      "134470": 2,
+      "134472": 1,
+      "134473": 5,
+      "134474": 2,
       "134476": 5,
       "142622": 3
      }
@@ -23117,7 +23118,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T06:18:18.582Z",
+    "at": "2026-12-16T07:18:26.552Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26477,7 +26478,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T06:18:18.582Z",
+    "at": "2026-12-16T07:18:26.552Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -30705,7 +30706,7 @@
    "id": 15967986,
    "name": "Testo Drylar",
    "slug": "testo-drylar",
-   "level": 39,
+   "level": 40,
    "classId": 2,
    "raceId": 5,
    "rank": 3,
@@ -34067,7 +34068,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-16T06:18:18.582Z",
+    "at": "2026-12-16T07:18:26.552Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36350,6 +36351,111 @@
     "sham-shoepile": 23,
     "shrouded-vanish": 60,
     "testo-drylar": 39,
+    "the-magerage": 60,
+    "thelonesome-traveler": 60,
+    "thelonesome-walker": 32,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 60,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "tsar-ill": 6,
+    "wayover-time": 60,
+    "went-raw": 52,
+    "your-future": 60
+   }
+  },
+  {
+   "at": "2026-12-16T07:18:29.520Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrow-vaulter": 60,
+    "arrtryne-daddystate": 60,
+    "avls-stut": 34,
+    "baal-roch": 37,
+    "beef-earthwhisper": 60,
+    "belobog-artavazda": 60,
+    "bikso-corpserun": 60,
+    "brus-pulver": 60,
+    "brus-pulvern": 47,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 45,
+    "ekta-pus": 45,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "etisham-eti": 10,
+    "ex-feris": 37,
+    "ex-lue": 35,
+    "ex-nocte": 27,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 57,
+    "faxe-kandi": 29,
+    "fez-bank": 5,
+    "fez-kriger": 21,
+    "fezeles-il": 60,
+    "flexi-jr": 60,
+    "frelseren-durek": 57,
+    "frosted-inflames": 13,
+    "fry-rice": 60,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 27,
+    "gnar-jungle": 45,
+    "grieg-orius": 42,
+    "grimgors-ardboyz": 39,
+    "grisner-lifestomper": 60,
+    "gul-vik": 32,
+    "gull-salami": 45,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 20,
+    "hvetemel-gibson": 31,
+    "iwearcape-irl": 60,
+    "jax-farming": 27,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 60,
+    "kassa-novus": 60,
+    "kefir-peon": 60,
+    "kefir-warrior": 60,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "kose-ku": 12,
+    "kug-ost": 60,
+    "lib-nes": 51,
+    "lib-nis": 60,
+    "lifeline-northern": 21,
+    "longines-conquest": 26,
+    "l%C3%B8nne-bue": 34,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 56,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 51,
+    "morgana-skullflame": 60,
+    "orcer-ikkee": 51,
+    "paladin-haugen": 35,
+    "penth-eh": 8,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 60,
+    "quezter-forever": 21,
+    "ransol-einherjar": 60,
+    "ranzol-einherjar": 15,
+    "ravi-%C3%A5li": 60,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 60,
+    "senpraks-hammer": 40,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "testo-drylar": 40,
     "the-magerage": 60,
     "thelonesome-traveler": 60,
     "thelonesome-walker": 32,
