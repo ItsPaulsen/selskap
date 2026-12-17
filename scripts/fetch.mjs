@@ -7,7 +7,7 @@ import { connect, staticNamespace, guildPath, characterPath, fullName } from './
 import { updateOfficerData, dataSource, gearMap, gearItems, exactIlvl } from './officer.mjs';
 import { keepRealGear } from './gear.mjs';
 import { backupLootEdits } from './loot-backup.mjs';
-import { fetchParses } from './parses.mjs';
+import { fetchParses, serverOf } from './parses.mjs';
 import { newEvents, masterTime } from './events.mjs';
 import { CLASSES } from '../site/classes.mjs';
 import { updateFame } from './fame.mjs';
@@ -330,6 +330,11 @@ const wcl = await fetchParses(members.filter((m) => isRaider(m, cfg.gearMinLevel
   store: wclStore,
 });
 if (wcl) await fs.writeFile(wclFile, JSON.stringify(wclStore));
+// Warcraft Logs' server for those not on the first one (the parse sheet's link)
+for (const m of members) {
+  const server = wclStore.servers?.[m.slug];
+  if (server && server !== serverOf(cfg)) m.wclServer = server;
+}
 for (const m of members) {
   if (wcl?.parses[m.slug]) m.parses = wcl.parses[m.slug];
   // By zone ID, for the tiers in pastRaids

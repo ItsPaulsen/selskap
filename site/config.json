@@ -7,7 +7,7 @@
   "modelviewer": "classicplus",
   "wowsims": "wowsims/forever",
   "warcraftlogs": "https://forever.warcraftlogs.com",
-  "warcraftlogsServer": "pvp",
+  "warcraftlogsServer": ["pvp", "normal"],
   "raidZones": [
     { "name": "Hyjal Summit", "size": 20 },
     { "name": "Barrow Deeps", "current": true }

@@ -115,11 +115,39 @@ export function resolveTier(zones, entry) {
 // GraphQL takes JSON-style string literals
 const str = (s) => JSON.stringify(s);
 
-// Warcraft Logs' server for the guild's characters: the realm, or for WoW Forever (no
-// realms) the ruleset Warcraft Logs files them under (config.json warcraftlogsServer)
-export const serverOf = (cfg) => cfg.warcraftlogsServer || cfg.realm;
+// Warcraft Logs' servers for the guild's characters: the realm, or for WoW Forever (no
+// realms) the rulesets Warcraft Logs files them under (config.json warcraftlogsServer, one or
+// a list: most are on pvp, but Warcraft Logs has put some on normal). serverOf: the first
+export const serversOf = (cfg) => [cfg.warcraftlogsServer || cfg.realm].flat().filter(Boolean);
+export const serverOf = (cfg) => serversOf(cfg)[0];
 
-const character = (m, cfg) => `character(name: ${str(m.name)}, serverSlug: ${str(serverOf(cfg))}, serverRegion: ${str(cfg.region.toUpperCase())})`;
+// A character's field, on the server they were found on (cfg.servers by slug, see
+// findServers), else the first
+const character = (m, cfg) => `character(name: ${str(m.name)}, serverSlug: ${str(cfg.servers?.[m.slug] || serverOf(cfg))}, serverRegion: ${str(cfg.region.toUpperCase())})`;
+
+// With more than one server, which each character is on: the store's (store.servers by slug),
+// else asked for on each server in turn (an ID lookup, cheap) until found. Not found
+// anywhere: asked again next run (they may not have logged a raid yet)
+async function findServers(url, token, members, cfg, store) {
+  const servers = serversOf(cfg);
+  store.servers ||= {};
+  if (servers.length < 2) return;
+  let left = members.filter((m) => !servers.includes(store.servers[m.slug]));
+  for (const server of servers) {
+    if (!left.length) break;
+    const found = new Set();
+    for (let i = 0; i < left.length; i += BATCH) {
+      const batch = left.slice(i, i + BATCH);
+      const data = await query(url, token, `{ characterData {
+        ${batch.map((m, j) => `c${j}: ${character(m, { ...cfg, servers: { [m.slug]: server } })} { id }`).join('\n')}
+      } }`);
+      batch.forEach((m, j) => {
+        if (data.characterData?.[`c${j}`]?.id) { store.servers[m.slug] = server; found.add(m.slug); }
+      });
+    }
+    left = left.filter((m) => !found.has(m.slug));
+  }
+}
 // Ranked among their raid role, as Warcraft Logs' own tables do: tanks among tanks, healers
 // by healing among healers, the rest by damage. The role is config.json's roles where it
 // names one (Blizzard's spec is their active talents, which can be the dungeon or farming
@@ -400,6 +428,14 @@ export async function fetchParses(members, cfg, previous, { refreshPast = true, 
     }
   });
 
+  // Which server each character is on (more than one: see findServers); out of points, the
+  // store's as they are
+  try {
+    await findServers(url, token, members, cfg, store);
+  } catch (err) {
+    console.warn(`Servers couldn't be looked up: ${err.message}`);
+  }
+  cfg = { ...cfg, servers: store.servers };
   const roles = Object.fromEntries(members.map((m) => [m.slug, raidRole(m, cfg)]));
   const current = await fetchRankings(url, token, members, cfg, raid?.id, raid?.size);
   let { points } = current;

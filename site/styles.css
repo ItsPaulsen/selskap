@@ -913,9 +913,10 @@ button { -webkit-user-select: none; user-select: none; }
 .doll-figure .dots { position: absolute; }
 .doll-figure:has(.model3d) .dots { margin-bottom: 40px; }
 .doll-figure:not(.is-loading) .dots { opacity: 0; pointer-events: none; }
-/* The item level over the picture, as the row's line has it (number and a muted unit), as
-   plain text (user, 2026-12-03: the pill's place at the foot went to the WoWSims link) */
-.doll-ilvl {
+/* Their BiS % over the picture, as the BiS sort's line has it (muted words, the number in
+   bone), as plain text (user, 2026-12-03: the pill's place at the foot went to the WoWSims
+   link; 2026-12-17: BiS % in place of the item level) */
+.doll-bis {
   position: absolute; top: 0; left: 50%; transform: translateX(-50%);
   display: inline-flex; align-items: baseline; gap: 4px;
   color: var(--muted); font-size: 14px; line-height: 20px; white-space: nowrap;
@@ -933,7 +934,10 @@ button { -webkit-user-select: none; user-select: none; }
 @media (hover: hover) and (pointer: fine) {
   .doll-sim:hover { background: linear-gradient(var(--field-hover), var(--field-hover)), var(--row-surface, var(--surface)); }
 }
-.doll-ilvl b { color: var(--bone); font-weight: 500; font-variant-numeric: tabular-nums; }
+.doll-bis b { color: var(--bone); font-weight: 500; font-variant-numeric: tabular-nums; }
+/* The stand-in info button after it: takes the pointer the line lets through, 14px in a 24px
+   box held to the 20px line (2px over each side), 7px from the text as in the rows */
+.doll-bis .info-btn { align-self: center; margin: -2px -6px -2px -2px; pointer-events: auto; }
 /* Out of role, which gear is shown (app.js renderRaidGear): under the item level, smaller (12/16, as a row's sub line; user, 2026-12-03) and
    muted, over the picture's top (the figure's cell, like the WoWSims link at its
    foot) and as clear of the character for dragging. is-top: no item level above it */
@@ -1879,6 +1883,11 @@ button { -webkit-user-select: none; user-select: none; }
    starting at 16 like the title (the scroll area's 8 plus 8) */
 .sheet__chips { padding: 4px 8px 12px; }
 .sheet__chips[hidden] { display: none; }
+/* A sheet's button under its list (the parse sheet's Warcraft Logs): outside the scroll area,
+   so it stays at the foot; full width at 16 in, where the rows' dividers run, no line above
+   (the list's last divider is enough). Clear of a phone's home bar */
+.sheet__foot { flex: none; padding: 8px 16px 16px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+.sheet__foot-button { width: 100%; }
 /* Parse sheet: the average first, then a row per boss (8px in, like the rows) */
 .parse-sheet__sum { display: flex; flex-direction: column; padding: 12px 8px 16px; }
 /* The boss's portrait before its name; an empty field square until (or if) it loads */
@@ -1888,6 +1897,8 @@ button { -webkit-user-select: none; user-select: none; }
 .sheet-row__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; }
 .sheet-row.is-none { color: var(--muted); }
 .sheet-row.is-none .sheet-row__value { color: var(--muted); font-weight: 400; }
+/* A word in the numbers' column ("Teller ikke"): 13/16, as the officer lists' text values */
+.sheet-row__value--note { font-size: 13px; line-height: 16px; }
 
 
 @media (max-width: 639px) {

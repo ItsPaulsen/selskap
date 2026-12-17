@@ -73,12 +73,12 @@ function matches(m) {
   // (search.mjs: while the item words are one item's name, the row needs that item)
   const words = searchTerms();
   if (words.length && !rowMatches(words, itemSearchNow(), `${m.name} ${CLASSES[m.classId]?.name || ''} ${m.spec?.name || ''}`, (m.gear || []).map((g) => g.name))) return false;
-  // When sorting by missing enchants, only show the ones that have something to fix; by
-  // parse, only the ones who have parses
+  // When sorting by missing enchants, only show the ones that have something to fix. By
+  // parse everyone, those without parses last: it's the public default, and BiS (which
+  // listed everyone) is officers' only
   if (state.sort === 'enchants' && !m._stats?.missing) return false;
   // By BiS, only max level: levelling gear isn't measured against a raid's BiS
   if (state.sort === 'score' && !atMaxLevel(m, config)) return false;
-  if (state.sort === 'parse' && !hasParses(m)) return false;
   return true;
 }
 
@@ -113,8 +113,8 @@ function filtered() {
   const sorters = {
     ilvl: (a, b) => (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
     level: (a, b) => b.level - a.level || reachedAt(a) - reachedAt(b) || (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
-    // Best parse average, high to low (only those with parses are listed, see matches)
-    parse: (a, b) => b.parses.avg - a.parses.avg || sorters.ilvl(a, b),
+    // Best parse average, high to low; those without parses after, by name
+    parse: (a, b) => (hasParses(b) ? b.parses.avg : -1) - (hasParses(a) ? a.parses.avg : -1) || byName(a, b),
     enchants: (a, b) => s(b).missing - s(a).missing || byName(a, b),
     // Closest to BiS first; those WoWSims has no weights for yet (no score) after, by name, and
     // healers (never scored) at the very bottom (user, 2026-12-03)
@@ -256,14 +256,14 @@ const RAID_GEAR_OLD_DAYS = 7;
 function renderRaidGear(m) {
   if (!m.raidGear || Date.now() - Date.parse(m.raidGear.at) < RAID_GEAR_OLD_DAYS * 864e5) return '';
   const day = new Date(m.raidGear.at).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
-  return `<p class="doll-note${m.ilvl ? '' : ' is-top'}">${esc(m.raidGear.spec)}-gear, sist sett ${day}</p>`;
+  return `<p class="doll-note${m.score != null ? '' : ' is-top'}">${esc(m.raidGear.spec)}-gear, sist sett ${day}</p>`;
 }
 
 // figureReady: false while the character picture is still loading, which puts hopping dots
 // in its place until it's there. The 3D character (model3d.mjs) takes the picture's place
-// where it can be drawn, with the dots until it's drawn (mountModel). Over the picture, the
-// item level: the row's line only says it when sorting by it (phones have no picture, and so
-// no item level here either)
+// where it can be drawn, with the dots until it's drawn (mountModel). Over the picture, their
+// BiS % (user, 2026-12-17: it replaced the item level, which says little in Forever); the
+// rows only say it in the officers' BiS sort. Phones have no picture, so not there either
 function renderDetail(m, st, figureReady = true) {
   // Searching for an item: the gear view lights it up and dims the rest, like the strip
   const hits = itemHits(m);
@@ -273,7 +273,7 @@ function renderDetail(m, st, figureReady = true) {
   const figure = (figureReady ? '' : DOTS) + (model ? '<div class="model3d"></div>' : pictureHtml(m));
   return `<div class="detail"><div class="doll${hits ? ' is-searching' : ''}">
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
-    <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}${m.ilvl ? `<span class="doll-ilvl"><b>${m.ilvl}</b> ilvl</span>` : ''}</div>
+    <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}${m.score != null ? `<span class="doll-bis">${bisLine(m)}</span>` : ''}</div>
     <div class="doll-col right">${col(PAPERDOLL.right)}<div class="jewellery">${col(PAPERDOLL.jewellery)}</div></div>
     ${renderRaidGear(m)}${renderSimLink(m)}
   </div>${renderTalents(m)}${renderParses(m)}</div>`;
@@ -333,24 +333,24 @@ const specName = (m) => m.spec?.name.replace(' Combat', '') || CLASSES[m.classId
 // their place ("5. plass", the Norwegian ordinal, number first as the other sorts' lines)
 function subLine(m) {
   if (state.sort === 'level') return `<span class="sub__place"><b>${standings.get(m.slug)}.</b> plass</span>${placeMove(m)}`;
-  if (state.sort === 'parse') return `<span title="Beste snitt, ${esc(data.raid.name)}"><b>${parseAvg(m)}</b> parse</span>`;
+  if (state.sort === 'parse') return hasParses(m) ? `<span title="Beste snitt, ${esc(data.raid.name)}"><b>${parseAvg(m)}</b> parse</span>` : 'Ingen parses';
   // "8 items mangler enchant", "1 item mangler enchant", as the sort is named
   if (state.sort === 'enchants') {
     const n = m._stats.missing;
     return `<b>${n}</b> ${n === 1 ? 'item' : 'items'} mangler enchant`;
   }
-  // "BiS: 87 %": their gear's worth against their BiS list's, rounded down as on Pre-BiS
-  // (can pass 100). Without weights for the spec (no score), the reason in the same
-  // "source: value" form (user, 2026-12-03). Healers have no score (scripts/fetch.mjs) and
-  // just say Healer (m.sim is the spec they raid as)
-  if (state.sort === 'score') {
-    // A tank's % is against a tank list, so it says so ("BiS: 91 % · Tank"); dps is the norm
-    // and untagged (user, 2026-12-03)
-    if (m.score != null) return `BiS: <b>${Math.floor(m.score * 100)} %</b>${simRole(m.sim) === 'tank' ? ' · Tank' : ''}${m.scoreStandIn ? standInButton(m.classId) : ''}`;
-    return isHealer(m) ? 'Healer' : 'WoWSims: ingen stat weights';
-  }
+  // Without weights for the spec (no score), the reason in the same "source: value" form
+  // (user, 2026-12-03). Healers have no score (scripts/fetch.mjs) and just say Healer
+  if (state.sort === 'score') return bisLine(m) || (isHealer(m) ? 'Healer' : 'WoWSims: ingen stat weights');
   return m.ilvl ? `<b>${m.ilvl}</b> ilvl` : '';
 }
+
+// "BiS: 87 %": their gear's worth against their BiS list's, rounded down as on Pre-BiS (can
+// pass 100), in the BiS sort's line and over the open view's picture; '' without a score.
+// A tank's % is against a tank list, so it says so ("BiS: 91 % · Tank"); dps is the norm and
+// untagged (user, 2026-12-03). m.sim is the spec they raid as
+const bisLine = (m) => (m.score == null ? ''
+  : `BiS: <b>${Math.floor(m.score * 100)} %</b>${simRole(m.sim) === 'tank' ? ' · Tank' : ''}${m.scoreStandIn ? standInButton(m.classId) : ''}`);
 
 // After a score from our stand-in weights (WoWSims has none for the spec yet): an info button
 // saying so, its panel shared (#standin-info, standInInit). In the row's line, so the click
@@ -741,7 +741,7 @@ async function openLinked(slug) {
     $('#search').value = '';
     state.classId = '';
     // BiS lists everyone at max level; an alt below it shows by level
-    if (!filtered().includes(m)) state.sort = !levelling(data.members, rulesConfig()) && atMaxLevel(m, config) ? 'score' : 'level';
+    if (!filtered().includes(m)) state.sort = parsesReady() ? 'parse' : !levelling(data.members, rulesConfig()) && atMaxLevel(m, config) ? 'score' : 'level';
     sortMenu();
     drawChips();
     render();
@@ -1028,7 +1028,8 @@ function refreshOnReturn() {
 // the guild through a new game (WoW Forever starts everyone at level 1). Each sort appears
 // once it has something to go by, and the newest one is the default:
 //   BiS              once anyone is at max level (only they are listed by it); the default
-//                    until parses come (user, 2026-12-03: the page leads with gear, not the race)
+//                    until parses come (user, 2026-12-03: the page leads with gear, not the race).
+//                    Then officers' only (user, 2026-12-17): the open view shows everyone's %
 //   Mangler enchant  from then too (enchants only count at max level)
 //   Level            only while levelling (fewer than a raid, config.raidSize (20), at max
 //                    level: officer-rules.mjs's levelling, which the officer tiles follow
@@ -1036,7 +1037,7 @@ function refreshOnReturn() {
 //                    (user, 2026-12-08), except while a link to one of them has it on; the
 //                    default only while nobody is at max level
 //   (Item level was one; dropped 2026-12-08: BiS is the one to follow, user)
-//   Parse            once a raid's worth of characters have parses; then the default
+//   Parse            once half a raid has parses; then the default, listing everyone
 function sortMenu() {
   const team = data.members.filter(inView);
   const byParse = parsesReady();
@@ -1044,7 +1045,7 @@ function sortMenu() {
   const anyMax = team.some((m) => atMaxLevel(m, config));
   const byLevel = (!byParse && !raidReady) || state.sort === 'level';
   const options = [
-    anyMax && { value: 'score', label: 'BiS' },
+    anyMax && (officer || !byParse) && { value: 'score', label: 'BiS' },
     byParse && { value: 'parse', label: 'Parse' },
     anyMax && { value: 'enchants', label: 'Mangler enchant' },
     byLevel && { value: 'level', label: 'Level' },
@@ -1359,6 +1360,14 @@ function openParseSheet(slug) {
     </button>`;
   }).join('');
   chips.scrollLeft = 0;
+  // Their character page, as Warcraft Logs addresses it: region, server (the realm, or for
+  // WoW Forever the ruleset: theirs if it isn't the first, m.wclServer; scripts/parses.mjs)
+  // and the name in lower case
+  const logs = $('#parse-logs');
+  const server = m.wclServer || [config.warcraftlogsServer || config.realm].flat()[0];
+  logs.hidden = !config.warcraftlogs || !server;
+  logs.href = `${config.warcraftlogs}/character/${config.region}/${encodeURIComponent(server)}/${encodeURIComponent(m.name.toLowerCase())}`;
+  logs.title = `Åpne ${m.name} i Warcraft Logs`;
   drawParseTier(tiers[0]);
   showSheet(sheet);
   // The row was hidden or empty until now, so its edge fades are measured once it's shown
@@ -1371,10 +1380,10 @@ function openParseSheet(slug) {
 function drawParseTier({ raid, parses }) {
   const rows = raid.bosses.map((b, i) => {
     const v = parses?.best[i];
-    const value = v ?? (parses?.void?.[i] ? 'Teller ikke' : '–');
+    const voided = v == null && parses?.void?.[i];
     return `<li class="sheet-row${v == null ? ' is-none' : ''}">
       <span class="sheet-row__boss"><span class="boss-icon" style="background-image:url('${BOSS_ICON_URL(b)}')"></span><span class="sheet-row__name">${esc(b.name)}</span></span>
-      <span class="sheet-row__value${v == null ? '' : ` ${parseClass(v)}`}">${value}</span>
+      <span class="sheet-row__value${v == null ? '' : ` ${parseClass(v)}`}${voided ? ' sheet-row__value--note' : ''}">${voided ? 'Teller ikke' : v ?? '–'}</span>
     </li>`;
   }).join('');
   $('#parse-sheet .parse-sheet').innerHTML = `<div class="parse-sheet__sum">
@@ -1743,6 +1752,7 @@ function parseSheetInit() {
     sheet.querySelector('.sheet__scroll').scrollTop = 0;
   });
   refreshTierChips = dragScroll(chips);
+  $('#parse-logs').insertAdjacentHTML('beforeend', tabler('arrowUpRight', 'pill-button__icon'));
   // Which kills count (scripts/parses.mjs, DEATH_GRACE): said behind the info button, as
   // the talent sheet's
   const info = sheet.querySelector('[data-sheet-info]');
@@ -1764,6 +1774,9 @@ function officerInit(login) {
     btn.setAttribute('aria-label', payload ? 'Logg ut av offisersvisning' : 'Offisersvisning');
     if (!draw) return;
     renderOfficerSummary();
+    // BiS is an officers' sort once parses lead (sortMenu)
+    sortMenu();
+    drawChips();
     render();
   };
   officerSheetInit();

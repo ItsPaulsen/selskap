@@ -85,7 +85,8 @@ shown with the name. *Check guild* takes `-` as the realm for none.
 Still to do, once each exists:
 
 - **Warcraft Logs:** on since 17 Dec 2026: `warcraftlogs` is Forever's site, `warcraftlogsServer`
-  `pvp` (Warcraft Logs files Forever characters under the ruleset, not a realm), `raidZones`
+  `["pvp", "normal"]` (Warcraft Logs files Forever characters under a ruleset, not a realm, and
+  puts some on normal; each is tried in turn and the one found kept), `raidZones`
   Hyjal Summit (20) and Barrow Deeps. A kill where someone died 30 seconds or more before the
   boss doesn't count for them (`scripts/parses.mjs`; each kill and each log's deaths are kept in
   `site/data/wcl.json`). Actions → *WCL query* runs one GraphQL query with the repo's keys.
