@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-17T13:18:37.059Z",
- "checkedAt": "2026-12-17T13:18:37.059Z",
+ "updatedAt": "2026-12-17T14:18:22.164Z",
+ "checkedAt": "2026-12-17T14:18:22.164Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -160,18 +160,19 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 226869,
-     "name": "Faceguard of Heroism",
+     "id": 280904,
+     "name": "Helm of Glory",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Heroism (6/8)",
-     "ilvl": 60,
+     "set": "Battlegear of Glory (2/6)",
+     "ilvl": 70,
      "modelSlot": 1,
-     "icon": "133070",
-     "display": 684214
+     "modelItem": 280904,
+     "icon": "7699250",
+     "display": 753733
     },
     {
      "slot": "NECK",
@@ -188,18 +189,19 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 226867,
-     "name": "Pauldrons of Heroism",
-     "quality": "RARE",
+     "id": 280903,
+     "name": "Shoulders of Glory",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Heroism (6/8)",
-     "ilvl": 65,
+     "set": "Battlegear of Glory (2/6)",
+     "ilvl": 70,
      "modelSlot": 3,
-     "icon": "135061",
-     "display": 684212
+     "modelItem": 280903,
+     "icon": "7699252",
+     "display": 741985
     },
     {
      "slot": "SHIRT",
@@ -218,18 +220,19 @@
     },
     {
      "slot": "CHEST",
-     "id": 226872,
-     "name": "Chestguard of Heroism",
+     "id": 279486,
+     "name": "Dynastic Breastplate",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Heroism (6/8)",
-     "ilvl": 60,
+     "set": null,
+     "ilvl": 65,
      "modelSlot": 5,
-     "icon": "132738",
-     "display": 684217
+     "modelItem": 279486,
+     "icon": "132748",
+     "display": 741959
     },
     {
      "slot": "WAIST",
@@ -248,18 +251,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 226868,
-     "name": "Legguards of Heroism",
+     "id": 15062,
+     "name": "Devilsaur Leggings",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Heroism (6/8)",
-     "ilvl": 66,
+     "set": "Devilsaur Armor (2/2)",
+     "ilvl": 60,
      "modelSlot": 7,
-     "icon": "134584",
-     "display": 684213
+     "icon": "134706",
+     "display": 8160
     },
     {
      "slot": "FEET",
@@ -270,7 +273,7 @@
      "subclass": "Plate",
      "enchant": "Speed Increase",
      "enchantId": 8737,
-     "set": "Battlegear of Heroism (6/8)",
+     "set": "Battlegear of Heroism (1/8)",
      "ilvl": 60,
      "modelSlot": 8,
      "icon": "132584",
@@ -293,18 +296,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 226870,
-     "name": "Handguards of Heroism",
-     "quality": "EPIC",
+     "id": 15063,
+     "name": "Devilsaur Gauntlets",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Battlegear of Heroism (6/8)",
-     "ilvl": 55,
+     "subclass": "Leather",
+     "enchant": "Strength +10",
+     "enchantId": 8207,
+     "set": "Devilsaur Armor (2/2)",
+     "ilvl": 58,
      "modelSlot": 10,
      "icon": "132960",
-     "display": 684215
+     "display": 9543
     },
     {
      "slot": "FINGER_1",
@@ -321,32 +324,19 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 18522,
-     "name": "Band of the Ogre King",
+     "id": 17713,
+     "name": "Blackstone Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133374"
+     "ilvl": 54,
+     "icon": "133359"
     },
     {
      "slot": "TRINKET_1",
-     "id": 18466,
-     "name": "Royal Seal of Eldre'Thalas",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 62,
-     "icon": "133443"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 22321,
      "name": "Heart of Wyrmthalak",
      "quality": "RARE",
@@ -357,6 +347,19 @@
      "set": null,
      "ilvl": 61,
      "icon": "134084"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 58,
+     "icon": "133434"
     },
     {
      "slot": "BACK",
@@ -380,7 +383,7 @@
      "subclass": "Sword",
      "enchant": "Crusader",
      "enchantId": 1900,
-     "set": "Dal'Rend's Arms (1/2)",
+     "set": "Dal'Rend's Arms (2/2)",
      "ilvl": 63,
      "modelSlot": 21,
      "icon": "135353",
@@ -388,18 +391,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 13375,
-     "name": "Crest of Retribution",
+     "id": 12939,
+     "name": "Dal'Rend's Tribal Guardian",
      "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Shield",
-     "enchant": "Thorium Spike (20-30)",
-     "enchantId": 1704,
-     "set": null,
-     "ilvl": 60,
-     "modelSlot": 14,
-     "icon": "134965",
-     "display": 23825
+     "itemClass": 2,
+     "subclass": "Sword",
+     "enchant": "Crusader",
+     "enchantId": 1900,
+     "set": "Dal'Rend's Arms (2/2)",
+     "ilvl": 63,
+     "modelSlot": 22,
+     "icon": "135350",
+     "display": 25647
     },
     {
      "slot": "RANGED",
@@ -445,39 +448,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/172/2398380-avatar.jpg",
    "spec": {
-    "name": "Protection",
-    "trees": "Protection 32, Fury 15, Arms 4"
+    "name": "Fury",
+    "trees": "Fury 34, Arms 17"
    },
    "talents": [
     {
      "active": true,
-     "name": "Protection",
-     "points": {
-      "Protection": 32,
-      "Fury": 15,
-      "Arms": 4
-     },
-     "taken": {
-      "135462": 5,
-      "135468": 5,
-      "135470": 5,
-      "135488": 4,
-      "135490": 1,
-      "135492": 3,
-      "135493": 5,
-      "135495": 2,
-      "135496": 1,
-      "135497": 1,
-      "135500": 3,
-      "135501": 1,
-      "135502": 2,
-      "135506": 5,
-      "135507": 5,
-      "142602": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Fury",
      "points": {
       "Fury": 34,
@@ -503,6 +479,33 @@
       "135508": 2,
       "135509": 2,
       "145966": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Protection",
+     "points": {
+      "Protection": 32,
+      "Fury": 15,
+      "Arms": 4
+     },
+     "taken": {
+      "135462": 5,
+      "135468": 5,
+      "135470": 5,
+      "135488": 4,
+      "135490": 1,
+      "135492": 3,
+      "135493": 5,
+      "135495": 2,
+      "135496": 1,
+      "135497": 1,
+      "135500": 3,
+      "135501": 1,
+      "135502": 2,
+      "135506": 5,
+      "135507": 5,
+      "142602": 3
      }
     }
    ],
@@ -553,22 +556,23 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T00:18:17.823Z",
+    "at": "2026-12-17T14:18:20.081Z",
     "gear": [
      {
       "slot": "HEAD",
-      "id": 12640,
-      "name": "Lionheart Helm",
+      "id": 280904,
+      "name": "Helm of Glory",
       "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": null,
-      "ilvl": 61,
+      "set": "Battlegear of Glory (2/6)",
+      "ilvl": 70,
       "modelSlot": 1,
-      "icon": "133138",
-      "display": 22855
+      "modelItem": 280904,
+      "icon": "7699250",
+      "display": 753733
      },
      {
       "slot": "NECK",
@@ -585,18 +589,19 @@
      },
      {
       "slot": "SHOULDER",
-      "id": 22241,
-      "name": "Dark Warder's Pauldrons",
-      "quality": "RARE",
+      "id": 280903,
+      "name": "Shoulders of Glory",
+      "quality": "EPIC",
       "itemClass": 4,
-      "subclass": "Leather",
+      "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": null,
-      "ilvl": 57,
+      "set": "Battlegear of Glory (2/6)",
+      "ilvl": 70,
       "modelSlot": 3,
-      "icon": "135038",
-      "display": 34590
+      "modelItem": 280903,
+      "icon": "7699252",
+      "display": 741985
      },
      {
       "slot": "SHIRT",
@@ -615,18 +620,19 @@
      },
      {
       "slot": "CHEST",
-      "id": 252484,
-      "name": "Timbermaw Tunic",
+      "id": 279486,
+      "name": "Dynastic Breastplate",
       "quality": "EPIC",
       "itemClass": 4,
-      "subclass": "Leather",
-      "enchant": "All Stats +3",
-      "enchantId": 928,
+      "subclass": "Plate",
+      "enchant": null,
+      "enchantId": null,
       "set": null,
-      "ilvl": 61,
+      "ilvl": 65,
       "modelSlot": 5,
-      "icon": "132715",
-      "display": 714543
+      "modelItem": 279486,
+      "icon": "132748",
+      "display": 741959
      },
      {
       "slot": "WAIST",
@@ -744,16 +750,16 @@
      },
      {
       "slot": "TRINKET_2",
-      "id": 13965,
-      "name": "Blackhand's Breadth",
+      "id": 11815,
+      "name": "Hand of Justice",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 63,
-      "icon": "133604"
+      "ilvl": 58,
+      "icon": "133434"
      },
      {
       "slot": "BACK",
@@ -902,8 +908,7 @@
     },
     "CHEST": {
      "name": "Greater Stats",
-     "gives": "All Stats +4",
-     "weaker": true
+     "gives": "All Stats +4"
     },
     "WRIST": {
      "name": "Superior Strength",
@@ -941,7 +946,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.7496,
+   "score": 0.7504,
    "sim": "warrior/dps"
   },
   {
@@ -4417,14 +4422,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/186/196042170-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 21"
+    "trees": "Feral Combat 22"
    },
    "talents": [
     {
      "active": true,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 21
+      "Feral Combat": 22
      },
      "taken": {
       "134399": 5,
@@ -4435,7 +4440,8 @@
       "134408": 2,
       "134409": 2,
       "134412": 1,
-      "134413": 3
+      "134413": 3,
+      "134416": 1
      }
     }
    ],
@@ -5136,7 +5142,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T13:18:24.208Z",
+    "at": "2026-12-17T14:18:20.082Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -11448,16 +11454,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13968,
-     "name": "Eye of the Beast",
-     "quality": "RARE",
+     "id": 12846,
+     "name": "Argent Dawn Commission",
+     "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133441"
+     "ilvl": 1,
+     "icon": "133440"
     },
     {
      "slot": "TRINKET_2",
@@ -11474,18 +11480,18 @@
     },
     {
      "slot": "BACK",
-     "id": 13376,
-     "name": "Royal Tribunal Cloak",
+     "id": 12968,
+     "name": "Frostweaver Cape",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 59,
+     "ilvl": 63,
      "modelSlot": 16,
      "modelItem": 15468,
-     "icon": "133766",
+     "icon": "133770",
      "display": 28303
     },
     {
@@ -11531,16 +11537,45 @@
      "icon": "135026"
     }
    ],
-   "ilvl": 62,
+   "ilvl": 58,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/69/7430725-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/69/7430725-avatar.jpg",
    "spec": {
-    "name": "Arcane",
-    "trees": "Arcane 32, Fire 16, Frost 3"
+    "name": "Frost",
+    "trees": "Frost 33, Arcane 18"
    },
    "talents": [
     {
      "active": true,
+     "name": "Frost",
+     "points": {
+      "Frost": 33,
+      "Arcane": 18
+     },
+     "taken": {
+      "135292": 1,
+      "135293": 5,
+      "135294": 2,
+      "135295": 3,
+      "135296": 1,
+      "135297": 1,
+      "135298": 3,
+      "135301": 1,
+      "135304": 3,
+      "135307": 5,
+      "135308": 3,
+      "135309": 5,
+      "135332": 3,
+      "135333": 3,
+      "135338": 1,
+      "135340": 5,
+      "135341": 2,
+      "135342": 2,
+      "135345": 2
+     }
+    },
+    {
+     "active": false,
      "name": "Arcane",
      "points": {
       "Arcane": 32,
@@ -11567,35 +11602,6 @@
       "135342": 2,
       "135343": 5,
       "145958": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Frost",
-     "points": {
-      "Frost": 33,
-      "Arcane": 18
-     },
-     "taken": {
-      "135292": 1,
-      "135293": 5,
-      "135294": 2,
-      "135295": 3,
-      "135296": 1,
-      "135297": 1,
-      "135298": 3,
-      "135301": 1,
-      "135304": 3,
-      "135307": 5,
-      "135308": 3,
-      "135309": 5,
-      "135332": 3,
-      "135333": 3,
-      "135338": 1,
-      "135340": 5,
-      "135341": 2,
-      "135342": 2,
-      "135345": 2
      }
     }
    ],
@@ -19211,7 +19217,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T13:18:24.207Z",
+    "at": "2026-12-17T14:18:20.081Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20285,18 +20291,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 270111,
-     "name": "Forest Troll Leggings",
+     "id": 21316,
+     "name": "Leggings of the Ursa",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
+     "ilvl": 55,
      "modelSlot": 7,
-     "icon": "134706",
-     "display": 8204
+     "icon": "134662",
+     "display": 14787
     },
     {
      "slot": "FEET",
@@ -20330,18 +20336,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 17736,
-     "name": "Rockgrip Gauntlets",
-     "quality": "RARE",
+     "id": 279824,
+     "name": "Kor'kron Battle Gauntlets",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 53,
+     "ilvl": 55,
      "modelSlot": 10,
-     "icon": "132962",
-     "display": 28288
+     "icon": "132937",
+     "display": 28352
     },
     {
      "slot": "FINGER_1",
@@ -20460,7 +20466,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/201/6873801-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 32, Fury 16"
+    "trees": "Arms 32, Fury 17"
    },
    "talents": [
     {
@@ -20468,10 +20474,11 @@
      "name": "Arms",
      "points": {
       "Arms": 32,
-      "Fury": 16
+      "Fury": 17
      },
      "taken": {
       "135462": 5,
+      "135463": 1,
       "135469": 5,
       "135470": 5,
       "135472": 1,
@@ -20919,7 +20926,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T13:18:24.208Z",
+    "at": "2026-12-17T14:18:20.082Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22821,7 +22828,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T13:18:24.208Z",
+    "at": "2026-12-17T14:18:20.082Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24186,7 +24193,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T13:18:24.208Z",
+    "at": "2026-12-17T14:18:20.081Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27730,7 +27737,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T13:18:24.208Z",
+    "at": "2026-12-17T14:18:20.081Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -31054,19 +31061,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 51,
-     "icon": "134891"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 13968,
      "name": "Eye of the Beast",
      "quality": "RARE",
@@ -31077,6 +31071,19 @@
      "set": null,
      "ilvl": 63,
      "icon": "133441"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 274648,
+     "name": "The Desert Rose",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 47,
+     "icon": "134128"
     },
     {
      "slot": "BACK",
@@ -31137,7 +31144,13 @@
      "icon": "135464"
     }
    ],
-   "ilvl": 55,
+   "held": {
+    "TRINKET_1": {
+     "id": 11122,
+     "since": "2026-12-17T14:18:03.409Z"
+    }
+   },
+   "ilvl": 54,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/149/3802773-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/149/3802773-avatar.jpg",
    "spec": {
@@ -31909,8 +31922,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+9 Agility",
+     "enchantId": 7656,
      "set": "Darkmantle Armor (4/8)",
      "ilvl": 65,
      "modelSlot": 9,
@@ -32071,16 +32084,54 @@
      "icon": "135661"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 13209,
+     "since": "2026-12-17T14:18:06.229Z"
+    }
+   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6940/237/11495149-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/237/11495149-avatar.jpg",
    "spec": {
-    "name": "Subtlety",
-    "trees": "Subtlety 31, Assassination 12, Combat 8"
+    "name": "Combat",
+    "trees": "Combat 30, Assassination 21"
    },
    "talents": [
     {
      "active": true,
+     "name": "Combat",
+     "points": {
+      "Combat": 30,
+      "Assassination": 21
+     },
+     "taken": {
+      "135238": 3,
+      "135242": 1,
+      "135244": 4,
+      "135245": 1,
+      "135246": 2,
+      "135250": 2,
+      "135251": 3,
+      "135252": 5,
+      "135256": 2,
+      "135257": 1,
+      "135258": 1,
+      "135260": 3,
+      "135262": 2,
+      "135266": 2,
+      "135267": 3,
+      "135268": 1,
+      "135269": 3,
+      "135270": 5,
+      "135271": 2,
+      "135289": 2,
+      "138268": 1,
+      "145965": 2
+     }
+    },
+    {
+     "active": false,
      "name": "Subtlety",
      "points": {
       "Subtlety": 31,
@@ -32110,38 +32161,6 @@
       "135291": 2,
       "142618": 1,
       "142619": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Combat",
-     "points": {
-      "Combat": 30,
-      "Assassination": 21
-     },
-     "taken": {
-      "135238": 3,
-      "135242": 1,
-      "135244": 4,
-      "135245": 1,
-      "135246": 2,
-      "135250": 2,
-      "135251": 3,
-      "135252": 5,
-      "135256": 2,
-      "135257": 1,
-      "135258": 1,
-      "135260": 3,
-      "135262": 2,
-      "135266": 2,
-      "135267": 3,
-      "135268": 1,
-      "135269": 3,
-      "135270": 5,
-      "135271": 2,
-      "135289": 2,
-      "138268": 1,
-      "145965": 2
      }
     }
    ],
@@ -35672,7 +35691,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T13:18:24.208Z",
+    "at": "2026-12-17T14:18:20.081Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36074,18 +36093,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 280072,
-     "name": "Cowl of Dark Ambition",
+     "id": 260212,
+     "name": "Bad Hat",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
+     "ilvl": 56,
      "modelSlot": 1,
-     "icon": "133154",
-     "display": 747998
+     "icon": "133152",
+     "display": 15907
     },
     {
      "slot": "NECK",
@@ -36102,18 +36121,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 22412,
-     "name": "Thuzadin Mantle",
+     "id": 22234,
+     "name": "Mantle of Lost Hope",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
+     "ilvl": 53,
      "modelSlot": 3,
-     "icon": "135033",
-     "display": 9316
+     "icon": "135040",
+     "display": 9077
     },
     {
      "slot": "SHIRT",
@@ -36132,18 +36151,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 280057,
-     "name": "Robes of Dark Summons",
+     "id": 13346,
+     "name": "Robes of the Exalted",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 59,
+     "ilvl": 63,
      "modelSlot": 20,
-     "icon": "132666",
-     "display": 4498
+     "icon": "132649",
+     "display": 24024
     },
     {
      "slot": "WAIST",
@@ -36177,18 +36196,18 @@
     },
     {
      "slot": "FEET",
-     "id": 11822,
-     "name": "Omnicast Boots",
+     "id": 13282,
+     "name": "Ogreseer Tower Boots",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Mithril Spurs",
-     "enchantId": 464,
+     "enchant": "Minor Speed Increase",
+     "enchantId": 911,
      "set": null,
      "ilvl": 59,
      "modelSlot": 8,
      "icon": "132539",
-     "display": 28660
+     "display": 2204
     },
     {
      "slot": "WRIST",
@@ -36207,44 +36226,44 @@
     },
     {
      "slot": "HANDS",
-     "id": 22256,
-     "name": "Mana Shaping Handwraps",
+     "id": 16692,
+     "name": "Devout Gloves",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": "Minor Mount Speed Increase",
      "enchantId": 930,
-     "set": null,
-     "ilvl": 57,
+     "set": "Vestments of the Devout (1/8)",
+     "ilvl": 59,
      "modelSlot": 10,
-     "icon": "132951",
-     "display": 25045
+     "icon": "132948",
+     "display": 30427
     },
     {
      "slot": "FINGER_1",
-     "id": 281635,
-     "name": "Philanthropist's Ring",
+     "id": 286428,
+     "name": "Band of Bossman",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 35,
-     "icon": "133356"
+     "ilvl": 45,
+     "icon": "133375"
     },
     {
      "slot": "FINGER_2",
-     "id": 12038,
-     "name": "Lagrave's Seal",
-     "quality": "UNCOMMON",
+     "id": 13178,
+     "name": "Rosewine Circle",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 54,
-     "icon": "133345"
+     "ilvl": 60,
+     "icon": "133364"
     },
     {
      "slot": "TRINKET_1",
@@ -36261,16 +36280,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 270225,
-     "name": "Jewel of the Guard Captain",
-     "quality": "UNCOMMON",
+     "id": 11832,
+     "name": "Burst of Knowledge",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134891"
+     "ilvl": 58,
+     "icon": "133282"
     },
     {
      "slot": "BACK",
@@ -36289,58 +36308,93 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 13349,
-     "name": "Scepter of the Unholy",
+     "id": 276404,
+     "name": "Masterwork Crimson Hammer",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Mace",
-     "enchant": "Revelation",
-     "enchantId": 8217,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 63,
+     "ilvl": 60,
      "modelSlot": 21,
-     "icon": "133482",
-     "display": 19713
+     "icon": "133039",
+     "display": 740391
     },
     {
      "slot": "OFF_HAND",
-     "id": 22253,
-     "name": "Tome of the Lost",
+     "id": 11928,
+     "name": "Thaurissan's Royal Scepter",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
+     "ilvl": 60,
      "modelSlot": 23,
-     "icon": "133738",
-     "display": 753021
+     "icon": "133488",
+     "display": 19729
     },
     {
      "slot": "RANGED",
-     "id": 280031,
-     "name": "Sparklance Wand",
+     "id": 13938,
+     "name": "Bonecreeper Stylus",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "135466"
+     "ilvl": 62,
+     "icon": "133732"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 19812,
+     "since": "2026-12-17T14:18:02.023Z"
+    }
+   },
    "ilvl": 58,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/169/2586025-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/169/2586025-avatar.jpg",
    "spec": {
-    "name": "Shadow Magic",
-    "trees": "Shadow Magic 35, Discipline 13, Holy 3"
+    "name": "Holy",
+    "trees": "Holy 34, Discipline 16, Shadow Magic 1"
    },
    "talents": [
     {
      "active": true,
+     "name": "Holy",
+     "points": {
+      "Holy": 34,
+      "Discipline": 16,
+      "Shadow Magic": 1
+     },
+     "taken": {
+      "135363": 1,
+      "135367": 5,
+      "135372": 2,
+      "135373": 3,
+      "135374": 1,
+      "135379": 5,
+      "135381": 1,
+      "135382": 3,
+      "135383": 5,
+      "135384": 1,
+      "135385": 2,
+      "135386": 1,
+      "135388": 3,
+      "135390": 3,
+      "135393": 5,
+      "135396": 3,
+      "135397": 2,
+      "142601": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Shadow Magic",
      "points": {
       "Shadow Magic": 35,
@@ -36368,35 +36422,6 @@
       "135380": 2,
       "135397": 3,
       "142597": 4
-     }
-    },
-    {
-     "active": false,
-     "name": "Holy",
-     "points": {
-      "Holy": 34,
-      "Discipline": 16,
-      "Shadow Magic": 1
-     },
-     "taken": {
-      "135363": 1,
-      "135367": 5,
-      "135372": 2,
-      "135373": 3,
-      "135374": 1,
-      "135379": 5,
-      "135381": 1,
-      "135382": 3,
-      "135383": 5,
-      "135384": 1,
-      "135385": 2,
-      "135386": 1,
-      "135388": 3,
-      "135390": 3,
-      "135393": 5,
-      "135396": 3,
-      "135397": 2,
-      "142601": 5
      }
     }
    ],
