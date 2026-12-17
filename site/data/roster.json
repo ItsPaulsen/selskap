@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-17T09:57:57.250Z",
- "checkedAt": "2026-12-17T09:57:57.250Z",
+ "updatedAt": "2026-12-17T10:18:13.359Z",
+ "checkedAt": "2026-12-17T10:18:13.359Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -941,7 +941,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9486,
+   "score": 0.7496,
    "sim": "warrior/dps"
   },
   {
@@ -4209,6 +4209,21 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 6720,
+     "name": "Spirit Hunter Headdress",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 37,
+     "modelSlot": 1,
+     "icon": "133119",
+     "display": 15315
+    },
+    {
      "slot": "NECK",
      "id": 273088,
      "name": "Snake Eye Kaleidoscope",
@@ -4367,18 +4382,18 @@
     },
     {
      "slot": "BACK",
-     "id": 16990,
-     "name": "Spritekin Cloak",
+     "id": 279848,
+     "name": "Construct Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 36,
      "modelSlot": 16,
      "icon": "133754",
-     "display": 28775
+     "display": 23137
     },
     {
      "slot": "MAIN_HAND",
@@ -5105,7 +5120,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T09:57:54.884Z",
+    "at": "2026-12-17T10:18:11.721Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -5473,6 +5488,7 @@
     "OFF_HAND"
    ],
    "score": 0.7981,
+   "scorePreRaid": true,
    "sim": "shaman/elemental"
   },
   {
@@ -10023,7 +10039,13 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 58,
+   "held": {
+    "HEAD": {
+     "id": 21524,
+     "since": "2026-12-17T10:18:01.411Z"
+    }
+   },
+   "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/142/2716046-avatar.jpg",
    "spec": {
@@ -10239,7 +10261,9 @@
      "name": "Crusader"
     },
     "OFF_HAND": {
-     "name": "Crusader"
+     "name": "Agility",
+     "gives": "Agility +15",
+     "differs": true
     }
    },
    "enchantSlots": [
@@ -10254,7 +10278,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.7907,
+   "score": 0.8426,
    "sim": "rogue/dps"
   },
   {
@@ -14277,7 +14301,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/204/124211148-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 32, Restoration 9"
+    "trees": "Enhancement 32, Restoration 10"
    },
    "talents": [
     {
@@ -14285,11 +14309,11 @@
      "name": "Enhancement",
      "points": {
       "Enhancement": 32,
-      "Restoration": 9
+      "Restoration": 10
      },
      "taken": {
       "134190": 5,
-      "134196": 4,
+      "134196": 5,
       "134201": 1,
       "134202": 5,
       "134203": 2,
@@ -14830,19 +14854,15 @@
      "differs": true
     },
     "FEET": {
-     "name": "Minor Speed",
-     "differs": true
+     "name": "Speed"
     },
     "MAIN_HAND": {
-     "name": "Crusader"
+     "name": "Fiery Weapon",
+     "differs": true
     },
     "OFF_HAND": {
      "name": "Agility",
      "gives": "Agility +15"
-    },
-    "RANGED": {
-     "name": "Sniper Scope",
-     "gives": "Weapon Damage +7"
     }
    },
    "enchantSlots": [
@@ -14858,7 +14878,7 @@
     "OFF_HAND",
     "RANGED"
    ],
-   "score": 0.9992,
+   "score": 0.7915,
    "sim": "hunter/dps"
   },
   {
@@ -15848,11 +15868,9 @@
      "gives": "Healing and Spell Damage +6 and Armor +40"
     },
     "MAIN_HAND": {
-     "name": "Revelation"
-    },
-    "OFF_HAND": {
-     "name": "Enchant Off-Hand - Wisdom",
-     "gives": "Intellect +6 and Spirit +5"
+     "name": "Spellblasting",
+     "gives": "Healing and Spell Damage +65",
+     "differs": true
     }
    },
    "enchantSlots": [
@@ -15866,7 +15884,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9954,
+   "score": 0.8354,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -16689,7 +16707,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9468,
+   "score": 0.8417,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -19176,7 +19194,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T09:57:54.883Z",
+    "at": "2026-12-17T10:18:11.721Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19530,49 +19548,6 @@
      "role": "tank"
     }
    },
-   "bisEnchants": {
-    "HEAD": {
-     "name": "Lesser Arcane Amalgamation",
-     "gives": "Health +150"
-    },
-    "NECK": {
-     "name": "Agility",
-     "gives": "Agility +5",
-     "weaker": true
-    },
-    "BACK": {
-     "name": "Agility",
-     "gives": "Agility +5"
-    },
-    "CHEST": {
-     "name": "Major Stamina",
-     "gives": "Stamina +10"
-    },
-    "WRIST": {
-     "name": "Greater Stamina",
-     "gives": "Stamina +9"
-    },
-    "HANDS": {
-     "name": "Greater Strength",
-     "gives": "Strength +10",
-     "weaker": true
-    },
-    "LEGS": {
-     "name": "Lesser Arcane Amalgamation",
-     "gives": "Health +150"
-    },
-    "FEET": {
-     "name": "Stamina",
-     "gives": "Stamina +7"
-    },
-    "MAIN_HAND": {
-     "name": "Crusader"
-    },
-    "OFF_HAND": {
-     "name": "Greater Stamina",
-     "gives": "Stamina +9"
-    }
-   },
    "enchantSlots": [
     "HEAD",
     "NECK",
@@ -19585,7 +19560,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.8734,
+   "score": 0.9358,
    "sim": "warrior/protection"
   },
   {
@@ -20926,7 +20901,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T09:57:54.884Z",
+    "at": "2026-12-17T10:18:11.721Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22817,7 +22792,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T09:57:54.884Z",
+    "at": "2026-12-17T10:18:11.721Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24182,7 +24157,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T09:57:54.884Z",
+    "at": "2026-12-17T10:18:11.721Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27726,7 +27701,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T09:57:54.884Z",
+    "at": "2026-12-17T10:18:11.721Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -30584,7 +30559,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.8186,
+   "score": 0.7316,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -35256,7 +35231,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 1,
+   "score": 0.7763,
    "sim": "warrior/dps"
   },
   {
@@ -35634,7 +35609,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T09:57:54.884Z",
+    "at": "2026-12-17T10:18:11.721Z",
     "gear": [
      {
       "slot": "HEAD",
