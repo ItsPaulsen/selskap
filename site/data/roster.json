@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-17T21:18:22.652Z",
- "checkedAt": "2026-12-17T21:18:22.652Z",
+ "updatedAt": "2026-12-17T22:18:34.396Z",
+ "checkedAt": "2026-12-17T22:18:34.396Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -556,7 +556,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T21:18:19.573Z",
+    "at": "2026-12-17T22:18:25.073Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -895,7 +895,7 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 58.7,
+     "avg": 52.9,
      "best": [
       null,
       67,
@@ -903,7 +903,7 @@
       41,
       45,
       null,
-      null,
+      29,
       null,
       null
      ],
@@ -913,10 +913,21 @@
       1,
       1,
       1,
-      0,
-      0,
+      1,
+      1,
       0,
       0
+     ],
+     "void": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
      ]
     }
    },
@@ -5177,7 +5188,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T21:18:19.573Z",
+    "at": "2026-12-17T22:18:25.073Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -9571,8 +9582,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Attack Power +4 and Armor +16",
+     "enchantId": 8483,
      "set": null,
      "ilvl": 23,
      "modelSlot": 5,
@@ -9601,8 +9612,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Attack Power +4 and Armor +16",
+     "enchantId": 8483,
      "set": null,
      "ilvl": 18,
      "modelSlot": 7,
@@ -9616,8 +9627,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Attack Power +4 and Armor +16",
+     "enchantId": 8483,
      "set": null,
      "ilvl": null,
      "modelSlot": 8,
@@ -9646,8 +9657,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Attack Power +4 and Armor +16",
+     "enchantId": 8483,
      "set": null,
      "ilvl": null,
      "modelSlot": 10,
@@ -12631,14 +12642,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/139/116921483-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 32, Demonology 6"
+    "trees": "Affliction 33, Demonology 6"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 32,
+      "Affliction": 33,
       "Demonology": 6
      },
      "taken": {
@@ -12655,7 +12666,7 @@
       "135451": 3,
       "135455": 5,
       "135456": 5,
-      "142628": 1
+      "142628": 2
      }
     }
    ],
@@ -13279,20 +13290,20 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/71/14772295-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 31"
+    "trees": "Arms 32"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 31
+      "Arms": 32
      },
      "taken": {
       "135472": 1,
       "135475": 4,
       "135476": 1,
-      "135478": 1,
+      "135478": 2,
       "135479": 3,
       "135480": 1,
       "135481": 3,
@@ -13858,33 +13869,33 @@
     },
     {
      "slot": "SHIRT",
-     "id": 4344,
-     "name": "Brown Linen Shirt",
+     "id": 4333,
+     "name": "Dark Silk Shirt",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 7,
+     "ilvl": 31,
      "modelSlot": 4,
-     "icon": "135006",
-     "display": 10837
+     "icon": "135022",
+     "display": 4637
     },
     {
      "slot": "CHEST",
-     "id": 286978,
-     "name": "Rotmender's Garb",
-     "quality": "RARE",
+     "id": 7065,
+     "name": "Green Silk Armor",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Rotmender's Raiment (1/5)",
-     "ilvl": 23,
+     "set": null,
+     "ilvl": 33,
      "modelSlot": 5,
-     "icon": "135008",
-     "display": 10094
+     "icon": "132647",
+     "display": 13684
     },
     {
      "slot": "WAIST",
@@ -13988,6 +13999,19 @@
      "icon": "133722"
     },
     {
+     "slot": "TRINKET_1",
+     "id": 276895,
+     "name": "Transformative Cocoon",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "icon": "237431"
+    },
+    {
      "slot": "BACK",
      "id": 5542,
      "name": "Pearl-clasped Cloak",
@@ -14051,17 +14075,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/244/11111924-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 24"
+    "trees": "Affliction 25"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 24
+      "Affliction": 25
      },
      "taken": {
-      "135442": 1,
+      "135442": 2,
       "135443": 1,
       "135445": 2,
       "135447": 1,
@@ -18058,16 +18082,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 12846,
-     "name": "Argent Dawn Commission",
-     "quality": "COMMON",
+     "id": 20503,
+     "name": "Enamored Water Spirit",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
-     "icon": "133440"
+     "ilvl": 52,
+     "icon": "135463"
     },
     {
      "slot": "TRINKET_2",
@@ -18127,13 +18151,7 @@
      "icon": "310733"
     }
    ],
-   "held": {
-    "TRINKET_1": {
-     "id": 11122,
-     "since": "2026-12-13T23:17:48.950Z"
-    }
-   },
-   "ilvl": 41,
+   "ilvl": 44,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/240/8743920-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/240/8743920-avatar.jpg",
    "spec": {
@@ -19262,7 +19280,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T21:18:19.573Z",
+    "at": "2026-12-17T22:18:25.073Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20248,18 +20266,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 9479,
-     "name": "Embrace of the Lycan",
+     "id": 20521,
+     "name": "Fury Visor",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
+     "ilvl": 52,
      "modelSlot": 1,
-     "icon": "132266",
-     "display": 18392
+     "icon": "133069",
+     "display": 32908
     },
     {
      "slot": "NECK",
@@ -20276,18 +20294,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 276741,
-     "name": "Defias Enforcer's Shoulderpads",
+     "id": 20517,
+     "name": "Razorsteel Shoulders",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Defias Enforcer's Garb (1/5)",
-     "ilvl": 53,
+     "set": null,
+     "ilvl": 52,
      "modelSlot": 3,
-     "icon": "135039",
-     "display": 744838
+     "icon": "135047",
+     "display": 32052
     },
     {
      "slot": "SHIRT",
@@ -22860,7 +22878,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T21:18:19.573Z",
+    "at": "2026-12-17T22:18:25.073Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24225,7 +24243,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T21:18:19.573Z",
+    "at": "2026-12-17T22:18:25.073Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25966,16 +25984,16 @@
     },
     {
      "slot": "NECK",
-     "id": 12025,
-     "name": "Selenium Chain of the Tiger",
-     "quality": "UNCOMMON",
+     "id": 276740,
+     "name": "Sentimental Locket",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 54,
-     "icon": "133291"
+     "icon": "133300"
     },
     {
      "slot": "SHOULDER",
@@ -27781,7 +27799,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T21:18:19.573Z",
+    "at": "2026-12-17T22:18:25.073Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -35734,7 +35752,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T21:18:19.573Z",
+    "at": "2026-12-17T22:18:25.073Z",
     "gear": [
      {
       "slot": "HEAD",
