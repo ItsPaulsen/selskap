@@ -72,13 +72,15 @@ export const forFaction = (loot, id, config) => (otherFaction(loot.items[id], co
 // The guild's raids, which the officers hand out loot from: config.json's raidZones (the
 // tiers the parses follow, by name as Warcraft Logs spells them) found by name among the zones
 // WoWSims' items come from. { ids: their zone IDs, raiding: whether any raid is set }. Without
-// raidZones (before raiding starts) no item is officer loot. "lootCouncil": false keeps the
-// page as Pre-BiS while the parses already follow the raids (its Loot Council parts are to be
-// brought back first; README)
+// raidZones (before raiding starts) no item is officer loot. lootZones adds raids the loot
+// comes from without parses on the site, by WoWSims' name ("Onyxia's Lair"). Names match
+// without a leading "The" (WoWSims' "The Barrow Deeps" is Warcraft Logs' "Barrow Deeps").
+// "lootCouncil": false keeps the page as Pre-BiS while the parses follow the raids (README)
+const zoneKey = (name) => String(name).toLowerCase().replace(/^the /, '');
 export function raidZones(loot, config) {
   if (config.lootCouncil === false) return { ids: new Set(), raiding: false };
-  const names = new Set((config.raidZones || []).map((z) => String(z?.name ?? z).toLowerCase()));
-  const ids = new Set(Object.entries(loot.zones || {}).filter(([, name]) => names.has(name.toLowerCase())).map(([id]) => Number(id)));
+  const names = new Set([...(config.raidZones || []).map((z) => z?.name ?? z), ...(config.lootZones || [])].map(zoneKey));
+  const ids = new Set(Object.entries(loot.zones || {}).filter(([, name]) => names.has(zoneKey(name))).map(([id]) => Number(id)));
   return { ids, raiding: names.size > 0 };
 }
 // Dropped by one of the raids' bosses or sold by its token vendor (raid: raidZones)

@@ -181,6 +181,9 @@ test("the raider's own and raid loot: only the guild's raids are the officers' t
   assert.equal(isOwn(drop(1), none), true);
   assert.equal(isOwn({}, none), true);
   assert.equal(isRaidLoot(drop(1), none), false);
+  // "The" aside, and lootZones' raids (no parses) too
+  const named = { zones: { 1: 'The Barrow Deeps', 2: "Onyxia's Lair", 3: 'Mount Hyjal' } };
+  assert.deepEqual([...raidZones(named, { raidZones: [{ name: 'Barrow Deeps' }], lootZones: ["Onyxia's Lair"] }).ids], [1, 2]);
   // lootCouncil false: raids set for the parses, the page still Pre-BiS
   const pre = raidZones(loot, { raidZones: [{ name: 'molten core' }], lootCouncil: false });
   assert.equal(pre.raiding, false);
