@@ -7,6 +7,10 @@
      dungeon drops), WoW's rare blue lifted to read on the dark */
   --compete: #e8873a;
   --own: #4a9be8;
+  /* No competition: a mid grey, lighter than the selected chip's, still under the colours */
+  --open: #75777e;
+  /* Set by an officer: a purple as strong as those (the site's accent, --bar, is the brand yellow) */
+  --override: #a56ef0;
 }
 
 /* Wider than the roster (Tailwind's lg, 1024): its xl, 1280, where the grid's 17 slots fit
@@ -193,6 +197,83 @@ button.cell { cursor: pointer; }
   button.cell:hover { filter: brightness(1.25); }
 }
 .cell:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+/* Loot Council: a target, the item's icon framed in its status colour. 28px with the frame
+   inside it, as the roster's gear icons have their quality border: the picture is 24. The
+   status is what the grid is read for, so it's the frame (the sheet has the item's colour),
+   with a 20% layer of it over the picture, the grey of no competition included */
+.cell--target { --frame: var(--open); }
+.cell--target .icon { position: relative; border: 2px solid var(--frame); background-size: 116%; transition: border-color 150ms var(--ease); }
+.cell--target .icon::after { content: ''; position: absolute; inset: 0; border-radius: 2px; background: var(--frame); opacity: 0.2; }
+.cell--obtained { --frame: color-mix(in srgb, var(--good) 70%, transparent); }
+.cell--competition { --frame: var(--compete); }
+.cell--own { --frame: var(--own); }
+/* No target in that slot (a two-hander's off hand, a spec without BiS): a field square where
+   the icon would be (an empty gear slot); a button for an officer to pick one */
+.cell--none::before { content: ''; box-sizing: border-box; width: 28px; height: 28px; border-radius: 4px; background: var(--field); }
+/* Set by an officer: a dot in the corner, ringed in the card's surface, as the roster's
+   missing-enchant dot: 12px in all, 8px of colour inside the 2px ring */
+.cell.is-override::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  background: var(--override);
+}
+
+/* The colours, floating 16 above the bottom, centred: frosted as the item tooltip, a chip per
+   colour that shows only its cells (loot.js). The page leaves room under the grid for it */
+.loot:has(.status-bar:not([hidden])) { padding-bottom: 56px; }
+.status-bar {
+  position: fixed;
+  z-index: 20;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 2px;
+  max-width: calc(100vw - 32px);
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--shadow-card);
+}
+.status-bar[hidden] { display: none; }
+.status-bar::-webkit-scrollbar { display: none; }
+.status-bar__chip { display: inline-flex; flex: none; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 10px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 500 13px/16px var(--sans); white-space: nowrap; cursor: pointer; transition: background 150ms var(--ease), color 150ms var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .status-bar__chip:hover { background: var(--field); color: var(--bone); }
+}
+.status-bar__chip[aria-pressed="true"] { background: var(--field-hover); color: var(--bone); }
+.status-bar__chip:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+/* Phones: tighter, so all four fit at 375; away while the search is in use (it sat over the
+   list, just above the keyboard) */
+@media (max-width: 639px) {
+  .loot:has(#grid-search:focus) .status-bar { display: none; }
+  .status-bar { gap: 0; }
+  .status-bar__chip { gap: 6px; padding: 0 8px 0 7px; font-size: 12px; }
+  .status-bar__chip .dot { width: 8px; height: 8px; }
+}
+/* A colour picked: its cells stay, the rest dim as a search dims them */
+.loot-grid[data-status="obtained"] .cell:not(.cell--obtained),
+.loot-grid[data-status="competition"] .cell:not(.cell--competition),
+.loot-grid[data-status="own"] .cell:not(.cell--own),
+.loot-grid[data-status="override"] .cell:not(.is-override) { opacity: 0.2; }
+.dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 999px; background: var(--field-hover); }
+.dot--obtained { background: var(--good); }
+.dot--competition { background: var(--compete); }
+.dot--own { background: var(--own); }
+.dot--override { background: var(--override); }
 
 /* A target's sheet: what it is, then everyone who wants it */
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; padding: 4px 8px 12px; font-size: 14px; line-height: 20px; }

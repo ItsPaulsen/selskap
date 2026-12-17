@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pre-BiS</title>
+  <title>Loot Council</title>
   <!-- Officers only: no preview when the link is shared, and not for search engines -->
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
@@ -46,14 +46,15 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg>
       <span>Tilbake</span>
     </a>
-    <!-- Pre-BiS while the guild gears up from dungeons; Loot Council once raiding starts (README) -->
-    <h1>Pre-BiS</h1>
+    <!-- Loot Council while the guild raids (config.json raidZones); Pre-BiS before, as the
+         guild gears up from dungeons (loot.js, README) -->
+    <h1>Loot Council</h1>
   </header>
 
   <main>
     <!-- Not logged in: the page is officers' only -->
     <section class="card loot-locked" id="loot-locked" hidden>
-      <p><strong>Bare for offiserer</strong>Lås opp med offiserspassordet for å se Pre-BiS.</p>
+      <p><strong>Bare for offiserer</strong>Lås opp med offiserspassordet for å se Loot Council.</p>
       <button class="pill-button" type="button" id="loot-unlock">Lås opp</button>
     </section>
 
@@ -90,10 +91,9 @@
               </button>
             </span>
           </span>
-          <!-- The phase, beside the search as the roster's sort (an icon button on phones). Hidden
-               in Pre-BiS, which only has the pre-raid lists to act on (loot.js phaseMenu); back
-               with Loot Council, when this skeleton can show again (README) -->
-          <div class="menu" id="phase-menu" hidden><span class="skeleton sk-menu sk-phase" aria-hidden="true"></span></div>
+          <!-- The phase, beside the search as the roster's sort (an icon button on phones).
+               Hidden in Pre-BiS, which only has the pre-raid lists to act on (loot.js phaseMenu) -->
+          <div class="menu" id="phase-menu"><span class="skeleton sk-menu sk-phase" aria-hidden="true"></span></div>
           <div class="popover item-suggest" id="grid-suggest" popover="manual" role="listbox" aria-label="Items"></div>
           <div class="chips" id="armor-chips" role="group" aria-label="Filtrer på armour"></div>
         </div>
@@ -125,6 +125,14 @@
       <!-- Who the grid leaves out (specs WoWSims has no weights for yet): reference, so under it,
            as the front page's line under its list (loot.js renderGridNote) -->
       <p class="meta" id="loot-meta" hidden></p>
+      <!-- The colours, floating at the bottom (Loot Council only): each one shows only its
+           cells (the rest dim), a second click shows all again (loot.js, statusBarInit) -->
+      <div class="status-bar" role="toolbar" aria-label="Vis bare" hidden>
+        <button class="status-bar__chip" type="button" data-status="obtained" aria-pressed="false"><i class="dot dot--obtained"></i>Tildelt</button>
+        <button class="status-bar__chip" type="button" data-status="competition" aria-pressed="false"><i class="dot dot--competition"></i>Konkurranse</button>
+        <button class="status-bar__chip" type="button" data-status="own" aria-pressed="false"><i class="dot dot--own"></i>Farmbar</button>
+        <button class="status-bar__chip" type="button" data-status="override" aria-pressed="false"><i class="dot dot--override"></i>Endret</button>
+      </div>
     </div>
   </main>
 
@@ -156,7 +164,7 @@
   <dialog class="officer-dialog" id="officer-logout" aria-labelledby="officer-logout-title" tabindex="-1">
     <form method="dialog">
       <h2 id="officer-logout-title">Logg ut?</h2>
-      <p>Pre-BiS skjules igjen.</p>
+      <p>Loot Council skjules igjen.</p>
       <div class="officer-actions">
         <button type="button" data-cancel>Avbryt</button>
         <button class="is-danger" type="submit">Logg ut</button>

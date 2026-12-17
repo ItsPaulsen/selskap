@@ -90,11 +90,11 @@ Still to do, once each exists:
   Hyjal Summit (20) and Barrow Deeps. A kill where someone died 30 seconds or more before the
   boss doesn't count for them (`scripts/parses.mjs`; each kill and each log's deaths are kept in
   `site/data/wcl.json`). Actions → *WCL query* runs one GraphQL query with the repo's keys.
-- **Loot Council:** `"lootCouncil": false` keeps `/loot` as *Pre-BiS* although `raidZones` is set.
-  The Pre-BiS change took Loot Council's parts out (status bar, targets, handing out), so bring
-  those back before removing the flag; then rename the page from *Pre-BiS* to *Loot Council*
-  (`loot.html`'s title, heading and texts, `index.html`'s link) and let the phase menu's
-  skeleton drop `hidden` in `loot.html`.
+- **Loot Council:** back on `/loot` since 17 Dec 2026 (it was *Pre-BiS* while the guild geared up
+  from dungeons): targets from WoWSims' raid BiS lists, framed by status, with the status bar,
+  Tildel and Endre mål. Only specs WoWSims has raid lists and stat weights for are in the grid;
+  the rest join by themselves as WoWSims adds them. `"lootCouncil": false` would turn it back
+  into *Pre-BiS* while keeping the parses.
 - **PvP ranks:** when they open in Forever, set `"pvpGear": true` so `/loot` offers rank gear
   (until then it only shows what someone in the guild already wears).
 - **Enchants not out yet:** `enchantsNotOut` lists enchants WoWSims calls out but the game

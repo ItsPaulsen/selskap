@@ -33,7 +33,8 @@ const STATUS = { obtained: 'Tildelt', competition: 'Konkurranse', open: 'Ingen k
 const PHASE_KEY = 'loot-phase';
 
 // byBis: the grid furthest along first (the default), or by class with the BiS heading turned off
-const state = { phase: null, search: '', armor: '', byBis: true, lockoutOpen: false };
+// status: the status bar's colour picked ('' for all; Loot Council only)
+const state = { phase: null, search: '', armor: '', status: '', byBis: true, lockoutOpen: false };
 // The armour each class wears at max level: the grid's groups and filter (what raiders compete
 // over), heaviest first
 const ARMOR = { 1: 'Plate', 2: 'Plate', 3: 'Mail', 7: 'Mail', 4: 'Leather', 11: 'Leather', 5: 'Cloth', 8: 'Cloth', 9: 'Cloth' };
@@ -264,6 +265,7 @@ function lockoutInfo(pop) {
 
 // ── Grid ───────────────────────────────────────────────────────────────────
 function renderCell(row, c, hit = false) {
+  if (raiding()) return targetCell(row, c, hit);
   // What they wear in the slot, as the front page's gear strip shows it: the picture in a 1px
   // border of its quality, an empty slot a plain field square. The cell opens the slot's BiS
   // (its target, or for an officer the pick of one where WoWSims has none or it isn't out);
@@ -280,6 +282,19 @@ function renderCell(row, c, hit = false) {
     : `<td class="g-cell"><span class="cell" aria-label="${label}">${icon}</span></td>`;
 }
 
+// Loot Council: the slot's target, framed in its status's colour (status bar), a purple dot
+// where an officer set it. No target: a field square, a button for an officer to pick one
+function targetCell(row, c, hit) {
+  if (!c.item) {
+    return canEdit(row)
+      ? `<td class="g-cell"><button class="cell cell--none" type="button" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ingen BiS, velg en`)}"></button></td>`
+      : '<td class="g-cell"><span class="cell cell--none" aria-label="Ingen BiS"></span></td>';
+  }
+  const it = item(c.item);
+  const name = it?.name || `Item ${c.item}`;
+  return `<td class="g-cell"><button class="cell cell--target cell--${c.status}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ${STATUS[c.status].toLowerCase()}`)}"><span class="icon"${iconStyle(it?.icon)}></span></button></td>`;
+}
+
 // ── Item search and armour filter ──────────────────────────────────────────
 // The search is for items (search.mjs's item rules): as you type, the matching targets light
 // up and the rest dims, and a list of items drops down, the most needed first. Picking one
@@ -294,8 +309,21 @@ const itemSearchNow = () => {
 };
 const searchMatch = (r) => rowMatches(searchTerms(state.search), itemSearchNow(), '', targetNames(r));
 // In the grid: raiders whose spec WoWSims has a BiS list and stat weights for
-const inGrid = scored;
-const shownRows = () => table.rows.filter((r) => inGrid(r) && searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)).sort(gridOrder);
+// Loot Council: only lists for the phase shown, so a spec WoWSims has only pre-raid lists for
+// (no raid BiS yet) waits until it has one, rather than competing over dungeon gear
+const inGrid = (r) => scored(r) && (!raiding() || r.set.phase >= state.phase);
+// What the grid says when no one has the status bar's colour
+const STATUS_EMPTY = {
+  obtained: 'Ingenting er tildelt ennå.',
+  competition: 'Ingen konkurrerer om noe.',
+  own: 'Ingen har farmbare items som BiS.',
+  override: 'Ingen BiS er endret ennå.',
+};
+// A cell in the status bar's colour (Endret is the officer's mark, the others a cell's status)
+const inStatus = (c) => (state.status === 'override' ? Boolean(c.override) : c.status === state.status);
+// With a colour picked, only the raiders who have one of it
+const shownRows = () => table.rows.filter((r) => inGrid(r) && searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)
+  && (!state.status || r.cells.some(inStatus))).sort(gridOrder);
 // How far along a raider's gear is, 0 to 1: their gear's worth against BiS (gearShare), else
 // the share of BiS pieces they have
 const bisProgress = (r) => r.bis.share ?? (r.bis.of ? r.bis.have / r.bis.of : 0);
@@ -533,6 +561,29 @@ function renderNote() {
 // The grid's edge fade (dragScroll's), for after it's drawn: a search can change its width
 let gridFade = () => {};
 
+// The status bar (Loot Council only): one colour at a time lights its cells and dims the rest
+// (as the search does, and together with it), and leaves out the raiders without any; the
+// same one again, or Esc, shows all
+function statusBarInit() {
+  const bar = $('.status-bar');
+  const pick = (status) => {
+    state.status = status;
+    bar.querySelectorAll('[data-status]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.status === status)));
+    renderGrid();
+  };
+  bar.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-status]');
+    if (chip) pick(state.status === chip.dataset.status ? '' : chip.dataset.status);
+  });
+  // Esc shows all again, unless it's closing something (a sheet, a menu, a popover) or the
+  // search field (which clears itself)
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !state.status || document.querySelector('dialog[open], :popover-open')) return;
+    if (e.target.closest?.('input, textarea, select')) return;
+    pick('');
+  });
+}
+
 // Under the grid, as the front page's line under its list: that some specs aren't in it yet
 function renderGridNote() {
   const note = $('#loot-meta');
@@ -543,6 +594,7 @@ function renderGridNote() {
 function renderGrid() {
   requestAnimationFrame(() => gridFade());
   renderGridNote();
+  $('.status-bar').hidden = !raiding();
   const grid = $('#loot-grid');
   if (!table.rows.length) {
     grid.innerHTML = `<tbody><tr><td class="loot-empty">Ingen raidere på level ${config.maxLevel || 60} ennå.</td></tr></tbody>`;
@@ -553,6 +605,8 @@ function renderGrid() {
   const search = itemSearchNow();
   const hitsOf = (r) => itemHits(search, r.cells.filter((c) => item(c.item)).map((c) => [c, item(c.item).name]));
   grid.classList.toggle('is-searching', search.words.length > 0);
+  if (state.status) grid.dataset.status = state.status;
+  else delete grid.dataset.status;
   grid.innerHTML = `
     <colgroup><col class="col-name"><col class="col-slot" span="${SLOT_SHORT.length}"><col class="col-bis"></colgroup>
     <thead><tr>
@@ -560,7 +614,7 @@ function renderGrid() {
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
       <th class="g-num" scope="col" aria-sort="${state.byBis ? 'descending' : 'none'}"><span class="g-num__head"><button class="g-sort${state.byBis ? ' is-on' : ''}" type="button" data-sort-bis aria-pressed="${state.byBis}" title="${state.byBis ? 'Tilbake til klasse' : 'Høyest score først'}">${state.byBis ? tabler('sortDescending', 'g-sort__icon') : ''}Score</button><button class="info-btn info-btn--small" type="button" aria-label="Om dataene" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
     </tr></thead>
-    ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">Ingen har et item med det navnet som BiS.</td></tr></tbody>`}
+    ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">${search.words.length || !state.status ? 'Ingen har et item med det navnet som BiS.' : STATUS_EMPTY[state.status]}</td></tr></tbody>`}
     <tbody>${rows.map((r) => gridRow(r, hitsOf(r))).join('')}</tbody>`;
 }
 
@@ -1055,6 +1109,7 @@ async function init() {
   state.phase = raiding() && loot.phases.includes(saved) ? saved : actingPhase();
   phaseMenu();
   gridSearchInit();
+  statusBarInit();
   // An old link to the item dropped view (?drop): the page has one view now
   if (location.search === '?drop') history.replaceState(null, '', location.pathname);
   infoPopover(() => document.querySelector('[popovertarget="bis-info"]'), $('#bis-info'), bisInfo);
