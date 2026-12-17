@@ -32,9 +32,10 @@ const itemSlot = (it) => (!it ? '' : it.type === 13 ? HAND_SLOT[it.hand] || 'Wea
 const STATUS = { obtained: 'Tildelt', competition: 'Konkurranse', open: 'Ingen konkurranse', own: 'Farmbar', none: 'Ingen BiS' };
 const PHASE_KEY = 'loot-phase';
 
-// byBis: the grid furthest along first (the default), or by class with the BiS heading turned off
+// byBis: the grid furthest along first (the Score heading turned on), else by armour and class
+// (the default, user 2026-12-17: plate, mail, leather, cloth, as officers read loot)
 // status: the status bar's colour picked ('' for all; Loot Council only)
-const state = { phase: null, search: '', armor: '', status: '', byBis: true, lockoutOpen: false };
+const state = { phase: null, search: '', armor: '', status: '', byBis: false, lockoutOpen: false };
 // The armour each class wears at max level: the grid's groups and filter (what raiders compete
 // over), heaviest first
 const ARMOR = { 1: 'Plate', 2: 'Plate', 3: 'Mail', 7: 'Mail', 4: 'Leather', 11: 'Leather', 5: 'Cloth', 8: 'Cloth', 9: 'Cloth' };
