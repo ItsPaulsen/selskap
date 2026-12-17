@@ -1,0 +1,34 @@
+name: WCL query
+
+# One Warcraft Logs GraphQL query with the repo's client keys, answer in the log
+# (scripts/wcl-query.mjs). Reads only; writes and commits nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: 'GraphQL query'
+        required: true
+      warcraftlogs:
+        description: 'Warcraft Logs site (blank: config.json, else Forever)'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  query:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - run: node scripts/wcl-query.mjs
+        env:
+          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
+          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
+          QUERY: ${{ inputs.query }}
+          WARCRAFTLOGS: ${{ inputs.warcraftlogs }}
