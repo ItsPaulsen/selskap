@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-17T12:18:14.116Z",
- "checkedAt": "2026-12-17T12:18:14.116Z",
+ "updatedAt": "2026-12-17T13:18:37.059Z",
+ "checkedAt": "2026-12-17T13:18:37.059Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -4983,19 +4983,35 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 280018,
-     "name": "Hammer of Thundering Hooves",
+     "id": 18048,
+     "name": "Mastersmith's Hammer",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Mace",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Revelation",
+     "enchantId": 8217,
+     "set": null,
+     "ilvl": 60,
+     "modelSlot": 21,
+     "modelItem": 1819,
+     "icon": "133043",
+     "display": 1682
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 22336,
+     "name": "Draconian Aegis of the Legion",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": "Spirit +7",
+     "enchantId": 907,
      "set": null,
      "ilvl": 63,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "133477",
-     "display": 739797
+     "modelSlot": 14,
+     "modelItem": 6630,
+     "icon": "134948",
+     "display": 2210
     },
     {
      "slot": "RANGED",
@@ -5024,7 +5040,7 @@
      "icon": "135026"
     }
    ],
-   "ilvl": 62,
+   "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/35/3700003-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/35/3700003-avatar.jpg",
    "spec": {
@@ -5120,7 +5136,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T12:18:12.350Z",
+    "at": "2026-12-17T13:18:24.208Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -5338,19 +5354,35 @@
      },
      {
       "slot": "MAIN_HAND",
-      "id": 280018,
-      "name": "Hammer of Thundering Hooves",
+      "id": 18048,
+      "name": "Mastersmith's Hammer",
       "quality": "RARE",
       "itemClass": 2,
       "subclass": "Mace",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "Revelation",
+      "enchantId": 8217,
+      "set": null,
+      "ilvl": 60,
+      "modelSlot": 21,
+      "modelItem": 1819,
+      "icon": "133043",
+      "display": 1682
+     },
+     {
+      "slot": "OFF_HAND",
+      "id": 22336,
+      "name": "Draconian Aegis of the Legion",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Shield",
+      "enchant": "Spirit +7",
+      "enchantId": 907,
       "set": null,
       "ilvl": 63,
-      "twoHand": true,
-      "modelSlot": 17,
-      "icon": "133477",
-      "display": 739797
+      "modelSlot": 14,
+      "modelItem": 6630,
+      "icon": "134948",
+      "display": 2210
      },
      {
       "slot": "RANGED",
@@ -5451,7 +5483,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.582,
+   "score": 0.7206,
    "sim": "shaman/elemental"
   },
   {
@@ -7118,16 +7150,16 @@
     ]
    },
    "parses": {
-    "avg": 89.3,
+    "avg": 88.6,
     "best": [
+     95,
+     86,
+     85,
+     75,
+     95,
      96,
-     89,
-     87,
-     70,
-     97,
-     97,
      93,
-     81,
+     80,
      null,
      null,
      null,
@@ -10129,16 +10161,16 @@
     ]
    },
    "parses": {
-    "avg": 93.1,
+    "avg": 93,
     "best": [
      99,
      84,
      85,
-     83,
+     84,
      96,
-     99,
-     97,
      98,
+     97,
+     97,
      null,
      null,
      null,
@@ -13575,14 +13607,14 @@
     ]
    },
    "parses": {
-    "avg": 83.1,
+    "avg": 83.2,
     "best": [
      84,
      99,
      95,
+     69,
      63,
-     67,
-     88,
+     87,
      null,
      null,
      null,
@@ -13624,12 +13656,12 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 63,
+     "avg": 70.9,
      "best": [
       60,
       63,
       78,
-      31,
+      null,
       81,
       null,
       null,
@@ -13646,6 +13678,17 @@
       0,
       0,
       0
+     ],
+     "void": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
      ]
     }
    },
@@ -14709,15 +14752,15 @@
     ]
    },
    "parses": {
-    "avg": 87.4,
+    "avg": 86.8,
     "best": [
-     87,
+     84,
+     92,
+     96,
+     66,
      94,
-     96,
-     61,
-     96,
-     95,
-     80,
+     94,
+     79,
      null,
      null,
      null,
@@ -15741,16 +15784,16 @@
     ]
    },
    "parses": {
-    "avg": 92.7,
+    "avg": 91.7,
     "best": [
+     98,
      99,
-     99,
-     84,
-     86,
-     99,
-     97,
-     85,
-     89,
+     82,
+     88,
+     98,
+     96,
+     81,
+     87,
      null,
      null,
      null,
@@ -16598,13 +16641,13 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 60.6,
+     "avg": 70,
      "best": [
       92,
-      73,
+      null,
       85,
       32,
-      19,
+      null,
       null,
       null,
       null,
@@ -16620,6 +16663,17 @@
       0,
       0,
       0
+     ],
+     "void": [
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
      ]
     }
    },
@@ -19157,7 +19211,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T12:18:12.350Z",
+    "at": "2026-12-17T13:18:24.207Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19450,14 +19504,14 @@
     ]
    },
    "parses": {
-    "avg": 82.9,
+    "avg": 83.3,
     "best": [
-     80,
+     78,
+     96,
      97,
-     97,
-     35,
-     92,
-     88,
+     45,
+     90,
+     87,
      79,
      91,
      null,
@@ -20865,7 +20919,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T12:18:12.350Z",
+    "at": "2026-12-17T13:18:24.208Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21128,16 +21182,16 @@
     ]
    },
    "parses": {
-    "avg": 87.9,
+    "avg": 85.5,
     "best": [
-     95,
-     94,
      93,
-     39,
-     89,
-     96,
+     91,
+     91,
+     34,
+     87,
+     93,
      94,
-     99,
+     97,
      null,
      null,
      null,
@@ -21163,10 +21217,10 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 35.3,
+     "avg": 39.9,
      "best": [
       55,
-      17,
+      null,
       13,
       43,
       46,
@@ -21185,6 +21239,17 @@
       0,
       0,
       0
+     ],
+     "void": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
      ],
      "role": "healer"
     }
@@ -22756,7 +22821,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T12:18:12.350Z",
+    "at": "2026-12-17T13:18:24.208Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23019,12 +23084,12 @@
     ]
    },
    "parses": {
-    "avg": 85.3,
+    "avg": 86.1,
     "best": [
      94,
      87,
      95,
-     32,
+     38,
      89,
      92,
      90,
@@ -24121,7 +24186,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T12:18:12.350Z",
+    "at": "2026-12-17T13:18:24.208Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24384,14 +24449,14 @@
     ]
    },
    "parses": {
-    "avg": 37.4,
+    "avg": 37.8,
     "best": [
      33,
      77,
      67,
-     9,
+     13,
      23,
-     21,
+     20,
      56,
      9,
      null,
@@ -25727,16 +25792,16 @@
     ]
    },
    "parses": {
-    "avg": 95.6,
+    "avg": 95.3,
     "best": [
      91,
-     97,
      95,
-     88,
-     99,
+     94,
+     90,
+     98,
      98,
      96,
-     98,
+     97,
      null,
      null,
      null,
@@ -26566,16 +26631,16 @@
     ]
    },
    "parses": {
-    "avg": 94.9,
+    "avg": 94.2,
     "best": [
-     90,
+     88,
      97,
      96,
      95,
      88,
      98,
-     97,
-     93,
+     96,
+     92,
      null,
      null,
      null,
@@ -27665,7 +27730,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T12:18:12.350Z",
+    "at": "2026-12-17T13:18:24.208Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27914,16 +27979,16 @@
     ]
    },
    "parses": {
-    "avg": 95.7,
+    "avg": 96.1,
     "best": [
      95,
      96,
      98,
-     80,
+     84,
      99,
      96,
      99,
-     99,
+     98,
      null,
      null,
      null,
@@ -29570,19 +29635,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 13285,
-     "name": "The Blackrock Slicer",
+     "id": 11809,
+     "name": "Flame Wrath",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Polearm",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
+     "ilvl": 56,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135581",
-     "display": 23908
+     "icon": "135124",
+     "display": 22031
     },
     {
      "slot": "RANGED",
@@ -33902,16 +33967,16 @@
     ]
    },
    "parses": {
-    "avg": 76,
+    "avg": 75.8,
     "best": [
-     54,
+     51,
      87,
-     70,
-     44,
-     93,
+     67,
+     51,
+     91,
      92,
      76,
-     89,
+     88,
      null,
      null,
      null,
@@ -35117,16 +35182,16 @@
     ]
    },
    "parses": {
-    "avg": 88.8,
+    "avg": 89.1,
     "best": [
-     97,
+     96,
      97,
      99,
-     47,
-     92,
-     92,
+     55,
+     90,
+     91,
      95,
-     87,
+     86,
      null,
      null,
      null,
@@ -35607,7 +35672,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T12:18:12.350Z",
+    "at": "2026-12-17T13:18:24.208Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -35867,14 +35932,14 @@
     ]
    },
    "parses": {
-    "avg": 96.1,
+    "avg": 95.6,
     "best": [
-     86,
+     84,
      97,
      94,
      97,
-     99,
-     98,
+     97,
+     97,
      95,
      99,
      null,
@@ -36404,16 +36469,16 @@
     },
     {
      "slot": "NECK",
-     "id": 12022,
-     "name": "Iridium Chain of the Channeler",
+     "id": 282019,
+     "name": "Braided Seer Stones",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 41,
-     "icon": "133292"
+     "ilvl": 56,
+     "icon": "133306"
     },
     {
      "slot": "SHOULDER",
@@ -36574,18 +36639,18 @@
     },
     {
      "slot": "BACK",
-     "id": 274149,
-     "name": "Thornweaver Drape",
-     "quality": "RARE",
+     "id": 10212,
+     "name": "Elegant Cloak of Shadow Wrath",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 30,
+     "ilvl": 57,
      "modelSlot": 16,
-     "icon": "133763",
-     "display": 23008
+     "icon": "133758",
+     "display": 15214
     },
     {
      "slot": "MAIN_HAND",
@@ -36631,7 +36696,7 @@
      "icon": "135465"
     }
    ],
-   "ilvl": 44,
+   "ilvl": 47,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/187/10922171-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/187/10922171-avatar.jpg",
    "spec": {
@@ -37451,24 +37516,24 @@
     "name": "Hyjal Summit",
     "top": [
      {
-      "slug": "tsar-il",
-      "name": "Tsar Il",
-      "classId": 2,
+      "slug": "progg-ironhorn",
+      "name": "Progg Ironhorn",
+      "classId": 11,
       "avg": 96.1,
       "place": 1
      },
      {
-      "slug": "progg-ironhorn",
-      "name": "Progg Ironhorn",
-      "classId": 11,
-      "avg": 95.7,
+      "slug": "tsar-il",
+      "name": "Tsar Il",
+      "classId": 2,
+      "avg": 95.6,
       "place": 2
      },
      {
       "slug": "miza-morgoth",
       "name": "Miza Morgoth",
       "classId": 9,
-      "avg": 95.6,
+      "avg": 95.3,
       "place": 3
      }
     ]
