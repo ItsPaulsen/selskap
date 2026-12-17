@@ -398,9 +398,9 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
   }
   for (const row of rows) {
     for (const c of row.cells) {
-      // Their own items stay 'own' even once they have them: green means raid loot the officers
-      // gave out ("Tildelt"), which a craft or dungeon drop never is
-      c.status = !c.item ? 'none' : c.own ? 'own' : c.has ? 'obtained' : needs.get(group(c.item)).size > 1 ? 'competition' : 'open';
+      // Whatever they have is green ("Ferdig"), raid loot or their own: a row all green is a raider
+      // who needs nothing more (user, 2026-12-17); the colours are for what's still to get
+      c.status = !c.item ? 'none' : c.has ? 'obtained' : c.own ? 'own' : needs.get(group(c.item)).size > 1 ? 'competition' : 'open';
       c.upgrade = c.item && !c.has ? upgrade(loot, row.weights, row.worn, c.slot, c.item) : null;
     }
     // BiS x/n: every target, their own included, as how far along their gear is (raid loot

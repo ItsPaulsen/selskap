@@ -29,7 +29,7 @@ const TYPE_SLOT = { 1: 'Head', 2: 'Neck', 3: 'Shoulder', 4: 'Back', 5: 'Chest', 
 const HAND_SLOT = { 1: 'Main hand', 2: 'One-hand', 3: 'Off hand', 4: 'Two-hand' };
 const RELICS = new Set([4, 5, 7]); // idol, libram, totem
 const itemSlot = (it) => (!it ? '' : it.type === 13 ? HAND_SLOT[it.hand] || 'Weapon' : it.type === 14 && RELICS.has(it.ranged) ? 'Relic' : TYPE_SLOT[it.type] || '');
-const STATUS = { obtained: 'Tildelt', competition: 'Konkurranse', open: 'Ingen konkurranse', own: 'Farmbar', none: 'Ingen BiS' };
+const STATUS = { obtained: 'Ferdig', competition: 'Konkurranse', open: 'Ingen konkurranse', own: 'Farmbar', none: 'Ingen BiS' };
 const PHASE_KEY = 'loot-phase';
 
 // byBis: the grid furthest along first (the Score heading turned on), else by armour and class
@@ -317,7 +317,7 @@ const searchMatch = (r) => rowMatches(searchTerms(state.search), itemSearchNow()
 const inGrid = (r) => (raiding() ? Boolean(r.set) && r.set.phase >= state.phase : scored(r));
 // What the grid says when no one has the status bar's colour
 const STATUS_EMPTY = {
-  obtained: 'Ingenting er tildelt ennå.',
+  obtained: 'Ingen har BiS-items ennå.',
   competition: 'Ingen konkurrerer om noe.',
   own: 'Ingen har farmbare items som BiS.',
   override: 'Ingen BiS er endret ennå.',

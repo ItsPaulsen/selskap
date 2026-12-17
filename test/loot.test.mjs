@@ -300,7 +300,7 @@ test('before raiding: no competition, nothing new this lockout, BiS still counte
   const b = mage(2, 'Ben');
   const seen = { chars: { 1: { 100: new Date(NOW - 3600e3).toISOString() } } };
   const { rows } = lootTable({ loot, members: [a, b], seen, phase: 1, config: { ...config, raidZones: [] }, now: NOW });
-  assert.ok(rows.every((r) => r.cells.every((c) => !c.item || c.status === 'own')));
+  assert.ok(rows.every((r) => r.cells.every((c) => !c.item || c.status === (c.has ? 'obtained' : 'own'))));
   assert.deepEqual(rows[0].lockout, []);
   assert.deepEqual(rows[0].bis, { have: 1, of: 5, share: 20 / 42, hidden: 0 });
 });
@@ -480,11 +480,12 @@ test('search: a partly typed item name matches that item only, not its words spr
   assert.equal(rowMatches(searchTerms('fez'), itemSearch(searchTerms('fez'), names), 'Fezeles Rogue Combat', []), true);
 });
 
-test('a crafted item they have stays their own: green is raid loot the officers gave out', () => {
+test('a crafted item they have is done (green) like raid loot, still no one else\'s to need', () => {
   const a = mage(1, 'Ana', [{ slot: 'NECK', id: 101 }]);
   const [row] = lootTable({ loot, members: [a], seen: null, phase: 1, config, now: NOW }).rows;
   assert.equal(row.cells[1].has, true);
-  assert.equal(row.cells[1].status, 'own');
+  assert.equal(row.cells[1].status, 'obtained');
+  assert.equal(row.cells[1].own, true);
   // It counts toward BiS (how far along their gear is)
   assert.deepEqual(row.bis, { have: 1, of: 5, share: 0, hidden: 0 });
   // Nor new loot this lockout, worn for the first time today
