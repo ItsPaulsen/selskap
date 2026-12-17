@@ -362,11 +362,12 @@ function standInInit() {
   infoPopover(() => standInFor, $('#standin-info'), (pop) => { pop.textContent = standInNote(CLASSES[standInFor?.dataset.standin]?.name); });
 }
 
-// Parses only count once a raid's worth (config.raidSize, 20) of the team has them: before
-// that, two people with a first log aren't a ranking. Then the Parse sort appears (sortMenu)
-// and the top three get their medals
+// Parses only count once half a raid (config.raidSize, 20) of the team has them: before
+// that, two people with a first log aren't a ranking, and a raider or two without a log
+// (benched, not logged yet) shouldn't hold it back. Then the Parse sort appears (sortMenu,
+// the default) and the top three get their medals
 const parseTeam = () => data.members.filter((m) => inView(m) && hasParses(m));
-const parsesReady = (team = parseTeam()) => team.length >= (config.raidSize || 20);
+const parsesReady = (team = parseTeam()) => team.length >= (config.raidSize || 20) / 2;
 
 // The raid team's top three by parse: { slug: 1, 2 or 3 }, for the gold, silver and bronze
 // lights, by every sort, since they're the best. A place is one more than the number of

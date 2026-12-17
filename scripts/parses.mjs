@@ -20,11 +20,11 @@
 // log's deaths read (once: a finished log doesn't change). Both are kept in a store
 // (site/data/wcl.json) and looked up again only when someone's kill count on a boss moves.
 
+import { raidRole } from '../site/officer-rules.mjs';
+
 const TOKEN_URL = 'https://www.warcraftlogs.com/oauth/token';
 // Characters per request: aliases let one query ask for many at once
 const BATCH = 10;
-// Healers are ranked by healing, everyone else by damage
-const HEAL_SPECS = new Set(['Holy', 'Discipline', 'Restoration']);
 // Dying this long before the boss or earlier voids the kill for that player (ms)
 export const DEATH_GRACE = 30000;
 
@@ -67,6 +67,10 @@ export async function query(url, token, body, attempt = 1) {
   if (res.status >= 500 && attempt <= 5) return retry();
   if (!res.ok) throw new Error(`Warcraft Logs query failed with status ${res.status}`);
   const json = await res.json();
+  // Out of points shows as an error per field, with the fields null in data (which would
+  // read as no parses): also the end of this run's lookups
+  const spent = json.errors?.find((e) => /points remaining/i.test(e.message));
+  if (spent) throw new RateLimited(`Warcraft Logs: ${spent.message}`);
   if (json.errors?.length && !json.data) throw new Error(`Warcraft Logs: ${json.errors[0].message}`);
   return json.data;
 }
@@ -116,13 +120,18 @@ const str = (s) => JSON.stringify(s);
 export const serverOf = (cfg) => cfg.warcraftlogsServer || cfg.realm;
 
 const character = (m, cfg) => `character(name: ${str(m.name)}, serverSlug: ${str(serverOf(cfg))}, serverRegion: ${str(cfg.region.toUpperCase())})`;
-const metricOf = (m) => HEAL_SPECS.has(m.spec?.name) && 'metric: hps';
+// Ranked among their raid role, as Warcraft Logs' own tables do: tanks among tanks, healers
+// by healing among healers, the rest by damage. The role is config.json's roles where it
+// names one (Blizzard's spec is their active talents, which can be the dungeon or farming
+// spec), else what their spec says
+const ROLE_ARGS = { tank: 'role: Tank', healer: 'role: Healer, metric: hps', dps: 'role: DPS' };
+const metricOf = (m, cfg) => ROLE_ARGS[raidRole(m, cfg)];
 
 function characterField(alias, m, cfg, zoneId, size) {
   const args = [
     zoneId && `zoneID: ${zoneId}`,
     size && `size: ${size}`,
-    metricOf(m),
+    metricOf(m, cfg),
   ].filter(Boolean).join(', ');
   return `${alias}: ${character(m, cfg)} {
     zoneRankings${args ? `(${args})` : ''}
@@ -173,12 +182,17 @@ const totalKills = (p) => (p?.kills || []).reduce((n, k) => n + k, 0);
 // down: Warcraft Logs sometimes answers with a character's rankings half or wholly
 // missing, and taking that would make their old 99s news again when the rest comes back;
 // see events.mjs)
-export function tierParses(raid, members, rankings, kept, runs = {}) {
+// roles: each slug's raid role ('dps' if left out), kept in the parses (role, for tanks and
+// healers); last run's in another role aren't kept, as their kills were counted in that one
+export function tierParses(raid, members, rankings, kept, runs = {}, roles = {}) {
   const parses = {};
   for (const m of members) {
-    const now = parsesOf(raid, rankings[m.slug], runs[m.slug]);
+    const role = roles[m.slug] || 'dps';
+    const found = parsesOf(raid, rankings[m.slug], runs[m.slug]);
+    const now = found && role !== 'dps' ? { ...found, role } : found;
     const before = kept?.[m.slug];
-    if (before && (rankings[m.slug] === undefined || totalKills(now) < totalKills(before))) parses[m.slug] = before;
+    const sameRole = (before?.role || 'dps') === role;
+    if (before && sameRole && (rankings[m.slug] === undefined || totalKills(now) < totalKills(before))) parses[m.slug] = before;
     else if (now) parses[m.slug] = now;
   }
   return parses;
@@ -217,9 +231,9 @@ function parsesOf(raid, r, runs) {
 }
 
 // ── Kills that count ───────────────────────────────────────────────────────
-// The store (site/data/wcl.json): { kills: { zoneId: { slug: { bossId: { n, ranks: [{ code,
-// fight, p }] } } } }, fights: { "code:fight": [names of players who died DEATH_GRACE or
-// more before the boss] } }. n is the kill count the ranks were looked up at
+// The store (site/data/wcl.json): { kills: { zoneId: { slug: { bossId: { n, role, ranks: [{
+// code, fight, p }] } } } }, fights: { "code:fight": [names of players who died DEATH_GRACE or
+// more before the boss] } }. n and role: the kill count and raid role the ranks were looked up at
 
 // Who died too early in each fight of one log, by "code:fight". Deaths only (friendly
 // ones, so not the boss's adds), paged, with the fights' ends and the players' names
@@ -264,9 +278,13 @@ async function killRuns(url, token, raid, members, cfg, rankings, store, offline
     const r = rankings[m.slug];
     if (!r || r.zone !== raid.id) continue;
     const mine = (zone[m.slug] ||= {});
+    const role = raidRole(m, cfg);
     for (const x of r.rankings || []) {
       const n = x.totalKills || 0;
-      if (n && mine[x.encounter.id]?.n !== n) wanted.push({ m, boss: x.encounter.id, n });
+      // Looked up again when the kill count moves, or the role they're ranked in (stored
+      // without one: dps, as the first lookups were)
+      const had = mine[x.encounter.id];
+      if (n && (had?.n !== n || (had.role || 'dps') !== role)) wanted.push({ m, boss: x.encounter.id, n });
     }
   }
   let rateLimited = offline;
@@ -277,7 +295,7 @@ async function killRuns(url, token, raid, members, cfg, rankings, store, offline
       const data = await query(url, token, `{
         rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn }
         characterData {
-          ${batch.map((w, j) => `k${j}: ${character(w.m, cfg)} { encounterRankings(${[`encounterID: ${w.boss}`, raid.size && `size: ${raid.size}`, metricOf(w.m)].filter(Boolean).join(', ')}) }`).join('\n')}
+          ${batch.map((w, j) => `k${j}: ${character(w.m, cfg)} { encounterRankings(${[`encounterID: ${w.boss}`, raid.size && `size: ${raid.size}`, metricOf(w.m, cfg)].filter(Boolean).join(', ')}) }`).join('\n')}
         }
       }`);
       points = data.rateLimitData || points;
@@ -286,6 +304,7 @@ async function killRuns(url, token, raid, members, cfg, rankings, store, offline
         if (!ranks) return;
         zone[w.m.slug][w.boss] = {
           n: w.n,
+          role: raidRole(w.m, cfg),
           ranks: ranks.filter((k) => k.report?.code && k.rankPercent != null).map((k) => ({ code: k.report.code, fight: k.report.fightID, p: k.rankPercent })),
         };
       });
@@ -381,6 +400,7 @@ export async function fetchParses(members, cfg, previous, { refreshPast = true, 
     }
   });
 
+  const roles = Object.fromEntries(members.map((m) => [m.slug, raidRole(m, cfg)]));
   const current = await fetchRankings(url, token, members, cfg, raid?.id, raid?.size);
   let { points } = current;
   if (!raid) {
@@ -394,7 +414,7 @@ export async function fetchParses(members, cfg, previous, { refreshPast = true, 
     const k = await killRuns(url, token, raid, members, cfg, current.rankings, store, current.rateLimited);
     points = k.points || points;
     current.rateLimited ||= k.rateLimited;
-    result = { raid, parses: tierParses(raid, members, current.rankings, kept, k.runs) };
+    result = { raid, parses: tierParses(raid, members, current.rankings, kept, k.runs, roles) };
     console.log(`Parses: ${raid.name}, ${Object.keys(result.parses).length} of ${members.length} characters.`);
   } else if (current.failures) {
     console.log(`::warning::${current.failures} parse lookup(s) failed; the last run's parses were kept.`);
@@ -421,7 +441,7 @@ export async function fetchParses(members, cfg, previous, { refreshPast = true, 
     const k = await killRuns(url, token, tier, members, cfg, r.rankings, store, rateLimited);
     points = k.points || points;
     rateLimited = k.rateLimited;
-    const parses = tierParses(tier, members, r.rankings, before?.parses, k.runs);
+    const parses = tierParses(tier, members, r.rankings, before?.parses, k.runs, roles);
     past.push({ raid: tier, parses });
     const label = `${tier.name}${tier.size ? ` (${tier.size})` : ''}`;
     console.log(`Parses: ${label}, ${Object.keys(parses).length} of ${members.length} characters.`);

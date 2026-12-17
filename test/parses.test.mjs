@@ -59,3 +59,11 @@ test('every kill voided keeps the kills, with no average', () => {
 test('kills not looked up yet count as Warcraft Logs has them', () => {
   assert.deepEqual(tierParses(raid, members, { ekta: ranked([95.5, 91]) }, null, {}).ekta, { avg: 93.3, best: [95, 91], kills: [2, 2] });
 });
+
+test('a tank or healer keeps their role, and last run in another role isn\'t kept', () => {
+  const tank = tierParses(raid, members, { ekta: ranked([60, null]) }, kept, {}, { ekta: 'tank' }).ekta;
+  assert.equal(tank.role, 'tank');
+  assert.deepEqual(tank.best, [60, null]);
+  // Same role, fewer kills: last run's stays
+  assert.deepEqual(tierParses(raid, members, { ekta: ranked([60, null]) }, { ekta: tank, x: 1 }, {}, { ekta: 'tank' }).ekta, tank);
+});

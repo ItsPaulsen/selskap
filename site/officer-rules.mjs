@@ -33,6 +33,8 @@ export function roleOf(m, config = {}) {
   const set = config.roles?.[m.name];
   return !set ? null : ROLES.includes(set) ? set : treeRole(set);
 }
+// The role a raider raids in: config.json's roles, else their spec's (specName)
+export const raidRole = (m, config = {}) => roleOf(m, config) || treeRole(specName(m, config));
 // The spec a raider plays: the one roles names, else their talent group for the role, else
 // the role's spec for their class (a healing paladin is Holy, a tanking warrior Protection), else what their weapons say where
 // it disagrees with the talents (gearSpec), else Blizzard's (m.spec.name)
