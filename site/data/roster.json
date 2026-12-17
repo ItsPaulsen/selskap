@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-17T02:18:44.916Z",
- "checkedAt": "2026-12-17T02:18:44.916Z",
+ "updatedAt": "2026-12-17T02:28:17.264Z",
+ "checkedAt": "2026-12-17T02:28:17.264Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -4931,7 +4931,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T02:18:42.550Z",
+    "at": "2026-12-17T02:28:16.536Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18538,7 +18538,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T02:18:42.549Z",
+    "at": "2026-12-17T02:28:16.535Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20226,7 +20226,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T02:18:42.550Z",
+    "at": "2026-12-17T02:28:16.536Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22055,7 +22055,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T02:18:42.550Z",
+    "at": "2026-12-17T02:28:16.536Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23358,7 +23358,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T02:18:42.550Z",
+    "at": "2026-12-17T02:28:16.536Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26720,7 +26720,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T02:18:42.550Z",
+    "at": "2026-12-17T02:28:16.536Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29022,18 +29022,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 22267,
-     "name": "Spellweaver's Turban",
-     "quality": "RARE",
+     "id": 280455,
+     "name": "Manaflare Crown",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 63,
+     "enchant": "Healing and Spell Damage +8",
+     "enchantId": 2544,
+     "set": "Manaflare Regalia (1/6)",
+     "ilvl": 70,
      "modelSlot": 1,
-     "icon": "133164",
-     "display": 23410
+     "icon": "7672597",
+     "display": 741496
     },
     {
      "slot": "NECK",
@@ -29277,46 +29277,16 @@
      "icon": "135026"
     }
    ],
-   "ilvl": 60,
+   "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-avatar.jpg",
    "spec": {
-    "name": "Arcane",
-    "trees": "Arcane 32, Fire 16, Frost 3"
+    "name": "Frost",
+    "trees": "Frost 33, Arcane 18"
    },
    "talents": [
     {
      "active": true,
-     "name": "Arcane",
-     "points": {
-      "Arcane": 32,
-      "Fire": 16,
-      "Frost": 3
-     },
-     "taken": {
-      "135308": 3,
-      "135316": 1,
-      "135320": 1,
-      "135324": 5,
-      "135325": 2,
-      "135326": 5,
-      "135327": 2,
-      "135328": 1,
-      "135329": 3,
-      "135330": 5,
-      "135331": 1,
-      "135333": 3,
-      "135336": 1,
-      "135337": 3,
-      "135339": 2,
-      "135340": 5,
-      "135342": 2,
-      "135343": 5,
-      "145958": 1
-     }
-    },
-    {
-     "active": false,
      "name": "Frost",
      "points": {
       "Frost": 33,
@@ -29343,6 +29313,36 @@
       "135340": 5,
       "135342": 2,
       "135345": 2
+     }
+    },
+    {
+     "active": false,
+     "name": "Arcane",
+     "points": {
+      "Arcane": 32,
+      "Fire": 16,
+      "Frost": 3
+     },
+     "taken": {
+      "135308": 3,
+      "135316": 1,
+      "135320": 1,
+      "135324": 5,
+      "135325": 2,
+      "135326": 5,
+      "135327": 2,
+      "135328": 1,
+      "135329": 3,
+      "135330": 5,
+      "135331": 1,
+      "135333": 3,
+      "135336": 1,
+      "135337": 3,
+      "135339": 2,
+      "135340": 5,
+      "135342": 2,
+      "135343": 5,
+      "145958": 1
      }
     }
    ],
@@ -29398,8 +29398,8 @@
      "gives": "Healing and Spell Damage +6"
     },
     "CHEST": {
-     "name": "Major Intellect",
-     "gives": "Intellect +10"
+     "name": "Mystic Rugged Armor Kit",
+     "gives": "Healing and Spell Damage +6 and Armor +40"
     },
     "WRIST": {
      "name": "Greater Spellpower",
@@ -29407,9 +29407,9 @@
      "weaker": true
     },
     "HANDS": {
-     "name": "Arcane Power",
-     "gives": "Arcane Damage +20",
-     "weaker": true
+     "name": "Minor Haste",
+     "gives": "Haste +1%",
+     "differs": true
     },
     "LEGS": {
      "name": "Arcanum of Focus",
@@ -29422,11 +29422,9 @@
      "differs": true
     },
     "MAIN_HAND": {
-     "name": "Revelation"
-    },
-    "OFF_HAND": {
-     "name": "Enchant Off-Hand - Wisdom",
-     "gives": "Intellect +6 and Spirit +5"
+     "name": "Spellblasting",
+     "gives": "Healing and Spell Damage +65",
+     "differs": true
     }
    },
    "enchantSlots": [
@@ -29440,7 +29438,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.8338,
+   "score": 0.8186,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -34403,7 +34401,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T02:18:42.550Z",
+    "at": "2026-12-17T02:28:16.536Z",
     "gear": [
      {
       "slot": "HEAD",
