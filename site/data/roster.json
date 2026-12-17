@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-17T03:18:22.335Z",
- "checkedAt": "2026-12-17T03:18:22.335Z",
+ "updatedAt": "2026-12-17T04:18:12.868Z",
+ "checkedAt": "2026-12-17T04:18:12.868Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -4931,7 +4931,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T03:18:21.130Z",
+    "at": "2026-12-17T04:18:11.173Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -9900,7 +9900,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9998,
+   "score": 0.7907,
    "sim": "rogue/dps"
   },
   {
@@ -18538,7 +18538,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T03:18:21.130Z",
+    "at": "2026-12-17T04:18:11.173Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19180,15 +19180,15 @@
     },
     {
      "slot": "LEGS",
-     "id": 22328,
-     "name": "Legplates of Vigilance",
+     "id": 226868,
+     "name": "Legguards of Heroism",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Stamina +5 and Armor +40",
-     "enchantId": 8490,
-     "set": null,
-     "ilvl": 63,
+     "enchant": "Attack Power +8 and Armor +32",
+     "enchantId": 8488,
+     "set": "Battlegear of Heroism (5/8)",
+     "ilvl": 66,
      "modelSlot": 7,
      "modelItem": 226868,
      "icon": "134584",
@@ -19228,18 +19228,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 226870,
-     "name": "Handguards of Heroism",
-     "quality": "EPIC",
+     "id": 18722,
+     "name": "Death Grips",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Strength +7",
-     "enchantId": 927,
-     "set": "Battlegear of Heroism (5/8)",
-     "ilvl": 55,
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 62,
      "modelSlot": 10,
      "modelItem": 226870,
-     "icon": "132960",
+     "icon": "132947",
      "display": 684215
     },
     {
@@ -19270,19 +19270,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 18406,
-     "name": "Onyxia Blood Talisman",
-     "quality": "EPIC",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 65,
-     "icon": "136168"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 272437,
      "name": "Adaptive Combat Assistant",
      "quality": "RARE",
@@ -19293,6 +19280,19 @@
      "set": null,
      "ilvl": 65,
      "icon": "3610508"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 18406,
+     "name": "Onyxia Blood Talisman",
+     "quality": "EPIC",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 65,
+     "icon": "136168"
     },
     {
      "slot": "BACK",
@@ -19317,8 +19317,8 @@
      "quality": "EPIC",
      "itemClass": 2,
      "subclass": "Mace",
-     "enchant": "Weapon Chain - Immune Disarm",
-     "enchantId": 37,
+     "enchant": "Crusader",
+     "enchantId": 1900,
      "set": null,
      "ilvl": 65,
      "modelSlot": 21,
@@ -19385,43 +19385,16 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 62,
+   "ilvl": 63,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/13/5841421-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/13/5841421-avatar.jpg",
    "spec": {
-    "name": "Protection",
-    "trees": "Protection 32, Fury 15, Arms 4"
+    "name": "Fury",
+    "trees": "Fury 31, Protection 16, Arms 4"
    },
    "talents": [
     {
      "active": true,
-     "name": "Protection",
-     "points": {
-      "Protection": 32,
-      "Fury": 15,
-      "Arms": 4
-     },
-     "taken": {
-      "135462": 5,
-      "135468": 5,
-      "135470": 5,
-      "135488": 4,
-      "135490": 1,
-      "135492": 3,
-      "135493": 5,
-      "135495": 2,
-      "135496": 1,
-      "135497": 1,
-      "135500": 3,
-      "135501": 1,
-      "135502": 2,
-      "135506": 5,
-      "135507": 5,
-      "142602": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Fury",
      "points": {
       "Fury": 31,
@@ -19448,6 +19421,33 @@
       "135509": 2,
       "145863": 2,
       "145966": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Protection",
+     "points": {
+      "Protection": 32,
+      "Fury": 15,
+      "Arms": 4
+     },
+     "taken": {
+      "135462": 5,
+      "135468": 5,
+      "135470": 5,
+      "135488": 4,
+      "135490": 1,
+      "135492": 3,
+      "135493": 5,
+      "135495": 2,
+      "135496": 1,
+      "135497": 1,
+      "135500": 3,
+      "135501": 1,
+      "135502": 2,
+      "135506": 5,
+      "135507": 5,
+      "142602": 3
      }
     }
    ],
@@ -20226,7 +20226,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T03:18:21.130Z",
+    "at": "2026-12-17T04:18:11.173Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22055,7 +22055,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T03:18:21.130Z",
+    "at": "2026-12-17T04:18:11.173Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23358,7 +23358,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T03:18:21.130Z",
+    "at": "2026-12-17T04:18:11.173Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26720,7 +26720,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T03:18:21.130Z",
+    "at": "2026-12-17T04:18:11.173Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -34401,7 +34401,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T03:18:21.130Z",
+    "at": "2026-12-17T04:18:11.173Z",
     "gear": [
      {
       "slot": "HEAD",
