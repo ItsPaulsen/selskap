@@ -333,7 +333,7 @@ const specName = (m) => m.spec?.name.replace(' Combat', '') || CLASSES[m.classId
 // their place ("5. plass", the Norwegian ordinal, number first as the other sorts' lines)
 function subLine(m) {
   if (state.sort === 'level') return `<span class="sub__place"><b>${standings.get(m.slug)}.</b> plass</span>${placeMove(m)}`;
-  if (state.sort === 'parse') return hasParses(m) ? `<span title="Beste snitt, ${esc(data.raid.name)}"><b>${parseAvg(m)}</b> parse</span>` : 'Ingen parses';
+  if (state.sort === 'parse') return hasParses(m) ? `<span title="Beste snitt, ${esc(data.raid.name)}"><b>${parseAvg(m)}</b> parse</span>` : `Ingen parses${wclServerButton(m)}`;
   // "8 items mangler enchant", "1 item mangler enchant", as the sort is named
   if (state.sort === 'enchants') {
     const n = m._stats.missing;
@@ -357,9 +357,13 @@ const bisLine = (m) => (m.score == null ? ''
 // that opens it doesn't open the row (the roster's click handler)
 const standInButton = (classId) =>
   `<button class="info-btn info-btn--small sub__info" type="button" aria-label="Om scoren" popovertarget="standin-info" data-standin="${classId}">${tabler('info', 'info-btn__icon')}</button>`;
+// After "Ingen parses" for someone Warcraft Logs files under another ruleset than the guild's
+// (m.wclServer; Ru En on normal): the same small info button and shared panel, saying so
+const wclServerButton = (m) => (!m.wclServer ? ''
+  : `<button class="info-btn info-btn--small sub__info" type="button" aria-label="Om parsene" popovertarget="standin-info" data-standin data-note="${esc(`Warcraft Logs har ${m.name} på ruleset ${m.wclServer}, ikke PvP som resten av guilden. Parsene hentes derfra og kommer her snart.`)}">${tabler('info', 'info-btn__icon')}</button>`);
 let standInFor = null; // the info button whose panel is open (or opening)
 function standInInit() {
-  infoPopover(() => standInFor, $('#standin-info'), (pop) => { pop.textContent = standInNote(CLASSES[standInFor?.dataset.standin]?.name); });
+  infoPopover(() => standInFor, $('#standin-info'), (pop) => { pop.textContent = standInFor?.dataset.note || standInNote(CLASSES[standInFor?.dataset.standin]?.name); });
 }
 
 // Parses only count once half a raid (config.raidSize, 20) of the team has them: before
