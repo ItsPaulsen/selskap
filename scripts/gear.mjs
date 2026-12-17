@@ -1,5 +1,5 @@
 // Gear the fetch shouldn't take at face value. Logged out with a fishing pole in hand, Carrot on
-// a Stick or the PvP trinket on, or a skinning knife out, a character isn't wearing that in a raid:
+// a Stick, the PvP trinket or a Winter Veil hat on, or a skinning knife out, a character isn't wearing that in a raid:
 // their real gear stays what the last run saw (keepRealGear).
 
 // A fishing pole, by Blizzard's item subclass (config.json's locale is English)
@@ -16,7 +16,10 @@ const isPvpTrinket = (g) => /^TRINKET_/.test(g?.slot) && /^(Greater )?Insignia o
 // attunement's disguise) and Drakefire Amulet (Onyxia's key) (user, 2026-12-08)
 const UTILITY_NECKS = new Set([16787, 16309]);
 const isUtilityNeck = (g) => g?.slot === 'NECK' && UTILITY_NECKS.has(g.id);
-export const isUtility = (g) => isFishingPole(g) || UTILITY_TRINKETS.has(g?.id) || isPvpTrinket(g) || isUtilityNeck(g);
+// Holiday hats worn for fun: Winter Veil's Red and Green Winter Hat (user, 2026-12-17)
+const HOLIDAY_HATS = new Set([21524, 21525]);
+const isHolidayHat = (g) => g?.slot === 'HEAD' && HOLIDAY_HATS.has(g.id);
+export const isUtility = (g) => isFishingPole(g) || UTILITY_TRINKETS.has(g?.id) || isPvpTrinket(g) || isUtilityNeck(g) || isHolidayHat(g);
 
 // How far below the last run's item an item has to be to count as a utility swap (Carrot on a
 // Stick and Nat Pagle's are item level 50, pre-BiS gear 58 to 65), and how long it's worn before

@@ -1037,7 +1037,7 @@ function refreshOnReturn() {
 // once it has something to go by, and the newest one is the default:
 //   BiS              once anyone is at max level (only they are listed by it); the default
 //                    until parses come (user, 2026-12-03: the page leads with gear, not the race).
-//                    Then officers' only (user, 2026-12-17): the open view shows everyone's %
+//                    Gone once parses lead (user, 2026-12-17): the open view shows everyone's %
 //   Mangler enchant  from then too (enchants only count at max level)
 //   Level            only while levelling (fewer than a raid, config.raidSize (20), at max
 //                    level: officer-rules.mjs's levelling, which the officer tiles follow
@@ -1053,7 +1053,7 @@ function sortMenu() {
   const anyMax = team.some((m) => atMaxLevel(m, config));
   const byLevel = (!byParse && !raidReady) || state.sort === 'level';
   const options = [
-    anyMax && (officer || !byParse) && { value: 'score', label: 'BiS' },
+    anyMax && !byParse && { value: 'score', label: 'BiS' },
     byParse && { value: 'parse', label: 'Parse' },
     anyMax && { value: 'enchants', label: 'Mangler enchant' },
     byLevel && { value: 'level', label: 'Level' },
@@ -1782,9 +1782,6 @@ function officerInit(login) {
     btn.setAttribute('aria-label', payload ? 'Logg ut av offisersvisning' : 'Offisersvisning');
     if (!draw) return;
     renderOfficerSummary();
-    // BiS is an officers' sort once parses lead (sortMenu)
-    sortMenu();
-    drawChips();
     render();
   };
   officerSheetInit();

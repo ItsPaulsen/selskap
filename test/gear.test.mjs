@@ -52,6 +52,14 @@ test('the Onyxia quest necks (Draconic Subversion, Drakefire Amulet) give way to
   }
 });
 
+test('a Winter Veil hat gives way to the real head, however long', () => {
+  const hat = it('HEAD', 21524, 1);
+  const first = keepRealGear([hat, bow], [head, bow], {}, NOW);
+  assert.deepEqual(first.gear.map((g) => g.id), [3, 4]);
+  const later = keepRealGear([hat, bow], first.gear, first.held, NOW + 7 * DAY);
+  assert.deepEqual(later.gear.map((g) => g.id), [3, 4]);
+});
+
 test('a much lower item worn for 3 days is taken as real; a small step down at once', () => {
   const low = it('HEAD', 9, 48);
   const day1 = keepRealGear([low], [head], {}, NOW);

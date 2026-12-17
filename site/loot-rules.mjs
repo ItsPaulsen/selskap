@@ -287,6 +287,17 @@ const wornBySlot = (m) => Object.fromEntries((m.gear || []).map((g) => [GEAR_SLO
 // each item. A cell's status is 'obtained' (raid loot they have), 'own' (theirs to get, isOwn:
 // had or not; never competition), 'competition' (2+ still need it), 'open' (only they need it)
 // or 'none' (no target).
+// A Subtlety rogue's list by the main hand they fight with: a dagger is Backstab's, anything
+// else (a sword, mace or axe, as Fezeles' Persuader) Hemorrhage's, whose main hand isn't a
+// dagger either (Deathbringer). The talents alone can't tell the two apart
+const DAGGER = 2;
+function bladeFor(spec, who, loot, config) {
+  if (!spec || specName(who, config) !== 'Subtlety' || !spec.prefer?.includes('hemo')) return spec;
+  const main = who.gear?.find((g) => g.slot === 'MAIN_HAND');
+  const weapon = main && loot.items[main.id]?.weapon;
+  return weapon && weapon !== DAGGER ? { ...spec, prefer: ['hemo', ...spec.prefer.filter((p) => p !== 'hemo')] } : spec;
+}
+
 export function lootTable({ loot, members, seen, overrides = {}, phase, config, now = Date.now() }) {
   const repo = loot.source.repo;
   const group = (id) => itemGroup(repo, id);
@@ -313,7 +324,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     };
     // Their WoWSims spec, set and weights, by the spec they play (specName)
     const listFor = (who) => {
-      const spec = wowsimsSpec(repo, who, config);
+      const spec = bladeFor(wowsimsSpec(repo, who, config), who, loot, config);
       const specData = spec && loot.specs[spec.folder];
       const set = specData ? pickSet(specData.sets, phase, { prefer: spec.prefer, only: spec.only, variant: overrides.sets?.[id] }) : null;
       return { spec, set, weights: specWeights(specData, spec, specName(who, config)) };
