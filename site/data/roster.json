@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-17T08:18:21.938Z",
- "checkedAt": "2026-12-17T08:18:21.938Z",
+ "updatedAt": "2026-12-17T09:18:15.681Z",
+ "checkedAt": "2026-12-17T09:18:15.681Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3884,8 +3884,8 @@
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Crusader",
+     "enchantId": 1900,
      "set": null,
      "ilvl": 53,
      "modelSlot": 21,
@@ -4931,7 +4931,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T08:18:11.914Z",
+    "at": "2026-12-17T09:18:13.601Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18552,7 +18552,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T08:18:11.914Z",
+    "at": "2026-12-17T09:18:13.601Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20240,7 +20240,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T08:18:11.914Z",
+    "at": "2026-12-17T09:18:13.601Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22069,7 +22069,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T08:18:11.914Z",
+    "at": "2026-12-17T09:18:13.601Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23372,7 +23372,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T08:18:11.914Z",
+    "at": "2026-12-17T09:18:13.601Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26734,7 +26734,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T08:18:11.914Z",
+    "at": "2026-12-17T09:18:13.601Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27951,18 +27951,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 9379,
-     "name": "Sang'thraze the Deflector",
+     "id": 17705,
+     "name": "Thrash Blade",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
+     "ilvl": 53,
      "modelSlot": 21,
-     "icon": "135355",
-     "display": 20032
+     "icon": "135346",
+     "display": 29769
     },
     {
      "slot": "OFF_HAND",
@@ -27993,7 +27993,7 @@
      "icon": "133736"
     }
    ],
-   "ilvl": 60,
+   "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/241/6880753-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/241/6880753-avatar.jpg",
    "spec": {
@@ -28282,14 +28282,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/54/18920502-avatar.jpg",
    "spec": {
     "name": "Balance",
-    "trees": "Balance 17"
+    "trees": "Balance 18"
    },
    "talents": [
     {
      "active": true,
      "name": "Balance",
      "points": {
-      "Balance": 17
+      "Balance": 18
      },
      "taken": {
       "134385": 5,
@@ -28297,7 +28297,7 @@
       "134387": 2,
       "134388": 2,
       "134389": 1,
-      "134390": 1,
+      "134390": 2,
       "134391": 1,
       "134392": 2
      }
@@ -29884,6 +29884,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 51,
+     "icon": "134891"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 13968,
      "name": "Eye of the Beast",
      "quality": "RARE",
@@ -29894,19 +29907,6 @@
      "set": null,
      "ilvl": 63,
      "icon": "133441"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 274648,
-     "name": "The Desert Rose",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 47,
-     "icon": "134128"
     },
     {
      "slot": "BACK",
@@ -29967,13 +29967,7 @@
      "icon": "135464"
     }
    ],
-   "held": {
-    "TRINKET_1": {
-     "id": 11122,
-     "since": "2026-12-15T22:18:05.043Z"
-    }
-   },
-   "ilvl": 54,
+   "ilvl": 55,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/149/3802773-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/149/3802773-avatar.jpg",
    "spec": {
@@ -34415,7 +34409,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-17T08:18:11.914Z",
+    "at": "2026-12-17T09:18:13.601Z",
     "gear": [
      {
       "slot": "HEAD",
