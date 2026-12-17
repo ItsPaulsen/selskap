@@ -193,14 +193,16 @@ const parseAvg = (m) => m.parses.avg.toFixed(1);
 // A character's tiers, each { raid, parses }: the current one first, always (parses null
 // while they have none there: a new tier has just come, and it's the one that counts), then
 // the older ones in data.pastRaids they have parses in (m.pastParses, by zone ID), newest first
+// A tier whose every kill was voided (they died early each time) has parses with no
+// average: its rows say so, its average is a dash
 const parseTiers = (m) => (data.raid ? [
-  { raid: data.raid, parses: hasParses(m) ? m.parses : null },
-  ...(data.pastRaids || []).map((raid) => ({ raid, parses: m.pastParses?.[raid.id] })).filter((t) => t.parses?.avg != null),
+  { raid: data.raid, parses: m.parses || null },
+  ...(data.pastRaids || []).map((raid) => ({ raid, parses: m.pastParses?.[raid.id] })).filter((t) => t.parses),
 ] : []);
 // The panel and the sheet show for anyone with parses in any tier
 const showsParses = (m) => parseTiers(m).some((t) => t.parses);
 // A tier's average in the panel and the sheet; a grey dash with none in it
-const tierAvg = (parses) => (parses
+const tierAvg = (parses) => (parses?.avg != null
   ? `<span class="parses__avg ${parseClass(parses.avg)}">${parses.avg.toFixed(1)}</span>`
   : '<span class="parses__avg is-none">–</span>');
 
@@ -210,7 +212,7 @@ const tierAvg = (parses) => (parses
 // Always the current tier: with parses only in older ones, a dash and empty bars
 function renderParses(m) {
   if (!showsParses(m)) return '';
-  const parses = hasParses(m) ? m.parses : null;
+  const parses = m.parses || null;
   const bars = data.raid.bosses.map((b, i) => {
     const v = parses?.best[i];
     // The bars go from 50 to 100, where the raid team's parses are, so 95 and 99 look apart
@@ -1349,9 +1351,9 @@ function openParseSheet(slug) {
   const chips = $('#tier-chips');
   chips.parentElement.hidden = tiers.length < 2;
   chips.innerHTML = tiers.map((t, i) => {
-    const avg = t.parses ? t.parses.avg.toFixed(1) : '–';
+    const avg = t.parses?.avg != null ? t.parses.avg.toFixed(1) : '–';
     return `
-    <button class="chip" type="button" data-tier="${i}" aria-pressed="${i === 0}" aria-label="${esc(t.raid.name)}: ${t.parses ? avg : 'ingen parses'}" title="${esc(t.raid.name)}">
+    <button class="chip" type="button" data-tier="${i}" aria-pressed="${i === 0}" aria-label="${esc(t.raid.name)}: ${t.parses?.avg != null ? avg : 'ingen parses'}" title="${esc(t.raid.name)}">
       <span class="chip__icon" style="background-image:url('${RAID_ICON_URL(t.raid)}')"></span>${avg}
     </button>`;
   }).join('');
@@ -1362,13 +1364,16 @@ function openParseSheet(slug) {
   refreshTierChips();
 }
 
-// One tier's summary and boss rows in the open sheet (parses null: dashes all through)
+// One tier's summary and boss rows in the open sheet (parses null: dashes all through). A
+// boss they killed but died early in every time (void) says "Teller ikke" instead of a
+// dash; the header's info button says why
 function drawParseTier({ raid, parses }) {
   const rows = raid.bosses.map((b, i) => {
     const v = parses?.best[i];
+    const value = v ?? (parses?.void?.[i] ? 'Teller ikke' : '–');
     return `<li class="sheet-row${v == null ? ' is-none' : ''}">
       <span class="sheet-row__boss"><span class="boss-icon" style="background-image:url('${BOSS_ICON_URL(b)}')"></span><span class="sheet-row__name">${esc(b.name)}</span></span>
-      <span class="sheet-row__value${v == null ? '' : ` ${parseClass(v)}`}">${v ?? '–'}</span>
+      <span class="sheet-row__value${v == null ? '' : ` ${parseClass(v)}`}">${value}</span>
     </li>`;
   }).join('');
   $('#parse-sheet .parse-sheet').innerHTML = `<div class="parse-sheet__sum">
@@ -1737,6 +1742,11 @@ function parseSheetInit() {
     sheet.querySelector('.sheet__scroll').scrollTop = 0;
   });
   refreshTierChips = dragScroll(chips);
+  // Which kills count (scripts/parses.mjs, DEATH_GRACE): said behind the info button, as
+  // the talent sheet's
+  const info = sheet.querySelector('[data-sheet-info]');
+  info.innerHTML = tabler('info', 'sheet__close-icon');
+  infoPopover(info, $('#parse-info'), (pop) => { pop.textContent = 'Beste parse per boss fra Warcraft Logs. Kills der spilleren døde 30 sekunder eller mer før bossen, teller ikke.'; }, { align: 'end' });
   sheetInit(sheet);
 }
 

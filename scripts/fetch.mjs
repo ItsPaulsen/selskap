@@ -318,9 +318,18 @@ const lastParses = previous && {
   past: (previous.pastRaids || []).map((r) => ({ raid: r, parses: parsesOf((m) => m.pastParses?.[r.id]) })),
 };
 const today = new Date().toISOString().slice(0, 10);
+// Each kill and each log's deaths, for the rule that dying early voids a kill (parses.mjs).
+// Starts over with the roster when the guild or game changes
+const wclFile = new URL('data/wcl.json', root);
+let wclStore = { kills: {}, fights: {} };
+if (previous?.source === source) {
+  try { wclStore = JSON.parse(await fs.readFile(wclFile, 'utf8')); } catch { /* none yet */ }
+}
 const wcl = await fetchParses(members.filter((m) => isRaider(m, cfg.gearMinLevel)), cfg, lastParses, {
   refreshPast: previous?.checkedAt?.slice(0, 10) !== today,
+  store: wclStore,
 });
+if (wcl) await fs.writeFile(wclFile, JSON.stringify(wclStore));
 for (const m of members) {
   if (wcl?.parses[m.slug]) m.parses = wcl.parses[m.slug];
   // By zone ID, for the tiers in pastRaids

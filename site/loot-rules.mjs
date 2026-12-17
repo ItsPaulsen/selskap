@@ -72,8 +72,11 @@ export const forFaction = (loot, id, config) => (otherFaction(loot.items[id], co
 // The guild's raids, which the officers hand out loot from: config.json's raidZones (the
 // tiers the parses follow, by name as Warcraft Logs spells them) found by name among the zones
 // WoWSims' items come from. { ids: their zone IDs, raiding: whether any raid is set }. Without
-// raidZones (before raiding starts) no item is officer loot
+// raidZones (before raiding starts) no item is officer loot. "lootCouncil": false keeps the
+// page as Pre-BiS while the parses already follow the raids (its Loot Council parts are to be
+// brought back first; README)
 export function raidZones(loot, config) {
+  if (config.lootCouncil === false) return { ids: new Set(), raiding: false };
   const names = new Set((config.raidZones || []).map((z) => String(z?.name ?? z).toLowerCase()));
   const ids = new Set(Object.entries(loot.zones || {}).filter(([, name]) => names.has(name.toLowerCase())).map(([id]) => Number(id)));
   return { ids, raiding: names.size > 0 };

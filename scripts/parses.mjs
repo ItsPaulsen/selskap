@@ -10,14 +10,23 @@
 //
 // Returns { raid, parses, past } where raid is the current tier, { id, name, icon, size?,
 // bosses: [{ id, name, icon }] } in raid order, parses is { slug: { avg, best: [per boss,
-// null if not killed], kills: [per boss] } }, and past is the older tiers as [{ raid, parses }],
+// null if not killed or no kill counts], kills: [per boss], void?: [per boss, true where
+// they killed it but no kill counts] } }, and past is the older tiers as [{ raid, parses }],
 // newest first. Kills tell a new parse from a percentile that moved on its own (events.mjs).
+//
+// A kill where someone died DEATH_GRACE or more before the boss did doesn't count for them
+// (the guild's rule: a parse cut short by dying says little). Warcraft Logs' best per boss
+// can't tell, so each kill is looked up (encounterRankings, about a point each) and each
+// log's deaths read (once: a finished log doesn't change). Both are kept in a store
+// (site/data/wcl.json) and looked up again only when someone's kill count on a boss moves.
 
 const TOKEN_URL = 'https://www.warcraftlogs.com/oauth/token';
 // Characters per request: aliases let one query ask for many at once
 const BATCH = 10;
 // Healers are ranked by healing, everyone else by damage
 const HEAL_SPECS = new Set(['Holy', 'Discipline', 'Restoration']);
+// Dying this long before the boss or earlier voids the kill for that player (ms)
+export const DEATH_GRACE = 30000;
 
 export async function getToken(id, secret) {
   const res = await fetch(TOKEN_URL, {
@@ -102,13 +111,20 @@ export function resolveTier(zones, entry) {
 // GraphQL takes JSON-style string literals
 const str = (s) => JSON.stringify(s);
 
+// Warcraft Logs' server for the guild's characters: the realm, or for WoW Forever (no
+// realms) the ruleset Warcraft Logs files them under (config.json warcraftlogsServer)
+export const serverOf = (cfg) => cfg.warcraftlogsServer || cfg.realm;
+
+const character = (m, cfg) => `character(name: ${str(m.name)}, serverSlug: ${str(serverOf(cfg))}, serverRegion: ${str(cfg.region.toUpperCase())})`;
+const metricOf = (m) => HEAL_SPECS.has(m.spec?.name) && 'metric: hps';
+
 function characterField(alias, m, cfg, zoneId, size) {
   const args = [
     zoneId && `zoneID: ${zoneId}`,
     size && `size: ${size}`,
-    HEAL_SPECS.has(m.spec?.name) && 'metric: hps',
+    metricOf(m),
   ].filter(Boolean).join(', ');
-  return `${alias}: character(name: ${str(m.name)}, serverSlug: ${str(cfg.realm)}, serverRegion: ${str(cfg.region.toUpperCase())}) {
+  return `${alias}: ${character(m, cfg)} {
     zoneRankings${args ? `(${args})` : ''}
   }`;
 }
@@ -150,15 +166,17 @@ async function fetchRankings(url, token, members, cfg, zoneId, size) {
 
 const totalKills = (p) => (p?.kills || []).reduce((n, k) => n + k, 0);
 
-// One tier's parses per slug, { avg, best: [per boss, null if not killed], kills }, from its
-// rankings. kept: last run's parses for this same tier, for anyone whose lookup failed or
-// whose answer shows fewer kills than they had (kills never go down: Warcraft Logs
-// sometimes answers with a character's rankings half or wholly missing, and taking that
-// would make their old 99s news again when the rest comes back; see events.mjs)
-export function tierParses(raid, members, rankings, kept) {
+// One tier's parses per slug, { avg, best, kills, void? }, from its rankings. runs: each
+// character's kills per boss as [{ p, ok }] (percentile, and whether it counts), where
+// they're known (see killRuns). kept: last run's parses for this same tier, for anyone
+// whose lookup failed or whose answer shows fewer kills than they had (kills never go
+// down: Warcraft Logs sometimes answers with a character's rankings half or wholly
+// missing, and taking that would make their old 99s news again when the rest comes back;
+// see events.mjs)
+export function tierParses(raid, members, rankings, kept, runs = {}) {
   const parses = {};
   for (const m of members) {
-    const now = parsesOf(raid, rankings[m.slug]);
+    const now = parsesOf(raid, rankings[m.slug], runs[m.slug]);
     const before = kept?.[m.slug];
     if (before && (rankings[m.slug] === undefined || totalKills(now) < totalKills(before))) parses[m.slug] = before;
     else if (now) parses[m.slug] = now;
@@ -166,22 +184,152 @@ export function tierParses(raid, members, rankings, kept) {
   return parses;
 }
 
-// One character's parses for a tier from Warcraft Logs' answer, or null if it has none
-function parsesOf(raid, r) {
+// One boss's best that counts, from its kills (runs) and Warcraft Logs' best: undefined
+// when no kill counts. Warcraft Logs' best is today's percentile, the kills' may be a little
+// older (looked up when they happened), so when the best kill counts its own figure is used
+function countedBest(x, runs) {
+  if (!runs?.length) return x.rankPercent;
+  const counted = runs.filter((k) => k.ok);
+  if (!counted.length) return undefined;
+  const top = Math.max(...counted.map((k) => k.p));
+  return top >= Math.max(...runs.map((k) => k.p)) ? x.rankPercent : top;
+}
+
+// One character's parses for a tier from Warcraft Logs' answer, or null if it has none.
+// runs: their kills per boss ID (killRuns), if known
+function parsesOf(raid, r, runs) {
   // Another tier's answer (config changed mid-run, say) isn't this tier's parses
   if (!r || r.zone !== raid.id) return null;
   const byBoss = new Map((r.rankings || []).map((x) => [x.encounter?.id, x]));
-  // Whole numbers per boss (95.8 shows as 95, as on Warcraft Logs); none without a kill
-  const best = raid.bosses.map((b) => {
-    const x = byBoss.get(b.id);
-    return x?.totalKills && x.rankPercent != null ? Math.floor(x.rankPercent) : null;
-  });
-  if (best.every((v) => v == null)) return null;
-  // Warcraft Logs' own average; if it's missing, the same thing from the bosses here
-  const killed = best.filter((v) => v != null);
-  const avg = r.bestPerformanceAverage ?? killed.reduce((n, v) => n + v, 0) / killed.length;
   const kills = raid.bosses.map((b) => byBoss.get(b.id)?.totalKills || 0);
-  return { avg: Math.round(avg * 10) / 10, best, kills };
+  const exact = raid.bosses.map((b, i) => {
+    const x = byBoss.get(b.id);
+    if (!kills[i] || x.rankPercent == null) return null;
+    return countedBest(x, runs?.[b.id]) ?? false;
+  });
+  // Whole numbers per boss (95.8 shows as 95, as on Warcraft Logs); none without a kill
+  // that counts. The average is of the exact figures, as Warcraft Logs' own is
+  const counted = exact.filter((v) => typeof v === 'number');
+  if (!counted.length && !exact.includes(false)) return null;
+  const best = exact.map((v) => (typeof v === 'number' ? Math.floor(v) : null));
+  const avg = counted.length ? Math.round((counted.reduce((n, v) => n + v, 0) / counted.length) * 10) / 10 : null;
+  return { avg, best, kills, ...(exact.includes(false) && { void: exact.map((v) => v === false) }) };
+}
+
+// ── Kills that count ───────────────────────────────────────────────────────
+// The store (site/data/wcl.json): { kills: { zoneId: { slug: { bossId: { n, ranks: [{ code,
+// fight, p }] } } } }, fights: { "code:fight": [names of players who died DEATH_GRACE or
+// more before the boss] } }. n is the kill count the ranks were looked up at
+
+// Who died too early in each fight of one log, by "code:fight". Deaths only (friendly
+// ones, so not the boss's adds), paged, with the fights' ends and the players' names
+async function logDeaths(url, token, code, fightIds) {
+  const out = {};
+  let start = 0;
+  let ends = null;
+  let names = null;
+  const dead = new Map(fightIds.map((f) => [f, new Set()]));
+  for (;;) {
+    const data = await query(url, token, `{ reportData { report(code: ${str(code)}) {
+      ${ends ? '' : `fights(fightIDs: [${fightIds.join(',')}]) { id endTime }
+      masterData { actors(type: "Player") { id name } }`}
+      events(dataType: Deaths, hostilityType: Friendlies, fightIDs: [${fightIds.join(',')}], startTime: ${start}, endTime: 1e13, limit: 10000) { data nextPageTimestamp }
+    } } }`);
+    const report = data.reportData?.report;
+    if (!report) throw new Error(`no log ${code}`);
+    if (!ends) {
+      ends = new Map((report.fights || []).map((f) => [f.id, f.endTime]));
+      names = new Map((report.masterData?.actors || []).map((a) => [a.id, a.name]));
+    }
+    for (const e of report.events?.data || []) {
+      const end = ends.get(e.fight);
+      const name = names.get(e.targetID);
+      if (e.type === 'death' && name && end != null && e.timestamp <= end - DEATH_GRACE) dead.get(e.fight)?.add(name);
+    }
+    if (!report.events?.nextPageTimestamp) break;
+    start = report.events.nextPageTimestamp;
+  }
+  for (const f of fightIds) if (ends.has(f)) out[`${code}:${f}`] = [...dead.get(f)].sort();
+  return out;
+}
+
+// Each character's kills per boss as [{ p, ok }] for tierParses, looking up the kills of
+// bosses whose kill count moved since the store's, and the deaths of logs not read yet.
+// Out of points (or offline: already out), what's left waits for the next run (the store
+// keeps what was found) and the kills found so far are used
+async function killRuns(url, token, raid, members, cfg, rankings, store, offline = false) {
+  const zone = (store.kills[raid.id] ||= {});
+  const wanted = [];
+  for (const m of members) {
+    const r = rankings[m.slug];
+    if (!r || r.zone !== raid.id) continue;
+    const mine = (zone[m.slug] ||= {});
+    for (const x of r.rankings || []) {
+      const n = x.totalKills || 0;
+      if (n && mine[x.encounter.id]?.n !== n) wanted.push({ m, boss: x.encounter.id, n });
+    }
+  }
+  let rateLimited = offline;
+  let points = null;
+  for (let i = 0; i < wanted.length && !rateLimited; i += BATCH) {
+    const batch = wanted.slice(i, i + BATCH);
+    try {
+      const data = await query(url, token, `{
+        rateLimitData { limitPerHour pointsSpentThisHour pointsResetIn }
+        characterData {
+          ${batch.map((w, j) => `k${j}: ${character(w.m, cfg)} { encounterRankings(${[`encounterID: ${w.boss}`, raid.size && `size: ${raid.size}`, metricOf(w.m)].filter(Boolean).join(', ')}) }`).join('\n')}
+        }
+      }`);
+      points = data.rateLimitData || points;
+      batch.forEach((w, j) => {
+        const ranks = data.characterData?.[`k${j}`]?.encounterRankings?.ranks;
+        if (!ranks) return;
+        zone[w.m.slug][w.boss] = {
+          n: w.n,
+          ranks: ranks.filter((k) => k.report?.code && k.rankPercent != null).map((k) => ({ code: k.report.code, fight: k.report.fightID, p: k.rankPercent })),
+        };
+      });
+    } catch (err) {
+      rateLimited = err instanceof RateLimited;
+      console.warn(`Kill lookups failed for ${batch.map((w) => w.m.name).join(', ')}: ${err.message}`);
+    }
+  }
+
+  // Logs whose deaths aren't read yet, one request (or a few pages) each
+  const unread = new Map();
+  for (const bosses of Object.values(zone)) {
+    for (const { ranks } of Object.values(bosses)) {
+      for (const k of ranks) {
+        if (store.fights[`${k.code}:${k.fight}`]) continue;
+        if (!unread.has(k.code)) unread.set(k.code, new Set());
+        unread.get(k.code).add(k.fight);
+      }
+    }
+  }
+  for (const [code, fights] of unread) {
+    if (rateLimited) break;
+    try {
+      Object.assign(store.fights, await logDeaths(url, token, code, [...fights].sort((a, b) => a - b)));
+    } catch (err) {
+      rateLimited = err instanceof RateLimited;
+      console.warn(`Deaths in log ${code} couldn't be read: ${err.message}`);
+      // A log that can't be read (made private, say) isn't asked again: its kills count
+      if (!rateLimited) for (const f of fights) store.fights[`${code}:${f}`] = [];
+    }
+  }
+
+  // A kill whose log isn't read yet counts, for now
+  const runs = {};
+  for (const m of members) {
+    const mine = zone[m.slug];
+    if (!mine) continue;
+    runs[m.slug] = Object.fromEntries(Object.entries(mine).map(([boss, { ranks }]) => [boss, ranks.map((k) => ({
+      p: k.p,
+      ok: !store.fights[`${k.code}:${k.fight}`]?.includes(m.name),
+    }))]));
+  }
+  if (!offline && (wanted.length || unread.size)) console.log(`Kills: ${raid.name}, ${wanted.length} boss lookup(s), ${unread.size} log(s) read for deaths.`);
+  return { runs, rateLimited, points };
 }
 
 // The same tier: zone and size (Naxxramas at 20 isn't Naxxramas at 40)
@@ -190,8 +338,9 @@ const sameTier = (a, b) => a?.id === b?.id && a?.size === b?.size;
 // members: the characters to look up (with name, slug, spec); previous: last run's
 // { raid, parses, past: [{ raid, parses }] }, kept for anyone whose lookup fails or comes back short.
 // refreshPast: look the older tiers up again (once a day; their parses rarely change, and
-// every tier costs as many points as the current one). Returns the same shape
-export async function fetchParses(members, cfg, previous, { refreshPast = true } = {}) {
+// every tier costs as many points as the current one). store: the kills and deaths found so
+// far (see killRuns), changed in place for the caller to save. Returns the same shape
+export async function fetchParses(members, cfg, previous, { refreshPast = true, store = { kills: {}, fights: {} } } = {}) {
   const { WCL_CLIENT_ID, WCL_CLIENT_SECRET } = process.env;
   if (!cfg.warcraftlogs) {
     console.log('No Warcraft Logs site in config.json, skipping parses.');
@@ -242,7 +391,10 @@ export async function fetchParses(members, cfg, previous, { refreshPast = true }
   let result = null;
   if (raid) {
     const kept = sameTier(previous?.raid, raid) ? previous.parses : null;
-    result = { raid, parses: tierParses(raid, members, current.rankings, kept) };
+    const k = await killRuns(url, token, raid, members, cfg, current.rankings, store, current.rateLimited);
+    points = k.points || points;
+    current.rateLimited ||= k.rateLimited;
+    result = { raid, parses: tierParses(raid, members, current.rankings, kept, k.runs) };
     console.log(`Parses: ${raid.name}, ${Object.keys(result.parses).length} of ${members.length} characters.`);
   } else if (current.failures) {
     console.log(`::warning::${current.failures} parse lookup(s) failed; the last run's parses were kept.`);
@@ -266,7 +418,10 @@ export async function fetchParses(members, cfg, previous, { refreshPast = true }
     const r = await fetchRankings(url, token, members, cfg, tier.id, tier.size);
     points = r.points || points;
     rateLimited = r.rateLimited;
-    const parses = tierParses(tier, members, r.rankings, before?.parses);
+    const k = await killRuns(url, token, tier, members, cfg, r.rankings, store, rateLimited);
+    points = k.points || points;
+    rateLimited = k.rateLimited;
+    const parses = tierParses(tier, members, r.rankings, before?.parses, k.runs);
     past.push({ raid: tier, parses });
     const label = `${tier.name}${tier.size ? ` (${tier.size})` : ''}`;
     console.log(`Parses: ${label}, ${Object.keys(parses).length} of ${members.length} characters.`);

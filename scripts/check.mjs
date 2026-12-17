@@ -9,7 +9,7 @@
 
 import fs from 'node:fs/promises';
 import { connect, staticNamespace, dynamicNamespace, guildPath, characterPath, fullName } from './blizzard.mjs';
-import { getToken, query, ZONES, resolveTier } from './parses.mjs';
+import { getToken, query, ZONES, resolveTier, serverOf } from './parses.mjs';
 import { isRaider, atMaxLevel, levelling, RAIDER_MAX_RANK } from '../site/officer-rules.mjs';
 
 const root = new URL('../site/', import.meta.url);
@@ -128,11 +128,13 @@ if (!WCL_CLIENT_ID || !WCL_CLIENT_SECRET || !cfg.warcraftlogs) {
     if (!cfg.raidZones?.length) info("raidZones: none, so Warcraft Logs' current raid is used");
     // Whether Warcraft Logs knows the guild's characters by this realm and region
     const raider = members.filter((m) => m.rank <= RAIDER_MAX_RANK).sort((a, b) => b.level - a.level)[0];
-    if (raider && cfg.realm) {
-      const data = await query(url, token, `{ characterData { character(name: ${JSON.stringify(raider.name)}, serverSlug: ${JSON.stringify(cfg.realm)}, serverRegion: ${JSON.stringify(cfg.region.toUpperCase())}) { id } } }`);
-      if (data.characterData?.character) ok(`Warcraft Logs has ${raider.name} on ${cfg.realm}`);
-      else info(`Warcraft Logs has no ${raider.name} on ${cfg.realm} yet (fine before anyone has logged a raid)`);
-    }
+    // (WoW Forever has no realms: Warcraft Logs files characters under the ruleset, config.json warcraftlogsServer)
+    const server = serverOf(cfg);
+    if (raider && server) {
+      const data = await query(url, token, `{ characterData { character(name: ${JSON.stringify(raider.name)}, serverSlug: ${JSON.stringify(server)}, serverRegion: ${JSON.stringify(cfg.region.toUpperCase())}) { id } } }`);
+      if (data.characterData?.character) ok(`Warcraft Logs has ${raider.name} on ${server}`);
+      else info(`Warcraft Logs has no ${raider.name} on ${server} yet (fine before anyone has logged a raid)`);
+    } else if (raider) info('Warcraft Logs: no realm or warcraftlogsServer in config.json, so no character can be looked up');
   } catch (err) {
     fail(`Warcraft Logs: ${err.message}`);
   }

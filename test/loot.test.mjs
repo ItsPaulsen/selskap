@@ -181,6 +181,10 @@ test("the raider's own and raid loot: only the guild's raids are the officers' t
   assert.equal(isOwn(drop(1), none), true);
   assert.equal(isOwn({}, none), true);
   assert.equal(isRaidLoot(drop(1), none), false);
+  // lootCouncil false: raids set for the parses, the page still Pre-BiS
+  const pre = raidZones(loot, { raidZones: [{ name: 'molten core' }], lootCouncil: false });
+  assert.equal(pre.raiding, false);
+  assert.equal(isRaidLoot(drop(1), pre), false);
 });
 
 test("gear's worth against BiS: near-BiS counts for its stats, better than BiS counts in full, unknown items and trinkets left out", () => {

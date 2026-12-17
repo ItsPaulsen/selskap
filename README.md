@@ -84,12 +84,16 @@ shown with the name. *Check guild* takes `-` as the realm for none.
 
 Still to do, once each exists:
 
-- **Warcraft Logs:** add `warcraftlogs` (Forever's site) and, once a raid is logged,
-  `raidZones`: `[{ "name": "Hyjal Summit", "size": 20 }, { "name": "Barrow Deeps", "size": 10, "current": true }]`.
-  Check both with *Check guild* first. `raidZones` also makes those raids' drops officer loot
-  on `/loot` (Konkurranse, Denne IDen, Tildel); rename the page back from *Pre-BiS* to *Loot
-  Council* then (`loot.html`'s title, heading and texts, `index.html`'s link; the phase menu comes
-  back by itself, and its skeleton can drop `hidden` in `loot.html`).
+- **Warcraft Logs:** on since 17 Dec 2026: `warcraftlogs` is Forever's site, `warcraftlogsServer`
+  `pvp` (Warcraft Logs files Forever characters under the ruleset, not a realm), `raidZones`
+  Hyjal Summit (20) and Barrow Deeps. A kill where someone died 30 seconds or more before the
+  boss doesn't count for them (`scripts/parses.mjs`; each kill and each log's deaths are kept in
+  `site/data/wcl.json`). Actions → *WCL query* runs one GraphQL query with the repo's keys.
+- **Loot Council:** `"lootCouncil": false` keeps `/loot` as *Pre-BiS* although `raidZones` is set.
+  The Pre-BiS change took Loot Council's parts out (status bar, targets, handing out), so bring
+  those back before removing the flag; then rename the page from *Pre-BiS* to *Loot Council*
+  (`loot.html`'s title, heading and texts, `index.html`'s link) and let the phase menu's
+  skeleton drop `hidden` in `loot.html`.
 - **PvP ranks:** when they open in Forever, set `"pvpGear": true` so `/loot` offers rank gear
   (until then it only shows what someone in the guild already wears).
 - **Enchants not out yet:** `enchantsNotOut` lists enchants WoWSims calls out but the game

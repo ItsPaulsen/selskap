@@ -26,7 +26,7 @@ const dropMeta = (html, key) => html.replace(new RegExp(`\\s*<meta property="${k
 function summary(m, config) {
   const parts = [m.spec?.name.replace(' Combat', '') || CLASSES[m.classId]?.name];
   if (!atMaxLevel(m, config)) parts.unshift(`Level ${m.level}`);
-  if (m.parses) parts.push(`${m.parses.avg.toFixed(1)} parse`);
+  if (m.parses?.avg != null) parts.push(`${m.parses.avg.toFixed(1)} parse`);
   if (atMaxLevel(m, config) && m.ilvl) parts.push(`${m.ilvl} ilvl`);
   return parts.filter(Boolean).join(' · ');
 }

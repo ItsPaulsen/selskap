@@ -205,9 +205,13 @@
       <header class="sheet__header">
         <h2 class="sheet__title" id="parse-sheet-title"></h2>
         <div class="sheet__actions">
+          <button class="sheet__close" type="button" aria-label="Om parsene" popovertarget="parse-info" data-sheet-info></button>
           <button class="sheet__close" type="button" aria-label="Lukk" data-sheet-close></button>
         </div>
       </header>
+      <!-- Which kills count (design system Popover); inside the sheet so the modal doesn't
+           make it inert -->
+      <div class="popover popover--panel" id="parse-info" popover></div>
       <div class="sheet__body scroll-area" data-scroll-area>
         <div class="scroll-area__viewport sheet__scroll">
           <!-- One chip per raid tier the character has parses in (only with more than one);

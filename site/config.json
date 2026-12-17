@@ -6,6 +6,13 @@
   "wowhead": "forever",
   "modelviewer": "classicplus",
   "wowsims": "wowsims/forever",
+  "warcraftlogs": "https://forever.warcraftlogs.com",
+  "warcraftlogsServer": "pvp",
+  "raidZones": [
+    { "name": "Hyjal Summit", "size": 20 },
+    { "name": "Barrow Deeps", "current": true }
+  ],
+  "lootCouncil": false,
   "gearMinLevel": 1,
   "maxLevel": 60,
   "raidSize": 20,

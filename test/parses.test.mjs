@@ -14,7 +14,7 @@ const answer = (kills) => ({
 const kept = { ekta: { avg: 97, best: [99, 99], kills: [3, 2] } };
 
 test('an answer with more kills replaces last run', () => {
-  assert.deepEqual(tierParses(raid, members, { ekta: answer([3, 3]) }, kept), { ekta: { avg: 97, best: [99, 99], kills: [3, 3] } });
+  assert.deepEqual(tierParses(raid, members, { ekta: answer([3, 3]) }, kept), { ekta: { avg: 99.4, best: [99, 99], kills: [3, 3] } });
 });
 
 test('a failed lookup keeps last run', () => {
@@ -31,4 +31,31 @@ test('an answer with fewer kills, or none, keeps last run', () => {
 
 test('no parses before and none now is nothing', () => {
   assert.deepEqual(tierParses(raid, members, { ekta: null }, null), {});
+});
+
+// Dying 30 s or more before the boss voids that kill for the player (runs: kills per boss ID)
+const ranked = (pcts) => ({ zone: 1, rankings: pcts.map((p, i) => ({ encounter: { id: 10 + i }, totalKills: p == null ? 0 : 2, rankPercent: p })) });
+
+test('a voided best kill gives way to the best that counts', () => {
+  const runs = { ekta: { 10: [{ p: 98.2, ok: false }, { p: 80.5, ok: true }], 11: [{ p: 90.4, ok: true }] } };
+  assert.deepEqual(tierParses(raid, members, { ekta: ranked([98.6, 90.9]) }, null, runs), { ekta: { avg: 85.7, best: [80, 90], kills: [2, 2] } });
+});
+
+test('when the best kill counts, Warcraft Logs\' figure for it is used', () => {
+  const runs = { ekta: { 10: [{ p: 97.1, ok: true }, { p: 60, ok: false }] } };
+  assert.deepEqual(tierParses(raid, members, { ekta: ranked([98.6, null]) }, null, runs).ekta.best, [98, null]);
+});
+
+test('a boss with every kill voided says so and leaves the average', () => {
+  const runs = { ekta: { 10: [{ p: 99, ok: false }], 11: [{ p: 70.2, ok: true }] } };
+  assert.deepEqual(tierParses(raid, members, { ekta: ranked([99, 70.2]) }, null, runs), { ekta: { avg: 70.2, best: [null, 70], kills: [2, 2], void: [true, false] } });
+});
+
+test('every kill voided keeps the kills, with no average', () => {
+  const runs = { ekta: { 10: [{ p: 99, ok: false }] } };
+  assert.deepEqual(tierParses(raid, members, { ekta: ranked([99, null]) }, null, runs), { ekta: { avg: null, best: [null, null], kills: [2, 0], void: [true, false] } });
+});
+
+test('kills not looked up yet count as Warcraft Logs has them', () => {
+  assert.deepEqual(tierParses(raid, members, { ekta: ranked([95.5, 91]) }, null, {}).ekta, { avg: 93.3, best: [95, 91], kills: [2, 2] });
 });

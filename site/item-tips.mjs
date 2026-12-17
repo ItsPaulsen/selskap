@@ -110,14 +110,17 @@ function dropLeadingBreaks(node) {
 }
 
 // The set, as Wowhead's own tooltip marks it: the pieces worn in their yellow, the
-// count, and the bonuses reached in green. Pieces are tagged <!--si{id}--> in the list
+// count, and the bonuses reached in green. Pieces are tagged <!--si{id}--> in the list, or
+// with every item that counts as the piece, <!--si226943:226931--> (Forever's sets: the
+// piece's other versions), so any of them worn lights it
+const pieceIds = (tag) => (/^si\d+(:\d+)*$/.test(tag) ? tag.slice(2).split(':') : []);
 function markSet(root, worn) {
   const pieces = [...root.querySelectorAll('.indent > span')];
   if (!pieces.length) return;
-  const idOf = (el) => [...el.childNodes].find((n) => n.nodeType === Node.COMMENT_NODE && /^si\d+$/.test(n.data))?.data.slice(2);
+  const idsOf = (el) => pieceIds([...el.childNodes].find((n) => n.nodeType === Node.COMMENT_NODE && /^si\d/.test(n.data))?.data || '');
   let count = 0;
   for (const el of pieces) {
-    if (!worn.has(idOf(el))) continue;
+    if (!idsOf(el).some((id) => worn.has(id))) continue;
     el.classList.add('q13');
     count++;
   }
