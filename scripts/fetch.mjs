@@ -376,7 +376,8 @@ for (const m of members) {
 const enchantable = loot ? enchantSlots(loot, cfg) : null;
 if (loot) {
   const config = { ...cfg, faction: roster.guild.faction?.name };
-  const { rows } = lootTable({ loot, members, seen: null, phase: actingPhase(loot, config), config });
+  const phase = actingPhase(loot, config);
+  const { rows } = lootTable({ loot, members, seen: null, phase, config });
   const bySlug = new Map(members.map((m) => [m.slug, m]));
   // Against the gear the open view shows the hints on: a raider out of their role is shown and
   // scored in the gear last seen in it (tracked, outOfRoleGear), not what they have on
@@ -395,6 +396,9 @@ if (loot) {
       member.score = Math.round(row.bis.share * 1e4) / 1e4;
       // Scored with our stand-in weights (loot-specs.mjs standIn), which the page says
       if (row.weights.standIn) member.scoreStandIn = true;
+      // Against an older phase's list (pre-raid while raiding: WoWSims has no raid BiS for the
+      // spec yet), which the page says
+      if (row.set.phase < phase) member.scorePreRaid = true;
     }
     // Their sim's page in WoWSims ("warrior/dps": the spec folder under ui/specs, which is the
     // sim's path), for the open view's WoWSims link; none where WoWSims has no sim for the spec

@@ -349,8 +349,12 @@ function subLine(m) {
 // pass 100), in the BiS sort's line and over the open view's picture; '' without a score.
 // A tank's % is against a tank list, so it says so ("BiS: 91 % · Tank"); dps is the norm and
 // untagged (user, 2026-12-03). m.sim is the spec they raid as
+// An info button after it where the % isn't against the real thing: our stand-in weights, or
+// a pre-raid list (WoWSims has no raid BiS for the spec yet; m.scorePreRaid)
 const bisLine = (m) => (m.score == null ? ''
-  : `BiS: <b>${Math.floor(m.score * 100)} %</b>${simRole(m.sim) === 'tank' ? ' · Tank' : ''}${m.scoreStandIn ? standInButton(m.classId) : ''}`);
+  : `BiS: <b>${Math.floor(m.score * 100)} %</b>${simRole(m.sim) === 'tank' ? ' · Tank' : ''}${m.scorePreRaid ? preRaidButton(m) : m.scoreStandIn ? standInButton(m.classId) : ''}`);
+const preRaidButton = (m) =>
+  `<button class="info-btn info-btn--small sub__info" type="button" aria-label="Om scoren" popovertarget="standin-info" data-standin data-note="${esc(`Pre-BiS: WoWSims har ingen raid-BiS for ${specName(m)} ennå, så prosenten er mot pre-raid-listen. Den bytter av seg selv når listen kommer.`)}">${tabler('info', 'info-btn__icon')}</button>`;
 
 // After a score from our stand-in weights (WoWSims has none for the spec yet): an info button
 // saying so, its panel shared (#standin-info, standInInit). In the row's line, so the click
