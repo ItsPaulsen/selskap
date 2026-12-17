@@ -200,9 +200,9 @@ function bisInfo(pop) {
       <dt>Gear</dt>
       <dd>Oppdatert ${esc(stop(since(Date.parse(roster.updatedAt))))} Hentes hver time, men endres først når spilleren logger ut.</dd>
       <dt>BiS</dt>
-      <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a>${esc(stop(loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''))}</dd>
+      <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a>${esc(stop(loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''))}${table?.rows.some((r) => r.set?.source === 'wowhead') ? ' Specs WoWSims ikke har raid-lister for ennå (healere, Elemental, Balance): Wowheads BiS-guider.' : ''}</dd>
       <dt>Score</dt>
-      <dd>Hvor nær gearet er BiS, etter WoWSims' stat weights. Uten enchants og trinkets.${table?.rows.some((r) => r.weights?.standIn) ? ' Med ⓘ: Claudes egne vekter, til WoWSims har sine.' : ''}</dd>
+      <dd>Hvor nær gearet er BiS, etter WoWSims' stat weights. Uten enchants og trinkets. Specs uten weights (healere) viser antall BiS-items.${table?.rows.some((r) => r.weights?.standIn) ? ' Med ⓘ: Claudes egne vekter, til WoWSims har sine.' : ''}</dd>
     </dl>`;
 }
 
@@ -312,7 +312,9 @@ const searchMatch = (r) => rowMatches(searchTerms(state.search), itemSearchNow()
 // In the grid: raiders whose spec WoWSims has a BiS list and stat weights for
 // Loot Council: only lists for the phase shown, so a spec WoWSims has only pre-raid lists for
 // (no raid BiS yet) waits until it has one, rather than competing over dungeon gear
-const inGrid = (r) => scored(r) && (!raiding() || r.set.phase >= state.phase);
+// Without stat weights (healers: WoWSims has none, Wowhead's guides give lists only) a raider is
+// still in, with a count of BiS pieces for the %
+const inGrid = (r) => (raiding() ? Boolean(r.set) && r.set.phase >= state.phase : scored(r));
 // What the grid says when no one has the status bar's colour
 const STATUS_EMPTY = {
   obtained: 'Ingenting er tildelt ennå.',
@@ -918,7 +920,7 @@ function renderSheet() {
   }
   const it = item(c.item);
   title.innerHTML = itemTitle(c.item);
-  const from = c.override ? 'Offiser' : `WoWSims · ${row.set.file.replace(/[_/.-]+/g, ' ')}`;
+  const from = c.override ? 'Offiser' : row.set.source === 'wowhead' ? 'Wowhead · BiS-guide' : `WoWSims · ${row.set.file.replace(/[_/.-]+/g, ' ')}`;
   // When it became theirs: first worn, or awarded or marked (none for what they had before)
   const facts = `
     <dl class="facts">

@@ -13,6 +13,7 @@ import { CLASSES } from '../site/classes.mjs';
 import { updateFame } from './fame.mjs';
 import { updateLevelLog } from './levels.mjs';
 import { updateLoot } from './wowsims.mjs';
+import { addGuides } from './guides.mjs';
 import { isRaider, roleOf, inRole } from '../site/officer-rules.mjs';
 import { lootTable, actingPhase, enchantPicks, enchantSlots, rowEnchantSlots, scored } from '../site/loot-rules.mjs';
 import { simRole } from '../site/loot-specs.mjs';
@@ -350,6 +351,13 @@ members.sort((a, b) => a.name.localeCompare(b.name));
 // when it has a new commit or someone wears an item it hasn't looked up, and keeps the last
 // data/loot.json if that fails. Before the officer stats, which score the gear against it
 const loot = await updateLoot(cfg, new URL('data/', root), { worn: allItems.map((g) => g.id) });
+// Wowhead's BiS guides for the specs WoWSims has no raid list for yet (scripts/guides.mjs), into
+// loot.json as one more set each
+try {
+  if (await addGuides(loot, cfg, new URL('data/', root))) await fs.writeFile(new URL('data/loot.json', root), JSON.stringify(loot));
+} catch (err) {
+  console.log(`::warning::Wowhead's BiS guides failed: ${err.message}`);
+}
 
 // Items Blizzard has no level for (WoW Forever's item data is missing some) take WoWSims'
 for (const g of allItems) g.ilvl ??= loot?.items[g.id]?.ilvl ?? null;

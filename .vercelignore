@@ -10,3 +10,5 @@ cron/
 site/data/loot-edits.enc.json
 # Kills and deaths for the parse rule (scripts/parses.mjs): the fetch's, not the pages'
 site/data/wcl.json
+# Wowhead's BiS guides as read (scripts/guides.mjs): already in loot.json for the pages
+site/data/guides.json

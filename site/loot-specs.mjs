@@ -212,9 +212,11 @@ export function pickSet(sets, phase, { prefer = [], variant, only } = {}) {
   if (!reached.length && phase === PRE_RAID && all.length) reached = all.filter((s) => s.phase === Math.min(...all.map((x) => x.phase)));
   if (!reached.length) return null;
   const latest = Math.max(...reached.map((s) => s.phase));
+  // WoWSims' own lists before a Wowhead guide's (scripts/guides.mjs) of the same phase: a spec
+  // moves to WoWSims by itself once it has one
   const candidates = reached
     .filter((s) => s.phase === latest)
-    .sort((a, b) => a.variant.localeCompare(b.variant) || a.file.localeCompare(b.file));
+    .sort((a, b) => (a.source === 'wowhead') - (b.source === 'wowhead') || a.variant.localeCompare(b.variant) || a.file.localeCompare(b.file));
   return (
     (variant != null && candidates.find((s) => s.variant === variant)) ||
     prefer.map((p) => candidates.find((s) => setWords(s).includes(p))).find(Boolean) ||
