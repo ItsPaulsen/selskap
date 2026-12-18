@@ -119,7 +119,7 @@ body.loot-page { max-width: 1280px; }
    pinned cell stops at the scroll padding, and the cells would show through beside it) */
 /* Its bottom corners round as the card's (its radius less the 1px border), so the last row's
    hover stays inside them, scrolled sideways or not (the scroll area clips to its corners) */
-.loot-scroll { --grid-inset: 24px; --name-col: 140px; overflow-x: auto; margin: 0 -24px; border-radius: 0 0 31px 31px; scrollbar-width: thin;
+.loot-scroll { --grid-inset: 24px; --name-col: 140px; overflow-x: auto; margin: -6px -24px 0; border-radius: 0 0 31px 31px; scrollbar-width: thin;
   /* While more is off to the right: the edge fades, as the chips' (dragScroll sets --fade-r).
      Scrolled sideways, the cells fade in the same way out from under the pinned names
      (--fade-l from where the names end); the names themselves never fade */
@@ -138,7 +138,9 @@ body.loot-page { max-width: 1280px; }
    "Score", 2, the info button's 18 inside its -6 margin), 2 each side */
 .col-bis { width: calc(72px + var(--grid-inset)); }
 .loot-grid th { font-weight: 500; }
-.loot-grid thead th { padding: 0 2px 8px; color: var(--muted); font-size: 11px; line-height: 14px; white-space: nowrap; }
+/* 6px above the headings, the scroll area pulled up as much: the Score info button's 24px box
+   overhangs the 14px line by 5, and its hover surface would be clipped at the area's top edge */
+.loot-grid thead th { padding: 6px 2px 8px; color: var(--muted); font-size: 11px; line-height: 14px; white-space: nowrap; }
 .loot-grid tbody tr + tr > * { border-top: 1px solid var(--line); }
 /* The row under the mouse lights up, edge to edge in the card as the roster's rows (the pinned
    name too), so it's easy to follow a raider across the 17 slots */
@@ -288,7 +290,7 @@ button.cell { cursor: pointer; }
   .back { padding: 0; width: 32px; justify-content: center; }
   .loot .card { padding: 16px; border-radius: 24px; }
   .loot-controls { margin: 0 -16px 16px; padding: 0 16px 16px; }
-  .loot-scroll { --grid-inset: 16px; --name-col: 104px; margin: 0 -16px; border-radius: 0 0 23px 23px; }
+  .loot-scroll { --grid-inset: 16px; --name-col: 104px; margin: -6px -16px 0; border-radius: 0 0 23px 23px; }
   .sk-phase { width: 40px; }
 }
 
@@ -449,7 +451,3 @@ button.cell { cursor: pointer; }
 .confirm-pop__text { margin: 0 4px 16px; color: var(--muted); font-size: 13px; line-height: 16px; }
 .confirm-pop .officer-actions { margin-top: 0; }
 .confirm-pop .officer-actions button { height: 32px; font-size: 13px; }
-
-/* The grid clips at its scroll area's edges (and fades the right one): focus rings on its
-   info buttons go inside them, as the search button's (styles.css), so none is cut off */
-.loot-grid .info-btn:focus-visible { outline-offset: -2px; }
