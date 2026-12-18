@@ -126,6 +126,11 @@ test('upgrade %: against the whole character, weakest ring, none for trinkets', 
   assert.equal(upgrade(loot, w, { 10: 211, 11: 210 }, 10, 110), 5 / 13);
   assert.equal(upgrade(loot, w, { 10: 211, 11: 210 }, 11, 110), 5 / 13);
   assert.equal(upgrade(loot, w, {}, 12, 112), null);
+  // A one-hander against a worn two-hander comes with the BiS off hand, when there is one
+  const arms = { ...loot, items: { ...loot.items, 300: { hand: 4, dps: 10 }, 301: { hand: 1, dps: 6 }, 302: { hand: 1, dps: 3 } } };
+  const ww = { stats: {}, mainHandDps: 1, offHandDps: 1 };
+  assert.equal(upgrade(arms, ww, { 14: 300 }, 14, 301), -4 / 10);
+  assert.equal(upgrade(arms, ww, { 14: 300 }, 14, 301, 302), -1 / 10);
   // An empty slot counts from nothing; with nothing worn at all, no number
   assert.equal(upgrade(loot, w, { 10: 211 }, 0, 100), 20 / 8);
   assert.equal(upgrade(loot, w, {}, 0, 100), null);

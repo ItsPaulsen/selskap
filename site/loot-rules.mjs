@@ -116,8 +116,11 @@ export function score(item, weights, slot) {
 // replace the weaker of the two worn; weapons compare as a set, a two-hander against main and
 // off hand together. Null for trinkets and set pieces (weights can't value a proc or a set
 // bonus), and whenever the slot's items or the weights are unknown. A worn item WoWSims
-// doesn't know (a quest reward it skipped) is left out of the total.
-export function upgrade(loot, weights, worn, slot, targetId) {
+// doesn't know (a quest reward it skipped) is left out of the total. A one-hander for someone
+// wearing a two-hander comes with pairOff, their BiS off hand: a one-hander alone against a
+// two-hander reads as a big loss (Tore: Deathbringer −12 % against The Unstoppable Force, 2026-12-18)
+// when the list means it with an off hand
+export function upgrade(loot, weights, worn, slot, targetId, pairOff = 0) {
   const target = loot.items[targetId];
   if (!target || !weights || target.type === TYPE_TRINKET || target.set) return null;
   const item = (s) => (worn[s] ? loot.items[worn[s]] : null);
@@ -129,7 +132,9 @@ export function upgrade(loot, weights, worn, slot, targetId) {
     if (!known(MAIN_HAND) || !known(OFF_HAND)) return null;
     const wornTwoHand = item(MAIN_HAND)?.hand === HAND_TWO;
     before = value(MAIN_HAND) + value(OFF_HAND);
-    if (slot === MAIN_HAND) after = value(MAIN_HAND, target) + (target.hand === HAND_TWO || wornTwoHand ? 0 : value(OFF_HAND));
+    const off = loot.items[pairOff];
+    const paired = off && off.hand !== HAND_TWO ? value(OFF_HAND, off) : 0;
+    if (slot === MAIN_HAND) after = value(MAIN_HAND, target) + (target.hand === HAND_TWO ? 0 : wornTwoHand ? paired : value(OFF_HAND));
     else if (wornTwoHand) return null;
     else after = value(MAIN_HAND) + value(OFF_HAND, target);
   } else {
@@ -403,7 +408,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       // Whatever they have is green ("Ferdig"), raid loot or their own: a row all green is a raider
       // who needs nothing more (user, 2026-12-17); the colours are for what's still to get
       c.status = !c.item ? 'none' : c.has ? 'obtained' : c.own ? 'own' : (needs.get(group(c.item))?.size ?? 0) > 1 ? 'competition' : 'open';
-      c.upgrade = c.item && !c.has ? upgrade(loot, row.weights, row.worn, c.slot, c.item) : null;
+      c.upgrade = c.item && !c.has ? upgrade(loot, row.weights, row.worn, c.slot, c.item, row.set?.items[OFF_HAND]) : null;
     }
     // BiS x/n: every target, their own included, as how far along their gear is (raid loot
     // alone would be 0/0 for everyone before raiding, when dungeons give the gear); share: what
@@ -469,7 +474,7 @@ export function takers(table, loot, itemId) {
     const has = row.owned.has(g);
     const marked = row.marked[itemId] || null;
     if (has && !marked?.award) continue;
-    out.push({ row, cell: { slot, has, marked, upgrade: has ? null : upgrade(loot, row.weights, row.worn, slot, itemId) } });
+    out.push({ row, cell: { slot, has, marked, upgrade: has ? null : upgrade(loot, row.weights, row.worn, slot, itemId, row.set?.items[OFF_HAND]) } });
   }
   return out.sort((a, b) => a.row.lockout.length - b.row.lockout.length
     || a.row.bis.have - b.row.bis.have
