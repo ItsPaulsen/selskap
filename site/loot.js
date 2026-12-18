@@ -902,12 +902,16 @@ function renderSheet() {
   const it = item(c.item);
   title.innerHTML = itemTitle(c.item);
   const from = c.override ? 'Offiser' : row.set.source === 'wowhead' ? 'Wowhead · BiS-guide' : `WoWSims · ${row.set.file.replace(/[_/.-]+/g, ' ')}`;
-  // When it became theirs: first worn, or awarded or marked (none for what they had before)
+  // When it became theirs: first worn, or awarded or marked (none for what they had before).
+  // Upgrade after Status (user, 2026-12-18; the game's word, and no wider than Grunnlag, so the
+  // values don't move over): what getting it would add, as the want list's
+  // %, green up and red down; none once they have it, or for trinkets
   const facts = `
     <dl class="facts">
       ${whoFact(row.member)}
       ${fact('Slot', SLOT_NAMES[c.slot])}
       ${raiding() && STATUS[c.status] ? fact('Status', `<span class="status status--${c.status}">${STATUS[c.status]}</span>`) : ''}
+      ${!c.has && c.upgrade != null ? fact('Upgrade', `<span class="${upClass(c.upgrade).trim()}">${percent(c.upgrade)}</span>`) : ''}
       ${fact('Fra', esc(sourceText(it) || ''))}
       ${fact('Grunnlag', esc(from))}
     </dl>`;
