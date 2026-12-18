@@ -196,9 +196,12 @@ function bisInfo(pop) {
       <dt>Gear</dt>
       <dd>Oppdatert ${esc(stop(since(Date.parse(roster.updatedAt))))} Hentes hver time, men endres først når spilleren logger ut.</dd>
       <dt>BiS</dt>
-      <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a>${esc(stop(loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''))}${table?.rows.some((r) => r.set?.source === 'wowhead') ? ' Specs WoWSims ikke har raid-lister for ennå (healere, Elemental, Balance): Wowheads BiS-guider.' : ''}</dd>
+      <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a>${esc(stop(loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''))}${table?.rows.some((r) => r.set?.source === 'wowhead') ? ' Specs WoWSims ikke har raid-lister for ennå (Balance): Wowheads BiS-guide.' : ''}</dd>
+      ${raiding() ? `
+      <dt>Raid</dt>
+      <dd>Hvor mange items fra raidene hver har fått, BiS eller ikke. Den som har færrest, står først når en drop skal fordeles.</dd>` : `
       <dt>Score</dt>
-      <dd>Hvor nær gearet er BiS, etter WoWSims' stat weights. Uten enchants, trinkets og settbonuser. Specs uten weights viser antall BiS-items.${table?.rows.some((r) => r.weights?.standIn) ? ' Mage og warlock: Claudes egne vekter, til WoWSims har sine.' : ''}</dd>
+      <dd>Hvor nær gearet er BiS, etter WoWSims' stat weights. Uten enchants, trinkets og settbonuser. Specs uten weights viser antall BiS-items.${table?.rows.some((r) => r.weights?.standIn) ? ' Mage og warlock: Claudes egne vekter, til WoWSims har sine.' : ''}</dd>`}
     </dl>`;
 }
 
@@ -342,18 +345,23 @@ function byRivals(rows) {
 // How far along a raider's gear is, 0 to 1: their gear's worth against BiS (gearShare), else
 // the share of BiS pieces they have
 const bisProgress = (r) => r.bis.share ?? (r.bis.of ? r.bis.have / r.bis.of : 0);
-// Furthest along first (the BiS heading, on by default), ties and the heading off in class
-// order. Raiders with no BiS lists (WoWSims has none for some specs) last either way
-const gridOrder = (a, b) => !a.bis.of - !b.bis.of || (state.byBis && bisProgress(b) - bisProgress(a)) || byClass(a, b);
+// The heading turned on: while raiding the fewest raid items first (who's had the least), before
+// the raids the furthest along first; ties and the heading off in class order. Raiders with no
+// BiS lists (WoWSims has none for some specs) last either way
+const gridOrder = (a, b) => !a.bis.of - !b.bis.of
+  || (state.byBis && (raiding() ? a.raidGot - b.raidGot : bisProgress(b) - bisProgress(a))) || byClass(a, b);
 // The BiS column: what they wear as a % of BiS's worth ("97 %", rounded down so 100 % is only
 // ever a match or better in every slot), with the pieces they have in its title; x/n where the spec has no
 // weights; a dash without BiS lists
 function bisCell(r) {
+  if (raiding()) return raidCell(r);
   if (!r.bis.of) return '<span class="g-dash" aria-label="Ingen BiS"></span>';
   const pieces = `${r.bis.have} av ${r.bis.of} BiS-items`;
   if (r.bis.share == null) return `<span title="${pieces}"><b class="g-have">${r.bis.have}</b><span class="g-of">/${r.bis.of}</span></span>`;
   return `<span title="${pieces}" aria-label="${Math.floor(r.bis.share * 100)} % av BiS, ${pieces}"><b class="g-have">${Math.floor(r.bis.share * 100)}</b><span class="g-of">&#8239;%</span></span>`;
 }
+// While raiding: how many raid items they have (lootTable's raidGot), the fair-share number
+const raidCell = (r) => `<span aria-label="${r.raidGot} raid-items"><b class="g-have">${r.raidGot}</b></span>`;
 // Stand-in weights (mage, warlock) get no icon by the number: the Score heading's info says so
 // (user, 2026-12-18)
 
@@ -615,7 +623,7 @@ function renderGrid() {
     <thead><tr>
       <th class="g-name" scope="col">Raider</th>
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
-      <th class="g-num" scope="col" aria-sort="${state.byBis ? 'descending' : 'none'}"><span class="g-num__head"><button class="g-sort${state.byBis ? ' is-on' : ''}" type="button" data-sort-bis aria-pressed="${state.byBis}" title="${state.byBis ? 'Tilbake til klasse' : 'Høyest score først'}">${state.byBis ? tabler('sortDescending', 'g-sort__icon') : ''}Score</button><button class="info-btn info-btn--small" type="button" aria-label="Om dataene" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
+      <th class="g-num" scope="col" aria-sort="${state.byBis ? (raiding() ? 'ascending' : 'descending') : 'none'}"><span class="g-num__head"><button class="g-sort${state.byBis ? ' is-on' : ''}" type="button" data-sort-bis aria-pressed="${state.byBis}" title="${state.byBis ? 'Tilbake til klasse' : raiding() ? 'Færrest først' : 'Høyest score først'}">${state.byBis ? tabler(raiding() ? 'sortAscending' : 'sortDescending', 'g-sort__icon') : ''}${raiding() ? 'Raid' : 'Score'}</button><button class="info-btn info-btn--small" type="button" aria-label="Om dataene" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
     </tr></thead>
     ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">${search.words.length || !state.status ? 'Ingen har et item med det navnet som BiS.' : STATUS_EMPTY[state.status]}</td></tr></tbody>`}
     <tbody>${rows.map((r) => gridRow(r, hitsOf(r))).join('')}</tbody>`;
@@ -627,7 +635,7 @@ function renderGrid() {
 let sheetAt = null; // { key, slot } for a cell, { item } for an item, { raider } for a lockout pill
 
 // Who goes first: fewest BiS pieces, then the biggest upgrade, then by name
-const byNeed = (a, b) => a.row.bis.have - b.row.bis.have
+const byNeed = (a, b) => a.row.raidGot - b.row.raidGot
   || (b.cell.upgrade ?? -Infinity) - (a.cell.upgrade ?? -Infinity)
   || a.row.member.name.localeCompare(b.row.member.name, 'nb');
 

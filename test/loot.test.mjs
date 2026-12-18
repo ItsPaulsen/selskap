@@ -102,6 +102,8 @@ test('the table: targets, what they have, competition and BiS counts', () => {
   // Targets first worn since Wednesday's reset
   assert.deepEqual(ra.lockout, [112]);
   assert.deepEqual(rb.lockout, []);
+  // Raid items had, BiS or not: the fair-share count
+  assert.deepEqual([ra.raidGot, rb.raidGot], [4, 2]);
 });
 
 test('officer overrides: a target per phase, obtained marks and the gear set', () => {
