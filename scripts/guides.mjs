@@ -1,5 +1,6 @@
-// BiS lists from Wowhead's class guides, for the specs WoWSims has no raid list for yet (healers,
-// Elemental, Balance; user, 2026-12-17). Each guide ("Best in Slot Gear for Restoration Shaman")
+// BiS lists from Wowhead's class guides, for the dps specs WoWSims has no raid list for yet
+// (Balance; user, 2026-12-17). Healers aren't on the Loot Council (user, 2026-12-18), so their
+// guides aren't read. Each guide ("Best in Slot Gear for Restoration Shaman")
 // has a section per slot with a ranked table, whose "BiS" rows are the picks. They join the spec's
 // WoWSims sets in data/loot.json as one more set, `wowhead`, marked { source: 'wowhead' }, for
 // the game's current phase; a WoWSims list for the same phase wins over it (loot-specs.mjs
@@ -11,12 +12,9 @@
 
 import fs from 'node:fs/promises';
 
-// The guides, by WoWSims spec folder (loot-specs.mjs); Discipline shares Holy's folder and guide
+// The guides, by WoWSims spec folder (loot-specs.mjs). Elemental's stays as a fallback: WoWSims'
+// Phase 1 BiS wins over it (pickSet)
 export const GUIDES = {
-  'specs/shaman/restoration': 'shaman/restoration',
-  'specs/druid/restoration': 'druid/restoration',
-  'specs/priest/healer': 'priest/holy',
-  'specs/paladin/holy': 'paladin/holy',
   'specs/shaman/elemental': 'shaman/elemental',
   'specs/druid/balance': 'druid/balance',
 };
@@ -117,6 +115,19 @@ export async function addGuides(loot, cfg, dataDir, { now = Date.now(), get = fe
   // The game's current phase, as the guides are for it
   const phase = loot.gamePhase ?? Math.max(...loot.phases);
   let changed = false;
+  // Guides no longer read (the healers') leave guides.json and loot.json
+  const dropped = Object.keys(kept.sets).filter((folder) => !GUIDES[folder]);
+  if (dropped.length) {
+    dropped.forEach((folder) => delete kept.sets[folder]);
+    await fs.writeFile(file, JSON.stringify(kept, null, 1));
+  }
+  for (const [folder, spec] of Object.entries(loot.specs)) {
+    if (!spec.sets.wowhead || GUIDES[folder]) continue;
+    delete spec.sets.wowhead;
+    // A spec only the guide gave (Restoration shaman and druid) leaves with it
+    if (!Object.keys(spec.sets).length) delete loot.specs[folder];
+    changed = true;
+  }
   for (const [folder, items] of Object.entries(kept.sets)) {
     const spec = (loot.specs[folder] ||= { weights: null, sets: {} });
     const set = { phase, variant: '', source: 'wowhead', items };

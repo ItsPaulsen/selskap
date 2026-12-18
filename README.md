@@ -95,8 +95,9 @@ Still to do, once each exists:
   Tildel and Endre mål. Only specs WoWSims has raid lists and stat weights for are in the grid;
   the rest join by themselves as WoWSims adds them. `lootZones` adds raids whose drops are
   officer loot without parses on the site (`["Onyxia's Lair"]`, by WoWSims' name). Specs WoWSims
-  has no raid list for (healers, Elemental, Balance) take Wowhead's BiS guides
-  (`scripts/guides.mjs`, read daily into `data/guides.json`); a WoWSims raid list wins once it's there. `"lootCouncil": false` would turn it back
+  has no raid list for (Balance; Elemental as a fallback) take Wowhead's BiS guides
+  (`scripts/guides.mjs`, read daily into `data/guides.json`); a WoWSims raid list wins once it's there.
+  Healers aren't on the grid and compete with no one while raiding. `"lootCouncil": false` would turn it back
   into *Pre-BiS* while keeping the parses.
 - **PvP ranks:** when they open in Forever, set `"pvpGear": true` so `/loot` offers rank gear
   (until then it only shows what someone in the guild already wears).

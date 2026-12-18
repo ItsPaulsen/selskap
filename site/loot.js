@@ -312,9 +312,9 @@ const searchMatch = (r) => rowMatches(searchTerms(state.search), itemSearchNow()
 // In the grid: raiders whose spec WoWSims has a BiS list and stat weights for
 // Loot Council: only lists for the phase shown, so a spec WoWSims has only pre-raid lists for
 // (no raid BiS yet) waits until it has one, rather than competing over dungeon gear
-// Without stat weights (healers: WoWSims has none, Wowhead's guides give lists only) a raider is
-// still in, with a count of BiS pieces for the %
-const inGrid = (r) => (raiding() ? Boolean(r.set) && r.set.phase >= state.phase : scored(r));
+// Without stat weights a raider is still in, with a count of BiS pieces for the %. Healers stay
+// off while raiding (lootTable's healer)
+const inGrid = (r) => (raiding() ? Boolean(r.set) && !r.healer && r.set.phase >= state.phase : scored(r));
 // What the grid says when no one has the status bar's colour
 const STATUS_EMPTY = {
   obtained: 'Ingen har BiS-items ennå.',

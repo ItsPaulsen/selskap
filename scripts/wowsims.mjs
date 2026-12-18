@@ -42,8 +42,9 @@ import { CLASSES } from '../site/classes.mjs';
 
 const exec = promisify(execFile);
 
-// Bumped when the file's shape changes, so the next run rewrites it even without a new commit
-const FORMAT = 16;
+// Bumped when the file's shape or what it reads changes, so the next run rewrites it even
+// without a new commit (17: phase presets beside gear sets, Elemental's Phase 1 BiS)
+const FORMAT = 17;
 const SPARSE = ['/ui/**/gear_sets/', '/ui/**/builds/', '/ui/**/defaults.siml', '/ui/**/sim.ts', '/ui/specs/**/*.ts', '/assets/database/db.json', '/proto/common.proto', '/sim/siml/names.json', '/ui/sim/constants/other.ts'];
 const GEAR_SLOTS = 17;
 const sparseStats = (list = []) => Object.fromEntries(list.map((v, i) => [i, v]).filter(([, v]) => v));
@@ -550,14 +551,24 @@ async function readRepo(repo) {
     }
     // A spec without gear sets: the gear its presets.ts makes a gear preset of from a build or
     // its defaults (defaultsGear), as a set named by the preset ("Pre-BiS": pre_bis, the
-    // pre-raid). Specs with gear sets keep just those: their builds are the same sets again,
-    // or testing ones (priest/healer's holy_testing)
+    // pre-raid). Specs with gear sets keep those, and take a preset besides only when it names
+    // a raid phase they have no set for: Elemental's "Phase 1 BiS" lives in its defaults.siml
+    // beside a pre-raid gear set (user, 2026-12-18). Their other presets are the same sets
+    // again, or testing ones (priest/healer's holy_testing)
     for (const f of files.map((f) => f.split(path.sep).join('/')).sort()) {
       const m = /^(.+)\/presets\.ts$/.exec(f);
-      if (!m || folders[m[1]]) continue;
+      if (!m) continue;
       const folder = m[1];
       const presetsTs = await read(`ui/${f}`);
       const sets = await defaultsGear(presetsTs, (p) => read(`ui/${folder}/${p}`));
+      if (folders[folder]) {
+        const phases = new Set(Object.keys(folders[folder].sets).map((n) => parseSetName(n)?.phase));
+        for (const [name, set] of Object.entries(sets)) {
+          const phase = parseSetName(name)?.phase;
+          if (phase != null && phase !== PRE_RAID && !phases.has(phase) && !folders[folder].sets[name]) folders[folder].sets[name] = set;
+        }
+        continue;
+      }
       if (!Object.keys(sets).length) continue;
       folders[folder] = { sets, simTs: await read(`ui/${folder}/sim.ts`).catch(() => specWeightsTs(read, folder)), presetsTs };
     }

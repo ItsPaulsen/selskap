@@ -11,7 +11,7 @@
 //
 // Slots are WoWSims' order, the same as GEAR_SLOTS (HEAD … RANGED).
 
-import { GEAR_SLOTS, isRaider, atMaxLevel, roleOf, specName, outOfRoleGear } from './officer-rules.mjs';
+import { GEAR_SLOTS, isRaider, atMaxLevel, roleOf, raidRole, specName, outOfRoleGear } from './officer-rules.mjs';
 import { pickSet, setWords, wowsimsSpec, itemGroup, raidToken, PRE_RAID } from './loot-specs.mjs';
 
 const DAY = 864e5;
@@ -382,7 +382,9 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     // marked: their officer awards and marks, by item ID ({ at, award }); got: when each item
     // became theirs (ms; none for what they had before we watched); owned: the item groups
     // they have
-    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights, cells, lockout, marked, got: Object.fromEntries(dates), owned };
+    // healer: not on the Loot Council grid and nobody's competition while raiding (user,
+    // 2026-12-18: healer gear goes to them when it drops anyway); their BiS still counts elsewhere
+    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights, cells, lockout, marked, got: Object.fromEntries(dates), owned, healer: raidRole(m, config) === 'healer' };
   });
 
   // Who still needs each item group (the rows themselves: an ID could be missing, from a
@@ -390,7 +392,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
   const needs = new Map();
   for (const row of rows) {
     for (const c of row.cells) {
-      if (!c.item || c.has || c.own) continue;
+      if (!c.item || c.has || c.own || (raid.raiding && row.healer)) continue;
       const g = group(c.item);
       if (!needs.has(g)) needs.set(g, new Set());
       needs.get(g).add(row);
@@ -400,7 +402,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     for (const c of row.cells) {
       // Whatever they have is green ("Ferdig"), raid loot or their own: a row all green is a raider
       // who needs nothing more (user, 2026-12-17); the colours are for what's still to get
-      c.status = !c.item ? 'none' : c.has ? 'obtained' : c.own ? 'own' : needs.get(group(c.item)).size > 1 ? 'competition' : 'open';
+      c.status = !c.item ? 'none' : c.has ? 'obtained' : c.own ? 'own' : (needs.get(group(c.item))?.size ?? 0) > 1 ? 'competition' : 'open';
       c.upgrade = c.item && !c.has ? upgrade(loot, row.weights, row.worn, c.slot, c.item) : null;
     }
     // BiS x/n: every target, their own included, as how far along their gear is (raid loot
