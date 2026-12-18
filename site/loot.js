@@ -72,8 +72,8 @@ const currentPhase = () => state.phase === actingPhase();
 // shows: BiS follows WoWSims by itself, and no one hands out dungeon gear
 const raiding = () => raidZones(loot, rulesConfig()).raiding;
 const canEdit = (row) => editable && raiding() && row.member.id != null && currentPhase();
-// "+1,4 %", "−0,3 %" (the Tildel list leaves it empty where there's no number: trinkets, set
-// pieces, unknown items)
+// "+1,4 %", "−0,3 %" (the want list leaves it empty where there's no number: trinkets, unknown
+// items)
 const percent = (v) => {
   const n = Math.round(v * 1000) / 10;
   return `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toLocaleString('nb-NO', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
@@ -173,7 +173,6 @@ function toast(text) {
   toastTimer = setTimeout(() => el.hidePopover(), 4000);
 }
 
-const award = (key, itemId) => save(editField.obtained(rowById(key).id, itemId), { at: new Date().toISOString(), award: true });
 const unmark = (key, itemId) => save(editField.obtained(rowById(key).id, itemId), null);
 
 // ── Header bar ─────────────────────────────────────────────────────────────
@@ -629,9 +628,8 @@ function renderGrid() {
 }
 
 // ── The sheet: a target, or an item and who should get it ──────────────────
-// Clicking a cell opens it for that raider's target (its facts, marking it as handed out,
-// changing it); picking an item in the search opens it for the item: everyone who needs it,
-// with the award button, where the decision is made
+// Clicking a cell opens it for that raider's target (its facts, changing it); picking an item in
+// the search opens it for the item: everyone who needs it
 let sheetAt = null; // { key, slot } for a cell, { item } for an item, { raider } for a lockout pill
 
 // Who goes first: fewest BiS pieces, then the biggest upgrade, then by name
@@ -639,38 +637,17 @@ const byNeed = (a, b) => a.row.bis.have - b.row.bis.have
   || (b.cell.upgrade ?? -Infinity) - (a.cell.upgrade ?? -Infinity)
   || a.row.member.name.localeCompare(b.row.member.name, 'nb');
 
-// Needs it: the award button, Tildel (or just "Trenger" without a store). Just awarded: the same
-// button as Angre (the logout dialog's red-text look), the same size so nothing moves
-function wantState(row, cell, itemId) {
-  if (cell.marked?.award) return canEdit(row) ? `<button class="pill-button award-btn is-undo" type="button" data-unmark="${row.key}:${itemId}" aria-label="Angre: ta den fra ${esc(row.member.name)}">Angre</button>` : '<span class="awarded">Tildelt</span>';
-  return canEdit(row) ? `<button class="pill-button award-btn" type="button" data-award="${row.key}:${itemId}" aria-label="Tildel til ${esc(row.member.name)}">Tildel</button>` : 'Trenger';
-}
-
-// The list's order while the sheet shows an item, so awarding (which changes BiS counts and
-// upgrades) doesn't move anyone; opening it again sorts again
-let wantOrder = null; // { item, bis (which list), keys }
-
 // Everyone who needs the item, the most in need first (byNeed). An item no one needs as BiS
 // (no lists yet, or it's no one's): everyone who could use it (takers, the one who got the
 // least this lockout first). None for the raider's own items (isOwn): theirs to get, not ours
 // to hand out
 function wantedSection(itemId) {
   if (isOwn(item(itemId), table.raid, raidToken(loot.source.repo, itemId))) return '';
-  // Those who still need it; someone who has it is no candidate, unless it was just awarded
-  // to them (they stay, with undo, so a misclick can be taken back)
-  let list = wantedBy(table, loot, itemId).filter(({ cell }) => !cell.has || cell.marked?.award);
-  // Which of the two lists is kept while the sheet is open: awarding the last BiS need doesn't
-  // switch it to takers under the officer's hand
-  const bis = wantOrder?.item === itemId ? wantOrder.bis : list.some(({ cell }) => !cell.has);
-  if (!bis) list = takers(table, loot, itemId);
-  if (wantOrder?.item === itemId) {
-    const at = (x) => { const i = wantOrder.keys.indexOf(x.row.key); return i < 0 ? Infinity : i; };
-    list.sort((a, b) => at(a) - at(b));
-  } else {
-    if (bis) list.sort(byNeed);
-    wantOrder = { item: itemId, bis, keys: list.map((x) => x.row.key) };
-  }
-  const head = '<h3 class="sheet-sub">Tildel item</h3>';
+  // Those who still need it as BiS; with none, those it's an upgrade for (takers). No awarding on
+  // the page (user, 2026-12-18): the fetch sees who got it
+  const needs = wantedBy(table, loot, itemId).filter(({ cell }) => !cell.has).sort(byNeed);
+  const list = needs.length ? needs : takers(table, loot, itemId);
+  const head = `<h3 class="sheet-sub">${needs.length ? 'Trenger den' : 'Kan bruke den'}</h3>`;
   if (!list.length) return `${head}<p class="sheet-note">Ingen trenger den.</p>`;
   return `${head}
     <div class="want-table" role="table" aria-label="Hvem som vil ha det">
@@ -678,18 +655,9 @@ function wantedSection(itemId) {
       <div class="want-row" role="row">
         <span class="want-row__who" role="cell"${nameStyle(row.member)}>${esc(row.member.name)}</span>
         <span role="cell">${bisCell(row)}</span>
-        <span class="${upClass(cell.has ? 0 : cell.upgrade).trim()}" role="cell">${cell.has ? percent(0) : cell.upgrade == null ? '' : percent(cell.upgrade)}</span>
-        <span class="want-row__state" role="cell">${wantState(row, cell, itemId)}</span>
+        <span class="${upClass(cell.upgrade).trim()}" role="cell">${cell.upgrade == null ? '' : percent(cell.upgrade)}</span>
       </div>`).join('')}
     </div>`;
-}
-
-// What an officer can do with a raid-loot target they still need: mark it as handed out. Once
-// they have it, the sheet offers Fjern for an award or mark instead
-function cellActions(row, c) {
-  // Their own items aren't ours to hand out: nothing to mark
-  if (!canEdit(row) || c.has || c.own) return '';
-  return `<button class="pill-button" type="button" data-mark="${row.key}:${c.item}">Marker som tildelt</button>`;
 }
 
 // ── Changing a target ──
@@ -843,8 +811,9 @@ function placeConfirm(pop) {
   pop.style.top = `${Math.round(Math.max(8, top))}px`;
 }
 
-// A raider's sheet (from a Denne IDen pill): what they got this lockout. An award or mark can be
-// taken back (Fjern); what the fetch saw them wear can't, there's nothing of ours to undo
+// A raider's sheet (from a BiS denne IDen pill): the BiS they got this lockout. An award or mark
+// from before the page stopped awarding can be taken back (Fjern); what the fetch saw them wear
+// can't, there's nothing of ours to undo
 function renderRaiderSheet(row, title, body) {
   // The last one taken back: their pill is gone from Denne IDen, so the sheet goes with it
   if (!row.lockout.length) {
@@ -867,8 +836,8 @@ function renderRaiderSheet(row, title, body) {
       </div>`;
   }).join('');
   body.innerHTML = `
-    <h3 class="sheet-sub sheet-sub--top">Tildelt denne IDen</h3>
-    ${list ? `<div class="got-table" role="table" aria-label="Tildelt denne IDen">${list}</div>` : '<p class="sheet-note">Ingenting tildelt denne IDen.</p>'}`;
+    <h3 class="sheet-sub sheet-sub--top">BiS denne IDen</h3>
+    ${list ? `<div class="got-table" role="table" aria-label="BiS denne IDen">${list}</div>` : '<p class="sheet-note">Ingen BiS denne IDen.</p>'}`;
 }
 
 // The sheet's content for what sheetAt points at
@@ -947,17 +916,11 @@ function renderSheet() {
     body.innerHTML = facts + remove + (c.override || !raiding() ? editorHtml(row, c) : '');
     return;
   }
-  const actions = cellActions(row, c);
-  // A cell is about that raider: Marker som tildelt hands it to them. Choosing between raiders
-  // (Tildel item) is the search's: pick the item that dropped, then who gets it
-  body.innerHTML = `${facts}
-    ${actions ? `<div class="cell-actions">${actions}</div>` : ''}
-    ${editorHtml(row, c)}`;
+  body.innerHTML = facts + editorHtml(row, c);
 }
 
 function openSheet(at) {
   sheetAt = at;
-  wantOrder = null;
   renderSheet();
   const sheet = $('#cell-sheet');
   if (!sheet.open) showSheet(sheet);
@@ -1153,15 +1116,8 @@ async function init() {
         $('#cell-sheet [data-pick-list]').innerHTML = pickList();
       }
     }
-    // Marker som tildelt: an award, as Tildel from the search
-    const mark = e.target.closest('[data-mark]');
-    if (mark) award(...mark.dataset.mark.split(':'));
-    const undo = e.target.closest('[data-unmark]');
-    if (undo) unmark(...undo.dataset.unmark.split(':'));
     const remove = e.target.closest('[data-remove]');
     if (remove) confirmRemove(e, ...remove.dataset.remove.split(':'));
-    const give = e.target.closest('[data-award]');
-    if (give) award(...give.dataset.award.split(':'));
   });
   const confirm = $('#confirm-remove');
   confirm.addEventListener('toggle', (e) => {

@@ -385,13 +385,14 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       const t = Date.parse(mark.at);
       if (!(dates.get(Number(i)) <= t)) dates.set(Number(i), t);
     }
-    // Raid loot that became theirs since the reset: their raid-loot targets, and any other raid
-    // drop (an upgrade that's no one's BiS, or before WoWSims has lists). Their own targets
-    // (isOwn: crafts, dungeon drops) aren't the officers' to hand out, so they're left out
+    // Raid loot that became theirs since the reset: their raid-loot BiS targets, and whatever an
+    // officer awarded them back when the page could (BiS or not, so it can be taken back). Other raid drops
+    // (upgrades no one's BiS, picked up without an award) aren't what the council tracks (user,
+    // 2026-12-18); their own targets (isOwn: crafts, dungeon drops) aren't the officers' to hand out
     const dated = [...dates];
     const targets = new Set(cells.filter((c) => c.item && !c.own).map((c) => group(c.item)));
-    const raidLoot = (i) => targets.has(group(i)) || isRaidLoot(loot.items[i], raid, raidToken(repo, i));
-    const lockout = dated.filter(([i, t]) => t >= reset && raidLoot(i)).map(([i]) => i);
+    const counted = (i) => targets.has(group(i)) || (marked[i]?.award && isRaidLoot(loot.items[i], raid, raidToken(repo, i)));
+    const lockout = dated.filter(([i, t]) => t >= reset && counted(i)).map(([i]) => i);
 
     // key: who the row is on the page (the slug until the roster has IDs)
     // marked: their officer awards and marks, by item ID ({ at, award }); got: when each item
@@ -496,9 +497,9 @@ export function suits(row, it) {
 
 // Who could take a raid drop that no one still needs as BiS (no lists yet, or it's no one's):
 // raiders whose class can use it, in their own armour type, whose role it's for (suits), who
-// don't have it (or were just given it, so Angre stays). Not healers (they aren't on the Loot
-// Council), nor anyone it's a known loss for. The one who got the least this lockout first, then fewest BiS,
-// then the biggest upgrade. Each entry is { row, cell } as wantedBy's, the cell standing in
+// don't have it. Not healers (they aren't on the Loot Council), nor anyone it's a known loss
+// for. The one who got the least BiS this lockout first, then fewest BiS, then the biggest
+// upgrade. Each entry is { row, cell } as wantedBy's, the cell standing in
 // for the slot it would go in: { slot, upgrade, has, marked }
 export function takers(table, loot, itemId) {
   const it = loot.items[itemId];
@@ -511,10 +512,9 @@ export function takers(table, loot, itemId) {
     if (slot < 0) continue;
     const has = row.owned.has(g);
     const marked = row.marked[itemId] || null;
-    if (has && !marked?.award) continue;
-    if (!marked?.award && (row.healer || !suits(row, it))) continue;
-    const gain = has ? null : upgrade(loot, row.weights, row.weaponWorn, slot, itemId, row.set?.items[OFF_HAND]);
-    if (gain != null && gain < 0 && !marked?.award) continue;
+    if (has || row.healer || !suits(row, it)) continue;
+    const gain = upgrade(loot, row.weights, row.weaponWorn, slot, itemId, row.set?.items[OFF_HAND]);
+    if (gain != null && gain < 0) continue;
     out.push({ row, cell: { slot, has, marked, upgrade: gain } });
   }
   return out.sort((a, b) => a.row.lockout.length - b.row.lockout.length

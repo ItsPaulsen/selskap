@@ -2,10 +2,7 @@
    sheet and tooltip are the roster's. */
 
 :root {
-  /* A target's status, in its sheet: green as the site's good; orange for a want list's note
-     (a warning, not bad news, so not --warn's red). Everything still to get is --open's grey,
-     farmable or contested (user, 2026-12-18: only done stands out) */
-  --compete: #e8873a;
+  /* Everything still to get is --open's grey, farmable or contested (user, 2026-12-18) */
   /* No competition: a mid grey, lighter than the selected chip's, still under the colours */
   --open: #75777e;
   /* The line round every target: the grey at 45 % */
@@ -248,22 +245,10 @@ button.cell { cursor: pointer; }
   .loot-scroll { --grid-inset: 16px; --name-col: 104px; margin: -6px -16px 0; border-radius: 0 0 23px 23px; }
 }
 
-/* Officer actions: under a target's facts, and Tildel in an item's row */
+/* Officer actions under a target's facts (Fjern) */
 .cell-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 8px 12px; }
-/* Tildel and Angre: one size, so swapping them moves nothing: the wider word, Angre (39px),
-   with 12 a side, rounded to 64 */
-.award-btn { min-width: 64px; height: 24px; gap: 0; padding: 0 12px; background: var(--bar); color: var(--stone); }
-@media (hover: hover) and (pointer: fine) {
-  .award-btn:hover { background: color-mix(in srgb, var(--bar), #fff 12%); }
-  .award-btn.is-undo:hover { background: var(--field-hover); }
-}
-.awarded { color: var(--good); font-weight: 500; }
-/* Angre, as the logout dialog's Logg ut: the field surface with red text */
-.award-btn.is-undo { background: var(--field); color: var(--warn); }
-/* A target's Fjern takes the place of Marker som tildelt: its size, in Angre's red */
+/* A target's Fjern (an award or mark from before), in red */
 .pill-button.is-remove { color: var(--warn); }
-}
-/* An awarded row stays readable (it's what was just done), unlike the has-it rows */
 /* Bottom centre, above everything */
 .toast { inset: auto 0 24px; margin: 0 auto; padding: 10px 16px; font-size: 14px; line-height: 18px; }
 
@@ -371,14 +356,13 @@ button.cell { cursor: pointer; }
 /* Who should get it: one slim line per raider */
 /* 4 at the bottom: the last row's 40px already has 8 under its 24px button, so it's 20 down to
    the next line, as everywhere */
-.want-table { display: grid; grid-template-columns: minmax(0, 1fr) auto auto minmax(56px, max-content); padding: 0 8px 4px; }
+.want-table { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(64px, max-content); padding: 0 8px 4px; }
 .want-row { display: contents; }
 .want-row > * { display: flex; align-items: center; justify-content: flex-end; min-height: 40px; padding: 0 0 0 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .want-row > :first-child { justify-content: flex-start; padding-left: 0; }
 /* No column headings (the numbers say what they are): no line above the first */
 .want-row:first-child > * { border-top: 0; }
 .want-row__who { overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
-.want-row__state { color: var(--compete); font-size: 13px; }
 
 /* What they got: the item, and Fjern for an award or mark */
 .got-table { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 0 8px 4px; }

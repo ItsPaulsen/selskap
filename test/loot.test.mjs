@@ -514,14 +514,14 @@ test('raid drops no one has as BiS: in Denne IDen, and offered to whoever can us
   const table = lootTable({ loot: lootPlus, members: [a, b, c, warrior], seen: null, overrides, phase: 1, config, now: NOW });
   const row = (name) => table.rows.find((r) => r.member.name === name);
   assert.deepEqual(row('Ana').lockout, [200]);
-  // Cloth head 200: everyone but Ana, who has it (kept, with Angre, as she was given it);
-  // fewest items this lockout first (Cia, Dag), then fewest BiS
-  assert.deepEqual(takers(table, lootPlus, 200).map((t) => [t.row.member.name, t.cell.has]), [['Cia', false], ['Dag', false], ['Ana', true], ['Ben', false]]);
+  // Cloth head 200: everyone but Ana, who has it; fewest items this lockout first (Cia, Dag),
+  // then fewest BiS
+  assert.deepEqual(takers(table, lootPlus, 200).map((t) => [t.row.member.name, t.cell.has]), [['Cia', false], ['Dag', false], ['Ben', false]]);
   // Plate: only the warrior; not the mages, though anyone could put cloth on
   assert.deepEqual(takers(table, lootPlus, 300).map((t) => t.row.member.name), ['Dag']);
-  // A worn sighting of someone else's ring this lockout counts too (raid loot), a craft doesn't
+  // A raid drop that's not their BiS, picked up without an award, doesn't count; nor a craft
   const seen = { chars: { 3: { 210: iso(0.1), 101: iso(0.1) } } };
-  assert.deepEqual(lootTable({ loot: lootPlus, members: [c], seen, phase: 1, config, now: NOW }).rows[0].lockout, [210]);
+  assert.deepEqual(lootTable({ loot: lootPlus, members: [c], seen, phase: 1, config, now: NOW }).rows[0].lockout, []);
   // A dungeon drop worn this lockout isn't new raid loot
   const dungeon = { ...lootPlus, items: { ...lootPlus.items, 400: item({ sources: [{ kind: 'drop', zone: 5 }] }) } };
   const farmed = { chars: { 3: { 400: iso(0.1) } } };
