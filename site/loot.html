@@ -96,7 +96,7 @@
                placeholder that would go again and widen the search (loot.js phaseMenu) -->
           <div class="menu" id="phase-menu" hidden></div>
           <div class="popover item-suggest" id="grid-suggest" popover="manual" role="listbox" aria-label="Items"></div>
-          <div class="chips" id="armor-chips" role="group" aria-label="Filtrer på armour"></div>
+          <div class="chips" id="status-chips" role="group" aria-label="Vis bare" hidden></div>
         </div>
         <p class="loot-note" id="loot-note" hidden></p>
         <!-- Where the gear and BiS come from (the BiS heading's info
@@ -125,12 +125,6 @@
       <!-- Who the grid leaves out (specs WoWSims has no weights for yet): reference, so under it,
            as the front page's line under its list (loot.js renderGridNote) -->
       <p class="meta" id="loot-meta" hidden></p>
-      <!-- The colours, floating at the bottom (Loot Council only): each one shows only its
-           cells (the rest dim), a second click shows all again (loot.js, statusBarInit) -->
-      <div class="status-bar" role="toolbar" aria-label="Vis bare" hidden>
-        <button class="status-bar__chip" type="button" data-status="competition" aria-pressed="false"><i class="dot dot--competition"></i>Konkurranse</button>
-        <button class="status-bar__chip" type="button" data-status="override" aria-pressed="false"><i class="dot dot--override"></i>Endret</button>
-      </div>
     </div>
   </main>
 

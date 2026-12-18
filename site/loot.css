@@ -221,53 +221,12 @@ button.cell { cursor: pointer; }
   background: var(--override);
 }
 
-/* The colours, floating 16 above the bottom, centred: frosted as the item tooltip, a chip per
-   colour that shows only its cells (loot.js). The page leaves room under the grid for it */
-.loot:has(.status-bar:not([hidden])) { padding-bottom: 56px; }
-.status-bar {
-  position: fixed;
-  z-index: 20;
-  bottom: calc(16px + env(safe-area-inset-bottom));
-  left: 50%;
-  translate: -50% 0;
-  display: flex;
-  gap: 2px;
-  max-width: calc(100vw - 32px);
-  padding: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  box-shadow: var(--shadow-card);
-}
-.status-bar[hidden] { display: none; }
-.status-bar::-webkit-scrollbar { display: none; }
-.status-bar__chip { display: inline-flex; flex: none; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 10px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 500 13px/16px var(--sans); white-space: nowrap; cursor: pointer; transition: background 150ms var(--ease), color 150ms var(--ease); }
-@media (hover: hover) and (pointer: fine) {
-  .status-bar__chip:hover { background: var(--field); color: var(--bone); }
-}
-.status-bar__chip[aria-pressed="true"] { background: var(--field-hover); color: var(--bone); }
-.status-bar__chip:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-/* Phones: tighter, so all four fit at 375; away while the search is in use (it sat over the
-   list, just above the keyboard) */
-@media (max-width: 639px) {
-  .loot:has(#grid-search:focus) .status-bar { display: none; }
-  .status-bar { gap: 0; }
-  .status-bar__chip { gap: 6px; padding: 0 8px 0 7px; font-size: 12px; }
-  .status-bar__chip .dot { width: 8px; height: 8px; }
-}
 /* A chip picked: its cells stay, the rest dim as a search dims them. A done cell, dimmed already,
    lights for an Endret mark or a search hit */
 .loot-grid[data-status="competition"] .cell:not(.cell--competition),
 .loot-grid[data-status="override"] .cell:not(.is-override) { opacity: 0.2; }
 .loot-grid[data-status="override"] .cell--obtained.is-override,
 .loot-grid.is-searching .cell--obtained.is-hit { opacity: 1; }
-.dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 999px; background: var(--field-hover); }
-.dot--competition { background: var(--open); }
-.dot--override { background: var(--override); }
 
 /* A target's sheet: what it is, then everyone who wants it */
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; padding: 4px 8px 12px; font-size: 14px; line-height: 20px; }

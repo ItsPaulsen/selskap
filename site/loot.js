@@ -35,12 +35,8 @@ const PHASE_KEY = 'loot-phase';
 
 // byBis: the grid furthest along first (the Score heading turned on), else by armour and class
 // (the default, user 2026-12-17: plate, mail, leather, cloth, as officers read loot)
-// status: the status bar's colour picked ('' for all; Loot Council only)
-const state = { phase: null, search: '', armor: '', status: '', byBis: false, lockoutOpen: false };
-// The armour each class wears at max level: the grid's groups and filter (what raiders compete
-// over), heaviest first
-const ARMOR = { 1: 'Plate', 2: 'Plate', 3: 'Mail', 7: 'Mail', 4: 'Leather', 11: 'Leather', 5: 'Cloth', 8: 'Cloth', 9: 'Cloth' };
-const ARMORS = ['Plate', 'Mail', 'Leather', 'Cloth'];
+// status: the chip picked under the search ('' for all, 'competition', 'override'; while raiding)
+const state = { phase: null, search: '', status: '', byBis: false, lockoutOpen: false };
 // Classes by armour, so those who compete for the same pieces sit together: warrior, paladin,
 // hunter, shaman, rogue, druid, mage, warlock, priest; by name within a class
 const CLASS_ORDER = [1, 2, 3, 7, 4, 11, 8, 9, 5];
@@ -328,8 +324,7 @@ const STATUS_EMPTY = {
 const inStatus = (c) => (state.status === 'override' ? Boolean(c.override) : c.status === state.status);
 // With a colour picked, only the raiders who have one of it
 const shownRows = () => {
-  const rows = table.rows.filter((r) => inGrid(r) && searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)
-    && (!state.status || r.cells.some(inStatus))).sort(gridOrder);
+  const rows = table.rows.filter((r) => inGrid(r) && searchMatch(r) && (!state.status || r.cells.some(inStatus))).sort(gridOrder);
   return state.status === 'competition' && !state.byBis ? byRivals(rows) : rows;
 };
 // Konkurranse picked: rivals under each other (user, 2026-12-18). Each raider's contested items;
@@ -369,24 +364,32 @@ function bisCell(r) {
 // Stand-in weights (mage, warlock) get no icon by the number: the Score heading's info says so
 // (user, 2026-12-18)
 
-// The chips: all, then each armour type the search leaves someone in (a type with none drops
-// out, unless it's the one selected)
-function renderArmorChips() {
+// The chips under the search, while raiding (user, 2026-12-18: in place of the armour chips
+// and the floating status bar): all, Konkurranse (contested items lit, the rest dimmed, rivals
+// under each other) and Endret (an officer's targets). A chip with nothing to show drops out,
+// unless it's the one picked
+const STATUS_CHIPS = [['', 'Alle'], ['competition', 'Konkurranse'], ['override', 'Endret']];
+function renderStatusChips() {
+  const root = $('#status-chips');
   const hits = table.rows.filter((r) => inGrid(r) && searchMatch(r));
-  const root = $('#armor-chips');
-  root.hidden = !hits.length;
-  root.innerHTML = [['', 'Alle'], ...ARMORS.map((a) => [a, a])].map(([value, label]) => {
-    const n = value ? hits.filter((r) => ARMOR[r.member.classId] === value).length : hits.length;
-    if (value && !n && value !== state.armor) return '';
-    return `<button class="chip" type="button" data-armor="${value}" aria-pressed="${state.armor === value}">${label}</button>`;
+  root.hidden = !raiding() || !hits.length;
+  if (root.hidden) return;
+  root.innerHTML = STATUS_CHIPS.map(([value, label]) => {
+    const some = !value || hits.some((r) => r.cells.some((c) => (value === 'override' ? c.override : c.status === value)));
+    if (!some && value !== state.status) return '';
+    return `<button class="chip" type="button" data-status="${value}" aria-pressed="${state.status === value}">${label}</button>`;
   }).join('');
+}
+
+function pickStatus(status) {
+  state.status = status;
+  renderStatusChips();
+  renderGrid();
 }
 
 function setSearch(value) {
   state.search = value;
-  // An armour filter with nothing left for this search would leave an empty grid: back to all
-  if (state.armor && !table.rows.some((r) => searchMatch(r) && ARMOR[r.member.classId] === state.armor)) state.armor = '';
-  renderArmorChips();
+  renderStatusChips();
   renderGrid();
 }
 
@@ -551,13 +554,17 @@ function gridSearchInit() {
     input.focus();
     input.select();
   });
-  const chips = $('#armor-chips');
+  const chips = $('#status-chips');
   chips.addEventListener('click', (e) => {
-    const chip = e.target.closest('[data-armor]');
-    if (!chip) return;
-    state.armor = chip.dataset.armor;
-    renderArmorChips();
-    renderGrid();
+    const chip = e.target.closest('[data-status]');
+    if (chip) pickStatus(chip.dataset.status);
+  });
+  // Esc shows all again, unless it's closing something (a sheet, a menu, a popover) or the
+  // search field (which clears itself)
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !state.status || document.querySelector('dialog[open], :popover-open')) return;
+    if (e.target.closest?.('input, textarea, select')) return;
+    pickStatus('');
   });
   dragScroll(chips);
 }
@@ -584,29 +591,6 @@ function renderNote() {
 // The grid's edge fade (dragScroll's), for after it's drawn: a search can change its width
 let gridFade = () => {};
 
-// The status bar (Loot Council only): one colour at a time lights its cells and dims the rest
-// (as the search does, and together with it), and leaves out the raiders without any; the
-// same one again, or Esc, shows all
-function statusBarInit() {
-  const bar = $('.status-bar');
-  const pick = (status) => {
-    state.status = status;
-    bar.querySelectorAll('[data-status]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.status === status)));
-    renderGrid();
-  };
-  bar.addEventListener('click', (e) => {
-    const chip = e.target.closest('[data-status]');
-    if (chip) pick(state.status === chip.dataset.status ? '' : chip.dataset.status);
-  });
-  // Esc shows all again, unless it's closing something (a sheet, a menu, a popover) or the
-  // search field (which clears itself)
-  addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !state.status || document.querySelector('dialog[open], :popover-open')) return;
-    if (e.target.closest?.('input, textarea, select')) return;
-    pick('');
-  });
-}
-
 // Under the grid, as the front page's line under its list: who isn't in it. Healers are left out
 // on purpose (user, 2026-12-18); anyone else only for want of a BiS list
 function renderGridNote() {
@@ -621,7 +605,6 @@ function renderGridNote() {
 function renderGrid() {
   requestAnimationFrame(() => gridFade());
   renderGridNote();
-  $('.status-bar').hidden = !raiding();
   const grid = $('#loot-grid');
   if (!table.rows.length) {
     grid.innerHTML = `<tbody><tr><td class="loot-empty">Ingen raidere på level ${config.maxLevel || 60} ennå.</td></tr></tbody>`;
@@ -986,7 +969,7 @@ const refreshSheet = () => $('#cell-sheet').open && sheetAt && renderSheet();
 
 function render() {
   renderLockout();
-  renderArmorChips();
+  renderStatusChips();
   renderNote();
   renderGrid();
   refreshSheet();
@@ -1136,7 +1119,6 @@ async function init() {
   state.phase = raiding() && raidPhases().includes(saved) ? saved : actingPhase();
   phaseMenu();
   gridSearchInit();
-  statusBarInit();
   // An old link to the item dropped view (?drop): the page has one view now
   if (location.search === '?drop') history.replaceState(null, '', location.pathname);
   infoPopover(() => document.querySelector('[popovertarget="bis-info"]'), $('#bis-info'), bisInfo);
