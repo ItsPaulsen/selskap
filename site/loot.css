@@ -8,6 +8,8 @@
   --compete: #e8873a;
   /* No competition: a mid grey, lighter than the selected chip's, still under the colours */
   --open: #75777e;
+  /* The line round what's still to get (and a done cell dimmed by a filter): the grey at 45 % */
+  --frame-quiet: color-mix(in srgb, var(--open) 45%, transparent);
   /* Set by an officer: a purple as strong as those (the site's accent, --bar, is the brand yellow) */
   --override: #a56ef0;
 }
@@ -201,7 +203,7 @@ button.cell { cursor: pointer; }
    get, contested or farmable, has a 1px grey line and no layer, the picture the same 24 inside
    (1px border + 1px padding; user, 2026-12-18: the grid should scan as done or not). The status
    bar still picks out Konkurranse */
-.cell--target { --frame: color-mix(in srgb, var(--open) 45%, transparent); }
+.cell--target { --frame: var(--frame-quiet); }
 .cell--target .icon { position: relative; padding: 1px; border: 1px solid var(--frame); background-size: 116%; background-origin: content-box; background-clip: content-box; transition: border-color 150ms var(--ease); }
 .cell--obtained { --frame: color-mix(in srgb, var(--good) 85%, transparent); }
 .cell--obtained .icon { padding: 0; border-width: 2px; }
@@ -266,6 +268,17 @@ button.cell { cursor: pointer; }
 .loot-grid[data-status="obtained"] .cell:not(.cell--obtained),
 .loot-grid[data-status="competition"] .cell:not(.cell--competition),
 .loot-grid[data-status="override"] .cell:not(.is-override) { opacity: 0.2; }
+/* Dimmed, a done cell loses its green too and reads as the grey ones, so only what the filter or
+   search picked out has colour (user, 2026-12-18) */
+.loot-grid[data-status="competition"] .cell--obtained,
+.loot-grid[data-status="override"] .cell--obtained:not(.is-override),
+.loot-grid.is-searching .cell--obtained:not(.is-hit) { --frame: var(--frame-quiet); }
+.loot-grid[data-status="competition"] .cell--obtained .icon,
+.loot-grid[data-status="override"] .cell--obtained:not(.is-override) .icon,
+.loot-grid.is-searching .cell--obtained:not(.is-hit) .icon { padding: 1px; border-width: 1px; }
+.loot-grid[data-status="competition"] .cell--obtained .icon::after,
+.loot-grid[data-status="override"] .cell--obtained:not(.is-override) .icon::after,
+.loot-grid.is-searching .cell--obtained:not(.is-hit) .icon::after { content: none; }
 .dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 999px; background: var(--field-hover); }
 .dot--obtained { background: var(--good); }
 .dot--competition { background: var(--open); }
