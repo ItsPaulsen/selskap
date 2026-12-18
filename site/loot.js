@@ -227,7 +227,8 @@ function phaseMenu() {
 
 // ── Lockout ────────────────────────────────────────────────────────────────
 function renderLockout() {
-  const rows = table.rows.filter((r) => r.lockout.length).sort(byClass);
+  // Not healers: they aren't on the Loot Council (user, 2026-12-18)
+  const rows = table.rows.filter((r) => r.lockout.length && !r.healer).sort(byClass);
   // Only once someone has got something this lockout (and the item history is there)
   $('#loot-lockout').hidden = !rows.length;
   if (!rows.length) return;
