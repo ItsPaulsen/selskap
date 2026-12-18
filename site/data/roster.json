@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-18T09:18:24.156Z",
- "checkedAt": "2026-12-18T09:18:24.156Z",
+ "updatedAt": "2026-12-18T10:18:23.987Z",
+ "checkedAt": "2026-12-18T10:18:23.987Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3165,8 +3165,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +5",
+     "enchantId": 904,
      "set": null,
      "ilvl": 63,
      "icon": "133440"
@@ -5188,7 +5188,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T09:18:20.047Z",
+    "at": "2026-12-18T10:18:20.445Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14053,6 +14053,19 @@
      "icon": "237431"
     },
     {
+     "slot": "TRINKET_2",
+     "id": 280766,
+     "name": "Satchel of Potions",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 33,
+     "icon": "133633"
+    },
+    {
      "slot": "BACK",
      "id": 5542,
      "name": "Pearl-clasped Cloak",
@@ -19334,7 +19347,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T09:18:20.047Z",
+    "at": "2026-12-18T10:18:20.444Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22995,7 +23008,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T09:18:20.047Z",
+    "at": "2026-12-18T10:18:20.445Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24365,7 +24378,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T09:18:20.047Z",
+    "at": "2026-12-18T10:18:20.445Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27921,7 +27934,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T09:18:20.047Z",
+    "at": "2026-12-18T10:18:20.444Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29019,7 +29032,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Soulforge Armor (4/8)",
+     "set": "Soulforge Armor (6/8)",
      "ilvl": 65,
      "modelSlot": 3,
      "icon": "135041",
@@ -29042,18 +29055,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 14624,
-     "name": "Deathbone Chestplate",
+     "id": 12628,
+     "name": "Demon Forged Breastplate",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Defense +4 and Stamina +10",
-     "enchantId": 8719,
-     "set": "Deathbone Guardian (3/5)",
-     "ilvl": 61,
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 57,
      "modelSlot": 5,
-     "icon": "132637",
-     "display": 21236
+     "icon": "132741",
+     "display": 13174
     },
     {
      "slot": "WAIST",
@@ -29064,7 +29077,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Soulforge Armor (4/8)",
+     "set": "Soulforge Armor (6/8)",
      "ilvl": 65,
      "modelSlot": 6,
      "icon": "132500",
@@ -29072,18 +29085,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 14623,
-     "name": "Deathbone Legguards",
+     "id": 226988,
+     "name": "Soulforge Legguards",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Defense +4 and Stamina +10",
-     "enchantId": 8719,
-     "set": "Deathbone Guardian (3/5)",
-     "ilvl": 61,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
+     "set": "Soulforge Armor (6/8)",
+     "ilvl": 66,
      "modelSlot": 7,
      "icon": "134584",
-     "display": 21237
+     "display": 684422
     },
     {
      "slot": "FEET",
@@ -29094,7 +29107,7 @@
      "subclass": "Plate",
      "enchant": "Defense +4 and Stamina +10",
      "enchantId": 8719,
-     "set": "Soulforge Armor (4/8)",
+     "set": "Soulforge Armor (6/8)",
      "ilvl": 60,
      "modelSlot": 8,
      "icon": "132584",
@@ -29109,7 +29122,7 @@
      "subclass": "Plate",
      "enchant": "Defense +9",
      "enchantId": 8214,
-     "set": "Soulforge Armor (4/8)",
+     "set": "Soulforge Armor (6/8)",
      "ilvl": 65,
      "modelSlot": 9,
      "icon": "132613",
@@ -29117,18 +29130,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 14622,
-     "name": "Deathbone Gauntlets",
-     "quality": "RARE",
+     "id": 226990,
+     "name": "Soulforge Handguards",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Defense +4 and Stamina +10",
-     "enchantId": 8719,
-     "set": "Deathbone Guardian (3/5)",
-     "ilvl": 61,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
+     "set": "Soulforge Armor (6/8)",
+     "ilvl": 55,
      "modelSlot": 10,
-     "icon": "132962",
-     "display": 23404
+     "icon": "132953",
+     "display": 684420
     },
     {
      "slot": "FINGER_1",
