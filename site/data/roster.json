@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-18T18:57:06.372Z",
- "checkedAt": "2026-12-18T18:57:06.372Z",
+ "updatedAt": "2026-12-18T19:18:51.134Z",
+ "checkedAt": "2026-12-18T19:18:51.134Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1752,7 +1752,7 @@
    "id": 169062166,
    "name": "Avls Stut",
    "slug": "avls-stut",
-   "level": 38,
+   "level": 39,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -5181,7 +5181,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T18:56:58.628Z",
+    "at": "2026-12-18T19:18:25.624Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -5550,7 +5550,7 @@
    "id": 48366544,
    "name": "Ekta Kriger",
    "slug": "ekta-kriger",
-   "level": 49,
+   "level": 50,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -5900,7 +5900,7 @@
    "id": 117456053,
    "name": "Ekta Pus",
    "slug": "ekta-pus",
-   "level": 49,
+   "level": 50,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -13083,7 +13083,7 @@
    "id": 14772295,
    "name": "Grimgors Ardboyz",
    "slug": "grimgors-ardboyz",
-   "level": 41,
+   "level": 42,
    "classId": 1,
    "raceId": 2,
    "rank": 3,
@@ -15553,6 +15553,232 @@
      [
       6346,
       45118
+     ]
+    ]
+   }
+  },
+  {
+   "id": 195290220,
+   "name": "Inpain Suffering",
+   "slug": "inpain-suffering",
+   "level": 18,
+   "classId": 5,
+   "raceId": 5,
+   "rank": 3,
+   "gear": [
+    {
+     "slot": "SHIRT",
+     "id": 53,
+     "name": "Neophyte's Shirt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 4,
+     "icon": "135005",
+     "display": 8370
+    },
+    {
+     "slot": "CHEST",
+     "id": 286978,
+     "name": "Rotmender's Garb",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Rotmender's Raiment (3/5)",
+     "ilvl": 23,
+     "modelSlot": 5,
+     "icon": "135008",
+     "display": 10094
+    },
+    {
+     "slot": "WAIST",
+     "id": 286980,
+     "name": "Rotmender's Sash",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Rotmender's Raiment (3/5)",
+     "ilvl": 22,
+     "modelSlot": 6,
+     "icon": "132500",
+     "display": 10083
+    },
+    {
+     "slot": "LEGS",
+     "id": 14119,
+     "name": "Aboriginal Loincloth of Spirit",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "modelSlot": 7,
+     "icon": "134706",
+     "display": 7821
+    },
+    {
+     "slot": "FEET",
+     "id": 195,
+     "name": "Tattered Cloth Boots",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": "Minor Speed Increase",
+     "enchantId": 911,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 8,
+     "icon": "132539",
+     "display": 10052
+    },
+    {
+     "slot": "WRIST",
+     "id": 14122,
+     "name": "Ritual Bands of Spirit",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "modelSlot": 9,
+     "icon": "132609",
+     "display": 10939
+    },
+    {
+     "slot": "HANDS",
+     "id": 286979,
+     "name": "Rotmender's Gloves",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Rotmender's Raiment (3/5)",
+     "ilvl": 22,
+     "modelSlot": 10,
+     "icon": "132956",
+     "display": 12615
+    },
+    {
+     "slot": "BACK",
+     "id": 15501,
+     "name": "Outrunner's Cloak of the Owl",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "modelSlot": 16,
+     "icon": "133765",
+     "display": 26991
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 15444,
+     "name": "Staff of Orgrimmar",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Staff",
+     "enchant": "Revelation",
+     "enchantId": 8217,
+     "set": null,
+     "ilvl": 18,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135225",
+     "display": 28228
+    },
+    {
+     "slot": "RANGED",
+     "id": 11288,
+     "name": "Greater Magic Wand",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Wand",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "icon": "135144"
+    }
+   ],
+   "ilvl": null,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6940/108/195290220-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/108/195290220-avatar.jpg",
+   "spec": {
+    "name": "Shadow Magic",
+    "trees": "Shadow Magic 10, Discipline 2"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Shadow Magic",
+     "points": {
+      "Shadow Magic": 10,
+      "Discipline": 2
+     },
+     "taken": {
+      "135359": 2,
+      "135360": 2,
+      "135363": 5,
+      "135380": 2,
+      "142597": 1
+     }
+    }
+   ],
+   "look": {
+    "race": 5,
+    "female": true,
+    "custom": [
+     [
+      63,
+      986
+     ],
+     [
+      64,
+      991
+     ],
+     [
+      65,
+      1015
+     ],
+     [
+      66,
+      1027
+     ],
+     [
+      67,
+      1041
+     ],
+     [
+      535,
+      5337
+     ],
+     [
+      559,
+      6275
+     ],
+     [
+      568,
+      6524
+     ],
+     [
+      6347,
+      45122
      ]
     ]
    }
@@ -19329,7 +19555,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T18:56:58.628Z",
+    "at": "2026-12-18T19:18:25.624Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20467,8 +20693,8 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 275000,
-     "name": "Zarmok's Plated Signet",
+     "id": 275044,
+     "name": "Bloodsport Band",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -20476,7 +20702,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 45,
-     "icon": "133359"
+     "icon": "133346"
     },
     {
      "slot": "FINGER_2",
@@ -20549,18 +20775,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 10835,
-     "name": "Crest of Supremacy",
+     "id": 17705,
+     "name": "Thrash Blade",
      "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Shield",
+     "itemClass": 2,
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 56,
-     "modelSlot": 14,
-     "icon": "134950",
-     "display": 18697
+     "ilvl": 53,
+     "modelSlot": 22,
+     "icon": "135346",
+     "display": 29769
     },
     {
      "slot": "RANGED",
@@ -20595,37 +20821,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/201/6873801-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/201/6873801-avatar.jpg",
    "spec": {
-    "name": "Protection",
-    "trees": "Protection 32, Fury 14"
+    "name": "Fury",
+    "trees": "Fury 34, Arms 12"
    },
    "talents": [
     {
      "active": true,
-     "name": "Protection",
-     "points": {
-      "Protection": 32,
-      "Fury": 14
-     },
-     "taken": {
-      "135462": 4,
-      "135468": 5,
-      "135470": 5,
-      "135490": 1,
-      "135492": 3,
-      "135493": 5,
-      "135495": 2,
-      "135496": 1,
-      "135497": 1,
-      "135500": 3,
-      "135501": 1,
-      "135502": 2,
-      "135506": 5,
-      "135507": 5,
-      "142602": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Fury",
      "points": {
       "Fury": 34,
@@ -20650,6 +20851,31 @@
       "135508": 2,
       "142603": 1,
       "145966": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Protection",
+     "points": {
+      "Protection": 32,
+      "Fury": 14
+     },
+     "taken": {
+      "135462": 4,
+      "135468": 5,
+      "135470": 5,
+      "135490": 1,
+      "135492": 3,
+      "135493": 5,
+      "135495": 2,
+      "135496": 1,
+      "135497": 1,
+      "135500": 3,
+      "135501": 1,
+      "135502": 2,
+      "135506": 5,
+      "135507": 5,
+      "142602": 3
      }
     }
    ],
@@ -23002,7 +23228,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T18:56:58.628Z",
+    "at": "2026-12-18T19:18:25.624Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24376,7 +24602,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T18:56:58.628Z",
+    "at": "2026-12-18T19:18:25.624Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26608,19 +26834,6 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 22433,
-     "name": "Don Mauricio's Band of Domination",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 63,
-     "icon": "133358"
-    },
-    {
-     "slot": "FINGER_2",
      "id": 12545,
      "name": "Eye of Orgrimmar",
      "quality": "RARE",
@@ -26631,6 +26844,19 @@
      "set": null,
      "ilvl": 60,
      "icon": "133347"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 22339,
+     "name": "Rune Band of Wizardry",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 63,
+     "icon": "133377"
     },
     {
      "slot": "TRINKET_1",
@@ -26921,7 +27147,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9273,
+   "score": 0.9276,
    "scoreStandIn": true,
    "sim": "warlock/dps"
   },
@@ -27920,7 +28146,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T18:56:58.628Z",
+    "at": "2026-12-18T19:18:25.624Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29971,7 +30197,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T18:56:58.628Z",
+    "at": "2026-12-18T19:18:25.624Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -35808,7 +36034,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T18:56:58.628Z",
+    "at": "2026-12-18T19:18:25.624Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37703,113 +37929,6 @@
  },
  "levelLog": [
   {
-   "at": "2026-12-17T15:18:27.345Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrow-vaulter": 60,
-    "arrtryne-daddystate": 60,
-    "avls-stut": 37,
-    "baal-roch": 37,
-    "beef-earthwhisper": 60,
-    "belobog-artavazda": 60,
-    "bikso-corpserun": 60,
-    "brus-pulver": 60,
-    "brus-pulvern": 51,
-    "daewood-talg": 31,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 46,
-    "ekta-pus": 46,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "etisham-eti": 10,
-    "ex-feris": 37,
-    "ex-lue": 35,
-    "ex-nocte": 27,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 57,
-    "faxe-kandi": 30,
-    "fez-bank": 5,
-    "fez-kriger": 21,
-    "fezeles-il": 60,
-    "flexi-jr": 60,
-    "frelseren-durek": 58,
-    "frosted-inflames": 13,
-    "fry-rice": 60,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 27,
-    "gnar-jungle": 46,
-    "grieg-orius": 46,
-    "grimgors-ardboyz": 40,
-    "grisner-lifestomper": 60,
-    "gul-vik": 33,
-    "gull-salami": 46,
-    "henth-eh": 60,
-    "hj%C3%B8rdis-skaar": 20,
-    "hvetemel-gibson": 31,
-    "iwearcape-irl": 60,
-    "jax-farming": 27,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 60,
-    "kassa-novus": 60,
-    "kefir-peon": 60,
-    "kefir-warrior": 60,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "kose-ku": 12,
-    "kug-ost": 60,
-    "lib-nes": 53,
-    "lib-nis": 60,
-    "lifeline-northern": 23,
-    "longines-conquest": 28,
-    "l%C3%B8nne-bue": 34,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 27,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 56,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 52,
-    "morgana-skullflame": 60,
-    "orcer-ikkee": 53,
-    "paladin-haugen": 35,
-    "penth-eh": 8,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 60,
-    "quezter-forever": 21,
-    "ransol-einherjar": 60,
-    "ranzol-einherjar": 23,
-    "ravi-%C3%A5li": 60,
-    "re-sources": 1,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 60,
-    "senpraks-hammer": 40,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "testo-drylar": 41,
-    "the-magerage": 60,
-    "thelonesome-traveler": 60,
-    "thelonesome-walker": 32,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 60,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "tsar-ill": 6,
-    "wayover-time": 60,
-    "went-raw": 54,
-    "your-future": 60
-   }
-  },
-  {
    "at": "2026-12-17T19:18:28.463Z",
    "levels": {
     "amaokse-ku%C3%A5": 60,
@@ -38392,6 +38511,114 @@
     "henth-eh": 60,
     "hj%C3%B8rdis-skaar": 20,
     "hvetemel-gibson": 31,
+    "iwearcape-irl": 60,
+    "jax-farming": 27,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 60,
+    "kassa-novus": 60,
+    "kefir-peon": 60,
+    "kefir-warrior": 60,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "kose-ku": 12,
+    "kug-ost": 60,
+    "lib-nes": 55,
+    "lib-nis": 60,
+    "lifeline-northern": 24,
+    "longines-conquest": 32,
+    "l%C3%B8nne-bue": 35,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 56,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 52,
+    "morgana-skullflame": 60,
+    "orcer-ikkee": 54,
+    "paladin-haugen": 35,
+    "penth-eh": 8,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 60,
+    "quezter-forever": 21,
+    "ransol-einherjar": 60,
+    "ranzol-einherjar": 23,
+    "ravi-%C3%A5li": 60,
+    "re-sources": 1,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 60,
+    "senpraks-hammer": 40,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "testo-drylar": 42,
+    "the-magerage": 60,
+    "thelonesome-traveler": 60,
+    "thelonesome-walker": 32,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 60,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "tsar-ill": 6,
+    "wayover-time": 60,
+    "went-raw": 55,
+    "your-future": 60
+   }
+  },
+  {
+   "at": "2026-12-18T19:18:51.134Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrow-vaulter": 60,
+    "arrtryne-daddystate": 60,
+    "avls-stut": 39,
+    "baal-roch": 37,
+    "beef-earthwhisper": 60,
+    "belobog-artavazda": 60,
+    "bikso-corpserun": 60,
+    "brus-pulver": 60,
+    "brus-pulvern": 52,
+    "daewood-talg": 32,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 50,
+    "ekta-pus": 50,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "etisham-eti": 10,
+    "ex-feris": 37,
+    "ex-lue": 35,
+    "ex-nocte": 27,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 57,
+    "faxe-kandi": 30,
+    "fez-bank": 5,
+    "fez-kriger": 27,
+    "fezeles-il": 60,
+    "flexi-jr": 60,
+    "frelseren-durek": 58,
+    "frosted-inflames": 13,
+    "fry-rice": 60,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 27,
+    "gnar-jungle": 48,
+    "grieg-orius": 48,
+    "grimgors-ardboyz": 42,
+    "grisner-lifestomper": 60,
+    "gul-vik": 34,
+    "gull-salami": 48,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 20,
+    "hvetemel-gibson": 31,
+    "inpain-suffering": 18,
     "iwearcape-irl": 60,
     "jax-farming": 27,
     "jax-hero": 60,
