@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-18T12:18:30.751Z",
- "checkedAt": "2026-12-18T12:18:30.751Z",
+ "updatedAt": "2026-12-18T13:18:35.419Z",
+ "checkedAt": "2026-12-18T13:18:35.419Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -895,15 +895,15 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 52.9,
+     "avg": 53.5,
      "best": [
       null,
-      67,
+      66,
       79,
-      41,
-      45,
+      40,
+      44,
       null,
-      29,
+      35,
       null,
       null
      ],
@@ -5188,7 +5188,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T12:18:25.474Z",
+    "at": "2026-12-18T13:18:28.127Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -9679,18 +9679,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 14726,
-     "name": "War Paint Gloves",
+     "id": 16986,
+     "name": "Sandspire Gloves",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": "Attack Power +4 and Armor +16",
      "enchantId": 8483,
      "set": null,
-     "ilvl": null,
+     "ilvl": 25,
      "modelSlot": 10,
-     "icon": "132946",
-     "display": 22808
+     "icon": "132943",
+     "display": 28288
     },
     {
      "slot": "FINGER_1",
@@ -9781,14 +9781,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/154/76683674-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 22"
+    "trees": "Arms 23"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 22
+      "Arms": 23
      },
      "taken": {
       "135476": 1,
@@ -9801,7 +9801,7 @@
       "135485": 3,
       "135487": 3,
       "135489": 3,
-      "141974": 1
+      "141974": 2
      }
     }
    ],
@@ -13143,18 +13143,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 2870,
-     "name": "Shining Silver Breastplate",
+     "id": 1715,
+     "name": "Polished Jazeraint Armor",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": "Stamina +3 and Armor +24",
      "enchantId": 8484,
      "set": null,
-     "ilvl": 29,
+     "ilvl": 44,
      "modelSlot": 5,
-     "icon": "132750",
-     "display": 9695
+     "icon": "132631",
+     "display": 2898
     },
     {
      "slot": "WAIST",
@@ -13326,7 +13326,7 @@
      "icon": "135026"
     }
    ],
-   "ilvl": 35,
+   "ilvl": 36,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/71/14772295-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/71/14772295-avatar.jpg",
    "spec": {
@@ -19347,7 +19347,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T12:18:25.473Z",
+    "at": "2026-12-18T13:18:28.127Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23008,7 +23008,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T12:18:25.474Z",
+    "at": "2026-12-18T13:18:28.127Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24378,7 +24378,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T12:18:25.474Z",
+    "at": "2026-12-18T13:18:28.127Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27934,7 +27934,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T12:18:25.474Z",
+    "at": "2026-12-18T13:18:28.127Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -28445,18 +28445,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 14622,
-     "name": "Deathbone Gauntlets",
-     "quality": "RARE",
+     "id": 226990,
+     "name": "Soulforge Handguards",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Deathbone Guardian (1/5)",
-     "ilvl": 61,
+     "set": "Soulforge Armor (1/8)",
+     "ilvl": 55,
      "modelSlot": 10,
-     "icon": "132962",
-     "display": 23404
+     "icon": "132953",
+     "display": 684420
     },
     {
      "slot": "FINGER_1",
@@ -35765,41 +35765,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/49/2755633-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/49/2755633-avatar.jpg",
    "spec": {
-    "name": "Protection",
-    "trees": "Protection 33, Holy 13, Retribution 5"
+    "name": "Retribution",
+    "trees": "Retribution 31, Holy 12, Protection 8"
    },
    "talents": [
     {
      "active": true,
-     "name": "Protection",
-     "points": {
-      "Protection": 33,
-      "Holy": 13,
-      "Retribution": 5
-     },
-     "taken": {
-      "134820": 1,
-      "134828": 3,
-      "134830": 5,
-      "135150": 1,
-      "135151": 5,
-      "135152": 2,
-      "135153": 1,
-      "135155": 5,
-      "135157": 2,
-      "135159": 3,
-      "135161": 5,
-      "135163": 3,
-      "135234": 2,
-      "135237": 5,
-      "142623": 2,
-      "142626": 2,
-      "142627": 1,
-      "142631": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Retribution",
      "points": {
       "Retribution": 31,
@@ -35825,6 +35796,35 @@
       "135236": 5,
       "142634": 5,
       "145961": 5
+     }
+    },
+    {
+     "active": false,
+     "name": "Protection",
+     "points": {
+      "Protection": 33,
+      "Holy": 13,
+      "Retribution": 5
+     },
+     "taken": {
+      "134820": 1,
+      "134828": 3,
+      "134830": 5,
+      "135150": 1,
+      "135151": 5,
+      "135152": 2,
+      "135153": 1,
+      "135155": 5,
+      "135157": 2,
+      "135159": 3,
+      "135161": 5,
+      "135163": 3,
+      "135234": 2,
+      "135237": 5,
+      "142623": 2,
+      "142626": 2,
+      "142627": 1,
+      "142631": 3
      }
     }
    ],
@@ -35871,7 +35871,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T02:18:23.021Z",
+    "at": "2026-12-18T13:18:28.127Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36048,6 +36048,19 @@
      },
      {
       "slot": "TRINKET_1",
+      "id": 22321,
+      "name": "Heart of Wyrmthalak",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 61,
+      "icon": "134084"
+     },
+     {
+      "slot": "TRINKET_2",
       "id": 272437,
       "name": "Adaptive Combat Assistant",
       "quality": "RARE",
@@ -36058,19 +36071,6 @@
       "set": null,
       "ilvl": 65,
       "icon": "3610508"
-     },
-     {
-      "slot": "TRINKET_2",
-      "id": 13382,
-      "name": "Cannonball Runner",
-      "quality": "RARE",
-      "itemClass": 4,
-      "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
-      "set": null,
-      "ilvl": 61,
-      "icon": "133712"
      },
      {
       "slot": "BACK",
@@ -36087,19 +36087,19 @@
      },
      {
       "slot": "MAIN_HAND",
-      "id": 11809,
-      "name": "Flame Wrath",
+      "id": 13285,
+      "name": "The Blackrock Slicer",
       "quality": "RARE",
       "itemClass": 2,
-      "subclass": "Polearm",
+      "subclass": "Axe",
       "enchant": "Crusader",
       "enchantId": 1900,
       "set": null,
-      "ilvl": 56,
+      "ilvl": 58,
       "twoHand": true,
       "modelSlot": 17,
       "modelItem": 267369,
-      "icon": "135124",
+      "icon": "135581",
       "display": 730054
      },
      {
@@ -36243,7 +36243,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.8917,
+   "score": 0.8911,
    "sim": "paladin/retribution"
   },
   {
