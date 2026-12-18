@@ -29,7 +29,8 @@ const TYPE_SLOT = { 1: 'Head', 2: 'Neck', 3: 'Shoulder', 4: 'Back', 5: 'Chest', 
 const HAND_SLOT = { 1: 'Main hand', 2: 'One-hand', 3: 'Off hand', 4: 'Two-hand' };
 const RELICS = new Set([4, 5, 7]); // idol, libram, totem
 const itemSlot = (it) => (!it ? '' : it.type === 13 ? HAND_SLOT[it.hand] || 'Weapon' : it.type === 14 && RELICS.has(it.ranged) ? 'Relic' : TYPE_SLOT[it.type] || '');
-const STATUS = { obtained: 'Ferdig', competition: 'Konkurranse', open: 'Ingen konkurranse', own: 'Farmbar', none: 'Ingen BiS' };
+// No label for their own (crafts, quests, dungeon drops): the sheet's Fra says where it's from
+const STATUS = { obtained: 'Ferdig', competition: 'Konkurranse', open: 'Ingen konkurranse', none: 'Ingen BiS' };
 const PHASE_KEY = 'loot-phase';
 
 // byBis: the grid furthest along first (the Score heading turned on), else by armour and class
@@ -293,7 +294,7 @@ function targetCell(row, c, hit) {
   }
   const it = item(c.item);
   const name = it?.name || `Item ${c.item}`;
-  return `<td class="g-cell"><button class="cell cell--target cell--${c.status}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ${STATUS[c.status].toLowerCase()}`)}"><span class="icon"${iconStyle(it?.icon)}></span></button></td>`;
+  return `<td class="g-cell"><button class="cell cell--target cell--${c.status}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}${STATUS[c.status] ? `, ${STATUS[c.status].toLowerCase()}` : ''}`)}"><span class="icon"${iconStyle(it?.icon)}></span></button></td>`;
 }
 
 // ── Item search and armour filter ──────────────────────────────────────────
@@ -319,14 +320,35 @@ const inGrid = (r) => (raiding() ? Boolean(r.set) && !r.healer && r.set.phase >=
 const STATUS_EMPTY = {
   obtained: 'Ingen har BiS-items ennå.',
   competition: 'Ingen konkurrerer om noe.',
-  own: 'Ingen har farmbare items som BiS.',
   override: 'Ingen BiS er endret ennå.',
 };
 // A cell in the status bar's colour (Endret is the officer's mark, the others a cell's status)
 const inStatus = (c) => (state.status === 'override' ? Boolean(c.override) : c.status === state.status);
 // With a colour picked, only the raiders who have one of it
-const shownRows = () => table.rows.filter((r) => inGrid(r) && searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)
-  && (!state.status || r.cells.some(inStatus))).sort(gridOrder);
+const shownRows = () => {
+  const rows = table.rows.filter((r) => inGrid(r) && searchMatch(r) && (!state.armor || ARMOR[r.member.classId] === state.armor)
+    && (!state.status || r.cells.some(inStatus))).sort(gridOrder);
+  return state.status === 'competition' && !state.byBis ? byRivals(rows) : rows;
+};
+// Konkurranse picked: rivals under each other (user, 2026-12-18). Each raider's contested items;
+// the one with most first, then always the raider who shares the most of them with those
+// already placed (ties: more contested items, then the armour order), so the rows wanting the
+// same drops sit together and the grid's columns line up
+const contested = (r) => new Set(r.cells.filter((c) => c.status === 'competition').map((c) => c.item));
+function byRivals(rows) {
+  const items = new Map(rows.map((r) => [r, contested(r)]));
+  const left = [...rows];
+  const out = [];
+  const shared = new Map(rows.map((r) => [r, 0]));
+  while (left.length) {
+    const next = left.reduce((best, r) => (shared.get(r) > shared.get(best)
+      || (shared.get(r) === shared.get(best) && items.get(r).size > items.get(best).size) ? r : best));
+    out.push(next);
+    left.splice(left.indexOf(next), 1);
+    for (const r of left) for (const id of items.get(next)) if (items.get(r).has(id)) shared.set(r, shared.get(r) + 1);
+  }
+  return out;
+}
 // How far along a raider's gear is, 0 to 1: their gear's worth against BiS (gearShare), else
 // the share of BiS pieces they have
 const bisProgress = (r) => r.bis.share ?? (r.bis.of ? r.bis.have / r.bis.of : 0);
@@ -926,7 +948,7 @@ function renderSheet() {
     <dl class="facts">
       ${whoFact(row.member)}
       ${fact('Slot', SLOT_NAMES[c.slot])}
-      ${raiding() ? fact('Status', `<span class="status status--${c.status}">${STATUS[c.status]}</span>`) : ''}
+      ${raiding() && STATUS[c.status] ? fact('Status', `<span class="status status--${c.status}">${STATUS[c.status]}</span>`) : ''}
       ${fact('Fra', esc(sourceText(it) || ''))}
       ${fact('Grunnlag', esc(from))}
     </dl>`;
