@@ -321,7 +321,6 @@ const searchMatch = (r) => rowMatches(searchTerms(state.search), itemSearchNow()
 const inGrid = (r) => (raiding() ? Boolean(r.set) && !r.healer && r.set.phase >= state.phase : scored(r));
 // What the grid says when no one has the status bar's colour
 const STATUS_EMPTY = {
-  obtained: 'Ingen har BiS-items ennå.',
   competition: 'Ingen konkurrerer om noe.',
   override: 'Ingen BiS er endret ennå.',
 };
