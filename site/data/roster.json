@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-18T01:18:39.043Z",
- "checkedAt": "2026-12-18T01:18:39.043Z",
+ "updatedAt": "2026-12-18T02:18:28.202Z",
+ "checkedAt": "2026-12-18T02:18:28.202Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -556,7 +556,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T01:18:33.553Z",
+    "at": "2026-12-18T02:18:23.021Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -3710,16 +3710,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 13965,
-     "name": "Blackhand's Breadth",
-     "quality": "RARE",
+     "id": 278975,
+     "name": "Inverted Stopwatch",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133604"
+     "ilvl": 70,
+     "icon": "134377"
     },
     {
      "slot": "BACK",
@@ -3778,7 +3778,7 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 61,
+   "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/208/2236112-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/208/2236112-avatar.jpg",
    "spec": {
@@ -5188,7 +5188,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T01:18:33.553Z",
+    "at": "2026-12-18T02:18:23.021Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14189,18 +14189,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 7718,
-     "name": "Herod's Shoulder",
+     "id": 271811,
+     "name": "Clacking Carapace Spaulders",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 43,
      "modelSlot": 3,
-     "icon": "135032",
-     "display": 15575
+     "icon": "135060",
+     "display": 27160
     },
     {
      "slot": "SHIRT",
@@ -14219,19 +14219,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 273038,
-     "name": "Garb of Fallen Felbark",
-     "quality": "RARE",
+     "id": 17777,
+     "name": "Relentless Chain",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": "Attack Power +4 and Armor +16",
      "enchantId": 8483,
      "set": null,
-     "ilvl": 34,
+     "ilvl": 49,
      "modelSlot": 5,
-     "modelItem": 3288,
-     "icon": "135013",
-     "display": 16874
+     "icon": "132629",
+     "display": 24402
     },
     {
      "slot": "WAIST",
@@ -14281,18 +14280,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 15143,
-     "name": "Ghostwalker Bindings of the Bear",
-     "quality": "UNCOMMON",
+     "id": 272186,
+     "name": "Overgrown Cuffs",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Strength +7",
-     "enchantId": 927,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": null,
+     "ilvl": 43,
      "modelSlot": 9,
-     "icon": "132607",
-     "display": 3302
+     "icon": "132601",
+     "display": 736659
     },
     {
      "slot": "HANDS",
@@ -14337,19 +14336,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 273840,
-     "name": "Cursed Murloc Eye",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 29,
-     "icon": "136155"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 280766,
      "name": "Satchel of Potions",
      "quality": "UNCOMMON",
@@ -14360,6 +14346,19 @@
      "set": null,
      "ilvl": 33,
      "icon": "133633"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 273840,
+     "name": "Cursed Murloc Eye",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 29,
+     "icon": "136155"
     },
     {
      "slot": "BACK",
@@ -14407,9 +14406,9 @@
     }
    ],
    "held": {
-    "TRINKET_2": {
+    "TRINKET_1": {
      "id": 11122,
-     "since": "2026-12-15T18:18:10.455Z"
+     "since": "2026-12-18T02:18:16.051Z"
     }
    },
    "ilvl": 22,
@@ -14417,7 +14416,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/204/124211148-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 32, Restoration 10"
+    "trees": "Enhancement 32, Restoration 11, Elemental Combat 1"
    },
    "talents": [
     {
@@ -14425,10 +14424,12 @@
      "name": "Enhancement",
      "points": {
       "Enhancement": 32,
-      "Restoration": 10
+      "Restoration": 11,
+      "Elemental Combat": 1
      },
      "taken": {
       "134190": 5,
+      "134193": 1,
       "134196": 5,
       "134201": 1,
       "134202": 5,
@@ -14442,7 +14443,8 @@
       "134213": 2,
       "134214": 5,
       "134216": 3,
-      "134217": 3
+      "134217": 3,
+      "134234": 1
      }
     }
    ],
@@ -19309,7 +19311,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T01:18:33.553Z",
+    "at": "2026-12-18T02:18:23.021Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22932,7 +22934,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T01:18:33.553Z",
+    "at": "2026-12-18T02:18:23.021Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24297,7 +24299,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T01:18:33.553Z",
+    "at": "2026-12-18T02:18:23.021Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27853,7 +27855,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T01:18:33.553Z",
+    "at": "2026-12-18T02:18:23.021Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -28695,18 +28697,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 14561,
-     "name": "Prospector's Cuffs",
+     "id": 279875,
+     "name": "Spare Part Bindings",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +4",
-     "enchantId": 254,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": null,
+     "ilvl": 24,
      "modelSlot": 9,
      "icon": "132606",
-     "display": 10971
+     "display": 14618
     },
     {
      "slot": "HANDS",
@@ -35796,7 +35798,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T01:18:33.553Z",
+    "at": "2026-12-18T02:18:23.021Z",
     "gear": [
      {
       "slot": "HEAD",
