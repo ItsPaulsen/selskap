@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-18T11:18:22.090Z",
- "checkedAt": "2026-12-18T11:18:22.090Z",
+ "updatedAt": "2026-12-18T12:18:30.751Z",
+ "checkedAt": "2026-12-18T12:18:30.751Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5188,7 +5188,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T11:18:19.207Z",
+    "at": "2026-12-18T12:18:25.474Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -9791,7 +9791,6 @@
       "Arms": 22
      },
      "taken": {
-      "135475": 1,
       "135476": 1,
       "135478": 2,
       "135479": 2,
@@ -9801,7 +9800,8 @@
       "135483": 2,
       "135485": 3,
       "135487": 3,
-      "135489": 3
+      "135489": 3,
+      "141974": 1
      }
     }
    ],
@@ -19347,7 +19347,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T11:18:19.207Z",
+    "at": "2026-12-18T12:18:25.473Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20391,18 +20391,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 274758,
-     "name": "Coldmetal Guard",
-     "quality": "UNCOMMON",
+     "id": 276739,
+     "name": "Cutthroat Chestguard",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
+     "ilvl": 54,
      "modelSlot": 5,
-     "icon": "132750",
-     "display": 9695
+     "icon": "132747",
+     "display": 2968
     },
     {
      "slot": "WAIST",
@@ -23008,7 +23008,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T11:18:19.207Z",
+    "at": "2026-12-18T12:18:25.474Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24378,7 +24378,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T11:18:19.207Z",
+    "at": "2026-12-18T12:18:25.474Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27934,7 +27934,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T11:18:19.207Z",
+    "at": "2026-12-18T12:18:25.474Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29055,18 +29055,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 12628,
-     "name": "Demon Forged Breastplate",
+     "id": 14624,
+     "name": "Deathbone Chestplate",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 57,
+     "enchant": "Defense +4 and Stamina +10",
+     "enchantId": 8719,
+     "set": "Deathbone Guardian (1/5)",
+     "ilvl": 61,
      "modelSlot": 5,
-     "icon": "132741",
-     "display": 13174
+     "icon": "132637",
+     "display": 21236
     },
     {
      "slot": "WAIST",
@@ -29265,11 +29265,40 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/241/6880753-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 34, Retribution 17"
+    "trees": "Protection 35, Retribution 16"
    },
    "talents": [
     {
      "active": true,
+     "name": "Protection",
+     "points": {
+      "Protection": 35,
+      "Retribution": 16
+     },
+     "taken": {
+      "135150": 1,
+      "135151": 5,
+      "135152": 5,
+      "135153": 1,
+      "135155": 3,
+      "135157": 2,
+      "135159": 3,
+      "135161": 5,
+      "135163": 3,
+      "135230": 1,
+      "135231": 3,
+      "135233": 3,
+      "135235": 2,
+      "135236": 2,
+      "135237": 5,
+      "142626": 2,
+      "142627": 1,
+      "142630": 1,
+      "142631": 3
+     }
+    },
+    {
+     "active": false,
      "name": "Protection",
      "points": {
       "Protection": 34,
@@ -29292,35 +29321,6 @@
       "135231": 3,
       "135233": 3,
       "135235": 2,
-      "135237": 5,
-      "142626": 2,
-      "142627": 1,
-      "142630": 1,
-      "142631": 3
-     }
-    },
-    {
-     "active": false,
-     "name": "Protection",
-     "points": {
-      "Protection": 35,
-      "Retribution": 16
-     },
-     "taken": {
-      "135150": 1,
-      "135151": 5,
-      "135152": 5,
-      "135153": 1,
-      "135155": 3,
-      "135157": 2,
-      "135159": 3,
-      "135161": 5,
-      "135163": 3,
-      "135230": 1,
-      "135231": 3,
-      "135233": 3,
-      "135235": 2,
-      "135236": 2,
       "135237": 5,
       "142626": 2,
       "142627": 1,
@@ -36853,33 +36853,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 17719,
-     "name": "Inventor's Focal Sword",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 53,
-     "modelSlot": 21,
-     "icon": "135312",
-     "display": 29897
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 13029,
-     "name": "Umbral Crystal",
-     "quality": "RARE",
+     "id": 10515,
+     "name": "Torch of Retribution",
+     "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 43,
-     "modelSlot": 23,
-     "icon": "134336",
-     "display": 24122
+     "ilvl": 1,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135466",
+     "display": 11259
     },
     {
      "slot": "RANGED",
@@ -36895,7 +36881,7 @@
      "icon": "135465"
     }
    ],
-   "ilvl": 47,
+   "ilvl": 41,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/187/10922171-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/187/10922171-avatar.jpg",
    "spec": {
@@ -37769,113 +37755,6 @@
   ]
  },
  "levelLog": [
-  {
-   "at": "2026-12-17T07:18:11.855Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrow-vaulter": 60,
-    "arrtryne-daddystate": 60,
-    "avls-stut": 36,
-    "baal-roch": 37,
-    "beef-earthwhisper": 60,
-    "belobog-artavazda": 60,
-    "bikso-corpserun": 60,
-    "brus-pulver": 60,
-    "brus-pulvern": 50,
-    "daewood-talg": 30,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 45,
-    "ekta-pus": 45,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "etisham-eti": 10,
-    "ex-feris": 37,
-    "ex-lue": 35,
-    "ex-nocte": 27,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 57,
-    "faxe-kandi": 29,
-    "fez-bank": 5,
-    "fez-kriger": 21,
-    "fezeles-il": 60,
-    "flexi-jr": 60,
-    "frelseren-durek": 58,
-    "frosted-inflames": 13,
-    "fry-rice": 60,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 27,
-    "gnar-jungle": 46,
-    "grieg-orius": 46,
-    "grimgors-ardboyz": 39,
-    "grisner-lifestomper": 60,
-    "gul-vik": 33,
-    "gull-salami": 45,
-    "henth-eh": 60,
-    "hj%C3%B8rdis-skaar": 20,
-    "hvetemel-gibson": 31,
-    "iwearcape-irl": 60,
-    "jax-farming": 27,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 60,
-    "kassa-novus": 60,
-    "kefir-peon": 60,
-    "kefir-warrior": 60,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "kose-ku": 12,
-    "kug-ost": 60,
-    "lib-nes": 51,
-    "lib-nis": 60,
-    "lifeline-northern": 23,
-    "longines-conquest": 28,
-    "l%C3%B8nne-bue": 34,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 27,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 56,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 52,
-    "morgana-skullflame": 60,
-    "orcer-ikkee": 52,
-    "paladin-haugen": 35,
-    "penth-eh": 8,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 60,
-    "quezter-forever": 21,
-    "ransol-einherjar": 60,
-    "ranzol-einherjar": 21,
-    "ravi-%C3%A5li": 60,
-    "re-sources": 1,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 60,
-    "senpraks-hammer": 40,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "testo-drylar": 41,
-    "the-magerage": 60,
-    "thelonesome-traveler": 60,
-    "thelonesome-walker": 32,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 60,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "tsar-ill": 6,
-    "wayover-time": 60,
-    "went-raw": 53,
-    "your-future": 60
-   }
-  },
   {
    "at": "2026-12-17T11:18:32.958Z",
    "levels": {
