@@ -91,9 +91,9 @@ Still to do, once each exists:
   boss doesn't count for them (`scripts/parses.mjs`; each kill and each log's deaths are kept in
   `site/data/wcl.json`). Actions → *WCL query* runs one GraphQL query with the repo's keys.
 - **Loot Council:** back on `/loot` since 17 Dec 2026 (it was *Pre-BiS* while the guild geared up
-  from dungeons): targets from WoWSims' raid BiS lists, framed by status, with the status bar,
-  Tildel and Endre mål. Only specs WoWSims has raid lists and stat weights for are in the grid;
-  the rest join by themselves as WoWSims adds them. `lootZones` adds raids whose drops are
+  from dungeons): targets from WoWSims' raid BiS lists, what they have dimmed, the Konkurranse
+  and Endret chips, and Endre mål. No awarding on the page: the fetch sees who got what. Specs
+  without a raid list join by themselves as WoWSims adds them. `lootZones` adds raids whose drops are
   officer loot without parses on the site (`["Onyxia's Lair"]`, by WoWSims' name). Specs WoWSims
   has no raid list for (Balance; Elemental as a fallback) take Wowhead's BiS guides
   (`scripts/guides.mjs`, read daily into `data/guides.json`); a WoWSims raid list wins once it's there.
