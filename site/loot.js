@@ -202,7 +202,7 @@ function bisInfo(pop) {
       <dt>BiS</dt>
       <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a>${esc(stop(loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''))}${table?.rows.some((r) => r.set?.source === 'wowhead') ? ' Specs WoWSims ikke har raid-lister for ennå (healere, Elemental, Balance): Wowheads BiS-guider.' : ''}</dd>
       <dt>Score</dt>
-      <dd>Hvor nær gearet er BiS, etter WoWSims' stat weights. Uten enchants og trinkets. Specs uten weights (healere) viser antall BiS-items.${table?.rows.some((r) => r.weights?.standIn) ? ' Med ⓘ: Claudes egne vekter, til WoWSims har sine.' : ''}</dd>
+      <dd>Hvor nær gearet er BiS, etter WoWSims' stat weights. Uten enchants, trinkets og settbonuser. Specs uten weights (healere) viser antall BiS-items.${table?.rows.some((r) => r.weights?.standIn) ? ' Med ⓘ: Claudes egne vekter, til WoWSims har sine.' : ''}</dd>
     </dl>`;
 }
 

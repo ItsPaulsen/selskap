@@ -12,7 +12,7 @@
 // Slots are WoWSims' order, the same as GEAR_SLOTS (HEAD … RANGED).
 
 import { GEAR_SLOTS, isRaider, atMaxLevel, roleOf, raidRole, specName, outOfRoleGear } from './officer-rules.mjs';
-import { pickSet, setWords, wowsimsSpec, itemGroup, raidToken, PRE_RAID } from './loot-specs.mjs';
+import { pickSet, setWords, wowsimsSpec, itemGroup, raidToken, simRole, PRE_RAID } from './loot-specs.mjs';
 
 const DAY = 864e5;
 export const RING_SLOTS = [10, 11];
@@ -118,15 +118,15 @@ export function score(item, weights, slot) {
 // rather than the slot, so it reads like a sim's gain (a slot alone made +20 % of a ring look
 // huge) and compares across slots: a weapon counts for more than a ring. Rings and trinkets
 // replace the weaker of the two worn; weapons compare as a set, a two-hander against main and
-// off hand together. Null for trinkets and set pieces (weights can't value a proc or a set
-// bonus), and whenever the slot's items or the weights are unknown. A worn item WoWSims
+// off hand together. Set pieces by their own stats, the set bonus left out (as WoWSims' gear
+// picker ranks them; user, 2026-12-18). Null for trinkets (weights can't value their use or proc), and whenever the slot's items or the weights are unknown. A worn item WoWSims
 // doesn't know (a quest reward it skipped) is left out of the total. A one-hander for someone
 // wearing a two-hander comes with pairOff, their BiS off hand: a one-hander alone against a
 // two-hander reads as a big loss (Tore: Deathbringer −12 % against The Unstoppable Force, 2026-12-18)
 // when the list means it with an off hand
 export function upgrade(loot, weights, worn, slot, targetId, pairOff = 0) {
   const target = loot.items[targetId];
-  if (!target || !weights || target.type === TYPE_TRINKET || target.set) return null;
+  if (!target || !weights || target.type === TYPE_TRINKET) return null;
   const item = (s) => (worn[s] ? loot.items[worn[s]] : null);
   const known = (s) => !worn[s] || Boolean(loot.items[worn[s]]);
   const value = (s, it = item(s)) => (it ? score(it, weights, s) : 0);
@@ -443,6 +443,8 @@ export function wantedBy(table, loot, itemId) {
   const g = itemGroup(loot.source.repo, itemId);
   const out = [];
   for (const row of table.rows) {
+    // Healers aren't on the Loot Council
+    if (row.healer) continue;
     const cell = row.cells.find((c) => c.item && itemGroup(loot.source.repo, c.item) === g && !c.has) ||
       row.cells.find((c) => c.item && itemGroup(loot.source.repo, c.item) === g);
     if (cell) out.push({ row, cell });
@@ -467,9 +469,35 @@ export function targetItems(table) {
   return [...counts.values()];
 }
 
+// Whether an item is for a raider's role, by its stats (Blizzard's stat indexes, loot.stats):
+// tank stats (Defense, Block, Dodge, Parry) only for tanks; spell power with no physical stats
+// for those whose weights value spell damage (casters, and Enhancement or Retribution where
+// WoWSims weighs it); physical stats or a melee weapon's DPS only for those who value them
+// (user, 2026-12-18); a wand or bow with no stats is left to the class rules
+const TANK_STATS = [22, 23, 24, 25, 26];
+const SPELL_STATS = [5, 6, 7, 8, 9, 10, 11];
+const PHYSICAL_STATS = [0, 1, 14, 15];
+const ANY_ROLE = new Set([2, 27, 28, 29, 32, 33, 34, 35, 36]);
+export function suits(row, it) {
+  const has = (list) => list.some((s) => it?.stats?.[s] > 0);
+  const tank = simRole(row.spec?.folder) === 'tank';
+  if (has(TANK_STATS)) return tank;
+  const w = row.weights;
+  if (!w) return true;
+  const values = (list) => list.some((s) => (w.stats[s] || 0) > 0);
+  const physical = has(PHYSICAL_STATS) || (it?.dps && it.type === 13 && !has(SPELL_STATS));
+  if (has(SPELL_STATS) && !physical) return values([5]) || SPELL_STATS.some((s) => (w.stats[s] || 0) > 0);
+  if (physical) return tank || values(PHYSICAL_STATS) || (w.mainHandDps || 0) > 0;
+  // Anything else (MP5, Intellect, Spirit): for those whose weights value one of them; stamina,
+  // armour and resistances alone fit anyone
+  const rest = Object.keys(it?.stats || {}).map(Number).filter((st) => it.stats[st] > 0 && !ANY_ROLE.has(st));
+  return !rest.length || values(rest);
+}
+
 // Who could take a raid drop that no one still needs as BiS (no lists yet, or it's no one's):
-// raiders whose class can use it, in their own armour type, who don't have it (or were just
-// given it, so Angre stays). The one who got the least this lockout first, then fewest BiS,
+// raiders whose class can use it, in their own armour type, whose role it's for (suits), who
+// don't have it (or were just given it, so Angre stays). Not healers (they aren't on the Loot
+// Council), nor anyone it's a known loss for. The one who got the least this lockout first, then fewest BiS,
 // then the biggest upgrade. Each entry is { row, cell } as wantedBy's, the cell standing in
 // for the slot it would go in: { slot, upgrade, has, marked }
 export function takers(table, loot, itemId) {
@@ -484,7 +512,10 @@ export function takers(table, loot, itemId) {
     const has = row.owned.has(g);
     const marked = row.marked[itemId] || null;
     if (has && !marked?.award) continue;
-    out.push({ row, cell: { slot, has, marked, upgrade: has ? null : upgrade(loot, row.weights, row.weaponWorn, slot, itemId, row.set?.items[OFF_HAND]) } });
+    if (!marked?.award && (row.healer || !suits(row, it))) continue;
+    const gain = has ? null : upgrade(loot, row.weights, row.weaponWorn, slot, itemId, row.set?.items[OFF_HAND]);
+    if (gain != null && gain < 0 && !marked?.award) continue;
+    out.push({ row, cell: { slot, has, marked, upgrade: gain } });
   }
   return out.sort((a, b) => a.row.lockout.length - b.row.lockout.length
     || a.row.bis.have - b.row.bis.have

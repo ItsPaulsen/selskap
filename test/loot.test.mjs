@@ -654,3 +654,18 @@ test('a dual-wield list measures a one-hander against the last pair, not a worn 
   const [row] = lootTable({ loot: dual, members: [ana], seen: null, phase: 1, config, now: NOW }).rows;
   assert.deepEqual([row.weaponWorn[14], row.weaponWorn[15]], [303, 304]);
 });
+
+test('a searched item goes to the roles it is for', async () => {
+  const { suits } = await import('../site/loot-rules.mjs');
+  const caster = { spec: { folder: 'specs/mage/dps' }, weights: { stats: { 3: 0.3, 5: 1 }, mainHandDps: 0 } };
+  const rogue = { spec: { folder: 'specs/rogue/dps' }, weights: { stats: { 1: 1, 14: 0.5 }, mainHandDps: 4 } };
+  const tank = { spec: { folder: 'specs/warrior/protection' }, weights: { stats: { 0: 1, 22: 1 }, mainHandDps: 2 } };
+  const sword = { type: 13, dps: 50, stats: {} };
+  const spell = { stats: { 3: 10, 5: 20 } };
+  const defense = { stats: { 2: 10, 22: 8 } };
+  const mp5 = { stats: { 31: 6 } };
+  const stamina = { stats: { 2: 20 } };
+  assert.deepEqual([sword, spell, defense, mp5, stamina].map((it) => [caster, rogue, tank].map((r) => suits(r, it))), [
+    [false, true, true], [true, false, false], [false, false, true], [false, false, false], [true, true, true],
+  ]);
+});
