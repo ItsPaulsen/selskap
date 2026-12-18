@@ -1207,13 +1207,16 @@ function drawSpark(el) {
 }
 
 // Summary tiles above the roster: who needs a word, for the raid team
+// Off for now (user, 2026-12-18): Mangler enchant and Gear-score aren't shown; their lists, rules
+// and history stay, so putting their keys back in OFFICER_TILES brings them back
+const OFFICER_TILES = [];
 function renderOfficerSummary() {
   const box = $('#officer-summary');
-  box.hidden = !officer;
+  box.hidden = !officer || !OFFICER_TILES.length;
   // Pre-BiS (the Loot Council once raiding starts): for officers, levelling or not, as gearing
   // up starts with the first at max level (the page says when no one is yet)
   $('#loot-link').hidden = !officer;
-  if (!officer) return;
+  if (box.hidden) return;
   // Every tile has the same parts: label, number, trend and (with history) its line. The
   // number is the size of its list, and the tile opens that list (an empty one says so, happily)
   // The Gear-score tile's number is its list's average (tileValue), in percent
@@ -1231,7 +1234,7 @@ function renderOfficerSummary() {
   };
   // While levelling, Mangler enchant is left out: nobody enchants levelling gear, and it only
   // counts max level. It comes back by itself once a raid's worth is at max level
-  const tiles = levelling(data.members, rulesConfig()) ? ['score'] : ['enchants', 'score'];
+  const tiles = OFFICER_TILES.filter((key) => key !== 'enchants' || !levelling(data.members, rulesConfig()));
   box.innerHTML = tiles.map(tile).join('');
   sparkSizes.disconnect();
   box.querySelectorAll('.stat__spark[data-spark]').forEach((el) => sparkSizes.observe(el));

@@ -51,9 +51,9 @@
   <link rel="preload" href="data/roster.json" as="fetch" crossorigin>
   <link rel="preload" href="config.json" as="fetch" crossorigin>
   <!-- Logged in and remembered (the flag holds only the expiry): show the logout icon from
-       the first paint (app.js takes over), and as many skeleton tiles as last time (one
-       while levelling). The news pill's skeleton and the trophy too, when there were last time -->
-  <script>try { const theme = localStorage.getItem('theme'); if (theme) document.documentElement.dataset.theme = theme; if (Number(localStorage.getItem('officer-remembered')) > Date.now()) document.documentElement.classList.add('is-unlocked'); if (localStorage.getItem('officer-tiles') === '1') document.documentElement.classList.add('is-one-tile'); if (localStorage.getItem('news') === '1') document.documentElement.classList.add('has-news'); if (localStorage.getItem('fame') === '1') document.documentElement.classList.add('has-fame'); } catch { /* storage blocked */ }</script>
+       the first paint (app.js takes over). The news pill's skeleton and the trophy too, when
+       there were last time -->
+  <script>try { const theme = localStorage.getItem('theme'); if (theme) document.documentElement.dataset.theme = theme; if (Number(localStorage.getItem('officer-remembered')) > Date.now()) document.documentElement.classList.add('is-unlocked'); if (localStorage.getItem('news') === '1') document.documentElement.classList.add('has-news'); if (localStorage.getItem('fame') === '1') document.documentElement.classList.add('has-fame'); } catch { /* storage blocked */ }</script>
 </head>
 <body>
   <!-- The backdrop band: art, slow drifting fog (three texture layers) and a veil, in one
@@ -88,13 +88,8 @@
     <span>Loot Council</span>
     <svg class="loot-link__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg>
   </a>
-  <!-- Officer summary, only shown once officer mode is unlocked. The skeleton tiles show
-       from the first paint when the login is remembered (is-unlocked), so the list doesn't
-       jump down when the real ones arrive -->
-  <section class="stats" id="officer-summary" aria-label="Offisersoversikt" hidden>
-    <div class="stat stat--skeleton" aria-hidden="true"><span class="stat__label"><span class="skeleton sk-label"></span></span><span class="stat__value"><span class="skeleton sk-value"></span></span><span class="stat__trend"><span class="skeleton sk-trend"></span></span><span class="stat__spark"></span></div>
-    <div class="stat stat--skeleton" aria-hidden="true"><span class="stat__label"><span class="skeleton sk-label"></span></span><span class="stat__value"><span class="skeleton sk-value"></span></span><span class="stat__trend"><span class="skeleton sk-trend"></span></span><span class="stat__spark"></span></div>
-  </section>
+  <!-- Officer summary tiles: off for now (app.js OFFICER_TILES), so no skeletons for them -->
+  <section class="stats" id="officer-summary" aria-label="Offisersoversikt" hidden></section>
 
   <!-- is-loading: skeletons until the first render (app.js removes it) -->
   <section class="card roster-card is-loading">

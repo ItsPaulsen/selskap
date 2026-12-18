@@ -289,12 +289,6 @@ button { -webkit-user-select: none; user-select: none; }
 .sk-menu { width: 173px; height: 40px; border-radius: 999px; }
 /* "Oppdatert 29. sep. kl. 12:31" under the title (its line height is already reserved) */
 .sk-chip { flex: none; width: 58px; height: 32px; border-radius: 999px; }
-/* Officer tiles: shown while a remembered login loads */
-.is-unlocked .stats[hidden] { display: grid; }
-.stat--skeleton { cursor: default; }
-/* As many skeletons as tiles last time (renderOfficerSummary): one while levelling, two at
-   max level */
-.is-one-tile .stat--skeleton:nth-child(2) { display: none; }
 .sk-label { width: 96px; height: 10px; margin: 4px 0; border-radius: 999px; }
 .sk-value { width: 32px; height: 16px; margin: 4px 0; }
 .sk-trend { width: 104px; height: 10px; margin: 3px 0; border-radius: 999px; }
@@ -1371,7 +1365,10 @@ button { -webkit-user-select: none; user-select: none; }
 .stats[hidden] { display: none; }
 /* Down to the roster card: 1.5x the tile gap, so the tiles read as their own group
    (the margins collapse, so both sides need it; 16 below 640, see there) */
-.stats:not([hidden]) ~ .card, .is-unlocked .stats[hidden] ~ .card { margin-top: 24px; }
+.stats:not([hidden]) ~ .card { margin-top: 24px; }
+/* No tiles (off for now, app.js OFFICER_TILES): the roster card 24 under the Loot Council link,
+   as it was under the tiles; from the first paint with a remembered login */
+.loot-link:not([hidden]) ~ .card, .is-unlocked .loot-link[hidden] ~ .card { margin-top: 24px; }
 /* The Loot Council's entry: a full-width row above the tiles, in their card look; 32 down from
    the heading like any first box, and 16 to the tiles, as they're apart */
 .loot-link {
@@ -1917,9 +1914,7 @@ button { -webkit-user-select: none; user-select: none; }
   /* 32 down from the heading, as on desktop; 16 between the boxes */
   .stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 8px; margin: 32px 0 16px; }
   .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  /* The lone skeleton while levelling, as its tile */
-  .is-one-tile .stats > .stat--skeleton:first-child { grid-column: 1 / -1; }
-  .stats:not([hidden]) ~ .card, .is-unlocked .stats[hidden] ~ .card { margin-top: 16px; }
+  .stats:not([hidden]) ~ .card, .loot-link:not([hidden]) ~ .card, .is-unlocked .loot-link[hidden] ~ .card { margin-top: 16px; }
   /* 8 above the tiles, as they're 8 apart here */
   .loot-link { margin-bottom: 8px; }
   .loot-link:not([hidden]) + .stats, .is-unlocked .loot-link[hidden] + .stats { margin-top: 8px; }
