@@ -605,11 +605,15 @@ function statusBarInit() {
   });
 }
 
-// Under the grid, as the front page's line under its list: that some specs aren't in it yet
+// Under the grid, as the front page's line under its list: who isn't in it. Healers are left out
+// on purpose (user, 2026-12-18); anyone else only for want of a BiS list
 function renderGridNote() {
   const note = $('#loot-meta');
-  note.hidden = table.rows.every(inGrid);
-  note.textContent = 'Kun specs WoWSims har BiS-lister og stat weights for';
+  const out = table.rows.filter((r) => !inGrid(r));
+  note.hidden = !out.length;
+  const healers = out.some((r) => r.healer);
+  const unlisted = out.some((r) => !r.healer);
+  note.textContent = [healers && 'Healere er ikke med', unlisted && 'specs uten BiS-lister mangler'].filter(Boolean).join(', ').replace(/^s/, 'S');
 }
 
 function renderGrid() {

@@ -203,7 +203,7 @@ button.cell { cursor: pointer; }
    get, contested or farmable, has a 1px grey line and no layer, the picture the same 24 inside
    (1px border + 1px padding; user, 2026-12-18: the grid should scan as done or not). The status
    bar still picks out Konkurranse */
-.cell--target { --frame: var(--open); }
+.cell--target { --frame: color-mix(in srgb, var(--open) 45%, transparent); }
 .cell--target .icon { position: relative; padding: 1px; border: 1px solid var(--frame); background-size: 116%; background-origin: content-box; background-clip: content-box; transition: border-color 150ms var(--ease); }
 .cell--obtained { --frame: color-mix(in srgb, var(--good) 85%, transparent); }
 .cell--obtained .icon { padding: 0; border-width: 2px; }
