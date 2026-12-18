@@ -350,6 +350,12 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
         .map((list) => ({ ...list, share: gearShare(loot, list.weights, worn, GEAR_SLOTS.map((_, s) => (pick(list.set, s).hidden ? null : pick(list.set, s).wowsims))) ?? -1 }))
         .reduce((a, b) => (b.share > a.share ? b : a))
       : listFor(m);
+    // The weapons a one-hander is measured against: their last dual-wield pair (fetch.mjs) while
+    // they wear a two-hander and their list dual-wields, else what they wear
+    const listMain = loot.items[set?.items[MAIN_HAND]];
+    const dualList = listMain && listMain.hand !== HAND_TWO && loot.items[set.items[OFF_HAND]]?.dps;
+    const weaponWorn = loot.items[worn[MAIN_HAND]]?.hand === HAND_TWO && dualList && m.dualWield
+      ? { ...worn, [MAIN_HAND]: m.dualWield.main, [OFF_HAND]: m.dualWield.off } : worn;
 
     const cells = GEAR_SLOTS.map((_, slot) => {
       const override = mine[slot];
@@ -393,7 +399,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     // they have
     // healer: not on the Loot Council grid and nobody's competition while raiding (user,
     // 2026-12-18: healer gear goes to them when it drops anyway); their BiS still counts elsewhere
-    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights, cells, lockout, marked, got: Object.fromEntries(dates), owned, healer: raidRole(m, config) === 'healer' };
+    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights, cells, lockout, marked, got: Object.fromEntries(dates), owned, weaponWorn, healer: raidRole(m, config) === 'healer' };
   });
 
   // Who still needs each item group (the rows themselves: an ID could be missing, from a
@@ -412,7 +418,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       // Whatever they have is green ("Ferdig"), raid loot or their own: a row all green is a raider
       // who needs nothing more (user, 2026-12-17); the colours are for what's still to get
       c.status = !c.item ? 'none' : c.has ? 'obtained' : c.own ? 'own' : (needs.get(group(c.item))?.size ?? 0) > 1 ? 'competition' : 'open';
-      c.upgrade = c.item && !c.has ? upgrade(loot, row.weights, row.worn, c.slot, c.item, row.set?.items[OFF_HAND]) : null;
+      c.upgrade = c.item && !c.has ? upgrade(loot, row.weights, row.weaponWorn, c.slot, c.item, row.set?.items[OFF_HAND]) : null;
     }
     // BiS x/n: every target, their own included, as how far along their gear is (raid loot
     // alone would be 0/0 for everyone before raiding, when dungeons give the gear); share: what
@@ -478,7 +484,7 @@ export function takers(table, loot, itemId) {
     const has = row.owned.has(g);
     const marked = row.marked[itemId] || null;
     if (has && !marked?.award) continue;
-    out.push({ row, cell: { slot, has, marked, upgrade: has ? null : upgrade(loot, row.weights, row.worn, slot, itemId, row.set?.items[OFF_HAND]) } });
+    out.push({ row, cell: { slot, has, marked, upgrade: has ? null : upgrade(loot, row.weights, row.weaponWorn, slot, itemId, row.set?.items[OFF_HAND]) } });
   }
   return out.sort((a, b) => a.row.lockout.length - b.row.lockout.length
     || a.row.bis.have - b.row.bis.have

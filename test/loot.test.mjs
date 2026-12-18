@@ -642,3 +642,15 @@ test('a weapon damage proc adds its DPS at the main hand weight', async () => {
   assert.equal(score(axe, w, 14), 30 + 6);
   assert.equal(score(axe, w, 15), 10 + 6);
 });
+
+test('a dual-wield list measures a one-hander against the last pair, not a worn two-hander', () => {
+  const w = { stats: {}, mainHandDps: 1, offHandDps: 1 };
+  const items = { ...loot.items, 300: { hand: 4, dps: 10 }, 301: { hand: 1, dps: 6 }, 302: { hand: 1, dps: 3 }, 303: { hand: 1, dps: 5 }, 304: { hand: 1, dps: 2 } };
+  const dual = { ...loot, items, specs: { ...loot.specs } };
+  const folder = Object.keys(loot.specs)[0];
+  const set = Object.values(loot.specs[folder].sets).find((s) => s.phase === 1);
+  dual.specs[folder] = { ...loot.specs[folder], weights: w, sets: { only: { ...set, items: set.items.map((id, i) => (i === 14 ? 301 : i === 15 ? 302 : id)) } } };
+  const ana = { ...mage(1, 'Ana', [{ slot: 'MAIN_HAND', id: 300 }]), dualWield: { main: 303, off: 304 } };
+  const [row] = lootTable({ loot: dual, members: [ana], seen: null, phase: 1, config, now: NOW }).rows;
+  assert.deepEqual([row.weaponWorn[14], row.weaponWorn[15]], [303, 304]);
+});

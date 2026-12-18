@@ -364,6 +364,16 @@ for (const g of allItems) g.ilvl ??= loot?.items[g.id]?.ilvl ?? null;
 const withIlvl = allItems.filter((g) => g.ilvl != null).length;
 console.log(`Item levels known for ${withIlvl} of ${allItems.length} equipped items.`);
 
+// The last dual-wield pair each raider wore ({ main, off }: a weapon in the off hand), kept while
+// they wear a two-hander: a dual-wield list's one-hander is measured against it, not the
+// two-hander (Tore: Persuader and Flurry Axe, The Unstoppable Force for a day; loot-rules.mjs)
+for (const m of members) {
+  const at = (slot) => m.gear?.find((g) => g.slot === slot)?.id;
+  const [main, off] = [at('MAIN_HAND'), at('OFF_HAND')];
+  if (main && off && loot?.items[off]?.dps) m.dualWield = { main, off };
+  else if (before.get(m.slug)?.dualWield) m.dualWield = before.get(m.slug).dualWield;
+}
+
 // Blizzard's profile answers "not found" for some characters whose gear still loads; their
 // item level is then counted from the gear, the way equipped_item_level is (rounded down),
 // or, with an item of unknown level, the last run's stays
