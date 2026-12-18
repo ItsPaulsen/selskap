@@ -2,8 +2,8 @@
    sheet and tooltip are the roster's. */
 
 :root {
-  /* A target's status, in its sheet: green as the site's good; orange for a contested item (a
-     warning, not bad news, so not --warn's red); blue for the raider's own (crafts, quests,
+  /* A target's status, in its sheet: green as the site's good; orange for a want list's note
+     (a warning, not bad news, so not --warn's red); blue for the raider's own (crafts, quests,
      dungeon drops), WoW's rare blue lifted to read on the dark */
   --compete: #e8873a;
   --own: #4a9be8;
@@ -201,12 +201,13 @@ button.cell { cursor: pointer; }
 /* Loot Council: a target, the item's icon framed in its status colour. 28px with the frame
    inside it, as the roster's gear icons have their quality border: the picture is 24. The
    status is what the grid is read for, so it's the frame (the sheet has the item's colour),
-   with a 20% layer of it over the picture, the grey of no competition included */
+   with a 20% layer of it over the picture. What's still to get and contested reads grey like the
+   uncontested (user, 2026-12-18: the orange made the grid hard to scan): green for done and blue
+   for farmable carry it; the status bar still picks out Konkurranse */
 .cell--target { --frame: var(--open); }
 .cell--target .icon { position: relative; border: 2px solid var(--frame); background-size: 116%; transition: border-color 150ms var(--ease); }
 .cell--target .icon::after { content: ''; position: absolute; inset: 0; border-radius: 2px; background: var(--frame); opacity: 0.2; }
 .cell--obtained { --frame: color-mix(in srgb, var(--good) 70%, transparent); }
-.cell--competition { --frame: var(--compete); }
 .cell--own { --frame: var(--own); }
 /* No target in that slot (a two-hander's off hand, a spec without BiS): a field square where
    the icon would be (an empty gear slot); a button for an officer to pick one */
@@ -271,7 +272,7 @@ button.cell { cursor: pointer; }
 .loot-grid[data-status="override"] .cell:not(.is-override) { opacity: 0.2; }
 .dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 999px; background: var(--field-hover); }
 .dot--obtained { background: var(--good); }
-.dot--competition { background: var(--compete); }
+.dot--competition { background: var(--open); }
 .dot--own { background: var(--own); }
 .dot--override { background: var(--override); }
 
@@ -281,9 +282,8 @@ button.cell { cursor: pointer; }
 .fact dt { color: var(--muted); }
 .fact dd { display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; }
 .is-quiet { color: var(--muted); }
-/* A target's status in the sheet, in its frame's colour (no colour for no competition) */
+/* A target's status in the sheet, in its frame's colour (none for the grey ones) */
 .status--obtained { color: var(--good); }
-.status--competition { color: var(--compete); }
 .status--own { color: var(--own); }
 /* Upgrade % (want list, item dropped, the sheet): better green, worse red, as the officer tiles */
 .is-up { color: var(--good); }
