@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-18T21:18:33.528Z",
- "checkedAt": "2026-12-18T21:18:33.528Z",
+ "updatedAt": "2026-12-18T22:18:56.592Z",
+ "checkedAt": "2026-12-18T22:18:56.592Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -562,7 +562,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T21:18:27.879Z",
+    "at": "2026-12-18T22:18:29.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -3243,8 +3243,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Attack Power +8 and Armor +32",
-     "enchantId": 8488,
+     "enchant": "Attack Speed +1%",
+     "enchantId": 2543,
      "set": "Devilsaur Armor (2/2)",
      "ilvl": 60,
      "modelSlot": 7,
@@ -5184,7 +5184,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T21:18:27.879Z",
+    "at": "2026-12-18T22:18:29.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -9646,18 +9646,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 15451,
-     "name": "Gargoyle Leggings",
+     "id": 17006,
+     "name": "Cobalt Legguards",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": "Attack Power +4 and Armor +16",
      "enchantId": 8483,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 27,
      "modelSlot": 7,
      "icon": "134583",
-     "display": 2922
+     "display": 24311
     },
     {
      "slot": "FEET",
@@ -9731,6 +9731,19 @@
      "icon": "133344"
     },
     {
+     "slot": "TRINKET_1",
+     "id": 276895,
+     "name": "Transformative Cocoon",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 30,
+     "icon": "237431"
+    },
+    {
      "slot": "BACK",
      "id": 279865,
      "name": "Grave Shroud",
@@ -9747,19 +9760,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 9490,
-     "name": "Gizmotron Megachopper",
+     "id": 16886,
+     "name": "Outlaw Sabre",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
-     "enchant": "Fiery Weapon",
-     "enchantId": 803,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "135347",
-     "display": 18409
+     "ilvl": 32,
+     "modelSlot": 21,
+     "icon": "135343",
+     "display": 28586
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 6472,
+     "name": "Stinging Viper",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Mace",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 24,
+     "modelSlot": 22,
+     "icon": "135472",
+     "display": 737005
     },
     {
      "slot": "RANGED",
@@ -9793,17 +9820,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/154/76683674-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 24"
+    "trees": "Arms 25"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 24
+      "Arms": 25
      },
      "taken": {
-      "135475": 1,
+      "135475": 2,
       "135476": 1,
       "135478": 2,
       "135479": 2,
@@ -9851,6 +9878,10 @@
       78926
      ]
     ]
+   },
+   "dualWield": {
+    "main": 16886,
+    "off": 6472
    }
   },
   {
@@ -12319,16 +12350,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 11965,
-     "name": "Quartz Ring of the Wolf",
+     "id": 15467,
+     "name": "Inventor's League Ring",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
-     "icon": "133347"
+     "ilvl": 31,
+     "icon": "133364"
     },
     {
      "slot": "BACK",
@@ -12380,19 +12411,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/36/3707172-avatar.jpg",
    "spec": {
     "name": "Elemental Combat",
-    "trees": "Elemental Combat 18"
+    "trees": "Elemental Combat 19"
    },
    "talents": [
     {
      "active": true,
      "name": "Elemental Combat",
      "points": {
-      "Elemental Combat": 18
+      "Elemental Combat": 19
      },
      "taken": {
       "134224": 2,
       "134229": 1,
-      "134231": 2,
+      "134231": 3,
       "134232": 3,
       "134233": 5,
       "134234": 5
@@ -12503,18 +12534,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 9874,
-     "name": "Sorcerer Drape of the Channeler",
+     "id": 270113,
+     "name": "Singed Cloth Robe",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +4 and Armor +32",
-     "enchantId": 8487,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
-     "ilvl": 43,
+     "ilvl": 50,
      "modelSlot": 5,
-     "icon": "135017",
-     "display": 28064
+     "icon": "135007",
+     "display": 70631
     },
     {
      "slot": "WAIST",
@@ -12631,6 +12662,19 @@
      "icon": "237431"
     },
     {
+     "slot": "TRINKET_2",
+     "id": 19141,
+     "name": "Luffa",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 50,
+     "icon": "132911"
+    },
+    {
      "slot": "BACK",
      "id": 15468,
      "name": "Windsong Drape",
@@ -12675,19 +12719,19 @@
      "icon": "135465"
     }
    ],
-   "ilvl": 38,
+   "ilvl": 42,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/139/116921483-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/139/116921483-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 33, Demonology 6"
+    "trees": "Affliction 34, Demonology 6"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 33,
+      "Affliction": 34,
       "Demonology": 6
      },
      "taken": {
@@ -12704,7 +12748,7 @@
       "135451": 3,
       "135455": 5,
       "135456": 5,
-      "142628": 2
+      "142628": 3
      }
     }
    ],
@@ -19559,7 +19603,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T21:18:27.879Z",
+    "at": "2026-12-18T22:18:29.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21093,8 +21137,21 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 13345,
-     "name": "Seal of Rivendare",
+     "id": 272406,
+     "name": "Channeler's Ring",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 65,
+     "icon": "133366"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 280015,
+     "name": "Venomvessel Ring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -21102,20 +21159,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 63,
-     "icon": "133358"
-    },
-    {
-     "slot": "FINGER_2",
-     "id": 11824,
-     "name": "Cyclopean Band",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 54,
-     "icon": "133350"
+     "icon": "133383"
     },
     {
      "slot": "TRINKET_1",
@@ -21160,19 +21204,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 280018,
-     "name": "Hammer of Thundering Hooves",
+     "id": 280056,
+     "name": "Flameslash Crescent",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
+     "ilvl": 59,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133477",
-     "display": 739797
+     "icon": "135580",
+     "display": 739831
     },
     {
      "slot": "RANGED",
@@ -23233,7 +23277,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T21:18:27.879Z",
+    "at": "2026-12-18T22:18:29.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24607,7 +24651,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T21:18:27.879Z",
+    "at": "2026-12-18T22:18:29.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26852,8 +26896,8 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 22339,
-     "name": "Rune Band of Wizardry",
+     "id": 22433,
+     "name": "Don Mauricio's Band of Domination",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -26861,7 +26905,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 63,
-     "icon": "133377"
+     "icon": "133358"
     },
     {
      "slot": "TRINKET_1",
@@ -26878,16 +26922,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 13382,
-     "name": "Cannonball Runner",
-     "quality": "RARE",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "133712"
+     "ilvl": 51,
+     "icon": "134891"
     },
     {
      "slot": "BACK",
@@ -26949,50 +26993,16 @@
      "display": 31527
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 19812,
-     "since": "2026-12-17T17:18:12.013Z"
-    }
-   },
-   "ilvl": 62,
+   "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/28/2594588-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/28/2594588-avatar.jpg",
    "spec": {
-    "name": "Affliction",
-    "trees": "Affliction 35, Demonology 11, Destruction 5"
+    "name": "Demonology",
+    "trees": "Demonology 31, Destruction 13, Affliction 7"
    },
    "talents": [
     {
      "active": true,
-     "name": "Affliction",
-     "points": {
-      "Affliction": 35,
-      "Demonology": 11,
-      "Destruction": 5
-     },
-     "taken": {
-      "135420": 5,
-      "135431": 1,
-      "135433": 2,
-      "135434": 3,
-      "135438": 5,
-      "135440": 1,
-      "135441": 5,
-      "135442": 3,
-      "135443": 1,
-      "135445": 2,
-      "135447": 1,
-      "135448": 3,
-      "135450": 2,
-      "135452": 2,
-      "135455": 5,
-      "135456": 5,
-      "142628": 5
-     }
-    },
-    {
-     "active": false,
      "name": "Demonology",
      "points": {
       "Demonology": 31,
@@ -27020,6 +27030,34 @@
       "135438": 5,
       "135454": 2,
       "135455": 5
+     }
+    },
+    {
+     "active": false,
+     "name": "Affliction",
+     "points": {
+      "Affliction": 35,
+      "Demonology": 11,
+      "Destruction": 5
+     },
+     "taken": {
+      "135420": 5,
+      "135431": 1,
+      "135433": 2,
+      "135434": 3,
+      "135438": 5,
+      "135440": 1,
+      "135441": 5,
+      "135442": 3,
+      "135443": 1,
+      "135445": 2,
+      "135447": 1,
+      "135448": 3,
+      "135450": 2,
+      "135452": 2,
+      "135455": 5,
+      "135456": 5,
+      "142628": 5
      }
     }
    ],
@@ -27152,7 +27190,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9276,
+   "score": 0.9197,
    "scoreStandIn": true,
    "sim": "warlock/dps"
   },
@@ -28151,7 +28189,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T21:18:27.879Z",
+    "at": "2026-12-18T22:18:29.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36048,7 +36086,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T21:18:27.879Z",
+    "at": "2026-12-18T22:18:29.855Z",
     "gear": [
      {
       "slot": "HEAD",
