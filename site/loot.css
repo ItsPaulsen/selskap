@@ -163,9 +163,6 @@ body.loot-page { max-width: 1280px; }
 thead .g-num { font-size: 11px; line-height: 14px; }
 /* BiS: what they have in the name's weight, out of how many in muted */
 .g-have { font-weight: 500; }
-/* A stand-in score's info button, before the number so the column's numbers stay aligned:
-   2px from it (as the heading's), its 24px box overhanging the 18px line to the left */
-.g-standin { position: relative; top: -1px; margin: -6px 2px -6px -6px; vertical-align: middle; }
 .g-of { color: var(--muted); }
 .loot-empty { padding: 32px 0; color: var(--muted); font-size: 14px; text-align: center; }
 /* No BiS lists from WoWSims (a new game it hasn't covered yet): a line over the grid */
@@ -200,13 +197,15 @@ button.cell { cursor: pointer; }
 /* Loot Council: a target, the item's icon framed in its status colour. 28px with the frame
    inside it, as the roster's gear icons have their quality border: the picture is 24. The
    status is what the grid is read for, so it's the frame (the sheet has the item's colour),
-   with a 20% layer of it over the picture. What's still to get reads grey, contested or farmable
-   (user, 2026-12-18: the orange and blue made the grid hard to scan): green for done carries it;
-   the status bar still picks out Konkurranse */
+   with a 30% layer of it over the picture. Only done (green) is framed that way; what's still to
+   get, contested or farmable, has a 1px grey line and no layer, the picture the same 24 inside
+   (1px border + 1px padding; user, 2026-12-18: the grid should scan as done or not). The status
+   bar still picks out Konkurranse */
 .cell--target { --frame: var(--open); }
-.cell--target .icon { position: relative; border: 2px solid var(--frame); background-size: 116%; transition: border-color 150ms var(--ease); }
-.cell--target .icon::after { content: ''; position: absolute; inset: 0; border-radius: 2px; background: var(--frame); opacity: 0.2; }
-.cell--obtained { --frame: color-mix(in srgb, var(--good) 70%, transparent); }
+.cell--target .icon { position: relative; padding: 1px; border: 1px solid var(--frame); background-size: 116%; background-origin: content-box; background-clip: content-box; transition: border-color 150ms var(--ease); }
+.cell--obtained { --frame: color-mix(in srgb, var(--good) 85%, transparent); }
+.cell--obtained .icon { padding: 0; border-width: 2px; }
+.cell--obtained .icon::after { content: ''; position: absolute; inset: 0; border-radius: 2px; background: var(--frame); opacity: 0.3; }
 /* No target in that slot (a two-hander's off hand, a spec without BiS): a field square where
    the icon would be (an empty gear slot); a button for an officer to pick one */
 .cell--none::before { content: ''; box-sizing: border-box; width: 28px; height: 28px; border-radius: 4px; background: var(--field); }
@@ -450,3 +449,7 @@ button.cell { cursor: pointer; }
 .confirm-pop__text { margin: 0 4px 16px; color: var(--muted); font-size: 13px; line-height: 16px; }
 .confirm-pop .officer-actions { margin-top: 0; }
 .confirm-pop .officer-actions button { height: 32px; font-size: 13px; }
+
+/* The grid clips at its scroll area's edges (and fades the right one): focus rings on its
+   info buttons go inside them, as the search button's (styles.css), so none is cut off */
+.loot-grid .info-btn:focus-visible { outline-offset: -2px; }
