@@ -12,7 +12,7 @@ import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutD
 import { GEAR_SLOTS } from './officer-rules.mjs';
 import { lootTable, wantedBy, targetItems, takers, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
-import { raidToken, phaseLabel } from './loot-specs.mjs';
+import { raidToken, phaseLabel, PRE_RAID } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
 import { CLASSES } from './classes.mjs';
 import { themeInit } from './themes.mjs';
@@ -203,16 +203,19 @@ function bisInfo(pop) {
       <dt>BiS</dt>
       <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a>${esc(stop(loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''))}${table?.rows.some((r) => r.set?.source === 'wowhead') ? ' Specs WoWSims ikke har raid-lister for ennå (healere, Elemental, Balance): Wowheads BiS-guider.' : ''}</dd>
       <dt>Score</dt>
-      <dd>Hvor nær gearet er BiS, etter WoWSims' stat weights. Uten enchants, trinkets og settbonuser. Specs uten weights (healere) viser antall BiS-items.${table?.rows.some((r) => r.weights?.standIn) ? ' Mage og warlock: Claudes egne vekter, til WoWSims har sine.' : ''}</dd>
+      <dd>Hvor nær gearet er BiS, etter WoWSims' stat weights. Uten enchants, trinkets og settbonuser. Specs uten weights viser antall BiS-items.${table?.rows.some((r) => r.weights?.standIn) ? ' Mage og warlock: Claudes egne vekter, til WoWSims har sine.' : ''}</dd>
     </dl>`;
 }
 
-// The phase menu: only while raiding; Pre-BiS shows the pre-raid lists (actingPhase) and nothing
-// else is any use yet
+// The phases the menu offers while raiding: the raid ones (pre-raid lists are no use once the
+// raids are on; user, 2026-12-18)
+const raidPhases = () => loot.phases.filter((p) => p !== PRE_RAID);
+// The phase menu: only while raiding, and only with two raid phases or more to choose between.
+// Pre-BiS shows the pre-raid lists (actingPhase) and nothing else is any use yet
 function phaseMenu() {
-  $('#phase-menu').hidden = !raiding();
-  if (!raiding()) return;
-  const options = loot.phases.map((p) => ({ value: String(p), label: phaseLabel(p) })).reverse();
+  $('#phase-menu').hidden = !raiding() || raidPhases().length < 2;
+  if ($('#phase-menu').hidden) return;
+  const options = raidPhases().map((p) => ({ value: String(p), label: phaseLabel(p) })).reverse();
   menu($('#phase-menu'), {
     label: 'Phase',
     value: String(state.phase),
@@ -1032,7 +1035,7 @@ async function reloadData() {
   if (JSON.stringify([nextRoster, nextLoot, history]) === JSON.stringify([roster, loot, seen])) return;
   [roster, loot, seen] = [nextRoster, nextLoot, history];
   // A new phase in WoWSims' lists: the menu offers it (the chosen one stays while it's there)
-  if (!loot.phases.includes(state.phase)) state.phase = actingPhase();
+  if (!(raiding() ? raidPhases() : loot.phases).includes(state.phase)) state.phase = actingPhase();
   phaseMenu();
   redraw();
 }
@@ -1131,7 +1134,7 @@ async function init() {
   try { saved = localStorage.getItem(PHASE_KEY); } catch { /* storage blocked */ }
   saved = saved == null ? null : Number(saved);
   // Pre-BiS shows the pre-raid lists whatever was picked before (the menu is hidden)
-  state.phase = raiding() && loot.phases.includes(saved) ? saved : actingPhase();
+  state.phase = raiding() && raidPhases().includes(saved) ? saved : actingPhase();
   phaseMenu();
   gridSearchInit();
   statusBarInit();

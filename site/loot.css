@@ -52,8 +52,6 @@ body.loot-page { max-width: 1280px; }
 /* Skeletons (design system): a cell, the name and the BiS count, each its real size */
 .sk-cell { display: inline-block; width: 28px; height: 28px; border-radius: 4px; vertical-align: middle; }
 .sk-bis { width: 32px; height: 10px; margin: 4px 0 4px auto; border-radius: 999px; }
-/* The phase menu's size ("Phase 8" and its chevron; 40 on phones, the icon button) */
-.sk-phase { width: 114px; }
 
 /* The bar over the cards: views, phase, and how fresh the gear is */
 /* 32 down from the heading to the first card, as everywhere */
@@ -291,7 +289,6 @@ button.cell { cursor: pointer; }
   .loot .card { padding: 16px; border-radius: 24px; }
   .loot-controls { margin: 0 -16px 16px; padding: 0 16px 16px; }
   .loot-scroll { --grid-inset: 16px; --name-col: 104px; margin: -6px -16px 0; border-radius: 0 0 23px 23px; }
-  .sk-phase { width: 40px; }
 }
 
 /* Officer actions: under a target's facts, and Tildel in an item's row */

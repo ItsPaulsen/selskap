@@ -91,9 +91,10 @@
               </button>
             </span>
           </span>
-          <!-- The phase, beside the search as the roster's sort (an icon button on phones).
-               Hidden in Pre-BiS, which only has the pre-raid lists to act on (loot.js phaseMenu) -->
-          <div class="menu" id="phase-menu"><span class="skeleton sk-menu sk-phase" aria-hidden="true"></span></div>
+          <!-- The phase, beside the search as the roster's sort (an icon button on phones). Only
+               with two raid phases or more to pick between, so hidden from the start: no
+               placeholder that would go again and widen the search (loot.js phaseMenu) -->
+          <div class="menu" id="phase-menu" hidden></div>
           <div class="popover item-suggest" id="grid-suggest" popover="manual" role="listbox" aria-label="Items"></div>
           <div class="chips" id="armor-chips" role="group" aria-label="Filtrer på armour"></div>
         </div>
