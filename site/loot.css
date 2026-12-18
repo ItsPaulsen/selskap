@@ -8,7 +8,7 @@
   --compete: #e8873a;
   /* No competition: a mid grey, lighter than the selected chip's, still under the colours */
   --open: #75777e;
-  /* The line round what's still to get (and a done cell dimmed by a filter): the grey at 45 % */
+  /* The line round every target: the grey at 45 % */
   --frame-quiet: color-mix(in srgb, var(--open) 45%, transparent);
   /* Set by an officer: a purple as strong as those (the site's accent, --bar, is the brand yellow) */
   --override: #a56ef0;
@@ -196,18 +196,13 @@ button.cell { cursor: pointer; }
 }
 .cell:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 
-/* Loot Council: a target, the item's icon framed in its status colour. 28px with the frame
-   inside it, as the roster's gear icons have their quality border: the picture is 24. The
-   status is what the grid is read for, so it's the frame (the sheet has the item's colour),
-   with a 30% layer of it over the picture. Only done (green) is framed that way; what's still to
-   get, contested or farmable, has a 1px grey line and no layer, the picture the same 24 inside
-   (1px border + 1px padding; user, 2026-12-18: the grid should scan as done or not). The status
-   bar still picks out Konkurranse */
+/* Loot Council: a target, the item's icon in a 28px box as the roster's gear icons, framed by a
+   1px grey line, the picture 24 inside (1px border + 1px padding). What they have
+   (Ferdig) is dimmed as a filter dims, no colour, so the grid shows what's left to get (user,
+   2026-12-18: green for done drew the eye to what needs nothing); the Ferdig chip turns it round */
 .cell--target { --frame: var(--frame-quiet); }
 .cell--target .icon { position: relative; padding: 1px; border: 1px solid var(--frame); background-size: 116%; background-origin: content-box; background-clip: content-box; transition: border-color 150ms var(--ease); }
-.cell--obtained { --frame: color-mix(in srgb, var(--good) 85%, transparent); }
-.cell--obtained .icon { padding: 0; border-width: 2px; }
-.cell--obtained .icon::after { content: ''; position: absolute; inset: 0; border-radius: 2px; background: var(--frame); opacity: 0.3; }
+.cell--obtained { opacity: 0.2; }
 /* No target in that slot (a two-hander's off hand, a spec without BiS): a field square where
    the icon would be (an empty gear slot); a button for an officer to pick one */
 .cell--none::before { content: ''; box-sizing: border-box; width: 28px; height: 28px; border-radius: 4px; background: var(--field); }
@@ -264,23 +259,16 @@ button.cell { cursor: pointer; }
   .status-bar__chip { gap: 6px; padding: 0 8px 0 7px; font-size: 12px; }
   .status-bar__chip .dot { width: 8px; height: 8px; }
 }
-/* A colour picked: its cells stay, the rest dim as a search dims them */
+/* A colour picked: its cells stay, the rest dim as a search dims them. Ferdig, dimmed by default,
+   is lit when picked, an Endret mark or a search hit lights a done cell too */
 .loot-grid[data-status="obtained"] .cell:not(.cell--obtained),
 .loot-grid[data-status="competition"] .cell:not(.cell--competition),
 .loot-grid[data-status="override"] .cell:not(.is-override) { opacity: 0.2; }
-/* Dimmed, a done cell loses its green too and reads as the grey ones, so only what the filter or
-   search picked out has colour (user, 2026-12-18) */
-.loot-grid[data-status="competition"] .cell--obtained,
-.loot-grid[data-status="override"] .cell--obtained:not(.is-override),
-.loot-grid.is-searching .cell--obtained:not(.is-hit) { --frame: var(--frame-quiet); }
-.loot-grid[data-status="competition"] .cell--obtained .icon,
-.loot-grid[data-status="override"] .cell--obtained:not(.is-override) .icon,
-.loot-grid.is-searching .cell--obtained:not(.is-hit) .icon { padding: 1px; border-width: 1px; }
-.loot-grid[data-status="competition"] .cell--obtained .icon::after,
-.loot-grid[data-status="override"] .cell--obtained:not(.is-override) .icon::after,
-.loot-grid.is-searching .cell--obtained:not(.is-hit) .icon::after { content: none; }
+.loot-grid[data-status="obtained"] .cell--obtained,
+.loot-grid[data-status="override"] .cell--obtained.is-override,
+.loot-grid.is-searching .cell--obtained.is-hit { opacity: 1; }
 .dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 999px; background: var(--field-hover); }
-.dot--obtained { background: var(--good); }
+.dot--obtained { background: var(--frame-quiet); }
 .dot--competition { background: var(--open); }
 .dot--override { background: var(--override); }
 
