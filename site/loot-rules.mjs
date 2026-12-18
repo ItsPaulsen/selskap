@@ -393,11 +393,6 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     const targets = new Set(cells.filter((c) => c.item && !c.own).map((c) => group(c.item)));
     const counted = (i) => targets.has(group(i)) || (marked[i]?.award && isRaidLoot(loot.items[i], raid, raidToken(repo, i)));
     const lockout = dated.filter(([i, t]) => t >= reset && counted(i)).map(([i]) => i);
-    // How many raid items they have, BiS or not (worn, ever seen, or marked; a token's pieces or
-    // the same item twice once): the fair-share count officers weigh a drop by (user, 2026-12-18:
-    // some lists hold no raid items at all, so a BiS share says nothing there)
-    const raidGot = new Set([...Object.values(worn), ...Object.keys(firstSeen), ...Object.keys(marked)].map(Number)
-      .filter((i) => isRaidLoot(loot.items[i], raid, raidToken(repo, i))).map(group)).size;
 
     // key: who the row is on the page (the slug until the roster has IDs)
     // marked: their officer awards and marks, by item ID ({ at, award }); got: when each item
@@ -405,7 +400,12 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     // they have
     // healer: not on the Loot Council grid and nobody's competition while raiding (user,
     // 2026-12-18: healer gear goes to them when it drops anyway); their BiS still counts elsewhere
-    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights, cells, lockout, marked, got: Object.fromEntries(dates), owned, raidGot, weaponWorn, healer: raidRole(m, config) === 'healer' };
+    // The raid BiS they have of their list's raid BiS (not their own: crafts, dungeon drops):
+    // the fair-share numbers officers weigh a drop by (user, 2026-12-18: only BiS counts, and
+    // lists hold more or fewer raid items)
+    const raidCells = cells.filter((c) => c.item && !c.own);
+    const raidBis = { have: raidCells.filter((c) => c.has).length, of: raidCells.length };
+    return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights, cells, lockout, marked, got: Object.fromEntries(dates), owned, raidBis, weaponWorn, healer: raidRole(m, config) === 'healer' };
   });
 
   // Who still needs each item group (the rows themselves: an ID could be missing, from a
@@ -500,11 +500,14 @@ export function suits(row, it) {
   return !rest.length || values(rest);
 }
 
+// How much of their raid BiS a raider has, 0 to 1 (0 without any raid BiS on their list)
+export const raidShare = (row) => (row.raidBis.of ? row.raidBis.have / row.raidBis.of : 0);
+
 // Who could take a raid drop that no one still needs as BiS (no lists yet, or it's no one's):
 // raiders whose class can use it, in their own armour type, whose role it's for (suits), who
 // don't have it. Not healers (they aren't on the Loot Council), nor anyone it's a known loss
-// for. The one with the fewest raid items first (raidGot), then the least BiS this lockout, then
-// the biggest upgrade. Each entry is { row, cell } as wantedBy's, the cell standing in
+// for. The one with the least of their raid BiS first (raidShare), then the least BiS this
+// lockout, then the biggest upgrade. Each entry is { row, cell } as wantedBy's, the cell standing in
 // for the slot it would go in: { slot, upgrade, has, marked }
 export function takers(table, loot, itemId) {
   const it = loot.items[itemId];
@@ -522,7 +525,7 @@ export function takers(table, loot, itemId) {
     if (gain != null && gain < 0) continue;
     out.push({ row, cell: { slot, has, marked, upgrade: gain } });
   }
-  return out.sort((a, b) => a.row.raidGot - b.row.raidGot
+  return out.sort((a, b) => raidShare(a.row) - raidShare(b.row)
     || a.row.lockout.length - b.row.lockout.length
     || (b.cell.upgrade ?? -Infinity) - (a.cell.upgrade ?? -Infinity)
     || a.row.member.name.localeCompare(b.row.member.name, 'nb'));
