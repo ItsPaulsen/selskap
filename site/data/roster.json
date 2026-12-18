@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-18T15:18:28.797Z",
- "checkedAt": "2026-12-18T15:18:28.797Z",
+ "updatedAt": "2026-12-18T16:18:47.696Z",
+ "checkedAt": "2026-12-18T16:18:47.696Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -937,36 +937,28 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%"
+     "name": "Arcanum of Rapidity"
     },
     "NECK": {
-     "name": "Strength",
-     "gives": "Strength +5"
+     "name": "Strength"
     },
     "BACK": {
-     "name": "Agility",
-     "gives": "Agility +5"
+     "name": "Agility"
     },
     "CHEST": {
-     "name": "Greater Stats",
-     "gives": "All Stats +4"
+     "name": "Greater Stats"
     },
     "WRIST": {
-     "name": "Superior Strength",
-     "gives": "Strength +9"
+     "name": "Superior Strength"
     },
     "HANDS": {
-     "name": "Greater Strength",
-     "gives": "Strength +10"
+     "name": "Greater Strength"
     },
     "LEGS": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%"
+     "name": "Arcanum of Rapidity"
     },
     "FEET": {
      "name": "Greater Agility",
-     "gives": "Agility +7",
      "differs": true
     },
     "MAIN_HAND": {
@@ -3562,19 +3554,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 16679,
-     "name": "Beaststalker's Mantle",
-     "quality": "RARE",
+     "id": 12082,
+     "name": "Wyrmhide Spaulders",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Beaststalker Armor (1/8)",
-     "ilvl": 60,
+     "set": null,
+     "ilvl": 58,
      "modelSlot": 3,
-     "modelItem": 15647,
-     "icon": "135041",
-     "display": 27177
+     "icon": "135047",
+     "display": 4324
     },
     {
      "slot": "SHIRT",
@@ -3672,8 +3663,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Agility +7",
-     "enchantId": 1887,
+     "enchant": "Agility +10",
+     "enchantId": 8206,
      "set": "Devilsaur Armor (2/2)",
      "ilvl": 58,
      "modelSlot": 10,
@@ -3753,8 +3744,8 @@
      "quality": "EPIC",
      "itemClass": 2,
      "subclass": "Polearm",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +25",
+     "enchantId": 2646,
      "set": null,
      "ilvl": 70,
      "twoHand": true,
@@ -4074,16 +4065,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 5079,
-     "name": "Cold Basilisk Eye",
+     "id": 10455,
+     "name": "Chained Essence of Eranikus",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 40,
-     "icon": "133884"
+     "ilvl": 60,
+     "icon": "135229"
     },
     {
      "slot": "TRINKET_2",
@@ -4158,17 +4149,17 @@
     }
    ],
    "held": {
-    "TRINKET_1": {
+    "TRINKET_2": {
      "id": 11122,
-     "since": "2026-12-15T21:18:07.715Z"
+     "since": "2026-12-18T16:18:15.131Z"
     }
    },
-   "ilvl": 50,
+   "ilvl": 51,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/61/21791037-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/61/21791037-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 35, Assassination 9"
+    "trees": "Combat 35, Assassination 10"
    },
    "talents": [
     {
@@ -4176,7 +4167,7 @@
      "name": "Combat",
      "points": {
       "Combat": 35,
-      "Assassination": 9
+      "Assassination": 10
      },
      "taken": {
       "135238": 3,
@@ -4191,7 +4182,7 @@
       "135266": 1,
       "135267": 3,
       "135268": 3,
-      "135269": 2,
+      "135269": 3,
       "135270": 5,
       "135271": 2,
       "135289": 2,
@@ -5204,7 +5195,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T15:18:23.271Z",
+    "at": "2026-12-18T16:18:21.722Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -5542,41 +5533,33 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Focus",
-     "gives": "Healing and Spell Damage +8"
+     "name": "Arcanum of Focus"
     },
     "NECK": {
-     "name": "Spell Power",
-     "gives": "Healing and Spell Damage +6"
+     "name": "Spell Power"
     },
     "CHEST": {
-     "name": "Mystic Rugged Armor Kit",
-     "gives": "Healing and Spell Damage +6 and Armor +40"
+     "name": "Mystic Rugged Armor Kit"
     },
     "WRIST": {
-     "name": "Greater Spellpower",
-     "gives": "Healing and Spell Damage +16"
+     "name": "Greater Spellpower"
     },
     "HANDS": {
      "name": "Natural Power",
-     "gives": "Nature Damage +20",
-     "weaker": true
+     "differs": true
     },
     "LEGS": {
      "name": "Arcanum of Focus",
-     "gives": "Healing and Spell Damage +8",
-     "weaker": true
+     "differs": true
     },
     "FEET": {
-     "name": "Mystic Rugged Armor Kit",
-     "gives": "Healing and Spell Damage +6 and Armor +40"
+     "name": "Mystic Rugged Armor Kit"
     },
     "MAIN_HAND": {
      "name": "Revelation"
     },
     "OFF_HAND": {
      "name": "Critical Strike",
-     "gives": "Crit +1% and Spell Crit +1%",
      "differs": true
     }
    },
@@ -7333,41 +7316,33 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Lesser Arcane Amalgamation",
-     "gives": "Agility +8"
+     "name": "Lesser Arcane Amalgamation"
     },
     "NECK": {
-     "name": "Agility",
-     "gives": "Agility +5"
+     "name": "Agility"
     },
     "BACK": {
      "name": "Agility",
-     "gives": "Agility +5",
-     "weaker": true
+     "differs": true
     },
     "CHEST": {
      "name": "Greater Stats",
-     "gives": "All Stats +4",
-     "weaker": true
+     "differs": true
     },
     "WRIST": {
      "name": "Superior Agility",
-     "gives": "Agility +9",
-     "weaker": true
+     "differs": true
     },
     "HANDS": {
      "name": "Greater Agility",
-     "gives": "Agility +10",
-     "weaker": true
+     "differs": true
     },
     "LEGS": {
      "name": "Lesser Arcane Amalgamation",
-     "gives": "Agility +8",
-     "weaker": true
+     "differs": true
     },
     "FEET": {
-     "name": "Greater Agility",
-     "gives": "Agility +7"
+     "name": "Greater Agility"
     },
     "MAIN_HAND": {
      "name": "Superior Impact",
@@ -10390,32 +10365,25 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Lesser Arcane Amalgamation",
-     "gives": "Agility +8"
+     "name": "Lesser Arcane Amalgamation"
     },
     "NECK": {
-     "name": "Agility",
-     "gives": "Agility +5"
+     "name": "Agility"
     },
     "BACK": {
-     "name": "Agility",
-     "gives": "Agility +5"
+     "name": "Agility"
     },
     "CHEST": {
-     "name": "Greater Stats",
-     "gives": "All Stats +4"
+     "name": "Greater Stats"
     },
     "WRIST": {
-     "name": "Superior Agility",
-     "gives": "Agility +9"
+     "name": "Superior Agility"
     },
     "HANDS": {
-     "name": "Greater Agility",
-     "gives": "Agility +10"
+     "name": "Greater Agility"
     },
     "LEGS": {
-     "name": "Lesser Arcane Amalgamation",
-     "gives": "Agility +8"
+     "name": "Lesser Arcane Amalgamation"
     },
     "FEET": {
      "name": "Speed"
@@ -10425,7 +10393,6 @@
     },
     "OFF_HAND": {
      "name": "Agility",
-     "gives": "Agility +15",
      "differs": true
     }
    },
@@ -13882,43 +13849,35 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%"
+     "name": "Arcanum of Rapidity"
     },
     "NECK": {
-     "name": "Strength",
-     "gives": "Strength +5"
+     "name": "Strength"
     },
     "BACK": {
      "name": "Agility",
-     "gives": "Agility +5",
-     "weaker": true
+     "differs": true
     },
     "CHEST": {
      "name": "Greater Stats",
-     "gives": "All Stats +4",
-     "weaker": true
+     "differs": true
     },
     "WRIST": {
      "name": "Greater Spellpower",
-     "gives": "Healing and Spell Damage +16",
-     "weaker": true
+     "differs": true
     },
     "HANDS": {
      "name": "Lesser Strength",
-     "gives": "Strength +15",
      "differs": true
     },
     "LEGS": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%"
+     "name": "Arcanum of Rapidity"
     },
     "FEET": {
      "name": "Speed"
     },
     "MAIN_HAND": {
      "name": "Spellblasting",
-     "gives": "Healing and Spell Damage +65",
      "differs": true
     }
    },
@@ -15043,34 +15002,27 @@
    "bisEnchants": {
     "HEAD": {
      "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%",
      "differs": true
     },
     "NECK": {
-     "name": "Agility",
-     "gives": "Agility +5"
+     "name": "Agility"
     },
     "BACK": {
-     "name": "Agility",
-     "gives": "Agility +5"
+     "name": "Agility"
     },
     "CHEST": {
      "name": "Greater Stats",
-     "gives": "All Stats +4",
-     "weaker": true
+     "differs": true
     },
     "WRIST": {
-     "name": "Superior Agility",
-     "gives": "Agility +9"
+     "name": "Superior Agility"
     },
     "HANDS": {
      "name": "Minor Haste",
-     "gives": "Haste +1%",
      "differs": true
     },
     "LEGS": {
      "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%",
      "differs": true
     },
     "FEET": {
@@ -15081,8 +15033,7 @@
      "differs": true
     },
     "OFF_HAND": {
-     "name": "Agility",
-     "gives": "Agility +15"
+     "name": "Agility"
     }
    },
    "enchantSlots": [
@@ -16059,37 +16010,30 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Focus",
-     "gives": "Healing and Spell Damage +8"
+     "name": "Arcanum of Focus"
     },
     "NECK": {
-     "name": "Spell Power",
-     "gives": "Healing and Spell Damage +6"
+     "name": "Spell Power"
     },
     "CHEST": {
      "name": "Major Intellect",
-     "gives": "Intellect +10"
+     "differs": true
     },
     "WRIST": {
-     "name": "Greater Spellpower",
-     "gives": "Healing and Spell Damage +16"
+     "name": "Greater Spellpower"
     },
     "HANDS": {
      "name": "Arcane Power",
-     "gives": "Arcane Damage +20",
-     "weaker": true
+     "differs": true
     },
     "LEGS": {
-     "name": "Arcanum of Focus",
-     "gives": "Healing and Spell Damage +8"
+     "name": "Arcanum of Focus"
     },
     "FEET": {
-     "name": "Mystic Rugged Armor Kit",
-     "gives": "Healing and Spell Damage +6 and Armor +40"
+     "name": "Mystic Rugged Armor Kit"
     },
     "MAIN_HAND": {
      "name": "Spellblasting",
-     "gives": "Healing and Spell Damage +65",
      "differs": true
     }
    },
@@ -16893,37 +16837,29 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Focus",
-     "gives": "Healing and Spell Damage +8"
+     "name": "Arcanum of Focus"
     },
     "NECK": {
-     "name": "Spell Power",
-     "gives": "Healing and Spell Damage +6"
+     "name": "Spell Power"
     },
     "CHEST": {
      "name": "Mystic Rugged Armor Kit",
-     "gives": "Healing and Spell Damage +6 and Armor +40",
-     "weaker": true
+     "differs": true
     },
     "WRIST": {
-     "name": "Greater Spellpower",
-     "gives": "Healing and Spell Damage +16"
+     "name": "Greater Spellpower"
     },
     "HANDS": {
-     "name": "Minor Haste",
-     "gives": "Haste +1%"
+     "name": "Minor Haste"
     },
     "LEGS": {
-     "name": "Arcanum of Focus",
-     "gives": "Healing and Spell Damage +8"
+     "name": "Arcanum of Focus"
     },
     "FEET": {
-     "name": "Mystic Rugged Armor Kit",
-     "gives": "Healing and Spell Damage +6 and Armor +40"
+     "name": "Mystic Rugged Armor Kit"
     },
     "MAIN_HAND": {
      "name": "Spellblasting",
-     "gives": "Healing and Spell Damage +65",
      "differs": true
     }
    },
@@ -19417,7 +19353,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T15:18:23.270Z",
+    "at": "2026-12-18T16:18:21.722Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23090,7 +23026,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T15:18:23.271Z",
+    "at": "2026-12-18T16:18:21.722Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24464,7 +24400,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T15:18:23.271Z",
+    "at": "2026-12-18T16:18:21.722Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26135,37 +26071,29 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Focus",
-     "gives": "Healing and Spell Damage +8"
+     "name": "Arcanum of Focus"
     },
     "NECK": {
-     "name": "Spell Power",
-     "gives": "Healing and Spell Damage +6"
+     "name": "Spell Power"
     },
     "CHEST": {
-     "name": "Mystic Rugged Armor Kit",
-     "gives": "Healing and Spell Damage +6 and Armor +40"
+     "name": "Mystic Rugged Armor Kit"
     },
     "WRIST": {
-     "name": "Greater Spellpower",
-     "gives": "Healing and Spell Damage +16"
+     "name": "Greater Spellpower"
     },
     "HANDS": {
-     "name": "Mystic Rugged Armor Kit",
-     "gives": "Healing and Spell Damage +6 and Armor +40"
+     "name": "Mystic Rugged Armor Kit"
     },
     "LEGS": {
-     "name": "Arcanum of Focus",
-     "gives": "Healing and Spell Damage +8"
+     "name": "Arcanum of Focus"
     },
     "FEET": {
      "name": "Mystic Rugged Armor Kit",
-     "gives": "Healing and Spell Damage +6 and Armor +40",
      "differs": true
     },
     "MAIN_HAND": {
-     "name": "Spellblasting",
-     "gives": "Healing and Spell Damage +65"
+     "name": "Spellblasting"
     }
    },
    "enchantSlots": [
@@ -26980,38 +26908,30 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Focus",
-     "gives": "Healing and Spell Damage +8"
+     "name": "Arcanum of Focus"
     },
     "NECK": {
-     "name": "Spell Power",
-     "gives": "Healing and Spell Damage +6"
+     "name": "Spell Power"
     },
     "CHEST": {
-     "name": "Mystic Rugged Armor Kit",
-     "gives": "Healing and Spell Damage +6 and Armor +40"
+     "name": "Mystic Rugged Armor Kit"
     },
     "WRIST": {
-     "name": "Greater Spellpower",
-     "gives": "Healing and Spell Damage +16"
+     "name": "Greater Spellpower"
     },
     "HANDS": {
-     "name": "Mystic Rugged Armor Kit",
-     "gives": "Healing and Spell Damage +6 and Armor +40"
+     "name": "Mystic Rugged Armor Kit"
     },
     "LEGS": {
      "name": "Arcanum of Focus",
-     "gives": "Healing and Spell Damage +8",
-     "weaker": true
+     "differs": true
     },
     "FEET": {
      "name": "Mystic Rugged Armor Kit",
-     "gives": "Healing and Spell Damage +6 and Armor +40",
      "differs": true
     },
     "MAIN_HAND": {
-     "name": "Spellblasting",
-     "gives": "Healing and Spell Damage +65"
+     "name": "Spellblasting"
     }
    },
    "enchantSlots": [
@@ -28024,7 +27944,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T15:18:23.271Z",
+    "at": "2026-12-18T16:18:21.722Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -28336,36 +28256,29 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Lesser Arcane Amalgamation",
-     "gives": "Stamina +8"
+     "name": "Lesser Arcane Amalgamation"
     },
     "NECK": {
      "name": "Lesser Deflection",
-     "gives": "Defense Rating +5",
-     "weaker": true
+     "differs": true
     },
     "BACK": {
-     "name": "Superior Defense",
-     "gives": "Armor +70"
+     "name": "Superior Defense"
     },
     "CHEST": {
      "name": "Rugged Armor Kit",
-     "gives": "Stamina +5 and Armor +40",
-     "weaker": true
+     "differs": true
     },
     "WRIST": {
      "name": "Superior Deflection",
-     "gives": "Defense Rating +9",
-     "weaker": true
+     "differs": true
     },
     "HANDS": {
      "name": "Rugged Armor Kit",
-     "gives": "Stamina +5 and Armor +40",
-     "weaker": true
+     "differs": true
     },
     "LEGS": {
-     "name": "Rugged Armor Kit",
-     "gives": "Stamina +5 and Armor +40"
+     "name": "Rugged Armor Kit"
     },
     "FEET": {
      "name": "Minor Speed",
@@ -30867,40 +30780,32 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Focus",
-     "gives": "Healing and Spell Damage +8"
+     "name": "Arcanum of Focus"
     },
     "NECK": {
-     "name": "Spell Power",
-     "gives": "Healing and Spell Damage +6"
+     "name": "Spell Power"
     },
     "CHEST": {
-     "name": "Mystic Rugged Armor Kit",
-     "gives": "Healing and Spell Damage +6 and Armor +40"
+     "name": "Mystic Rugged Armor Kit"
     },
     "WRIST": {
      "name": "Greater Spellpower",
-     "gives": "Healing and Spell Damage +16",
-     "weaker": true
+     "differs": true
     },
     "HANDS": {
      "name": "Minor Haste",
-     "gives": "Haste +1%",
      "differs": true
     },
     "LEGS": {
      "name": "Arcanum of Focus",
-     "gives": "Healing and Spell Damage +8",
-     "weaker": true
+     "differs": true
     },
     "FEET": {
      "name": "Mystic Rugged Armor Kit",
-     "gives": "Healing and Spell Damage +6 and Armor +40",
      "differs": true
     },
     "MAIN_HAND": {
      "name": "Spellblasting",
-     "gives": "Healing and Spell Damage +65",
      "differs": true
     }
    },
@@ -32374,12 +32279,44 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6940/237/11495149-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/237/11495149-avatar.jpg",
    "spec": {
-    "name": "Subtlety",
-    "trees": "Subtlety 31, Assassination 12, Combat 8"
+    "name": "Combat",
+    "trees": "Combat 30, Assassination 21"
    },
    "talents": [
     {
      "active": true,
+     "name": "Combat",
+     "points": {
+      "Combat": 30,
+      "Assassination": 21
+     },
+     "taken": {
+      "135238": 3,
+      "135242": 1,
+      "135244": 4,
+      "135245": 1,
+      "135246": 2,
+      "135250": 2,
+      "135251": 3,
+      "135252": 5,
+      "135256": 2,
+      "135257": 1,
+      "135258": 1,
+      "135260": 3,
+      "135262": 2,
+      "135266": 2,
+      "135267": 3,
+      "135268": 1,
+      "135269": 3,
+      "135270": 5,
+      "135271": 2,
+      "135289": 2,
+      "138268": 1,
+      "145965": 2
+     }
+    },
+    {
+     "active": false,
      "name": "Subtlety",
      "points": {
       "Subtlety": 31,
@@ -32409,38 +32346,6 @@
       "135291": 2,
       "142618": 1,
       "142619": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Combat",
-     "points": {
-      "Combat": 30,
-      "Assassination": 21
-     },
-     "taken": {
-      "135238": 3,
-      "135242": 1,
-      "135244": 4,
-      "135245": 1,
-      "135246": 2,
-      "135250": 2,
-      "135251": 3,
-      "135252": 5,
-      "135256": 2,
-      "135257": 1,
-      "135258": 1,
-      "135260": 3,
-      "135262": 2,
-      "135266": 2,
-      "135267": 3,
-      "135268": 1,
-      "135269": 3,
-      "135270": 5,
-      "135271": 2,
-      "135289": 2,
-      "138268": 1,
-      "145965": 2
      }
     }
    ],
@@ -34290,36 +34195,29 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%"
+     "name": "Arcanum of Rapidity"
     },
     "NECK": {
-     "name": "Strength",
-     "gives": "Strength +5"
+     "name": "Strength"
     },
     "BACK": {
      "name": "Agility",
-     "gives": "Agility +5",
-     "weaker": true
+     "differs": true
     },
     "CHEST": {
      "name": "Greater Stats",
-     "gives": "All Stats +4",
-     "weaker": true
+     "differs": true
     },
     "WRIST": {
      "name": "Greater Spellpower",
-     "gives": "Healing and Spell Damage +16",
-     "weaker": true
+     "differs": true
     },
     "HANDS": {
      "name": "Lesser Strength",
-     "gives": "Strength +15",
-     "weaker": true
+     "differs": true
     },
     "LEGS": {
      "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%",
      "differs": true
     },
     "FEET": {
@@ -34328,7 +34226,6 @@
     },
     "MAIN_HAND": {
      "name": "Spellblasting",
-     "gives": "Healing and Spell Damage +65",
      "differs": true
     }
    },
@@ -35528,36 +35425,28 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%"
+     "name": "Arcanum of Rapidity"
     },
     "NECK": {
-     "name": "Strength",
-     "gives": "Strength +5"
+     "name": "Strength"
     },
     "BACK": {
-     "name": "Agility",
-     "gives": "Agility +5"
+     "name": "Agility"
     },
     "CHEST": {
-     "name": "Greater Stats",
-     "gives": "All Stats +4"
+     "name": "Greater Stats"
     },
     "WRIST": {
-     "name": "Superior Strength",
-     "gives": "Strength +9"
+     "name": "Superior Strength"
     },
     "HANDS": {
-     "name": "Greater Strength",
-     "gives": "Strength +10"
+     "name": "Greater Strength"
     },
     "LEGS": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%"
+     "name": "Arcanum of Rapidity"
     },
     "FEET": {
      "name": "Greater Agility",
-     "gives": "Agility +7",
      "differs": true
     },
     "MAIN_HAND": {
@@ -35957,7 +35846,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T15:18:23.271Z",
+    "at": "2026-12-18T16:18:21.722Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36278,40 +36167,32 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%"
+     "name": "Arcanum of Rapidity"
     },
     "NECK": {
-     "name": "Spell Power",
-     "gives": "Healing and Spell Damage +6"
+     "name": "Spell Power"
     },
     "BACK": {
      "name": "Agility",
-     "gives": "Agility +5",
-     "weaker": true
+     "differs": true
     },
     "CHEST": {
      "name": "Greater Stats",
-     "gives": "All Stats +4",
-     "weaker": true
+     "differs": true
     },
     "WRIST": {
-     "name": "Greater Spellpower",
-     "gives": "Healing and Spell Damage +16"
+     "name": "Greater Spellpower"
     },
     "HANDS": {
      "name": "Holy Power",
-     "gives": "Holy Damage +20",
-     "weaker": true
+     "differs": true
     },
     "LEGS": {
-     "name": "Arcanum of Rapidity",
-     "gives": "Attack Speed +1%"
+     "name": "Arcanum of Rapidity"
     },
     "FEET": {
      "name": "Greater Agility",
-     "gives": "Agility +7",
-     "weaker": true
+     "differs": true
     },
     "MAIN_HAND": {
      "name": "Crusader"
