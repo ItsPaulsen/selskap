@@ -630,3 +630,15 @@ test('a feral druid without a role: the bear or cat list, whichever their gear i
   const dps = { ...config, roles: { Eti: 'dps' } };
   assert.equal(lootTable({ loot: druids, members: [eti], seen: null, phase: 1, config: dps, now: NOW }).rows[0].spec.folder, 'specs/druid/feralcat');
 });
+
+test('a weapon damage proc adds its DPS at the main hand weight', async () => {
+  const { procDamage, parseWeaponProcs } = await import('../scripts/wowsims.mjs');
+  assert.deepEqual(procDamage('<span>Chance on hit: Sends a shadowy bolt at the enemy, causing 105 to 175 Shadow damage.</span>'), { min: 105, max: 175 });
+  assert.equal(procDamage('Chance on hit: Increases your attack speed by 20% for 10 sec.'), null);
+  assert.deepEqual(parseWeaponProcs('{\n\t\tItemID:  17068,\n\t\tSpellID: 1305398,\n\t\tPPM:     1.95,'), { 17068: 1.95 });
+  const w = { stats: {}, mainHandDps: 3, offHandDps: 1 };
+  const axe = { dps: 10, proc: { ppm: 2, min: 50, max: 70 } };
+  // 60 damage twice a minute: 2 DPS, worth 3 each, from either hand
+  assert.equal(score(axe, w, 14), 30 + 6);
+  assert.equal(score(axe, w, 15), 10 + 6);
+});

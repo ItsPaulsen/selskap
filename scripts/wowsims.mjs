@@ -43,9 +43,10 @@ import { CLASSES } from '../site/classes.mjs';
 const exec = promisify(execFile);
 
 // Bumped when the file's shape or what it reads changes, so the next run rewrites it even
-// without a new commit (17: phase presets beside gear sets, Elemental's Phase 1 BiS)
-const FORMAT = 17;
-const SPARSE = ['/ui/**/gear_sets/', '/ui/**/builds/', '/ui/**/defaults.siml', '/ui/**/sim.ts', '/ui/specs/**/*.ts', '/assets/database/db.json', '/proto/common.proto', '/sim/siml/names.json', '/ui/sim/constants/other.ts'];
+// without a new commit (17: phase presets beside gear sets, Elemental's Phase 1 BiS; 18: weapon
+// procs)
+const FORMAT = 18;
+const SPARSE = ['/ui/**/gear_sets/', '/ui/**/builds/', '/ui/**/defaults.siml', '/ui/**/sim.ts', '/ui/specs/**/*.ts', '/assets/database/db.json', '/proto/common.proto', '/sim/siml/names.json', '/ui/sim/constants/other.ts', '/tools/database/overrides/weapon_procs.go'];
 const GEAR_SLOTS = 17;
 const sparseStats = (list = []) => Object.fromEntries(list.map((v, i) => [i, v]).filter(([, v]) => v));
 
@@ -391,7 +392,7 @@ export function slimItem(it, toBlizzard = {}) {
 // { file name: gear set JSON, or a .gear.siml's text }, simTs } }; `names` is names.json (for
 // .gear.siml sets); `worn` the IDs of the items the guild wears, kept whatever they are, so an
 // upgrade can be measured against what's worn now
-export function buildLoot({ repo, sha, date = null, folders, db, proto, names = null, gamePhase = null, maxLevel, worn = [] }) {
+export function buildLoot({ repo, sha, date = null, folders, db, proto, names = null, gamePhase = null, maxLevel, worn = [], procs = {} }) {
   const stats = parseEnum(proto, 'Stat');
   // Percent stats (haste, hit, crit), for what an enchant gives (enchantGives)
   const pseudoStats = proto.includes('enum PseudoStat ') ? parseEnum(proto, 'PseudoStat') : {};
@@ -480,6 +481,8 @@ export function buildLoot({ repo, sha, date = null, folders, db, proto, names = 
   }
   const named = (list, ids) => Object.fromEntries((list || []).filter((x) => ids.has(x.id)).map((x) => [x.id, x.name]));
 
+  // A chance-on-hit weapon's procs per minute (its damage comes from Wowhead: fillProcDamage)
+  for (const [id, ppm] of Object.entries(procs)) if (items[id]) items[id].proc = { ppm };
   const phases = [...new Set(Object.values(specs).flatMap((s) => Object.values(s.sets).map((set) => set.phase)))].sort((a, b) => a - b);
   return {
     format: FORMAT,
@@ -577,6 +580,7 @@ async function readRepo(repo) {
       date,
       folders,
       names: await read('sim/siml/names.json').then(JSON.parse, () => null),
+      procs: parseWeaponProcs(await read('tools/database/overrides/weapon_procs.go').catch(() => '')),
       gamePhase: parseCurrentPhase(await read('ui/sim/constants/other.ts').catch(() => '')),
       db: JSON.parse(await read('assets/database/db.json')),
       proto: await read('proto/common.proto'),
@@ -594,6 +598,44 @@ async function readRepo(repo) {
 // first refusal; the rest come on later runs. Returns how many it asked about, for the caller
 // to know the file changed. `get` fetches a URL (for tests)
 const LOOKUPS_PER_RUN = 200;
+// WoWSims' measured or carried-over proc rates (tools/database/overrides/weapon_procs.go), by
+// item ID: { 17068: 1.95 }
+export function parseWeaponProcs(go) {
+  return Object.fromEntries([...go.matchAll(/ItemID:\s*(\d+),\s*SpellID:\s*\d+,\s*PPM:\s*([\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]));
+}
+
+// A proc's damage from its Wowhead tooltip ("Chance on hit: Sends a shadowy bolt at the enemy,
+// causing 105 to 175 Shadow damage."): { min, max }, or null for a proc that does something
+// else (a stat buff, a heal), which weights can't value
+export function procDamage(tooltip) {
+  const text = String(tooltip || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const m = /Chance on hit:[^.]*?(\d+) to (\d+) [A-Za-z]* ?damage/i.exec(text);
+  return m ? { min: Number(m[1]), max: Number(m[2]) } : null;
+}
+
+// Fills the damage of the weapons with a proc rate, once each (kept from the last run)
+const PROCS_PER_RUN = 80;
+export async function fillProcDamage(loot, previous, game, get = fetch) {
+  const kept = previous?.source?.repo === loot.source.repo ? previous : null;
+  const wanted = [];
+  for (const [id, it] of Object.entries(loot.items)) {
+    if (!it.proc) continue;
+    const old = kept?.items?.[id]?.proc;
+    if (old && 'min' in old) Object.assign(it.proc, { min: old.min, max: old.max });
+    else if (!old?.looked) wanted.push(id);
+  }
+  let asked = 0;
+  for (const id of wanted.slice(0, PROCS_PER_RUN)) {
+    const res = await get(`https://nether.wowhead.com/${game || 'classic'}/tooltip/item/${id}?locale=0`).catch(() => null);
+    if (!res?.ok) break;
+    const dmg = procDamage((await res.json().catch(() => null))?.tooltip);
+    Object.assign(loot.items[id].proc, dmg || { looked: true });
+    asked++;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  return asked;
+}
+
 export async function fillFromWowhead(loot, previous, game, get = fetch) {
   const kept = previous?.source?.repo === loot.source.repo ? previous : null;
   const looked = new Set(kept?.looked || []);
@@ -696,7 +738,7 @@ export async function updateLoot(cfg, dataDir, { force = false, worn = [] } = {}
     if (!force && same && !newlyWorn.length) {
       console.log(`WoWSims (${repo}) unchanged since ${sha.slice(0, 7)}.`);
       // Icons the last runs didn't get to
-      const settled = await fillFromWowhead(previous, previous, cfg.wowhead) + await fillSourcesFromWowhead(previous, previous, cfg.wowhead);
+      const settled = await fillFromWowhead(previous, previous, cfg.wowhead) + await fillSourcesFromWowhead(previous, previous, cfg.wowhead) + await fillProcDamage(previous, previous, cfg.wowhead);
       if (settled) {
         await fs.writeFile(file, JSON.stringify(previous));
         console.log(`Looked up ${settled} items on Wowhead.`);
@@ -707,7 +749,7 @@ export async function updateLoot(cfg, dataDir, { force = false, worn = [] } = {}
     const files = await readRepo(repo);
     const keptWorn = previous?.source?.repo === repo ? [...(previous.worn || []), ...worn] : worn;
     const loot = buildLoot({ repo, ...files, maxLevel: cfg.maxLevel, worn: keptWorn });
-    const settled = await fillFromWowhead(loot, previous, cfg.wowhead) + await fillSourcesFromWowhead(loot, previous, cfg.wowhead);
+    const settled = await fillFromWowhead(loot, previous, cfg.wowhead) + await fillSourcesFromWowhead(loot, previous, cfg.wowhead) + await fillProcDamage(loot, previous, cfg.wowhead);
     if (settled) console.log(`Looked up ${settled} items on Wowhead.`);
     const noWeights = Object.entries(loot.specs).filter(([, s]) => !s.weights).map(([f]) => f);
     if (noWeights.length) console.warn(`::warning::No stat weights for ${noWeights.join(', ')}: no upgrade % for them.`);

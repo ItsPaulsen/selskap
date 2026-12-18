@@ -100,12 +100,16 @@ export function isOwn(item, raid, token = false) {
 export const isRaidLoot = (item, raid, token = false) => Boolean(item) && item.quality >= 4 && (token || fromRaid(item, raid));
 
 // What one item is worth to a spec: its stats times the spec's weights, plus its weapon DPS
-// times the weight for the slot it's in. Null without weights or the item.
+// times the weight for the slot it's in, plus a weapon's damage proc (Deathbringer's Shadow Bolt,
+// user 2026-12-18): its average damage times WoWSims' procs per minute, as DPS valued like the
+// main hand's weapon DPS (a point of either is about a point of damage per second; the proc
+// fires from either hand). Null without weights or the item.
 export function score(item, weights, slot) {
   if (!item || !weights) return null;
   let sum = 0;
   for (const [stat, value] of Object.entries(item.stats || {})) sum += value * (weights.stats[stat] || 0);
   if (item.dps) sum += item.dps * (slot === OFF_HAND ? weights.offHandDps : slot === RANGED ? weights.rangedDps : weights.mainHandDps);
+  if (item.proc?.max && slot !== RANGED) sum += ((item.proc.min + item.proc.max) / 2) * (item.proc.ppm / 60) * (weights.mainHandDps || 0);
   return sum;
 }
 
