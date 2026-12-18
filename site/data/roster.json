@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-18T08:18:26.942Z",
- "checkedAt": "2026-12-18T08:18:26.942Z",
+ "updatedAt": "2026-12-18T09:18:24.156Z",
+ "checkedAt": "2026-12-18T09:18:24.156Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -5188,7 +5188,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T08:18:23.453Z",
+    "at": "2026-12-18T09:18:20.047Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -6495,15 +6495,15 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/99/5707107-avatar.jpg",
    "spec": {
     "name": "Restoration",
-    "trees": "Restoration 33, Balance 18"
+    "trees": "Restoration 38, Balance 13"
    },
    "talents": [
     {
      "active": true,
      "name": "Restoration",
      "points": {
-      "Restoration": 33,
-      "Balance": 18
+      "Restoration": 38,
+      "Balance": 13
      },
      "taken": {
       "134371": 1,
@@ -6518,11 +6518,9 @@
       "134383": 5,
       "134384": 5,
       "134385": 5,
-      "134386": 2,
       "134388": 2,
       "134389": 1,
-      "134390": 2,
-      "134391": 1,
+      "134418": 5,
       "134419": 5
      }
     },
@@ -19336,7 +19334,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T08:18:23.453Z",
+    "at": "2026-12-18T09:18:20.047Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20537,19 +20535,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 276732,
-     "name": "Alcaz Willcrusher",
+     "id": 10803,
+     "name": "Blade of the Wretched",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 52,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "133479",
-     "display": 752307
+     "ilvl": 54,
+     "modelSlot": 21,
+     "icon": "135348",
+     "display": 20035
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 17705,
+     "name": "Thrash Blade",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Sword",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 53,
+     "modelSlot": 22,
+     "icon": "135346",
+     "display": 29769
     },
     {
      "slot": "RANGED",
@@ -20580,43 +20592,65 @@
      "display": 700415
     }
    ],
-   "ilvl": 51,
+   "ilvl": 52,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/201/6873801-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/201/6873801-avatar.jpg",
    "spec": {
-    "name": "Arms",
-    "trees": "Arms 32, Fury 18, Protection 1"
+    "name": "Fury",
+    "trees": "Fury 34, Arms 12"
    },
    "talents": [
     {
      "active": true,
-     "name": "Arms",
+     "name": "Fury",
      "points": {
-      "Arms": 32,
-      "Fury": 18,
-      "Protection": 1
+      "Fury": 34,
+      "Arms": 12
      },
      "taken": {
+      "135458": 1,
+      "135459": 3,
+      "135461": 1,
       "135462": 5,
       "135463": 2,
-      "135469": 5,
+      "135464": 5,
+      "135468": 5,
       "135470": 5,
-      "135472": 1,
-      "135475": 5,
-      "135476": 1,
-      "135478": 2,
-      "135479": 3,
-      "135480": 1,
-      "135481": 3,
+      "135481": 1,
       "135482": 1,
       "135483": 2,
+      "135484": 3,
       "135485": 3,
-      "135486": 2,
       "135487": 3,
-      "135489": 3,
-      "135505": 1,
-      "142604": 2,
+      "135489": 2,
+      "135508": 2,
+      "142603": 1,
       "145966": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Protection",
+     "points": {
+      "Protection": 32,
+      "Fury": 14
+     },
+     "taken": {
+      "135462": 4,
+      "135468": 5,
+      "135470": 5,
+      "135490": 1,
+      "135492": 3,
+      "135493": 5,
+      "135495": 2,
+      "135496": 1,
+      "135497": 1,
+      "135500": 3,
+      "135501": 1,
+      "135502": 2,
+      "135506": 5,
+      "135507": 5,
+      "142602": 3
      }
     }
    ],
@@ -22961,7 +22995,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T08:18:23.453Z",
+    "at": "2026-12-18T09:18:20.047Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24331,7 +24365,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T08:18:23.453Z",
+    "at": "2026-12-18T09:18:20.047Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27887,7 +27921,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-18T08:18:23.453Z",
+    "at": "2026-12-18T09:18:20.047Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36853,16 +36887,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/187/10922171-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 45"
+    "trees": "Affliction 45, Demonology 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 45
+      "Affliction": 45,
+      "Demonology": 1
      },
      "taken": {
+      "135437": 1,
       "135440": 1,
       "135441": 5,
       "135442": 3,
