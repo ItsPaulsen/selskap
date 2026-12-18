@@ -82,8 +82,6 @@ body.loot-page { max-width: 1280px; }
 /* The title, and what sits beside it (wrapping under it on narrow screens, 8 below) */
 .loot-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
 .loot-card__title { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; }
-/* A title with its info button right after it (the button's round hover sits 4px off the text) */
-.loot-card__titled { display: flex; align-items: center; gap: 2px; margin: -6px 0; }
 
 /* This lockout: a pill per raider with what they got (hidden until someone has); the class
    chips' size, 32 tall with 20px icons, 6 from the end as the chips' icon is from the start */

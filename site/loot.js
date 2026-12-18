@@ -257,13 +257,6 @@ function clampLockout(count) {
   more.setAttribute('aria-expanded', String(state.lockoutOpen));
 }
 
-// The lockout's info: since when it counts
-function lockoutInfo(pop) {
-  const at = new Date(table.reset).toLocaleDateString('nb-NO', { weekday: 'long', day: 'numeric', month: 'short' });
-  // The date ends in a full stop already ("7. okt.")
-  pop.textContent = `Nye raid-items siden reset ${at}`;
-}
-
 // ── Grid ───────────────────────────────────────────────────────────────────
 function renderCell(row, c, hit = false) {
   if (raiding()) return targetCell(row, c, hit);
@@ -812,11 +805,11 @@ function placeConfirm(pop) {
   pop.style.top = `${Math.round(Math.max(8, top))}px`;
 }
 
-// A raider's sheet (from a BiS denne IDen pill): the BiS they got this lockout. An award or mark
+// A raider's sheet (from a BiS denne reseten pill): the BiS they got this lockout. An award or mark
 // from before the page stopped awarding can be taken back (Fjern); what the fetch saw them wear
 // can't, there's nothing of ours to undo
 function renderRaiderSheet(row, title, body) {
-  // The last one taken back: their pill is gone from Denne IDen, so the sheet goes with it
+  // The last one taken back: their pill is gone from BiS denne reseten, so the sheet goes with it
   if (!row.lockout.length) {
     $('#cell-sheet').close();
     return;
@@ -837,8 +830,8 @@ function renderRaiderSheet(row, title, body) {
       </div>`;
   }).join('');
   body.innerHTML = `
-    <h3 class="sheet-sub sheet-sub--top">BiS denne IDen</h3>
-    ${list ? `<div class="got-table" role="table" aria-label="BiS denne IDen">${list}</div>` : '<p class="sheet-note">Ingen BiS denne IDen.</p>'}`;
+    <h3 class="sheet-sub sheet-sub--top">BiS denne reseten</h3>
+    ${list ? `<div class="got-table" role="table" aria-label="BiS denne reseten">${list}</div>` : '<p class="sheet-note">Ingen BiS denne reseten.</p>'}`;
 }
 
 // The sheet's content for what sheetAt points at
@@ -1091,9 +1084,6 @@ async function init() {
   infoPopover(() => document.querySelector('[popovertarget="rank-info"]'), $('#rank-info'), (pop) => {
     pop.textContent = 'WoWSims\' valg øverst, så resten etter hvor mye statsene er verdt for speccen.';
   });
-  const lockInfo = document.querySelector('[data-lockout-info]');
-  lockInfo.innerHTML = tabler('info', 'info-btn__icon');
-  infoPopover(lockInfo, $('#lockout-info'), lockoutInfo);
   $('#lockout-list').addEventListener('click', (e) => {
     const pill = e.target.closest('[data-raider]');
     if (pill) openSheet({ raider: pill.dataset.raider });
