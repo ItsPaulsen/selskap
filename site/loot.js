@@ -87,7 +87,13 @@ const upClass = (v) => {
 // Where an item comes from, in a few words: the boss and raid, a token's raid, or the craft
 // Under an item's name in a list: where it's from and its item level ("Solistrasza · Scarlet
 // Enclave · ilvl 98")
-const itemMeta = (it) => [sourceText(it), it?.ilvl && `ilvl ${it.ilvl}`].filter(Boolean).join(' · ');
+// A tier piece's token last, its classes in brackets (user, 2026-12-19): "Onyxia · Onyxia's Lair
+// · ilvl 70 · Token (Hunter, Mage, Druid)"
+const itemMeta = (it) => [sourceText(it, false), it?.ilvl && `ilvl ${it.ilvl}`, tokenText(it)].filter(Boolean).join(' · ');
+const tokenText = (it) => {
+  const token = tierToken(loot.source.repo, it);
+  return token ? `Token (${token.classes})` : '';
+};
 // A source for the other side (an Alliance vendor or reputation) gives way to ours where the
 // item has both. Reputation leads (the vendor is only where it's bought): "Reputation · Frostwolf
 // Clan". A vendor in one of the guild's raids sells for tokens ("Token · Molten Core"), any other
@@ -95,15 +101,18 @@ const itemMeta = (it) => [sourceText(it), it?.ilvl && `ilvl ${it.ilvl}`].filter(
 // Reclamation"). No source but binds when equipped: a world drop, "BoE" (scripts/wowsims.mjs
 // asks Wowhead for both)
 const SIDES = { alliance: 1, horde: 2 };
-function sourceText(it) {
+// withToken: a tier piece's "Token (…)" at the end (the sheets' Fra line); itemMeta puts it
+// after the item level instead
+function sourceText(it, withToken = true) {
   const side = SIDES[String(roster?.guild?.faction || '').toLowerCase()];
   const all = it?.sources || [];
   const ours = all.filter((s) => !s.side || !side || s.side === side);
   const sources = ours.length ? ours : all;
   if (!sources.length) {
-    // A tier piece: its token, the classes sharing it and the boss ("Token · Paladin, Rogue, Priest · Kathris the Haunted")
+    // A tier piece: where its token drops, then the token and the classes sharing it
+    // ("Kathris the Haunted · Hyjal Summit · Token (Paladin, Rogue, Priest)")
     const token = tierToken(loot.source.repo, it);
-    if (token) return ['Token', token.classes, token.boss, loot.zones[token.zone]].filter(Boolean).join(' · ');
+    if (token) return [token.boss, loot.zones[token.zone], withToken && tokenText(it)].filter(Boolean).join(' · ');
     return it?.boe ? 'BoE' : null;
   }
   const s = sources.find((x) => x.kind === 'rep') || sources[0];
