@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-19T18:29:04.826Z",
- "checkedAt": "2026-12-19T18:29:04.826Z",
+ "updatedAt": "2026-12-19T19:07:01.547Z",
+ "checkedAt": "2026-12-19T19:07:01.547Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -761,7 +761,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T18:29:00.525Z",
+    "at": "2026-12-19T19:06:58.032Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -3253,6 +3253,12 @@
      "icon": "135026"
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 19812,
+     "since": "2026-12-19T19:06:32.743Z"
+    }
+   },
    "ilvl": 63,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/162/5732258-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/162/5732258-avatar.jpg",
@@ -4182,53 +4188,7 @@
       false
      ]
     }
-   },
-   "bisEnchants": {
-    "HEAD": {
-     "name": "Lesser Arcane Amalgamation"
-    },
-    "NECK": {
-     "name": "Agility"
-    },
-    "BACK": {
-     "name": "Agility"
-    },
-    "CHEST": {
-     "name": "Greater Stats",
-     "differs": true
-    },
-    "WRIST": {
-     "name": "Superior Agility",
-     "differs": true
-    },
-    "HANDS": {
-     "name": "Greater Agility"
-    },
-    "LEGS": {
-     "name": "Lesser Arcane Amalgamation"
-    },
-    "FEET": {
-     "name": "Speed"
-    },
-    "MAIN_HAND": {
-     "name": "Agility"
-    }
-   },
-   "enchantSlots": [
-    "HEAD",
-    "NECK",
-    "BACK",
-    "CHEST",
-    "WRIST",
-    "HANDS",
-    "LEGS",
-    "FEET",
-    "MAIN_HAND",
-    "OFF_HAND",
-    "RANGED"
-   ],
-   "score": 0.7154,
-   "sim": "hunter/dps"
+   }
   },
   {
    "id": 21791037,
@@ -13533,16 +13493,16 @@
     },
     {
      "slot": "NECK",
-     "id": 10711,
-     "name": "Dragon's Blood Necklace",
+     "id": 274385,
+     "name": "Abomination Chain",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 44,
-     "icon": "133289"
+     "ilvl": 42,
+     "icon": "132507"
     },
     {
      "slot": "SHOULDER",
@@ -13558,21 +13518,6 @@
      "modelSlot": 3,
      "icon": "135042",
      "display": 28443
-    },
-    {
-     "slot": "SHIRT",
-     "id": 6125,
-     "name": "Brawler's Harness",
-     "quality": "COMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 1,
-     "modelSlot": 4,
-     "icon": "132719",
-     "display": 9182
     },
     {
      "slot": "CHEST",
@@ -13746,6 +13691,19 @@
      "display": 22734
     },
     {
+     "slot": "RANGED",
+     "id": 17042,
+     "name": "Nail Spitter",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Gun",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "icon": "135610"
+    },
+    {
      "slot": "TABARD",
      "id": 5976,
      "name": "Guild Tabard",
@@ -13764,17 +13722,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/71/14772295-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 33"
+    "trees": "Arms 34"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 33
+      "Arms": 34
      },
      "taken": {
       "135472": 1,
+      "135473": 1,
       "135475": 5,
       "135476": 1,
       "135478": 2,
@@ -16200,7 +16159,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/108/195290220-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 10, Discipline 2"
+    "trees": "Shadow Magic 10, Discipline 2, Holy 1"
    },
    "talents": [
     {
@@ -16208,13 +16167,15 @@
      "name": "Shadow Magic",
      "points": {
       "Shadow Magic": 10,
-      "Discipline": 2
+      "Discipline": 2,
+      "Holy": 1
      },
      "taken": {
       "135359": 2,
       "135360": 2,
       "135363": 5,
       "135380": 2,
+      "135396": 1,
       "142597": 1
      }
     }
@@ -17502,13 +17463,14 @@
      "name": "Spell Power"
     },
     "CHEST": {
-     "name": "Mystic Rugged Armor Kit"
+     "name": "Major Intellect"
     },
     "WRIST": {
      "name": "Greater Spellpower"
     },
     "HANDS": {
-     "name": "Minor Haste"
+     "name": "Arcane Power",
+     "differs": true
     },
     "LEGS": {
      "name": "Arcanum of Focus"
@@ -17532,7 +17494,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.6891,
+   "score": 0.6661,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -20011,7 +19973,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T18:29:00.524Z",
+    "at": "2026-12-19T19:06:58.032Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23275,18 +23237,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 13404,
-     "name": "Mask of the Unforgiven",
-     "quality": "RARE",
+     "id": 252561,
+     "name": "Living Crown",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 57,
+     "ilvl": 61,
      "modelSlot": 1,
-     "icon": "133693",
-     "display": 745672
+     "icon": "133134",
+     "display": 747996
     },
     {
      "slot": "NECK",
@@ -23303,18 +23265,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 12927,
-     "name": "Truestrike Shoulders",
+     "id": 15061,
+     "name": "Living Shoulders",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 61,
+     "ilvl": 54,
      "modelSlot": 3,
-     "icon": "135041",
-     "display": 4940
+     "icon": "135049",
+     "display": 11622
     },
     {
      "slot": "SHIRT",
@@ -23333,93 +23295,93 @@
     },
     {
      "slot": "CHEST",
-     "id": 22274,
-     "name": "Grizzled Pelt",
-     "quality": "RARE",
+     "id": 12462,
+     "name": "Embrace of the Wind Serpent",
+     "quality": "EPIC",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Stamina +5 and Armor +40",
-     "enchantId": 8490,
+     "subclass": "Cloth",
+     "enchant": "Spell Power +6 and Armor +40",
+     "enchantId": 8492,
      "set": null,
-     "ilvl": 52,
-     "modelSlot": 5,
-     "icon": "132723",
-     "display": 16868
+     "ilvl": 55,
+     "modelSlot": 20,
+     "icon": "132683",
+     "display": 22647
     },
     {
      "slot": "WAIST",
-     "id": 13252,
-     "name": "Cloudrunner Girdle",
-     "quality": "RARE",
+     "id": 14553,
+     "name": "Sash of Mercy",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
+     "ilvl": 61,
      "modelSlot": 6,
-     "icon": "132499",
-     "display": 8133
+     "icon": "132498",
+     "display": 9045
     },
     {
      "slot": "LEGS",
-     "id": 276746,
-     "name": "Defias Enforcer's Legguards",
+     "id": 11841,
+     "name": "Senior Designer's Pantaloons",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "Stamina +5 and Armor +40",
-     "enchantId": 8490,
-     "set": "Defias Enforcer's Garb (1/5)",
+     "subclass": "Cloth",
+     "enchant": "Spell Power +6 and Armor +40",
+     "enchantId": 8492,
+     "set": null,
      "ilvl": 55,
      "modelSlot": 7,
-     "icon": "134586",
-     "display": 744841
+     "icon": "134589",
+     "display": 7622
     },
     {
      "slot": "FEET",
-     "id": 11675,
-     "name": "Shadefiend Boots",
+     "id": 22247,
+     "name": "Faith Healer's Boots",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Cloth",
+     "enchant": "Spell Power +6 and Armor +40",
+     "enchantId": 8492,
      "set": null,
-     "ilvl": 55,
+     "ilvl": 63,
      "modelSlot": 8,
-     "icon": "132535",
-     "display": 9653
+     "icon": "132560",
+     "display": 34605
     },
     {
      "slot": "WRIST",
-     "id": 18726,
-     "name": "Magistrate's Cuffs",
+     "id": 13958,
+     "name": "Wyrmthalak's Shackles",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Cloth",
+     "enchant": "Spirit +9",
+     "enchantId": 1884,
      "set": null,
-     "ilvl": 59,
+     "ilvl": 60,
      "modelSlot": 9,
-     "icon": "132610",
-     "display": 4397
+     "icon": "132603",
+     "display": 11222
     },
     {
      "slot": "HANDS",
-     "id": 16712,
-     "name": "Shadowcraft Gloves",
-     "quality": "RARE",
+     "id": 278947,
+     "name": "Hands of the Ancestors",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Shadowcraft Armor (1/8)",
-     "ilvl": 59,
+     "enchant": "Spell Power +6 and Armor +40",
+     "enchantId": 8492,
+     "set": null,
+     "ilvl": 65,
      "modelSlot": 10,
-     "icon": "132958",
-     "display": 19909
+     "icon": "132941",
+     "display": 741841
     },
     {
      "slot": "FINGER_1",
@@ -23475,9 +23437,9 @@
     },
     {
      "slot": "BACK",
-     "id": 18689,
-     "name": "Phantasmal Cloak",
-     "quality": "RARE",
+     "id": 18510,
+     "name": "Hide of the Wild",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
@@ -23485,55 +23447,96 @@
      "set": null,
      "ilvl": 62,
      "modelSlot": 16,
-     "icon": "133772",
-     "display": 23000
+     "icon": "133753",
+     "display": 29720
     },
     {
      "slot": "MAIN_HAND",
-     "id": 12969,
-     "name": "Seeping Willow",
+     "id": 13360,
+     "name": "Gift of the Elven Magi",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Dagger",
+     "enchant": "Insight",
+     "enchantId": 8216,
      "set": null,
      "ilvl": 63,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "133054",
-     "display": 23557
+     "modelSlot": 21,
+     "icon": "135651",
+     "display": 2669
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 15805,
+     "name": "Penelope's Rose",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": "+6 Intellect and +5 Spirit",
+     "enchantId": 7661,
+     "set": null,
+     "ilvl": 61,
+     "modelSlot": 23,
+     "icon": "133941",
+     "display": 6549
     },
     {
      "slot": "RANGED",
-     "id": 22397,
-     "name": "Idol of Ferocity",
+     "id": 272429,
+     "name": "Idol of Synthesis",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Idol",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 57,
-     "icon": "134912"
+     "ilvl": 65,
+     "icon": "132848"
     }
    ],
    "held": {
-    "TRINKET_1": {
+    "TRINKET_2": {
      "id": 13209,
-     "since": "2026-12-19T18:18:10.388Z"
+     "since": "2026-12-19T19:06:34.540Z"
     }
    },
-   "ilvl": 60,
+   "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/167/11371687-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/167/11371687-avatar.jpg",
    "spec": {
-    "name": "Guardian",
-    "trees": "Feral Combat 32, Restoration 10, Balance 9"
+    "name": "Restoration",
+    "trees": "Restoration 38, Balance 13"
    },
    "talents": [
     {
      "active": true,
+     "name": "Restoration",
+     "points": {
+      "Restoration": 38,
+      "Balance": 13
+     },
+     "taken": {
+      "134371": 1,
+      "134372": 3,
+      "134373": 1,
+      "134374": 5,
+      "134375": 3,
+      "134377": 5,
+      "134379": 1,
+      "134381": 3,
+      "134382": 1,
+      "134383": 5,
+      "134385": 5,
+      "134386": 3,
+      "134388": 2,
+      "134389": 1,
+      "134390": 2,
+      "134418": 5,
+      "134419": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Guardian",
      "points": {
       "Feral Combat": 32,
@@ -23561,33 +23564,6 @@
       "134417": 1,
       "134419": 5,
       "145859": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Restoration",
-     "points": {
-      "Restoration": 38,
-      "Balance": 13
-     },
-     "taken": {
-      "134371": 1,
-      "134372": 3,
-      "134373": 1,
-      "134374": 5,
-      "134375": 3,
-      "134377": 5,
-      "134379": 1,
-      "134381": 3,
-      "134382": 1,
-      "134383": 5,
-      "134385": 5,
-      "134386": 3,
-      "134388": 2,
-      "134389": 1,
-      "134390": 2,
-      "134418": 5,
-      "134419": 5
      }
     }
    ],
@@ -23678,7 +23654,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T17:18:35.895Z",
+    "at": "2026-12-19T19:06:58.032Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23869,16 +23845,16 @@
      },
      {
       "slot": "TRINKET_2",
-      "id": 18470,
-      "name": "Royal Seal of Eldre'Thalas",
+      "id": 13965,
+      "name": "Blackhand's Breadth",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 62,
-      "icon": "133443"
+      "ilvl": 63,
+      "icon": "133604"
      },
      {
       "slot": "BACK",
@@ -25052,7 +25028,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T18:29:00.525Z",
+    "at": "2026-12-19T19:06:58.032Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -28585,7 +28561,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T18:29:00.525Z",
+    "at": "2026-12-19T19:06:58.032Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -31440,14 +31416,15 @@
      "name": "Spell Power"
     },
     "CHEST": {
-     "name": "Mystic Rugged Armor Kit"
+     "name": "Major Intellect",
+     "differs": true
     },
     "WRIST": {
      "name": "Greater Spellpower",
      "differs": true
     },
     "HANDS": {
-     "name": "Minor Haste",
+     "name": "Arcane Power",
      "differs": true
     },
     "LEGS": {
@@ -31474,7 +31451,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.7295,
+   "score": 0.6988,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -34701,19 +34678,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 19323,
-     "name": "The Unstoppable Force",
-     "quality": "EPIC",
+     "id": 12709,
+     "name": "Pip's Skinner",
+     "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
-     "enchant": "Crusader",
-     "enchantId": 1900,
+     "subclass": "Dagger",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "133050",
-     "display": 31817
+     "ilvl": 63,
+     "modelSlot": 21,
+     "icon": "135343",
+     "display": 6469
     },
     {
      "slot": "RANGED",
@@ -34744,7 +34720,7 @@
      "display": 748878
     }
    ],
-   "ilvl": 61,
+   "ilvl": 58,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/54/5902390-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/54/5902390-avatar.jpg",
    "spec": {
@@ -34915,8 +34891,7 @@
      "differs": true
     },
     "MAIN_HAND": {
-     "name": "Spellblasting",
-     "differs": true
+     "name": "Spellblasting"
     }
    },
    "enchantSlots": [
@@ -34931,7 +34906,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.7178,
+   "score": 0.6069,
    "sim": "shaman/enhancement"
   },
   {
@@ -36052,6 +36027,283 @@
      ]
     ]
    },
+   "roleGear": {
+    "at": "2026-12-19T19:06:58.032Z",
+    "gear": [
+     {
+      "slot": "HEAD",
+      "id": 16731,
+      "name": "Helm of Valor",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Plate",
+      "enchant": null,
+      "enchantId": null,
+      "set": "Battlegear of Valor (3/8)",
+      "ilvl": 62,
+      "modelSlot": 1,
+      "icon": "133070",
+      "display": 31284
+     },
+     {
+      "slot": "NECK",
+      "id": 12059,
+      "name": "Conqueror's Medallion",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 58,
+      "icon": "133278"
+     },
+     {
+      "slot": "SHOULDER",
+      "id": 272637,
+      "name": "Premier Mortarplate Shoulders",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Plate",
+      "enchant": null,
+      "enchantId": null,
+      "set": "Champion's Battlegear (2/6)",
+      "ilvl": 60,
+      "modelSlot": 3,
+      "icon": "135042",
+      "display": 31049
+     },
+     {
+      "slot": "SHIRT",
+      "id": 270334,
+      "name": "Sweat-Stained Shirt",
+      "quality": "COMMON",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 1,
+      "modelSlot": 4,
+      "icon": "135009",
+      "display": 740276
+     },
+     {
+      "slot": "CHEST",
+      "id": 16730,
+      "name": "Breastplate of Valor",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Plate",
+      "enchant": null,
+      "enchantId": null,
+      "set": "Battlegear of Valor (3/8)",
+      "ilvl": 63,
+      "modelSlot": 5,
+      "icon": "132738",
+      "display": 29958
+     },
+     {
+      "slot": "WAIST",
+      "id": 272403,
+      "name": "Valiant's Waistguard",
+      "quality": "EPIC",
+      "itemClass": 4,
+      "subclass": "Plate",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 60,
+      "modelSlot": 6,
+      "icon": "132522",
+      "display": 34610
+     },
+     {
+      "slot": "LEGS",
+      "id": 12935,
+      "name": "Warmaster Legguards",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Plate",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 63,
+      "modelSlot": 7,
+      "icon": "134584",
+      "display": 25543
+     },
+     {
+      "slot": "FEET",
+      "id": 272477,
+      "name": "Premier Mortarplate Boots",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Plate",
+      "enchant": "Speed Increase",
+      "enchantId": 8737,
+      "set": "Champion's Battlegear (2/6)",
+      "ilvl": 60,
+      "modelSlot": 8,
+      "icon": "132590",
+      "display": 27270
+     },
+     {
+      "slot": "WRIST",
+      "id": 16735,
+      "name": "Bracers of Valor",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Plate",
+      "enchant": null,
+      "enchantId": null,
+      "set": "Battlegear of Valor (3/8)",
+      "ilvl": 57,
+      "modelSlot": 9,
+      "icon": "132617",
+      "display": 29961
+     },
+     {
+      "slot": "HANDS",
+      "id": 250551,
+      "name": "Officer's Gloves",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Plate",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 55,
+      "modelSlot": 10,
+      "icon": "132974",
+      "display": 712901
+     },
+     {
+      "slot": "FINGER_1",
+      "id": 272408,
+      "name": "Cutthroat's Signet",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 65,
+      "icon": "133343"
+     },
+     {
+      "slot": "FINGER_2",
+      "id": 19325,
+      "name": "Don Julio's Band",
+      "quality": "EPIC",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 60,
+      "icon": "133377"
+     },
+     {
+      "slot": "TRINKET_1",
+      "id": 11815,
+      "name": "Hand of Justice",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 58,
+      "icon": "133434"
+     },
+     {
+      "slot": "TRINKET_2",
+      "id": 13965,
+      "name": "Blackhand's Breadth",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 63,
+      "icon": "133604"
+     },
+     {
+      "slot": "BACK",
+      "id": 272414,
+      "name": "Howler's Furs",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Cloth",
+      "enchant": "+5 Agility",
+      "enchantId": 7667,
+      "set": null,
+      "ilvl": 65,
+      "modelSlot": 16,
+      "icon": "133762",
+      "display": 23084
+     },
+     {
+      "slot": "MAIN_HAND",
+      "id": 19323,
+      "name": "The Unstoppable Force",
+      "quality": "EPIC",
+      "itemClass": 2,
+      "subclass": "Mace",
+      "enchant": "Crusader",
+      "enchantId": 1900,
+      "set": null,
+      "ilvl": 60,
+      "twoHand": true,
+      "modelSlot": 17,
+      "icon": "133050",
+      "display": 31817
+     },
+     {
+      "slot": "RANGED",
+      "id": 19107,
+      "name": "Bloodseeker",
+      "quality": "RARE",
+      "itemClass": 2,
+      "subclass": "Crossbow",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 63,
+      "icon": "135536"
+     },
+     {
+      "slot": "TABARD",
+      "id": 23192,
+      "name": "Tabard of the Scarlet Crusade",
+      "quality": "COMMON",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 1,
+      "modelSlot": 19,
+      "icon": "133770",
+      "display": 700415
+     },
+     {
+      "slot": "AMMO",
+      "id": 12654,
+      "name": "Doomshot",
+      "quality": "RARE",
+      "itemClass": 6,
+      "subclass": "Arrow",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 59,
+      "icon": "132169"
+     }
+    ]
+   },
    "parses": {
     "avg": 89.1,
     "best": [
@@ -36116,6 +36368,39 @@
     "main": 22384,
     "off": 871
    },
+   "bisEnchants": {
+    "HEAD": {
+     "name": "Arcanum of Rapidity"
+    },
+    "NECK": {
+     "name": "Strength"
+    },
+    "BACK": {
+     "name": "Agility"
+    },
+    "CHEST": {
+     "name": "Greater Stats"
+    },
+    "WRIST": {
+     "name": "Superior Strength"
+    },
+    "HANDS": {
+     "name": "Greater Strength"
+    },
+    "LEGS": {
+     "name": "Arcanum of Rapidity"
+    },
+    "FEET": {
+     "name": "Greater Agility",
+     "differs": true
+    },
+    "MAIN_HAND": {
+     "name": "Crusader"
+    },
+    "OFF_HAND": {
+     "name": "Crusader"
+    }
+   },
    "enchantSlots": [
     "HEAD",
     "NECK",
@@ -36128,7 +36413,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9727,
+   "score": 0.5754,
    "sim": "warrior/dps"
   },
   {
@@ -36506,7 +36791,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T18:29:00.525Z",
+    "at": "2026-12-19T19:06:58.032Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36844,7 +37129,7 @@
      "name": "Greater Spellpower"
     },
     "HANDS": {
-     "name": "Holy Power",
+     "name": "Lesser Strength",
      "differs": true
     },
     "LEGS": {
@@ -36870,7 +37155,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9107,
+   "score": 0.7398,
    "sim": "paladin/retribution"
   },
   {
@@ -36881,13 +37166,212 @@
    "classId": 1,
    "raceId": 2,
    "rank": 4,
-   "gear": null,
-   "ilvl": null,
+   "gear": [
+    {
+     "slot": "SHIRT",
+     "id": 6125,
+     "name": "Brawler's Harness",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 4,
+     "icon": "132719",
+     "display": 9182
+    },
+    {
+     "slot": "CHEST",
+     "id": 4922,
+     "name": "Jagged Chain Vest",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 5,
+     "icon": "132624",
+     "display": 2967
+    },
+    {
+     "slot": "WAIST",
+     "id": 2387,
+     "name": "Rusted Chain Belt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 6,
+     "icon": "132495",
+     "display": 3254
+    },
+    {
+     "slot": "LEGS",
+     "id": 4917,
+     "name": "Battleworn Chain Leggings",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 7,
+     "icon": "134583",
+     "display": 3441
+    },
+    {
+     "slot": "FEET",
+     "id": 195,
+     "name": "Tattered Cloth Boots",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": "Speed Increase",
+     "enchantId": 8737,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 8,
+     "icon": "132539",
+     "display": 10052
+    },
+    {
+     "slot": "WRIST",
+     "id": 2643,
+     "name": "Loose Chain Bracers",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 10,
+     "modelSlot": 9,
+     "icon": "132602",
+     "display": 2219
+    },
+    {
+     "slot": "HANDS",
+     "id": 2391,
+     "name": "Rusted Chain Gloves",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 10,
+     "icon": "132938",
+     "display": 2231
+    },
+    {
+     "slot": "BACK",
+     "id": 1372,
+     "name": "Ragged Cloak",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 3,
+     "modelSlot": 16,
+     "icon": "133762",
+     "display": 23014
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 766,
+     "name": "Flanged Mace",
+     "quality": "COMMON",
+     "itemClass": 2,
+     "subclass": "Mace",
+     "enchant": "Fiery Weapon",
+     "enchantId": 803,
+     "set": null,
+     "ilvl": 7,
+     "modelSlot": 21,
+     "icon": "133482",
+     "display": 19621
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 17185,
+     "name": "Round Buckler",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": "Thorium Spike (20-30)",
+     "enchantId": 1704,
+     "set": null,
+     "ilvl": 8,
+     "modelSlot": 14,
+     "icon": "134955",
+     "display": 18509
+    }
+   ],
+   "ilvl": 3,
    "render": null,
    "avatar": null,
-   "spec": null,
-   "talents": [],
-   "look": null
+   "spec": {
+    "name": "Arms",
+    "trees": "Arms 5"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Arms",
+     "points": {
+      "Arms": 5
+     },
+     "taken": {
+      "135487": 3,
+      "135488": 2
+     }
+    }
+   ],
+   "look": {
+    "race": 2,
+    "female": false,
+    "custom": [
+     [
+      19,
+      353
+     ],
+     [
+      20,
+      387
+     ],
+     [
+      21,
+      410
+     ],
+     [
+      22,
+      422
+     ],
+     [
+      824,
+      9274
+     ],
+     [
+      877,
+      9825
+     ],
+     [
+      9493,
+      78926
+     ]
+    ]
+   }
   },
   {
    "id": 2586025,
