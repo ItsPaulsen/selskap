@@ -611,13 +611,16 @@ let gridFade = () => {};
 
 // Under the grid, as the front page's line under its list: who isn't in it. Healers are left out
 // on purpose (user, 2026-12-18); anyone else only for want of a BiS list
+// While raiding it says first what the empty squares are, where there are any (user, 2026-12-19)
 function renderGridNote() {
   const note = $('#loot-meta');
   const out = table.rows.filter((r) => !inGrid(r));
-  note.hidden = !out.length;
+  const empties = raiding() && table.rows.some((r) => inGrid(r) && !waiting(r) && r.cells.some((c) => c.own && !c.override));
   const healers = out.some((r) => r.healer);
   const unlisted = out.some((r) => !r.healer);
-  note.textContent = [healers && 'Healere er ikke med', unlisted && 'specs uten BiS-lister mangler'].filter(Boolean).join(', ').replace(/^s/, 'S');
+  const missing = [healers && 'Healere er ikke med', unlisted && 'specs uten BiS-lister mangler'].filter(Boolean).join(', ').replace(/^s/, 'S');
+  note.hidden = !empties && !missing;
+  note.textContent = [empties && 'Tomme ruter er BiS utenfor raid (craftet, dungeon, quest).', missing && `${missing}.`].filter(Boolean).join(' ');
 }
 
 function renderGrid() {
