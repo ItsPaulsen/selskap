@@ -6,11 +6,17 @@ export const $ = (sel) => document.querySelector(sel);
 // The reduced-motion setting: no slides, smooth scrolling or moving podium lights
 export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// Wowhead's icon CDN has every icon; Blizzard's is missing some of the newer SoD ones. WoW
-// Forever's API names icons by file number (132719), which only Blizzard's serves
+// Wowhead's icon CDN has every named icon; Blizzard's is missing some of the newer SoD ones. WoW
+// Forever's API names icons by file number (132719), which only Blizzard's serves, but some
+// newer numbers (7957679, Taldramir's) only Wowhead's has
 export const ICON_URL = (icon) => (/^\d+$/.test(icon)
   ? `https://render.worldofwarcraft.com/eu/icons/56/${icon}.jpg`
   : `https://wow.zamimg.com/images/wow/icons/large/${icon}.jpg`);
+// As a CSS background: a numbered icon from both, Blizzard's over Wowhead's, so whichever has it
+// shows (a missing image draws nothing, leaving the layer under it)
+export const ICON_BG = (icon) => (/^\d+$/.test(icon)
+  ? `url('${ICON_URL(icon)}'), url('https://wow.zamimg.com/images/wow/icons/large/${icon}.jpg')`
+  : `url('${ICON_URL(icon)}')`);
 
 // Spinner (design system): a faint track with an arc that grows and shrinks as it turns
 export const SPINNER = `<svg class="spinner" viewBox="0 0 50 50" aria-hidden="true">

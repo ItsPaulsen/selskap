@@ -7,7 +7,7 @@ import { linkedMember } from './links.mjs';
 import { themeInit } from './themes.mjs';
 import { searchTerms as terms, itemSearch, rowMatches, itemHits as itemHitsIn } from './search.mjs';
 import {
-  $, esc, ICON_URL, reduceMotion, DOTS, MOTION, phoneLayout, tabler, tablerFilled, menu, dragScroll, sheetInit, showSheet, infoPopover,
+  $, esc, ICON_URL, ICON_BG, reduceMotion, DOTS, MOTION, phoneLayout, tabler, tablerFilled, menu, dragScroll, sheetInit, showSheet, infoPopover,
 } from './ui.mjs';
 import { touchOnly, itemTooltip, tooltipBody, itemTips, openSheetFor, itemUrl } from './item-tips.mjs';
 import { modelOf, loadViewer, showModel, hideModel } from './model3d.mjs';
@@ -26,7 +26,7 @@ const SLOTS = [
   ['FINGER_1', 'Ring 1'], ['FINGER_2', 'Ring 2'], ['TRINKET_1', 'Trinket 1'], ['TRINKET_2', 'Trinket 2'], null,
   ['MAIN_HAND', 'Main hand'], ['OFF_HAND', 'Off hand'], ['RANGED', 'Ranged'],
 ];
-const iconStyle = (item) => (item.icon ? ` style="background-image:url('${ICON_URL(esc(item.icon))}')"` : '');
+const iconStyle = (item) => (item.icon ? ` style="background-image:${ICON_BG(esc(item.icon))}"` : '');
 // What Wowhead's tooltip needs besides the item: its enchant and, for a set piece, the
 // pieces worn (the gear icons' data-wowhead, which the tooltip and item sheet ask with)
 const itemParams = (item, st) => [item.enchantId && `ench=${item.enchantId}`, item.set && `pcs=${st.pieces}`].filter(Boolean).join('&');
@@ -304,7 +304,7 @@ function renderTalents(m) {
   const card = ({ g, i }) => {
     const points = talentSplit(m, g);
     return `<button class="talent-card" type="button" data-talents="${esc(m.slug)}" data-group="${i}">
-      <span class="talent-card__icon" style="background-image:url('${ICON_URL(specIcon(m.classId, g.name))}')"></span>
+      <span class="talent-card__icon" style="background-image:${ICON_BG(specIcon(m.classId, g.name))}"></span>
       <span class="talent-card__text">
         <span class="talent-card__name">${esc(g.name.replace(' Combat', ''))}</span>
         <span class="talent-card__points" title="${esc(trees.map(([tree], j) => `${tree} ${points[j]}`).join(', '))}">${points.join('/')}</span>
@@ -819,7 +819,7 @@ function classChips(classIds) {
       if (!n && c.value && c.value !== state.classId) return '';
       return `
       <button class="chip" type="button" data-value="${c.value}" aria-pressed="${state.classId === c.value}" aria-label="${esc(c.label)}: ${n}" title="${esc(c.label)}">
-        <span class="chip__icon" style="background-image:url('${ICON_URL(c.icon)}')"></span>${n}
+        <span class="chip__icon" style="background-image:${ICON_BG(c.icon)}"></span>${n}
       </button>`;
     }).join('');
   };
@@ -1553,13 +1553,13 @@ function drawTalentTree(tree, taken, icon) {
     const max = t.text.length;
     const state = r === 0 ? '' : r === max ? ' is-max' : ' is-partial';
     return `<span class="talent${state}" data-talent="${t.id}" style="left:${t.col * step}px;top:${t.row * step}px">
-      <span class="talent__icon" style="background-image:url('${ICON_URL(t.icon)}')"></span>
+      <span class="talent__icon" style="background-image:${ICON_BG(t.icon)}"></span>
       ${r ? `<span class="talent__rank">${r}/${max}</span>` : ''}
     </span>`;
   }).join('');
   return `<section class="talent-tree" aria-label="${esc(tree.name)}: ${points}" style="--art:url('${TALENT_ART(tree)}')">
     <header class="talent-tree__head${points ? '' : ' is-empty'}">
-      <span class="talent-tree__icon" style="background-image:url('${ICON_URL(icon)}')"></span>
+      <span class="talent-tree__icon" style="background-image:${ICON_BG(icon)}"></span>
       <span class="talent-tree__name">${esc(tree.name)}</span>
       <span class="talent-tree__points">${points}</span>
     </header>
@@ -1593,7 +1593,7 @@ async function openTalents(slug, index = 0) {
     const points = talentSplit(m, g);
     const label = `${g.name.replace(' Combat', '')}: ${trees.map(([tree], j) => `${tree} ${points[j]}`).join(', ')}`;
     return `<button class="chip" type="button" data-group="${i}" aria-pressed="${i === index}" aria-label="${esc(label)}" title="${esc(label)}">
-      <span class="chip__icon" style="background-image:url('${ICON_URL(specIcon(m.classId, g.name))}')"></span><span class="chip__split">${points.join('/')}</span>
+      <span class="chip__icon" style="background-image:${ICON_BG(specIcon(m.classId, g.name))}"></span><span class="chip__split">${points.join('/')}</span>
     </button>`;
   }).join('');
   drawTalentGroup(m, groups[index]);

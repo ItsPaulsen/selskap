@@ -6,7 +6,7 @@
 // draws them. Data: data/roster.json, data/loot.json (WoWSims, scripts/wowsims.mjs) and
 // data/seen.enc.json (when each character first wore each item, scripts/officer.mjs).
 
-import { $, esc, ICON_URL, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll, phoneLayout } from './ui.mjs';
+import { $, esc, ICON_BG, tabler, menu, sheetInit, showSheet, infoPopover, dragScroll, phoneLayout } from './ui.mjs';
 import { itemTooltip, tooltipBody, itemTips, itemUrl } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 import { GEAR_SLOTS } from './officer-rules.mjs';
@@ -59,7 +59,7 @@ const quality = (it) => QUALITY[it?.quality ?? 1];
 // A raider's name in their class colour, as the roster's, with no icon: the grid
 // is icons enough
 const nameStyle = (m) => ` style="color:${CLASSES[m.classId]?.color || 'inherit'}"`;
-const iconStyle = (icon) => (icon ? ` style="background-image:url('${ICON_URL(esc(icon))}')"` : '');
+const iconStyle = (icon) => (icon ? ` style="background-image:${ICON_BG(esc(icon))}"` : '');
 // A row by its key (data-char): the character ID, or the slug in a roster from before IDs
 const rowById = (key) => table.rows.find((r) => r.key === key);
 // The phase to act in: Pre-raid while the guild gears up from dungeons (no raids in
