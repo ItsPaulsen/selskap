@@ -610,14 +610,21 @@ let gridFade = () => {};
 
 // Under the grid, as the front page's line under its list: who isn't in it. Healers are left out
 // on purpose (user, 2026-12-18); anyone else only for want of a BiS list
-// While raiding it says first what the empty squares are, where there are any (user, 2026-12-19)
+// The raids whose loot the council hands out, by config.json's names ("Hyjal Summit eller
+// Onyxia's Lair"): raidZones without "loot": false, and lootZones
+const councilRaids = () => {
+  const names = [...(config.raidZones || []).filter((z) => z?.loot !== false).map((z) => z?.name ?? z), ...(config.lootZones || [])];
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} eller ${names.at(-1)}` : names[0] || 'raidene';
+};
+// While raiding it says first what the empty squares are, where there are any (user, 2026-12-19:
+// the raids by name once Barrow Deeps' loot was left out)
 function renderGridNote() {
   const note = $('#loot-meta');
   const out = table.rows.filter((r) => !inGrid(r));
   const empties = raiding() && table.rows.some((r) => inGrid(r) && !waiting(r) && r.cells.some((c) => c.own && !c.override));
   const missing = out.length ? 'Specs uten BiS-lister mangler' : '';
   note.hidden = !empties && !missing;
-  note.textContent = [empties && 'Tomme ruter er BiS utenfor raid (craftet, dungeon, quest).', missing && `${missing}.`].filter(Boolean).join(' ');
+  note.textContent = [empties && `Tomme ruter er BiS som ikke dropper i ${councilRaids()}.`, missing && `${missing}.`].filter(Boolean).join(' ');
 }
 
 function renderGrid() {
