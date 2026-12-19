@@ -193,6 +193,7 @@ export const TIER_TOKENS = {
       7: [279036, 279035, 279034], 9: [279039, 279038, 279037], 10: [279042, 279041, 279040],
     },
     names: ['Harbinger', 'Sentinel', 'Warden'],
+    words: { 1: 'Helm', 3: 'Pauldrons', 5: 'Chestguard', 7: 'Gloves', 9: 'Leggings', 10: 'Boots' },
     icons: { 1: 'inv_helmet_24', 3: 'inv_shoulder_22', 5: 'inv_chest_chain_03', 7: 'inv_gauntlets_27', 9: 'inv_pants_plate_17', 10: 'inv_boots_plate_04' },
   },
 };
@@ -210,6 +211,29 @@ export function tierToken(repo, item) {
     id: t.tokens?.[item.type]?.[at] || null, name: t.names?.[at] || null, icon: t.icons?.[item.type] || null,
     zone: t.zones?.[item.type] || null, group: at,
   };
+}
+
+// The tokens as items in loot.json ("Corrupted Chestguard of the Sentinel"), for the item search
+// and its sheet: everyone whose class shares it, each with their own piece's upgrade % (user,
+// 2026-12-19). token: the key rivalKey groups by; classes for the sheet; a drop source where its
+// boss is known (else the raid), so where it drops decides whether it's the council's as for any
+// item. Changes loot in place; returns whether anything was added or changed
+export function addTokenItems(loot) {
+  const t = TIER_TOKENS[loot?.source?.repo];
+  if (!t?.tokens) return false;
+  let changed = false;
+  for (const [type, ids] of Object.entries(t.tokens)) {
+    ids.forEach((id, at) => {
+      const classes = t.classes[at];
+      const item = {
+        name: `Corrupted ${t.words[type]} of the ${t.names[at]}`, icon: t.icons[type], type: Number(type), quality: 4,
+        ilvl: t.minIlvl, token: `token:${type}:${classes.join('-')}`, tokenClasses: classes.map((c) => CLASS_NAMES[c]).join(', '),
+        sources: [{ kind: 'drop', zone: t.zones[type], ...(t.bosses[type] && { name: t.bosses[type] }) }],
+      };
+      if (JSON.stringify(loot.items[id]) !== JSON.stringify(item)) { loot.items[id] = item; changed = true; }
+    });
+  }
+  return changed;
 }
 
 const groupIndex = new Map();

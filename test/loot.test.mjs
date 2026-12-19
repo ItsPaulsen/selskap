@@ -699,3 +699,14 @@ test('tier tokens: a set piece by its slot and its class\'s group', async () => 
   assert.equal(tierToken('wowsims/forever', { ...piece(2, 5), set: null }), null);
   assert.equal(tierToken('wowsims/forever', { ...piece(2, 5), sources: [{ kind: 'drop' }] }), null);
 });
+
+test('tokens as items: a token is wanted by every class sharing it, as their own pieces', async () => {
+  const { addTokenItems } = await import('../site/loot-specs.mjs');
+  const data = { source: { repo: 'wowsims/forever' }, items: {} };
+  assert.equal(addTokenItems(data), true);
+  assert.equal(data.items[279025].name, 'Corrupted Chestguard of the Sentinel');
+  assert.equal(data.items[279025].tokenClasses, 'Paladin, Rogue, Priest');
+  assert.equal(data.items[279025].sources[0].zone, 16597);
+  // Again: nothing new
+  assert.equal(addTokenItems(data), false);
+});

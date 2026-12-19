@@ -463,7 +463,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
 // cell }: a raider with the item in two slots (two of a ring) is listed once.
 // The drop an item is shared as: a tier piece's token (everyone whose class shares it, for the
 // slot), else its item group
-export const rivalKey = (loot, id) => tierToken(loot.source.repo, loot.items[id])?.key ?? itemGroup(loot.source.repo, id);
+export const rivalKey = (loot, id) => loot.items[id]?.token ?? tierToken(loot.source.repo, loot.items[id])?.key ?? itemGroup(loot.source.repo, id);
 
 export function wantedBy(table, loot, itemId) {
   const g = rivalKey(loot, itemId);
@@ -529,6 +529,8 @@ export const raidShare = (row) => (row.raidBis.of ? row.raidBis.have / row.raidB
 // for the slot it would go in: { slot, upgrade, has, marked }
 export function takers(table, loot, itemId) {
   const it = loot.items[itemId];
+  // A token is wanted only as the pieces it buys (wantedBy): no one "takes" the token itself
+  if (it?.token) return [];
   const g = itemGroup(loot.source.repo, itemId);
   const out = [];
   for (const row of table.rows) {

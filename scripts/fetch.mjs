@@ -16,7 +16,7 @@ import { updateLoot } from './wowsims.mjs';
 import { addGuides } from './guides.mjs';
 import { isRaider, roleOf, inRole } from '../site/officer-rules.mjs';
 import { lootTable, actingPhase, enchantPicks, enchantSlots, rowEnchantSlots, scored } from '../site/loot-rules.mjs';
-import { simRole } from '../site/loot-specs.mjs';
+import { simRole, addTokenItems } from '../site/loot-specs.mjs';
 import { modelSlot, hiddenByTransmog, looksLikeGuildTabard, slimLook, displayId } from './model.mjs';
 
 const root = new URL('../site/', import.meta.url);
@@ -342,7 +342,9 @@ const loot = await updateLoot(cfg, new URL('data/', root), { worn: allItems.map(
 // Wowhead's BiS guides for the specs WoWSims has no raid list for yet (scripts/guides.mjs), into
 // loot.json as one more set each
 try {
-  if (await addGuides(loot, cfg, new URL('data/', root))) await fs.writeFile(new URL('data/loot.json', root), JSON.stringify(loot));
+  // The tier tokens as items too (loot-specs.mjs addTokenItems), for the Loot Council's search
+  const guides = await addGuides(loot, cfg, new URL('data/', root));
+  if (addTokenItems(loot) || guides) await fs.writeFile(new URL('data/loot.json', root), JSON.stringify(loot));
 } catch (err) {
   console.log(`::warning::Wowhead's BiS guides failed: ${err.message}`);
 }

@@ -209,6 +209,8 @@ button.cell { cursor: pointer; }
 .cell--token-0 .icon { filter: sepia(1) saturate(2.2) hue-rotate(0deg) brightness(1.05); }
 .cell--token-1 .icon { filter: sepia(1) saturate(2.2) hue-rotate(175deg) brightness(1.05); }
 .cell--token-2 .icon { filter: sepia(1) saturate(2.2) hue-rotate(60deg) brightness(1.05); }
+/* The tokens' legend: a line of its own under the note's first */
+.token-legend { display: block; }
 .token-key { font-weight: 500; }
 .token-key--0 { color: #d9b86a; }
 .token-key--1 { color: #7fb0e0; }

@@ -91,9 +91,16 @@ const upClass = (v) => {
 // · ilvl 70 · Token (Hunter, Mage, Druid)"
 const itemMeta = (it) => [sourceText(it, false), it?.ilvl && `ilvl ${it.ilvl}`, tokenText(it)].filter(Boolean).join(' · ');
 const tokenText = (it) => {
-  const token = tierToken(loot.source.repo, it);
-  return token ? `Token (${token.classes})` : '';
+  const classes = it?.tokenClasses || tierToken(loot.source.repo, it)?.classes;
+  return classes ? `Token (${classes})` : '';
 };
+// A cell's names for the search: its item's, and a tier piece's token's ("Corrupted Chestguard of
+// the Sentinel"), so searching for the token lights every piece it buys
+const tokenName = (id) => {
+  const token = tierToken(loot.source.repo, item(id));
+  return token?.id ? item(token.id)?.name : null;
+};
+const cellNames = (c) => [item(c.item)?.name, tokenName(c.item)].filter(Boolean);
 // A source for the other side (an Alliance vendor or reputation) gives way to ours where the
 // item has both. Reputation leads (the vendor is only where it's bought): "Reputation · Frostwolf
 // Clan". A vendor in one of the guild's raids sells for tokens ("Token · Molten Core"), any other
@@ -116,7 +123,8 @@ function sourceText(it, withToken = true) {
     return it?.boe ? 'BoE' : null;
   }
   const s = sources.find((x) => x.kind === 'rep') || sources[0];
-  if (s.kind === 'drop') return [loot.bosses[s.boss] || s.name, loot.zones[s.zone]].filter(Boolean).join(' · ') || 'Drop';
+  // A token (addTokenItems): its classes after where it drops, in the sheet's Fra line
+  if (s.kind === 'drop') return [loot.bosses[s.boss] || s.name, loot.zones[s.zone], withToken && it.token && tokenText(it)].filter(Boolean).join(' · ') || 'Drop';
   if (s.kind === 'quest') return ['Quest', s.name].filter(Boolean).join(' · ');
   if (s.kind === 'rep') return ['Reputation', loot.factions?.[s.faction]].filter(Boolean).join(' · ');
   if (s.kind === 'vendor') {
@@ -320,8 +328,7 @@ function targetCell(row, c, hit) {
 // up and the rest dims, and a list of items drops down, the most needed first. Picking one
 // opens its sheet: who should get it. Raiders without it as a target leave the grid meanwhile
 // While raiding, not the items outside the raids: their cells show no icon to light up
-const targetNames = (r) => r.cells.filter((c) => !raiding() || !c.own || c.override)
-  .map((c) => item(c.item)?.name).filter(Boolean);
+const targetNames = (r) => r.cells.filter((c) => !raiding() || !c.own || c.override).flatMap(cellNames);
 let itemSearchCache = null;
 const itemSearchNow = () => {
   if (itemSearchCache?.query !== state.search || itemSearchCache.table !== table) {
@@ -629,7 +636,7 @@ let gridFade = () => {};
 // Under the grid, as the front page's line under its list: who isn't in it. Healers are left out
 // on purpose (user, 2026-12-18); anyone else only for want of a BiS list
 // The tokens' tints by class group (loot-specs.mjs TIER_TOKENS classes, in order) and the classes
-const TOKEN_TINTS = [['gul', 'Warrior, Shaman, Warlock'], ['blå', 'Paladin, Rogue, Priest'], ['grønn', 'Hunter, Mage, Druid']];
+const TOKEN_TINTS = [['Gul', 'Warrior, Shaman, Warlock'], ['Blå', 'Paladin, Rogue, Priest'], ['Grønn', 'Hunter, Mage, Druid']];
 // The raids whose loot the council hands out, by config.json's names ("Hyjal Summit eller
 // Onyxia's Lair"): raidZones without "loot": false, and lootZones
 const councilRaids = () => {
@@ -646,8 +653,9 @@ function renderGridNote() {
   // The tokens' tints, where the grid has a token (user, 2026-12-19): each group's colour by its classes
   const tokens = raiding() && table.rows.some((r) => inGrid(r) && !waiting(r) && r.cells.some((c) => !c.own && tierToken(loot.source.repo, item(c.item))));
   note.hidden = !empties && !missing && !tokens;
-  const legend = tokens ? `Tokens: ${TOKEN_TINTS.map(([word, classes], i) => `<span class="token-key token-key--${i}">${word}</span> ${classes}`).join(', ')}.` : '';
-  note.innerHTML = [empties && esc(`Tomme ruter er BiS som ikke dropper i ${councilRaids()}.`), missing && esc(`${missing}.`), legend].filter(Boolean).join(' ');
+  // The legend on a line of its own (user, 2026-12-19): "Gul: Warrior, Shaman, Warlock · Blå: …"
+  const legend = tokens ? `<span class="token-legend">${TOKEN_TINTS.map(([word, classes], i) => `<span class="token-key token-key--${i}">${word}:</span> ${classes}`).join(' · ')}</span>` : '';
+  note.innerHTML = [[empties && esc(`Tomme ruter er BiS som ikke dropper i ${councilRaids()}.`), missing && esc(`${missing}.`)].filter(Boolean).join(' '), legend].filter(Boolean).join('');
 }
 
 function renderGrid() {
@@ -661,7 +669,7 @@ function renderGrid() {
   const rows = shownRows();
   // Words in some target's name light those up in every row, and dim the rest
   const search = itemSearchNow();
-  const hitsOf = (r) => itemHits(search, r.cells.filter((c) => item(c.item)).map((c) => [c, item(c.item).name]));
+  const hitsOf = (r) => itemHits(search, r.cells.filter((c) => item(c.item)).flatMap((c) => cellNames(c).map((n) => [c, n])));
   grid.classList.toggle('is-searching', search.words.length > 0);
   if (state.status) grid.dataset.status = state.status;
   else delete grid.dataset.status;
