@@ -204,6 +204,9 @@ button.cell { cursor: pointer; }
 /* No target in that slot (a two-hander's off hand, a spec without BiS): a field square where
    the icon would be (an empty gear slot); a button for an officer to pick one */
 .cell--none::before { content: ''; box-sizing: border-box; width: 28px; height: 28px; border-radius: 4px; background: var(--field); }
+/* Dimmed as what they have and as a filter dims them, always (user, 2026-12-19: at full
+   strength the squares popped more than the items left to get) */
+.cell--none { opacity: 0.2; }
 /* Set by an officer: a dot in the corner, ringed in the card's surface, as the roster's
    missing-enchant dot: 12px in all, 8px of colour inside the 2px ring */
 .cell.is-override::after {
