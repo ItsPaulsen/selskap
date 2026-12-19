@@ -1,6 +1,5 @@
-// BiS lists from Wowhead's class guides, for the dps specs WoWSims has no raid list for yet
-// (Balance; user, 2026-12-17). Healers aren't on the Loot Council (user, 2026-12-18), so their
-// guides aren't read. Each guide ("Best in Slot Gear for Restoration Shaman")
+// BiS lists from Wowhead's class guides, for the specs WoWSims has no raid list for yet
+// (Balance; user, 2026-12-17) and the healers on the Loot Council (user, 2026-12-19). Each guide ("Best in Slot Gear for Restoration Shaman")
 // has a section per slot with a ranked table, whose "BiS" rows are the picks. They join the spec's
 // WoWSims sets in data/loot.json as one more set, `wowhead`, marked { source: 'wowhead' }, for
 // the game's current phase; a WoWSims list for the same phase wins over it (loot-specs.mjs
@@ -25,6 +24,8 @@ export const GUIDES = {
 };
 const guideUrl = (game, path) => `https://www.wowhead.com/${game}/guide/classes/${path}/bis-gear`;
 const DAY = 864e5;
+// How the guides are read: a new one rereads them at once (2: the gear table first)
+const FORMAT = 2;
 
 // The slot index (WoWSims' order, as a set's items) each section heading is for, by its toc name;
 // rings and trinkets fill two. Weapons are decided after (weaponsOf)
@@ -70,11 +71,38 @@ function weaponsOf(sections) {
   return two ? { [MAIN_HAND]: two.bis[0], [OFF_HAND]: 0 } : {};
 }
 
+// The gear table under a guide's first set tab ("Phase 1 BiS", "Raid BiS"; the healers' guides):
+// a row per slot with the pick, as the gear planner above it shows. Its first tab is the raid
+// list where there's a pre-raid one too; the per-slot sections below can be the pre-raid ranking
+// (Restoration shaman's; user, 2026-12-19), so this wins where there is one. "Alternative" rows
+// and the Enchants tab after it aren't picks
+const TABLE_SLOTS = {
+  head: 0, neck: 1, shoulders: 2, back: 3, chest: 4, wrist: 5, wrists: 5, hands: 6, waist: 7, legs: 8,
+  feet: 9, 'ring 1': 10, 'ring 2': 11, 'trinket 1': 12, 'trinket 2': 13, 'main hand': MAIN_HAND,
+  'main-hand': MAIN_HAND, 'off hand': OFF_HAND, 'off-hand': OFF_HAND, ranged: 16, relic: 16, idol: 16,
+  libram: 16, totem: 16, wand: 16,
+};
+export function gearTable(markup) {
+  const start = markup.search(/\[tabs name=[^\]]*-sources-/);
+  if (start < 0) return null;
+  const end = markup.indexOf('[tab name=Enchants]', start);
+  const body = markup.slice(start, end < 0 ? undefined : end);
+  const items = Array(17).fill(0);
+  for (const [, slot, id] of body.matchAll(/\[tr\]\s*\[td\]([^[]*)\[\/td\]\s*\[td\]\[item=(\d+)/g)) {
+    const at = TABLE_SLOTS[slot.trim().toLowerCase()];
+    if (at != null && !items[at]) items[at] = Number(id);
+  }
+  return items.filter(Boolean).length >= 8 ? items : null;
+}
+
 // A guide's BiS set: 17 item IDs in WoWSims' slot order (0: none found), or null when the page
-// has no sections (Wowhead changed its layout)
+// has no sections (Wowhead changed its layout). Its gear table where it has one (gearTable)
 export function guideSet(html) {
   const markup = guideMarkup(html);
   if (!markup) return null;
+  // The tabs come before the sections guideMarkup starts at: the whole page, unescaped as it is
+  const table = gearTable(html.replace(/\\\//g, '/').replace(/\\"/g, '"').replace(/\\r\\n/g, '\n'));
+  if (table) return table;
   const sections = guideSections(markup);
   const items = Array(17).fill(0);
   for (const s of sections) {
@@ -107,8 +135,8 @@ export async function addGuides(loot, cfg, dataDir, { now = Date.now(), get = fe
   const file = new URL('guides.json', dataDir);
   let kept = { at: null, sets: {} };
   try { kept = JSON.parse(await fs.readFile(file, 'utf8')); } catch { /* first run */ }
-  // Daily, and at once for a guide added since the last read
-  if (!kept.at || now - Date.parse(kept.at) >= DAY || Object.keys(GUIDES).some((f) => !kept.sets[f])) {
+  // Daily, and at once for a guide added since the last read or a change in how they're read
+  if (!kept.at || now - Date.parse(kept.at) >= DAY || kept.format !== FORMAT || Object.keys(GUIDES).some((f) => !kept.sets[f])) {
     for (const [folder, path] of Object.entries(GUIDES)) {
       const res = await get(guideUrl(cfg.wowhead, path), { headers: { 'User-Agent': 'Mozilla/5.0 (selskap roster)' } }).catch(() => null);
       const items = res?.ok ? guideSet(await res.text()) : null;
@@ -116,6 +144,7 @@ export async function addGuides(loot, cfg, dataDir, { now = Date.now(), get = fe
       else console.log(`::warning::Wowhead's BiS guide for ${path} couldn't be read; keeping the last list.`);
     }
     kept.at = new Date(now).toISOString();
+    kept.format = FORMAT;
     await fs.writeFile(file, JSON.stringify(kept, null, 1));
   }
   // The game's current phase, as the guides are for it

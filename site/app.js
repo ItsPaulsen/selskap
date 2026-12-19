@@ -966,7 +966,8 @@ function inRaidGear(m) {
   const saved = outOfRoleGear(m, config);
   if (!saved) return;
   m.worn = { gear: m.gear, ilvl: m.ilvl };
-  m.raidGear = { spec: raidSpec(m, config).replace(' Combat', ''), at: saved.at };
+  // In a PvP set: "PvE-gear, sist sett …"
+  m.raidGear = { spec: m.pvpGear ? 'PvE' : raidSpec(m, config).replace(' Combat', ''), at: saved.at };
   if (!saved.gear.some((g) => g.display)) m.modelGear = m.gear;
   m.gear = saved.gear;
   m.ilvl = saved.ilvl ?? null;

@@ -247,3 +247,15 @@ describe('updateOfficerData, hour by hour', () => {
     assert.deepEqual(upgraded.unenchanted.map((g) => [g.slot, g.name]), [['CHEST', 'CHEST item']]);
   });
 });
+
+test('role gear: kept for a raider out of role or in a PvP set', async () => {
+  const { outOfRoleGear } = await import('../site/officer-rules.mjs');
+  const saved = { at: '2026-12-19T10:00:00.000Z', gear: [] };
+  const dps = { name: 'A', classId: 1, spec: { name: 'Fury' }, roleGear: saved };
+  // In PvE gear, no role: what they wear counts
+  assert.equal(outOfRoleGear(dps, {}), null);
+  // In a PvP set (the fetch's pvpGear): the gear from before it
+  assert.equal(outOfRoleGear({ ...dps, pvpGear: true }, {}), saved);
+  // In role, but in PvP gear: still the gear from before it
+  assert.equal(outOfRoleGear({ ...dps, pvpGear: true }, { roles: { A: 'Fury' } }), saved);
+});

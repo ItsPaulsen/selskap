@@ -295,18 +295,6 @@ if (cfg.modelviewer) {
   console.log(`Display IDs known for ${shown.filter((g) => g.display != null).length} of ${shown.length} items the 3D characters wear.`);
 }
 
-// Gear in the raid role (config.json's roles): a healer levelling or farming as feral, or a
-// fury warrior tanking a dungeon, is shown, scored and simmed in the gear last seen in their
-// raid spec (outOfRoleGear). Taken whenever Blizzard's spec is the role's (inRole), else the
-// last run's kept: { at, gear, ilvl }, the gear with its 3D fields (the open view dresses
-// the character in it) and Blizzard's item level for it, which the items alone don't give
-// exactly. Only for raiders with a role
-for (const m of members) {
-  if (!roleOf(m, cfg)) continue;
-  if (m.gear && inRole(m, cfg)) {
-    m.roleGear = { at: new Date().toISOString(), gear: m.gear, ...(m.ilvl && { ilvl: m.ilvl }) };
-  } else if (before.get(m.slug)?.roleGear) m.roleGear = before.get(m.slug).roleGear;
-}
 
 // Best parses from Warcraft Logs (scripts/parses.mjs), for the raid team only: the site
 // shows no one else, and every character costs Warcraft Logs points (3600 an hour, and
@@ -357,6 +345,32 @@ try {
   if (await addGuides(loot, cfg, new URL('data/', root))) await fs.writeFile(new URL('data/loot.json', root), JSON.stringify(loot));
 } catch (err) {
   console.log(`::warning::Wowhead's BiS guides failed: ${err.message}`);
+}
+
+// Gear in the raid role (config.json's roles): a healer levelling or farming as feral, or a
+// fury warrior tanking a dungeon, is shown, scored and simmed in the gear last seen in their
+// raid spec (outOfRoleGear). Likewise anyone on the raid team in a PvP set (m.pvpGear: PVP_SET
+// or more PvP items, by WoWSims' and Wowhead's sources; user, 2026-12-19): the gear they had on
+// before it. Taken whenever they're in role (or have none set) and not in PvP gear, else the
+// last run's kept: { at, gear, ilvl }, the gear with its 3D fields (the open view dresses the
+// character in it) and Blizzard's item level for it, which the items alone don't give exactly
+const PVP_SET = 4;
+const pvpItem = (g) => (loot?.items[g.id]?.sources || []).some((s) => s.kind === 'pvp');
+// Raiders without a role keep no copy while in PvE gear (it's what they have on): going into
+// PvP, the last run's gear is taken, as it was the last PvE gear seen
+for (const m of members) {
+  const role = roleOf(m, cfg);
+  if (!role && !cfg.raidTeam?.includes(m.name)) continue;
+  const was = before.get(m.slug);
+  if (m.gear && m.gear.filter(pvpItem).length >= PVP_SET) m.pvpGear = true;
+  if (!role) {
+    if (!m.pvpGear) continue;
+    if (was?.pvpGear || !was?.gear) { if (was?.roleGear) m.roleGear = was.roleGear; } else {
+      m.roleGear = { at: previous.updatedAt, gear: was.gear, ...(was.ilvl && { ilvl: was.ilvl }) };
+    }
+  } else if (m.gear && !m.pvpGear && inRole(m, cfg)) {
+    m.roleGear = { at: new Date().toISOString(), gear: m.gear, ...(m.ilvl && { ilvl: m.ilvl }) };
+  } else if (was?.roleGear) m.roleGear = was.roleGear;
 }
 
 // Items Blizzard has no level for (WoW Forever's item data is missing some) take WoWSims'

@@ -27,3 +27,14 @@ test('a two-hander when its section comes first; nothing when the layout is gone
   assert.deepEqual([items[14], items[15]], [600, 0]);
   assert.equal(guideSet('<html>no guide here</html>'), null);
 });
+
+test('a guide\'s gear table (its first set tab) wins over the per-slot sections', () => {
+  const rows = ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet']
+    .map((slot, i) => `[tr][td]${slot}[\\/td][td][item=${500 + i}][\\/td][td]x[\\/td][\\/tr]`).join('\\r\\n');
+  const html = `[tabs name=gear-sets]\\r\\n[tab name=\\"Phase 1 BiS\\"]\\r\\n[tabs name=x-sources-raid]\\r\\n[tab name=Gear]\\r\\n${rows}`
+    + '[tr][td]Alternative[\\/td][td][item=999][\\/td][\\/tr][tab name=Enchants][tr][td]Head[\\/td][td][item=888][\\/td][\\/tr]'
+    + '[h3 toc=\\"Head\\"][table][tr][td]BiS[\\/td][td][item=111][\\/td][\\/tr][\\/table]';
+  const set = guideSet(html);
+  assert.deepEqual(set.slice(0, 10), [500, 501, 502, 503, 504, 505, 506, 507, 508, 509]);
+  assert.ok(!set.includes(999) && !set.includes(888) && !set.includes(111));
+});

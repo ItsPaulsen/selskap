@@ -83,9 +83,9 @@ export function inRole(m, config = {}) {
   return treeRole(m.spec.name) === role;
 }
 // The gear last seen in their role (m.roleGear from the fetch: { at, gear }) for a raider in
-// another spec now (a healer farming as feral, an elemental shaman healing a dungeon), else
-// null: in role, or never seen in it, what they wear is what counts
-export const outOfRoleGear = (m, config = {}) => (m.roleGear && roleOf(m, config) && !inRole(m, config) ? m.roleGear : null);
+// another spec now (a healer farming as feral, an elemental shaman healing a dungeon) or in a
+// PvP set (m.pvpGear), else null: in role, or never seen in it, what they wear is what counts
+export const outOfRoleGear = (m, config = {}) => (m.roleGear && (m.pvpGear || (roleOf(m, config) && !inRole(m, config))) ? m.roleGear : null);
 
 // Ranged: a scope, on a bow, gun or crossbow, and only a hunter's (no other class's WoWSims
 // list scopes; a warrior's pulling bow or a wand isn't missing anything)
