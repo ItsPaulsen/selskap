@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-19T15:18:38.910Z",
- "checkedAt": "2026-12-19T15:18:38.910Z",
+ "updatedAt": "2026-12-19T16:18:44.549Z",
+ "checkedAt": "2026-12-19T16:18:44.549Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -767,7 +767,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T15:18:28.262Z",
+    "at": "2026-12-19T16:18:19.023Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -2188,14 +2188,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/22/169062166-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 30"
+    "trees": "Feral Combat 31"
    },
    "talents": [
     {
      "active": true,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 30
+      "Feral Combat": 31
      },
      "taken": {
       "134399": 5,
@@ -2210,7 +2210,8 @@
       "134412": 1,
       "134413": 3,
       "134414": 4,
-      "134416": 1
+      "134416": 1,
+      "134417": 1
      }
     }
    ],
@@ -3734,16 +3735,16 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 252605,
-     "name": "Black Dragonscale Helm",
+     "id": 280898,
+     "name": "Wildstalker's Helm",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 61,
-     "icon": "133077"
+     "set": "Wildstalker Armor (2/6)",
+     "ilvl": 70,
+     "icon": "7699438"
     },
     {
      "slot": "NECK",
@@ -3835,18 +3836,18 @@
     },
     {
      "slot": "FEET",
-     "id": 13967,
-     "name": "Windreaver Greaves",
-     "quality": "RARE",
+     "id": 280894,
+     "name": "Wildstalker's Greaves",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Agility +5",
-     "enchantId": 904,
-     "set": null,
-     "ilvl": 61,
+     "enchant": "Speed Increase",
+     "enchantId": 8737,
+     "set": "Wildstalker Armor (2/6)",
+     "ilvl": 70,
      "modelSlot": 8,
      "modelItem": 11731,
-     "icon": "132585",
+     "icon": "7699433",
      "display": 17860
     },
     {
@@ -3987,7 +3988,7 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 61,
+   "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/208/2236112-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/208/2236112-avatar.jpg",
    "spec": {
@@ -4196,8 +4197,7 @@
      "name": "Lesser Arcane Amalgamation"
     },
     "FEET": {
-     "name": "Speed",
-     "differs": true
+     "name": "Speed"
     },
     "MAIN_HAND": {
      "name": "Agility"
@@ -4216,7 +4216,7 @@
     "OFF_HAND",
     "RANGED"
    ],
-   "score": 0.7099,
+   "score": 0.7154,
    "sim": "hunter/dps"
   },
   {
@@ -20000,7 +20000,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T15:18:28.262Z",
+    "at": "2026-12-19T16:18:19.023Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20576,16 +20576,16 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 226869,
-     "name": "Faceguard of Heroism",
+     "id": 278960,
+     "name": "Crown of the Blackmaw",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Heroism (4/8)",
-     "ilvl": 60,
-     "icon": "133070"
+     "set": null,
+     "ilvl": 65,
+     "icon": "133122"
     },
     {
      "slot": "NECK",
@@ -20714,18 +20714,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 18722,
-     "name": "Death Grips",
-     "quality": "RARE",
+     "id": 226870,
+     "name": "Handguards of Heroism",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 62,
+     "enchant": "Strength +7",
+     "enchantId": 927,
+     "set": "Battlegear of Heroism (4/8)",
+     "ilvl": 55,
      "modelSlot": 10,
      "modelItem": 226870,
-     "icon": "132947",
+     "icon": "132960",
      "display": 684215
     },
     {
@@ -20871,43 +20871,16 @@
      "icon": "132169"
     }
    ],
-   "ilvl": 64,
+   "ilvl": 63,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/13/5841421-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/13/5841421-avatar.jpg",
    "spec": {
-    "name": "Protection",
-    "trees": "Protection 32, Fury 15, Arms 4"
+    "name": "Fury",
+    "trees": "Fury 31, Protection 16, Arms 4"
    },
    "talents": [
     {
      "active": true,
-     "name": "Protection",
-     "points": {
-      "Protection": 32,
-      "Fury": 15,
-      "Arms": 4
-     },
-     "taken": {
-      "135462": 5,
-      "135468": 5,
-      "135470": 5,
-      "135488": 4,
-      "135490": 1,
-      "135492": 3,
-      "135493": 5,
-      "135495": 2,
-      "135496": 1,
-      "135497": 1,
-      "135500": 3,
-      "135501": 1,
-      "135502": 2,
-      "135506": 5,
-      "135507": 5,
-      "142602": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Fury",
      "points": {
       "Fury": 31,
@@ -20934,6 +20907,33 @@
       "135509": 2,
       "145863": 2,
       "145966": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Protection",
+     "points": {
+      "Protection": 32,
+      "Fury": 15,
+      "Arms": 4
+     },
+     "taken": {
+      "135462": 5,
+      "135468": 5,
+      "135470": 5,
+      "135488": 4,
+      "135490": 1,
+      "135492": 3,
+      "135493": 5,
+      "135495": 2,
+      "135496": 1,
+      "135497": 1,
+      "135500": 3,
+      "135501": 1,
+      "135502": 2,
+      "135506": 5,
+      "135507": 5,
+      "142602": 3
      }
     }
    ],
@@ -23675,7 +23675,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T15:18:28.262Z",
+    "at": "2026-12-19T16:18:19.023Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25049,7 +25049,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T15:18:28.262Z",
+    "at": "2026-12-19T16:18:19.023Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26989,16 +26989,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 287073,
-     "name": "Orwin's Axe",
+     "id": 287075,
+     "name": "Belgrom's Revenge",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Thrown",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 43,
-     "icon": "135419"
+     "ilvl": 55,
+     "icon": "132414"
     },
     {
      "slot": "AMMO",
@@ -27014,7 +27014,7 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 49,
+   "ilvl": 50,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/70/14113094-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/70/14113094-avatar.jpg",
    "spec": {
@@ -28589,7 +28589,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T15:18:28.262Z",
+    "at": "2026-12-19T16:18:19.023Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -30660,7 +30660,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T15:18:28.262Z",
+    "at": "2026-12-19T16:18:19.023Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -34650,19 +34650,6 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 19325,
-     "name": "Don Julio's Band",
-     "quality": "EPIC",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 60,
-     "icon": "133377"
-    },
-    {
-     "slot": "FINGER_2",
      "id": 13098,
      "name": "Painweaver Band",
      "quality": "RARE",
@@ -34675,20 +34662,20 @@
      "icon": "133360"
     },
     {
-     "slot": "TRINKET_1",
-     "id": 11815,
-     "name": "Hand of Justice",
-     "quality": "RARE",
+     "slot": "FINGER_2",
+     "id": 19325,
+     "name": "Don Julio's Band",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
-     "icon": "133434"
+     "ilvl": 60,
+     "icon": "133377"
     },
     {
-     "slot": "TRINKET_2",
+     "slot": "TRINKET_1",
      "id": 278304,
      "name": "Prism of Duality",
      "quality": "EPIC",
@@ -34699,6 +34686,19 @@
      "set": null,
      "ilvl": 65,
      "icon": "236151"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 58,
+     "icon": "133434"
     },
     {
      "slot": "BACK",
@@ -34766,7 +34766,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/54/5902390-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 31, Elemental Combat 12, Restoration 8"
+    "trees": "Enhancement 31, Elemental Combat 17, Restoration 3"
    },
    "talents": [
     {
@@ -34774,14 +34774,13 @@
      "name": "Enhancement",
      "points": {
       "Enhancement": 31,
-      "Elemental Combat": 12,
-      "Restoration": 8
+      "Elemental Combat": 17,
+      "Restoration": 3
      },
      "taken": {
-      "134190": 5,
-      "134195": 3,
+      "134190": 3,
       "134201": 1,
-      "134202": 2,
+      "134202": 4,
       "134203": 2,
       "134204": 1,
       "134205": 2,
@@ -34789,10 +34788,11 @@
       "134208": 5,
       "134210": 1,
       "134211": 3,
-      "134213": 2,
       "134214": 5,
       "134216": 3,
       "134217": 3,
+      "134225": 2,
+      "134228": 3,
       "134229": 1,
       "134230": 3,
       "134231": 3,
@@ -34948,7 +34948,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.7163,
+   "score": 0.7178,
    "sim": "shaman/enhancement"
   },
   {
@@ -36523,7 +36523,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T15:18:28.262Z",
+    "at": "2026-12-19T16:18:19.023Z",
     "gear": [
      {
       "slot": "HEAD",
