@@ -95,7 +95,8 @@ const FOREVER = {
     Protection: { folder: 'specs/warrior/protection', prefer: ['bis', 'balanced'] },
   },
   2: {
-    Holy: { folder: 'specs/paladin/holy' },
+    // Healers: Wowhead's guide before WoWSims' list (pre-raid only so far; user, 2026-12-19)
+    Holy: { folder: 'specs/paladin/holy', guide: true },
     Protection: { folder: 'specs/paladin/protection' },
     // WoWSims' raid list (Unsealed Wrath), not its pre-raid default of the same phase, which is
     // grouped with it (so `prefer` can't tell them apart; user, 2026-12-19)
@@ -116,8 +117,8 @@ const FOREVER = {
     Subtlety: { folder: 'specs/rogue/dps', prefer: ['backstab', 'hemo'] },
   },
   5: {
-    Discipline: { folder: 'specs/priest/healer' },
-    Holy: { folder: 'specs/priest/healer' },
+    Discipline: { folder: 'specs/priest/healer', guide: true },
+    Holy: { folder: 'specs/priest/healer', guide: true },
     Shadow: { folder: 'specs/priest/dps' },
     'Shadow Magic': { folder: 'specs/priest/dps' },
   },
@@ -125,7 +126,7 @@ const FOREVER = {
     Elemental: { folder: 'specs/shaman/elemental' },
     'Elemental Combat': { folder: 'specs/shaman/elemental' },
     Enhancement: { folder: 'specs/shaman/enhancement' },
-    Restoration: { folder: 'specs/shaman/restoration' },
+    Restoration: { folder: 'specs/shaman/restoration', guide: true },
   },
   8: {
     Arcane: { folder: 'specs/mage/dps', prefer: ['arcane'], standIn: ARCANE },
@@ -143,7 +144,7 @@ const FOREVER = {
     Balance: { folder: 'specs/druid/balance' },
     Feral: { folder: 'specs/druid/feralcat' },
     Guardian: { folder: 'specs/druid/feralbear' },
-    Restoration: { folder: 'specs/druid/restoration' },
+    Restoration: { folder: 'specs/druid/restoration', guide: true },
   },
 };
 
@@ -212,7 +213,7 @@ export const phaseLabel = (phase) => (phase === PRE_RAID ? 'Pre-raid' : `Phase $
 // WoWSims files it under (group: preraid.gear.json is Forever's Arcane mage list)
 export const setWords = (s) => `${s.variant} ${s.group || ''}`.toLowerCase().split(' ').filter(Boolean);
 
-export function pickSet(sets, phase, { prefer = [], variant, only } = {}) {
+export function pickSet(sets, phase, { prefer = [], variant, only, guide } = {}) {
   const all = Object.entries(sets || {}).map(([file, set]) => ({ file, ...set }))
     .filter((s) => !only || only.some((w) => setWords(s).includes(w)));
   let reached = all.filter((s) => s.phase <= phase);
@@ -220,10 +221,11 @@ export function pickSet(sets, phase, { prefer = [], variant, only } = {}) {
   if (!reached.length) return null;
   const latest = Math.max(...reached.map((s) => s.phase));
   // WoWSims' own lists before a Wowhead guide's (scripts/guides.mjs) of the same phase: a spec
-  // moves to WoWSims by itself once it has one
+  // moves to WoWSims by itself once it has one. `guide`: the other way round (the healers)
+  const guideLast = (s) => (s.source === 'wowhead') !== Boolean(guide);
   const candidates = reached
     .filter((s) => s.phase === latest)
-    .sort((a, b) => (a.source === 'wowhead') - (b.source === 'wowhead') || a.variant.localeCompare(b.variant) || a.file.localeCompare(b.file));
+    .sort((a, b) => guideLast(a) - guideLast(b) || a.variant.localeCompare(b.variant) || a.file.localeCompare(b.file));
   return (
     (variant != null && candidates.find((s) => s.variant === variant)) ||
     prefer.map((p) => candidates.find((s) => setWords(s).includes(p))).find(Boolean) ||

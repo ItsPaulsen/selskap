@@ -230,8 +230,7 @@ function phaseMenu() {
 
 // ── Lockout ────────────────────────────────────────────────────────────────
 function renderLockout() {
-  // Not healers: they aren't on the Loot Council (user, 2026-12-18)
-  const rows = table.rows.filter((r) => r.lockout.length && !r.healer).sort(byClass);
+  const rows = table.rows.filter((r) => r.lockout.length).sort(byClass);
   // Only once someone has got something this lockout (and the item history is there)
   $('#loot-lockout').hidden = !rows.length;
   if (!rows.length) return;
@@ -317,8 +316,8 @@ const searchMatch = (r) => rowMatches(searchTerms(state.search), itemSearchNow()
 // Loot Council: only lists for the phase shown, so a spec WoWSims has only pre-raid lists for
 // (no raid BiS yet) waits until it has one, rather than competing over dungeon gear
 // Without stat weights a raider is still in, with a count of BiS pieces for the %. Healers stay
-// off while raiding (lootTable's healer)
-const inGrid = (r) => (raiding() ? Boolean(r.set) && !r.healer && r.set.phase >= state.phase : scored(r));
+// on again with Wowhead's guides (user, 2026-12-19)
+const inGrid = (r) => (raiding() ? Boolean(r.set) && r.set.phase >= state.phase : scored(r));
 // What the grid says when no one has the status bar's colour
 const STATUS_EMPTY = {
   competition: 'Ingen konkurrerer om noe.',
@@ -589,7 +588,7 @@ const gridRow = (r, hits) => `
         <th class="g-name" scope="row"${r.set ? '' : ' title="Ingen BiS fra WoWSims for denne specen"'}>
           <span class="g-who"><span class="g-who__name"${nameStyle(r.member)}>${esc(r.member.name)}</span></span>
         </th>
-        ${waiting(r) ? `<td class="g-wait" colspan="${SLOT_SHORT.length}">Venter på BiS-liste fra WoWSims</td>` : r.cells.map((c) => renderCell(r, c, hits?.has(c))).join('')}
+        ${waiting(r) ? `<td class="g-wait" colspan="${SLOT_SHORT.length}">Venter på BiS-liste fra ${r.set?.source === 'wowhead' ? 'Wowhead' : 'WoWSims'}</td>` : r.cells.map((c) => renderCell(r, c, hits?.has(c))).join('')}
         <td class="g-num">${bisCell(r)}</td>
       </tr>`;
 // While raiding, a list with no raid items is a pre-raid one WoWSims hasn't followed up yet: one
@@ -616,9 +615,7 @@ function renderGridNote() {
   const note = $('#loot-meta');
   const out = table.rows.filter((r) => !inGrid(r));
   const empties = raiding() && table.rows.some((r) => inGrid(r) && !waiting(r) && r.cells.some((c) => c.own && !c.override));
-  const healers = out.some((r) => r.healer);
-  const unlisted = out.some((r) => !r.healer);
-  const missing = [healers && 'Healere er ikke med', unlisted && 'specs uten BiS-lister mangler'].filter(Boolean).join(', ').replace(/^s/, 'S');
+  const missing = out.length ? 'Specs uten BiS-lister mangler' : '';
   note.hidden = !empties && !missing;
   note.textContent = [empties && 'Tomme ruter er BiS utenfor raid (craftet, dungeon, quest).', missing && `${missing}.`].filter(Boolean).join(' ');
 }

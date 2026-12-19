@@ -97,7 +97,8 @@ Still to do, once each exists:
   officer loot without parses on the site (`["Onyxia's Lair"]`, by WoWSims' name). Specs WoWSims
   has no raid list for (Balance; Elemental as a fallback) take Wowhead's BiS guides
   (`scripts/guides.mjs`, read daily into `data/guides.json`); a WoWSims raid list wins once it's there.
-  Healers aren't on the grid and compete with no one while raiding. `"lootCouncil": false` would turn it back
+  Healers take Wowhead's guides first (Holy Priest and Paladin, Restoration Druid and Shaman), with no
+  upgrade % (no healing weights). `"lootCouncil": false` would turn it back
   into *Pre-BiS* while keeping the parses.
 - **PvP ranks:** when they open in Forever, set `"pvpGear": true` so `/loot` offers rank gear
   (until then it only shows what someone in the guild already wears).

@@ -17,6 +17,11 @@ import fs from 'node:fs/promises';
 export const GUIDES = {
   'specs/shaman/elemental': 'shaman/elemental',
   'specs/druid/balance': 'druid/balance',
+  // Healers, for the Loot Council (user, 2026-12-19; the front page gives healers no %)
+  'specs/priest/healer': 'priest/holy',
+  'specs/paladin/holy': 'paladin/holy',
+  'specs/druid/restoration': 'druid/restoration',
+  'specs/shaman/restoration': 'shaman/restoration',
 };
 const guideUrl = (game, path) => `https://www.wowhead.com/${game}/guide/classes/${path}/bis-gear`;
 const DAY = 864e5;
@@ -102,7 +107,8 @@ export async function addGuides(loot, cfg, dataDir, { now = Date.now(), get = fe
   const file = new URL('guides.json', dataDir);
   let kept = { at: null, sets: {} };
   try { kept = JSON.parse(await fs.readFile(file, 'utf8')); } catch { /* first run */ }
-  if (!kept.at || now - Date.parse(kept.at) >= DAY) {
+  // Daily, and at once for a guide added since the last read
+  if (!kept.at || now - Date.parse(kept.at) >= DAY || Object.keys(GUIDES).some((f) => !kept.sets[f])) {
     for (const [folder, path] of Object.entries(GUIDES)) {
       const res = await get(guideUrl(cfg.wowhead, path), { headers: { 'User-Agent': 'Mozilla/5.0 (selskap roster)' } }).catch(() => null);
       const items = res?.ok ? guideSet(await res.text()) : null;
@@ -115,7 +121,7 @@ export async function addGuides(loot, cfg, dataDir, { now = Date.now(), get = fe
   // The game's current phase, as the guides are for it
   const phase = loot.gamePhase ?? Math.max(...loot.phases);
   let changed = false;
-  // Guides no longer read (the healers') leave guides.json and loot.json
+  // Guides no longer read leave guides.json and loot.json
   const dropped = Object.keys(kept.sets).filter((folder) => !GUIDES[folder]);
   if (dropped.length) {
     dropped.forEach((folder) => delete kept.sets[folder]);

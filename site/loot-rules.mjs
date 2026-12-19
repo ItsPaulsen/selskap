@@ -340,7 +340,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     const listFor = (who) => {
       const spec = bladeFor(wowsimsSpec(repo, who, config), who, loot, config);
       const specData = spec && loot.specs[spec.folder];
-      const set = specData ? pickSet(specData.sets, phase, { prefer: spec.prefer, only: spec.only, variant: overrides.sets?.[id] ?? spec.variant }) : null;
+      const set = specData ? pickSet(specData.sets, phase, { prefer: spec.prefer, only: spec.only, guide: spec.guide, variant: overrides.sets?.[id] ?? spec.variant }) : null;
       return { spec, set, weights: specWeights(specData, spec, specName(who, config)) };
     };
     // A feral druid without a role in config.json: the bear or cat list, whichever their gear
@@ -401,8 +401,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     // marked: their officer awards and marks, by item ID ({ at, award }); got: when each item
     // became theirs (ms; none for what they had before we watched); owned: the item groups
     // they have
-    // healer: not on the Loot Council grid and nobody's competition while raiding (user,
-    // 2026-12-18: healer gear goes to them when it drops anyway); their BiS still counts elsewhere
+    // healer: on the Loot Council with Wowhead's guide lists, but no upgrade % (user, 2026-12-19)
     // The raid BiS they have of their list's raid BiS (not their own: crafts, dungeon drops):
     // the fair-share numbers officers weigh a drop by (user, 2026-12-18: only BiS counts, and
     // lists hold more or fewer raid items)
@@ -416,7 +415,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
   const needs = new Map();
   for (const row of rows) {
     for (const c of row.cells) {
-      if (!c.item || c.has || c.own || (raid.raiding && row.healer)) continue;
+      if (!c.item || c.has || c.own) continue;
       const g = group(c.item);
       if (!needs.has(g)) needs.set(g, new Set());
       needs.get(g).add(row);
@@ -427,7 +426,8 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       // Whatever they have is green ("Ferdig"), raid loot or their own: a row all green is a raider
       // who needs nothing more (user, 2026-12-17); the colours are for what's still to get
       c.status = !c.item ? 'none' : c.has ? 'obtained' : c.own ? 'own' : (needs.get(group(c.item))?.size ?? 0) > 1 ? 'competition' : 'open';
-      c.upgrade = c.item && !c.has ? upgrade(loot, row.weights, row.weaponWorn, c.slot, c.item, row.set?.items[OFF_HAND]) : null;
+      // No % for healers (user, 2026-12-19): no healing weights to measure by
+      c.upgrade = c.item && !c.has && !row.healer ? upgrade(loot, row.weights, row.weaponWorn, c.slot, c.item, row.set?.items[OFF_HAND]) : null;
     }
     // BiS x/n: every target, their own included, as how far along their gear is (raid loot
     // alone would be 0/0 for everyone before raiding, when dungeons give the gear); share: what
@@ -452,8 +452,6 @@ export function wantedBy(table, loot, itemId) {
   const g = itemGroup(loot.source.repo, itemId);
   const out = [];
   for (const row of table.rows) {
-    // Healers aren't on the Loot Council
-    if (row.healer) continue;
     const cell = row.cells.find((c) => c.item && itemGroup(loot.source.repo, c.item) === g && !c.has) ||
       row.cells.find((c) => c.item && itemGroup(loot.source.repo, c.item) === g);
     if (cell) out.push({ row, cell });
@@ -508,7 +506,7 @@ export const raidShare = (row) => (row.raidBis.of ? row.raidBis.have / row.raidB
 
 // Who could take a raid drop that no one still needs as BiS (no lists yet, or it's no one's):
 // raiders whose class can use it, in their own armour type, whose role it's for (suits), who
-// don't have it. Not healers (they aren't on the Loot Council), nor anyone it's a known loss
+// don't have it. Not healers (no healing weights to say it's an upgrade), nor anyone it's a known loss
 // for. The one with the least of their raid BiS first (raidShare), then the least BiS this
 // lockout, then the biggest upgrade. Each entry is { row, cell } as wantedBy's, the cell standing in
 // for the slot it would go in: { slot, upgrade, has, marked }
