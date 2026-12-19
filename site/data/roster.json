@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-19T19:18:21.265Z",
- "checkedAt": "2026-12-19T19:18:21.265Z",
+ "updatedAt": "2026-12-19T19:26:15.947Z",
+ "checkedAt": "2026-12-19T19:26:15.947Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -847,7 +847,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-19T19:18:20.682Z",
+    "at": "2026-12-19T19:26:15.351Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -2119,12 +2119,39 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/211/3829459-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/211/3829459-avatar.jpg",
    "spec": {
-    "name": "Fury",
-    "trees": "Fury 34, Arms 17"
+    "name": "Protection",
+    "trees": "Protection 32, Fury 15, Arms 4"
    },
    "talents": [
     {
      "active": true,
+     "name": "Protection",
+     "points": {
+      "Protection": 32,
+      "Fury": 15,
+      "Arms": 4
+     },
+     "taken": {
+      "135462": 5,
+      "135468": 5,
+      "135470": 5,
+      "135488": 4,
+      "135490": 1,
+      "135492": 3,
+      "135493": 5,
+      "135495": 2,
+      "135496": 1,
+      "135497": 1,
+      "135500": 3,
+      "135501": 1,
+      "135502": 2,
+      "135506": 5,
+      "135507": 5,
+      "142602": 3
+     }
+    },
+    {
+     "active": false,
      "name": "Fury",
      "points": {
       "Fury": 34,
@@ -2150,33 +2177,6 @@
       "135508": 2,
       "135509": 2,
       "145966": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Protection",
-     "points": {
-      "Protection": 32,
-      "Fury": 15,
-      "Arms": 4
-     },
-     "taken": {
-      "135462": 5,
-      "135468": 5,
-      "135470": 5,
-      "135488": 4,
-      "135490": 1,
-      "135492": 3,
-      "135493": 5,
-      "135495": 2,
-      "135496": 1,
-      "135497": 1,
-      "135500": 3,
-      "135501": 1,
-      "135502": 2,
-      "135506": 5,
-      "135507": 5,
-      "142602": 3
      }
     }
    ],
@@ -7903,42 +7903,6 @@
      ]
     }
    },
-   "bisEnchants": {
-    "HEAD": {
-     "name": "Lesser Arcane Amalgamation"
-    },
-    "NECK": {
-     "name": "Agility"
-    },
-    "BACK": {
-     "name": "Agility",
-     "differs": true
-    },
-    "CHEST": {
-     "name": "Greater Stats",
-     "differs": true
-    },
-    "WRIST": {
-     "name": "Superior Agility",
-     "differs": true
-    },
-    "HANDS": {
-     "name": "Greater Agility",
-     "differs": true
-    },
-    "LEGS": {
-     "name": "Lesser Arcane Amalgamation",
-     "differs": true
-    },
-    "FEET": {
-     "name": "Greater Agility"
-    },
-    "MAIN_HAND": {
-     "name": "Superior Impact",
-     "gives": "Weapon Damage +9",
-     "differs": true
-    }
-   },
    "enchantSlots": [
     "HEAD",
     "NECK",
@@ -7951,7 +7915,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9477,
+   "score": 0.8047,
    "sim": "druid/feralcat"
   },
   {
@@ -20298,7 +20262,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-19T19:18:20.682Z",
+    "at": "2026-12-19T19:26:15.351Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20594,6 +20558,44 @@
     "main": 12940,
     "off": 17705
    },
+   "bisEnchants": {
+    "HEAD": {
+     "name": "Lesser Arcane Amalgamation"
+    },
+    "NECK": {
+     "name": "Strength",
+     "differs": true
+    },
+    "SHOULDER": {
+     "name": "Nature Mantle of the Dawn"
+    },
+    "BACK": {
+     "name": "Agility"
+    },
+    "CHEST": {
+     "name": "Wild Leather Armor Kit"
+    },
+    "WRIST": {
+     "name": "Greater Stamina"
+    },
+    "HANDS": {
+     "name": "Lesser Strength",
+     "differs": true
+    },
+    "LEGS": {
+     "name": "Wild Leather Armor Kit"
+    },
+    "FEET": {
+     "name": "Wild Leather Armor Kit"
+    },
+    "MAIN_HAND": {
+     "name": "Crusader"
+    },
+    "OFF_HAND": {
+     "name": "Thorium Shield Spike",
+     "differs": true
+    }
+   },
    "enchantSlots": [
     "HEAD",
     "NECK",
@@ -20607,7 +20609,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9573,
+   "score": 0.7187,
    "sim": "warrior/protection"
   },
   {
@@ -23979,7 +23981,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-19T19:18:20.682Z",
+    "at": "2026-12-19T19:26:15.351Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25353,7 +25355,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-19T19:18:20.682Z",
+    "at": "2026-12-19T19:26:15.351Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26960,33 +26962,6 @@
      ]
     }
    },
-   "bisEnchants": {
-    "HEAD": {
-     "name": "Arcanum of Focus"
-    },
-    "NECK": {
-     "name": "Spell Power"
-    },
-    "CHEST": {
-     "name": "Mystic Rugged Armor Kit"
-    },
-    "WRIST": {
-     "name": "Greater Spellpower"
-    },
-    "HANDS": {
-     "name": "Mystic Rugged Armor Kit"
-    },
-    "LEGS": {
-     "name": "Arcanum of Focus"
-    },
-    "FEET": {
-     "name": "Mystic Rugged Armor Kit",
-     "differs": true
-    },
-    "MAIN_HAND": {
-     "name": "Spellblasting"
-    }
-   },
    "enchantSlots": [
     "HEAD",
     "NECK",
@@ -26998,7 +26973,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9692,
+   "score": 0.8259,
    "scoreStandIn": true,
    "sim": "warlock/dps"
   },
@@ -27792,34 +27767,6 @@
      ]
     }
    },
-   "bisEnchants": {
-    "HEAD": {
-     "name": "Arcanum of Focus"
-    },
-    "NECK": {
-     "name": "Spell Power"
-    },
-    "CHEST": {
-     "name": "Mystic Rugged Armor Kit"
-    },
-    "WRIST": {
-     "name": "Greater Spellpower"
-    },
-    "HANDS": {
-     "name": "Mystic Rugged Armor Kit"
-    },
-    "LEGS": {
-     "name": "Arcanum of Focus",
-     "differs": true
-    },
-    "FEET": {
-     "name": "Mystic Rugged Armor Kit",
-     "differs": true
-    },
-    "MAIN_HAND": {
-     "name": "Spellblasting"
-    }
-   },
    "enchantSlots": [
     "HEAD",
     "NECK",
@@ -27831,7 +27778,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9269,
+   "score": 0.8634,
    "scoreStandIn": true,
    "sim": "warlock/dps"
   },
@@ -28647,19 +28594,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 280065,
-     "name": "Behemoth Bones",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 61,
-     "icon": "133718"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 272437,
      "name": "Adaptive Combat Assistant",
      "quality": "RARE",
@@ -28672,19 +28606,32 @@
      "icon": "3610508"
     },
     {
+     "slot": "TRINKET_2",
+     "id": 280065,
+     "name": "Behemoth Bones",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 61,
+     "icon": "133718"
+    },
+    {
      "slot": "BACK",
-     "id": 272415,
-     "name": "Stalwart Cloak",
+     "id": 13340,
+     "name": "Cape of the Black Baron",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "+5 Agility",
-     "enchantId": 7667,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 65,
+     "ilvl": 63,
      "modelSlot": 16,
-     "icon": "133768",
-     "display": 28303
+     "icon": "133772",
+     "display": 24013
     },
     {
      "slot": "MAIN_HAND",
@@ -28716,6 +28663,16 @@
      "icon": "134912"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 13209,
+     "since": "2026-12-19T19:26:00.590Z"
+    },
+    "TRINKET_2": {
+     "id": 11122,
+     "since": "2026-12-19T19:26:00.590Z"
+    }
+   },
    "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/45/2725933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/45/2725933-avatar.jpg",
@@ -28886,7 +28843,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-19T19:18:20.682Z",
+    "at": "2026-12-19T19:26:15.351Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29064,19 +29021,6 @@
      },
      {
       "slot": "TRINKET_1",
-      "id": 280065,
-      "name": "Behemoth Bones",
-      "quality": "RARE",
-      "itemClass": 4,
-      "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
-      "set": null,
-      "ilvl": 61,
-      "icon": "133718"
-     },
-     {
-      "slot": "TRINKET_2",
       "id": 272437,
       "name": "Adaptive Combat Assistant",
       "quality": "RARE",
@@ -29089,19 +29033,32 @@
       "icon": "3610508"
      },
      {
+      "slot": "TRINKET_2",
+      "id": 280065,
+      "name": "Behemoth Bones",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 61,
+      "icon": "133718"
+     },
+     {
       "slot": "BACK",
-      "id": 272415,
-      "name": "Stalwart Cloak",
+      "id": 13340,
+      "name": "Cape of the Black Baron",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Cloth",
-      "enchant": "+5 Agility",
-      "enchantId": 7667,
+      "enchant": null,
+      "enchantId": null,
       "set": null,
-      "ilvl": 65,
+      "ilvl": 63,
       "modelSlot": 16,
-      "icon": "133768",
-      "display": 28303
+      "icon": "133772",
+      "display": 24013
      },
      {
       "slot": "MAIN_HAND",
@@ -29134,42 +29091,6 @@
      }
     ]
    },
-   "bisEnchants": {
-    "HEAD": {
-     "name": "Lesser Arcane Amalgamation"
-    },
-    "NECK": {
-     "name": "Lesser Deflection",
-     "differs": true
-    },
-    "BACK": {
-     "name": "Superior Defense",
-     "differs": true
-    },
-    "CHEST": {
-     "name": "Rugged Armor Kit",
-     "differs": true
-    },
-    "WRIST": {
-     "name": "Superior Deflection",
-     "differs": true
-    },
-    "HANDS": {
-     "name": "Rugged Armor Kit",
-     "differs": true
-    },
-    "LEGS": {
-     "name": "Rugged Armor Kit"
-    },
-    "FEET": {
-     "name": "Minor Speed",
-     "differs": true
-    },
-    "MAIN_HAND": {
-     "name": "Recovery",
-     "differs": true
-    }
-   },
    "enchantSlots": [
     "HEAD",
     "NECK",
@@ -29182,7 +29103,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9606,
+   "score": 0.8171,
    "sim": "druid/feralbear"
   },
   {
@@ -34941,18 +34862,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 12709,
-     "name": "Pip's Skinner",
-     "quality": "RARE",
+     "id": 19323,
+     "name": "The Unstoppable Force",
+     "quality": "EPIC",
      "itemClass": 2,
-     "subclass": "Dagger",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Mace",
+     "enchant": "Crusader",
+     "enchantId": 1900,
      "set": null,
-     "ilvl": 63,
-     "modelSlot": 21,
-     "icon": "135343",
-     "display": 6469
+     "ilvl": 60,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "133050",
+     "display": 31817
     },
     {
      "slot": "RANGED",
@@ -34983,7 +34905,7 @@
      "display": 748878
     }
    ],
-   "ilvl": 58,
+   "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/54/5902390-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/54/5902390-avatar.jpg",
    "spec": {
@@ -35154,7 +35076,8 @@
      "differs": true
     },
     "MAIN_HAND": {
-     "name": "Spellblasting"
+     "name": "Spellblasting",
+     "differs": true
     }
    },
    "enchantSlots": [
@@ -35169,7 +35092,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.6069,
+   "score": 0.7178,
    "sim": "shaman/enhancement"
   },
   {
@@ -36351,7 +36274,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-19T19:18:20.682Z",
+    "at": "2026-12-19T19:26:15.351Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37114,7 +37037,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-19T19:18:20.682Z",
+    "at": "2026-12-19T19:26:15.351Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -39147,113 +39070,6 @@
   ]
  },
  "levelLog": [
-  {
-   "at": "2026-12-18T15:18:28.797Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrow-vaulter": 60,
-    "arrtryne-daddystate": 60,
-    "avls-stut": 38,
-    "baal-roch": 37,
-    "beef-earthwhisper": 60,
-    "belobog-artavazda": 60,
-    "bikso-corpserun": 60,
-    "brus-pulver": 60,
-    "brus-pulvern": 52,
-    "daewood-talg": 32,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 49,
-    "ekta-pus": 49,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "etisham-eti": 10,
-    "ex-feris": 37,
-    "ex-lue": 35,
-    "ex-nocte": 27,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 57,
-    "faxe-kandi": 30,
-    "fez-bank": 5,
-    "fez-kriger": 27,
-    "fezeles-il": 60,
-    "flexi-jr": 60,
-    "frelseren-durek": 58,
-    "frosted-inflames": 13,
-    "fry-rice": 60,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 27,
-    "gnar-jungle": 48,
-    "grieg-orius": 48,
-    "grimgors-ardboyz": 41,
-    "grisner-lifestomper": 60,
-    "gul-vik": 34,
-    "gull-salami": 48,
-    "henth-eh": 60,
-    "hj%C3%B8rdis-skaar": 20,
-    "hvetemel-gibson": 31,
-    "iwearcape-irl": 60,
-    "jax-farming": 27,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 60,
-    "kassa-novus": 60,
-    "kefir-peon": 60,
-    "kefir-warrior": 60,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "kose-ku": 12,
-    "kug-ost": 60,
-    "lib-nes": 55,
-    "lib-nis": 60,
-    "lifeline-northern": 24,
-    "longines-conquest": 32,
-    "l%C3%B8nne-bue": 35,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 27,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 56,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 52,
-    "morgana-skullflame": 60,
-    "orcer-ikkee": 54,
-    "paladin-haugen": 35,
-    "penth-eh": 8,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 60,
-    "quezter-forever": 21,
-    "ransol-einherjar": 60,
-    "ranzol-einherjar": 23,
-    "ravi-%C3%A5li": 60,
-    "re-sources": 1,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 60,
-    "senpraks-hammer": 40,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "testo-drylar": 42,
-    "the-magerage": 60,
-    "thelonesome-traveler": 60,
-    "thelonesome-walker": 32,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 60,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "tsar-ill": 6,
-    "wayover-time": 60,
-    "went-raw": 55,
-    "your-future": 60
-   }
-  },
   {
    "at": "2026-12-18T19:18:51.134Z",
    "levels": {
