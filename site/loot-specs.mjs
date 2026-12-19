@@ -94,7 +94,9 @@ const FOREVER = {
   2: {
     Holy: { folder: 'specs/paladin/holy' },
     Protection: { folder: 'specs/paladin/protection' },
-    Retribution: { folder: 'specs/paladin/retribution' },
+    // WoWSims' raid list (Unsealed Wrath), not its pre-raid default of the same phase, which is
+    // grouped with it (so `prefer` can't tell them apart; user, 2026-12-19)
+    Retribution: { folder: 'specs/paladin/retribution', variant: 'unsealed wrath' },
   },
   // Hunters by playstyle: Beast Mastery and Marksmanship stand at range ("turret"), Survival
   // fights in melee: WoWSims' melee list first (its haste enchants on head, hands and legs; user,
