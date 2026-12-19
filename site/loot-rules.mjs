@@ -35,8 +35,11 @@ export function lastReset(region, now) {
 
 // Who the loot council tracks: the raid team at max level. A raider with a role (config.json's
 // roles) who's in another spec now (a healer farming as feral) is measured in the gear last
-// seen in their role (m.roleGear, from the fetch), where there is some
-export const tracked = (members, config) => members.filter((m) => isRaider(m, config.gearMinLevel) && atMaxLevel(m, config))
+// seen in their role (m.roleGear, from the fetch), where there is some. config.raidTeam, where
+// set, is the team by name: a new raider-rank character isn't on it until the user adds them
+// (user, 2026-12-19: Brus Pulver isn't in raid team 1)
+export const tracked = (members, config) => members.filter((m) => isRaider(m, config.gearMinLevel) && atMaxLevel(m, config)
+  && (!config.raidTeam || config.raidTeam.includes(m.name)))
   .map((m) => { const saved = outOfRoleGear(m, config); return saved ? { ...m, gear: saved.gear } : m; });
 
 // Whether an item is out in the game yet. WoWSims has every phase's items, the old raids' loot
