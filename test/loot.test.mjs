@@ -671,3 +671,19 @@ test('a searched item goes to the roles it is for', async () => {
     [false, true, true], [true, false, false], [false, false, true], [false, false, false], [true, true, true],
   ]);
 });
+
+test('pickSet: while raiding, a list with raid items wins, a guide for one spec only for it', async () => {
+  const { pickSet } = await import('../site/loot-specs.mjs');
+  const sets = {
+    p1_bis: { phase: 1, variant: 'bis', items: [1] },
+    bis_balanced: { phase: 1, variant: 'bis balanced', items: [2] },
+    wowhead: { phase: 1, variant: 'aff', source: 'wowhead', items: [3] },
+  };
+  const usable = (s) => s.items.includes(2) || s.items.includes(3);
+  assert.equal(pickSet(sets, 1, { prefer: ['bis', 'balanced'] }).file, 'p1_bis');
+  assert.equal(pickSet(sets, 1, { prefer: ['bis', 'balanced'], usable }).file, 'bis_balanced');
+  // The Affliction guide: Affliction's, not another spec's of the folder
+  const lock = { aff_wrack: { phase: 1, variant: 'aff wrack', items: [1] }, destro: { phase: 1, variant: 'destro', items: [1] }, wowhead: sets.wowhead };
+  assert.equal(pickSet(lock, 1, { prefer: ['aff'], usable }).file, 'wowhead');
+  assert.equal(pickSet(lock, 1, { prefer: ['destro'], usable }).file, 'destro');
+});

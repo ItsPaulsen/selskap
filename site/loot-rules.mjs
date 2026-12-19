@@ -340,7 +340,8 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     const listFor = (who) => {
       const spec = bladeFor(wowsimsSpec(repo, who, config), who, loot, config);
       const specData = spec && loot.specs[spec.folder];
-      const set = specData ? pickSet(specData.sets, phase, { prefer: spec.prefer, only: spec.only, guide: spec.guide, variant: overrides.sets?.[id] ?? spec.variant }) : null;
+      const usable = raid.raiding ? (s) => s.items.some((i) => i && isRaidLoot(loot.items[i], raid, raidToken(repo, i))) : null;
+      const set = specData ? pickSet(specData.sets, phase, { prefer: spec.prefer, only: spec.only, guide: spec.guide, usable, variant: overrides.sets?.[id] ?? spec.variant }) : null;
       return { spec, set, weights: specWeights(specData, spec, specName(who, config)) };
     };
     // A feral druid without a role in config.json: the bear or cat list, whichever their gear

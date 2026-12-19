@@ -213,7 +213,11 @@ export const phaseLabel = (phase) => (phase === PRE_RAID ? 'Pre-raid' : `Phase $
 // WoWSims files it under (group: preraid.gear.json is Forever's Arcane mage list)
 export const setWords = (s) => `${s.variant} ${s.group || ''}`.toLowerCase().split(' ').filter(Boolean);
 
-export function pickSet(sets, phase, { prefer = [], variant, only, guide } = {}) {
+// usable: while raiding, whether a set has raid items (lootTable): those win where there are any,
+// so a phase's pre-raid-level list (WoWSims' p1_bis for Protection, a spec's only list) gives
+// way to one with the raid in it, WoWSims' or a Wowhead guide's (user, 2026-12-19). A guide set
+// for one spec of a shared folder (Affliction's, variant 'aff') is only for that spec's prefer
+export function pickSet(sets, phase, { prefer = [], variant, only, guide, usable } = {}) {
   const all = Object.entries(sets || {}).map(([file, set]) => ({ file, ...set }))
     .filter((s) => !only || only.some((w) => setWords(s).includes(w)));
   let reached = all.filter((s) => s.phase <= phase);
@@ -223,8 +227,10 @@ export function pickSet(sets, phase, { prefer = [], variant, only, guide } = {})
   // WoWSims' own lists before a Wowhead guide's (scripts/guides.mjs) of the same phase: a spec
   // moves to WoWSims by itself once it has one. `guide`: the other way round (the healers)
   const guideLast = (s) => (s.source === 'wowhead') !== Boolean(guide);
-  const candidates = reached
-    .filter((s) => s.phase === latest)
+  const forSpec = (s) => s.source !== 'wowhead' || !s.variant || prefer.some((p) => setWords(s).includes(p));
+  const latestSets = reached.filter((s) => s.phase === latest && forSpec(s));
+  const raidSets = usable ? latestSets.filter(usable) : [];
+  const candidates = (raidSets.length ? raidSets : latestSets)
     .sort((a, b) => guideLast(a) - guideLast(b) || a.variant.localeCompare(b.variant) || a.file.localeCompare(b.file));
   return (
     (variant != null && candidates.find((s) => s.variant === variant)) ||

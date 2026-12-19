@@ -21,11 +21,20 @@ export const GUIDES = {
   'specs/paladin/holy': 'paladin/holy',
   'specs/druid/restoration': 'druid/restoration',
   'specs/shaman/restoration': 'shaman/restoration',
+  // Specs whose WoWSims lists have no raid items yet (user, 2026-12-19); a raid list wins while
+  // raiding (pickSet's usable), so WoWSims takes over once it has one. Affliction's shares the
+  // warlock folder: its set says so (variant), for the other warlock specs to leave it
+  'specs/warlock/dps': { path: 'warlock/affliction', variant: 'aff' },
+  'specs/warrior/protection': 'warrior/protection',
+  'specs/druid/feralcat': 'druid/feral/bis-gear-dps',
+  'specs/druid/feralbear': 'druid/feral/bis-gear-tank',
 };
-const guideUrl = (game, path) => `https://www.wowhead.com/${game}/guide/classes/${path}/bis-gear`;
+const guideOf = (folder) => (typeof GUIDES[folder] === 'string' ? { path: GUIDES[folder] } : GUIDES[folder]);
+// "druid/balance" is the page druid/balance/bis-gear; a full page name (feral's two) as it is
+const guideUrl = (game, path) => `https://www.wowhead.com/${game}/guide/classes/${/bis-gear/.test(path) ? path : `${path}/bis-gear`}`;
 const DAY = 864e5;
-// How the guides are read: a new one rereads them at once (2: the gear table first)
-const FORMAT = 2;
+// How the guides are read: a new one rereads them at once (2: the gear table first; 3: more guides)
+const FORMAT = 3;
 
 // The slot index (WoWSims' order, as a set's items) each section heading is for, by its toc name;
 // rings and trinkets fill two. Weapons are decided after (weaponsOf)
@@ -137,7 +146,8 @@ export async function addGuides(loot, cfg, dataDir, { now = Date.now(), get = fe
   try { kept = JSON.parse(await fs.readFile(file, 'utf8')); } catch { /* first run */ }
   // Daily, and at once for a guide added since the last read or a change in how they're read
   if (!kept.at || now - Date.parse(kept.at) >= DAY || kept.format !== FORMAT || Object.keys(GUIDES).some((f) => !kept.sets[f])) {
-    for (const [folder, path] of Object.entries(GUIDES)) {
+    for (const folder of Object.keys(GUIDES)) {
+      const { path } = guideOf(folder);
       const res = await get(guideUrl(cfg.wowhead, path), { headers: { 'User-Agent': 'Mozilla/5.0 (selskap roster)' } }).catch(() => null);
       const items = res?.ok ? guideSet(await res.text()) : null;
       if (items) kept.sets[folder] = items;
@@ -165,7 +175,7 @@ export async function addGuides(loot, cfg, dataDir, { now = Date.now(), get = fe
   }
   for (const [folder, items] of Object.entries(kept.sets)) {
     const spec = (loot.specs[folder] ||= { weights: null, sets: {} });
-    const set = { phase, variant: '', source: 'wowhead', items };
+    const set = { phase, variant: guideOf(folder)?.variant || '', source: 'wowhead', items };
     if (JSON.stringify(spec.sets.wowhead) !== JSON.stringify(set)) { spec.sets.wowhead = set; changed = true; }
     for (const id of items) {
       if (id && !loot.items[id] && await addItem(loot, id, cfg.wowhead, get)) changed = true;
