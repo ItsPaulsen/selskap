@@ -87,7 +87,9 @@ const FROST = casterWeights({ 8: 1, 18: 0.7, 19: 0.9 });
 const WARLOCK = casterWeights({ 3: 0.22, 7: 0.2, 11: 1, 12: 1.8, 18: 0.85 });
 const FOREVER = {
   1: {
-    Arms: { folder: 'specs/warrior/dps', prefer: ['arms'] },
+    // WoWSims' BiS presets, not its older p1_arms list of the same phase (tank rings and
+    // trinkets, Arcanite Reaper; user, 2026-12-19)
+    Arms: { folder: 'specs/warrior/dps', variant: 'bis arms', prefer: ['arms'] },
     Fury: { folder: 'specs/warrior/dps', prefer: ['fury'] },
     Protection: { folder: 'specs/warrior/protection', prefer: ['bis', 'balanced'] },
   },

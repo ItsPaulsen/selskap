@@ -161,6 +161,9 @@ thead .g-num { font-size: 11px; line-height: 14px; }
 /* BiS: what they have in the name's weight, out of how many in muted */
 .g-have { font-weight: 500; }
 .g-of { color: var(--muted); }
+/* A raider WoWSims has no raid list for yet: one muted line, centred across the slots, the row
+   as tall as the others (18 + 11 + 11 = 40) */
+.g-wait { padding: 11px 0; color: var(--muted); font-size: 14px; line-height: 18px; text-align: center; white-space: nowrap; }
 .loot-empty { padding: 32px 0; color: var(--muted); font-size: 14px; text-align: center; }
 /* No BiS lists from WoWSims (a new game it hasn't covered yet): a line over the grid */
 .loot-note { margin: 0 0 16px; padding: 12px 16px; border-radius: 16px; background: var(--field); color: var(--muted); font-size: 14px; line-height: 18px; }

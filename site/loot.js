@@ -320,7 +320,9 @@ const STATUS_EMPTY = {
 const inStatus = (c) => (state.status === 'override' ? Boolean(c.override) : c.status === state.status);
 // With a colour picked, only the raiders who have one of it
 const shownRows = () => {
-  const rows = table.rows.filter((r) => inGrid(r) && searchMatch(r) && (!state.status || r.cells.some(inStatus))).sort(gridOrder);
+  // A raider waiting for a raid list shows no items, so only while nothing narrows the grid
+  const rows = table.rows.filter((r) => inGrid(r) && searchMatch(r) && (!state.status || r.cells.some(inStatus))
+    && (!waiting(r) || (!state.status && !state.search.trim()))).sort(gridOrder);
   return state.status === 'competition' && !state.byBis ? byRivals(rows) : rows;
 };
 // Konkurranse picked: rivals under each other (user, 2026-12-18). Each raider's contested items;
@@ -579,9 +581,13 @@ const gridRow = (r, hits) => `
         <th class="g-name" scope="row"${r.set ? '' : ' title="Ingen BiS fra WoWSims for denne specen"'}>
           <span class="g-who"><span class="g-who__name"${nameStyle(r.member)}>${esc(r.member.name)}</span></span>
         </th>
-        ${r.cells.map((c) => renderCell(r, c, hits?.has(c))).join('')}
+        ${waiting(r) ? `<td class="g-wait" colspan="${SLOT_SHORT.length}">Venter på BiS-liste fra WoWSims</td>` : r.cells.map((c) => renderCell(r, c, hits?.has(c))).join('')}
         <td class="g-num">${bisCell(r)}</td>
       </tr>`;
+// While raiding, a list with no raid items is a pre-raid one WoWSims hasn't followed up yet: one
+// line across the slots says so, in place of gear that isn't what the council hands out (user,
+// 2026-12-19). It fills in by itself once WoWSims has a raid list for the spec
+const waiting = (r) => raiding() && !r.raidBis.of;
 
 // No BiS from WoWSims for anyone (a game it doesn't cover yet, or a repo loot-specs.mjs has no
 // table for): say so over the grid, and that targets can be picked by hand
