@@ -197,7 +197,7 @@ export const TIER_TOKENS = {
   },
 };
 // The token a set piece comes from: { key, slot, classes: 'Paladin, Rogue, Priest', boss, id,
-// name: 'Sentinel', icon }, or null
+// name: 'Sentinel', icon, zone, group: its class group's index (the grid's tint) }, or null
 export function tierToken(repo, item) {
   const t = TIER_TOKENS[repo];
   if (!t || !item?.set || item.quality < 4 || item.ilvl < t.minIlvl || item.classes?.length !== 1 || item.sources?.length) return null;
@@ -208,7 +208,7 @@ export function tierToken(repo, item) {
   return {
     key: `token:${item.type}:${classes.join('-')}`, slot, classes: classes.map((c) => CLASS_NAMES[c]).join(', '), boss: t.bosses[item.type] || null,
     id: t.tokens?.[item.type]?.[at] || null, name: t.names?.[at] || null, icon: t.icons?.[item.type] || null,
-    zone: t.zones?.[item.type] || null,
+    zone: t.zones?.[item.type] || null, group: at,
   };
 }
 

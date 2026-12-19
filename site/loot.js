@@ -294,14 +294,16 @@ function targetCell(row, c, hit) {
   const it = item(c.item);
   const name = it?.name || `Item ${c.item}`;
   // A tier piece shows its token's picture: the drop it comes from (user, 2026-12-19)
-  const icon = tierToken(loot.source.repo, it)?.icon || it?.icon;
+  const token = tierToken(loot.source.repo, it);
+  const icon = token?.icon || it?.icon;
   // Not from the raids (crafted, a dungeon drop, a quest): theirs to get, not the council's, so
   // an empty slot's square rather than an icon that reads as one they have (user, 2026-12-19).
   // Still a button: the sheet shows the item. An officer's pick shows as any target
   if (c.own && !c.override) {
     return `<td class="g-cell"><button class="cell cell--none" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ikke fra raid`)}"></button></td>`;
   }
-  return `<td class="g-cell"><button class="cell cell--target cell--${c.status}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}${STATUS[c.status] ? `, ${STATUS[c.status].toLowerCase()}` : ''}`)}"><span class="icon"${iconStyle(icon)}></span></button></td>`;
+  // A token tinted by its class group (cell--token-0 to 2), so who competes reads down the column
+  return `<td class="g-cell"><button class="cell cell--target cell--${c.status}${token ? ` cell--token-${token.group}` : ''}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}${STATUS[c.status] ? `, ${STATUS[c.status].toLowerCase()}` : ''}`)}"><span class="icon"${iconStyle(icon)}></span></button></td>`;
 }
 
 // ── Item search and armour filter ──────────────────────────────────────────
@@ -617,6 +619,8 @@ let gridFade = () => {};
 
 // Under the grid, as the front page's line under its list: who isn't in it. Healers are left out
 // on purpose (user, 2026-12-18); anyone else only for want of a BiS list
+// The tokens' tints by class group (loot-specs.mjs TIER_TOKENS classes, in order) and the classes
+const TOKEN_TINTS = [['gul', 'Warrior, Shaman, Warlock'], ['blå', 'Paladin, Rogue, Priest'], ['grønn', 'Hunter, Mage, Druid']];
 // The raids whose loot the council hands out, by config.json's names ("Hyjal Summit eller
 // Onyxia's Lair"): raidZones without "loot": false, and lootZones
 const councilRaids = () => {
@@ -630,8 +634,11 @@ function renderGridNote() {
   const out = table.rows.filter((r) => !inGrid(r));
   const empties = raiding() && table.rows.some((r) => inGrid(r) && !waiting(r) && r.cells.some((c) => c.own && !c.override));
   const missing = out.length ? 'Specs uten BiS-lister mangler' : '';
-  note.hidden = !empties && !missing;
-  note.textContent = [empties && `Tomme ruter er BiS som ikke dropper i ${councilRaids()}.`, missing && `${missing}.`].filter(Boolean).join(' ');
+  // The tokens' tints, where the grid has a token (user, 2026-12-19): each group's colour by its classes
+  const tokens = raiding() && table.rows.some((r) => inGrid(r) && !waiting(r) && r.cells.some((c) => !c.own && tierToken(loot.source.repo, item(c.item))));
+  note.hidden = !empties && !missing && !tokens;
+  const legend = tokens ? `Tokens: ${TOKEN_TINTS.map(([word, classes], i) => `<span class="token-key token-key--${i}">${word}</span> ${classes}`).join(', ')}.` : '';
+  note.innerHTML = [empties && esc(`Tomme ruter er BiS som ikke dropper i ${councilRaids()}.`), missing && esc(`${missing}.`), legend].filter(Boolean).join(' ');
 }
 
 function renderGrid() {
