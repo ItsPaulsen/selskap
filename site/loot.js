@@ -747,7 +747,8 @@ const byNeed = (a, b) => raidShare(a.row) - raidShare(b.row) || a.row.raidBis.ha
 // (no lists yet, or it's no one's): everyone who could use it (takers, the one who got the
 // least this lockout first). None for the raider's own items (isOwn): theirs to get, not ours
 // to hand out
-function wantedSection(itemId) {
+// mark: the row of the raider whose cell opened it, lit as the edit list's pick
+function wantedSection(itemId, mark = null) {
   if (isOwn(item(itemId), table.raid, raidToken(loot.source.repo, itemId))) return '';
   // Those who still need it as BiS; with none, those it's an upgrade for (takers). No awarding on
   // the page (user, 2026-12-18): the fetch sees who got it
@@ -762,7 +763,7 @@ function wantedSection(itemId) {
   return `${head}
     <div class="want-table" role="table" aria-label="Hvem som vil ha det">
       ${list.map(({ row, cell }) => `
-      <div class="want-row" role="row">
+      <div class="want-row${row.key === mark ? ' is-mark' : ''}" role="row"${row.key === mark ? ' aria-current="true"' : ''}>
         <span class="want-row__who" role="cell"${nameStyle(row.member)}>${esc(row.member.name)}</span>
         ${needs.length ? `<span role="cell">${bisCell(row)}</span>`
     : `<span class="${upClass(cell.upgrade).trim()}" role="cell">${cell.upgrade == null ? '' : percent(cell.upgrade)}</span>`}
@@ -852,7 +853,8 @@ function handChips(row, c) {
 const handChipsHtml = () => [['one', '1H'], ['two', '2H']]
   .map(([key, label]) => `<button class="chip" type="button" data-hand="${key}" aria-pressed="${editing.hands[key]}">${label}</button>`).join('');
 
-function editorHtml(row, c) {
+// head: the section's "Endre BiS" heading; none in the edit step, whose title says it
+function editorHtml(row, c, head = true) {
   // Pre-BiS: the same list to look at, the slot's items best first (WoWSims' own picks, then by
   // the spec's weights), with nothing to pick
   if (!canEdit(row) && !raiding()) {
@@ -870,8 +872,8 @@ function editorHtml(row, c) {
   if (!canEdit(row)) return '';
   editing = { key: row.key, slot: c.slot, query: '' };
   return `
-    <section class="target-edit" aria-labelledby="edit-title">
-      <h3 class="sheet-sub" id="edit-title">Endre BiS</h3>
+    <section class="target-edit"${head ? ' aria-labelledby="edit-title"' : ' aria-label="Endre BiS"'}>
+      ${head ? '<h3 class="sheet-sub" id="edit-title">Endre BiS</h3>' : ''}
       <div class="edit-search">
         <input type="search" data-edit-search placeholder="Søk etter ${esc(slotKind(c.slot))}" aria-label="Søk etter item" autocomplete="off" spellcheck="false">
       </div>
@@ -956,6 +958,8 @@ function renderSheet() {
   const title = sheet.querySelector('.sheet__title');
   const body = sheet.querySelector('.cell-detail');
   editing = null;
+  const editBtn = sheet.querySelector('[data-sheet-edit]');
+  editBtn.hidden = true;
   if (sheetAt.raider) {
     renderRaiderSheet(rowById(sheetAt.raider), title, body);
     return;
@@ -1004,33 +1008,37 @@ function renderSheet() {
     body.innerHTML = facts + editorHtml(row, c);
     return;
   }
+  // A target (user, 2026-12-19): the item as the search shows it (where it drops, everyone it's
+  // BiS for), with this raider lit in the list; changing it is a step of its own, behind the
+  // pencil by the close button, for officers, while the target can change (not had, unless an
+  // officer chose it; the current phase)
+  const canChange = canEdit(row) && currentPhase() && (!c.has || c.override);
+  if (sheetAt.edit && canChange) {
+    renderEditStep(row, c, title, body);
+    return;
+  }
+  editBtn.hidden = !canChange;
   const it = item(c.item);
   title.innerHTML = itemTitle(c.item);
+  // An award or mark of ours can be taken back
+  const remove = c.has && c.marked && canEdit(row)
+    ? `<div class="cell-actions"><button class="pill-button is-remove" type="button" data-remove="${row.key}:${c.item}" popovertarget="confirm-remove">Fjern</button></div>` : '';
+  body.innerHTML = `
+    <dl class="facts">${fact('Slot', SLOT_NAMES[c.slot])}${fact('Fra', esc(sourceText(it) || ''))}</dl>
+    ${remove}${wantedSection(c.item, row.key)}`;
+}
+
+// Changing a raider's target: back to the item, who and on what list, then the slot's items to
+// pick from. A pick goes back to the item view, now for the new target
+function renderEditStep(row, c, title, body) {
+  title.innerHTML = `<button class="sheet-back" type="button" aria-label="Tilbake" data-sheet-back>${tabler('chevronLeft', 'sheet-back__icon')}</button><span>Endre BiS</span>`;
   const from = c.override ? 'Offiser' : row.set.source === 'wowhead' ? 'Wowhead · BiS-guide' : `WoWSims · ${row.set.file.replace(/[_/.-]+/g, ' ')}`;
-  // When it became theirs: first worn, or awarded or marked (none for what they had before).
-  // Bedre after Status (user, 2026-12-18; Norwegian since 2026-12-19, as the item sheet's "Bedre for"; no wider than Grunnlag, so the
-  // values don't move over): what getting it would add, as the want list's
-  // %, green up and red down; none once they have it, or for trinkets
-  const facts = `
+  body.innerHTML = `
     <dl class="facts">
       ${whoFact(row.member)}
       ${fact('Slot', SLOT_NAMES[c.slot])}
-      ${raiding() && STATUS[c.status] ? fact('Status', `<span class="status status--${c.status}">${STATUS[c.status]}</span>`) : ''}
-      ${!c.has && c.upgrade != null ? fact('Bedre', `<span class="${upClass(c.upgrade).trim()}">${percent(c.upgrade)}</span>`) : ''}
-      ${fact('Fra', esc(sourceText(it) || ''))}
       ${fact('Grunnlag', esc(from))}
-    </dl>`;
-  // They have it: the facts, nothing to decide (nobody else gets it from here, and the target is
-  // reached); an award or mark of ours can be taken back. A target an officer chose keeps its
-  // Endre mål even so: it's only what they should chase, and may be changed back. An older
-  // phase: the facts only
-  if (c.has || !currentPhase()) {
-    const remove = c.has && c.marked && canEdit(row)
-      ? `<div class="cell-actions"><button class="pill-button is-remove" type="button" data-remove="${row.key}:${c.item}" popovertarget="confirm-remove">Fjern</button></div>` : '';
-    body.innerHTML = facts + remove + (c.override || !raiding() ? editorHtml(row, c) : '');
-    return;
-  }
-  body.innerHTML = facts + editorHtml(row, c);
+    </dl>${editorHtml(row, c, false)}`;
 }
 
 function openSheet(at) {
@@ -1213,9 +1221,27 @@ async function init() {
     editing.query = e.target.value;
     $('#cell-sheet [data-pick-list]').innerHTML = pickList();
   });
+  $('#cell-sheet [data-sheet-edit]').innerHTML = tabler('pencil', 'sheet__close-icon');
   sheetInit($('#cell-sheet'), (e) => {
     const pickBtn = e.target.closest('[data-pick]');
-    if (pickBtn && editing) pickTarget(Number(pickBtn.dataset.pick));
+    if (pickBtn && editing) {
+      // From the edit step: back to the item view, for the new target (the save redraws it;
+      // the current one picked again saves nothing, so it's drawn here)
+      const step = sheetAt?.edit;
+      if (step) sheetAt.edit = false;
+      const same = Number(pickBtn.dataset.pick) === rowById(editing.key)?.cells[editing.slot]?.item;
+      pickTarget(Number(pickBtn.dataset.pick));
+      if (step && same) renderSheet();
+    }
+    // The pencil: the edit step; its back arrow: the item again
+    if (e.target.closest('[data-sheet-edit]') && sheetAt) {
+      sheetAt.edit = true;
+      renderSheet();
+    }
+    if (e.target.closest('[data-sheet-back]') && sheetAt) {
+      sheetAt.edit = false;
+      renderSheet();
+    }
     // 1H / 2H: one kind on or off; the last one on stays
     const hand = e.target.closest('[data-hand]');
     if (hand && editing?.hands) {

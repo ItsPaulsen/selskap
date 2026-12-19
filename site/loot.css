@@ -374,10 +374,17 @@ button.cell { cursor: pointer; }
 /* Who should get it: one slim line per raider */
 /* 4 at the bottom: the last row's 40px already has 8 under its 24px button, so it's 20 down to
    the next line, as everywhere */
-.want-table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, max-content); padding: 0 8px 4px; }
+.want-table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, max-content); padding: 0 0 4px; }
 .want-row { display: contents; }
-.want-row > * { display: flex; align-items: center; justify-content: flex-end; min-height: 40px; padding: 0 0 0 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.want-row > :first-child { justify-content: flex-start; padding-left: 0; }
+.want-row > * { display: flex; align-items: center; justify-content: flex-end; min-height: 40px; padding: 0 8px 0 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.want-row > :first-child { justify-content: flex-start; padding-left: 8px; padding-right: 0; }
+/* The raider whose cell opened it (user, 2026-12-19): lit as the edit list's pick, the field
+   surface with its 12px corners, the text where every row's is (8 in, as the facts above). No
+   lines at its edges, as a lit row has none */
+.want-row.is-mark > * { border-top-color: transparent; background: var(--field); }
+.want-row.is-mark > :first-child { border-radius: 12px 0 0 12px; }
+.want-row.is-mark > :last-child { border-radius: 0 12px 12px 0; }
+.want-row.is-mark + .want-row > * { border-top-color: transparent; }
 /* No column headings (the numbers say what they are): no line above the first */
 .want-row:first-child > * { border-top: 0; }
 .want-row__who { overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
@@ -407,3 +414,17 @@ button.cell { cursor: pointer; }
 .confirm-pop__text { margin: 0 4px 16px; color: var(--muted); font-size: 13px; line-height: 16px; }
 .confirm-pop .officer-actions { margin-top: 0; }
 .confirm-pop .officer-actions button { height: 32px; font-size: 13px; }
+
+/* The edit step's way back (user, 2026-12-19): in the title's place of the item icon, an icon
+   button as the close button (40 to touch, a 32px round surface on hover), its chevron's edge
+   near the content's 16 */
+.item-sheet__title:has(.sheet-back) { display: flex; align-items: center; gap: 4px; }
+.sheet-back { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 40px; height: 40px; margin: -10px 0 -10px -14px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; transition: color 150ms var(--ease); }
+.sheet-back::before { content: ''; position: absolute; z-index: -1; inset: 4px; border-radius: 999px; transition: background 150ms var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .sheet-back:hover { color: var(--bone); }
+  .sheet-back:hover::before { background: var(--field); }
+}
+.sheet-back:focus-visible { outline: none; }
+.sheet-back:focus-visible::before { outline: 2px solid var(--focus); outline-offset: -2px; }
+.sheet-back__icon { width: 20px; height: 20px; }
