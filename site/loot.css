@@ -204,11 +204,11 @@ button.cell { cursor: pointer; }
 /* Tier tokens: one picture per slot for all three class groups, tinted by group so who competes
    reads down a column without hovering (user, 2026-12-19): gold Warrior/Shaman/Warlock, blue
    Paladin/Rogue/Priest, green Hunter/Mage/Druid. A sepia base turned to the hue, kept muted
-   (saturation) so a token doesn't out-shout the items beside it. The note's legend words in
+   (saturation) so a token doesn't out-shout the items beside it. The same on the sheet's and the search list's token icon. The note's legend words in
    the same hues */
-.cell--token-0 .icon { filter: sepia(1) saturate(2.2) hue-rotate(0deg) brightness(1.05); }
-.cell--token-1 .icon { filter: sepia(1) saturate(2.2) hue-rotate(175deg) brightness(1.05); }
-.cell--token-2 .icon { filter: sepia(1) saturate(2.2) hue-rotate(60deg) brightness(1.05); }
+.token-tint-0 { filter: sepia(1) saturate(2.2) hue-rotate(0deg) brightness(1.05); }
+.token-tint-1 { filter: sepia(1) saturate(2.2) hue-rotate(175deg) brightness(1.05); }
+.token-tint-2 { filter: sepia(1) saturate(2.2) hue-rotate(60deg) brightness(1.05); }
 /* The tokens' legend: a line of its own under the note's first */
 .token-legend { display: block; }
 .token-key { font-weight: 500; }

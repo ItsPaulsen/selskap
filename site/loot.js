@@ -319,8 +319,8 @@ function targetCell(row, c, hit) {
   if (c.own && !c.override) {
     return `<td class="g-cell"><button class="cell cell--none" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ikke fra raid`)}"></button></td>`;
   }
-  // A token tinted by its class group (cell--token-0 to 2), so who competes reads down the column
-  return `<td class="g-cell"><button class="cell cell--target cell--${c.status}${token ? ` cell--token-${token.group}` : ''}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}${STATUS[c.status] ? `, ${STATUS[c.status].toLowerCase()}` : ''}`)}"><span class="icon"${iconStyle(icon)}></span></button></td>`;
+  // A token tinted by its class group (token-tint-0 to 2), so who competes reads down the column
+  return `<td class="g-cell"><button class="cell cell--target cell--${c.status}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}${STATUS[c.status] ? `, ${STATUS[c.status].toLowerCase()}` : ''}`)}"><span class="icon${token ? ` token-tint-${token.group}` : ''}"${iconStyle(icon)}></span></button></td>`;
 }
 
 // ── Item search and armour filter ──────────────────────────────────────────
@@ -478,7 +478,7 @@ function renderSuggest() {
   list.innerHTML = hits.map((t, i) => {
     const it = item(t.item);
     return `<button class="suggest${i === 0 ? ' is-active' : ''}" type="button" role="option" tabindex="-1" data-suggest="${t.item}">
-      <span class="icon q-${quality(it)}"${iconStyle(it.icon)}></span>
+      <span class="icon q-${quality(it)}${tintClass(it)}"${iconStyle(it.icon)}></span>
       <span class="suggest__name t-${quality(it)}">${esc(it.name)}</span>
       ${!t.need ? ''
     : twice.has(it.name)
@@ -889,9 +889,15 @@ function pickTarget(id) {
   save(editField.target(state.phase, row.id, editing.slot), id === c.wowsims ? null : { item: id });
 }
 
+// A token item's tint class, as its pieces' in the grid (by the classes sharing it), so the
+// sheet's and the search list's icon is the one clicked (user, 2026-12-19)
+const tintClass = (it) => {
+  const at = it?.token ? TOKEN_TINTS.findIndex(([, classes]) => classes === it.tokenClasses) : -1;
+  return at < 0 ? '' : ` token-tint-${at}`;
+};
 const itemTitle = (id) => {
   const it = item(id);
-  return `<span class="icon q-${quality(it)}" data-item="${id}"${iconStyle(it?.icon)}></span><span class="t-${quality(it)}">${esc(it?.name || `Item ${id}`)}</span>`;
+  return `<span class="icon q-${quality(it)}${tintClass(it)}" data-item="${id}"${iconStyle(it?.icon)}></span><span class="t-${quality(it)}">${esc(it?.name || `Item ${id}`)}</span>`;
 };
 const fact = (label, value) => (value ? `<div class="fact"><dt>${label}</dt><dd>${value}</dd></div>` : '');
 // Who it is, labelled by their guild rank (0 the guild master, 1 an officer, 2 a raider), the
