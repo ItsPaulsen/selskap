@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-19T10:18:26.340Z",
- "checkedAt": "2026-12-19T10:18:26.340Z",
+ "updatedAt": "2026-12-19T11:18:55.000Z",
+ "checkedAt": "2026-12-19T11:18:55.000Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -562,7 +562,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T10:18:22.499Z",
+    "at": "2026-12-19T11:18:26.993Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -4258,10 +4258,26 @@
    }
   },
   {
+   "id": 196312449,
+   "name": "Cyrus Skullflame",
+   "slug": "cyrus-skullflame",
+   "level": 6,
+   "classId": 9,
+   "raceId": 8,
+   "rank": 3,
+   "gear": null,
+   "ilvl": null,
+   "render": null,
+   "avatar": null,
+   "spec": null,
+   "talents": [],
+   "look": null
+  },
+  {
    "id": 196042170,
    "name": "Daewood Talg",
    "slug": "daewood-talg",
-   "level": 32,
+   "level": 33,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -4475,14 +4491,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/186/196042170-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 23"
+    "trees": "Feral Combat 24"
    },
    "talents": [
     {
      "active": true,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 23
+      "Feral Combat": 24
      },
      "taken": {
       "134399": 5,
@@ -4492,7 +4508,7 @@
       "134407": 2,
       "134408": 2,
       "134409": 2,
-      "134411": 1,
+      "134411": 2,
       "134412": 1,
       "134413": 3,
       "134416": 1
@@ -13934,7 +13950,7 @@
    "id": 11111924,
    "name": "Gul Vik",
    "slug": "gul-vik",
-   "level": 34,
+   "level": 35,
    "classId": 9,
    "raceId": 2,
    "rank": 3,
@@ -14190,16 +14206,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/244/11111924-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 25"
+    "trees": "Affliction 26"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 25
+      "Affliction": 26
      },
      "taken": {
+      "135441": 1,
       "135442": 2,
       "135443": 1,
       "135445": 2,
@@ -19663,7 +19680,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T10:18:22.499Z",
+    "at": "2026-12-19T11:18:26.993Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20668,16 +20685,16 @@
     },
     {
      "slot": "NECK",
-     "id": 19159,
-     "name": "Woven Ivy Necklace",
+     "id": 276740,
+     "name": "Sentimental Locket",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134196"
+     "ilvl": 54,
+     "icon": "133300"
     },
     {
      "slot": "SHOULDER",
@@ -20726,18 +20743,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 274757,
-     "name": "Substandard Belt Chain",
-     "quality": "UNCOMMON",
+     "id": 19051,
+     "name": "Girdle of the Dawn",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 55,
+     "ilvl": 58,
      "modelSlot": 6,
-     "icon": "132507",
-     "display": 739988
+     "icon": "132500",
+     "display": 21199
     },
     {
      "slot": "LEGS",
@@ -20756,18 +20773,18 @@
     },
     {
      "slot": "FEET",
-     "id": 12470,
-     "name": "Sandstalker Ankleguards",
+     "id": 13070,
+     "name": "Sapphiron's Scale Boots",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
+     "ilvl": 58,
      "modelSlot": 8,
-     "icon": "132603",
-     "display": 17429
+     "icon": "132586",
+     "display": 28353
     },
     {
      "slot": "WRIST",
@@ -20883,18 +20900,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 17705,
-     "name": "Thrash Blade",
+     "id": 13036,
+     "name": "Assassination Blade",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 53,
+     "ilvl": 57,
      "modelSlot": 22,
-     "icon": "135346",
-     "display": 29769
+     "icon": "135352",
+     "display": 25641
     },
     {
      "slot": "RANGED",
@@ -20925,7 +20942,7 @@
      "display": 700415
     }
    ],
-   "ilvl": 52,
+   "ilvl": 53,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/201/6873801-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/201/6873801-avatar.jpg",
    "spec": {
@@ -21035,7 +21052,7 @@
    },
    "dualWield": {
     "main": 10803,
-    "off": 17705
+    "off": 13036
    }
   },
   {
@@ -23337,7 +23354,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T10:18:22.499Z",
+    "at": "2026-12-19T11:18:26.993Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24711,7 +24728,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T10:18:22.499Z",
+    "at": "2026-12-19T11:18:26.993Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27488,19 +27505,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 287015,
-     "name": "Supreme Smasher",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Mace",
+     "id": 10515,
+     "name": "Torch of Retribution",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 47,
+     "ilvl": 1,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "133046",
-     "display": 755348
+     "icon": "135466",
+     "display": 11259
     },
     {
      "slot": "RANGED",
@@ -27516,7 +27533,7 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 47,
+   "ilvl": 41,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/55/3392823-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/55/3392823-avatar.jpg",
    "spec": {
@@ -28257,7 +28274,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T10:18:22.499Z",
+    "at": "2026-12-19T11:18:26.993Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36157,7 +36174,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-19T10:18:22.499Z",
+    "at": "2026-12-19T11:18:26.993Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -38052,113 +38069,6 @@
  },
  "levelLog": [
   {
-   "at": "2026-12-18T07:18:20.960Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrow-vaulter": 60,
-    "arrtryne-daddystate": 60,
-    "avls-stut": 37,
-    "baal-roch": 37,
-    "beef-earthwhisper": 60,
-    "belobog-artavazda": 60,
-    "bikso-corpserun": 60,
-    "brus-pulver": 60,
-    "brus-pulvern": 51,
-    "daewood-talg": 32,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 49,
-    "ekta-pus": 49,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "etisham-eti": 10,
-    "ex-feris": 37,
-    "ex-lue": 35,
-    "ex-nocte": 27,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 57,
-    "faxe-kandi": 30,
-    "fez-bank": 5,
-    "fez-kriger": 26,
-    "fezeles-il": 60,
-    "flexi-jr": 60,
-    "frelseren-durek": 58,
-    "frosted-inflames": 13,
-    "fry-rice": 60,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 27,
-    "gnar-jungle": 48,
-    "grieg-orius": 48,
-    "grimgors-ardboyz": 41,
-    "grisner-lifestomper": 60,
-    "gul-vik": 34,
-    "gull-salami": 48,
-    "henth-eh": 60,
-    "hj%C3%B8rdis-skaar": 20,
-    "hvetemel-gibson": 31,
-    "iwearcape-irl": 60,
-    "jax-farming": 27,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 60,
-    "kassa-novus": 60,
-    "kefir-peon": 60,
-    "kefir-warrior": 60,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "kose-ku": 12,
-    "kug-ost": 60,
-    "lib-nes": 55,
-    "lib-nis": 60,
-    "lifeline-northern": 24,
-    "longines-conquest": 32,
-    "l%C3%B8nne-bue": 35,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 27,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 56,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 52,
-    "morgana-skullflame": 60,
-    "orcer-ikkee": 53,
-    "paladin-haugen": 35,
-    "penth-eh": 8,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 60,
-    "quezter-forever": 21,
-    "ransol-einherjar": 60,
-    "ranzol-einherjar": 23,
-    "ravi-%C3%A5li": 60,
-    "re-sources": 1,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 60,
-    "senpraks-hammer": 40,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "testo-drylar": 42,
-    "the-magerage": 60,
-    "thelonesome-traveler": 60,
-    "thelonesome-walker": 32,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 60,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "tsar-ill": 6,
-    "wayover-time": 60,
-    "went-raw": 54,
-    "your-future": 60
-   }
-  },
-  {
    "at": "2026-12-18T11:18:22.090Z",
    "levels": {
     "amaokse-ku%C3%A5": 60,
@@ -38632,6 +38542,115 @@
     "grimgors-ardboyz": 42,
     "grisner-lifestomper": 60,
     "gul-vik": 34,
+    "gull-salami": 50,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 23,
+    "hvetemel-gibson": 31,
+    "inpain-suffering": 18,
+    "iwearcape-irl": 60,
+    "jax-farming": 27,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 60,
+    "kassa-novus": 60,
+    "kefir-peon": 60,
+    "kefir-warrior": 60,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "kose-ku": 12,
+    "kug-ost": 60,
+    "lib-nes": 55,
+    "lib-nis": 60,
+    "lifeline-northern": 25,
+    "longines-conquest": 33,
+    "l%C3%B8nne-bue": 35,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 56,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 53,
+    "morgana-skullflame": 60,
+    "orcer-ikkee": 54,
+    "paladin-haugen": 35,
+    "penth-eh": 8,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 60,
+    "quezter-forever": 21,
+    "ransol-einherjar": 60,
+    "ranzol-einherjar": 23,
+    "ravi-%C3%A5li": 60,
+    "re-sources": 1,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 60,
+    "senpraks-hammer": 40,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "testo-drylar": 43,
+    "the-magerage": 60,
+    "thelonesome-traveler": 60,
+    "thelonesome-walker": 32,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 60,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "tsar-ill": 6,
+    "wayover-time": 60,
+    "went-raw": 55,
+    "your-future": 60
+   }
+  },
+  {
+   "at": "2026-12-19T11:18:55.000Z",
+   "levels": {
+    "amaokse-ku%C3%A5": 60,
+    "arrow-vaulter": 60,
+    "arrtryne-daddystate": 60,
+    "avls-stut": 39,
+    "baal-roch": 37,
+    "beef-earthwhisper": 60,
+    "belobog-artavazda": 60,
+    "bikso-corpserun": 60,
+    "brus-pulver": 60,
+    "brus-pulvern": 52,
+    "cyrus-skullflame": 6,
+    "daewood-talg": 33,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 51,
+    "ekta-pus": 51,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "etisham-eti": 10,
+    "ex-feris": 37,
+    "ex-lue": 35,
+    "ex-nocte": 27,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 57,
+    "faxe-kandi": 30,
+    "fez-bank": 5,
+    "fez-kriger": 31,
+    "fezeles-il": 60,
+    "flexi-jr": 60,
+    "frelseren-durek": 58,
+    "frosted-inflames": 13,
+    "fry-rice": 60,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 29,
+    "gnar-jungle": 49,
+    "grieg-orius": 48,
+    "grimgors-ardboyz": 42,
+    "grisner-lifestomper": 60,
+    "gul-vik": 35,
     "gull-salami": 50,
     "henth-eh": 60,
     "hj%C3%B8rdis-skaar": 23,
