@@ -81,6 +81,7 @@ const casterWeights = (stats) => ({ stats: { 3: 0.25, 5: 1, 12: 1.5, 17: 1.2, 18
 // Arcane scales with Intellect (Arcane Power, mana); Fire's crit feeds Ignite; Frost crits least
 const ARCANE = casterWeights({ 3: 0.35, 6: 1, 13: 0.03 });
 const FIRE = casterWeights({ 7: 1, 18: 0.95, 19: 0.9 });
+// eslint-disable-next-line no-unused-vars -- kept for when Frost raids again (see Frost below)
 const FROST = casterWeights({ 8: 1, 18: 0.7, 19: 0.9 });
 // Warlocks cast mostly Shadow Bolt whatever the tree (Forever's fire-brand demo too, its
 // Immolate and Soul Fire a share of fire)
@@ -129,7 +130,9 @@ const FOREVER = {
   8: {
     Arcane: { folder: 'specs/mage/dps', prefer: ['arcane'], standIn: ARCANE },
     Fire: { folder: 'specs/mage/dps', prefer: ['fire'], standIn: FIRE },
-    Frost: { folder: 'specs/mage/dps', prefer: ['frost'], standIn: FROST },
+    // No one raids as Frost at this stage (user, 2026-12-19): a Frost mage is measured as Arcane,
+    // their other spec, its list and weights. Back to ['frost'] and FROST when that changes
+    Frost: { folder: 'specs/mage/dps', prefer: ['arcane'], standIn: ARCANE },
   },
   9: {
     Affliction: { folder: 'specs/warlock/dps', prefer: ['aff'], standIn: WARLOCK },
