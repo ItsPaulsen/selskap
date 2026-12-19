@@ -201,8 +201,11 @@ export const TIER_TOKENS = {
 // name: 'Sentinel', icon, zone, group: its class group's index (the grid's tint) }, or null
 export function tierToken(repo, item) {
   const t = TIER_TOKENS[repo];
-  if (!t || !item?.set || item.quality < 4 || item.ilvl < t.minIlvl || item.classes?.length !== 1 || item.sources?.length) return null;
+  if (!t || !item?.set || item.quality < 4 || item.ilvl < t.minIlvl || item.classes?.length !== 1) return null;
   const slot = t.slots[item.type];
+  // Its sources: none (WoWSims' earlier data), or drops in the raid its token drops in (WoWSims
+  // now gives a piece its token's boss, 2026-12-19). A quest or another raid's: not a token piece
+  if ((item.sources || []).some((s) => s.kind !== 'drop' || s.zone !== t.zones?.[item.type])) return null;
   const at = t.classes.findIndex((c) => c.includes(item.classes[0]));
   if (!slot || at < 0) return null;
   const classes = t.classes[at];

@@ -710,3 +710,10 @@ test('tokens as items: a token is wanted by every class sharing it, as their own
   // Again: nothing new
   assert.equal(addTokenItems(data), false);
 });
+
+test('tierToken: a piece with its token boss as source is still a token piece; a quest one is not', async () => {
+  const { tierToken } = await import('../site/loot-specs.mjs');
+  const piece = { set: 1, quality: 4, ilvl: 70, type: 3, classes: [1] };
+  assert.equal(tierToken('wowsims/forever', { ...piece, sources: [{ kind: 'drop', zone: 16597, boss: 250077 }] })?.key, 'token:3:1-7-9');
+  assert.equal(tierToken('wowsims/forever', { ...piece, sources: [{ kind: 'quest', name: 'x' }] }), null);
+});

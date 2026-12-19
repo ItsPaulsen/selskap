@@ -607,13 +607,62 @@ function gridSearchInit() {
   dragScroll(chips);
 }
 
+// The two rings and the two trinkets in the columns that line them up (user, 2026-12-19): the
+// same item in the same column down the grid. Each item has a home column (pairHomes): the most
+// wanted first, each one in the column its partners in the rows sharing it leave free, the
+// most shared partner counting most. A row's pair is swapped where that puts more of its items
+// at home. Only raid items count (the empty squares have no home); the cells keep their slots
+const PAIRS = [[10, 11], [12, 13]];
+const homeItem = (c) => (c.item && !c.own ? c.item : null);
+let homesCache = null;
+function pairHomes() {
+  if (homesCache?.table === table) return homesCache.homes;
+  const homes = new Map();
+  for (const [a, b] of PAIRS) {
+    const count = new Map();
+    const together = new Map();
+    for (const r of table.rows) {
+      const x = homeItem(r.cells[a]);
+      const y = homeItem(r.cells[b]);
+      for (const i of [x, y]) if (i) count.set(i, (count.get(i) || 0) + 1);
+      if (x && y && x !== y) {
+        for (const [i, j] of [[x, y], [y, x]]) {
+          if (!together.has(i)) together.set(i, new Map());
+          together.get(i).set(j, (together.get(i).get(j) || 0) + 1);
+        }
+      }
+    }
+    const placed = [0, 0];
+    for (const i of [...count.keys()].sort((p, q) => count.get(q) - count.get(p) || p - q)) {
+      // Against each column: how often its partners already sit there
+      const against = [a, b].map((col) => [...(together.get(i) || [])].reduce((sum, [j, n]) => sum + (homes.get(j) === col ? n : 0), 0));
+      const col = against[0] !== against[1] ? (against[0] < against[1] ? a : b) : placed[0] <= placed[1] ? a : b;
+      homes.set(i, col);
+      placed[col === a ? 0 : 1]++;
+    }
+  }
+  homesCache = { table, homes };
+  return homes;
+}
+function lined(r) {
+  const homes = pairHomes();
+  const cells = [...r.cells];
+  for (const [a, b] of PAIRS) {
+    const atHome = (c, col) => Number(homes.get(homeItem(c)) === col);
+    const now = atHome(cells[a], a) + atHome(cells[b], b);
+    const swapped = atHome(cells[b], a) + atHome(cells[a], b);
+    if (swapped > now) [cells[a], cells[b]] = [cells[b], cells[a]];
+  }
+  return cells;
+}
+
 // One raider's row: name, a cell per slot, BiS count. hits: the cells an item search lights
 const gridRow = (r, hits) => `
       <tr data-char="${r.key}">
         <th class="g-name" scope="row"${r.set ? '' : ' title="Ingen BiS fra WoWSims for denne specen"'}>
           <span class="g-who"><span class="g-who__name"${nameStyle(r.member)}>${esc(r.member.name)}</span></span>
         </th>
-        ${waiting(r) ? `<td class="g-wait" colspan="${SLOT_SHORT.length}">Venter på BiS-liste fra ${r.set?.source === 'wowhead' ? 'Wowhead' : 'WoWSims'}</td>` : r.cells.map((c) => renderCell(r, c, hits?.has(c))).join('')}
+        ${waiting(r) ? `<td class="g-wait" colspan="${SLOT_SHORT.length}">Venter på BiS-liste fra ${r.set?.source === 'wowhead' ? 'Wowhead' : 'WoWSims'}</td>` : lined(r).map((c) => renderCell(r, c, hits?.has(c))).join('')}
         <td class="g-num">${bisCell(r)}</td>
       </tr>`;
 // While raiding, a list with no raid items is a pre-raid one WoWSims hasn't followed up yet: one
