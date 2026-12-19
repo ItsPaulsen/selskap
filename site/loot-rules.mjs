@@ -12,7 +12,7 @@
 // Slots are WoWSims' order, the same as GEAR_SLOTS (HEAD … RANGED).
 
 import { GEAR_SLOTS, isRaider, atMaxLevel, roleOf, raidRole, specName, outOfRoleGear } from './officer-rules.mjs';
-import { pickSet, setWords, wowsimsSpec, itemGroup, raidToken, simRole, PRE_RAID } from './loot-specs.mjs';
+import { pickSet, setWords, wowsimsSpec, itemGroup, raidToken, tierToken, simRole, PRE_RAID } from './loot-specs.mjs';
 
 const DAY = 864e5;
 export const RING_SLOTS = [10, 11];
@@ -417,13 +417,14 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     return { member: m, id, key: m.id != null ? id : m.slug, spec, set, worn, weights, cells, lockout, marked, got: Object.fromEntries(dates), owned, raidBis, weaponWorn, healer: raidRole(m, config) === 'healer' };
   });
 
-  // Who still needs each item group (the rows themselves: an ID could be missing, from a
-  // roster fetched before IDs were kept, and would make everyone one raider)
+  // Who still needs each item group, a tier piece by its token (rivalKey), as the drop they'd
+  // share (the rows themselves: an ID could be missing, from a roster fetched before IDs were
+  // kept, and would make everyone one raider)
   const needs = new Map();
   for (const row of rows) {
     for (const c of row.cells) {
       if (!c.item || c.has || c.own) continue;
-      const g = group(c.item);
+      const g = rivalKey(loot, c.item);
       if (!needs.has(g)) needs.set(g, new Set());
       needs.get(g).add(row);
     }
@@ -432,7 +433,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     for (const c of row.cells) {
       // Whatever they have is green ("Ferdig"), raid loot or their own: a row all green is a raider
       // who needs nothing more (user, 2026-12-17); the colours are for what's still to get
-      c.status = !c.item ? 'none' : c.has ? 'obtained' : c.own ? 'own' : (needs.get(group(c.item))?.size ?? 0) > 1 ? 'competition' : 'open';
+      c.status = !c.item ? 'none' : c.has ? 'obtained' : c.own ? 'own' : (needs.get(rivalKey(loot, c.item))?.size ?? 0) > 1 ? 'competition' : 'open';
       // No % for healers (user, 2026-12-19): no healing weights to measure by
       c.upgrade = c.item && !c.has && !row.healer ? upgrade(loot, row.weights, row.weaponWorn, c.slot, c.item, row.set?.items[OFF_HAND]) : null;
     }
@@ -455,12 +456,16 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
 // Everyone with an item as a target in the table, for the side panel and the item dropped
 // view: still needs first, then fewest BiS; those who have it last. Each entry is { row,
 // cell }: a raider with the item in two slots (two of a ring) is listed once.
+// The drop an item is shared as: a tier piece's token (everyone whose class shares it, for the
+// slot), else its item group
+export const rivalKey = (loot, id) => tierToken(loot.source.repo, loot.items[id])?.key ?? itemGroup(loot.source.repo, id);
+
 export function wantedBy(table, loot, itemId) {
-  const g = itemGroup(loot.source.repo, itemId);
+  const g = rivalKey(loot, itemId);
   const out = [];
   for (const row of table.rows) {
-    const cell = row.cells.find((c) => c.item && itemGroup(loot.source.repo, c.item) === g && !c.has) ||
-      row.cells.find((c) => c.item && itemGroup(loot.source.repo, c.item) === g);
+    const cell = row.cells.find((c) => c.item && rivalKey(loot, c.item) === g && !c.has) ||
+      row.cells.find((c) => c.item && rivalKey(loot, c.item) === g);
     if (cell) out.push({ row, cell });
   }
   return out.sort((a, b) => a.cell.has - b.cell.has || a.row.bis.have - b.row.bis.have || a.row.member.name.localeCompare(b.row.member.name, 'nb'));

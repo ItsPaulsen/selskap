@@ -12,7 +12,7 @@ import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutD
 import { GEAR_SLOTS } from './officer-rules.mjs';
 import { lootTable, wantedBy, targetItems, takers, raidShare, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
-import { raidToken, phaseLabel, PRE_RAID } from './loot-specs.mjs';
+import { raidToken, tierToken, phaseLabel, PRE_RAID } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
 import { CLASSES } from './classes.mjs';
 import { themeInit } from './themes.mjs';
@@ -100,7 +100,12 @@ function sourceText(it) {
   const all = it?.sources || [];
   const ours = all.filter((s) => !s.side || !side || s.side === side);
   const sources = ours.length ? ours : all;
-  if (!sources.length) return it?.boe ? 'BoE' : null;
+  if (!sources.length) {
+    // A tier piece: its token, the classes sharing it and the boss ("Token · Paladin, Rogue, Priest · Kathris the Haunted")
+    const token = tierToken(loot.source.repo, it);
+    if (token) return ['Token', token.classes, token.boss].filter(Boolean).join(' · ');
+    return it?.boe ? 'BoE' : null;
+  }
   const s = sources.find((x) => x.kind === 'rep') || sources[0];
   if (s.kind === 'drop') return [loot.bosses[s.boss] || s.name, loot.zones[s.zone]].filter(Boolean).join(' · ') || 'Drop';
   if (s.kind === 'quest') return ['Quest', s.name].filter(Boolean).join(' · ');

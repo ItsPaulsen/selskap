@@ -168,6 +168,32 @@ export const ITEM_GROUPS = { 'wowsims/sod': [], 'wowsims/forever': [] };
 // go here once its tokens are known
 export const RAID_TOKEN_QUESTS = { 'wowsims/sod': [], 'wowsims/forever': [] };
 export const raidToken = (repo, id) => (RAID_TOKEN_QUESTS[repo] || []).includes(Number(id));
+// Tier tokens, per repo: a raid's set pieces come from a token per slot that three classes share,
+// so a Paladin, a Rogue and a Priest wanting the chest compete for one drop, whichever of their
+// sets they're after (user, 2026-12-19). WoWSims doesn't say: a piece is a set item of the tier's
+// item level (minIlvl) for one class, with no known source; its token is its slot and its class's
+// group. Wowhead's Hyjal Summit rewards guide gives the groups and the bosses (none known yet for
+// legs and gloves). Only for competition and who wants a drop: having one class's piece isn't
+// having another's
+const CLASS_NAMES = { 1: 'Warrior', 2: 'Paladin', 3: 'Hunter', 4: 'Rogue', 5: 'Priest', 7: 'Shaman', 8: 'Mage', 9: 'Warlock', 11: 'Druid' };
+export const TIER_TOKENS = {
+  'wowsims/forever': {
+    minIlvl: 70,
+    classes: [[1, 7, 9], [2, 4, 5], [3, 8, 11]],
+    slots: { 1: 'Helm', 3: 'Shoulders', 5: 'Chest', 7: 'Gloves', 9: 'Legs', 10: 'Boots' },
+    bosses: { 1: 'Onyxia', 3: 'Kathris the Haunted', 5: 'The Wild King', 10: 'Tracker Stillwind' },
+  },
+};
+// The token a set piece comes from: { key, slot, classes: 'Paladin, Rogue, Priest', boss }, or null
+export function tierToken(repo, item) {
+  const t = TIER_TOKENS[repo];
+  if (!t || !item?.set || item.quality < 4 || item.ilvl < t.minIlvl || item.classes?.length !== 1 || item.sources?.length) return null;
+  const slot = t.slots[item.type];
+  const classes = t.classes.find((c) => c.includes(item.classes[0]));
+  if (!slot || !classes) return null;
+  return { key: `token:${item.type}:${classes.join('-')}`, slot, classes: classes.map((c) => CLASS_NAMES[c]).join(', '), boss: t.bosses[item.type] || null };
+}
+
 const groupIndex = new Map();
 // The group an item counts as: its group's name, or the item ID as a string
 export function itemGroup(repo, id) {

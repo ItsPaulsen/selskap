@@ -687,3 +687,15 @@ test('pickSet: while raiding, a list with raid items wins, a guide for one spec 
   assert.equal(pickSet(lock, 1, { prefer: ['aff'], usable }).file, 'wowhead');
   assert.equal(pickSet(lock, 1, { prefer: ['destro'], usable }).file, 'destro');
 });
+
+test('tier tokens: a set piece by its slot and its class\'s group', async () => {
+  const { tierToken } = await import('../site/loot-specs.mjs');
+  const piece = (classId, type) => ({ quality: 4, ilvl: 72, type, classes: [classId], set: { id: 1 } });
+  const paladin = tierToken('wowsims/forever', piece(2, 5));
+  assert.equal(paladin.key, tierToken('wowsims/forever', piece(5, 5)).key); // Priest's chest: the same token
+  assert.notEqual(paladin.key, tierToken('wowsims/forever', piece(3, 5)).key); // Hunter's: another
+  assert.equal(paladin.boss, 'The Wild King');
+  // Not a set piece, or one with a known source: no token
+  assert.equal(tierToken('wowsims/forever', { ...piece(2, 5), set: null }), null);
+  assert.equal(tierToken('wowsims/forever', { ...piece(2, 5), sources: [{ kind: 'drop' }] }), null);
+});
