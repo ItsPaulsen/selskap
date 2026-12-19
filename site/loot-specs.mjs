@@ -181,17 +181,35 @@ export const TIER_TOKENS = {
     minIlvl: 70,
     classes: [[1, 7, 9], [2, 4, 5], [3, 8, 11]],
     slots: { 1: 'Helm', 3: 'Shoulders', 5: 'Chest', 7: 'Gloves', 9: 'Legs', 10: 'Boots' },
-    bosses: { 1: 'Onyxia', 3: 'Kathris the Haunted', 5: 'The Wild King', 10: 'Tracker Stillwind' },
+    bosses: { 1: 'Onyxia', 3: 'Kathris the Haunted', 5: 'The Wild King', 7: 'Ravus', 10: 'Tracker Stillwind' },
+    // Where each slot's token drops, by WoWSims' zone ID: helm Onyxia's Lair, shoulders, chest and
+    // boots Hyjal Summit, gloves (Ravus) and legs (a cache) The Barrow Deeps, whose loot isn't the
+    // council's (Wowhead's item data; user, 2026-12-19)
+    zones: { 1: 2159, 3: 16597, 5: 16597, 7: 16871, 9: 16871, 10: 16597 },
+    // The token items (Wowhead), by slot then group, and their icons: the grid shows the token's
+    // picture for a set piece (user, 2026-12-19)
+    tokens: {
+      1: [279033, 279032, 279031], 3: [279030, 279029, 279028], 5: [279026, 279025, 279024],
+      7: [279036, 279035, 279034], 9: [279039, 279038, 279037], 10: [279042, 279041, 279040],
+    },
+    names: ['Harbinger', 'Sentinel', 'Warden'],
+    icons: { 1: 'inv_helmet_24', 3: 'inv_shoulder_22', 5: 'inv_chest_chain_03', 7: 'inv_gauntlets_27', 9: 'inv_pants_plate_17', 10: 'inv_boots_plate_04' },
   },
 };
-// The token a set piece comes from: { key, slot, classes: 'Paladin, Rogue, Priest', boss }, or null
+// The token a set piece comes from: { key, slot, classes: 'Paladin, Rogue, Priest', boss, id,
+// name: 'Sentinel', icon }, or null
 export function tierToken(repo, item) {
   const t = TIER_TOKENS[repo];
   if (!t || !item?.set || item.quality < 4 || item.ilvl < t.minIlvl || item.classes?.length !== 1 || item.sources?.length) return null;
   const slot = t.slots[item.type];
-  const classes = t.classes.find((c) => c.includes(item.classes[0]));
-  if (!slot || !classes) return null;
-  return { key: `token:${item.type}:${classes.join('-')}`, slot, classes: classes.map((c) => CLASS_NAMES[c]).join(', '), boss: t.bosses[item.type] || null };
+  const at = t.classes.findIndex((c) => c.includes(item.classes[0]));
+  if (!slot || at < 0) return null;
+  const classes = t.classes[at];
+  return {
+    key: `token:${item.type}:${classes.join('-')}`, slot, classes: classes.map((c) => CLASS_NAMES[c]).join(', '), boss: t.bosses[item.type] || null,
+    id: t.tokens?.[item.type]?.[at] || null, name: t.names?.[at] || null, icon: t.icons?.[item.type] || null,
+    zone: t.zones?.[item.type] || null,
+  };
 }
 
 const groupIndex = new Map();

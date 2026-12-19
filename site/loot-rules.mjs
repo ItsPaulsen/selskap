@@ -83,14 +83,17 @@ export const forFaction = (loot, id, config) => (otherFaction(loot.items[id], co
 // Hyjal Summit is raided together; user, 2026-12-19): its drops are the raider's own
 const zoneKey = (name) => String(name).toLowerCase().replace(/^the /, '');
 export function raidZones(loot, config) {
-  if (config.lootCouncil === false) return { ids: new Set(), raiding: false };
+  if (config.lootCouncil === false) return { ids: new Set(), raiding: false, repo: loot.source?.repo };
   const council = (config.raidZones || []).filter((z) => z?.loot !== false).map((z) => z?.name ?? z);
   const names = new Set([...council, ...(config.lootZones || [])].map(zoneKey));
   const ids = new Set(Object.entries(loot.zones || {}).filter(([, name]) => names.has(zoneKey(name))).map(([id]) => Number(id)));
-  return { ids, raiding: names.size > 0 };
+  return { ids, raiding: names.size > 0, repo: loot.source?.repo };
 }
-// Dropped by one of the raids' bosses or sold by its token vendor (raid: raidZones)
-const fromRaid = (item, raid) => (item?.sources || []).some((s) => (s.kind === 'drop' || s.kind === 'vendor') && raid.ids.has(s.zone));
+// Dropped by one of the raids' bosses or sold by its token vendor (raid: raidZones), or a tier
+// piece whose token drops there (tierToken's zone)
+const tokenZone = (item, raid) => tierToken(raid.repo, item)?.zone;
+const fromRaid = (item, raid) => (item?.sources || []).some((s) => (s.kind === 'drop' || s.kind === 'vendor') && raid.ids.has(s.zone))
+  || raid.ids.has(tokenZone(item, raid));
 // The raider's own to get, which no one competes for: crafted, quest and reputation items,
 // dungeon and world drops (farmed as often as one likes), anything not from the guild's raids.
 // An item WoWSims knows no source for counts as raid loot once raiding has started, so it's
@@ -101,6 +104,8 @@ const fromRaid = (item, raid) => (item?.sources || []).some((s) => (s.kind === '
 const RARE = 3;
 export function isOwn(item, raid, token = false) {
   if (token) return false;
+  // A tier piece: by where its token drops (Barrow Deeps' legs and gloves are the raider's own)
+  if (tokenZone(item, raid)) return !fromRaid(item, raid);
   if (!item?.sources?.length) return !raid.raiding || (item?.quality ?? RARE) < RARE;
   return !fromRaid(item, raid);
 }

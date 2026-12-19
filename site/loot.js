@@ -103,7 +103,7 @@ function sourceText(it) {
   if (!sources.length) {
     // A tier piece: its token, the classes sharing it and the boss ("Token · Paladin, Rogue, Priest · Kathris the Haunted")
     const token = tierToken(loot.source.repo, it);
-    if (token) return ['Token', token.classes, token.boss].filter(Boolean).join(' · ');
+    if (token) return ['Token', token.classes, token.boss, loot.zones[token.zone]].filter(Boolean).join(' · ');
     return it?.boe ? 'BoE' : null;
   }
   const s = sources.find((x) => x.kind === 'rep') || sources[0];
@@ -293,13 +293,15 @@ function targetCell(row, c, hit) {
   }
   const it = item(c.item);
   const name = it?.name || `Item ${c.item}`;
+  // A tier piece shows its token's picture: the drop it comes from (user, 2026-12-19)
+  const icon = tierToken(loot.source.repo, it)?.icon || it?.icon;
   // Not from the raids (crafted, a dungeon drop, a quest): theirs to get, not the council's, so
   // an empty slot's square rather than an icon that reads as one they have (user, 2026-12-19).
   // Still a button: the sheet shows the item. An officer's pick shows as any target
   if (c.own && !c.override) {
     return `<td class="g-cell"><button class="cell cell--none" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ikke fra raid`)}"></button></td>`;
   }
-  return `<td class="g-cell"><button class="cell cell--target cell--${c.status}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}${STATUS[c.status] ? `, ${STATUS[c.status].toLowerCase()}` : ''}`)}"><span class="icon"${iconStyle(it?.icon)}></span></button></td>`;
+  return `<td class="g-cell"><button class="cell cell--target cell--${c.status}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}${STATUS[c.status] ? `, ${STATUS[c.status].toLowerCase()}` : ''}`)}"><span class="icon"${iconStyle(icon)}></span></button></td>`;
 }
 
 // ── Item search and armour filter ──────────────────────────────────────────
