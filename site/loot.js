@@ -123,8 +123,8 @@ function sourceText(it, withToken = true) {
     return it?.boe ? 'BoE' : null;
   }
   const s = sources.find((x) => x.kind === 'rep') || sources[0];
-  // A token (addTokenItems): its classes after where it drops, in the sheet's Fra line
-  if (s.kind === 'drop') return [loot.bosses[s.boss] || s.name, loot.zones[s.zone], withToken && it.token && tokenText(it)].filter(Boolean).join(' · ') || 'Drop';
+  // A token's own sheet: where it drops only, the list under it shows who shares it (user, 2026-12-19)
+  if (s.kind === 'drop') return [loot.bosses[s.boss] || s.name, loot.zones[s.zone]].filter(Boolean).join(' · ') || 'Drop';
   if (s.kind === 'quest') return ['Quest', s.name].filter(Boolean).join(' · ');
   if (s.kind === 'rep') return ['Reputation', loot.factions?.[s.faction]].filter(Boolean).join(' · ');
   if (s.kind === 'vendor') {
