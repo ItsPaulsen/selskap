@@ -94,7 +94,8 @@ Still to do, once each exists:
   from dungeons): targets from WoWSims' raid BiS lists, what they have dimmed, the Konkurranse
   and Endret chips, and Endre mål. No awarding on the page: the fetch sees who got what. Specs
   without a raid list join by themselves as WoWSims adds them. `lootZones` adds raids whose drops are
-  officer loot without parses on the site (`["Onyxia's Lair"]`, by WoWSims' name). Specs WoWSims
+  officer loot without parses on the site (`["Onyxia's Lair"]`, by WoWSims' name); `"loot": false` on
+  a `raidZones` entry keeps its parses but not its loot (Barrow Deeps: only Hyjal Summit is raided together). Specs WoWSims
   has no raid list for (Balance; Elemental as a fallback) take Wowhead's BiS guides
   (`scripts/guides.mjs`, read daily into `data/guides.json`); a WoWSims raid list wins once it's there.
   Healers take Wowhead's guides first (Holy Priest and Paladin, Restoration Druid and Shaman), with no

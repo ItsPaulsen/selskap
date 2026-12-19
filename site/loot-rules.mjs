@@ -78,11 +78,14 @@ export const forFaction = (loot, id, config) => (otherFaction(loot.items[id], co
 // raidZones (before raiding starts) no item is officer loot. lootZones adds raids the loot
 // comes from without parses on the site, by WoWSims' name ("Onyxia's Lair"). Names match
 // without a leading "The" (WoWSims' "The Barrow Deeps" is Warcraft Logs' "Barrow Deeps").
-// "lootCouncil": false keeps the page as Pre-BiS while the parses follow the raids (README)
+// "lootCouncil": false keeps the page as Pre-BiS while the parses follow the raids (README).
+// A raid with "loot": false has parses but its loot isn't the council's (Barrow Deeps: only
+// Hyjal Summit is raided together; user, 2026-12-19): its drops are the raider's own
 const zoneKey = (name) => String(name).toLowerCase().replace(/^the /, '');
 export function raidZones(loot, config) {
   if (config.lootCouncil === false) return { ids: new Set(), raiding: false };
-  const names = new Set([...(config.raidZones || []).map((z) => z?.name ?? z), ...(config.lootZones || [])].map(zoneKey));
+  const council = (config.raidZones || []).filter((z) => z?.loot !== false).map((z) => z?.name ?? z);
+  const names = new Set([...council, ...(config.lootZones || [])].map(zoneKey));
   const ids = new Set(Object.entries(loot.zones || {}).filter(([, name]) => names.has(zoneKey(name))).map(([id]) => Number(id)));
   return { ids, raiding: names.size > 0 };
 }
