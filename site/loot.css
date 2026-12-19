@@ -374,7 +374,7 @@ button.cell { cursor: pointer; }
 /* Who should get it: one slim line per raider */
 /* 4 at the bottom: the last row's 40px already has 8 under its 24px button, so it's 20 down to
    the next line, as everywhere */
-.want-table { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(64px, max-content); padding: 0 8px 4px; }
+.want-table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, max-content); padding: 0 8px 4px; }
 .want-row { display: contents; }
 .want-row > * { display: flex; align-items: center; justify-content: flex-end; min-height: 40px; padding: 0 0 0 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .want-row > :first-child { justify-content: flex-start; padding-left: 0; }

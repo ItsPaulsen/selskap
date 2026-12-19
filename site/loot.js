@@ -755,13 +755,15 @@ function wantedSection(itemId) {
   const list = needs.length ? needs : takers(table, loot, itemId);
   const head = `<h3 class="sheet-sub">${needs.length ? 'Trenger den' : 'Kan bruke den'}</h3>`;
   if (!list.length) return `${head}<p class="sheet-note">Ingen trenger den.</p>`;
+  // One number a row, the one the list goes by (user, 2026-12-19): BiS pieces (0/12) where it's
+  // someone's BiS, the upgrade % where it's no one's
   return `${head}
     <div class="want-table" role="table" aria-label="Hvem som vil ha det">
       ${list.map(({ row, cell }) => `
       <div class="want-row" role="row">
         <span class="want-row__who" role="cell"${nameStyle(row.member)}>${esc(row.member.name)}</span>
-        <span role="cell">${bisCell(row)}</span>
-        <span class="${upClass(cell.upgrade).trim()}" role="cell">${cell.upgrade == null ? '' : percent(cell.upgrade)}</span>
+        ${needs.length ? `<span role="cell">${bisCell(row)}</span>`
+    : `<span class="${upClass(cell.upgrade).trim()}" role="cell">${cell.upgrade == null ? '' : percent(cell.upgrade)}</span>`}
       </div>`).join('')}
     </div>`;
 }
