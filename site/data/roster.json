@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-19T19:07:01.547Z",
- "checkedAt": "2026-12-19T19:07:01.547Z",
+ "updatedAt": "2026-12-19T19:13:14.326Z",
+ "checkedAt": "2026-12-19T19:13:14.326Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -760,8 +760,94 @@
      ]
     ]
    },
+   "parses": {
+    "avg": 77.2,
+    "best": [
+     77,
+     84,
+     95,
+     41,
+     86,
+     65,
+     88,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "kills": [
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "void": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "pastParses": {
+    "3003": {
+     "avg": 53.5,
+     "best": [
+      null,
+      66,
+      79,
+      40,
+      44,
+      null,
+      35,
+      null,
+      null
+     ],
+     "kills": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "void": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+     ]
+    }
+   },
    "roleGear": {
-    "at": "2026-12-19T19:06:58.032Z",
+    "at": "2026-12-19T19:13:13.788Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -1050,92 +1136,6 @@
      }
     ]
    },
-   "parses": {
-    "avg": 77.2,
-    "best": [
-     77,
-     84,
-     95,
-     41,
-     86,
-     65,
-     88,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "kills": [
-     2,
-     2,
-     2,
-     1,
-     2,
-     2,
-     2,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "void": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     true,
-     false,
-     false,
-     false,
-     false,
-     false
-    ]
-   },
-   "pastParses": {
-    "3003": {
-     "avg": 53.5,
-     "best": [
-      null,
-      66,
-      79,
-      40,
-      44,
-      null,
-      35,
-      null,
-      null
-     ],
-     "kills": [
-      0,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      0,
-      0
-     ],
-     "void": [
-      false,
-      false,
-      false,
-      false,
-      false,
-      true,
-      false,
-      false,
-      false
-     ]
-    }
-   },
    "dualWield": {
     "main": 12940,
     "off": 12939
@@ -1187,6 +1187,269 @@
    ],
    "score": 0.7388,
    "sim": "warrior/dps"
+  },
+  {
+   "id": 196278809,
+   "name": "Amapapir Bear",
+   "slug": "amapapir-bear",
+   "level": 19,
+   "classId": 11,
+   "raceId": 96,
+   "rank": 3,
+   "gear": [
+    {
+     "slot": "SHIRT",
+     "id": 271668,
+     "name": "Thendal Survivalist's Shirt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 4,
+     "icon": "7813752",
+     "display": 741946
+    },
+    {
+     "slot": "CHEST",
+     "id": 9757,
+     "name": "Nomad Tunic of the Falcon",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "modelSlot": 5,
+     "modelItem": 271749,
+     "icon": "135010",
+     "display": 735659
+    },
+    {
+     "slot": "WAIST",
+     "id": 263424,
+     "name": "Wolfhide Belt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 10,
+     "modelSlot": 6,
+     "modelItem": 271746,
+     "icon": "7751144",
+     "display": 755502
+    },
+    {
+     "slot": "LEGS",
+     "id": 6553,
+     "name": "Bard's Trousers of the Tiger",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "modelSlot": 7,
+     "modelItem": 271752,
+     "icon": "134586",
+     "display": 735661
+    },
+    {
+     "slot": "FEET",
+     "id": 3311,
+     "name": "Ceremonial Leather Ankleguards",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": "Minor Speed Increase",
+     "enchantId": 911,
+     "set": null,
+     "ilvl": 15,
+     "modelSlot": 8,
+     "modelItem": 271747,
+     "icon": "132607",
+     "display": 735675
+    },
+    {
+     "slot": "WRIST",
+     "id": 15453,
+     "name": "Savannah Bracers",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "modelSlot": 9,
+     "icon": "132606",
+     "display": 10090
+    },
+    {
+     "slot": "HANDS",
+     "id": 10401,
+     "name": "Blackened Defias Gloves",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Defias Leather (1/5)",
+     "ilvl": 19,
+     "modelSlot": 10,
+     "modelItem": 271750,
+     "icon": "132952",
+     "display": 735663
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 264908,
+     "name": "Ancient Heirloom",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "icon": "629694"
+    },
+    {
+     "slot": "BACK",
+     "id": 15501,
+     "name": "Outrunner's Cloak of the Tiger",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "icon": "133765"
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 4570,
+     "name": "Birchwood Maul of Defense",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Mace",
+     "enchant": "Fiery Weapon",
+     "enchantId": 803,
+     "set": null,
+     "ilvl": null,
+     "twoHand": true,
+     "modelSlot": 17,
+     "modelItem": 263312,
+     "icon": "133052",
+     "display": 7495
+    }
+   ],
+   "ilvl": null,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/25/196278809-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/25/196278809-avatar.jpg",
+   "spec": {
+    "name": "Guardian",
+    "trees": "Feral Combat 10"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Guardian",
+     "points": {
+      "Feral Combat": 10
+     },
+     "taken": {
+      "134399": 5,
+      "134401": 3,
+      "134404": 2
+     }
+    }
+   ],
+   "look": {
+    "race": 96,
+    "female": true,
+    "custom": [
+     [
+      9033,
+      60956
+     ],
+     [
+      9034,
+      62209
+     ],
+     [
+      9035,
+      61022
+     ],
+     [
+      9036,
+      62340
+     ],
+     [
+      9037,
+      61045
+     ],
+     [
+      9038,
+      62420
+     ],
+     [
+      9039,
+      61086
+     ],
+     [
+      9040,
+      61099
+     ],
+     [
+      9041,
+      61104
+     ],
+     [
+      9043,
+      63095
+     ],
+     [
+      9044,
+      63097
+     ],
+     [
+      9046,
+      61137
+     ],
+     [
+      9048,
+      61148
+     ],
+     [
+      9218,
+      62895
+     ],
+     [
+      9219,
+      62904
+     ],
+     [
+      9230,
+      63030
+     ],
+     [
+      9233,
+      63100
+     ],
+     [
+      9234,
+      63105
+     ]
+    ]
+   }
   },
   {
    "id": 1590227,
@@ -5519,6 +5782,66 @@
      ]
     ]
    },
+   "parses": {
+    "avg": 73.3,
+    "best": [
+     86,
+     72,
+     79,
+     58,
+     45,
+     81,
+     66,
+     95,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "kills": [
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "pastParses": {
+    "3003": {
+     "avg": 65.7,
+     "best": [
+      72,
+      69,
+      55,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "kills": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
    "roleGear": {
     "at": "2026-12-19T02:18:19.511Z",
     "gear": [
@@ -5795,66 +6118,6 @@
       "icon": "135026"
      }
     ]
-   },
-   "parses": {
-    "avg": 73.3,
-    "best": [
-     86,
-     72,
-     79,
-     58,
-     45,
-     81,
-     66,
-     95,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "kills": [
-     2,
-     2,
-     2,
-     1,
-     2,
-     2,
-     2,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ]
-   },
-   "pastParses": {
-    "3003": {
-     "avg": 65.7,
-     "best": [
-      72,
-      69,
-      55,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "kills": [
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ]
-    }
    },
    "bisEnchants": {
     "HEAD": {
@@ -6256,7 +6519,7 @@
    "id": 117456053,
    "name": "Ekta Pus",
    "slug": "ekta-pus",
-   "level": 51,
+   "level": 52,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -13471,7 +13734,7 @@
    "id": 14772295,
    "name": "Grimgors Ardboyz",
    "slug": "grimgors-ardboyz",
-   "level": 42,
+   "level": 43,
    "classId": 1,
    "raceId": 2,
    "rank": 4,
@@ -14575,7 +14838,7 @@
    "id": 124211148,
    "name": "Gull Salami",
    "slug": "gull-salami",
-   "level": 50,
+   "level": 51,
    "classId": 7,
    "raceId": 2,
    "rank": 4,
@@ -15999,7 +16262,7 @@
    "id": 195290220,
    "name": "Inpain Suffering",
    "slug": "inpain-suffering",
-   "level": 18,
+   "level": 19,
    "classId": 5,
    "raceId": 5,
    "rank": 4,
@@ -19972,8 +20235,70 @@
      ]
     ]
    },
+   "parses": {
+    "avg": 83.3,
+    "best": [
+     78,
+     96,
+     97,
+     45,
+     90,
+     87,
+     79,
+     91,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "kills": [
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "role": "tank"
+   },
+   "pastParses": {
+    "3003": {
+     "avg": 22.4,
+     "best": [
+      45,
+      9,
+      9,
+      null,
+      25,
+      null,
+      null,
+      null,
+      null
+     ],
+     "kills": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "role": "tank"
+    }
+   },
    "roleGear": {
-    "at": "2026-12-19T19:06:58.032Z",
+    "at": "2026-12-19T19:13:13.788Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20264,68 +20589,6 @@
       "icon": "135661"
      }
     ]
-   },
-   "parses": {
-    "avg": 83.3,
-    "best": [
-     78,
-     96,
-     97,
-     45,
-     90,
-     87,
-     79,
-     91,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "kills": [
-     2,
-     2,
-     2,
-     1,
-     2,
-     2,
-     2,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "role": "tank"
-   },
-   "pastParses": {
-    "3003": {
-     "avg": 22.4,
-     "best": [
-      45,
-      9,
-      9,
-      null,
-      25,
-      null,
-      null,
-      null,
-      null
-     ],
-     "kills": [
-      1,
-      1,
-      1,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0
-     ],
-     "role": "tank"
-    }
    },
    "dualWield": {
     "main": 12940,
@@ -21714,6 +21977,79 @@
      ]
     ]
    },
+   "parses": {
+    "avg": 85.5,
+    "best": [
+     93,
+     91,
+     91,
+     34,
+     87,
+     93,
+     94,
+     97,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "kills": [
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "role": "healer"
+   },
+   "pastParses": {
+    "3003": {
+     "avg": 39.9,
+     "best": [
+      55,
+      null,
+      13,
+      43,
+      46,
+      null,
+      null,
+      null,
+      null
+     ],
+     "kills": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "void": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "role": "healer"
+    }
+   },
    "roleGear": {
     "at": "2026-12-18T07:18:18.947Z",
     "gear": [
@@ -21977,86 +22313,13 @@
      }
     ]
    },
-   "parses": {
-    "avg": 85.5,
-    "best": [
-     93,
-     91,
-     91,
-     34,
-     87,
-     93,
-     94,
-     97,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "kills": [
-     2,
-     2,
-     2,
-     1,
-     2,
-     2,
-     2,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "role": "healer"
-   },
-   "pastParses": {
-    "3003": {
-     "avg": 39.9,
-     "best": [
-      55,
-      null,
-      13,
-      43,
-      46,
-      null,
-      null,
-      null,
-      null
-     ],
-     "kills": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0
-     ],
-     "void": [
-      false,
-      true,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false
-     ],
-     "role": "healer"
-    }
-   },
    "sim": "shaman/restoration"
   },
   {
    "id": 189937634,
    "name": "Lifeline Northern",
    "slug": "lifeline-northern",
-   "level": 25,
+   "level": 26,
    "classId": 3,
    "raceId": 8,
    "rank": 4,
@@ -22692,7 +22955,7 @@
    "id": 175109095,
    "name": "Lønne Bue",
    "slug": "l%C3%B8nne-bue",
-   "level": 35,
+   "level": 36,
    "classId": 3,
    "raceId": 6,
    "rank": 4,
@@ -23653,8 +23916,70 @@
      ]
     ]
    },
+   "parses": {
+    "avg": 86.1,
+    "best": [
+     94,
+     87,
+     95,
+     38,
+     89,
+     92,
+     90,
+     99,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "kills": [
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "role": "healer"
+   },
+   "pastParses": {
+    "3003": {
+     "avg": 86.1,
+     "best": [
+      91,
+      69,
+      90,
+      83,
+      95,
+      null,
+      null,
+      null,
+      null
+     ],
+     "kills": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "role": "healer"
+    }
+   },
    "roleGear": {
-    "at": "2026-12-19T19:06:58.032Z",
+    "at": "2026-12-19T19:13:13.788Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23915,68 +24240,6 @@
       "icon": "132848"
      }
     ]
-   },
-   "parses": {
-    "avg": 86.1,
-    "best": [
-     94,
-     87,
-     95,
-     38,
-     89,
-     92,
-     90,
-     99,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "kills": [
-     2,
-     2,
-     2,
-     1,
-     2,
-     2,
-     2,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "role": "healer"
-   },
-   "pastParses": {
-    "3003": {
-     "avg": 86.1,
-     "best": [
-      91,
-      69,
-      90,
-      83,
-      95,
-      null,
-      null,
-      null,
-      null
-     ],
-     "kills": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0
-     ],
-     "role": "healer"
-    }
    },
    "sim": "druid/restoration"
   },
@@ -25027,8 +25290,70 @@
      ]
     ]
    },
+   "parses": {
+    "avg": 37.8,
+    "best": [
+     33,
+     77,
+     67,
+     13,
+     23,
+     20,
+     56,
+     9,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "kills": [
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "role": "healer"
+   },
+   "pastParses": {
+    "3003": {
+     "avg": 85,
+     "best": [
+      86,
+      70,
+      97,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "kills": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "role": "healer"
+    }
+   },
    "roleGear": {
-    "at": "2026-12-19T19:06:58.032Z",
+    "at": "2026-12-19T19:13:13.788Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25289,68 +25614,6 @@
       "icon": "135464"
      }
     ]
-   },
-   "parses": {
-    "avg": 37.8,
-    "best": [
-     33,
-     77,
-     67,
-     13,
-     23,
-     20,
-     56,
-     9,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "kills": [
-     2,
-     2,
-     2,
-     1,
-     2,
-     2,
-     2,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "role": "healer"
-   },
-   "pastParses": {
-    "3003": {
-     "avg": 85,
-     "best": [
-      86,
-      70,
-      97,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "kills": [
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "role": "healer"
-    }
    },
    "sim": "priest/healer"
   },
@@ -28560,8 +28823,70 @@
      ]
     ]
    },
+   "parses": {
+    "avg": 96.1,
+    "best": [
+     95,
+     96,
+     98,
+     84,
+     99,
+     96,
+     99,
+     98,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "kills": [
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "role": "tank"
+   },
+   "pastParses": {
+    "3003": {
+     "avg": 72.6,
+     "best": [
+      68,
+      88,
+      null,
+      74,
+      58,
+      null,
+      null,
+      null,
+      null
+     ],
+     "kills": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "role": "tank"
+    }
+   },
    "roleGear": {
-    "at": "2026-12-19T19:06:58.032Z",
+    "at": "2026-12-19T19:13:13.788Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -28808,68 +29133,6 @@
       "icon": "134912"
      }
     ]
-   },
-   "parses": {
-    "avg": 96.1,
-    "best": [
-     95,
-     96,
-     98,
-     84,
-     99,
-     96,
-     99,
-     98,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "kills": [
-     1,
-     2,
-     2,
-     1,
-     2,
-     2,
-     2,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "role": "tank"
-   },
-   "pastParses": {
-    "3003": {
-     "avg": 72.6,
-     "best": [
-      68,
-      88,
-      null,
-      74,
-      58,
-      null,
-      null,
-      null,
-      null
-     ],
-     "kills": [
-      1,
-      1,
-      0,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0
-     ],
-     "role": "tank"
-    }
    },
    "bisEnchants": {
     "HEAD": {
@@ -30618,6 +30881,83 @@
      ]
     ]
    },
+   "parses": {
+    "avg": 63.1,
+    "best": [
+     45,
+     64,
+     73,
+     null,
+     60,
+     null,
+     73,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "kills": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "void": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "role": "healer"
+   },
+   "pastParses": {
+    "3003": {
+     "avg": 66.3,
+     "best": [
+      80,
+      63,
+      54,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "kills": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "role": "healer"
+    }
+   },
    "roleGear": {
     "at": "2026-12-19T16:18:19.023Z",
     "gear": [
@@ -30895,83 +31235,6 @@
       "display": 700415
      }
     ]
-   },
-   "parses": {
-    "avg": 63.1,
-    "best": [
-     45,
-     64,
-     73,
-     null,
-     60,
-     null,
-     73,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "kills": [
-     1,
-     1,
-     1,
-     0,
-     1,
-     1,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "void": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     true,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "role": "healer"
-   },
-   "pastParses": {
-    "3003": {
-     "avg": 66.3,
-     "best": [
-      80,
-      63,
-      54,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "kills": [
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ],
-     "role": "healer"
-    }
    },
    "sim": "paladin/holy"
   },
@@ -32040,7 +32303,7 @@
    "id": 14052659,
    "name": "Senpraks Hammer",
    "slug": "senpraks-hammer",
-   "level": 40,
+   "level": 41,
    "classId": 8,
    "raceId": 2,
    "rank": 4,
@@ -36027,8 +36290,68 @@
      ]
     ]
    },
+   "parses": {
+    "avg": 89.1,
+    "best": [
+     96,
+     97,
+     99,
+     55,
+     90,
+     91,
+     95,
+     86,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "kills": [
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "pastParses": {
+    "3003": {
+     "avg": 85.1,
+     "best": [
+      94,
+      87,
+      73,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "kills": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
    "roleGear": {
-    "at": "2026-12-19T19:06:58.032Z",
+    "at": "2026-12-19T19:13:13.788Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36303,66 +36626,6 @@
       "icon": "132169"
      }
     ]
-   },
-   "parses": {
-    "avg": 89.1,
-    "best": [
-     96,
-     97,
-     99,
-     55,
-     90,
-     91,
-     95,
-     86,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "kills": [
-     2,
-     2,
-     2,
-     1,
-     2,
-     2,
-     2,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ]
-   },
-   "pastParses": {
-    "3003": {
-     "avg": 85.1,
-     "best": [
-      94,
-      87,
-      73,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "kills": [
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-     ]
-    }
    },
    "dualWield": {
     "main": 22384,
@@ -36790,8 +37053,68 @@
      ]
     ]
    },
+   "parses": {
+    "avg": 95.6,
+    "best": [
+     84,
+     97,
+     94,
+     97,
+     97,
+     97,
+     95,
+     99,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "kills": [
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "pastParses": {
+    "3003": {
+     "avg": 71,
+     "best": [
+      74,
+      64,
+      78,
+      48,
+      88,
+      null,
+      null,
+      null,
+      null
+     ],
+     "kills": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
    "roleGear": {
-    "at": "2026-12-19T19:06:58.032Z",
+    "at": "2026-12-19T19:13:13.788Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37050,66 +37373,6 @@
      }
     ]
    },
-   "parses": {
-    "avg": 95.6,
-    "best": [
-     84,
-     97,
-     94,
-     97,
-     97,
-     97,
-     95,
-     99,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "kills": [
-     2,
-     2,
-     2,
-     1,
-     2,
-     2,
-     2,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0
-    ]
-   },
-   "pastParses": {
-    "3003": {
-     "avg": 71,
-     "best": [
-      74,
-      64,
-      78,
-      48,
-      88,
-      null,
-      null,
-      null,
-      null
-     ],
-     "kills": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      0,
-      0,
-      0,
-      0
-     ]
-    }
-   },
    "bisEnchants": {
     "HEAD": {
      "name": "Arcanum of Rapidity"
@@ -37162,7 +37425,7 @@
    "id": 185673084,
    "name": "Tsar Ill",
    "slug": "tsar-ill",
-   "level": 6,
+   "level": 10,
    "classId": 1,
    "raceId": 2,
    "rank": 4,
@@ -39529,6 +39792,117 @@
     "tore-pang": 60,
     "tsar-il": 60,
     "tsar-ill": 6,
+    "wayover-time": 60,
+    "went-raw": 56,
+    "your-future": 60
+   }
+  },
+  {
+   "at": "2026-12-19T19:13:14.326Z",
+   "levels": {
+    "amanolight-anduin": 12,
+    "amaokse-ku%C3%A5": 60,
+    "amapapir-bear": 19,
+    "arrow-vaulter": 60,
+    "arrtryne-daddystate": 60,
+    "avls-stut": 40,
+    "baal-roch": 37,
+    "beef-earthwhisper": 60,
+    "belobog-artavazda": 60,
+    "bikso-corpserun": 60,
+    "brus-pulver": 60,
+    "brus-pulvern": 52,
+    "cyrus-skullflame": 7,
+    "daewood-talg": 33,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 52,
+    "ekta-pus": 52,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "etisham-eti": 10,
+    "ex-feris": 37,
+    "ex-lue": 35,
+    "ex-nocte": 27,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 57,
+    "faxe-kandi": 30,
+    "fez-bank": 5,
+    "fez-kriger": 31,
+    "fezeles-il": 60,
+    "flexi-jr": 60,
+    "frelseren-durek": 58,
+    "frosted-inflames": 13,
+    "fry-rice": 60,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 29,
+    "gnar-jungle": 49,
+    "grieg-orius": 48,
+    "grimgors-ardboyz": 43,
+    "grisner-lifestomper": 60,
+    "gul-vik": 35,
+    "gull-salami": 51,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 23,
+    "hvetemel-gibson": 31,
+    "inpain-suffering": 19,
+    "iwearcape-irl": 60,
+    "jax-farming": 27,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 60,
+    "kassa-novus": 60,
+    "kefir-peon": 60,
+    "kefir-warrior": 60,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "kose-ku": 12,
+    "kug-ost": 60,
+    "lib-nes": 55,
+    "lib-nis": 60,
+    "lifeline-northern": 26,
+    "longines-conquest": 33,
+    "l%C3%B8nne-bue": 36,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 56,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 53,
+    "morgana-skullflame": 60,
+    "orcer-ikkee": 54,
+    "paladin-haugen": 35,
+    "penth-eh": 8,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 60,
+    "quezter-forever": 21,
+    "ransol-einherjar": 60,
+    "ranzol-einherjar": 23,
+    "ravi-%C3%A5li": 60,
+    "re-sources": 1,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 60,
+    "senpraks-hammer": 41,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "testo-drylar": 43,
+    "the-magerage": 60,
+    "thelonesome-traveler": 60,
+    "thelonesome-walker": 32,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 60,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "tsar-ill": 10,
     "wayover-time": 60,
     "went-raw": 56,
     "your-future": 60
