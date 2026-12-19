@@ -753,7 +753,9 @@ function wantedSection(itemId) {
   // the page (user, 2026-12-18): the fetch sees who got it
   const needs = wantedBy(table, loot, itemId).filter(({ cell }) => !cell.has).sort(byNeed);
   const list = needs.length ? needs : takers(table, loot, itemId);
-  const head = `<h3 class="sheet-sub">${needs.length ? 'Trenger den' : 'Kan bruke den'}</h3>`;
+  // Headed by what the number is (user, 2026-12-19): "BiS for" (the game's word, as the grid's) and
+  // "Bedre for" (Norwegian, the user's pick over "Upgrade for")
+  const head = `<h3 class="sheet-sub">${needs.length ? 'BiS for' : 'Bedre for'}</h3>`;
   if (!list.length) return `${head}<p class="sheet-note">Ingen trenger den.</p>`;
   // One number a row, the one the list goes by (user, 2026-12-19): BiS pieces (0/12) where it's
   // someone's BiS, the upgrade % where it's no one's
@@ -1006,7 +1008,7 @@ function renderSheet() {
   title.innerHTML = itemTitle(c.item);
   const from = c.override ? 'Offiser' : row.set.source === 'wowhead' ? 'Wowhead · BiS-guide' : `WoWSims · ${row.set.file.replace(/[_/.-]+/g, ' ')}`;
   // When it became theirs: first worn, or awarded or marked (none for what they had before).
-  // Upgrade after Status (user, 2026-12-18; the game's word, and no wider than Grunnlag, so the
+  // Bedre after Status (user, 2026-12-18; Norwegian since 2026-12-19, as the item sheet's "Bedre for"; no wider than Grunnlag, so the
   // values don't move over): what getting it would add, as the want list's
   // %, green up and red down; none once they have it, or for trinkets
   const facts = `
@@ -1014,7 +1016,7 @@ function renderSheet() {
       ${whoFact(row.member)}
       ${fact('Slot', SLOT_NAMES[c.slot])}
       ${raiding() && STATUS[c.status] ? fact('Status', `<span class="status status--${c.status}">${STATUS[c.status]}</span>`) : ''}
-      ${!c.has && c.upgrade != null ? fact('Upgrade', `<span class="${upClass(c.upgrade).trim()}">${percent(c.upgrade)}</span>`) : ''}
+      ${!c.has && c.upgrade != null ? fact('Bedre', `<span class="${upClass(c.upgrade).trim()}">${percent(c.upgrade)}</span>`) : ''}
       ${fact('Fra', esc(sourceText(it) || ''))}
       ${fact('Grunnlag', esc(from))}
     </dl>`;
