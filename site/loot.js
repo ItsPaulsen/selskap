@@ -289,6 +289,12 @@ function targetCell(row, c, hit) {
   }
   const it = item(c.item);
   const name = it?.name || `Item ${c.item}`;
+  // Not from the raids (crafted, a dungeon drop, a quest): theirs to get, not the council's, so
+  // an empty slot's square rather than an icon that reads as one they have (user, 2026-12-19).
+  // Still a button: the sheet shows the item. An officer's pick shows as any target
+  if (c.own && !c.override) {
+    return `<td class="g-cell"><button class="cell cell--none" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ikke fra raid`)}"></button></td>`;
+  }
   return `<td class="g-cell"><button class="cell cell--target cell--${c.status}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}${STATUS[c.status] ? `, ${STATUS[c.status].toLowerCase()}` : ''}`)}"><span class="icon"${iconStyle(it?.icon)}></span></button></td>`;
 }
 
@@ -296,7 +302,9 @@ function targetCell(row, c, hit) {
 // The search is for items (search.mjs's item rules): as you type, the matching targets light
 // up and the rest dims, and a list of items drops down, the most needed first. Picking one
 // opens its sheet: who should get it. Raiders without it as a target leave the grid meanwhile
-const targetNames = (r) => r.cells.map((c) => item(c.item)?.name).filter(Boolean);
+// While raiding, not the items outside the raids: their cells show no icon to light up
+const targetNames = (r) => r.cells.filter((c) => !raiding() || !c.own || c.override)
+  .map((c) => item(c.item)?.name).filter(Boolean);
 let itemSearchCache = null;
 const itemSearchNow = () => {
   if (itemSearchCache?.query !== state.search || itemSearchCache.table !== table) {
