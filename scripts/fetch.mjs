@@ -406,8 +406,17 @@ for (const m of members) {
 // list enchants. For the page's "Mangler enchant" and the officer stats; null without WoWSims,
 // where both fall back to officer-rules.mjs's ENCHANTABLE
 const enchantable = loot ? enchantSlots(loot, cfg) : null;
+// The front page's BiS % and enchant hints don't follow the Loot Council's own choices (user,
+// 2026-12-19): everyone on the raider ranks (not only raidTeam), and every raid's loot (not
+// only the council's: Barrow Deeps', its tier tokens), so a list with Barrow Deeps items counts
+// as a raid list here too
+const pageConfig = {
+  ...cfg,
+  raidTeam: undefined,
+  raidZones: (cfg.raidZones || []).map((z) => (typeof z === 'object' ? { ...z, loot: true } : z)),
+};
 if (loot) {
-  const config = { ...cfg, faction: roster.guild.faction?.name };
+  const config = { ...pageConfig, faction: roster.guild.faction?.name };
   const phase = actingPhase(loot, config);
   const { rows } = lootTable({ loot, members, seen: null, phase, config });
   const bySlug = new Map(members.map((m) => [m.slug, m]));
@@ -441,7 +450,7 @@ if (loot) {
 // Encrypted officer stats (last login, gear over time, the Gear-score tile's scores); runs every
 // time, since logins change even when the public roster doesn't. With the guild's faction, as
 // the Pre-BiS page has it (its BiS lists swap to the guild's side's items)
-await updateOfficerData(members, logins, new URL('data/', root), { ...cfg, faction: roster.guild.faction?.name, enchantSlots: enchantable }, loot);
+await updateOfficerData(members, logins, new URL('data/', root), { ...pageConfig, faction: roster.guild.faction?.name, enchantSlots: enchantable }, loot);
 
 // A copy of the Loot Council's edits, which live only in Upstash (scripts/loot-backup.mjs)
 await backupLootEdits(new URL('data/', root));
