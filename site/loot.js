@@ -1017,14 +1017,18 @@ function renderSheet() {
     return;
   }
   editBtn.hidden = !canChange;
-  const it = item(c.item);
-  title.innerHTML = itemTitle(c.item);
+  // A tier piece: its token, as the grid's icon (user, 2026-12-19): the token's name, where it
+  // drops and everyone sharing it. The edit step stays the raider's own piece
+  const tokenId = tierToken(loot.source.repo, item(c.item))?.id;
+  const shownId = tokenId && item(tokenId) ? tokenId : c.item;
+  const it = item(shownId);
+  title.innerHTML = itemTitle(shownId);
   // An award or mark of ours can be taken back
   const remove = c.has && c.marked && canEdit(row)
     ? `<div class="cell-actions"><button class="pill-button is-remove" type="button" data-remove="${row.key}:${c.item}" popovertarget="confirm-remove">Fjern</button></div>` : '';
   body.innerHTML = `
     <dl class="facts">${whoFact(row.member)}${fact('Slot', SLOT_NAMES[c.slot])}${fact('Fra', esc(sourceText(it) || ''))}</dl>
-    ${remove}${wantedSection(c.item)}`;
+    ${remove}${wantedSection(shownId)}`;
 }
 
 // Changing a raider's target: back to the item, who and on what list, then the slot's items to
