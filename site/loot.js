@@ -195,10 +195,10 @@ function bisInfo(pop) {
     <dl class="info-list">
       <dt>Gear</dt>
       <dd>Oppdatert ${esc(stop(since(Date.parse(roster.updatedAt))))} Hentes hver time, men endres først når spilleren logger ut.</dd>
-      <dt>BiS</dt>
+      <dt>BiS-lister</dt>
       <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a>${esc(stop(loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''))}${table?.rows.some((r) => r.set?.source === 'wowhead') ? ' Specs WoWSims ikke har raid-lister for ennå (Balance): Wowheads BiS-guide.' : ''}</dd>
       ${raiding() ? `
-      <dt>Raid</dt>
+      <dt>BiS</dt>
       <dd>BiS fra raidene hver har fått, av alle på listen sin. Den som har minst av sin, står først når en drop skal fordeles.</dd>` : `
       <dt>Score</dt>
       <dd>Hvor nær gearet er BiS, etter WoWSims' stat weights. Uten enchants, trinkets og settbonuser. Specs uten weights viser antall BiS-items.${table?.rows.some((r) => r.weights?.standIn) ? ' Mage og warlock: Claudes egne vekter, til WoWSims har sine.' : ''}</dd>`}
@@ -626,7 +626,7 @@ function renderGrid() {
     <thead><tr>
       <th class="g-name" scope="col">Raider</th>
       ${SLOT_SHORT.map((s, i) => `<th class="g-slot" scope="col" title="${SLOT_NAMES[i]}">${s}</th>`).join('')}
-      <th class="g-num" scope="col" aria-sort="${state.byBis ? (raiding() ? 'ascending' : 'descending') : 'none'}"><span class="g-num__head"><button class="g-sort${state.byBis ? ' is-on' : ''}" type="button" data-sort-bis aria-pressed="${state.byBis}" title="${state.byBis ? 'Tilbake til klasse' : raiding() ? 'Færrest først' : 'Høyest score først'}">${state.byBis ? tabler(raiding() ? 'sortAscending' : 'sortDescending', 'g-sort__icon') : ''}${raiding() ? 'Raid' : 'Score'}</button><button class="info-btn info-btn--small" type="button" aria-label="Om dataene" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
+      <th class="g-num" scope="col" aria-sort="${state.byBis ? (raiding() ? 'ascending' : 'descending') : 'none'}"><span class="g-num__head"><button class="g-sort${state.byBis ? ' is-on' : ''}" type="button" data-sort-bis aria-pressed="${state.byBis}" title="${state.byBis ? 'Tilbake til klasse' : raiding() ? 'Færrest først' : 'Høyest score først'}">${state.byBis ? tabler(raiding() ? 'sortAscending' : 'sortDescending', 'g-sort__icon') : ''}${raiding() ? 'BiS' : 'Score'}</button><button class="info-btn info-btn--small" type="button" aria-label="Om dataene" popovertarget="bis-info">${tabler('info', 'info-btn__icon')}</button></span></th>
     </tr></thead>
     ${rows.length ? '' : `<tbody><tr><td class="loot-empty" colspan="${SLOT_SHORT.length + 2}">${search.words.length || !state.status ? 'Ingen har et item med det navnet som BiS.' : STATUS_EMPTY[state.status]}</td></tr></tbody>`}
     <tbody>${rows.map((r) => gridRow(r, hitsOf(r))).join('')}</tbody>`;
