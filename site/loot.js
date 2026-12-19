@@ -747,8 +747,7 @@ const byNeed = (a, b) => raidShare(a.row) - raidShare(b.row) || a.row.raidBis.ha
 // (no lists yet, or it's no one's): everyone who could use it (takers, the one who got the
 // least this lockout first). None for the raider's own items (isOwn): theirs to get, not ours
 // to hand out
-// mark: the row of the raider whose cell opened it, lit as the edit list's pick
-function wantedSection(itemId, mark = null) {
+function wantedSection(itemId) {
   if (isOwn(item(itemId), table.raid, raidToken(loot.source.repo, itemId))) return '';
   // Those who still need it as BiS; with none, those it's an upgrade for (takers). No awarding on
   // the page (user, 2026-12-18): the fetch sees who got it
@@ -763,7 +762,7 @@ function wantedSection(itemId, mark = null) {
   return `${head}
     <div class="want-table" role="table" aria-label="Hvem som vil ha det">
       ${list.map(({ row, cell }) => `
-      <div class="want-row${row.key === mark ? ' is-mark' : ''}" role="row"${row.key === mark ? ' aria-current="true"' : ''}>
+      <div class="want-row" role="row">
         <span class="want-row__who" role="cell"${nameStyle(row.member)}>${esc(row.member.name)}</span>
         ${needs.length ? `<span role="cell">${bisCell(row)}</span>`
     : `<span class="${upClass(cell.upgrade).trim()}" role="cell">${cell.upgrade == null ? '' : percent(cell.upgrade)}</span>`}
@@ -1009,7 +1008,7 @@ function renderSheet() {
     return;
   }
   // A target (user, 2026-12-19): the item as the search shows it (where it drops, everyone it's
-  // BiS for), with this raider lit in the list; changing it is a step of its own, behind the
+  // BiS for), whose cell it is first in the facts (not lit in the list: the user's pick); changing it is a step of its own, behind the
   // pencil by the close button, for officers, while the target can change (not had, unless an
   // officer chose it; the current phase)
   const canChange = canEdit(row) && currentPhase() && (!c.has || c.override);
@@ -1024,8 +1023,8 @@ function renderSheet() {
   const remove = c.has && c.marked && canEdit(row)
     ? `<div class="cell-actions"><button class="pill-button is-remove" type="button" data-remove="${row.key}:${c.item}" popovertarget="confirm-remove">Fjern</button></div>` : '';
   body.innerHTML = `
-    <dl class="facts">${fact('Slot', SLOT_NAMES[c.slot])}${fact('Fra', esc(sourceText(it) || ''))}</dl>
-    ${remove}${wantedSection(c.item, row.key)}`;
+    <dl class="facts">${whoFact(row.member)}${fact('Slot', SLOT_NAMES[c.slot])}${fact('Fra', esc(sourceText(it) || ''))}</dl>
+    ${remove}${wantedSection(c.item)}`;
 }
 
 // Changing a raider's target: back to the item, who and on what list, then the slot's items to
