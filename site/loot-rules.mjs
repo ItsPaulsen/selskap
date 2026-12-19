@@ -91,11 +91,14 @@ const fromRaid = (item, raid) => (item?.sources || []).some((s) => (s.kind === '
 // The raider's own to get, which no one competes for: crafted, quest and reputation items,
 // dungeon and world drops (farmed as often as one likes), anything not from the guild's raids.
 // An item WoWSims knows no source for counts as raid loot once raiding has started, so it's
-// never hidden from the competition. token: a quest reward bought with a main raid's token
-// (raidToken in loot-specs.mjs), which is raid loot
+// never hidden from the competition, unless it's green or white: raids don't drop those, so it's
+// a world drop or bought (Master's Belt of Shadow Wrath, the Affliction guide's; user,
+// 2026-12-19). token: a quest reward bought with a main raid's token (raidToken in
+// loot-specs.mjs), which is raid loot
+const RARE = 3;
 export function isOwn(item, raid, token = false) {
   if (token) return false;
-  if (!item?.sources?.length) return !raid.raiding;
+  if (!item?.sources?.length) return !raid.raiding || (item?.quality ?? RARE) < RARE;
   return !fromRaid(item, raid);
 }
 // Raid loot that's no one's BiS, for the search's list and Denne IDen: epic or better, from
