@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-20T11:18:32.418Z",
- "checkedAt": "2026-12-20T11:18:32.418Z",
+ "updatedAt": "2026-12-20T12:18:55.311Z",
+ "checkedAt": "2026-12-20T12:18:55.311Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -813,7 +813,7 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 52.8,
+     "avg": 53,
      "best": [
       null,
       66,
@@ -822,7 +822,7 @@
       44,
       null,
       35,
-      49,
+      50,
       null
      ],
      "kills": [
@@ -6106,7 +6106,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T11:18:31.768Z",
+    "at": "2026-12-20T12:18:54.604Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20548,7 +20548,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T11:18:31.768Z",
+    "at": "2026-12-20T12:18:54.604Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21714,48 +21714,34 @@
     },
     {
      "slot": "BACK",
-     "id": 276737,
-     "name": "Cloak of the Tidemistress",
+     "id": 280062,
+     "name": "Cloak of the Fleshborer",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 52,
+     "ilvl": 60,
      "modelSlot": 16,
-     "icon": "133757",
-     "display": 15121
+     "icon": "133763",
+     "display": 23067
     },
     {
      "slot": "MAIN_HAND",
-     "id": 10803,
-     "name": "Blade of the Wretched",
+     "id": 280056,
+     "name": "Flameslash Crescent",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Sword",
+     "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 54,
-     "modelSlot": 21,
-     "icon": "135348",
-     "display": 20035
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 13036,
-     "name": "Assassination Blade",
-     "quality": "RARE",
-     "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 57,
-     "modelSlot": 22,
-     "icon": "135352",
-     "display": 25641
+     "ilvl": 59,
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "135580",
+     "display": 739831
     },
     {
      "slot": "RANGED",
@@ -21786,39 +21772,40 @@
      "display": 700415
     }
    ],
-   "ilvl": 53,
+   "ilvl": 54,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/201/6873801-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/201/6873801-avatar.jpg",
    "spec": {
     "name": "Fury",
-    "trees": "Fury 34, Arms 12"
+    "trees": "Fury 31, Arms 16"
    },
    "talents": [
     {
      "active": true,
      "name": "Fury",
      "points": {
-      "Fury": 34,
-      "Arms": 12
+      "Fury": 31,
+      "Arms": 16
      },
      "taken": {
+      "135457": 2,
       "135458": 1,
       "135459": 3,
       "135461": 1,
       "135462": 5,
       "135463": 2,
-      "135464": 5,
+      "135465": 2,
       "135468": 5,
       "135470": 5,
-      "135481": 1,
+      "135478": 1,
+      "135481": 3,
       "135482": 1,
       "135483": 2,
-      "135484": 3,
       "135485": 3,
       "135487": 3,
-      "135489": 2,
+      "135489": 3,
       "135508": 2,
-      "142603": 1,
+      "135509": 2,
       "145966": 1
      }
     },
@@ -22110,17 +22097,17 @@
     },
     {
      "slot": "BACK",
-     "id": 18734,
-     "name": "Pale Moon Cloak",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 62,
+     "ilvl": 65,
      "modelSlot": 16,
-     "icon": "133763",
+     "icon": "133757",
      "display": 23000
     },
     {
@@ -24266,7 +24253,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T11:18:31.768Z",
+    "at": "2026-12-20T12:18:54.604Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25640,7 +25627,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T11:18:31.768Z",
+    "at": "2026-12-20T12:18:54.604Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27650,31 +27637,31 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 22267,
-     "name": "Spellweaver's Turban",
+     "id": 22302,
+     "name": "Ironweave Cowl",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Healing and Spell Damage +8",
-     "enchantId": 2544,
-     "set": null,
+     "enchant": null,
+     "enchantId": null,
+     "set": "Ironweave Battlesuit (5/8)",
      "ilvl": 63,
      "modelSlot": 1,
-     "icon": "133164",
-     "display": 23410
+     "icon": "133132",
+     "display": 34781
     },
     {
      "slot": "NECK",
-     "id": 18691,
-     "name": "Dark Advisor's Pendant",
+     "id": 18728,
+     "name": "Anastari Heirloom",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": "+6 Spell Power",
-     "enchantId": 8218,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 61,
-     "icon": "133293"
+     "ilvl": 60,
+     "icon": "133298"
     },
     {
      "slot": "SHOULDER",
@@ -27708,48 +27695,48 @@
     },
     {
      "slot": "CHEST",
-     "id": 14136,
-     "name": "Robe of Winter Night",
+     "id": 22301,
+     "name": "Ironweave Robe",
      "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": "Spell Power +6 and Armor +40",
-     "enchantId": 8492,
-     "set": null,
-     "ilvl": 57,
-     "modelSlot": 20,
-     "icon": "132690",
-     "display": 24612
-    },
-    {
-     "slot": "WAIST",
-     "id": 272393,
-     "name": "Magician's Cord",
-     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 60,
+     "set": "Ironweave Battlesuit (5/8)",
+     "ilvl": 63,
+     "modelSlot": 20,
+     "icon": "132689",
+     "display": 11528
+    },
+    {
+     "slot": "WAIST",
+     "id": 22306,
+     "name": "Ironweave Belt",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Ironweave Battlesuit (5/8)",
+     "ilvl": 61,
      "modelSlot": 6,
-     "icon": "236919",
-     "display": 34599
+     "icon": "132492",
+     "display": 740691
     },
     {
      "slot": "LEGS",
-     "id": 278934,
-     "name": "Dreadspun Legwraps",
-     "quality": "EPIC",
+     "id": 22303,
+     "name": "Ironweave Pants",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Spell Power +5 and Armor +32",
-     "enchantId": 8489,
-     "set": null,
-     "ilvl": 68,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
+     "set": "Ironweave Battlesuit (5/8)",
+     "ilvl": 62,
      "modelSlot": 7,
-     "icon": "134593",
-     "display": 741774
+     "icon": "134588",
+     "display": 34788
     },
     {
      "slot": "FEET",
@@ -27768,51 +27755,51 @@
     },
     {
      "slot": "WRIST",
-     "id": 272555,
-     "name": "Premier Legionnaire's Felweave Bracers",
-     "quality": "EPIC",
+     "id": 22313,
+     "name": "Ironweave Bracers",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "+16 Spell Power",
-     "enchantId": 7665,
-     "set": null,
-     "ilvl": 68,
+     "enchant": "Stamina +9",
+     "enchantId": 1886,
+     "set": "Ironweave Battlesuit (5/8)",
+     "ilvl": 61,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 30345
+     "icon": "132612",
+     "display": 685447
     },
     {
      "slot": "HANDS",
-     "id": 278413,
-     "name": "Mirewoven Mitts",
+     "id": 272556,
+     "name": "Premier Champion's Felweave Gloves",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Spell Power +6 and Armor +40",
-     "enchantId": 8492,
-     "set": null,
-     "ilvl": 65,
+     "enchant": null,
+     "enchantId": null,
+     "set": "Warlord's Threads (1/6)",
+     "ilvl": 68,
      "modelSlot": 10,
-     "icon": "132950",
-     "display": 741493
+     "icon": "132953",
+     "display": 33077
     },
     {
      "slot": "FINGER_1",
-     "id": 12545,
-     "name": "Eye of Orgrimmar",
+     "id": 17045,
+     "name": "Blood of the Martyr",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "133347"
+     "ilvl": 61,
+     "icon": "133367"
     },
     {
      "slot": "FINGER_2",
-     "id": 22433,
-     "name": "Don Mauricio's Band of Domination",
+     "id": 22339,
+     "name": "Rune Band of Wizardry",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -27820,7 +27807,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 63,
-     "icon": "133358"
+     "icon": "133377"
     },
     {
      "slot": "TRINKET_1",
@@ -27850,18 +27837,18 @@
     },
     {
      "slot": "BACK",
-     "id": 272411,
-     "name": "Arcanoweave Cloak",
+     "id": 19085,
+     "name": "Frostwolf Advisor's Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "+5 All Resistances",
-     "enchantId": 1888,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 65,
+     "ilvl": 60,
      "modelSlot": 16,
-     "icon": "133757",
-     "display": 23000
+     "icon": "133768",
+     "display": 31592
     },
     {
      "slot": "MAIN_HAND",
@@ -27908,6 +27895,12 @@
      "display": 31527
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 274444,
+     "since": "2026-12-20T12:18:05.471Z"
+    }
+   },
    "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/28/2594588-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/28/2594588-avatar.jpg",
@@ -28066,6 +28059,7 @@
      ]
     }
    },
+   "pvpGear": true,
    "roleGear": {
     "at": "2026-12-20T11:18:31.768Z",
     "gear": [
@@ -29406,7 +29400,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T11:18:31.768Z",
+    "at": "2026-12-20T12:18:54.604Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36869,7 +36863,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T11:18:31.768Z",
+    "at": "2026-12-20T12:18:54.604Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37646,7 +37640,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T11:18:31.768Z",
+    "at": "2026-12-20T12:18:54.604Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -39693,114 +39687,6 @@
   ]
  },
  "levelLog": [
-  {
-   "at": "2026-12-19T03:18:28.642Z",
-   "levels": {
-    "amaokse-ku%C3%A5": 60,
-    "arrow-vaulter": 60,
-    "arrtryne-daddystate": 60,
-    "avls-stut": 39,
-    "baal-roch": 37,
-    "beef-earthwhisper": 60,
-    "belobog-artavazda": 60,
-    "bikso-corpserun": 60,
-    "brus-pulver": 60,
-    "brus-pulvern": 52,
-    "daewood-talg": 32,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 51,
-    "ekta-pus": 51,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "etisham-eti": 10,
-    "ex-feris": 37,
-    "ex-lue": 35,
-    "ex-nocte": 27,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 57,
-    "faxe-kandi": 30,
-    "fez-bank": 5,
-    "fez-kriger": 31,
-    "fezeles-il": 60,
-    "flexi-jr": 60,
-    "frelseren-durek": 58,
-    "frosted-inflames": 13,
-    "fry-rice": 60,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 29,
-    "gnar-jungle": 49,
-    "grieg-orius": 48,
-    "grimgors-ardboyz": 42,
-    "grisner-lifestomper": 60,
-    "gul-vik": 34,
-    "gull-salami": 50,
-    "henth-eh": 60,
-    "hj%C3%B8rdis-skaar": 23,
-    "hvetemel-gibson": 31,
-    "inpain-suffering": 18,
-    "iwearcape-irl": 60,
-    "jax-farming": 27,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 60,
-    "kassa-novus": 60,
-    "kefir-peon": 60,
-    "kefir-warrior": 60,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "kose-ku": 12,
-    "kug-ost": 60,
-    "lib-nes": 55,
-    "lib-nis": 60,
-    "lifeline-northern": 25,
-    "longines-conquest": 33,
-    "l%C3%B8nne-bue": 35,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 27,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 56,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 53,
-    "morgana-skullflame": 60,
-    "orcer-ikkee": 54,
-    "paladin-haugen": 35,
-    "penth-eh": 8,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 60,
-    "quezter-forever": 21,
-    "ransol-einherjar": 60,
-    "ranzol-einherjar": 23,
-    "ravi-%C3%A5li": 60,
-    "re-sources": 1,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 60,
-    "senpraks-hammer": 40,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "testo-drylar": 43,
-    "the-magerage": 60,
-    "thelonesome-traveler": 60,
-    "thelonesome-walker": 32,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 60,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "tsar-ill": 6,
-    "wayover-time": 60,
-    "went-raw": 55,
-    "your-future": 60
-   }
-  },
   {
    "at": "2026-12-19T11:18:55.000Z",
    "levels": {
