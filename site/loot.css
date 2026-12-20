@@ -205,10 +205,12 @@ button.cell { cursor: pointer; }
    reads down a column without hovering (user, 2026-12-19): pink Warrior/Shaman/Warlock,
    turquoise Paladin/Rogue/Priest, green Hunter/Mage/Druid. Not gold or blue (2026-12-20): too
    many items' icons are, and rare items' names are blue. A sepia base turned to the hue, kept
-   muted (saturation) so a token doesn't out-shout the items beside it. The same on the sheet's
+   muted so a token doesn't out-shout the items beside it. Pink and turquoise come out paler
+   than green from the same filter (hue-rotate keeps lightness, those hues read light), so they
+   get more saturation and less brightness to sit at green's weight (user, 2026-12-20). The same on the sheet's
    and the search list's token icon; the note's legend words in the same hues */
-.token-tint-0 { filter: sepia(1) saturate(1.6) hue-rotate(280deg) brightness(0.95); }
-.token-tint-1 { filter: sepia(1) saturate(1.6) hue-rotate(145deg) brightness(0.95); }
+.token-tint-0 { filter: sepia(1) saturate(2.6) hue-rotate(280deg) brightness(0.82); }
+.token-tint-1 { filter: sepia(1) saturate(2.2) hue-rotate(145deg) brightness(0.85); }
 .token-tint-2 { filter: sepia(1) saturate(1.6) hue-rotate(60deg) brightness(0.95); }
 /* The tokens' legend: a line of its own under the note's first */
 .token-legend { display: block; }
