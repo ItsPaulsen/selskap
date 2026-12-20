@@ -685,7 +685,7 @@ let gridFade = () => {};
 // Under the grid, as the front page's line under its list: who isn't in it. Healers are left out
 // on purpose (user, 2026-12-18); anyone else only for want of a BiS list
 // The tokens' tints by class group (loot-specs.mjs TIER_TOKENS classes, in order) and the classes
-const TOKEN_TINTS = [['Gul', 'Warrior, Shaman, Warlock'], ['Blå', 'Paladin, Rogue, Priest'], ['Grønn', 'Hunter, Mage, Druid']];
+const TOKEN_TINTS = [['Rosa', 'Warrior, Shaman, Warlock'], ['Turkis', 'Paladin, Rogue, Priest'], ['Grønn', 'Hunter, Mage, Druid']];
 // The raids whose loot the council hands out, by config.json's names ("Hyjal Summit eller
 // Onyxia's Lair"): raidZones without "loot": false, and lootZones
 const councilRaids = () => {
@@ -702,7 +702,7 @@ function renderGridNote() {
   // The tokens' tints, where the grid has a token (user, 2026-12-19): each group's colour by its classes
   const tokens = raiding() && table.rows.some((r) => inGrid(r) && !waiting(r) && r.cells.some((c) => !c.own && tierToken(loot.source.repo, item(c.item))));
   note.hidden = !empties && !missing && !tokens;
-  // The legend on a line of its own (user, 2026-12-19): "Gul: Warrior, Shaman, Warlock · Blå: …"
+  // The legend on a line of its own (user, 2026-12-19): "Rosa: Warrior, Shaman, Warlock · Turkis: …"
   const legend = tokens ? `<span class="token-legend">${TOKEN_TINTS.map(([word, classes], i) => `<span class="token-key token-key--${i}">${word}:</span> ${classes}`).join(' · ')}</span>` : '';
   note.innerHTML = [[empties && esc(`Tomme ruter er BiS som ikke dropper i ${councilRaids()}.`), missing && esc(`${missing}.`)].filter(Boolean).join(' '), legend].filter(Boolean).join('');
 }
