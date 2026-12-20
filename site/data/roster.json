@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-20T07:18:25.002Z",
- "checkedAt": "2026-12-20T07:18:25.002Z",
+ "updatedAt": "2026-12-20T08:04:32.210Z",
+ "checkedAt": "2026-12-20T08:04:32.210Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -6093,7 +6093,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T07:18:24.432Z",
+    "at": "2026-12-20T08:04:31.669Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20535,7 +20535,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T07:18:24.432Z",
+    "at": "2026-12-20T08:04:31.669Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24253,7 +24253,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T07:18:24.432Z",
+    "at": "2026-12-20T08:04:31.669Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25627,7 +25627,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T07:18:24.432Z",
+    "at": "2026-12-20T08:04:31.669Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -28053,33 +28053,269 @@
      ]
     }
    },
-   "bisEnchants": {
-    "HEAD": {
-     "name": "Arcanum of Focus"
-    },
-    "NECK": {
-     "name": "Spell Power"
-    },
-    "CHEST": {
-     "name": "Mystic Rugged Armor Kit"
-    },
-    "WRIST": {
-     "name": "Greater Spellpower"
-    },
-    "HANDS": {
-     "name": "Mystic Rugged Armor Kit"
-    },
-    "LEGS": {
-     "name": "Arcanum of Focus",
-     "differs": true
-    },
-    "FEET": {
-     "name": "Mystic Rugged Armor Kit",
-     "differs": true
-    },
-    "MAIN_HAND": {
-     "name": "Spellblasting"
-    }
+   "roleGear": {
+    "at": "2026-12-20T08:04:31.669Z",
+    "gear": [
+     {
+      "slot": "HEAD",
+      "id": 22267,
+      "name": "Spellweaver's Turban",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Cloth",
+      "enchant": "Healing and Spell Damage +8",
+      "enchantId": 2544,
+      "set": null,
+      "ilvl": 63,
+      "modelSlot": 1,
+      "icon": "133164",
+      "display": 23410
+     },
+     {
+      "slot": "NECK",
+      "id": 18691,
+      "name": "Dark Advisor's Pendant",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": "+6 Spell Power",
+      "enchantId": 8218,
+      "set": null,
+      "ilvl": 61,
+      "icon": "133293"
+     },
+     {
+      "slot": "SHOULDER",
+      "id": 272549,
+      "name": "Premier Felweave Shoulders",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Cloth",
+      "enchant": null,
+      "enchantId": null,
+      "set": "Champion's Threads (2/6)",
+      "ilvl": 60,
+      "modelSlot": 3,
+      "icon": "135032",
+      "display": 27261
+     },
+     {
+      "slot": "SHIRT",
+      "id": 270334,
+      "name": "Sweat-Stained Shirt",
+      "quality": "COMMON",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 1,
+      "modelSlot": 4,
+      "icon": "135009",
+      "display": 740276
+     },
+     {
+      "slot": "CHEST",
+      "id": 14136,
+      "name": "Robe of Winter Night",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Cloth",
+      "enchant": "Spell Power +6 and Armor +40",
+      "enchantId": 8492,
+      "set": null,
+      "ilvl": 57,
+      "modelSlot": 20,
+      "icon": "132690",
+      "display": 24612
+     },
+     {
+      "slot": "WAIST",
+      "id": 272393,
+      "name": "Magician's Cord",
+      "quality": "EPIC",
+      "itemClass": 4,
+      "subclass": "Cloth",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 60,
+      "modelSlot": 6,
+      "icon": "236919",
+      "display": 34599
+     },
+     {
+      "slot": "LEGS",
+      "id": 278934,
+      "name": "Dreadspun Legwraps",
+      "quality": "EPIC",
+      "itemClass": 4,
+      "subclass": "Cloth",
+      "enchant": "Spell Power +5 and Armor +32",
+      "enchantId": 8489,
+      "set": null,
+      "ilvl": 68,
+      "modelSlot": 7,
+      "icon": "134593",
+      "display": 741774
+     },
+     {
+      "slot": "FEET",
+      "id": 272552,
+      "name": "Premier Felweave Boots",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Cloth",
+      "enchant": "Speed Increase",
+      "enchantId": 8737,
+      "set": "Champion's Threads (2/6)",
+      "ilvl": 60,
+      "modelSlot": 8,
+      "icon": "132539",
+      "display": 27250
+     },
+     {
+      "slot": "WRIST",
+      "id": 272555,
+      "name": "Premier Legionnaire's Felweave Bracers",
+      "quality": "EPIC",
+      "itemClass": 4,
+      "subclass": "Cloth",
+      "enchant": "+16 Spell Power",
+      "enchantId": 7665,
+      "set": null,
+      "ilvl": 68,
+      "modelSlot": 9,
+      "icon": "132606",
+      "display": 30345
+     },
+     {
+      "slot": "HANDS",
+      "id": 278413,
+      "name": "Mirewoven Mitts",
+      "quality": "EPIC",
+      "itemClass": 4,
+      "subclass": "Cloth",
+      "enchant": "Spell Power +6 and Armor +40",
+      "enchantId": 8492,
+      "set": null,
+      "ilvl": 65,
+      "modelSlot": 10,
+      "icon": "132950",
+      "display": 741493
+     },
+     {
+      "slot": "FINGER_1",
+      "id": 12545,
+      "name": "Eye of Orgrimmar",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 60,
+      "icon": "133347"
+     },
+     {
+      "slot": "FINGER_2",
+      "id": 22433,
+      "name": "Don Mauricio's Band of Domination",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 63,
+      "icon": "133358"
+     },
+     {
+      "slot": "TRINKET_1",
+      "id": 272438,
+      "name": "Weakness Analyzer",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 65,
+      "icon": "321487"
+     },
+     {
+      "slot": "TRINKET_2",
+      "id": 18467,
+      "name": "Royal Seal of Eldre'Thalas",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 62,
+      "icon": "133443"
+     },
+     {
+      "slot": "BACK",
+      "id": 272411,
+      "name": "Arcanoweave Cloak",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Cloth",
+      "enchant": "+5 All Resistances",
+      "enchantId": 1888,
+      "set": null,
+      "ilvl": 65,
+      "modelSlot": 16,
+      "icon": "133757",
+      "display": 23000
+     },
+     {
+      "slot": "MAIN_HAND",
+      "id": 13937,
+      "name": "Headmaster's Charge",
+      "quality": "EPIC",
+      "itemClass": 2,
+      "subclass": "Staff",
+      "enchant": "+65 Spell Power",
+      "enchantId": 7662,
+      "set": null,
+      "ilvl": 62,
+      "twoHand": true,
+      "modelSlot": 17,
+      "icon": "133445",
+      "display": 23539
+     },
+     {
+      "slot": "RANGED",
+      "id": 278226,
+      "name": "Wand of Forgotten Wails",
+      "quality": "EPIC",
+      "itemClass": 2,
+      "subclass": "Wand",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 70,
+      "icon": "7956964"
+     },
+     {
+      "slot": "TABARD",
+      "id": 19031,
+      "name": "Frostwolf Battle Tabard",
+      "quality": "COMMON",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 20,
+      "modelSlot": 19,
+      "icon": "135026",
+      "display": 31527
+     }
+    ]
    },
    "enchantSlots": [
     "HEAD",
@@ -28092,7 +28328,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.9197,
+   "score": 0.8634,
    "scoreStandIn": true,
    "sim": "warlock/dps"
   },
@@ -29157,7 +29393,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T07:18:24.432Z",
+    "at": "2026-12-20T08:04:31.669Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36620,7 +36856,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T07:18:24.432Z",
+    "at": "2026-12-20T08:04:31.669Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37397,7 +37633,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T07:18:24.432Z",
+    "at": "2026-12-20T08:04:31.669Z",
     "gear": [
      {
       "slot": "HEAD",
