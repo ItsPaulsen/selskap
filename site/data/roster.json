@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-20T01:00:19.833Z",
- "checkedAt": "2026-12-20T01:00:19.833Z",
+ "updatedAt": "2026-12-20T01:18:22.533Z",
+ "checkedAt": "2026-12-20T01:18:22.533Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -6092,7 +6092,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T01:00:19.114Z",
+    "at": "2026-12-20T01:18:21.942Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -12295,8 +12295,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Spell Power +6 and Armor +40",
+     "enchantId": 8492,
      "set": "Magister's Regalia (2/8)",
      "ilvl": 63,
      "modelSlot": 20,
@@ -12356,8 +12356,8 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+16 Spell Power",
+     "enchantId": 7665,
      "set": null,
      "ilvl": 65,
      "icon": "132606"
@@ -12489,16 +12489,51 @@
      "icon": "135026"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 19812,
+     "since": "2026-12-20T01:18:10.422Z"
+    }
+   },
    "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/69/7430725-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/69/7430725-avatar.jpg",
    "spec": {
-    "name": "Arcane",
-    "trees": "Arcane 32, Fire 16, Frost 3"
+    "name": "Frost",
+    "trees": "Frost 33, Arcane 18"
    },
    "talents": [
     {
      "active": true,
+     "name": "Frost",
+     "points": {
+      "Frost": 33,
+      "Arcane": 18
+     },
+     "taken": {
+      "135292": 1,
+      "135293": 5,
+      "135294": 2,
+      "135295": 3,
+      "135296": 1,
+      "135297": 1,
+      "135298": 3,
+      "135301": 1,
+      "135304": 3,
+      "135307": 5,
+      "135308": 3,
+      "135309": 5,
+      "135332": 3,
+      "135333": 3,
+      "135338": 1,
+      "135340": 5,
+      "135341": 2,
+      "135342": 2,
+      "135345": 2
+     }
+    },
+    {
+     "active": false,
      "name": "Arcane",
      "points": {
       "Arcane": 32,
@@ -12525,35 +12560,6 @@
       "135342": 2,
       "135343": 5,
       "145958": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Frost",
-     "points": {
-      "Frost": 33,
-      "Arcane": 18
-     },
-     "taken": {
-      "135292": 1,
-      "135295": 3,
-      "135296": 1,
-      "135298": 2,
-      "135299": 1,
-      "135300": 2,
-      "135301": 3,
-      "135302": 3,
-      "135305": 2,
-      "135306": 3,
-      "135307": 5,
-      "135308": 3,
-      "135309": 4,
-      "135333": 3,
-      "135337": 2,
-      "135339": 1,
-      "135340": 5,
-      "135342": 2,
-      "135343": 5
      }
     }
    ],
@@ -20524,7 +20530,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T01:00:19.114Z",
+    "at": "2026-12-20T01:18:21.942Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24242,7 +24248,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T01:00:19.114Z",
+    "at": "2026-12-20T01:18:21.942Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25616,7 +25622,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T01:00:19.114Z",
+    "at": "2026-12-20T01:18:21.942Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29146,7 +29152,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T01:00:19.114Z",
+    "at": "2026-12-20T01:18:21.942Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36609,7 +36615,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T01:00:19.114Z",
+    "at": "2026-12-20T01:18:21.942Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37386,7 +37392,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T01:00:19.114Z",
+    "at": "2026-12-20T01:18:21.942Z",
     "gear": [
      {
       "slot": "HEAD",
