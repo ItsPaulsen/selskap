@@ -756,8 +756,8 @@ function wantedSection(itemId) {
   const needs = wantedBy(table, loot, itemId).filter(({ cell }) => !cell.has).sort(byNeed);
   const list = needs.length ? needs : takers(table, loot, itemId);
   // Headed by what the number is (user, 2026-12-19): "BiS for" (the game's word, as the grid's) and
-  // "Bedre for" (Norwegian, the user's pick over "Upgrade for")
-  const head = `<h3 class="sheet-sub">${needs.length ? 'BiS for' : 'Bedre for'}</h3>`;
+  // "God for" (Norwegian; the user's pick over "Upgrade for" and "Bedre for", 2026-12-20)
+  const head = `<h3 class="sheet-sub">${needs.length ? 'BiS for' : 'God for'}</h3>`;
   if (!list.length) return `${head}<p class="sheet-note">Ingen trenger den.</p>`;
   // One number a row, the one the list goes by (user, 2026-12-19): BiS pieces (0/12) where it's
   // someone's BiS, the upgrade % where it's no one's
