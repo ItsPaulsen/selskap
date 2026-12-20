@@ -464,6 +464,8 @@ function renderSuggest() {
   // Only once there's something to go by (2 letters), not on focus or right after clearing
   const hits = document.activeElement === input && input.value.trim().length >= SUGGEST_FROM ? suggestions(input.value) : [];
   input.setAttribute('aria-expanded', String(hits.length > 0));
+  // A list icon's tooltip goes with the list it was on, as it's redrawn or closed
+  if (list.matches(':popover-open') && list.querySelector('.icon[data-item]') && $('#item-pop').matches(':popover-open')) $('#item-pop').hidePopover();
   if (!hits.length) {
     if (list.matches(':popover-open')) list.hidePopover();
     return;
@@ -478,7 +480,7 @@ function renderSuggest() {
   list.innerHTML = hits.map((t, i) => {
     const it = item(t.item);
     return `<button class="suggest${i === 0 ? ' is-active' : ''}" type="button" role="option" tabindex="-1" data-suggest="${t.item}">
-      <span class="icon q-${quality(it)}${tintClass(it)}"${iconStyle(it.icon)}></span>
+      <span class="icon q-${quality(it)}${tintClass(it)}" data-item="${t.item}"${iconStyle(it.icon)}></span>
       <span class="suggest__name t-${quality(it)}">${esc(it.name)}</span>
       ${!t.need ? ''
     : twice.has(it.name)
@@ -1326,10 +1328,25 @@ async function init() {
   itemTips({
     root: $('#loot'),
     pop: $('#item-pop'),
-    target: (e) => e.target.closest?.('[data-item]:not(.cell)'),
+    target: (e) => (e.target.closest?.('#grid-suggest') ? null : e.target.closest?.('[data-item]:not(.cell)')),
     content: tipContent,
     side: () => 'below',
     describes: () => false,
+  });
+  // The search list's icons (user, 2026-12-20), as everywhere: beside the list (right, else
+  // left), so the panel covers none of the other results. The row itself only marks the row
+  itemTips({
+    root: $('#grid-suggest'),
+    pop: $('#item-pop'),
+    target: (e) => e.target.closest?.('.icon[data-item]'),
+    content: tipContent,
+    side: () => 'right',
+    describes: () => false,
+    rect: (icon) => {
+      const list = $('#grid-suggest').getBoundingClientRect();
+      const i = icon.getBoundingClientRect();
+      return { left: list.left, right: list.right, top: i.top, bottom: i.bottom, width: list.width };
+    },
   });
   // In the sheet too (the target list and the title's icon): to its left, over the page
   itemTips({

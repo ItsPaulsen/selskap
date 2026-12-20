@@ -170,7 +170,9 @@ export async function openSheetFor(sheet, icon, { quality, name, url, pending })
 // whether the icon gets aria-describedby (not for icons hidden from screen readers);
 // onMouseOver: every mouse pointerover, for prefetching; tap: touch screens show it on a tap
 // too (where there's no sheet for it)
-export function itemTips({ root, pop, target, content, side, describes = () => true, onMouseOver, tap = false }) {
+// rect: what the panel is placed beside, the icon's box by default (the search list: the list's
+// sides at the icon's height, so it covers no other result)
+export function itemTips({ root, pop, target, content, side, describes = () => true, onMouseOver, tap = false, rect = (icon) => icon.getBoundingClientRect() }) {
   const PAD = 8;
   const GAP = 8;
   const body = pop.querySelector('.item-tip');
@@ -178,7 +180,7 @@ export function itemTips({ root, pop, target, content, side, describes = () => t
   let current = null;
 
   const place = (icon) => {
-    const t = icon.getBoundingClientRect();
+    const t = rect(icon);
     const w = pop.offsetWidth;
     const h = pop.offsetHeight;
     // The page's visible area: without the scrollbar, which innerWidth counts
