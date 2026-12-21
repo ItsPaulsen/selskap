@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-21T19:19:07.004Z",
- "checkedAt": "2026-12-21T19:19:07.004Z",
+ "updatedAt": "2026-12-21T20:18:43.577Z",
+ "checkedAt": "2026-12-21T20:18:43.577Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -813,7 +813,7 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 53,
+     "avg": 56.8,
      "best": [
       null,
       66,
@@ -821,7 +821,7 @@
       40,
       44,
       null,
-      35,
+      58,
       50,
       null
      ],
@@ -4515,7 +4515,7 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 79.3,
+     "avg": 79.7,
      "best": [
       null,
       90,
@@ -4523,7 +4523,7 @@
       55,
       82,
       null,
-      54,
+      56,
       95,
       null
      ],
@@ -4866,12 +4866,6 @@
      "icon": "135427"
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 11122,
-     "since": "2026-12-21T03:18:17.642Z"
-    }
-   },
    "ilvl": 53,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/61/21791037-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/61/21791037-avatar.jpg",
@@ -4987,45 +4981,45 @@
    "gear": [
     {
      "slot": "CHEST",
-     "id": 6129,
-     "name": "Acolyte's Robe",
-     "quality": "POOR",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 1,
-     "modelSlot": 20,
-     "icon": "132657",
-     "display": 10073
-    },
-    {
-     "slot": "WAIST",
-     "id": 3363,
-     "name": "Frayed Belt",
-     "quality": "POOR",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 3,
-     "modelSlot": 6,
-     "icon": "132493",
-     "display": 10061
-    },
-    {
-     "slot": "LEGS",
-     "id": 14090,
-     "name": "Beaded Britches of the Sorcerer",
+     "id": 5420,
+     "name": "Banshee Armor",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": null,
+     "ilvl": 14,
+     "modelSlot": 5,
+     "icon": "135011",
+     "display": 7898
+    },
+    {
+     "slot": "WAIST",
+     "id": 6477,
+     "name": "Grassland Sash",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "modelSlot": 6,
+     "icon": "132491",
+     "display": 10091
+    },
+    {
+     "slot": "LEGS",
+     "id": 5310,
+     "name": "Sea Dog Britches",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
      "modelSlot": 7,
      "icon": "134582",
      "display": 7533
@@ -5047,33 +5041,33 @@
     },
     {
      "slot": "WRIST",
-     "id": 6062,
-     "name": "Heavy Cord Bracers",
-     "quality": "COMMON",
+     "id": 14148,
+     "name": "Crystalline Cuffs",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 10,
+     "ilvl": 18,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 12743
+     "icon": "132612",
+     "display": 11501
     },
     {
      "slot": "HANDS",
-     "id": 1377,
-     "name": "Frayed Gloves",
-     "quality": "POOR",
+     "id": 3308,
+     "name": "Barbaric Cloth Gloves",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 3,
+     "ilvl": null,
      "modelSlot": 10,
      "icon": "132952",
-     "display": 11051
+     "display": 11061
     },
     {
      "slot": "FINGER_1",
@@ -5105,19 +5099,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 281274,
-     "name": "Makeshift Stormcaller",
-     "quality": "UNCOMMON",
+     "id": 15444,
+     "name": "Staff of Orgrimmar",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 11,
+     "ilvl": 18,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135151",
-     "display": 20389
+     "icon": "135225",
+     "display": 28228
     },
     {
      "slot": "RANGED",
@@ -5138,17 +5132,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/129/196312449-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 11"
+    "trees": "Affliction 17"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 11
+      "Affliction": 17
      },
      "taken": {
-      "135449": 1,
+      "135444": 1,
+      "135445": 1,
+      "135447": 1,
+      "135449": 3,
+      "135450": 1,
       "135452": 1,
       "135453": 2,
       "135454": 2,
@@ -6184,13 +6182,13 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 65.7,
+     "avg": 73.9,
      "best": [
       72,
       69,
-      55,
-      null,
-      null,
+      56,
+      95,
+      75,
       null,
       null,
       null,
@@ -6198,10 +6196,10 @@
      ],
      "kills": [
       2,
+      2,
+      2,
       1,
       1,
-      0,
-      0,
       0,
       0,
       0,
@@ -6210,7 +6208,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T19:19:06.312Z",
+    "at": "2026-12-21T20:18:42.943Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -8290,13 +8288,13 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 94.2,
+     "avg": 93,
      "best": [
       93,
-      92,
       97,
-      null,
-      null,
+      97,
+      90,
+      86,
       null,
       null,
       null,
@@ -8304,10 +8302,10 @@
      ],
      "kills": [
       2,
+      2,
+      2,
       1,
       1,
-      0,
-      0,
       0,
       0,
       0,
@@ -14642,18 +14640,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 253887,
-     "name": "Novice Ardent's Sash",
-     "quality": "RARE",
+     "id": 7055,
+     "name": "Crimson Silk Belt",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 35,
      "modelSlot": 6,
-     "icon": "236918",
-     "display": 715237
+     "icon": "132493",
+     "display": 5804
     },
     {
      "slot": "LEGS",
@@ -14831,17 +14829,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/244/11111924-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 27"
+    "trees": "Affliction 28"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 27
+      "Affliction": 28
      },
      "taken": {
-      "135441": 2,
+      "135441": 3,
       "135442": 2,
       "135443": 1,
       "135445": 2,
@@ -17286,24 +17284,24 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 71.7,
+     "avg": 79.7,
      "best": [
-      80,
+      87,
       86,
       88,
       38,
-      64,
+      97,
       null,
       null,
       null,
       null
      ],
      "kills": [
+      2,
       1,
       1,
       1,
-      1,
-      1,
+      2,
       0,
       0,
       0,
@@ -20736,7 +20734,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T19:19:06.312Z",
+    "at": "2026-12-21T20:18:42.943Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22103,7 +22101,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T19:19:06.312Z",
+    "at": "2026-12-21T20:18:42.943Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24048,7 +24046,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T19:19:06.312Z",
+    "at": "2026-12-21T20:18:42.943Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25395,13 +25393,13 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 85.1,
+     "avg": 62.8,
      "best": [
       86,
       70,
       97,
-      null,
-      null,
+      31,
+      27,
       null,
       null,
       null,
@@ -25409,10 +25407,10 @@
      ],
      "kills": [
       2,
+      2,
+      2,
       1,
       1,
-      0,
-      0,
       0,
       0,
       0,
@@ -29217,7 +29215,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T19:19:06.312Z",
+    "at": "2026-12-21T20:18:42.943Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36970,13 +36968,13 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 85.1,
+     "avg": 92.3,
      "best": [
       94,
+      95,
+      90,
       87,
-      73,
-      null,
-      null,
+      93,
       null,
       null,
       null,
@@ -36984,10 +36982,10 @@
      ],
      "kills": [
       2,
+      2,
+      2,
       1,
       1,
-      0,
-      0,
       0,
       0,
       0,
@@ -36996,7 +36994,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T19:19:06.312Z",
+    "at": "2026-12-21T20:18:42.943Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37774,7 +37772,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T19:19:06.312Z",
+    "at": "2026-12-21T20:18:42.943Z",
     "gear": [
      {
       "slot": "HEAD",
