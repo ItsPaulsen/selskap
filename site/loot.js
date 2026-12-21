@@ -35,7 +35,7 @@ const PHASE_KEY = 'loot-phase';
 
 // byBis: the grid furthest along first (the Score heading turned on), else by armour and class
 // (the default, user 2026-12-17: plate, mail, leather, cloth, as officers read loot)
-// status: the chip picked under the search ('' for all, 'competition', 'override'; while raiding)
+// status: the chip picked under the search ('' for all, 'competition'; while raiding)
 const state = { phase: null, search: '', status: '', byBis: false, lockoutOpen: false };
 // Classes by armour, so those who compete for the same pieces sit together: warrior, paladin,
 // hunter, shaman, rogue, druid, mage, warlock, priest; by name within a class
@@ -301,7 +301,7 @@ function renderCell(row, c, hit = false) {
 }
 
 // Loot Council: the slot's target, framed in its status's colour (status bar); an officer's
-// pick looks as any (Endret's chip finds them). No target: a field square, a button for an
+// pick looks as any. No target: a field square, a button for an
 // officer to pick one
 function targetCell(row, c, hit) {
   if (!c.item) {
@@ -317,13 +317,12 @@ function targetCell(row, c, hit) {
   // Not from the raids (crafted, a dungeon drop, a quest): theirs to get, not the council's, so
   // an empty slot's square rather than an icon that reads as one they have (user, 2026-12-19).
   // Still a button: the sheet shows the item. An officer's pick too (user, 2026-12-21: only
-  // council loot shows); is-override keeps it in Endret's filter, as any changed cell (no dot:
-  // the chip shows them)
+  // council loot shows)
   if (c.own) {
-    return `<td class="g-cell"><button class="cell cell--none${c.override ? ' is-override' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ikke fra raid`)}"></button></td>`;
+    return `<td class="g-cell"><button class="cell cell--none" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ikke fra raid`)}"></button></td>`;
   }
   // A token tinted by its class group (token-tint-0 to 2), so who competes reads down the column
-  return `<td class="g-cell"><button class="cell cell--target cell--${c.status}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}${STATUS[c.status] ? `, ${STATUS[c.status].toLowerCase()}` : ''}`)}"><span class="icon${token ? ` token-tint-${token.group}` : ''}"${iconStyle(icon)}></span></button></td>`;
+  return `<td class="g-cell"><button class="cell cell--target cell--${c.status}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}${STATUS[c.status] ? `, ${STATUS[c.status].toLowerCase()}` : ''}`)}"><span class="icon${token ? ` token-tint-${token.group}` : ''}"${iconStyle(icon)}></span></button></td>`;
 }
 
 // ── Item search and armour filter ──────────────────────────────────────────
@@ -349,10 +348,9 @@ const inGrid = (r) => (raiding() ? Boolean(r.set) && r.set.phase >= state.phase 
 // What the grid says when no one has the status bar's colour
 const STATUS_EMPTY = {
   competition: 'Ingen konkurrerer om noe.',
-  override: 'Ingen BiS er endret ennå.',
 };
-// A cell in the status bar's colour (Endret is the officer's mark, the others a cell's status)
-const inStatus = (c) => (state.status === 'override' ? Boolean(c.override) : c.status === state.status);
+// A cell with the picked chip's status
+const inStatus = (c) => c.status === state.status;
 // With a colour picked, only the raiders who have one of it
 const shownRows = () => {
   // A raider waiting for a raid list shows no items, so only while nothing narrows the grid
@@ -406,17 +404,17 @@ const raidCell = (r) => (r.raidBis.of
 // (user, 2026-12-18)
 
 // The chips under the search, while raiding (user, 2026-12-18: in place of the armour chips
-// and the floating status bar): all, Konkurranse (contested items lit, the rest dimmed, rivals
-// under each other) and Endret (an officer's targets). A chip with nothing to show drops out,
-// unless it's the one picked
-const STATUS_CHIPS = [['', 'Alle'], ['competition', 'Konkurranse'], ['override', 'Endret']];
+// and the floating status bar): all and Konkurranse (contested items lit, the rest dimmed,
+// rivals under each other); no Endret (user, 2026-12-21). A chip with nothing to show drops
+// out, unless it's the one picked
+const STATUS_CHIPS = [['', 'Alle'], ['competition', 'Konkurranse']];
 function renderStatusChips() {
   const root = $('#status-chips');
   const hits = table.rows.filter((r) => inGrid(r) && searchMatch(r));
   root.hidden = !raiding() || !hits.length;
   if (root.hidden) return;
   root.innerHTML = STATUS_CHIPS.map(([value, label]) => {
-    const some = !value || hits.some((r) => r.cells.some((c) => (value === 'override' ? c.override : c.status === value)));
+    const some = !value || hits.some((r) => r.cells.some((c) => c.status === value));
     if (!some && value !== state.status) return '';
     return `<button class="chip" type="button" data-status="${value}" aria-pressed="${state.status === value}">${label}</button>`;
   }).join('');

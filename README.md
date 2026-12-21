@@ -92,7 +92,7 @@ Still to do, once each exists:
   `site/data/wcl.json`). Actions → *WCL query* runs one GraphQL query with the repo's keys.
 - **Loot Council:** back on `/loot` since 17 Dec 2026 (it was *Pre-BiS* while the guild geared up
   from dungeons): targets from WoWSims' raid BiS lists, what they have dimmed, the Konkurranse
-  and Endret chips, and Endre mål. No awarding on the page: the fetch sees who got what. Specs
+  chip, and Endre BiS (the pencil in a cell's sheet). No awarding on the page: the fetch sees who got what. Specs
   without a raid list join by themselves as WoWSims adds them. `lootZones` adds raids whose drops are
   officer loot without parses on the site (`["Onyxia's Lair"]`, by WoWSims' name); `"loot": false` on
   a `raidZones` entry keeps its parses but not its loot (Barrow Deeps: only Hyjal Summit is raided together). Specs WoWSims
