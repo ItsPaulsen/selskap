@@ -1020,7 +1020,9 @@ function renderSheet() {
   // BiS for), whose cell it is first in the facts (not lit in the list: the user's pick); changing it is a step of its own, behind the
   // pencil by the close button, for officers, while the target can change (not had, unless an
   // officer chose it; the current phase)
-  const canChange = canEdit(row) && currentPhase() && (!c.has || c.override);
+  // A slot whose BiS isn't council loot (an empty square) can always change, had or not (user,
+  // 2026-12-21): officers set a raid item there to chase
+  const canChange = canEdit(row) && currentPhase() && (!c.has || c.override || c.own);
   if (sheetAt.edit && canChange) {
     renderEditStep(row, c, title, body);
     return;
