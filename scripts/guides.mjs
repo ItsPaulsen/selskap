@@ -26,15 +26,22 @@ export const GUIDES = {
   // warlock folder: its set says so (variant), for the other warlock specs to leave it
   'specs/warlock/dps': { path: 'warlock/affliction', variant: 'aff' },
   'specs/warrior/protection': 'warrior/protection',
-  'specs/druid/feralcat': 'druid/feral/bis-gear-dps',
+  // Feral DPS from wowtbc.gg's list, the one our feral plays by (user, 2026-12-21), not Wowhead's
+  'specs/druid/feralcat': { site: 'wowtbc', path: 'feral-dps-druid' },
   'specs/druid/feralbear': 'druid/feral/bis-gear-tank',
 };
 const guideOf = (folder) => (typeof GUIDES[folder] === 'string' ? { path: GUIDES[folder] } : GUIDES[folder]);
-// "druid/balance" is the page druid/balance/bis-gear; a full page name (feral's two) as it is
-const guideUrl = (game, path) => `https://www.wowhead.com/${game}/guide/classes/${/bis-gear/.test(path) ? path : `${path}/bis-gear`}`;
+// "druid/balance" is the page druid/balance/bis-gear; a full page name (feral's two) as it is.
+// wowtbc.gg's lists: its WoW Forever section, by the list's name
+const WOWTBC_GAMES = { forever: 'warcraftforever' };
+const guideUrl = (game, { site, path }) => (site === 'wowtbc'
+  ? `https://wowtbc.gg/${WOWTBC_GAMES[game] || game}/bis-list/${path}/`
+  : `https://www.wowhead.com/${game}/guide/classes/${/bis-gear/.test(path) ? path : `${path}/bis-gear`}`);
+// The name the page shows for a list's source
+export const SITE_NAMES = { wowtbc: 'wowtbc.gg' };
 const DAY = 864e5;
 // How the guides are read: a new one rereads them at once (2: the gear table first; 3: more guides)
-const FORMAT = 3;
+const FORMAT = 4;
 
 // The slot index (WoWSims' order, as a set's items) each section heading is for, by its toc name;
 // rings and trinkets fill two. Weapons are decided after (weaponsOf)
@@ -125,6 +132,31 @@ export function guideSet(html) {
   return items.filter(Boolean).length >= 8 ? items : null;
 }
 
+// wowtbc.gg's list: a card per slot (id="head", "finger_1", "weapon"…) with the item's name only,
+// matched to the item data by name (the highest item level of a name, as a list's pick is the
+// best version). 17 IDs in WoWSims' slot order, or null when the page has lost its layout
+const WOWTBC_SLOTS = {
+  head: 0, neck: 1, shoulder: 2, back: 3, chest: 4, wrist: 5, hands: 6, waist: 7, legs: 8, feet: 9,
+  finger_1: 10, finger_2: 11, trinket_1: 12, trinket_2: 13, weapon: 14, main_hand: 14, off_hand: 15, relic: 16, ranged: 16,
+};
+const unescape = (s) => s.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+export function wowtbcSet(html, loot) {
+  const byName = new Map();
+  for (const [id, it] of Object.entries(loot.items)) {
+    const had = byName.get(it.name);
+    if (!had || (it.ilvl || 0) > (loot.items[had].ilvl || 0)) byName.set(it.name, Number(id));
+  }
+  const items = Array(17).fill(0);
+  for (const m of html.matchAll(/<div class="bis__card" id="([^"]+)">[\s\S]*?class="item__name[^"]*"[^>]*>([^<]+)</g)) {
+    const slot = WOWTBC_SLOTS[m[1]];
+    const id = byName.get(unescape(m[2]).trim());
+    if (slot == null) continue;
+    if (id) items[slot] = id;
+    else console.log(`::warning::wowtbc.gg's ${m[1]} pick "${unescape(m[2])}" isn't in the item data.`);
+  }
+  return items.filter(Boolean).length >= 8 ? items : null;
+}
+
 // Item data for guide picks WoWSims' item list doesn't have (Wowhead's tooltip: name, icon,
 // quality); their sources follow from wowsims.mjs's Wowhead lookups like any other item's
 const QUALITY = ['POOR', 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'];
@@ -147,11 +179,12 @@ export async function addGuides(loot, cfg, dataDir, { now = Date.now(), get = fe
   // Daily, and at once for a guide added since the last read or a change in how they're read
   if (!kept.at || now - Date.parse(kept.at) >= DAY || kept.format !== FORMAT || Object.keys(GUIDES).some((f) => !kept.sets[f])) {
     for (const folder of Object.keys(GUIDES)) {
-      const { path } = guideOf(folder);
-      const res = await get(guideUrl(cfg.wowhead, path), { headers: { 'User-Agent': 'Mozilla/5.0 (selskap roster)' } }).catch(() => null);
-      const items = res?.ok ? guideSet(await res.text()) : null;
+      const guide = guideOf(folder);
+      const res = await get(guideUrl(cfg.wowhead, guide), { headers: { 'User-Agent': 'Mozilla/5.0 (selskap roster)' } }).catch(() => null);
+      const html = res?.ok ? await res.text() : null;
+      const items = html && (guide.site === 'wowtbc' ? wowtbcSet(html, loot) : guideSet(html));
       if (items) kept.sets[folder] = items;
-      else console.log(`::warning::Wowhead's BiS guide for ${path} couldn't be read; keeping the last list.`);
+      else console.log(`::warning::The BiS list for ${guide.path} (${SITE_NAMES[guide.site] || 'Wowhead'}) couldn't be read; keeping the last list.`);
     }
     kept.at = new Date(now).toISOString();
     kept.format = FORMAT;
@@ -175,7 +208,10 @@ export async function addGuides(loot, cfg, dataDir, { now = Date.now(), get = fe
   }
   for (const [folder, items] of Object.entries(kept.sets)) {
     const spec = (loot.specs[folder] ||= { weights: null, sets: {} });
-    const set = { phase, variant: guideOf(folder)?.variant || '', source: 'wowhead', items };
+    // source 'wowhead': a guide's list (pickSet's guide rules), whichever site; site names
+    // another site than Wowhead's for the page's labels
+    const site = SITE_NAMES[guideOf(folder)?.site];
+    const set = { phase, variant: guideOf(folder)?.variant || '', source: 'wowhead', ...(site && { site }), items };
     if (JSON.stringify(spec.sets.wowhead) !== JSON.stringify(set)) { spec.sets.wowhead = set; changed = true; }
     for (const id of items) {
       if (id && !loot.items[id] && await addItem(loot, id, cfg.wowhead, get)) changed = true;

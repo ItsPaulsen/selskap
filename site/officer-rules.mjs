@@ -77,10 +77,16 @@ export function gearSpec(m) {
 // Whether Blizzard's spec (the active talents) is the raider's role: a healer in a healing tree
 // (Holy, Discipline, Restoration), a tank in a tanking one (Protection, Guardian), a dps in any
 // other. False without a role
+// A spec in roles also keeps its side of the gear (user, 2026-12-21): a Survival hunter (melee)
+// playing Beast Mastery (ranged) is out of it, as their gear is another's; Fury in Arms, or
+// Affliction in Demonology, isn't (the same gear)
+const MELEE_TREES = new Set(['Arms', 'Fury', 'Retribution', 'Enhancement', 'Combat', 'Assassination', 'Subtlety', 'Feral', 'Feral Combat', 'Survival']);
 export function inRole(m, config = {}) {
   const role = roleOf(m, config);
   if (!role || !m.spec?.name) return false;
-  return treeRole(m.spec.name) === role;
+  if (treeRole(m.spec.name) !== role) return false;
+  const set = config.roles?.[m.name];
+  return role !== 'dps' || ROLES.includes(set) || MELEE_TREES.has(set) === MELEE_TREES.has(m.spec.name);
 }
 // The gear last seen in their role (m.roleGear from the fetch: { at, gear }) for a raider in
 // another spec now (a healer farming as feral, an elemental shaman healing a dungeon) or in a

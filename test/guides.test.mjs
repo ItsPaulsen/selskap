@@ -38,3 +38,17 @@ test('a guide\'s gear table (its first set tab) wins over the per-slot sections'
   assert.deepEqual(set.slice(0, 10), [500, 501, 502, 503, 504, 505, 506, 507, 508, 509]);
   assert.ok(!set.includes(999) && !set.includes(888) && !set.includes(111));
 });
+
+test("wowtbc.gg's list: a card per slot, matched by name (the highest item level)", async () => {
+  const { wowtbcSet } = await import('../scripts/guides.mjs');
+  const card = (slot, name) => `<div class="bis__card" id="${slot}"><div class="item__name epic" role="button">${name}</div></div>`;
+  const slots = ['head', 'neck', 'shoulder', 'back', 'chest', 'wrist', 'hands', 'waist'];
+  const items = Object.fromEntries(slots.map((s, i) => [100 + i, { name: `${s} item`, ilvl: 70 }]));
+  items[200] = { name: 'head item', ilvl: 60 };
+  items[300] = { name: "Blackhand's Breadth", ilvl: 63 };
+  const html = slots.map((s) => card(s, `${s} item`)).join('') + card('trinket_1', 'Blackhand&#x27;s Breadth');
+  const set = wowtbcSet(html, { items });
+  assert.equal(set[0], 100);
+  assert.equal(set[7], 107);
+  assert.equal(set[12], 300);
+});

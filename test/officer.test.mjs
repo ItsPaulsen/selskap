@@ -259,3 +259,11 @@ test('role gear: kept for a raider out of role or in a PvP set', async () => {
   // In role, but in PvP gear: still the gear from before it
   assert.equal(outOfRoleGear({ ...dps, pvpGear: true }, { roles: { A: 'Fury' } }), saved);
 });
+
+test('inRole: a pinned melee spec in a ranged one is out of role (its gear kept); same side stays in', async () => {
+  const { inRole } = await import('../site/officer-rules.mjs');
+  const config = { roles: { Henth: 'Survival', Tore: 'Fury' } };
+  assert.equal(inRole({ name: 'Henth', spec: { name: 'Beast Mastery' } }, config), false);
+  assert.equal(inRole({ name: 'Henth', spec: { name: 'Survival' } }, config), true);
+  assert.equal(inRole({ name: 'Tore', spec: { name: 'Arms' } }, config), true);
+});

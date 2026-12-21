@@ -664,7 +664,7 @@ const gridRow = (r, hits) => `
         <th class="g-name" scope="row"${r.set ? '' : ' title="Ingen BiS fra WoWSims for denne specen"'}>
           <span class="g-who"><span class="g-who__name"${nameStyle(r.member)}>${esc(r.member.name)}</span></span>
         </th>
-        ${waiting(r) ? `<td class="g-wait" colspan="${SLOT_SHORT.length}">Venter på BiS-liste fra ${r.set?.source === 'wowhead' ? 'Wowhead' : 'WoWSims'}</td>` : lined(r).map((c) => renderCell(r, c, hits?.has(c))).join('')}
+        ${waiting(r) ? `<td class="g-wait" colspan="${SLOT_SHORT.length}">Venter på BiS-liste fra ${r.set?.source === 'wowhead' ? r.set.site || 'Wowhead' : 'WoWSims'}</td>` : lined(r).map((c) => renderCell(r, c, hits?.has(c))).join('')}
         <td class="g-num">${bisCell(r)}</td>
       </tr>`;
 // While raiding, a list with no raid items is a pre-raid one WoWSims hasn't followed up yet: one
@@ -1043,7 +1043,8 @@ function renderSheet() {
 // pick from. A pick goes back to the item view, now for the new target
 function renderEditStep(row, c, title, body) {
   title.innerHTML = `<button class="sheet-back" type="button" aria-label="Tilbake" data-sheet-back>${tabler('chevronLeft', 'sheet-back__icon')}</button><span>Endre BiS</span>`;
-  const from = c.override ? 'Offiser' : row.set.source === 'wowhead' ? 'Wowhead · BiS-guide' : `WoWSims · ${row.set.file.replace(/[_/.-]+/g, ' ')}`;
+  // A guide's list: its site (wowtbc.gg's for feral DPS), else Wowhead's guide
+  const from = c.override ? 'Offiser' : row.set.source === 'wowhead' ? (row.set.site ? `${row.set.site} · BiS-liste` : 'Wowhead · BiS-guide') : `WoWSims · ${row.set.file.replace(/[_/.-]+/g, ' ')}`;
   body.innerHTML = `
     <dl class="facts">
       ${whoFact(row.member)}
