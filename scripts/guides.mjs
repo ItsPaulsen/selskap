@@ -30,7 +30,8 @@ export const GUIDES = {
   'specs/warlock/dps': { site: 'wowtbc', path: 'affliction-warlock', variant: 'aff' },
   // Feral DPS from wowtbc.gg's list, the one our feral plays by (user, 2026-12-21), not Wowhead's
   'specs/druid/feralcat': { site: 'wowtbc', path: 'feral-dps-druid' },
-  'specs/druid/feralbear': 'druid/feral/bis-gear-tank',
+  // Feral tank from wowtbc.gg too (user, 2026-12-21)
+  'specs/druid/feralbear': { site: 'wowtbc', path: 'feral-tank-druid' },
 };
 const guideOf = (folder) => (typeof GUIDES[folder] === 'string' ? { path: GUIDES[folder] } : GUIDES[folder]);
 // "druid/balance" is the page druid/balance/bis-gear; a full page name (feral's two) as it is.

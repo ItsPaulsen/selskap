@@ -146,7 +146,8 @@ const FOREVER = {
     Balance: { folder: 'specs/druid/balance' },
     // wowtbc.gg's list first, even once WoWSims has a raid list (user, 2026-12-21)
     Feral: { folder: 'specs/druid/feralcat', guide: true },
-    Guardian: { folder: 'specs/druid/feralbear' },
+    // wowtbc.gg's list first, as feral DPS's (user, 2026-12-21)
+    Guardian: { folder: 'specs/druid/feralbear', guide: true },
     Restoration: { folder: 'specs/druid/restoration', guide: true },
   },
 };

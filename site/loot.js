@@ -36,7 +36,8 @@ const PHASE_KEY = 'loot-phase';
 // byBis: the grid furthest along first (the Score heading turned on), else by armour and class
 // (the default, user 2026-12-17: plate, mail, leather, cloth, as officers read loot)
 // status: the chip picked under the search ('' for all, 'competition'; while raiding)
-const state = { phase: null, search: '', status: '', byBis: false, lockoutOpen: false };
+// raid: the raid menu's pick ('' the main raids, else a raidZones name with "loot": false)
+const state = { phase: null, search: '', status: '', byBis: false, lockoutOpen: false, raid: '' };
 // Classes by armour, so those who compete for the same pieces sit together: warrior, paladin,
 // hunter, shaman, rogue, druid, mage, warlock, priest; by name within a class
 const CLASS_ORDER = [1, 2, 3, 7, 4, 11, 8, 9, 5];
@@ -135,7 +136,15 @@ function sourceText(it, withToken = true) {
 }
 
 // ── Data ───────────────────────────────────────────────────────────────────
-const rulesConfig = () => ({ ...config, gearMinLevel: roster.gearMinLevel, faction: roster.guild?.faction });
+// The raid menu's pick (user, 2026-12-21): a raid left out of the council's loot ("loot":
+// false, Barrow Deeps) in place of the main ones, for the grid, tokens, BiS count, search and
+// note alike. The front page and the fetch keep config.json's
+const raidConfig = () => (!state.raid ? config : {
+  ...config,
+  raidZones: (config.raidZones || []).map((z) => (typeof z === 'object' ? { ...z, loot: z.name === state.raid } : { name: z, loot: false })),
+  lootZones: [],
+});
+const rulesConfig = () => ({ ...raidConfig(), gearMinLevel: roster.gearMinLevel, faction: roster.guild?.faction });
 
 // The item history, or null before the fetch has written one. A wrong key throws (the
 // password changed), a missing file doesn't
@@ -244,6 +253,28 @@ function phaseMenu() {
     onChange: (v) => {
       state.phase = Number(v);
       try { localStorage.setItem(PHASE_KEY, v); } catch { /* storage blocked */ }
+      rebuild();
+      render();
+    },
+  });
+}
+
+// The raid menu, beside the search while raiding (user, 2026-12-21): the main raids ("Hyjal +
+// Onyxia", the default each visit, not kept) or one left out of the council's loot (Barrow
+// Deeps). Only where there's such a raid. Names shortened as said aloud (Hyjal, Onyxia)
+const shortRaid = (name) => name.replace(/^The /, '').replace(/'s Lair$/, '').replace(/ Summit$/, '');
+function raidMenu() {
+  const others = (config.raidZones || []).filter((z) => z?.loot === false).map((z) => z.name);
+  $('#raid-menu').hidden = !raiding() || !others.length;
+  if ($('#raid-menu').hidden) return;
+  const main = [...(config.raidZones || []).filter((z) => z?.loot !== false).map((z) => z?.name ?? z), ...(config.lootZones || [])];
+  menu($('#raid-menu'), {
+    label: 'Raid',
+    value: state.raid,
+    compactIcon: 'flag',
+    options: [{ value: '', label: main.map(shortRaid).join(' + ') }, ...others.map((n) => ({ value: n, label: shortRaid(n) }))],
+    onChange: (v) => {
+      state.raid = v;
       rebuild();
       render();
     },
@@ -671,7 +702,11 @@ const gridRow = (r, hits) => `
 // While raiding, a list with no raid items is a pre-raid one WoWSims hasn't followed up yet: one
 // line across the slots says so, in place of gear that isn't what the council hands out (user,
 // 2026-12-19). It fills in by itself once WoWSims has a raid list for the spec
-const waiting = (r) => raiding() && !r.raidBis.of;
+// Raid items from any of the guild's raids, not only the menu's pick: a list with none of
+// Barrow Deeps' items isn't waiting for one (it shows as empty squares there)
+const allRaids = () => raidZones(loot, { ...config, raidZones: (config.raidZones || []).map((z) => (typeof z === 'object' ? { ...z, loot: true } : z)) });
+const waiting = (r) => raiding() && !r.raidBis.of
+  && (!state.raid || !r.cells.some((c) => c.item && !isOwn(item(c.item), allRaids(), raidToken(loot.source.repo, c.item))));
 
 // No BiS from WoWSims for anyone (a game it doesn't cover yet, or a repo loot-specs.mjs has no
 // table for): say so over the grid, and that targets can be picked by hand
@@ -692,7 +727,8 @@ const TOKEN_TINTS = [['Rosa', 'Warrior, Shaman, Warlock'], ['Turkis', 'Paladin, 
 // The raids whose loot the council hands out, by config.json's names ("Hyjal Summit eller
 // Onyxia's Lair"): raidZones without "loot": false, and lootZones
 const councilRaids = () => {
-  const names = [...(config.raidZones || []).filter((z) => z?.loot !== false).map((z) => z?.name ?? z), ...(config.lootZones || [])];
+  const { raidZones = [], lootZones = [] } = raidConfig();
+  const names = [...raidZones.filter((z) => z?.loot !== false).map((z) => z?.name ?? z), ...lootZones];
   return names.length > 1 ? `${names.slice(0, -1).join(', ')} eller ${names.at(-1)}` : names[0] || 'raidene';
 };
 // While raiding it says first what the empty squares are, where there are any (user, 2026-12-19:
@@ -1119,6 +1155,7 @@ async function reloadData() {
   // A new phase in WoWSims' lists: the menu offers it (the chosen one stays while it's there)
   if (!(raiding() ? raidPhases() : loot.phases).includes(state.phase)) state.phase = actingPhase();
   phaseMenu();
+  raidMenu();
   redraw();
 }
 
@@ -1218,6 +1255,7 @@ async function init() {
   // Pre-BiS shows the pre-raid lists whatever was picked before (the menu is hidden)
   state.phase = raiding() && raidPhases().includes(saved) ? saved : actingPhase();
   phaseMenu();
+  raidMenu();
   gridSearchInit();
   // An old link to the item dropped view (?drop): the page has one view now
   if (location.search === '?drop') history.replaceState(null, '', location.pathname);
