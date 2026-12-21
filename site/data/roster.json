@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-20T23:18:41.338Z",
- "checkedAt": "2026-12-20T23:18:41.338Z",
+ "updatedAt": "2026-12-21T00:18:58.829Z",
+ "checkedAt": "2026-12-21T00:18:58.829Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -847,7 +847,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T23:18:40.551Z",
+    "at": "2026-12-21T00:18:58.159Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -3454,6 +3454,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 260308,
+     "name": "Hyjal Postal Clasp",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 58,
+     "icon": "959837"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 13968,
      "name": "Eye of the Beast",
      "quality": "RARE",
@@ -3464,19 +3477,6 @@
      "set": null,
      "ilvl": 63,
      "icon": "133441"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 22268,
-     "name": "Draconic Infused Emblem",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 63,
-     "icon": "133442"
     },
     {
      "slot": "BACK",
@@ -3535,7 +3535,13 @@
      "icon": "135026"
     }
    ],
-   "ilvl": 64,
+   "held": {
+    "TRINKET_2": {
+     "id": 11122,
+     "since": "2026-12-21T00:18:12.637Z"
+    }
+   },
+   "ilvl": 63,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/162/5732258-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/162/5732258-avatar.jpg",
    "spec": {
@@ -6118,7 +6124,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T23:18:40.551Z",
+    "at": "2026-12-21T00:18:58.159Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -10491,18 +10497,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 15470,
-     "name": "Plainsguard Leggings",
-     "quality": "UNCOMMON",
+     "id": 9625,
+     "name": "Dual Reinforced Leggings",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": "Attack Power +4 and Armor +16",
      "enchantId": 8483,
      "set": null,
-     "ilvl": 29,
+     "ilvl": 37,
      "modelSlot": 7,
      "icon": "134583",
-     "display": 28290
+     "display": 25868
     },
     {
      "slot": "FEET",
@@ -10634,16 +10640,16 @@
     },
     {
      "slot": "AMMO",
-     "id": 2515,
-     "name": "Sharp Arrow",
+     "id": 2519,
+     "name": "Heavy Shot",
      "quality": "COMMON",
      "itemClass": 6,
-     "subclass": "Arrow",
+     "subclass": "Bullet",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 15,
-     "icon": "132382"
+     "icon": "132384"
     }
    ],
    "ilvl": null,
@@ -10651,17 +10657,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/154/76683674-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 29"
+    "trees": "Arms 30"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 29
+      "Arms": 30
      },
      "taken": {
-      "135475": 4,
+      "135475": 5,
       "135476": 1,
       "135478": 2,
       "135479": 2,
@@ -20544,7 +20550,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T23:18:40.551Z",
+    "at": "2026-12-21T00:18:58.159Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21910,7 +21916,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T23:18:40.551Z",
+    "at": "2026-12-21T00:18:58.160Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23855,7 +23861,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T23:18:40.551Z",
+    "at": "2026-12-21T00:18:58.160Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24130,18 +24136,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 252605,
-     "name": "Black Dragonscale Helm",
-     "quality": "EPIC",
+     "id": 272491,
+     "name": "Premier Chain Headguard",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 61,
+     "set": "Champion's Pursuit (2/6)",
+     "ilvl": 60,
      "modelSlot": 1,
-     "icon": "133077",
-     "display": 760282
+     "icon": "133071",
+     "display": 31184
     },
     {
      "slot": "NECK",
@@ -24158,18 +24164,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 18686,
-     "name": "Bone Golem Shoulders",
-     "quality": "RARE",
+     "id": 272533,
+     "name": "Premier General's Chain Shoulders",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 62,
+     "set": "Warlord's Pursuit (4/6)",
+     "ilvl": 68,
      "modelSlot": 3,
-     "icon": "135034",
-     "display": 4455
+     "icon": "135060",
+     "display": 32125
     },
     {
      "slot": "SHIRT",
@@ -24188,94 +24194,93 @@
     },
     {
      "slot": "CHEST",
-     "id": 252483,
-     "name": "Dawn Armor",
-     "quality": "EPIC",
-     "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "All Stats +3",
-     "enchantId": 928,
-     "set": null,
-     "ilvl": 61,
-     "modelSlot": 5,
-     "modelItem": 271753,
-     "icon": "132723",
-     "display": 735665
-    },
-    {
-     "slot": "WAIST",
-     "id": 272397,
-     "name": "Ranger's Belt",
-     "quality": "EPIC",
-     "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 60,
-     "modelSlot": 6,
-     "icon": "132514",
-     "display": 34646
-    },
-    {
-     "slot": "LEGS",
-     "id": 12903,
-     "name": "Legguards of the Chromatic Defier",
-     "quality": "EPIC",
+     "id": 272490,
+     "name": "Premier Chain Breastplate",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": "Attack Power +8 and Armor +32",
      "enchantId": 8488,
-     "set": null,
-     "ilvl": 62,
-     "modelSlot": 7,
-     "icon": "134583",
-     "display": 23403
+     "set": "Champion's Pursuit (2/6)",
+     "ilvl": 60,
+     "modelSlot": 5,
+     "icon": "132626",
+     "display": 30365
     },
     {
-     "slot": "FEET",
-     "id": 278444,
-     "name": "Boots of Emerald Lightning",
+     "slot": "WAIST",
+     "id": 272537,
+     "name": "Premier Legionnaire's Chain Girdle",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 72,
+     "ilvl": 68,
+     "modelSlot": 6,
+     "icon": "132503",
+     "display": 30364
+    },
+    {
+     "slot": "LEGS",
+     "id": 272532,
+     "name": "Premier General's Chain Legguards",
+     "quality": "EPIC",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Warlord's Pursuit (4/6)",
+     "ilvl": 70,
+     "modelSlot": 7,
+     "icon": "134668",
+     "display": 32120
+    },
+    {
+     "slot": "FEET",
+     "id": 272534,
+     "name": "Premier Centurion's Chain Sabatons",
+     "quality": "EPIC",
+     "itemClass": 4,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Warlord's Pursuit (4/6)",
+     "ilvl": 68,
      "modelSlot": 8,
-     "icon": "132546",
-     "display": 741891
+     "icon": "132587",
+     "display": 32124
     },
     {
      "slot": "WRIST",
-     "id": 18375,
-     "name": "Bracers of the Eclipse",
-     "quality": "RARE",
+     "id": 272535,
+     "name": "Premier Legionnaire's Chain Wristguards",
+     "quality": "EPIC",
      "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": "+9 Agility",
-     "enchantId": 7656,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 62,
+     "ilvl": 68,
      "modelSlot": 9,
-     "icon": "132606",
-     "display": 18331
+     "icon": "132615",
+     "display": 30362
     },
     {
      "slot": "HANDS",
-     "id": 278205,
-     "name": "Longwatch Handguards",
+     "id": 272536,
+     "name": "Premier Champion's Chain Gloves",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": "Agility +10",
      "enchantId": 8206,
-     "set": null,
-     "ilvl": 65,
+     "set": "Warlord's Pursuit (4/6)",
+     "ilvl": 68,
      "modelSlot": 10,
-     "icon": "132960",
-     "display": 741890
+     "icon": "132945",
+     "display": 32119
     },
     {
      "slot": "FINGER_1",
@@ -24405,43 +24410,22 @@
      "icon": "132382"
     }
    ],
-   "ilvl": 62,
+   "held": {
+    "TRINKET_2": {
+     "id": 274444,
+     "since": "2026-12-21T00:18:10.679Z"
+    }
+   },
+   "ilvl": 63,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/225/2522593-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/225/2522593-avatar.jpg",
    "spec": {
     "name": "Marksmanship",
-    "trees": "Marksmanship 33, Survival 13, Beast Mastery 5"
+    "trees": "Marksmanship 32, Survival 19"
    },
    "talents": [
     {
      "active": true,
-     "name": "Marksmanship",
-     "points": {
-      "Marksmanship": 33,
-      "Survival": 13,
-      "Beast Mastery": 5
-     },
-     "taken": {
-      "134422": 5,
-      "134452": 3,
-      "134457": 5,
-      "134461": 5,
-      "134462": 1,
-      "134463": 5,
-      "134464": 2,
-      "134466": 1,
-      "134467": 5,
-      "134469": 1,
-      "134470": 2,
-      "134472": 1,
-      "134473": 5,
-      "134474": 2,
-      "134476": 5,
-      "142622": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Marksmanship",
      "points": {
       "Marksmanship": 32,
@@ -24463,6 +24447,33 @@
       "134470": 2,
       "134472": 1,
       "134473": 5,
+      "134476": 5,
+      "142622": 3
+     }
+    },
+    {
+     "active": false,
+     "name": "Marksmanship",
+     "points": {
+      "Marksmanship": 33,
+      "Survival": 13,
+      "Beast Mastery": 5
+     },
+     "taken": {
+      "134422": 5,
+      "134452": 3,
+      "134457": 5,
+      "134461": 5,
+      "134462": 1,
+      "134463": 5,
+      "134464": 2,
+      "134466": 1,
+      "134467": 5,
+      "134469": 1,
+      "134470": 2,
+      "134472": 1,
+      "134473": 5,
+      "134474": 2,
       "134476": 5,
       "142622": 3
      }
@@ -25224,7 +25235,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T23:18:40.551Z",
+    "at": "2026-12-21T00:18:58.160Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27662,7 +27673,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T23:18:40.551Z",
+    "at": "2026-12-21T00:18:58.160Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29006,7 +29017,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T23:18:40.551Z",
+    "at": "2026-12-21T00:18:58.160Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -32461,33 +32472,33 @@
     },
     {
      "slot": "WAIST",
-     "id": 16975,
-     "name": "Warsong Sash",
-     "quality": "RARE",
+     "id": 6780,
+     "name": "Lilac Sash",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 27,
+     "ilvl": 36,
      "modelSlot": 6,
-     "icon": "132491",
-     "display": 9401
+     "icon": "132513",
+     "display": 11860
     },
     {
      "slot": "LEGS",
-     "id": 7046,
-     "name": "Azure Silk Pants",
+     "id": 7062,
+     "name": "Crimson Silk Pantaloons",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 28,
+     "ilvl": 39,
      "modelSlot": 7,
-     "icon": "134588",
-     "display": 12360
+     "icon": "134586",
+     "display": 4310
     },
     {
      "slot": "FEET",
@@ -32636,14 +32647,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/51/14052659-avatar.jpg",
    "spec": {
     "name": "Frost",
-    "trees": "Frost 31, Arcane 2"
+    "trees": "Frost 32, Arcane 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Frost",
      "points": {
-      "Frost": 31,
+      "Frost": 32,
       "Arcane": 2
      },
      "taken": {
@@ -32654,6 +32665,7 @@
       "135297": 1,
       "135298": 3,
       "135299": 1,
+      "135301": 1,
       "135302": 3,
       "135304": 3,
       "135307": 5,
@@ -35820,16 +35832,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 17774,
-     "name": "Mark of the Chosen",
+     "id": 2820,
+     "name": "Nifty Stopwatch",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
-     "icon": "133441"
+     "ilvl": 50,
+     "icon": "134376"
     },
     {
      "slot": "BACK",
@@ -36795,7 +36807,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T23:18:40.551Z",
+    "at": "2026-12-21T00:18:58.160Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37573,7 +37585,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-20T23:18:40.551Z",
+    "at": "2026-12-21T00:18:58.160Z",
     "gear": [
      {
       "slot": "HEAD",
