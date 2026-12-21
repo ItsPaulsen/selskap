@@ -669,9 +669,12 @@ export async function fillFromWowhead(loot, previous, game, get = fetch) {
 // "sourcemore" with names), as slimSources' sources: 1 crafted, 2 drop (the boss's name), 3
 // pvp, 4 quest (its name), 5 vendor (the NPC's). Wowhead turns away quick runs, so as the 3D
 // lookups (fetch.mjs): one a second, at most SOURCES_PER_RUN a run, stopping at the first
-// refusal; the rest come on later runs. Carried over from the last file, each item asked once
-// (`sourced`). Returns how many it asked about. `get` fetches a URL (for tests)
+// refusal; the rest come on later runs. Carried over from the last file (`sourced`: asked). An
+// item Wowhead had no source for yet (new items get theirs later: Gloves of Distant Self, user
+// 2026-12-21) is asked again after NO_SOURCE_RETRY (`unsourced`: when it was last asked).
+// Returns how many it asked about. `get` fetches a URL (for tests); now: the time (for tests)
 const SOURCES_PER_RUN = 60;
+const NO_SOURCE_RETRY = 3 * 864e5;
 export function parseWowheadSources(xml) {
   const frag = /<json>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/json>/.exec(xml || '')?.[1];
   if (!frag) return null;
@@ -692,24 +695,31 @@ export function parseWowheadSources(xml) {
     return null;
   }).filter(Boolean);
 }
-export async function fillSourcesFromWowhead(loot, previous, game, get = fetch) {
+export async function fillSourcesFromWowhead(loot, previous, game, get = fetch, now = Date.now()) {
   const kept = previous?.source?.repo === loot.source.repo ? previous : null;
   const sourced = new Set(kept?.sourced || []);
+  const unsourced = { ...(kept?.unsourced || {}) };
   for (const [id, it] of Object.entries(loot.items)) {
     if (!it.sources?.length && sourced.has(Number(id)) && kept.items[id]?.sources?.length) it.sources = kept.items[id].sources;
   }
-  const wanted = Object.keys(loot.items).filter((id) => !loot.items[id].sources?.length && !sourced.has(Number(id))).slice(0, SOURCES_PER_RUN);
+  // Not asked yet, or asked with no answer long enough ago (or before the date was kept)
+  const due = (id) => !sourced.has(Number(id)) || !(now - Date.parse(unsourced[id] || 0) < NO_SOURCE_RETRY);
+  const wanted = Object.keys(loot.items).filter((id) => !loot.items[id].sources?.length && due(id)).slice(0, SOURCES_PER_RUN);
   let asked = 0;
   for (const id of wanted) {
     const res = await get(`https://www.wowhead.com/${game || 'classic'}/item=${id}&xml`).catch(() => null);
     if (!res?.ok) break;
     const sources = parseWowheadSources(await res.text().catch(() => ''));
-    if (sources?.length) loot.items[id].sources = sources;
+    if (sources?.length) {
+      loot.items[id].sources = sources;
+      delete unsourced[id];
+    } else unsourced[id] = new Date(now).toISOString();
     sourced.add(Number(id));
     asked++;
     await new Promise((r) => setTimeout(r, 1000));
   }
   loot.sourced = [...sourced].filter((id) => loot.items[id]).sort((a, b) => a - b);
+  loot.unsourced = Object.fromEntries(Object.entries(unsourced).filter(([id]) => loot.items[id] && !loot.items[id].sources?.length));
   if (asked < wanted.length) console.log(`Wowhead stopped answering after ${asked} item sources: the rest wait for the next run.`);
   return asked;
 }

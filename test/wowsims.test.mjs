@@ -142,6 +142,9 @@ test("sources WoWSims lacks, from Wowhead's item data; asked once, kept after", 
   asked.length = 0;
   assert.equal(await fillSourcesFromWowhead(rebuilt, loot, 'forever', get), 0);
   assert.deepEqual([asked, rebuilt.items[1].sources[0].name], [[], 'Blackmaw Reclamation']);
+  // One Wowhead had no source for is asked again days later (new items get theirs late)
+  assert.equal(await fillSourcesFromWowhead(rebuilt, rebuilt, 'forever', get, Date.now() + 4 * 864e5), 1);
+  assert.deepEqual(asked, ['2']);
   // Wowhead refusing: stop, the rest wait
   const refused = { source: { repo: 'r' }, items: { 5: { name: 'x' } } };
   assert.equal(await fillSourcesFromWowhead(refused, null, 'forever', async () => ({ ok: false, status: 403 })), 0);
