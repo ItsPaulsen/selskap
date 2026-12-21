@@ -16,15 +16,18 @@ import fs from 'node:fs/promises';
 export const GUIDES = {
   'specs/shaman/elemental': 'shaman/elemental',
   'specs/druid/balance': 'druid/balance',
-  // Healers, for the Loot Council (user, 2026-12-19; the front page gives healers no %)
-  'specs/priest/healer': 'priest/holy',
-  'specs/paladin/holy': 'paladin/holy',
-  'specs/druid/restoration': 'druid/restoration',
-  'specs/shaman/restoration': 'shaman/restoration',
+  // Healers, for the Loot Council (user, 2026-12-19; the front page gives healers no %), from
+  // wowtbc.gg since 2026-12-21. Its lists put a legendary (Taldramir) on a card of its own
+  // before the weapon: only Restoration shaman takes it, the rest the weapons after it (user)
+  'specs/priest/healer': { site: 'wowtbc', path: 'holy-priest' },
+  'specs/paladin/holy': { site: 'wowtbc', path: 'holy-paladin' },
+  'specs/druid/restoration': { site: 'wowtbc', path: 'restoration-druid' },
+  'specs/shaman/restoration': { site: 'wowtbc', path: 'restoration-shaman', legendary: true },
   // Specs whose WoWSims lists have no raid items yet (user, 2026-12-19); a raid list wins while
-  // raiding (pickSet's usable), so WoWSims takes over once it has one. Affliction's shares the
-  // warlock folder: its set says so (variant), for the other warlock specs to leave it
-  'specs/warlock/dps': { path: 'warlock/affliction', variant: 'aff' },
+  // raiding (pickSet's usable), so WoWSims takes over once it has one (not Affliction's or
+  // feral's: wowtbc.gg's first, loot-specs.mjs guide). Affliction's shares the warlock folder:
+  // its set says so (variant), for the other warlock specs to leave it
+  'specs/warlock/dps': { site: 'wowtbc', path: 'affliction-warlock', variant: 'aff' },
   // Feral DPS from wowtbc.gg's list, the one our feral plays by (user, 2026-12-21), not Wowhead's
   'specs/druid/feralcat': { site: 'wowtbc', path: 'feral-dps-druid' },
   'specs/druid/feralbear': 'druid/feral/bis-gear-tank',
@@ -40,7 +43,7 @@ const guideUrl = (game, { site, path }) => (site === 'wowtbc'
 export const SITE_NAMES = { wowtbc: 'wowtbc.gg' };
 const DAY = 864e5;
 // How the guides are read: a new one rereads them at once (2: the gear table first; 3: more guides)
-const FORMAT = 4;
+const FORMAT = 5;
 
 // The slot index (WoWSims' order, as a set's items) each section heading is for, by its toc name;
 // rings and trinkets fill two. Weapons are decided after (weaponsOf)
@@ -139,7 +142,9 @@ const WOWTBC_SLOTS = {
   finger_1: 10, finger_2: 11, trinket_1: 12, trinket_2: 13, weapon: 14, main_hand: 14, off_hand: 15, relic: 16, ranged: 16,
 };
 const unescape = (s) => s.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
-export function wowtbcSet(html, loot) {
+// legendary: the list's legendary card (a two-hand staff) as the weapon, no off hand; else that
+// card is passed over for the weapons after it
+export function wowtbcSet(html, loot, { legendary = false } = {}) {
   const byName = new Map();
   for (const [id, it] of Object.entries(loot.items)) {
     const had = byName.get(it.name);
@@ -149,7 +154,15 @@ export function wowtbcSet(html, loot) {
   for (const m of html.matchAll(/<div class="bis__card" id="([^"]+)">[\s\S]*?class="item__name[^"]*"[^>]*>([^<]+)</g)) {
     const slot = WOWTBC_SLOTS[m[1]];
     const id = byName.get(unescape(m[2]).trim());
-    if (slot == null) continue;
+    if (m[1] === 'legendary' && legendary && id) {
+      items[MAIN_HAND] = id;
+      items[OFF_HAND] = 0;
+      continue;
+    }
+    // "No off hand" beside a two-hander: an empty slot, not a pick. The off hand stays empty
+    // under a legendary staff
+    if (slot == null || /^no /i.test(m[2].trim())) continue;
+    if (legendary && items[MAIN_HAND] && (slot === MAIN_HAND || slot === OFF_HAND) && loot.items[items[MAIN_HAND]]?.quality === 5) continue;
     if (id) items[slot] = id;
     else console.log(`::warning::wowtbc.gg's ${m[1]} pick "${unescape(m[2])}" isn't in the item data.`);
   }
@@ -181,7 +194,7 @@ export async function addGuides(loot, cfg, dataDir, { now = Date.now(), get = fe
       const guide = guideOf(folder);
       const res = await get(guideUrl(cfg.wowhead, guide), { headers: { 'User-Agent': 'Mozilla/5.0 (selskap roster)' } }).catch(() => null);
       const html = res?.ok ? await res.text() : null;
-      const items = html && (guide.site === 'wowtbc' ? wowtbcSet(html, loot) : guideSet(html));
+      const items = html && (guide.site === 'wowtbc' ? wowtbcSet(html, loot, guide) : guideSet(html));
       if (items) kept.sets[folder] = items;
       else console.log(`::warning::The BiS list for ${guide.path} (${SITE_NAMES[guide.site] || 'Wowhead'}) couldn't be read; keeping the last list.`);
     }

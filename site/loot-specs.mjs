@@ -137,7 +137,8 @@ const FOREVER = {
     Frost: { folder: 'specs/mage/dps', prefer: ['arcane'], standIn: ARCANE },
   },
   9: {
-    Affliction: { folder: 'specs/warlock/dps', prefer: ['aff'], standIn: WARLOCK },
+    // wowtbc.gg's list first, as feral's (user, 2026-12-21)
+    Affliction: { folder: 'specs/warlock/dps', prefer: ['aff'], standIn: WARLOCK, guide: true },
     Demonology: { folder: 'specs/warlock/dps', prefer: ['demo'], standIn: WARLOCK },
     Destruction: { folder: 'specs/warlock/dps', prefer: ['destro'], standIn: WARLOCK },
   },

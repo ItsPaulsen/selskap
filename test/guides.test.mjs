@@ -52,3 +52,16 @@ test("wowtbc.gg's list: a card per slot, matched by name (the highest item level
   assert.equal(set[7], 107);
   assert.equal(set[12], 300);
 });
+
+test("wowtbc.gg's legendary card: the weapon for a list that takes it, passed over otherwise", async () => {
+  const { wowtbcSet } = await import('../scripts/guides.mjs');
+  const card = (slot, name) => `<div class="bis__card" id="${slot}"><div class="item__name epic" role="button">${name}</div></div>`;
+  const slots = ['head', 'neck', 'shoulder', 'back', 'chest', 'wrist', 'hands', 'waist'];
+  const items = Object.fromEntries(slots.map((s, i) => [100 + i, { name: `${s} item` }]));
+  Object.assign(items, { 1: { name: 'Staff', quality: 5 }, 2: { name: 'Mace', quality: 4 }, 3: { name: 'Rose', quality: 3 } });
+  const html = slots.map((s) => card(s, `${s} item`)).join('') + card('legendary', 'Staff') + card('weapon', 'Mace') + card('off_hand', 'Rose');
+  const plain = wowtbcSet(html, { items });
+  assert.deepEqual([plain[14], plain[15]], [2, 3]);
+  const staff = wowtbcSet(html, { items }, { legendary: true });
+  assert.deepEqual([staff[14], staff[15]], [1, 0]);
+});
