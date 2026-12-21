@@ -300,8 +300,9 @@ function renderCell(row, c, hit = false) {
     : `<td class="g-cell"><span class="cell" aria-label="${label}">${icon}</span></td>`;
 }
 
-// Loot Council: the slot's target, framed in its status's colour (status bar), a purple dot
-// where an officer set it. No target: a field square, a button for an officer to pick one
+// Loot Council: the slot's target, framed in its status's colour (status bar); an officer's
+// pick looks as any (Endret's chip finds them). No target: a field square, a button for an
+// officer to pick one
 function targetCell(row, c, hit) {
   if (!c.item) {
     return canEdit(row)
@@ -315,9 +316,11 @@ function targetCell(row, c, hit) {
   const icon = token?.icon || it?.icon;
   // Not from the raids (crafted, a dungeon drop, a quest): theirs to get, not the council's, so
   // an empty slot's square rather than an icon that reads as one they have (user, 2026-12-19).
-  // Still a button: the sheet shows the item. An officer's pick shows as any target
-  if (c.own && !c.override) {
-    return `<td class="g-cell"><button class="cell cell--none" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ikke fra raid`)}"></button></td>`;
+  // Still a button: the sheet shows the item. An officer's pick too (user, 2026-12-21: only
+  // council loot shows); is-override keeps it in Endret's filter, as any changed cell (no dot:
+  // the chip shows them)
+  if (c.own) {
+    return `<td class="g-cell"><button class="cell cell--none${c.override ? ' is-override' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ikke fra raid`)}"></button></td>`;
   }
   // A token tinted by its class group (token-tint-0 to 2), so who competes reads down the column
   return `<td class="g-cell"><button class="cell cell--target cell--${c.status}${c.override ? ' is-override' : ''}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}${STATUS[c.status] ? `, ${STATUS[c.status].toLowerCase()}` : ''}`)}"><span class="icon${token ? ` token-tint-${token.group}` : ''}"${iconStyle(icon)}></span></button></td>`;
@@ -328,7 +331,7 @@ function targetCell(row, c, hit) {
 // up and the rest dims, and a list of items drops down, the most needed first. Picking one
 // opens its sheet: who should get it. Raiders without it as a target leave the grid meanwhile
 // While raiding, not the items outside the raids: their cells show no icon to light up
-const targetNames = (r) => r.cells.filter((c) => !raiding() || !c.own || c.override).flatMap(cellNames);
+const targetNames = (r) => r.cells.filter((c) => !raiding() || !c.own).flatMap(cellNames);
 let itemSearchCache = null;
 const itemSearchNow = () => {
   if (itemSearchCache?.query !== state.search || itemSearchCache.table !== table) {
@@ -699,7 +702,7 @@ const councilRaids = () => {
 function renderGridNote() {
   const note = $('#loot-meta');
   const out = table.rows.filter((r) => !inGrid(r));
-  const empties = raiding() && table.rows.some((r) => inGrid(r) && !waiting(r) && r.cells.some((c) => c.own && !c.override));
+  const empties = raiding() && table.rows.some((r) => inGrid(r) && !waiting(r) && r.cells.some((c) => c.own));
   const missing = out.length ? 'Specs uten BiS-lister mangler' : '';
   // The tokens' tints, where the grid has a token (user, 2026-12-19): each group's colour by its classes
   const tokens = raiding() && table.rows.some((r) => inGrid(r) && !waiting(r) && r.cells.some((c) => !c.own && tierToken(loot.source.repo, item(c.item))));

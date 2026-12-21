@@ -7,8 +7,6 @@
   --open: #75777e;
   /* The line round every target: the grey at 45 % */
   --frame-quiet: color-mix(in srgb, var(--open) 45%, transparent);
-  /* Set by an officer: a purple as strong as those (the site's accent, --bar, is the brand yellow) */
-  --override: #a56ef0;
 }
 
 /* Wider than the roster (Tailwind's lg, 1024): its xl, 1280, where the grid's 17 slots fit
@@ -224,20 +222,6 @@ button.cell { cursor: pointer; }
 /* Dimmed as what they have and as a filter dims them, always (user, 2026-12-19: at full
    strength the squares popped more than the items left to get) */
 .cell--none { opacity: 0.2; }
-/* Set by an officer: a dot in the corner, ringed in the card's surface, as the roster's
-   missing-enchant dot: 12px in all, 8px of colour inside the 2px ring */
-.cell.is-override::after {
-  content: '';
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  box-sizing: border-box;
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--surface);
-  border-radius: 999px;
-  background: var(--override);
-}
 
 /* A chip picked: its cells stay, the rest dim as a search dims them. A done cell, dimmed already,
    lights for an Endret mark or a search hit */

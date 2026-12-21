@@ -92,7 +92,8 @@ const FOREVER = {
     // trinkets, Arcanite Reaper; user, 2026-12-19)
     Arms: { folder: 'specs/warrior/dps', variant: 'bis arms', prefer: ['arms'] },
     Fury: { folder: 'specs/warrior/dps', prefer: ['fury'] },
-    Protection: { folder: 'specs/warrior/protection', prefer: ['bis', 'balanced'] },
+    // WoWSims' offensive BiS (user, 2026-12-21), not the balanced one
+    Protection: { folder: 'specs/warrior/protection', variant: 'bis offensive', prefer: ['bis', 'offensive'] },
   },
   2: {
     // Healers: Wowhead's guide before WoWSims' list (pre-raid only so far; user, 2026-12-19)
@@ -142,7 +143,8 @@ const FOREVER = {
   },
   11: {
     Balance: { folder: 'specs/druid/balance' },
-    Feral: { folder: 'specs/druid/feralcat' },
+    // wowtbc.gg's list first, even once WoWSims has a raid list (user, 2026-12-21)
+    Feral: { folder: 'specs/druid/feralcat', guide: true },
     Guardian: { folder: 'specs/druid/feralbear' },
     Restoration: { folder: 'specs/druid/restoration', guide: true },
   },
