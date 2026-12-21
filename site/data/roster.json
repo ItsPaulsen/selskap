@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-21T07:38:41.008Z",
- "checkedAt": "2026-12-21T07:38:41.008Z",
+ "updatedAt": "2026-12-21T07:49:05.073Z",
+ "checkedAt": "2026-12-21T07:49:05.073Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -6180,7 +6180,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T07:38:40.389Z",
+    "at": "2026-12-21T07:49:04.539Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20720,7 +20720,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T07:38:40.389Z",
+    "at": "2026-12-21T07:49:04.539Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21024,27 +21024,28 @@
      "name": "Strength",
      "differs": true
     },
-    "SHOULDER": {
-     "name": "Nature Mantle of the Dawn"
-    },
     "BACK": {
      "name": "Agility"
     },
     "CHEST": {
-     "name": "Wild Leather Armor Kit"
+     "name": "Greater Stats",
+     "differs": true
     },
     "WRIST": {
-     "name": "Greater Stamina"
+     "name": "Superior Strength",
+     "differs": true
     },
     "HANDS": {
      "name": "Lesser Strength",
      "differs": true
     },
     "LEGS": {
-     "name": "Wild Leather Armor Kit"
+     "name": "Lesser Arcane Amalgamation",
+     "differs": true
     },
     "FEET": {
-     "name": "Wild Leather Armor Kit"
+     "name": "Greater Agility",
+     "differs": true
     },
     "MAIN_HAND": {
      "name": "Crusader"
@@ -21067,7 +21068,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.8098,
+   "score": 0.8322,
    "sim": "warrior/protection"
   },
   {
@@ -22086,7 +22087,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T07:38:40.389Z",
+    "at": "2026-12-21T07:49:04.539Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24031,7 +24032,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T07:38:40.389Z",
+    "at": "2026-12-21T07:49:04.539Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25405,7 +25406,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T07:38:40.389Z",
+    "at": "2026-12-21T07:49:04.539Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27484,18 +27485,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 14136,
-     "name": "Robe of Winter Night",
-     "quality": "RARE",
+     "id": 278964,
+     "name": "Darlissa's Embrace",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Spell Power +6 and Armor +40",
-     "enchantId": 8492,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 57,
+     "ilvl": 70,
      "modelSlot": 20,
-     "icon": "132690",
-     "display": 24612
+     "icon": "132658",
+     "display": 741710
     },
     {
      "slot": "WAIST",
@@ -27600,16 +27601,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 272438,
-     "name": "Weakness Analyzer",
+     "id": 18467,
+     "name": "Royal Seal of Eldre'Thalas",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 65,
-     "icon": "321487"
+     "ilvl": 62,
+     "icon": "133443"
     },
     {
      "slot": "TRINKET_2",
@@ -27684,44 +27685,16 @@
      "display": 31527
     }
    ],
-   "ilvl": 61,
+   "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/28/2594588-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/28/2594588-avatar.jpg",
    "spec": {
-    "name": "Affliction",
-    "trees": "Affliction 35, Demonology 11, Destruction 5"
+    "name": "Demonology",
+    "trees": "Demonology 31, Destruction 13, Affliction 7"
    },
    "talents": [
     {
      "active": true,
-     "name": "Affliction",
-     "points": {
-      "Affliction": 35,
-      "Demonology": 11,
-      "Destruction": 5
-     },
-     "taken": {
-      "135420": 5,
-      "135431": 1,
-      "135433": 2,
-      "135434": 3,
-      "135438": 5,
-      "135440": 1,
-      "135441": 5,
-      "135442": 3,
-      "135443": 1,
-      "135445": 2,
-      "135447": 1,
-      "135448": 3,
-      "135450": 2,
-      "135452": 2,
-      "135455": 5,
-      "135456": 5,
-      "142628": 5
-     }
-    },
-    {
-     "active": false,
      "name": "Demonology",
      "points": {
       "Demonology": 31,
@@ -27749,6 +27722,34 @@
       "135438": 5,
       "135454": 2,
       "135455": 5
+     }
+    },
+    {
+     "active": false,
+     "name": "Affliction",
+     "points": {
+      "Affliction": 35,
+      "Demonology": 11,
+      "Destruction": 5
+     },
+     "taken": {
+      "135420": 5,
+      "135431": 1,
+      "135433": 2,
+      "135434": 3,
+      "135438": 5,
+      "135440": 1,
+      "135441": 5,
+      "135442": 3,
+      "135443": 1,
+      "135445": 2,
+      "135447": 1,
+      "135448": 3,
+      "135450": 2,
+      "135452": 2,
+      "135455": 5,
+      "135456": 5,
+      "142628": 5
      }
     }
    ],
@@ -27843,7 +27844,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T07:38:40.389Z",
+    "at": "2026-12-21T07:49:04.539Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27905,18 +27906,18 @@
      },
      {
       "slot": "CHEST",
-      "id": 14136,
-      "name": "Robe of Winter Night",
-      "quality": "RARE",
+      "id": 278964,
+      "name": "Darlissa's Embrace",
+      "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Cloth",
-      "enchant": "Spell Power +6 and Armor +40",
-      "enchantId": 8492,
+      "enchant": null,
+      "enchantId": null,
       "set": null,
-      "ilvl": 57,
+      "ilvl": 70,
       "modelSlot": 20,
-      "icon": "132690",
-      "display": 24612
+      "icon": "132658",
+      "display": 741710
      },
      {
       "slot": "WAIST",
@@ -28021,16 +28022,16 @@
      },
      {
       "slot": "TRINKET_1",
-      "id": 272438,
-      "name": "Weakness Analyzer",
+      "id": 18467,
+      "name": "Royal Seal of Eldre'Thalas",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 65,
-      "icon": "321487"
+      "ilvl": 62,
+      "icon": "133443"
      },
      {
       "slot": "TRINKET_2",
@@ -28117,7 +28118,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.8634,
+   "score": 0.8599,
    "scoreStandIn": true,
    "sim": "warlock/dps"
   },
@@ -29187,7 +29188,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T07:38:40.389Z",
+    "at": "2026-12-21T07:49:04.539Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36970,7 +36971,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T07:38:40.389Z",
+    "at": "2026-12-21T07:49:04.539Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37748,7 +37749,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T07:38:40.389Z",
+    "at": "2026-12-21T07:49:04.539Z",
     "gear": [
      {
       "slot": "HEAD",
