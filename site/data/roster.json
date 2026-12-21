@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-21T18:18:47.917Z",
- "checkedAt": "2026-12-21T18:18:47.917Z",
+ "updatedAt": "2026-12-21T18:59:59.973Z",
+ "checkedAt": "2026-12-21T18:59:59.973Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2319,7 +2319,7 @@
    "id": 169062166,
    "name": "Avls Stut",
    "slug": "avls-stut",
-   "level": 42,
+   "level": 43,
    "classId": 11,
    "raceId": 6,
    "rank": 4,
@@ -4980,7 +4980,7 @@
    "id": 196312449,
    "name": "Cyrus Skullflame",
    "slug": "cyrus-skullflame",
-   "level": 15,
+   "level": 19,
    "classId": 9,
    "raceId": 8,
    "rank": 3,
@@ -6210,7 +6210,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T18:18:47.227Z",
+    "at": "2026-12-21T18:59:59.525Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -10558,7 +10558,7 @@
    "id": 76683674,
    "name": "Fez Kriger",
    "slug": "fez-kriger",
-   "level": 34,
+   "level": 35,
    "classId": 1,
    "raceId": 2,
    "rank": 4,
@@ -14895,7 +14895,7 @@
    "id": 124211148,
    "name": "Gull Salami",
    "slug": "gull-salami",
-   "level": 56,
+   "level": 57,
    "classId": 7,
    "raceId": 2,
    "rank": 4,
@@ -14911,9 +14911,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 48,
-     "modelSlot": 1,
-     "icon": "133119",
-     "display": 739067
+     "icon": "133119"
     },
     {
      "slot": "NECK",
@@ -14939,24 +14937,23 @@
      "enchantId": null,
      "set": null,
      "ilvl": 55,
-     "modelSlot": 3,
-     "icon": "135046",
-     "display": 28792
+     "icon": "135046"
     },
     {
      "slot": "SHIRT",
-     "id": 154,
-     "name": "Primitive Mantle",
+     "id": 4336,
+     "name": "Black Swashbuckler's Shirt",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
+     "ilvl": 40,
      "modelSlot": 4,
-     "icon": "133766",
-     "display": 8738
+     "modelItem": 4336,
+     "icon": "135022",
+     "display": 12969
     },
     {
      "slot": "CHEST",
@@ -14969,9 +14966,7 @@
      "enchantId": 8485,
      "set": null,
      "ilvl": 54,
-     "modelSlot": 5,
-     "icon": "132747",
-     "display": 2968
+     "icon": "132747"
     },
     {
      "slot": "WAIST",
@@ -14984,9 +14979,7 @@
      "enchantId": null,
      "set": "The Elements (2/8)",
      "ilvl": 58,
-     "modelSlot": 6,
-     "icon": "132505",
-     "display": 31413
+     "icon": "132505"
     },
     {
      "slot": "LEGS",
@@ -15000,9 +14993,9 @@
      "set": null,
      "ilvl": 61,
      "modelSlot": 7,
-     "modelItem": 2237,
+     "modelItem": 16719,
      "icon": "134651",
-     "display": 2628
+     "display": 29975
     },
     {
      "slot": "FEET",
@@ -15016,8 +15009,9 @@
      "set": null,
      "ilvl": 53,
      "modelSlot": 8,
+     "modelItem": 2967,
      "icon": "132547",
-     "display": 30557
+     "display": 10559
     },
     {
      "slot": "WRIST",
@@ -15030,9 +15024,7 @@
      "enchantId": null,
      "set": "The Elements (2/8)",
      "ilvl": 57,
-     "modelSlot": 9,
-     "icon": "132601",
-     "display": 31411
+     "icon": "132601"
     },
     {
      "slot": "HANDS",
@@ -15045,9 +15037,7 @@
      "enchantId": 8207,
      "set": null,
      "ilvl": 51,
-     "modelSlot": 10,
-     "icon": "132949",
-     "display": 28838
+     "icon": "132949"
     },
     {
      "slot": "FINGER_1",
@@ -15112,9 +15102,7 @@
      "enchantId": null,
      "set": null,
      "ilvl": 52,
-     "modelSlot": 16,
-     "icon": "133772",
-     "display": 23097
+     "icon": "133772"
     },
     {
      "slot": "MAIN_HAND",
@@ -15129,9 +15117,9 @@
      "ilvl": 59,
      "twoHand": true,
      "modelSlot": 17,
-     "modelItem": 11931,
+     "modelItem": 12775,
      "icon": "135580",
-     "display": 28719
+     "display": 23434
     },
     {
      "slot": "RANGED",
@@ -15189,31 +15177,35 @@
    ],
    "look": {
     "race": 2,
-    "female": true,
+    "female": false,
     "custom": [
      [
-      25,
-      447
+      19,
+      354
      ],
      [
-      26,
-      480
+      20,
+      391
      ],
      [
-      27,
-      496
+      21,
+      414
      ],
      [
-      28,
-      512
+      22,
+      420
      ],
      [
-      825,
-      9292
+      824,
+      15783
      ],
      [
-      9495,
-      78943
+      877,
+      9825
+     ],
+     [
+      9493,
+      78925
      ]
     ]
    }
@@ -16807,26 +16799,25 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/108/195290220-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 15, Discipline 2, Holy 2"
+    "trees": "Shadow Magic 18, Discipline 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 15,
-      "Discipline": 2,
-      "Holy": 2
+      "Shadow Magic": 18,
+      "Discipline": 2
      },
      "taken": {
-      "135356": 1,
+      "135350": 1,
+      "135351": 2,
       "135359": 2,
       "135360": 2,
-      "135362": 1,
+      "135361": 1,
       "135363": 5,
       "135380": 2,
-      "135396": 2,
-      "142597": 4
+      "142597": 5
      }
     }
    ],
@@ -20747,7 +20738,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T18:18:47.227Z",
+    "at": "2026-12-21T18:59:59.525Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22114,7 +22105,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T18:18:47.227Z",
+    "at": "2026-12-21T18:59:59.525Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24059,7 +24050,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T18:18:47.227Z",
+    "at": "2026-12-21T18:59:59.525Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29228,7 +29219,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T18:18:47.227Z",
+    "at": "2026-12-21T18:59:59.525Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37001,7 +36992,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T18:18:47.227Z",
+    "at": "2026-12-21T18:59:59.525Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37779,7 +37770,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T18:18:47.227Z",
+    "at": "2026-12-21T18:59:59.525Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -40563,6 +40554,117 @@
     "grisner-lifestomper": 60,
     "gul-vik": 36,
     "gull-salami": 56,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 23,
+    "hvetemel-gibson": 32,
+    "inpain-suffering": 25,
+    "iwearcape-irl": 60,
+    "jax-farming": 28,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 60,
+    "kassa-novus": 60,
+    "kefir-peon": 60,
+    "kefir-warrior": 60,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "kose-ku": 13,
+    "lib-nes": 56,
+    "lib-nis": 60,
+    "lifeline-northern": 28,
+    "longines-conquest": 33,
+    "l%C3%B8nne-bue": 38,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 56,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 54,
+    "morgana-skullflame": 60,
+    "orcer-ikkee": 54,
+    "paladin-haugen": 35,
+    "penth-eh": 8,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 60,
+    "quezter-forever": 21,
+    "ransol-einherjar": 60,
+    "ranzol-einherjar": 23,
+    "ravi-%C3%A5li": 60,
+    "re-sources": 1,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 60,
+    "senpraks-hammer": 43,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "smorc-bork": 60,
+    "testo-drylar": 44,
+    "the-magerage": 60,
+    "thelonesome-traveler": 60,
+    "thelonesome-walker": 32,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 60,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "tsar-ill": 10,
+    "wayover-time": 60,
+    "went-raw": 58,
+    "your-future": 60
+   }
+  },
+  {
+   "at": "2026-12-21T18:59:59.973Z",
+   "levels": {
+    "amanolight-anduin": 14,
+    "amaokse-ku%C3%A5": 60,
+    "amapapir-bear": 25,
+    "appelsin-nen": 5,
+    "arrow-vaulter": 60,
+    "arrtryne-daddystate": 60,
+    "avls-stut": 43,
+    "baal-roch": 37,
+    "beef-earthwhisper": 60,
+    "belobog-artavazda": 60,
+    "bikso-corpserun": 60,
+    "brus-pulver": 60,
+    "brus-pulvern": 56,
+    "cyrus-skullflame": 19,
+    "daewood-talg": 36,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 57,
+    "ekta-pus": 58,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "etisham-eti": 10,
+    "ex-feris": 37,
+    "ex-lue": 35,
+    "ex-nocte": 27,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 57,
+    "faxe-kandi": 30,
+    "fez-bank": 5,
+    "fez-kriger": 35,
+    "fezeles-il": 60,
+    "flexi-jr": 60,
+    "frelseren-durek": 59,
+    "frosted-inflames": 16,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 32,
+    "gnar-jungle": 49,
+    "grieg-orius": 48,
+    "grimgors-ardboyz": 44,
+    "grisner-lifestomper": 60,
+    "gul-vik": 36,
+    "gull-salami": 57,
     "henth-eh": 60,
     "hj%C3%B8rdis-skaar": 23,
     "hvetemel-gibson": 32,
