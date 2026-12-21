@@ -349,8 +349,10 @@ function targetCell(row, c, hit) {
   // an empty slot's square rather than an icon that reads as one they have (user, 2026-12-19).
   // Still a button: the sheet shows the item. An officer's pick too (user, 2026-12-21: only
   // council loot shows)
-  if (c.own) {
-    return `<td class="g-cell"><button class="cell cell--none" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ikke fra raid`)}"></button></td>`;
+  // What they have, likewise (user, 2026-12-21): nothing left to hand out, so the same square,
+  // not a dimmed icon; the BiS column counts them, the sheet still shows the item
+  if (c.own || c.status === 'obtained') {
+    return `<td class="g-cell"><button class="cell cell--none" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ${c.own ? 'ikke fra raid' : 'har den'}`)}"></button></td>`;
   }
   // A token tinted by its class group (token-tint-0 to 2), so who competes reads down the column
   return `<td class="g-cell"><button class="cell cell--target cell--${c.status}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}${STATUS[c.status] ? `, ${STATUS[c.status].toLowerCase()}` : ''}`)}"><span class="icon${token ? ` token-tint-${token.group}` : ''}"${iconStyle(icon)}></span></button></td>`;
@@ -736,14 +738,14 @@ const councilRaids = () => {
 function renderGridNote() {
   const note = $('#loot-meta');
   const out = table.rows.filter((r) => !inGrid(r));
-  const empties = raiding() && table.rows.some((r) => inGrid(r) && !waiting(r) && r.cells.some((c) => c.own));
+  const empties = raiding() && table.rows.some((r) => inGrid(r) && !waiting(r) && r.cells.some((c) => c.own || c.status === 'obtained'));
   const missing = out.length ? 'Specs uten BiS-lister mangler' : '';
   // The tokens' tints, where the grid has a token (user, 2026-12-19): each group's colour by its classes
   const tokens = raiding() && table.rows.some((r) => inGrid(r) && !waiting(r) && r.cells.some((c) => !c.own && tierToken(loot.source.repo, item(c.item))));
   note.hidden = !empties && !missing && !tokens;
   // The legend on a line of its own (user, 2026-12-19): "Rosa: Warrior, Shaman, Warlock · Turkis: …"
   const legend = tokens ? `<span class="token-legend">${TOKEN_TINTS.map(([word, classes], i) => `<span class="token-key token-key--${i}">${word}:</span> ${classes}`).join(' · ')}</span>` : '';
-  note.innerHTML = [[empties && esc(`Tomme ruter er BiS som ikke dropper i ${councilRaids()}.`), missing && esc(`${missing}.`)].filter(Boolean).join(' '), legend].filter(Boolean).join('');
+  note.innerHTML = [[empties && esc(`Tomme ruter er BiS de har, eller som ikke dropper i ${councilRaids()}.`), missing && esc(`${missing}.`)].filter(Boolean).join(' '), legend].filter(Boolean).join('');
 }
 
 function renderGrid() {

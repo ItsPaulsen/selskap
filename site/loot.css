@@ -193,12 +193,11 @@ button.cell { cursor: pointer; }
 .cell:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 
 /* Loot Council: a target, the item's icon in a 28px box as the roster's gear icons, framed by a
-   1px grey line, the picture 24 inside (1px border + 1px padding). What they have
-   (Ferdig) is dimmed as a filter dims, no colour, so the grid shows what's left to get (user,
-   2026-12-18: green for done drew the eye to what needs nothing; no Ferdig chip either) */
+   1px grey line, the picture 24 inside (1px border + 1px padding). What they have is an
+   empty square, as BiS not from the raids (loot.js targetCell; user, 2026-12-21: before, a
+   dimmed icon), so the grid shows what's left to get */
 .cell--target { --frame: var(--frame-quiet); }
 .cell--target .icon { position: relative; padding: 1px; border: 1px solid var(--frame); background-size: 116%; background-origin: content-box; background-clip: content-box; transition: border-color 150ms var(--ease); }
-.cell--obtained { opacity: 0.2; }
 /* Tier tokens: one picture per slot for all three class groups, tinted by group so who competes
    reads down a column without hovering (user, 2026-12-19): pink Warrior/Shaman/Warlock,
    turquoise Paladin/Rogue/Priest, green Hunter/Mage/Druid. Not gold or blue (2026-12-20): too
@@ -223,10 +222,8 @@ button.cell { cursor: pointer; }
    strength the squares popped more than the items left to get) */
 .cell--none { opacity: 0.2; }
 
-/* A chip picked: its cells stay, the rest dim as a search dims them. A done cell, dimmed already,
-   lights for a search hit */
+/* A chip picked: its cells stay, the rest dim as a search dims them */
 .loot-grid[data-status="competition"] .cell:not(.cell--competition) { opacity: 0.2; }
-.loot-grid.is-searching .cell--obtained.is-hit { opacity: 1; }
 
 /* A target's sheet: what it is, then everyone who wants it */
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; padding: 4px 8px 12px; font-size: 14px; line-height: 20px; }
@@ -234,8 +231,6 @@ button.cell { cursor: pointer; }
 .fact dt { color: var(--muted); }
 .fact dd { display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; }
 .is-quiet { color: var(--muted); }
-/* A target's status in the sheet, in its frame's colour (none for the grey ones) */
-.status--obtained { color: var(--good); }
 /* Upgrade % (want list, item dropped, the sheet): better green, worse red, as the officer tiles */
 .is-up { color: var(--good); }
 .is-down { color: var(--warn); }
