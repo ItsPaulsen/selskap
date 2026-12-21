@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-21T04:18:38.328Z",
- "checkedAt": "2026-12-21T04:18:38.328Z",
+ "updatedAt": "2026-12-21T05:18:44.898Z",
+ "checkedAt": "2026-12-21T05:18:44.898Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -847,7 +847,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T04:18:37.779Z",
+    "at": "2026-12-21T05:18:44.259Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -1199,6 +1199,51 @@
    "rank": 3,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 279391,
+     "name": "Taurajo Headband",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 1,
+     "modelItem": 271751,
+     "icon": "133693",
+     "display": 757757
+    },
+    {
+     "slot": "NECK",
+     "id": 273088,
+     "name": "Snake Eye Kaleidoscope",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 22,
+     "icon": "133884"
+    },
+    {
+     "slot": "SHOULDER",
+     "id": 5404,
+     "name": "Serpent's Shoulders",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 3,
+     "modelItem": 271754,
+     "icon": "135039",
+     "display": 735658
+    },
+    {
      "slot": "SHIRT",
      "id": 271668,
      "name": "Thendal Survivalist's Shirt",
@@ -1215,65 +1260,66 @@
     },
     {
      "slot": "CHEST",
-     "id": 9757,
-     "name": "Nomad Tunic of the Falcon",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": null,
-     "modelSlot": 5,
-     "modelItem": 271749,
-     "icon": "135010",
-     "display": 735659
-    },
-    {
-     "slot": "WAIST",
-     "id": 6477,
-     "name": "Grassland Sash",
-     "quality": "UNCOMMON",
+     "id": 6465,
+     "name": "Robe of the Moccasin",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 20,
-     "modelSlot": 6,
-     "icon": "132491",
-     "display": 10091
+     "ilvl": 22,
+     "modelSlot": 20,
+     "modelItem": 271749,
+     "icon": "132677",
+     "display": 735659
     },
     {
-     "slot": "LEGS",
-     "id": 6553,
-     "name": "Bard's Trousers of the Tiger",
-     "quality": "UNCOMMON",
+     "slot": "WAIST",
+     "id": 6468,
+     "name": "Deviate Scale Belt",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": null,
+     "ilvl": 23,
+     "modelSlot": 6,
+     "modelItem": 271746,
+     "icon": "132498",
+     "display": 755502
+    },
+    {
+     "slot": "LEGS",
+     "id": 10410,
+     "name": "Leggings of the Fang",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Embrace of the Viper (2/5)",
+     "ilvl": 22,
      "modelSlot": 7,
      "modelItem": 271752,
-     "icon": "134586",
+     "icon": "134591",
      "display": 735661
     },
     {
      "slot": "FEET",
-     "id": 3311,
-     "name": "Ceremonial Leather Ankleguards",
-     "quality": "COMMON",
+     "id": 1121,
+     "name": "Feet of the Lynx",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Minor Speed Increase",
-     "enchantId": 911,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 15,
+     "ilvl": 24,
      "modelSlot": 8,
      "modelItem": 271747,
-     "icon": "132607",
+     "icon": "132592",
      "display": 735675
     },
     {
@@ -1293,14 +1339,14 @@
     },
     {
      "slot": "HANDS",
-     "id": 10401,
-     "name": "Blackened Defias Gloves",
+     "id": 10413,
+     "name": "Gloves of the Fang",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Defias Leather (1/5)",
+     "set": "Embrace of the Viper (2/5)",
      "ilvl": 19,
      "modelSlot": 10,
      "modelItem": 271750,
@@ -1322,28 +1368,28 @@
     },
     {
      "slot": "BACK",
-     "id": 15501,
-     "name": "Outrunner's Cloak of the Tiger",
-     "quality": "UNCOMMON",
+     "id": 6449,
+     "name": "Glowing Lizardscale Cloak",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": null,
-     "icon": "133765"
+     "ilvl": 23,
+     "icon": "132656"
     },
     {
      "slot": "MAIN_HAND",
-     "id": 4570,
-     "name": "Birchwood Maul of Defense",
-     "quality": "UNCOMMON",
+     "id": 270018,
+     "name": "Hammerbone",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Mace",
-     "enchant": "Fiery Weapon",
-     "enchantId": 803,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": null,
+     "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
      "modelItem": 263312,
@@ -1356,20 +1402,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/25/196278809-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 11"
+    "trees": "Feral Combat 13"
    },
    "talents": [
     {
      "active": true,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 11
+      "Feral Combat": 13
      },
      "taken": {
       "134399": 5,
       "134401": 3,
       "134404": 2,
-      "134409": 1
+      "134405": 1,
+      "134409": 2
      }
     }
    ],
@@ -6130,7 +6177,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T04:18:37.779Z",
+    "at": "2026-12-21T05:18:44.259Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16529,6 +16576,21 @@
    "rank": 4,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 279391,
+     "name": "Taurajo Headband",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 1,
+     "icon": "133693",
+     "display": 744819
+    },
+    {
      "slot": "NECK",
      "id": 273088,
      "name": "Snake Eye Kaleidoscope",
@@ -16540,6 +16602,21 @@
      "set": null,
      "ilvl": 22,
      "icon": "133884"
+    },
+    {
+     "slot": "SHOULDER",
+     "id": 12998,
+     "name": "Magician's Mantle",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 25,
+     "modelSlot": 3,
+     "icon": "135044",
+     "display": 20715
     },
     {
      "slot": "SHIRT",
@@ -16603,18 +16680,18 @@
     },
     {
      "slot": "FEET",
-     "id": 195,
-     "name": "Tattered Cloth Boots",
-     "quality": "COMMON",
+     "id": 4320,
+     "name": "Spidersilk Boots",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": "Minor Speed Increase",
      "enchantId": 911,
      "set": null,
-     "ilvl": 5,
+     "ilvl": 25,
      "modelSlot": 8,
      "icon": "132539",
-     "display": 10052
+     "display": 4301
     },
     {
      "slot": "WRIST",
@@ -16663,32 +16740,32 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15444,
-     "name": "Staff of Orgrimmar",
+     "id": 6505,
+     "name": "Crescent Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": "Revelation",
      "enchantId": 8217,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 24,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135225",
-     "display": 28228
+     "icon": "135141",
+     "display": 12286
     },
     {
      "slot": "RANGED",
-     "id": 11288,
-     "name": "Greater Magic Wand",
+     "id": 8071,
+     "name": "Sizzle Stick",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
-     "icon": "135144"
+     "ilvl": null,
+     "icon": "135139"
     }
    ],
    "ilvl": null,
@@ -16696,14 +16773,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/108/195290220-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 12, Discipline 2, Holy 2"
+    "trees": "Shadow Magic 13, Discipline 2, Holy 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 12,
+      "Shadow Magic": 13,
       "Discipline": 2,
       "Holy": 2
      },
@@ -16714,7 +16791,7 @@
       "135363": 5,
       "135380": 2,
       "135396": 2,
-      "142597": 2
+      "142597": 3
      }
     }
    ],
@@ -20635,7 +20712,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T04:18:37.780Z",
+    "at": "2026-12-21T05:18:44.259Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22001,7 +22078,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T04:18:37.780Z",
+    "at": "2026-12-21T05:18:44.259Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23946,7 +24023,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T04:18:37.780Z",
+    "at": "2026-12-21T05:18:44.259Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25320,7 +25397,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T04:18:37.780Z",
+    "at": "2026-12-21T05:18:44.259Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27758,7 +27835,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T04:18:37.780Z",
+    "at": "2026-12-21T05:18:44.259Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29102,7 +29179,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T04:18:37.780Z",
+    "at": "2026-12-21T05:18:44.259Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36885,7 +36962,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T04:18:37.780Z",
+    "at": "2026-12-21T05:18:44.259Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37663,7 +37740,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T04:18:37.780Z",
+    "at": "2026-12-21T05:18:44.259Z",
     "gear": [
      {
       "slot": "HEAD",
