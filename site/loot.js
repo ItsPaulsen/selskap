@@ -373,8 +373,9 @@ function targetCell(row, c, hit) {
   // council loot shows)
   // What they have, likewise (user, 2026-12-21): nothing left to hand out, so the same square,
   // not a dimmed icon; the BiS column counts them, the sheet still shows the item
-  if (c.own || c.status === 'obtained') {
-    return `<td class="g-cell"><button class="cell cell--none" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ${c.own ? 'ikke fra raid' : 'har den'}`)}"></button></td>`;
+  // Konkurranse picked: the uncontested too (user, 2026-12-21), so only the contested show
+  if (c.own || c.status === 'obtained' || (state.status === 'competition' && c.status !== 'competition')) {
+    return `<td class="g-cell"><button class="cell cell--none" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}, ${c.own ? 'ikke fra raid' : c.status === 'obtained' ? 'har den' : 'ingen konkurranse'}`)}"></button></td>`;
   }
   // A token tinted by its class group (token-tint-0 to 2), so who competes reads down the column
   return `<td class="g-cell"><button class="cell cell--target cell--${c.status}${hit ? ' is-hit' : ''}" type="button" data-item="${c.item}" data-slot="${c.slot}" aria-label="${esc(`${SLOT_NAMES[c.slot]}: ${name}${STATUS[c.status] ? `, ${STATUS[c.status].toLowerCase()}` : ''}`)}"><span class="icon${token ? ` token-tint-${token.group}` : ''}"${iconStyle(icon)}></span></button></td>`;

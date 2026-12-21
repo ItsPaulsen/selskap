@@ -222,8 +222,6 @@ button.cell { cursor: pointer; }
    strength the squares popped more than the items left to get) */
 .cell--none { opacity: 0.2; }
 
-/* A chip picked: its cells stay, the rest dim as a search dims them */
-.loot-grid[data-status="competition"] .cell:not(.cell--competition) { opacity: 0.2; }
 
 /* A target's sheet: what it is, then everyone who wants it */
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; padding: 4px 8px 12px; font-size: 14px; line-height: 20px; }
