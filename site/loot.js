@@ -294,7 +294,7 @@ function raidMenu() {
     label: 'Raid',
     value: state.raid,
     compactIcon: 'flag',
-    options: [{ value: '', label: 'Alle' }, ...names.map((n) => ({ value: n, label: shortRaid(n) }))],
+    options: [{ value: '', label: 'Alle raids' }, ...names.map((n) => ({ value: n, label: shortRaid(n) }))],
     onChange: (v) => {
       state.raid = v;
       rebuild();
