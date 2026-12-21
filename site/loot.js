@@ -226,23 +226,36 @@ function since(ms) {
   return new Date(ms).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
 }
 
+// The sites the shown lists come from (user, 2026-12-21: not WoWSims alone any more), each
+// linked, WoWSims first with its date: "Fra WoWSims (20. des.), wowtbc.gg og Wowhead."
+const LIST_SITES = {
+  'wowtbc.gg': 'https://wowtbc.gg/warcraftforever/bis-list/',
+  Wowhead: 'https://www.wowhead.com/forever/guides',
+};
+function listSources() {
+  const sites = new Set((table?.rows || []).filter((r) => r.set).map((r) => (r.set.source === 'wowhead' ? r.set.site || 'Wowhead' : 'WoWSims')));
+  const date = loot.source.date ? ` (${new Date(Date.parse(loot.source.date)).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' })})` : '';
+  const links = [
+    sites.has('WoWSims') && `<a href="https://github.com/${esc(loot.source.repo)}" target="_blank" rel="noopener">WoWSims</a>${esc(date)}`,
+    ...Object.entries(LIST_SITES).filter(([name]) => sites.has(name)).map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`),
+  ].filter(Boolean);
+  const joined = links.length > 1 ? `${links.slice(0, -1).join(', ')} og ${links.at(-1)}` : links[0] || 'WoWSims';
+  return `Fra ${joined}.`;
+}
+
 // Where the page's data comes from, in the BiS heading's info button
 function bisInfo(pop) {
-  const day = (ms, time = true) => new Date(ms).toLocaleString('nb-NO', { weekday: time ? 'long' : undefined, day: 'numeric', month: 'short', ...(time && { hour: '2-digit', minute: '2-digit' }) });
-  const repo = loot.source.repo;
   // A date ends with its own full stop ("30. okt."), "for 3 t siden" doesn't
   const stop = (t) => (t.endsWith('.') ? t : `${t}.`);
   pop.innerHTML = `
     <dl class="info-list">
       <dt>Gear</dt>
-      <dd>Oppdatert ${esc(stop(since(Date.parse(roster.updatedAt))))} Hentes hver time, men endres først når spilleren logger ut.</dd>
+      <dd>Oppdatert ${esc(stop(since(Date.parse(roster.updatedAt))))} Endres når spilleren logger ut.</dd>
       <dt>BiS-lister</dt>
-      <dd>Fra <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">WoWSims</a>${esc(stop(loot.source.date ? `, ${day(Date.parse(loot.source.date), false)}` : ''))}${table?.rows.some((r) => r.set?.source === 'wowhead') ? ' Specs WoWSims ikke har raid-lister for ennå (Balance): Wowheads BiS-guide.' : ''}</dd>
-      ${raiding() ? `
-      <dt>BiS</dt>
-      <dd>BiS fra raidene hver har fått, av alle på listen sin. Den som har minst av sin, står først når en drop skal fordeles.</dd>` : `
+      <dd>${listSources()}</dd>
+      ${raiding() ? '' : `
       <dt>Score</dt>
-      <dd>Hvor nær gearet er BiS, etter WoWSims' stat weights. Uten enchants, trinkets og settbonuser. Specs uten weights viser antall BiS-items.${table?.rows.some((r) => r.weights?.standIn) ? ' Mage og warlock: Claudes egne vekter, til WoWSims har sine.' : ''}</dd>`}
+      <dd>Hvor nær gearet er BiS, etter WoWSims' stat weights. Uten enchants, trinkets og settbonuser.${table?.rows.some((r) => r.weights?.standIn) ? ' Mage og warlock: Claudes egne vekter.' : ''}</dd>`}
     </dl>`;
 }
 
