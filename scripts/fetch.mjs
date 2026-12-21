@@ -14,6 +14,7 @@ import { updateFame } from './fame.mjs';
 import { updateLevelLog } from './levels.mjs';
 import { updateLoot } from './wowsims.mjs';
 import { addGuides } from './guides.mjs';
+import { addRaidSources } from './raid-sources.mjs';
 import { isRaider, roleOf, inRole } from '../site/officer-rules.mjs';
 import { lootTable, actingPhase, enchantPicks, enchantSlots, rowEnchantSlots, scored } from '../site/loot-rules.mjs';
 import { simRole, addTokenItems } from '../site/loot-specs.mjs';
@@ -342,9 +343,11 @@ const loot = await updateLoot(cfg, new URL('data/', root), { worn: allItems.map(
 // Wowhead's BiS guides for the specs WoWSims has no raid list for yet (scripts/guides.mjs), into
 // loot.json as one more set each
 try {
-  // The tier tokens as items too (loot-specs.mjs addTokenItems), for the Loot Council's search
+  // The tier tokens as items too (loot-specs.mjs addTokenItems), for the Loot Council's search;
+  // the raid and boss for items whose sources name none, from the Lewt addon's data
   const guides = await addGuides(loot, cfg, new URL('data/', root));
-  if (addTokenItems(loot) || guides) await fs.writeFile(new URL('data/loot.json', root), JSON.stringify(loot));
+  const tokens = addTokenItems(loot);
+  if (await addRaidSources(loot) || tokens || guides) await fs.writeFile(new URL('data/loot.json', root), JSON.stringify(loot));
 } catch (err) {
   console.log(`::warning::Wowhead's BiS guides failed: ${err.message}`);
 }

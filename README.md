@@ -93,7 +93,9 @@ Still to do, once each exists:
 - **Loot Council:** back on `/loot` since 17 Dec 2026 (it was *Pre-BiS* while the guild geared up
   from dungeons): targets from WoWSims' raid BiS lists, what they have dimmed, the Konkurranse
   chip, and Endre BiS (the pencil in a cell's sheet). No awarding on the page: the fetch sees who got what. Specs
-  without a raid list join by themselves as WoWSims adds them. `lootZones` adds raids whose drops are
+  without a raid list join by themselves as WoWSims adds them. Items whose WoWSims and Wowhead
+  sources name no raid get theirs from the Lewt addon's data (scripts/data/raid-sources.json;
+  rebuild with `node scripts/raid-sources.mjs ../lewt` after updating the addon). `lootZones` adds raids whose drops are
   officer loot without parses on the site (`["Onyxia's Lair"]`, by WoWSims' name); `"loot": false` on
   a `raidZones` entry keeps its parses but not its loot (Barrow Deeps: only Hyjal Summit is raided together). Specs WoWSims
   has no raid list for (Balance; Elemental as a fallback) take Wowhead's BiS guides
