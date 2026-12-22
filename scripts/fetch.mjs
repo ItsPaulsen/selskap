@@ -355,11 +355,12 @@ try {
 // Gear in the raid role (config.json's roles): a healer levelling or farming as feral, or a
 // fury warrior tanking a dungeon, is shown, scored and simmed in the gear last seen in their
 // raid spec (outOfRoleGear). Likewise anyone on the raid team in a PvP set (m.pvpGear: PVP_SET
-// or more PvP items, by WoWSims' and Wowhead's sources; user, 2026-12-19): the gear they had on
+// or more PvP items, by WoWSims' and Wowhead's sources; user, 2026-12-19; two since
+// 2026-12-22: two Premier pieces on is almost certainly PvP, user): the gear they had on
 // before it. Taken whenever they're in role (or have none set) and not in PvP gear, else the
 // last run's kept: { at, gear, ilvl }, the gear with its 3D fields (the open view dresses the
 // character in it) and Blizzard's item level for it, which the items alone don't give exactly
-const PVP_SET = 4;
+const PVP_SET = 2;
 const pvpItem = (g) => (loot?.items[g.id]?.sources || []).some((s) => s.kind === 'pvp');
 // Raiders without a role keep no copy while in PvE gear (it's what they have on): going into
 // PvP, the last run's gear is taken, as it was the last PvE gear seen
