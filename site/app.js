@@ -38,7 +38,7 @@ function whData(item, st) {
 const REAL_SLOTS = SLOTS.filter(Boolean);
 
 // sort: set by sortMenu to the default for where the guild is (level, BiS, parse)
-const state = { search: '', classId: '', sort: null, open: null };
+const state = { search: '', classId: '', sort: null, open: null, raid: null };
 let data = null;
 let config = {};
 
@@ -114,7 +114,7 @@ function filtered() {
     ilvl: (a, b) => (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
     level: (a, b) => b.level - a.level || reachedAt(a) - reachedAt(b) || (b.ilvl || 0) - (a.ilvl || 0) || byName(a, b),
     // Best parse average, high to low; those without parses after, by name
-    parse: (a, b) => (hasParses(b) ? b.parses.avg : -1) - (hasParses(a) ? a.parses.avg : -1) || byName(a, b),
+    parse: (a, b) => (hasParses(b) ? raidParses(b).avg : -1) - (hasParses(a) ? raidParses(a).avg : -1) || byName(a, b),
     enchants: (a, b) => s(b).missing - s(a).missing || byName(a, b),
     // Closest to BiS first; those WoWSims has no weights for yet (no score) after, by name, and
     // healers (never scored) at the very bottom (user, 2026-12-03)
@@ -188,8 +188,17 @@ const parseClass = (v) => `parse parse--${PARSE_BRACKETS.find(([min]) => v >= mi
 // first release, which has the art; see scripts/parses.mjs), or its own ID in older data
 const BOSS_ICON_URL = (b) => `https://assets.rpglogs.com/img/warcraft/bosses/${b.icon ?? b.id}-icon.jpg`;
 const RAID_ICON_URL = (r) => `https://assets.rpglogs.com/img/warcraft/zones/zone-${r.icon ?? r.id}.png`;
-const hasParses = (m) => Boolean(data.raid && m.parses?.avg != null);
-const parseAvg = (m) => m.parses.avg.toFixed(1);
+// The season's raids, the ones the raid menu picks between: data.raid, then the older tiers
+// still marked current (Barrow Deeps beside Hyjal Summit)
+const seasonRaids = () => (data.raid ? [data.raid, ...(data.pastRaids || []).filter((r) => r.current)] : []);
+// The raid the Parse sort, the parse line, the open view's parses and the 1-2-3 lights go
+// by (user, 2026-12-22): the menu's pick (state.raid, a zone ID), else data.raid
+const shownRaid = () => seasonRaids().find((r) => r.id === state.raid) || data.raid;
+// A character's parses in a raid (by default the shown one): m.parses for data.raid, else
+// m.pastParses by zone ID
+const raidParses = (m, raid = shownRaid()) => (raid?.id === data.raid?.id ? m.parses : m.pastParses?.[raid?.id]) || null;
+const hasParses = (m, raid = shownRaid()) => Boolean(raid && raidParses(m, raid)?.avg != null);
+const parseAvg = (m) => raidParses(m).avg.toFixed(1);
 // A character's tiers, each { raid, parses }: the current one first, always (parses null
 // while they have none there: a new tier has just come, and it's the one that counts), then
 // the older ones in data.pastRaids they have parses in (m.pastParses, by zone ID), newest first
@@ -209,11 +218,12 @@ const tierAvg = (parses) => (parses?.avg != null
 // In the open view, under the talents: the tier and the average, and on desktop one bar per
 // boss with its parse under it. The bars are one quiet colour and the numbers plain, so
 // the average is the one parse colour here; hovering a bar names its boss. Detaljer opens the sheet.
-// Always the current tier: with parses only in older ones, a dash and empty bars
+// Always the raid the menu shows: with parses only in other ones, a dash and empty bars
 function renderParses(m) {
   if (!showsParses(m)) return '';
-  const parses = m.parses || null;
-  const bars = data.raid.bosses.map((b, i) => {
+  const raid = shownRaid();
+  const parses = raidParses(m, raid);
+  const bars = raid.bosses.map((b, i) => {
     const v = parses?.best[i];
     // The bars go from 50 to 100, where the raid team's parses are, so 95 and 99 look apart
     // (from 0 they were all nearly full); under 50 a stub, the number says the rest. Unkilled:
@@ -225,7 +235,7 @@ function renderParses(m) {
   }).join('');
   return `<section class="parses" aria-label="Parses">
     <div class="parses__sum">
-      <span class="parses__tier">${esc(data.raid.name)}</span>
+      <span class="parses__tier">${esc(raid.name)}</span>
       ${tierAvg(parses)}
       <button class="pill-button parses__more" type="button" data-parses="${esc(m.slug)}">Detaljer${tabler('chevronRight', 'pill-button__icon')}</button>
     </div>
@@ -273,7 +283,7 @@ function renderDetail(m, st, figureReady = true) {
   const figure = (figureReady ? '' : DOTS) + (model ? '<div class="model3d"></div>' : pictureHtml(m));
   return `<div class="detail"><div class="doll${hits ? ' is-searching' : ''}">
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
-    <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}${m.score != null ? `<span class="doll-bis">${bisLine(m)}</span>` : ''}</div>
+    <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}${m.score != null ? `<span class="doll-bis">${bisLine(m, { tank: false })}</span>` : ''}</div>
     <div class="doll-col right">${col(PAPERDOLL.right)}<div class="jewellery">${col(PAPERDOLL.jewellery)}</div></div>
     ${renderRaidGear(m)}${renderSimLink(m)}
   </div>${renderTalents(m)}${renderParses(m)}</div>`;
@@ -333,7 +343,7 @@ const specName = (m) => m.spec?.name.replace(' Combat', '') || CLASSES[m.classId
 // their place ("5. plass", the Norwegian ordinal, number first as the other sorts' lines)
 function subLine(m) {
   if (state.sort === 'level') return `<span class="sub__place"><b>${standings.get(m.slug)}.</b> plass</span>${placeMove(m)}`;
-  if (state.sort === 'parse') return hasParses(m) ? `<span title="Beste snitt, ${esc(data.raid.name)}"><b>${parseAvg(m)}</b> parse</span>` : `Ingen parses${wclServerButton(m)}`;
+  if (state.sort === 'parse') return hasParses(m) ? `<span title="Beste snitt, ${esc(shownRaid().name)}"><b>${parseAvg(m)}</b> parse</span>` : `Ingen parses${wclServerButton(m)}`;
   // "8 items mangler enchant", "1 item mangler enchant", as the sort is named
   if (state.sort === 'enchants') {
     const n = m._stats.missing;
@@ -351,8 +361,9 @@ function subLine(m) {
 // untagged (user, 2026-12-03). m.sim is the spec they raid as
 // An info button after it where the % isn't against the real thing: our stand-in weights, or
 // a pre-raid list (WoWSims has no raid BiS for the spec yet; m.scorePreRaid)
-const bisLine = (m) => (m.score == null ? ''
-  : `BiS: <b>${Math.floor(m.score * 100)} %</b>${simRole(m.sim) === 'tank' ? ' · Tank' : ''}${m.scorePreRaid ? preRaidButton(m) : m.scoreStandIn ? standInButton(m.classId) : ''}`);
+// The open view leaves the tag out (tank: false; user, 2026-12-22): the character is right there
+const bisLine = (m, { tank = true } = {}) => (m.score == null ? ''
+  : `BiS: <b>${Math.floor(m.score * 100)} %</b>${tank && simRole(m.sim) === 'tank' ? ' · Tank' : ''}${m.scorePreRaid ? preRaidButton(m) : m.scoreStandIn ? standInButton(m.classId) : ''}`);
 const preRaidButton = (m) =>
   `<button class="info-btn info-btn--small sub__info" type="button" aria-label="Om scoren" popovertarget="standin-info" data-standin data-note="${esc(`Pre-BiS: WoWSims har ingen raid-BiS for ${specName(m)} ennå, så prosenten er mot pre-raid-listen. Den bytter av seg selv når listen kommer.`)}">${tabler('info', 'info-btn__icon')}</button>`;
 
@@ -374,8 +385,10 @@ function standInInit() {
 // that, two people with a first log aren't a ranking, and a raider or two without a log
 // (benched, not logged yet) shouldn't hold it back. Then the Parse sort appears (sortMenu,
 // the default) and the top three get their medals
-const parseTeam = () => data.members.filter((m) => inView(m) && hasParses(m));
+const parseTeam = (raid = shownRaid()) => data.members.filter((m) => inView(m) && hasParses(m, raid));
 const parsesReady = (team = parseTeam()) => team.length >= (config.raidSize || 20) / 2;
+// The Parse sort is there once any of the season's raids ranks the team
+const anyParsesReady = () => seasonRaids().some((r) => parsesReady(parseTeam(r)));
 
 // The raid team's top three by parse: { slug: 1, 2 or 3 }, for the gold, silver and bronze
 // lights, by every sort, since they're the best. A place is one more than the number of
@@ -386,8 +399,8 @@ function parsePlaces() {
   const team = parseTeam();
   if (!parsesReady(team)) return new Map();
   // Best first: a place is where the first average as good as theirs sits, plus one
-  const avgs = team.map((m) => m.parses.avg).sort((a, b) => b - a);
-  const places = team.map((m) => [m.slug, avgs.indexOf(m.parses.avg) + 1]);
+  const avgs = team.map((m) => raidParses(m).avg).sort((a, b) => b - a);
+  const places = team.map((m) => [m.slug, avgs.indexOf(raidParses(m).avg) + 1]);
   return new Map(places.filter(([, place]) => place <= 3));
 }
 const PLACE_WORDS = { 1: 'førsteplass', 2: 'andreplass', 3: 'tredjeplass' };
@@ -447,7 +460,7 @@ function placeMove(m) {
 // level race's top three had them until 2026-12-03, when the page turned to BiS; git
 // history has that)
 function podium() {
-  return { places: parsesReady() ? parsePlaces() : new Map(), words: (place) => `${PLACE_WORDS[place]} på parse i raidteamet` };
+  return { places: parsesReady() ? parsePlaces() : new Map(), words: (place) => `${PLACE_WORDS[place]} på parse i ${shownRaid().name}` };
 }
 
 // The top three's light (.podium__ring in styles.css) runs round the character's edge: a
@@ -749,7 +762,7 @@ async function openLinked(slug) {
     $('#search').value = '';
     state.classId = '';
     // BiS lists everyone at max level; an alt below it shows by level
-    if (!filtered().includes(m)) state.sort = parsesReady() ? 'parse' : !levelling(data.members, rulesConfig()) && atMaxLevel(m, config) ? 'score' : 'level';
+    if (!filtered().includes(m)) state.sort = anyParsesReady() ? 'parse' : !levelling(data.members, rulesConfig()) && atMaxLevel(m, config) ? 'score' : 'level';
     sortMenu();
     drawChips();
     render();
@@ -1049,7 +1062,7 @@ function refreshOnReturn() {
 //   Parse            once half a raid has parses; then the default, listing everyone
 function sortMenu() {
   const team = data.members.filter(inView);
-  const byParse = parsesReady();
+  const byParse = anyParsesReady();
   const raidReady = !levelling(data.members, rulesConfig());
   const anyMax = team.some((m) => atMaxLevel(m, config));
   const byLevel = (!byParse && !raidReady) || state.sort === 'level';
@@ -1073,7 +1086,26 @@ function sortMenu() {
     // The enchant and parse sorts hide characters (fully enchanted, no parses), so recount the
     // chips. An open character closes: the new order would move it, often off screen (a
     // search or class filter keeps it open, since that narrows down to someone)
-    onChange: (v) => { state.sort = v; state.open = null; drawChips(); render(); },
+    onChange: (v) => { state.sort = v; state.open = null; raidMenu(); drawChips(); render(); },
+  });
+  raidMenu();
+}
+
+// The raid menu beside the sort (user, 2026-12-22): which of the season's raids the parses
+// are from, Hyjal Summit (data.raid) first and the default each visit, not kept. Both are
+// parse raids, so it needs no "Parse" in it. Only by Parse (not Mangler enchant, user) and
+// with two raids or more
+function raidMenu() {
+  const raids = seasonRaids();
+  $('#raid-menu').hidden = state.sort !== 'parse' || raids.length < 2;
+  if ($('#raid-menu').hidden) return;
+  menu($('#raid-menu'), {
+    label: 'Raid',
+    value: String(shownRaid().id),
+    compactIcon: 'flag',
+    options: raids.map((r) => ({ value: String(r.id), label: r.name })),
+    // The order and the lights change, so an open character closes, as with the sort
+    onChange: (v) => { state.raid = Number(v); state.open = null; render(); },
   });
 }
 
@@ -1362,12 +1394,14 @@ function openParseSheet(slug) {
   const sheet = $('#parse-sheet');
   sheet.querySelector('.sheet__title').innerHTML = `<span style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span>`;
   const tiers = parseTiers(m);
+  // It opens on the raid the menu shows, when they have parses there
+  const shown = Math.max(0, tiers.findIndex((t) => t.raid.id === shownRaid().id));
   const chips = $('#tier-chips');
   chips.parentElement.hidden = tiers.length < 2;
   chips.innerHTML = tiers.map((t, i) => {
     const avg = t.parses?.avg != null ? t.parses.avg.toFixed(1) : '–';
     return `
-    <button class="chip" type="button" data-tier="${i}" aria-pressed="${i === 0}" aria-label="${esc(t.raid.name)}: ${t.parses?.avg != null ? avg : 'ingen parses'}" title="${esc(t.raid.name)}">
+    <button class="chip" type="button" data-tier="${i}" aria-pressed="${i === shown}" aria-label="${esc(t.raid.name)}: ${t.parses?.avg != null ? avg : 'ingen parses'}" title="${esc(t.raid.name)}">
       <span class="chip__icon" style="background-image:url('${RAID_ICON_URL(t.raid)}')"></span>${avg}
     </button>`;
   }).join('');
@@ -1380,7 +1414,7 @@ function openParseSheet(slug) {
   logs.hidden = !config.warcraftlogs || !server;
   logs.href = `${config.warcraftlogs}/character/${config.region}/${encodeURIComponent(server)}/${encodeURIComponent(m.name.toLowerCase())}`;
   logs.title = `Åpne ${m.name} i Warcraft Logs`;
-  drawParseTier(tiers[0]);
+  drawParseTier(tiers[shown]);
   showSheet(sheet);
   // The row was hidden or empty until now, so its edge fades are measured once it's shown
   refreshTierChips();
