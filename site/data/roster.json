@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-22T08:18:43.821Z",
- "checkedAt": "2026-12-22T08:18:43.821Z",
+ "updatedAt": "2026-12-22T08:57:03.867Z",
+ "checkedAt": "2026-12-22T08:57:03.867Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1933,7 +1933,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Heroism (7/8)",
+     "set": "Battlegear of Heroism (6/8)",
      "ilvl": 60,
      "modelSlot": 1,
      "modelItem": 21999,
@@ -1962,7 +1962,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Heroism (7/8)",
+     "set": "Battlegear of Heroism (6/8)",
      "ilvl": 65,
      "modelSlot": 3,
      "modelItem": 16733,
@@ -1991,7 +1991,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Heroism (7/8)",
+     "set": "Battlegear of Heroism (6/8)",
      "ilvl": 60,
      "modelSlot": 5,
      "modelItem": 226862,
@@ -2023,7 +2023,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Heroism (7/8)",
+     "set": "Battlegear of Heroism (6/8)",
      "ilvl": 66,
      "modelSlot": 7,
      "modelItem": 22000,
@@ -2039,7 +2039,7 @@
      "subclass": "Plate",
      "enchant": "Speed Increase",
      "enchantId": 8737,
-     "set": "Battlegear of Heroism (7/8)",
+     "set": "Battlegear of Heroism (6/8)",
      "ilvl": 60,
      "modelSlot": 8,
      "modelItem": 226857,
@@ -2055,24 +2055,24 @@
      "subclass": "Plate",
      "enchant": "Stamina +9",
      "enchantId": 1886,
-     "set": "Battlegear of Heroism (7/8)",
+     "set": "Battlegear of Heroism (6/8)",
      "ilvl": 65,
      "icon": "132617"
     },
     {
      "slot": "HANDS",
-     "id": 226870,
-     "name": "Handguards of Heroism",
+     "id": 280899,
+     "name": "Gauntlets of Glory",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Strength +10",
-     "enchantId": 8207,
-     "set": "Battlegear of Heroism (7/8)",
-     "ilvl": 55,
+     "enchant": null,
+     "enchantId": null,
+     "set": "Battlegear of Glory (1/6)",
+     "ilvl": 70,
      "modelSlot": 10,
      "modelItem": 21998,
-     "icon": "132960",
+     "icon": "7699249",
      "display": 34613
     },
     {
@@ -2161,18 +2161,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 13375,
-     "name": "Crest of Retribution",
-     "quality": "RARE",
+     "id": 278992,
+     "name": "Barrow Bastion",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Shield",
      "enchant": "Thorium Spike (20-30)",
      "enchantId": 1704,
      "set": null,
-     "ilvl": 60,
+     "ilvl": 65,
      "modelSlot": 14,
-     "icon": "134965",
-     "display": 23825
+     "icon": "7869438",
+     "display": 744024
     },
     {
      "slot": "RANGED",
@@ -2201,7 +2201,7 @@
      "icon": "132383"
     }
    ],
-   "ilvl": 61,
+   "ilvl": 63,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/211/3829459-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/211/3829459-avatar.jpg",
    "spec": {
@@ -6204,7 +6204,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T08:18:43.120Z",
+    "at": "2026-12-22T08:57:03.269Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20754,7 +20754,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T08:18:43.120Z",
+    "at": "2026-12-22T08:57:03.269Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22121,7 +22121,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T08:18:43.120Z",
+    "at": "2026-12-22T08:57:03.269Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24066,7 +24066,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T08:18:43.120Z",
+    "at": "2026-12-22T08:57:03.269Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25440,7 +25440,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T08:18:43.120Z",
+    "at": "2026-12-22T08:57:03.269Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29110,13 +29110,206 @@
    "classId": 5,
    "raceId": 5,
    "rank": 4,
-   "gear": null,
-   "ilvl": null,
+   "gear": [
+    {
+     "slot": "SHIRT",
+     "id": 53,
+     "name": "Neophyte's Shirt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 4,
+     "icon": "135005",
+     "display": 8370
+    },
+    {
+     "slot": "CHEST",
+     "id": 16607,
+     "name": "Acolyte's Sacrificial Robes",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 20,
+     "icon": "132660",
+     "display": 27478
+    },
+    {
+     "slot": "WAIST",
+     "id": 11848,
+     "name": "Flax Belt",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 6,
+     "icon": "132492",
+     "display": 9917
+    },
+    {
+     "slot": "LEGS",
+     "id": 52,
+     "name": "Neophyte's Pants",
+     "quality": "POOR",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "modelSlot": 7,
+     "icon": "134582",
+     "display": 5848
+    },
+    {
+     "slot": "FEET",
+     "id": 3274,
+     "name": "Flax Boots",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 8,
+     "icon": "132538",
+     "display": 12132
+    },
+    {
+     "slot": "WRIST",
+     "id": 6060,
+     "name": "Flax Bracers",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 5,
+     "modelSlot": 9,
+     "icon": "132609",
+     "display": 7550
+    },
+    {
+     "slot": "HANDS",
+     "id": 12299,
+     "name": "Netted Gloves",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 8,
+     "modelSlot": 10,
+     "icon": "132939",
+     "display": 11119
+    },
+    {
+     "slot": "BACK",
+     "id": 3833,
+     "name": "Adept's Cloak",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 8,
+     "modelSlot": 16,
+     "icon": "133763",
+     "display": 23089
+    },
+    {
+     "slot": "MAIN_HAND",
+     "id": 36,
+     "name": "Worn Mace",
+     "quality": "COMMON",
+     "itemClass": 2,
+     "subclass": "Mace",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 2,
+     "modelSlot": 21,
+     "icon": "133478",
+     "display": 5194
+    }
+   ],
+   "ilvl": 2,
    "render": null,
    "avatar": null,
-   "spec": null,
-   "talents": [],
-   "look": null
+   "spec": {
+    "name": "Shadow Magic",
+    "trees": "Shadow Magic 4, Discipline 2"
+   },
+   "talents": [
+    {
+     "active": true,
+     "name": "Shadow Magic",
+     "points": {
+      "Shadow Magic": 4,
+      "Discipline": 2
+     },
+     "taken": {
+      "135363": 4,
+      "135380": 2
+     }
+    }
+   ],
+   "look": {
+    "race": 5,
+    "female": true,
+    "custom": [
+     [
+      63,
+      986
+     ],
+     [
+      64,
+      991
+     ],
+     [
+      65,
+      1016
+     ],
+     [
+      66,
+      1035
+     ],
+     [
+      67,
+      1037
+     ],
+     [
+      535,
+      5337
+     ],
+     [
+      559,
+      6275
+     ],
+     [
+      568,
+      6524
+     ],
+     [
+      6347,
+      45122
+     ]
+    ]
+   }
   },
   {
    "id": 2725933,
@@ -29563,7 +29756,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T08:18:43.120Z",
+    "at": "2026-12-22T08:57:03.269Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37357,7 +37550,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T08:18:43.121Z",
+    "at": "2026-12-22T08:57:03.269Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -38149,7 +38342,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T08:18:43.121Z",
+    "at": "2026-12-22T08:57:03.269Z",
     "gear": [
      {
       "slot": "HEAD",
