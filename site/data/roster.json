@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-22T18:18:56.892Z",
- "checkedAt": "2026-12-22T18:18:56.892Z",
+ "updatedAt": "2026-12-22T19:18:36.822Z",
+ "checkedAt": "2026-12-22T19:18:36.822Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -153,7 +153,7 @@
    "id": 196637005,
    "name": "Amanolight Anduin",
    "slug": "amanolight-anduin",
-   "level": 14,
+   "level": 17,
    "classId": 5,
    "raceId": 5,
    "rank": 4,
@@ -205,32 +205,32 @@
     },
     {
      "slot": "LEGS",
-     "id": 52,
-     "name": "Neophyte's Pants",
+     "id": 1499,
+     "name": "Calico Pants",
      "quality": "POOR",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
+     "ilvl": 11,
      "modelSlot": 7,
-     "icon": "134582",
-     "display": 5848
+     "icon": "134591",
+     "display": 14309
     },
     {
      "slot": "FEET",
-     "id": 3274,
-     "name": "Flax Boots",
+     "id": 14110,
+     "name": "Native Sandals",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 5,
+     "ilvl": 13,
      "modelSlot": 8,
-     "icon": "132538",
+     "icon": "132543",
      "display": 12132
     },
     {
@@ -249,19 +249,32 @@
      "display": 7550
     },
     {
+     "slot": "FINGER_1",
+     "id": 5351,
+     "name": "Bounty Hunter's Ring",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "icon": "133343"
+    },
+    {
      "slot": "BACK",
-     "id": 3833,
-     "name": "Adept's Cloak",
-     "quality": "COMMON",
+     "id": 14161,
+     "name": "Pagan Cape of Magic",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 8,
+     "ilvl": null,
      "modelSlot": 16,
-     "icon": "133763",
-     "display": 23089
+     "icon": "133762",
+     "display": 23101
     },
     {
      "slot": "MAIN_HAND",
@@ -297,17 +310,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/77/196637005-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 5"
+    "trees": "Shadow Magic 8, Discipline 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 5
+      "Shadow Magic": 8,
+      "Discipline": 2
      },
      "taken": {
-      "135363": 5
+      "135359": 1,
+      "135360": 2,
+      "135363": 5,
+      "135380": 2
      }
     }
    ],
@@ -4971,7 +4988,7 @@
    "id": 196312449,
    "name": "Cyrus Skullflame",
    "slug": "cyrus-skullflame",
-   "level": 21,
+   "level": 22,
    "classId": 9,
    "raceId": 8,
    "rank": 3,
@@ -5080,6 +5097,19 @@
      "icon": "133348"
     },
     {
+     "slot": "FINGER_2",
+     "id": 5351,
+     "name": "Bounty Hunter's Ring",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 20,
+     "icon": "133343"
+    },
+    {
      "slot": "BACK",
      "id": 4944,
      "name": "Handsewn Cloak",
@@ -5129,18 +5159,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/129/196312449-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 17"
+    "trees": "Affliction 18"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 17
+      "Affliction": 18
      },
      "taken": {
       "135444": 1,
-      "135445": 1,
+      "135445": 2,
       "135447": 1,
       "135449": 3,
       "135450": 1,
@@ -6205,7 +6235,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T18:18:56.177Z",
+    "at": "2026-12-22T19:18:36.212Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -6531,7 +6561,7 @@
    "id": 48366544,
    "name": "Ekta Kriger",
    "slug": "ekta-kriger",
-   "level": 58,
+   "level": 59,
    "classId": 1,
    "raceId": 6,
    "rank": 3,
@@ -6918,7 +6948,7 @@
    "id": 117456053,
    "name": "Ekta Pus",
    "slug": "ekta-pus",
-   "level": 59,
+   "level": 60,
    "classId": 11,
    "raceId": 6,
    "rank": 3,
@@ -6968,18 +6998,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 10781,
-     "name": "Hakkari Breastplate",
-     "quality": "UNCOMMON",
+     "id": 280016,
+     "name": "Spiderchitin Wrap",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Attack Power +8 and Armor +32",
-     "enchantId": 8488,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 51,
+     "ilvl": 63,
      "modelSlot": 5,
-     "icon": "132717",
-     "display": 13330
+     "icon": "132742",
+     "display": 25082
     },
     {
      "slot": "WAIST",
@@ -7110,18 +7140,18 @@
     },
     {
      "slot": "BACK",
-     "id": 271810,
-     "name": "Corpsefeeder's Shedding",
+     "id": 272415,
+     "name": "Stalwart Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 43,
+     "ilvl": 65,
      "modelSlot": 16,
-     "icon": "133763",
-     "display": 25948
+     "icon": "133768",
+     "display": 28303
     },
     {
      "slot": "MAIN_HAND",
@@ -7153,7 +7183,7 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 56,
+   "ilvl": 58,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/181/117456053-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/181/117456053-avatar.jpg",
    "spec": {
@@ -10262,7 +10292,7 @@
    "id": 19968627,
    "name": "Faxe Kandi",
    "slug": "faxe-kandi",
-   "level": 31,
+   "level": 32,
    "classId": 9,
    "raceId": 2,
    "rank": 4,
@@ -12800,7 +12830,7 @@
    "id": 3707172,
    "name": "Glim Rande",
    "slug": "glim-rande",
-   "level": 33,
+   "level": 34,
    "classId": 7,
    "raceId": 2,
    "rank": 4,
@@ -14889,7 +14919,7 @@
    "id": 124211148,
    "name": "Gull Salami",
    "slug": "gull-salami",
-   "level": 58,
+   "level": 59,
    "classId": 7,
    "raceId": 2,
    "rank": 4,
@@ -14945,9 +14975,9 @@
      "set": null,
      "ilvl": 40,
      "modelSlot": 4,
-     "modelItem": 4336,
+     "modelItem": 10034,
      "icon": "135022",
-     "display": 12969
+     "display": 11307
     },
     {
      "slot": "CHEST",
@@ -14971,7 +15001,7 @@
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "The Elements (2/8)",
+     "set": "The Elements (1/8)",
      "ilvl": 58,
      "icon": "132505"
     },
@@ -14987,9 +15017,9 @@
      "set": null,
      "ilvl": 61,
      "modelSlot": 7,
-     "modelItem": 16719,
+     "modelItem": 18682,
      "icon": "134651",
-     "display": 29975
+     "display": 10006
     },
     {
      "slot": "FEET",
@@ -15009,16 +15039,16 @@
     },
     {
      "slot": "WRIST",
-     "id": 16671,
-     "name": "Bindings of Elements",
+     "id": 13211,
+     "name": "Slashclaw Bracers",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "The Elements (2/8)",
-     "ilvl": 57,
-     "icon": "132601"
+     "set": null,
+     "ilvl": 60,
+     "icon": "132606"
     },
     {
      "slot": "HANDS",
@@ -15100,19 +15130,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 280056,
-     "name": "Flameslash Crescent",
+     "id": 13285,
+     "name": "The Blackrock Slicer",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Axe",
      "enchant": "Crusader",
      "enchantId": 1900,
      "set": null,
-     "ilvl": 59,
+     "ilvl": 58,
      "twoHand": true,
      "modelSlot": 17,
      "modelItem": 12775,
-     "icon": "135580",
+     "icon": "135581",
      "display": 23434
     },
     {
@@ -17381,7 +17411,7 @@
    "id": 24141856,
    "name": "Jax Farming",
    "slug": "jax-farming",
-   "level": 29,
+   "level": 31,
    "classId": 3,
    "raceId": 96,
    "rank": 4,
@@ -17433,18 +17463,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 2317,
-     "name": "Dark Leather Tunic",
+     "id": 15471,
+     "name": "Brawnhide Armor",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 20,
+     "ilvl": 29,
      "modelSlot": 5,
-     "icon": "132718",
-     "display": 9521
+     "icon": "132716",
+     "display": 9177
     },
     {
      "slot": "WAIST",
@@ -17493,8 +17523,8 @@
     },
     {
      "slot": "WRIST",
-     "id": 4794,
-     "name": "Wolf Bracers",
+     "id": 15462,
+     "name": "Loamflake Bracers",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
@@ -17503,8 +17533,8 @@
      "set": null,
      "ilvl": 25,
      "modelSlot": 9,
-     "icon": "132603",
-     "display": 1980
+     "icon": "132606",
+     "display": 10075
     },
     {
      "slot": "HANDS",
@@ -17610,17 +17640,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/32/24141856-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 25"
+    "trees": "Beast Mastery 27"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 25
+      "Beast Mastery": 27
      },
      "taken": {
       "134422": 5,
+      "134424": 2,
       "134425": 2,
       "134426": 1,
       "134428": 1,
@@ -20758,7 +20789,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T18:18:56.177Z",
+    "at": "2026-12-22T19:18:36.213Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22125,7 +22156,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T18:18:56.177Z",
+    "at": "2026-12-22T19:18:36.213Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24070,7 +24101,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T18:18:56.177Z",
+    "at": "2026-12-22T19:18:36.213Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25450,7 +25481,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T18:18:56.177Z",
+    "at": "2026-12-22T19:18:36.213Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26691,7 +26722,7 @@
    "id": 196655539,
    "name": "Miza Mordria",
    "slug": "miza-mordria",
-   "level": 9,
+   "level": 10,
    "classId": 4,
    "raceId": 5,
    "rank": 4,
@@ -29342,7 +29373,7 @@
    "id": 843115,
    "name": "Penth Eh",
    "slug": "penth-eh",
-   "level": 12,
+   "level": 13,
    "classId": 5,
    "raceId": 5,
    "rank": 4,
@@ -29990,7 +30021,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T18:18:56.177Z",
+    "at": "2026-12-22T19:18:36.213Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -34335,7 +34366,7 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Attack Speed +1%",
+     "enchant": "Haste +1%",
      "enchantId": 2543,
      "set": null,
      "ilvl": 62,
@@ -34423,7 +34454,7 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Attack Speed +1%",
+     "enchant": "Haste +1%",
      "enchantId": 2543,
      "set": null,
      "ilvl": 61,
@@ -34586,12 +34617,6 @@
      "icon": "135026"
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 274444,
-     "since": "2026-12-21T19:18:21.832Z"
-    }
-   },
    "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6940/63/12746303-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/63/12746303-avatar.jpg",
@@ -37776,7 +37801,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T18:18:56.177Z",
+    "at": "2026-12-22T19:18:36.213Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -38554,7 +38579,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T18:18:56.177Z",
+    "at": "2026-12-22T19:18:36.213Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -40910,6 +40935,13 @@
    "raidName": "Barrow Deeps",
    "value": 96.1,
    "step": 96
+  },
+  {
+   "at": "2026-12-22T19:18:36.822Z",
+   "type": "max",
+   "slug": "ekta-pus",
+   "name": "Ekta Pus",
+   "reached": "2026-12-22T17:48:00.000Z"
   }
  ],
  "fame": {
@@ -40994,117 +41026,6 @@
   ]
  },
  "levelLog": [
-  {
-   "at": "2026-12-21T15:18:58.109Z",
-   "levels": {
-    "amanolight-anduin": 14,
-    "amaokse-ku%C3%A5": 60,
-    "amapapir-bear": 25,
-    "appelsin-nen": 5,
-    "arrow-vaulter": 60,
-    "arrtryne-daddystate": 60,
-    "avls-stut": 42,
-    "baal-roch": 37,
-    "beef-earthwhisper": 60,
-    "belobog-artavazda": 60,
-    "bikso-corpserun": 60,
-    "brus-pulver": 60,
-    "brus-pulvern": 56,
-    "cyrus-skullflame": 15,
-    "daewood-talg": 36,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 57,
-    "ekta-pus": 58,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "etisham-eti": 10,
-    "ex-feris": 37,
-    "ex-lue": 35,
-    "ex-nocte": 27,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 57,
-    "faxe-kandi": 30,
-    "fez-bank": 5,
-    "fez-kriger": 34,
-    "fezeles-il": 60,
-    "flexi-jr": 60,
-    "frelseren-durek": 59,
-    "frosted-inflames": 16,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 32,
-    "gnar-jungle": 49,
-    "grieg-orius": 48,
-    "grimgors-ardboyz": 44,
-    "grisner-lifestomper": 60,
-    "gul-vik": 36,
-    "gull-salami": 56,
-    "henth-eh": 60,
-    "hj%C3%B8rdis-skaar": 23,
-    "hvetemel-gibson": 32,
-    "inpain-suffering": 25,
-    "iwearcape-irl": 60,
-    "jax-farming": 28,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 60,
-    "kassa-novus": 60,
-    "kefir-peon": 60,
-    "kefir-warrior": 60,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "kose-ku": 13,
-    "lib-nes": 56,
-    "lib-nis": 60,
-    "lifeline-northern": 28,
-    "longines-conquest": 33,
-    "l%C3%B8nne-bue": 38,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 27,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 56,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 54,
-    "morgana-skullflame": 60,
-    "orcer-ikkee": 54,
-    "paladin-haugen": 35,
-    "penth-eh": 8,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 60,
-    "quezter-forever": 21,
-    "ransol-einherjar": 60,
-    "ranzol-einherjar": 23,
-    "ravi-%C3%A5li": 60,
-    "re-sources": 1,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 60,
-    "senpraks-hammer": 43,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "smorc-bork": 60,
-    "testo-drylar": 44,
-    "the-magerage": 60,
-    "thelonesome-traveler": 60,
-    "thelonesome-walker": 32,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 60,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "tsar-ill": 10,
-    "wayover-time": 60,
-    "went-raw": 58,
-    "your-future": 60
-   }
-  },
   {
    "at": "2026-12-21T18:59:59.973Z",
    "levels": {
@@ -41756,6 +41677,120 @@
     "orcer-ikkee": 54,
     "paladin-haugen": 35,
     "penth-eh": 12,
+    "progg-ironhorn": 60,
+    "quarion-blessyou": 60,
+    "quezter-forever": 21,
+    "ransol-einherjar": 60,
+    "ranzol-einherjar": 23,
+    "ravi-%C3%A5li": 60,
+    "re-sources": 1,
+    "ru-en": 60,
+    "rykkinn-berger": 21,
+    "saez-blink": 60,
+    "senpraks-hammer": 43,
+    "sham-shoepile": 23,
+    "shrouded-vanish": 60,
+    "smorc-bork": 60,
+    "testo-drylar": 45,
+    "the-magerage": 60,
+    "thelonesome-traveler": 60,
+    "thelonesome-walker": 32,
+    "the%C3%9Figcheese-eternal": 60,
+    "thomas-andre": 60,
+    "tine-meieri": 60,
+    "tore-pang": 60,
+    "tsar-il": 60,
+    "tsar-ill": 10,
+    "tsar-xl": 17,
+    "wayover-time": 60,
+    "went-raw": 59,
+    "your-future": 60
+   }
+  },
+  {
+   "at": "2026-12-22T19:18:36.822Z",
+   "levels": {
+    "amanolight-anduin": 17,
+    "amaokse-ku%C3%A5": 60,
+    "amapapir-bear": 28,
+    "appelsin-nen": 5,
+    "arrow-vaulter": 60,
+    "arrtryne-daddystate": 60,
+    "avls-stut": 44,
+    "baal-roch": 37,
+    "beef-earthwhisper": 60,
+    "belobog-artavazda": 60,
+    "bikso-corpserun": 60,
+    "brus-pulver": 60,
+    "brus-pulvern": 57,
+    "cyrus-skullflame": 22,
+    "daewood-talg": 37,
+    "denth-eh": 11,
+    "ekta-ekta": 60,
+    "ekta-kriger": 59,
+    "ekta-pus": 60,
+    "er-at": 60,
+    "etibank-bank": 6,
+    "etiportals-eti": 10,
+    "etirel-eti": 60,
+    "etisham-eti": 10,
+    "ex-feris": 37,
+    "ex-lue": 35,
+    "ex-nocte": 27,
+    "ex-umbris": 60,
+    "farsmelk-adolfsen": 57,
+    "faxe-kandi": 32,
+    "fez-bank": 5,
+    "fez-kriger": 35,
+    "fezeles-il": 60,
+    "flexi-jr": 60,
+    "frelseren-durek": 59,
+    "frosted-inflames": 16,
+    "funeral-planner": 60,
+    "ginger-marstein": 8,
+    "glim-rande": 34,
+    "gnar-jungle": 49,
+    "grieg-orius": 50,
+    "grimgors-ardboyz": 45,
+    "grisner-lifestomper": 60,
+    "gul-vik": 37,
+    "gull-salami": 59,
+    "henth-eh": 60,
+    "hj%C3%B8rdis-skaar": 23,
+    "hvetemel-gibson": 32,
+    "inpain-suffering": 28,
+    "iwearcape-irl": 60,
+    "jax-farming": 31,
+    "jax-hero": 60,
+    "julegris-purseweaver": 60,
+    "kala-lala": 60,
+    "kassa-novus": 60,
+    "kefir-peon": 60,
+    "kefir-warrior": 60,
+    "kjellelvis-purseweaver": 32,
+    "klementin-nen": 60,
+    "kose-ku": 14,
+    "lib-nes": 56,
+    "lib-nis": 60,
+    "lifeline-northern": 28,
+    "longines-conquest": 33,
+    "l%C3%B8nne-bue": 38,
+    "l%C3%B8nne-mage": 10,
+    "l%C3%B8nne-sirup": 60,
+    "lucky-doomhowl": 60,
+    "lucky-hollowlight": 22,
+    "ludine-skaar": 60,
+    "melkebart-purseweaver": 27,
+    "memento-morbis": 28,
+    "metoprolol-sandoz": 56,
+    "miza-mordria": 10,
+    "miza-morgoth": 60,
+    "moonkyd-luffy": 54,
+    "morgana-skullflame": 60,
+    "mr-quirkii": 59,
+    "orcer-ikkee": 54,
+    "paladin-haugen": 35,
+    "penth-eh": 13,
     "progg-ironhorn": 60,
     "quarion-blessyou": 60,
     "quezter-forever": 21,
