@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-22T01:28:28.777Z",
- "checkedAt": "2026-12-22T01:28:28.777Z",
+ "updatedAt": "2026-12-22T02:18:34.635Z",
+ "checkedAt": "2026-12-22T02:18:34.635Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1203,18 +1203,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 279391,
-     "name": "Taurajo Headband",
+     "id": 3732,
+     "name": "Hooded Cowl",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 30,
      "modelSlot": 1,
      "modelItem": 271751,
-     "icon": "133693",
+     "icon": "133136",
      "display": 757757
     },
     {
@@ -1358,16 +1358,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 264908,
-     "name": "Ancient Heirloom",
-     "quality": "COMMON",
+     "id": 3739,
+     "name": "Skull Ring",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 1,
-     "icon": "629694"
+     "ilvl": 25,
+     "icon": "132501"
     },
     {
      "slot": "FINGER_2",
@@ -1418,14 +1418,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/25/196278809-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 19"
+    "trees": "Feral Combat 22"
    },
    "talents": [
     {
      "active": true,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 19
+      "Feral Combat": 22
      },
      "taken": {
       "134399": 5,
@@ -1433,10 +1433,12 @@
       "134404": 2,
       "134405": 1,
       "134407": 2,
+      "134408": 1,
       "134409": 2,
       "134410": 1,
       "134412": 1,
-      "134413": 2
+      "134413": 3,
+      "134416": 1
      }
     }
    ],
@@ -6202,7 +6204,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T01:28:28.156Z",
+    "at": "2026-12-22T02:18:33.838Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15669,7 +15671,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T01:28:28.156Z",
+    "at": "2026-12-22T02:18:33.838Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16598,18 +16600,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 279391,
-     "name": "Taurajo Headband",
+     "id": 3732,
+     "name": "Hooded Cowl",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 30,
      "modelSlot": 1,
-     "icon": "133693",
-     "display": 744819
+     "icon": "133136",
+     "display": 15339
     },
     {
      "slot": "NECK",
@@ -16663,7 +16665,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Rotmender's Raiment (3/5)",
+     "set": "Rotmender's Raiment (1/5)",
      "ilvl": 23,
      "modelSlot": 5,
      "icon": "135008",
@@ -16671,33 +16673,33 @@
     },
     {
      "slot": "WAIST",
-     "id": 286980,
-     "name": "Rotmender's Sash",
+     "id": 6392,
+     "name": "Belt of Arugal",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Rotmender's Raiment (3/5)",
-     "ilvl": 22,
+     "set": null,
+     "ilvl": 28,
      "modelSlot": 6,
-     "icon": "132500",
-     "display": 10083
+     "icon": "132499",
+     "display": 11172
     },
     {
      "slot": "LEGS",
-     "id": 14370,
-     "name": "Mystic's Woolies",
+     "id": 6282,
+     "name": "Sacred Burial Trousers",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": null,
+     "ilvl": 32,
      "modelSlot": 7,
-     "icon": "134582",
-     "display": 10079
+     "icon": "134581",
+     "display": 10098
     },
     {
      "slot": "FEET",
@@ -16731,18 +16733,44 @@
     },
     {
      "slot": "HANDS",
-     "id": 286979,
-     "name": "Rotmender's Gloves",
-     "quality": "RARE",
+     "id": 270030,
+     "name": "Tattered Mittens",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Rotmender's Raiment (3/5)",
-     "ilvl": 22,
+     "set": null,
+     "ilvl": 28,
      "modelSlot": 10,
-     "icon": "132956",
-     "display": 12615
+     "icon": "132961",
+     "display": 27753
+    },
+    {
+     "slot": "FINGER_1",
+     "id": 3760,
+     "name": "Band of the Undercity",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 32,
+     "icon": "133345"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 3739,
+     "name": "Skull Ring",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 25,
+     "icon": "132501"
     },
     {
      "slot": "BACK",
@@ -16777,15 +16805,15 @@
     },
     {
      "slot": "RANGED",
-     "id": 8071,
-     "name": "Sizzle Stick",
+     "id": 5250,
+     "name": "Charred Wand",
      "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": null,
+     "ilvl": 28,
      "icon": "135139"
     }
    ],
@@ -16794,19 +16822,21 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/108/195290220-avatar.jpg",
    "spec": {
     "name": "Shadow Magic",
-    "trees": "Shadow Magic 18, Discipline 2"
+    "trees": "Shadow Magic 22, Discipline 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Shadow Magic",
      "points": {
-      "Shadow Magic": 18,
+      "Shadow Magic": 22,
       "Discipline": 2
      },
      "taken": {
+      "135349": 2,
       "135350": 1,
-      "135351": 2,
+      "135351": 3,
+      "135353": 1,
       "135359": 2,
       "135360": 2,
       "135361": 1,
@@ -20732,7 +20762,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T01:28:28.157Z",
+    "at": "2026-12-22T02:18:33.838Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22099,7 +22129,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T01:28:28.157Z",
+    "at": "2026-12-22T02:18:33.838Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24044,7 +24074,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T01:28:28.157Z",
+    "at": "2026-12-22T02:18:33.838Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25418,7 +25448,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T01:28:28.157Z",
+    "at": "2026-12-22T02:18:33.838Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29541,7 +29571,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T01:28:28.157Z",
+    "at": "2026-12-22T02:18:33.838Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -34791,16 +34821,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 286428,
-     "name": "Band of Bossman",
+     "id": 11824,
+     "name": "Cyclopean Band",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
-     "icon": "133375"
+     "ilvl": 54,
+     "icon": "133350"
     },
     {
      "slot": "TRINKET_1",
@@ -34875,46 +34905,16 @@
      "icon": "135466"
     }
    ],
-   "ilvl": 58,
+   "ilvl": 59,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/114/7077746-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/114/7077746-avatar.jpg",
    "spec": {
-    "name": "Arcane",
-    "trees": "Arcane 32, Fire 16, Frost 3"
+    "name": "Frost",
+    "trees": "Frost 32, Arcane 19"
    },
    "talents": [
     {
      "active": true,
-     "name": "Arcane",
-     "points": {
-      "Arcane": 32,
-      "Fire": 16,
-      "Frost": 3
-     },
-     "taken": {
-      "135308": 3,
-      "135316": 1,
-      "135320": 1,
-      "135324": 5,
-      "135325": 2,
-      "135326": 5,
-      "135327": 2,
-      "135328": 1,
-      "135329": 3,
-      "135330": 5,
-      "135331": 1,
-      "135333": 3,
-      "135336": 1,
-      "135337": 3,
-      "135339": 2,
-      "135340": 5,
-      "135342": 2,
-      "135343": 5,
-      "145958": 1
-     }
-    },
-    {
-     "active": false,
      "name": "Frost",
      "points": {
       "Frost": 32,
@@ -34943,6 +34943,36 @@
       "135341": 2,
       "135342": 2,
       "135345": 2
+     }
+    },
+    {
+     "active": false,
+     "name": "Arcane",
+     "points": {
+      "Arcane": 32,
+      "Fire": 16,
+      "Frost": 3
+     },
+     "taken": {
+      "135308": 3,
+      "135316": 1,
+      "135320": 1,
+      "135324": 5,
+      "135325": 2,
+      "135326": 5,
+      "135327": 2,
+      "135328": 1,
+      "135329": 3,
+      "135330": 5,
+      "135331": 1,
+      "135333": 3,
+      "135336": 1,
+      "135337": 3,
+      "135339": 2,
+      "135340": 5,
+      "135342": 2,
+      "135343": 5,
+      "145958": 1
      }
     }
    ],
@@ -37341,7 +37371,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T01:28:28.157Z",
+    "at": "2026-12-22T02:18:33.838Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -38133,7 +38163,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T01:28:28.157Z",
+    "at": "2026-12-22T02:18:33.838Z",
     "gear": [
      {
       "slot": "HEAD",
