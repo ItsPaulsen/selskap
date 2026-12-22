@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-21T23:18:39.551Z",
- "checkedAt": "2026-12-21T23:18:39.551Z",
+ "updatedAt": "2026-12-22T00:18:51.360Z",
+ "checkedAt": "2026-12-22T00:18:51.360Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -6202,7 +6202,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T23:18:38.891Z",
+    "at": "2026-12-22T00:18:50.631Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -7903,8 +7903,8 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +5",
+     "enchantId": 904,
      "set": null,
      "ilvl": 70,
      "icon": "133309"
@@ -14117,16 +14117,16 @@
     },
     {
      "slot": "NECK",
-     "id": 22403,
-     "name": "Nacreous Shell Necklace",
+     "id": 15411,
+     "name": "Mark of Fordring",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Strength +5",
+     "enchantId": 856,
      "set": null,
-     "ilvl": 61,
-     "icon": "133297"
+     "ilvl": 63,
+     "icon": "133440"
     },
     {
      "slot": "SHOULDER",
@@ -14276,16 +14276,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13171,
-     "name": "Smokey's Lighter",
-     "quality": "UNCOMMON",
+     "id": 22321,
+     "name": "Heart of Wyrmthalak",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 61,
-     "icon": "135825"
+     "icon": "134084"
     },
     {
      "slot": "TRINKET_2",
@@ -14302,16 +14302,16 @@
     },
     {
      "slot": "BACK",
-     "id": 13397,
-     "name": "Stoneskin Gargoyle Cape",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +3",
+     "enchantId": 849,
      "set": null,
-     "ilvl": 62,
-     "icon": "133771"
+     "ilvl": 65,
+     "icon": "133757"
     },
     {
      "slot": "MAIN_HAND",
@@ -14356,12 +14356,6 @@
      "icon": "135026"
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 13209,
-     "since": "2026-12-20T22:18:11.904Z"
-    }
-   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/229/12168933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/229/12168933-avatar.jpg",
@@ -14525,7 +14519,8 @@
      "name": "Strength"
     },
     "BACK": {
-     "name": "Agility"
+     "name": "Agility",
+     "differs": true
     },
     "CHEST": {
      "name": "Greater Stats",
@@ -14562,7 +14557,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.7172,
+   "score": 0.734,
    "sim": "shaman/enhancement"
   },
   {
@@ -15673,7 +15668,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T23:18:38.891Z",
+    "at": "2026-12-22T00:18:50.631Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17026,16 +17021,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 12545,
-     "name": "Eye of Orgrimmar",
+     "id": 12926,
+     "name": "Flaming Band of Intellect",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "133347"
+     "ilvl": 61,
+     "icon": "135926"
     },
     {
      "slot": "FINGER_2",
@@ -17155,12 +17150,41 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/73/6570057-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/73/6570057-avatar.jpg",
    "spec": {
-    "name": "Arcane",
-    "trees": "Arcane 32, Fire 16, Frost 3"
+    "name": "Fire",
+    "trees": "Fire 32, Arcane 16, Frost 3"
    },
    "talents": [
     {
      "active": true,
+     "name": "Fire",
+     "points": {
+      "Fire": 32,
+      "Arcane": 16,
+      "Frost": 3
+     },
+     "taken": {
+      "135308": 3,
+      "135311": 1,
+      "135312": 3,
+      "135314": 3,
+      "135315": 3,
+      "135316": 1,
+      "135318": 3,
+      "135320": 1,
+      "135324": 5,
+      "135325": 5,
+      "135326": 5,
+      "135327": 2,
+      "135333": 1,
+      "135337": 1,
+      "135339": 2,
+      "135340": 5,
+      "135342": 2,
+      "135343": 5
+     }
+    },
+    {
+     "active": false,
      "name": "Arcane",
      "points": {
       "Arcane": 32,
@@ -17187,34 +17211,6 @@
       "135342": 2,
       "135343": 5,
       "145958": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Frost",
-     "points": {
-      "Frost": 39,
-      "Arcane": 12
-     },
-     "taken": {
-      "135292": 1,
-      "135293": 5,
-      "135294": 2,
-      "135295": 3,
-      "135296": 1,
-      "135297": 1,
-      "135298": 3,
-      "135299": 1,
-      "135301": 3,
-      "135302": 3,
-      "135306": 3,
-      "135307": 5,
-      "135308": 3,
-      "135309": 5,
-      "135332": 3,
-      "135340": 5,
-      "135341": 2,
-      "135345": 2
      }
     }
    ],
@@ -17320,15 +17316,13 @@
      "name": "Spell Power"
     },
     "CHEST": {
-     "name": "Major Intellect",
-     "differs": true
+     "name": "Mystic Rugged Armor Kit"
     },
     "WRIST": {
      "name": "Greater Spellpower"
     },
     "HANDS": {
-     "name": "Arcane Power",
-     "differs": true
+     "name": "Mystic Rugged Armor Kit"
     },
     "LEGS": {
      "name": "Arcanum of Focus"
@@ -17352,7 +17346,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.8195,
+   "score": 0.7434,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -20737,7 +20731,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T23:18:38.891Z",
+    "at": "2026-12-22T00:18:50.632Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22104,7 +22098,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T23:18:38.891Z",
+    "at": "2026-12-22T00:18:50.632Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24049,7 +24043,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T23:18:38.891Z",
+    "at": "2026-12-22T00:18:50.632Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25423,7 +25417,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T23:18:38.891Z",
+    "at": "2026-12-22T00:18:50.632Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29546,7 +29540,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T23:18:38.891Z",
+    "at": "2026-12-22T00:18:50.632Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -32125,46 +32119,22 @@
      "icon": "133732"
     }
    ],
+   "held": {
+    "TRINKET_1": {
+     "id": 19812,
+     "since": "2026-12-22T00:18:13.565Z"
+    }
+   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-avatar.jpg",
    "spec": {
-    "name": "Fire",
-    "trees": "Fire 31, Arcane 17, Frost 3"
+    "name": "Frost",
+    "trees": "Frost 33, Arcane 18"
    },
    "talents": [
     {
      "active": true,
-     "name": "Fire",
-     "points": {
-      "Fire": 31,
-      "Arcane": 17,
-      "Frost": 3
-     },
-     "taken": {
-      "135308": 3,
-      "135311": 1,
-      "135312": 3,
-      "135314": 3,
-      "135315": 3,
-      "135316": 1,
-      "135318": 3,
-      "135319": 3,
-      "135320": 1,
-      "135323": 1,
-      "135324": 5,
-      "135326": 5,
-      "135327": 2,
-      "135333": 2,
-      "135336": 1,
-      "135339": 2,
-      "135340": 5,
-      "135341": 2,
-      "135343": 5
-     }
-    },
-    {
-     "active": false,
      "name": "Frost",
      "points": {
       "Frost": 33,
@@ -32191,6 +32161,36 @@
       "135340": 5,
       "135342": 2,
       "135345": 2
+     }
+    },
+    {
+     "active": false,
+     "name": "Fire",
+     "points": {
+      "Fire": 31,
+      "Arcane": 17,
+      "Frost": 3
+     },
+     "taken": {
+      "135308": 3,
+      "135311": 1,
+      "135312": 3,
+      "135314": 3,
+      "135315": 3,
+      "135316": 1,
+      "135318": 3,
+      "135319": 3,
+      "135320": 1,
+      "135323": 1,
+      "135324": 5,
+      "135326": 5,
+      "135327": 2,
+      "135333": 2,
+      "135336": 1,
+      "135339": 2,
+      "135340": 5,
+      "135341": 2,
+      "135343": 5
      }
     }
    ],
@@ -32278,13 +32278,14 @@
      "name": "Spell Power"
     },
     "CHEST": {
-     "name": "Mystic Rugged Armor Kit"
+     "name": "Major Intellect"
     },
     "WRIST": {
      "name": "Greater Spellpower"
     },
     "HANDS": {
-     "name": "Mystic Rugged Armor Kit"
+     "name": "Arcane Power",
+     "differs": true
     },
     "LEGS": {
      "name": "Arcanum of Focus",
@@ -32310,7 +32311,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.6225,
+   "score": 0.6966,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -37335,7 +37336,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T23:18:38.891Z",
+    "at": "2026-12-22T00:18:50.632Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -38127,7 +38128,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-21T23:18:38.891Z",
+    "at": "2026-12-22T00:18:50.632Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -40562,119 +40563,6 @@
   ]
  },
  "levelLog": [
-  {
-   "at": "2026-12-20T19:18:37.184Z",
-   "levels": {
-    "amanolight-anduin": 14,
-    "amaokse-ku%C3%A5": 60,
-    "amapapir-bear": 20,
-    "appelsin-nen": 5,
-    "arrow-vaulter": 60,
-    "arrtryne-daddystate": 60,
-    "avls-stut": 42,
-    "baal-roch": 37,
-    "beef-earthwhisper": 60,
-    "belobog-artavazda": 60,
-    "bikso-corpserun": 60,
-    "brus-pulver": 60,
-    "brus-pulvern": 54,
-    "cyrus-skullflame": 15,
-    "daewood-talg": 35,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 56,
-    "ekta-pus": 56,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "etisham-eti": 10,
-    "ex-feris": 37,
-    "ex-lue": 35,
-    "ex-nocte": 27,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 57,
-    "faxe-kandi": 30,
-    "fez-bank": 5,
-    "fez-kriger": 33,
-    "fezeles-il": 60,
-    "flexi-jr": 60,
-    "frelseren-durek": 58,
-    "frosted-inflames": 16,
-    "fry-rice": 60,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 32,
-    "gnar-jungle": 49,
-    "grieg-orius": 48,
-    "grimgors-ardboyz": 44,
-    "grisner-lifestomper": 60,
-    "gul-vik": 36,
-    "gull-salami": 55,
-    "henth-eh": 60,
-    "hj%C3%B8rdis-skaar": 23,
-    "hvetemel-gibson": 32,
-    "inpain-suffering": 20,
-    "iwearcape-irl": 60,
-    "jax-farming": 28,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 60,
-    "kassa-novus": 60,
-    "kefir-peon": 60,
-    "kefir-warrior": 60,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "kose-ku": 13,
-    "kug-ost": 60,
-    "lib-nes": 56,
-    "lib-nis": 60,
-    "lifeline-northern": 27,
-    "longines-conquest": 33,
-    "l%C3%B8nne-bue": 38,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 27,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 56,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 54,
-    "morgana-skullflame": 60,
-    "orcer-ikkee": 54,
-    "paladin-haugen": 35,
-    "penth-eh": 8,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 60,
-    "quezter-forever": 21,
-    "ransol-einherjar": 60,
-    "ranzol-einherjar": 23,
-    "ravi-%C3%A5li": 60,
-    "re-sources": 1,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 60,
-    "senpraks-hammer": 42,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "smorc-bork": 60,
-    "testo-drylar": 43,
-    "the-magerage": 60,
-    "thelonesome-traveler": 60,
-    "thelonesome-walker": 32,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 60,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "tsar-ill": 10,
-    "wayover-time": 60,
-    "went-raw": 57,
-    "your-future": 60
-   }
-  },
   {
    "at": "2026-12-20T23:18:41.338Z",
    "levels": {
