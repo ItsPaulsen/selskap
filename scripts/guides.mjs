@@ -30,8 +30,10 @@ export const GUIDES = {
   'specs/warlock/dps': { site: 'wowtbc', path: 'affliction-warlock', variant: 'aff' },
   // Feral DPS from wowtbc.gg's list, the one our feral plays by (user, 2026-12-21), not Wowhead's
   'specs/druid/feralcat': { site: 'wowtbc', path: 'feral-dps-druid' },
-  // Feral tank from wowtbc.gg too (user, 2026-12-21)
-  'specs/druid/feralbear': { site: 'wowtbc', path: 'feral-tank-druid' },
+  // Feral tank from wowtbc.gg too (user, 2026-12-21). Its 2026-12-22 change of shoulders
+  // (Doomwarden Spaulders) and legs (Grovekeeper Leggings) undone: the tier shoulders and
+  // Greatbear Legguards stay (user)
+  'specs/druid/feralbear': { site: 'wowtbc', path: 'feral-tank-druid', keep: { 2: 280987, 8: 278958 } },
 };
 const guideOf = (folder) => (typeof GUIDES[folder] === 'string' ? { path: GUIDES[folder] } : GUIDES[folder]);
 // "druid/balance" is the page druid/balance/bis-gear; a full page name (feral's two) as it is.
@@ -219,11 +221,14 @@ export async function addGuides(loot, cfg, dataDir, { now = Date.now(), get = fe
     if (!Object.keys(spec.sets).length) delete loot.specs[folder];
     changed = true;
   }
-  for (const [folder, items] of Object.entries(kept.sets)) {
+  for (let [folder, items] of Object.entries(kept.sets)) {
     const spec = (loot.specs[folder] ||= { weights: null, sets: {} });
     // source 'wowhead': a guide's list (pickSet's guide rules), whichever site; site names
     // another site than Wowhead's for the page's labels
     const site = SITE_NAMES[guideOf(folder)?.site];
+    // keep: our own picks over the list's, by slot index (WoWSims' order)
+    const keep = guideOf(folder)?.keep;
+    if (keep) items = items.map((id, slot) => keep[slot] ?? id);
     const set = { phase, variant: guideOf(folder)?.variant || '', source: 'wowhead', ...(site && { site }), items };
     if (JSON.stringify(spec.sets.wowhead) !== JSON.stringify(set)) { spec.sets.wowhead = set; changed = true; }
     for (const id of items) {

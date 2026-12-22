@@ -2,7 +2,11 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { guideSet } from '../scripts/guides.mjs';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { guideSet, addGuides, GUIDES } from '../scripts/guides.mjs';
 
 // A guide page as Wowhead serves it: the markup in an escaped string
 const section = (toc, rows) => `[h3 toc=\\"${toc}\\"]Best in Slot ${toc}[\\/h3]\\r\\n[table]${rows.map(([rank, id]) => `[tr][td]${rank}[\\/td][td][item=${id}][\\/td][td]Drop[\\/td][\\/tr]`).join('')}[\\/table]\\r\\n`;
@@ -64,4 +68,19 @@ test("wowtbc.gg's legendary card: the weapon for a list that takes it, passed ov
   assert.deepEqual([plain[14], plain[15]], [2, 3]);
   const staff = wowtbcSet(html, { items }, { legendary: true });
   assert.deepEqual([staff[14], staff[15]], [1, 0]);
+});
+
+test("a guide's keep picks win over the list's for their slots", async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'guides-'));
+  const list = Array.from({ length: 17 }, (_, i) => 1000 + i);
+  const sets = Object.fromEntries(Object.keys(GUIDES).map((f) => [f, list]));
+  await fs.writeFile(path.join(dir, 'guides.json'), JSON.stringify({ at: new Date().toISOString(), format: 5, sets }));
+  const items = Object.fromEntries([...list, 280987, 278958].map((id) => [id, { name: `x${id}` }]));
+  const loot = { items, specs: {}, phases: [1], gamePhase: 1 };
+  await addGuides(loot, { wowhead: 'forever' }, pathToFileURL(`${dir}/`), { get: () => Promise.reject(new Error('offline')) });
+  const bear = loot.specs['specs/druid/feralbear'].sets.wowhead.items;
+  assert.equal(bear[2], 280987);
+  assert.equal(bear[8], 278958);
+  assert.equal(bear[3], 1003);
+  assert.equal(loot.specs['specs/druid/feralcat'].sets.wowhead.items[2], 1002);
 });
