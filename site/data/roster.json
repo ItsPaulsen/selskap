@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-22T00:18:51.360Z",
- "checkedAt": "2026-12-22T00:18:51.360Z",
+ "updatedAt": "2026-12-22T01:18:34.204Z",
+ "checkedAt": "2026-12-22T01:18:34.204Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1998,18 +1998,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 276742,
-     "name": "Girdle of Extracted Answers",
-     "quality": "RARE",
+     "id": 272403,
+     "name": "Valiant's Waistguard",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 53,
+     "ilvl": 60,
      "modelSlot": 6,
      "modelItem": 272403,
-     "icon": "132501",
+     "icon": "132522",
      "display": 34610
     },
     {
@@ -2075,19 +2075,6 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 11669,
-     "name": "Naglering",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 59,
-     "icon": "133347"
-    },
-    {
-     "slot": "FINGER_2",
      "id": 272408,
      "name": "Cutthroat's Signet",
      "quality": "RARE",
@@ -2098,6 +2085,19 @@
      "set": null,
      "ilvl": 65,
      "icon": "133343"
+    },
+    {
+     "slot": "FINGER_2",
+     "id": 17713,
+     "name": "Blackstone Ring",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 54,
+     "icon": "133359"
     },
     {
      "slot": "TRINKET_1",
@@ -2114,16 +2114,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 10455,
-     "name": "Chained Essence of Eranikus",
-     "quality": "UNCOMMON",
+     "id": 18466,
+     "name": "Royal Seal of Eldre'Thalas",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "135229"
+     "ilvl": 62,
+     "icon": "133443"
     },
     {
      "slot": "BACK",
@@ -6202,7 +6202,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T00:18:50.631Z",
+    "at": "2026-12-22T01:18:33.515Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -7107,18 +7107,18 @@
     },
     {
      "slot": "BACK",
-     "id": 10802,
-     "name": "Wingveil Cloak",
-     "quality": "UNCOMMON",
+     "id": 18389,
+     "name": "Cloak of the Cosmos",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 52,
+     "ilvl": 62,
      "modelSlot": 16,
-     "icon": "133754",
-     "display": 14851
+     "icon": "133753",
+     "display": 15247
     },
     {
      "slot": "MAIN_HAND",
@@ -7150,7 +7150,7 @@
      "icon": "134914"
     }
    ],
-   "ilvl": 55,
+   "ilvl": 56,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/181/117456053-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/181/117456053-avatar.jpg",
    "spec": {
@@ -10386,16 +10386,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 6414,
-     "name": "Seal of Sylvanas",
-     "quality": "RARE",
+     "id": 6750,
+     "name": "Snake Hoop",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "icon": "133357"
+     "ilvl": null,
+     "icon": "133348"
     },
     {
      "slot": "FINGER_2",
@@ -10440,19 +10440,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 1155,
-     "name": "Rod of the Sleepwalker",
+     "id": 6689,
+     "name": "Wind Spirit Staff",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Staff",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
+     "ilvl": 34,
      "twoHand": true,
      "modelSlot": 17,
-     "icon": "135143",
-     "display": 20327
+     "icon": "135138",
+     "display": 20325
     },
     {
      "slot": "RANGED",
@@ -10473,19 +10473,20 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/115/19968627-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 14, Demonology 7"
+    "trees": "Affliction 15, Demonology 7"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 14,
+      "Affliction": 15,
       "Demonology": 7
      },
      "taken": {
       "135430": 2,
       "135437": 5,
+      "135447": 1,
       "135449": 3,
       "135451": 3,
       "135455": 5,
@@ -13037,19 +13038,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/36/3707172-avatar.jpg",
    "spec": {
     "name": "Enhancement",
-    "trees": "Enhancement 23"
+    "trees": "Enhancement 24"
    },
    "talents": [
     {
      "active": true,
      "name": "Enhancement",
      "points": {
-      "Enhancement": 23
+      "Enhancement": 24
      },
      "taken": {
       "134203": 2,
       "134204": 1,
-      "134205": 1,
+      "134205": 2,
       "134208": 2,
       "134210": 1,
       "134211": 3,
@@ -15668,7 +15669,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T00:18:50.631Z",
+    "at": "2026-12-22T01:18:33.515Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20731,7 +20732,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T00:18:50.632Z",
+    "at": "2026-12-22T01:18:33.515Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22098,7 +22099,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T00:18:50.632Z",
+    "at": "2026-12-22T01:18:33.515Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24043,7 +24044,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T00:18:50.632Z",
+    "at": "2026-12-22T01:18:33.515Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25417,7 +25418,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T00:18:50.632Z",
+    "at": "2026-12-22T01:18:33.515Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29540,7 +29541,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T00:18:50.632Z",
+    "at": "2026-12-22T01:18:33.515Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36159,31 +36160,31 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 270093,
-     "name": "Blackwater Cap",
-     "quality": "UNCOMMON",
+     "id": 22225,
+     "name": "Dragonskin Cowl of Nature Resistance",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
+     "ilvl": 60,
      "modelSlot": 1,
-     "icon": "133693",
-     "display": 28414
+     "icon": "133129",
+     "display": 15370
     },
     {
      "slot": "NECK",
-     "id": 20037,
-     "name": "Arcane Crystal Pendant",
+     "id": 279833,
+     "name": "Courier's Clasp",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 52,
-     "icon": "134135"
+     "ilvl": 55,
+     "icon": "133302"
     },
     {
      "slot": "SHOULDER",
@@ -36333,29 +36334,29 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 10455,
-     "name": "Chained Essence of Eranikus",
-     "quality": "UNCOMMON",
+     "id": 22268,
+     "name": "Draconic Infused Emblem",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "135229"
+     "ilvl": 63,
+     "icon": "133442"
     },
     {
      "slot": "TRINKET_2",
-     "id": 2820,
-     "name": "Nifty Stopwatch",
-     "quality": "UNCOMMON",
+     "id": 13968,
+     "name": "Eye of the Beast",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "134376"
+     "ilvl": 63,
+     "icon": "133441"
     },
     {
      "slot": "BACK",
@@ -36402,17 +36403,7 @@
      "icon": "135473"
     }
    ],
-   "held": {
-    "TRINKET_1": {
-     "id": 11122,
-     "since": "2026-12-08T12:17:22.353Z"
-    },
-    "NECK": {
-     "id": 16787,
-     "since": "2026-12-21T16:18:10.572Z"
-    }
-   },
-   "ilvl": 52,
+   "ilvl": 54,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/62/6660414-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/62/6660414-avatar.jpg",
    "spec": {
@@ -37336,7 +37327,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T00:18:50.632Z",
+    "at": "2026-12-22T01:18:33.515Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -38128,7 +38119,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T00:18:50.632Z",
+    "at": "2026-12-22T01:18:33.515Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -38693,18 +38684,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 257263,
-     "name": "Thendal Ranger's Belt",
-     "quality": "COMMON",
+     "id": 16608,
+     "name": "Aquarius Belt",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 5,
+     "ilvl": 16,
      "modelSlot": 6,
-     "icon": "7734168",
-     "display": 736782
+     "icon": "132515",
+     "display": 16947
     },
     {
      "slot": "LEGS",
@@ -38781,18 +38772,18 @@
     },
     {
      "slot": "BACK",
-     "id": 273005,
-     "name": "Satyrskin Cloak",
-     "quality": "RARE",
+     "id": 286426,
+     "name": "Honorbound Cloak",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 18,
+     "ilvl": 15,
      "modelSlot": 16,
-     "icon": "133770",
-     "display": 23071
+     "icon": "133766",
+     "display": 33730
     },
     {
      "slot": "MAIN_HAND",
@@ -38809,6 +38800,19 @@
      "modelSlot": 17,
      "icon": "135225",
      "display": 28228
+    },
+    {
+     "slot": "RANGED",
+     "id": 263411,
+     "name": "Idol of Shifting Tides",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Idol",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 16,
+     "icon": "134914"
     }
    ],
    "ilvl": null,
@@ -38816,18 +38820,19 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/93/185719389-avatar.jpg",
    "spec": {
     "name": "Balance",
-    "trees": "Balance 12"
+    "trees": "Balance 13"
    },
    "talents": [
     {
      "active": true,
      "name": "Balance",
      "points": {
-      "Balance": 12
+      "Balance": 13
      },
      "taken": {
       "134384": 5,
       "134386": 3,
+      "134388": 1,
       "134390": 2,
       "134392": 2
      }
