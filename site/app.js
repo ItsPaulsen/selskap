@@ -391,7 +391,7 @@ const parsesReady = (team = parseTeam()) => team.length >= (config.raidSize || 2
 const anyParsesReady = () => seasonRaids().some((r) => parsesReady(parseTeam(r)));
 
 // The raid team's top three by parse: { slug: 1, 2 or 3 }, for the gold, silver and bronze
-// lights, by every sort, since they're the best. A place is one more than the number of
+// lights, by the Parse sort only (user, 2026-12-22). A place is one more than the number of
 // teammates with a higher average, so a tie shares one (two golds, then bronze). From the
 // whole team, not the filtered list, so a search or class filter never hands a place to
 // someone else
@@ -460,7 +460,8 @@ function placeMove(m) {
 // level race's top three had them until 2026-12-03, when the page turned to BiS; git
 // history has that)
 function podium() {
-  return { places: parsesReady() ? parsePlaces() : new Map(), words: (place) => `${PLACE_WORDS[place]} på parse i ${shownRaid().name}` };
+  // Only by a raid's parses: none under Mangler enchant (user, 2026-12-22)
+  return { places: state.sort === 'parse' && parsesReady() ? parsePlaces() : new Map(), words: (place) => `${PLACE_WORDS[place]} på parse i ${shownRaid().name}` };
 }
 
 // The top three's light (.podium__ring in styles.css) runs round the character's edge: a
