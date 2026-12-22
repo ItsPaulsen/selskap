@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-22T20:19:10.807Z",
- "checkedAt": "2026-12-22T20:19:10.807Z",
+ "updatedAt": "2026-12-22T21:18:52.191Z",
+ "checkedAt": "2026-12-22T21:18:52.191Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -6235,7 +6235,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T20:19:10.322Z",
+    "at": "2026-12-22T21:18:51.741Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -6648,7 +6648,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (3/8)",
+     "set": "Battlegear of Valor (2/8)",
      "ilvl": 58,
      "modelSlot": 6,
      "icon": "132523",
@@ -6671,18 +6671,18 @@
     },
     {
      "slot": "FEET",
-     "id": 13068,
-     "name": "Obsidian Greaves",
+     "id": 14537,
+     "name": "Corpselight Greaves",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Stamina +5 and Armor +40",
-     "enchantId": 8490,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 42,
+     "ilvl": 62,
      "modelSlot": 8,
      "icon": "132590",
-     "display": 28361
+     "display": 25160
     },
     {
      "slot": "WRIST",
@@ -6693,7 +6693,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (3/8)",
+     "set": "Battlegear of Valor (2/8)",
      "ilvl": 57,
      "modelSlot": 9,
      "icon": "132617",
@@ -6701,18 +6701,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 16737,
-     "name": "Gauntlets of Valor",
+     "id": 14525,
+     "name": "Boneclenched Gauntlets",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Stamina +5 and Armor +40",
-     "enchantId": 8490,
-     "set": "Battlegear of Valor (3/8)",
-     "ilvl": 59,
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 62,
      "modelSlot": 10,
-     "icon": "132960",
-     "display": 29962
+     "icon": "132963",
+     "display": 22909
     },
     {
      "slot": "FINGER_1",
@@ -6783,33 +6783,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15806,
-     "name": "Mirah's Song",
+     "id": 18737,
+     "name": "Bone Slicing Hatchet",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
+     "subclass": "Axe",
+     "enchant": "Crusader",
+     "enchantId": 1900,
      "set": null,
-     "ilvl": 61,
+     "ilvl": 62,
      "modelSlot": 21,
-     "icon": "135344",
-     "display": 26494
+     "icon": "132402",
+     "display": 19228
     },
     {
      "slot": "OFF_HAND",
-     "id": 13375,
-     "name": "Crest of Retribution",
+     "id": 12602,
+     "name": "Draconian Deflector",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Shield",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
+     "ilvl": 63,
      "modelSlot": 14,
-     "icon": "134965",
-     "display": 23825
+     "icon": "134966",
+     "display": 23419
     },
     {
      "slot": "RANGED",
@@ -6838,7 +6838,7 @@
      "icon": "135026"
     }
    ],
-   "ilvl": 54,
+   "ilvl": 56,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/208/48366544-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/208/48366544-avatar.jpg",
    "spec": {
@@ -14900,16 +14900,19 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 18421,
-     "name": "Backwood Helm",
+     "id": 12587,
+     "name": "Eye of Rend",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 63,
-     "icon": "133121"
+     "modelSlot": 1,
+     "modelItem": 276105,
+     "icon": "133148",
+     "display": 734034
     },
     {
      "slot": "NECK",
@@ -14955,16 +14958,16 @@
     },
     {
      "slot": "CHEST",
-     "id": 276739,
-     "name": "Cutthroat Chestguard",
-     "quality": "RARE",
+     "id": 252484,
+     "name": "Timbermaw Tunic",
+     "quality": "EPIC",
      "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Spell Power +4 and Armor +24",
-     "enchantId": 8485,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 54,
-     "icon": "132747"
+     "ilvl": 61,
+     "icon": "132715"
     },
     {
      "slot": "WAIST",
@@ -14977,7 +14980,10 @@
      "enchantId": null,
      "set": "The Elements (1/8)",
      "ilvl": 58,
-     "icon": "132505"
+     "modelSlot": 6,
+     "modelItem": 22242,
+     "icon": "132505",
+     "display": 12983
     },
     {
      "slot": "LEGS",
@@ -14991,9 +14997,9 @@
      "set": null,
      "ilvl": 61,
      "modelSlot": 7,
-     "modelItem": 18682,
+     "modelItem": 7373,
      "icon": "134651",
-     "display": 10006
+     "display": 8073
     },
     {
      "slot": "FEET",
@@ -15007,9 +15013,9 @@
      "set": null,
      "ilvl": 53,
      "modelSlot": 8,
-     "modelItem": 2967,
+     "modelItem": 9864,
      "icon": "132547",
-     "display": 10559
+     "display": 25980
     },
     {
      "slot": "WRIST",
@@ -15078,16 +15084,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 19120,
-     "name": "Rune of the Guard Captain",
-     "quality": "UNCOMMON",
+     "id": 13965,
+     "name": "Blackhand's Breadth",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134420"
+     "ilvl": 63,
+     "icon": "133604"
     },
     {
      "slot": "BACK",
@@ -15133,7 +15139,7 @@
      "icon": "134919"
     }
    ],
-   "ilvl": 55,
+   "ilvl": 56,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6940/204/124211148-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/204/124211148-avatar.jpg",
    "spec": {
@@ -18095,14 +18101,14 @@
     ]
    },
    "parses": {
-    "avg": 78,
+    "avg": 79.1,
     "best": [
      56,
      93,
      84,
      null,
      72,
-     74,
+     80,
      86,
      null,
      null,
@@ -18113,12 +18119,12 @@
     ],
     "kills": [
      2,
-     1,
+     2,
      1,
      0,
-     1,
-     1,
-     1,
+     2,
+     2,
+     2,
      0,
      0,
      0,
@@ -20763,7 +20769,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T20:19:10.323Z",
+    "at": "2026-12-22T21:18:51.741Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24061,7 +24067,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T20:19:10.323Z",
+    "at": "2026-12-22T21:18:51.741Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25441,7 +25447,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T20:19:10.323Z",
+    "at": "2026-12-22T21:18:51.741Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26850,8 +26856,8 @@
     }
    ],
    "ilvl": 3,
-   "render": null,
-   "avatar": null,
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/179/196655539-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/179/196655539-avatar.jpg",
    "spec": {
     "name": "Combat",
     "trees": "Combat 4, Assassination 2"
@@ -28633,16 +28639,16 @@
     },
     {
      "slot": "RANGED",
-     "id": 274655,
-     "name": "Peacekeeper Wand",
-     "quality": "RARE",
+     "id": 275837,
+     "name": "Felflick's Fire Flicker",
+     "quality": "UNCOMMON",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 48,
-     "icon": "135475"
+     "ilvl": 58,
+     "icon": "135473"
     }
    ],
    "ilvl": 48,
@@ -28650,17 +28656,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/217/5531609-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 39, Demonology 11"
+    "trees": "Affliction 38, Demonology 13"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 39,
-      "Demonology": 11
+      "Affliction": 38,
+      "Demonology": 13
      },
      "taken": {
+      "135429": 2,
       "135431": 1,
       "135433": 2,
       "135434": 3,
@@ -28669,17 +28676,43 @@
       "135441": 5,
       "135442": 3,
       "135443": 1,
-      "135444": 1,
       "135447": 1,
       "135448": 3,
       "135449": 3,
       "135450": 2,
-      "135451": 3,
-      "135453": 2,
+      "135452": 2,
       "135454": 2,
       "135455": 5,
-      "135456": 4,
-      "142628": 3
+      "135456": 5,
+      "142628": 5
+     }
+    },
+    {
+     "active": false,
+     "name": "Affliction",
+     "points": {
+      "Affliction": 35,
+      "Demonology": 11,
+      "Destruction": 5
+     },
+     "taken": {
+      "135420": 5,
+      "135431": 1,
+      "135433": 2,
+      "135434": 3,
+      "135438": 5,
+      "135440": 1,
+      "135441": 5,
+      "135442": 3,
+      "135443": 1,
+      "135445": 2,
+      "135447": 1,
+      "135448": 3,
+      "135450": 2,
+      "135452": 2,
+      "135455": 5,
+      "135456": 5,
+      "142628": 5
      }
     }
    ],
@@ -29983,7 +30016,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T20:19:10.323Z",
+    "at": "2026-12-22T21:18:51.741Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37763,7 +37796,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T20:19:10.323Z",
+    "at": "2026-12-22T21:18:51.741Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -38541,7 +38574,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T20:19:10.323Z",
+    "at": "2026-12-22T21:18:51.741Z",
     "gear": [
      {
       "slot": "HEAD",
