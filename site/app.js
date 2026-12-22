@@ -1066,46 +1066,43 @@ function sortMenu() {
   const raidReady = !levelling(data.members, rulesConfig());
   const anyMax = team.some((m) => atMaxLevel(m, config));
   const byLevel = (!byParse && !raidReady) || state.sort === 'level';
+  // Parse is one entry per season raid, by its name (user, 2026-12-22: one menu, and both are
+  // parse raids, so no "Parse" in them), Hyjal Summit (data.raid) first; "Parse" with one raid.
+  // The raid isn't kept: Hyjal each visit
+  const raids = seasonRaids();
+  const parseOptions = raids.length > 1
+    ? raids.map((r) => ({ value: `parse:${r.id}`, label: r.name }))
+    : [{ value: `parse:${data.raid?.id}`, label: 'Parse' }];
   const options = [
     anyMax && !byParse && { value: 'score', label: 'BiS' },
-    byParse && { value: 'parse', label: 'Parse' },
+    ...(byParse ? parseOptions : []),
     anyMax && { value: 'enchants', label: 'Mangler enchant' },
     byLevel && { value: 'level', label: 'Level' },
   ].filter(Boolean);
+  const current = () => (state.sort === 'parse' ? `parse:${shownRaid().id}` : state.sort);
   const fallback = byParse ? 'parse' : anyMax ? 'score' : 'level';
-  if (!options.some((o) => o.value === state.sort)) state.sort = fallback;
+  if (!options.some((o) => o.value === current())) { state.sort = fallback; state.raid = null; }
   // Nothing to choose between while levelling
   $('#sort-menu').hidden = options.length < 2;
-  // The default leads the menu
-  options.sort((a, b) => (b.value === fallback) - (a.value === fallback));
+  // The default leads the menu (the raids keep their order)
+  const isDefault = (o) => o.value.split(':')[0] === fallback;
+  options.sort((a, b) => isDefault(b) - isDefault(a));
   menu($('#sort-menu'), {
     label: 'Sorter etter',
-    value: state.sort,
+    value: current(),
     compactIcon: 'sortAscending',
     options,
     // The enchant and parse sorts hide characters (fully enchanted, no parses), so recount the
     // chips. An open character closes: the new order would move it, often off screen (a
     // search or class filter keeps it open, since that narrows down to someone)
-    onChange: (v) => { state.sort = v; state.open = null; raidMenu(); drawChips(); render(); },
-  });
-  raidMenu();
-}
-
-// The raid menu beside the sort (user, 2026-12-22): which of the season's raids the parses
-// are from, Hyjal Summit (data.raid) first and the default each visit, not kept. Both are
-// parse raids, so it needs no "Parse" in it. Only by Parse (not Mangler enchant, user) and
-// with two raids or more
-function raidMenu() {
-  const raids = seasonRaids();
-  $('#raid-menu').hidden = state.sort !== 'parse' || raids.length < 2;
-  if ($('#raid-menu').hidden) return;
-  menu($('#raid-menu'), {
-    label: 'Raid',
-    value: String(shownRaid().id),
-    compactIcon: 'flag',
-    options: raids.map((r) => ({ value: String(r.id), label: r.name })),
-    // The order and the lights change, so an open character closes, as with the sort
-    onChange: (v) => { state.raid = Number(v); state.open = null; render(); },
+    onChange: (v) => {
+      const [sort, raid] = v.split(':');
+      state.sort = sort;
+      if (raid) state.raid = Number(raid);
+      state.open = null;
+      drawChips();
+      render();
+    },
   });
 }
 
