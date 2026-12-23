@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-23T00:18:30.151Z",
- "checkedAt": "2026-12-23T00:18:30.151Z",
+ "updatedAt": "2026-12-23T01:18:48.315Z",
+ "checkedAt": "2026-12-23T01:18:48.315Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -3750,7 +3750,7 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Attack Speed +1%",
+     "enchant": "Haste +1%",
      "enchantId": 2543,
      "set": null,
      "ilvl": 61,
@@ -3838,7 +3838,7 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Attack Speed +1%",
+     "enchant": "Haste +1%",
      "enchantId": 2543,
      "set": "Devilsaur Armor (2/2)",
      "ilvl": 60,
@@ -4638,16 +4638,16 @@
     },
     {
      "slot": "NECK",
-     "id": 19159,
-     "name": "Woven Ivy Necklace",
+     "id": 17044,
+     "name": "Will of the Martyr",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134196"
+     "ilvl": 61,
+     "icon": "133440"
     },
     {
      "slot": "SHOULDER",
@@ -4797,6 +4797,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 12846,
+     "name": "Argent Dawn Commission",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 1,
+     "icon": "133440"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 19120,
      "name": "Rune of the Guard Captain",
      "quality": "UNCOMMON",
@@ -4807,19 +4820,6 @@
      "set": null,
      "ilvl": 51,
      "icon": "134420"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 10455,
-     "name": "Chained Essence of Eranikus",
-     "quality": "UNCOMMON",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 60,
-     "icon": "135229"
     },
     {
      "slot": "BACK",
@@ -4853,18 +4853,18 @@
     },
     {
      "slot": "OFF_HAND",
-     "id": 10823,
-     "name": "Vanquisher's Sword",
+     "id": 281587,
+     "name": "Greatflank Flayer",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Sword",
-     "enchant": "Fiery Weapon",
-     "enchantId": 803,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 44,
+     "ilvl": 60,
      "modelSlot": 22,
-     "icon": "135345",
-     "display": 1930
+     "icon": "135346",
+     "display": 20094
     },
     {
      "slot": "RANGED",
@@ -4880,12 +4880,12 @@
      "icon": "135427"
     }
    ],
-   "ilvl": 53,
+   "ilvl": 51,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/61/21791037-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/61/21791037-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 35, Assassination 15"
+    "trees": "Combat 35, Assassination 16"
    },
    "talents": [
     {
@@ -4893,10 +4893,11 @@
      "name": "Combat",
      "points": {
       "Combat": 35,
-      "Assassination": 15
+      "Assassination": 16
      },
      "taken": {
       "135238": 3,
+      "135244": 1,
       "135246": 2,
       "135251": 3,
       "135252": 5,
@@ -4981,7 +4982,7 @@
    },
    "dualWield": {
     "main": 17705,
-    "off": 10823
+    "off": 281587
    }
   },
   {
@@ -6250,7 +6251,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T00:18:29.355Z",
+    "at": "2026-12-23T01:18:47.858Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -8349,7 +8350,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T00:18:29.355Z",
+    "at": "2026-12-23T01:18:47.858Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21055,7 +21056,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T00:18:29.355Z",
+    "at": "2026-12-23T01:18:47.858Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24353,7 +24354,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T00:18:29.355Z",
+    "at": "2026-12-23T01:18:47.858Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25733,7 +25734,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T00:18:29.355Z",
+    "at": "2026-12-23T01:18:47.858Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27677,18 +27678,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 14915,
-     "name": "Jade Breastplate of the Beast",
+     "id": 10275,
+     "name": "Emerald Breastplate of the Tiger",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 53,
+     "ilvl": 60,
      "modelSlot": 5,
-     "icon": "132742",
-     "display": 26795
+     "icon": "132647",
+     "display": 13204
     },
     {
      "slot": "WAIST",
@@ -27722,18 +27723,18 @@
     },
     {
      "slot": "FEET",
-     "id": 9637,
-     "name": "Shinkicker Boots",
+     "id": 10376,
+     "name": "Commander's Boots of the Tiger",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 45,
+     "ilvl": 60,
      "modelSlot": 8,
-     "icon": "132588",
-     "display": 11220
+     "icon": "132589",
+     "display": 17752
     },
     {
      "slot": "WRIST",
@@ -27875,7 +27876,7 @@
      "icon": "132384"
     }
    ],
-   "ilvl": 54,
+   "ilvl": 55,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/70/14113094-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/70/14113094-avatar.jpg",
    "spec": {
@@ -30303,7 +30304,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T00:18:29.355Z",
+    "at": "2026-12-23T01:18:47.858Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -31477,18 +31478,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 227935,
-     "name": "Hammer of the Fallen Thane",
+     "id": 17705,
+     "name": "Thrash Blade",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Mace",
-     "enchant": "Crusader",
-     "enchantId": 1900,
+     "subclass": "Sword",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 59,
+     "ilvl": 53,
      "modelSlot": 21,
-     "icon": "133720",
-     "display": 685388
+     "icon": "135346",
+     "display": 29769
     },
     {
      "slot": "OFF_HAND",
@@ -33265,8 +33266,8 @@
     }
    ],
    "ilvl": 10,
-   "render": "https://render.worldofwarcraft.com/forever-eu/character/48/13747760-main-raw.png",
-   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/48/13747760-avatar.jpg",
+   "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/48/13747760-main-raw.png",
+   "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/48/13747760-avatar.jpg",
    "spec": {
     "name": "Enhancement",
     "trees": "Enhancement 12"
@@ -37277,18 +37278,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 16685,
-     "name": "Magister's Belt",
+     "id": 226934,
+     "name": "Sorcerer's Belt",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Magister's Regalia (1/8)",
-     "ilvl": 58,
+     "set": "Sorcerer's Regalia (3/8)",
+     "ilvl": 65,
      "modelSlot": 6,
      "icon": "132497",
-     "display": 29596
+     "display": 34599
     },
     {
      "slot": "LEGS",
@@ -37329,7 +37330,7 @@
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Sorcerer's Regalia (1/8)",
+     "set": "Sorcerer's Regalia (3/8)",
      "ilvl": 65,
      "modelSlot": 9,
      "icon": "133365",
@@ -37337,18 +37338,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 19116,
-     "name": "Greenleaf Handwraps",
-     "quality": "UNCOMMON",
+     "id": 226930,
+     "name": "Sorcerer's Gauntlets",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 50,
+     "set": "Sorcerer's Regalia (3/8)",
+     "ilvl": 55,
      "modelSlot": 10,
-     "icon": "132950",
-     "display": 16633
+     "icon": "132951",
+     "display": 34600
     },
     {
      "slot": "FINGER_1",
@@ -37447,7 +37448,7 @@
      "icon": "135473"
     }
    ],
-   "ilvl": 55,
+   "ilvl": 56,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/62/6660414-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/62/6660414-avatar.jpg",
    "spec": {
@@ -39156,7 +39157,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T00:18:29.355Z",
+    "at": "2026-12-23T01:18:47.858Z",
     "gear": [
      {
       "slot": "HEAD",
