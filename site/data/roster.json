@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-22T23:18:37.606Z",
- "checkedAt": "2026-12-22T23:18:37.606Z",
+ "updatedAt": "2026-12-23T00:18:30.151Z",
+ "checkedAt": "2026-12-23T00:18:30.151Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -6250,7 +6250,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T23:18:37.055Z",
+    "at": "2026-12-23T00:18:29.355Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -7005,8 +7005,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
      "ilvl": 63,
      "modelSlot": 5,
@@ -7035,8 +7035,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Attack Power +8 and Armor +32",
-     "enchantId": 8488,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
      "ilvl": 58,
      "modelSlot": 7,
@@ -7050,8 +7050,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
      "ilvl": 61,
      "modelSlot": 8,
@@ -7065,8 +7065,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Defense +7",
+     "enchantId": 923,
      "set": null,
      "ilvl": 59,
      "modelSlot": 9,
@@ -7080,8 +7080,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Attack Power +8 and Armor +32",
-     "enchantId": 8488,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
      "ilvl": 58,
      "modelSlot": 10,
@@ -7147,8 +7147,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Armor +70",
+     "enchantId": 1889,
      "set": null,
      "ilvl": 65,
      "modelSlot": 16,
@@ -7162,8 +7162,8 @@
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Polearm",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Crusader",
+     "enchantId": 1900,
      "set": null,
      "ilvl": 60,
      "twoHand": true,
@@ -7185,6 +7185,12 @@
      "icon": "134914"
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 13209,
+     "since": "2026-12-23T00:18:16.006Z"
+    }
+   },
    "ilvl": 58,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/181/117456053-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/181/117456053-avatar.jpg",
@@ -8282,8 +8288,68 @@
      ]
     ]
    },
+   "parses": {
+    "avg": 87.5,
+    "best": [
+     95,
+     86,
+     85,
+     75,
+     95,
+     96,
+     93,
+     80,
+     62,
+     95,
+     null,
+     87,
+     94
+    ],
+    "kills": [
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ]
+   },
+   "pastParses": {
+    "3003": {
+     "avg": 90.3,
+     "best": [
+      93,
+      97,
+      97,
+      85,
+      85,
+      95,
+      77,
+      null,
+      null
+     ],
+     "kills": [
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
    "roleGear": {
-    "at": "2026-12-22T23:18:37.055Z",
+    "at": "2026-12-23T00:18:29.355Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18319,16 +18385,16 @@
     ]
    },
    "parses": {
-    "avg": 79.1,
+    "avg": 77.1,
     "best": [
      56,
      93,
-     84,
-     null,
+     87,
+     60,
      72,
      80,
      86,
-     null,
+     79,
      null,
      null,
      null,
@@ -18338,12 +18404,12 @@
     "kills": [
      2,
      2,
+     2,
      1,
-     0,
      2,
      2,
      2,
-     0,
+     1,
      0,
      0,
      0,
@@ -20529,16 +20595,16 @@
     },
     {
      "slot": "NECK",
-     "id": 275736,
-     "name": "Horn of Ve'han",
+     "id": 22150,
+     "name": "Beads of Ogre Might",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": "Defense +5",
-     "enchantId": 925,
+     "enchant": "Agility +5",
+     "enchantId": 904,
      "set": null,
-     "ilvl": 61,
-     "icon": "134229"
+     "ilvl": 63,
+     "icon": "133280"
     },
     {
      "slot": "SHOULDER",
@@ -20738,8 +20804,8 @@
      "quality": "EPIC",
      "itemClass": 2,
      "subclass": "Axe",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Crusader",
+     "enchantId": 1900,
      "set": null,
      "ilvl": 70,
      "modelSlot": 21,
@@ -20989,7 +21055,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T23:18:37.055Z",
+    "at": "2026-12-23T00:18:29.355Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21006,16 +21072,16 @@
      },
      {
       "slot": "NECK",
-      "id": 275736,
-      "name": "Horn of Ve'han",
+      "id": 22150,
+      "name": "Beads of Ogre Might",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
-      "enchant": "Defense +5",
-      "enchantId": 925,
+      "enchant": "Agility +5",
+      "enchantId": 904,
       "set": null,
-      "ilvl": 61,
-      "icon": "134229"
+      "ilvl": 63,
+      "icon": "133280"
      },
      {
       "slot": "SHOULDER",
@@ -21215,8 +21281,8 @@
       "quality": "EPIC",
       "itemClass": 2,
       "subclass": "Axe",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "Crusader",
+      "enchantId": 1900,
       "set": null,
       "ilvl": 70,
       "modelSlot": 21,
@@ -21337,7 +21403,7 @@
     "MAIN_HAND",
     "OFF_HAND"
    ],
-   "score": 0.8322,
+   "score": 0.8307,
    "sim": "warrior/protection"
   },
   {
@@ -24287,7 +24353,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T23:18:37.055Z",
+    "at": "2026-12-23T00:18:29.355Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25667,7 +25733,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T23:18:37.055Z",
+    "at": "2026-12-23T00:18:29.355Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -30237,7 +30303,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T23:18:37.055Z",
+    "at": "2026-12-23T00:18:29.355Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -39090,7 +39156,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-22T23:18:37.055Z",
+    "at": "2026-12-23T00:18:29.355Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -41544,117 +41610,6 @@
   ]
  },
  "levelLog": [
-  {
-   "at": "2026-12-21T18:59:59.973Z",
-   "levels": {
-    "amanolight-anduin": 14,
-    "amaokse-ku%C3%A5": 60,
-    "amapapir-bear": 25,
-    "appelsin-nen": 5,
-    "arrow-vaulter": 60,
-    "arrtryne-daddystate": 60,
-    "avls-stut": 43,
-    "baal-roch": 37,
-    "beef-earthwhisper": 60,
-    "belobog-artavazda": 60,
-    "bikso-corpserun": 60,
-    "brus-pulver": 60,
-    "brus-pulvern": 56,
-    "cyrus-skullflame": 19,
-    "daewood-talg": 36,
-    "denth-eh": 11,
-    "ekta-ekta": 60,
-    "ekta-kriger": 57,
-    "ekta-pus": 58,
-    "er-at": 60,
-    "etibank-bank": 6,
-    "etiportals-eti": 10,
-    "etirel-eti": 60,
-    "etisham-eti": 10,
-    "ex-feris": 37,
-    "ex-lue": 35,
-    "ex-nocte": 27,
-    "ex-umbris": 60,
-    "farsmelk-adolfsen": 57,
-    "faxe-kandi": 30,
-    "fez-bank": 5,
-    "fez-kriger": 35,
-    "fezeles-il": 60,
-    "flexi-jr": 60,
-    "frelseren-durek": 59,
-    "frosted-inflames": 16,
-    "funeral-planner": 60,
-    "ginger-marstein": 8,
-    "glim-rande": 32,
-    "gnar-jungle": 49,
-    "grieg-orius": 48,
-    "grimgors-ardboyz": 44,
-    "grisner-lifestomper": 60,
-    "gul-vik": 36,
-    "gull-salami": 57,
-    "henth-eh": 60,
-    "hj%C3%B8rdis-skaar": 23,
-    "hvetemel-gibson": 32,
-    "inpain-suffering": 25,
-    "iwearcape-irl": 60,
-    "jax-farming": 28,
-    "jax-hero": 60,
-    "julegris-purseweaver": 60,
-    "kala-lala": 60,
-    "kassa-novus": 60,
-    "kefir-peon": 60,
-    "kefir-warrior": 60,
-    "kjellelvis-purseweaver": 32,
-    "klementin-nen": 60,
-    "kose-ku": 13,
-    "lib-nes": 56,
-    "lib-nis": 60,
-    "lifeline-northern": 28,
-    "longines-conquest": 33,
-    "l%C3%B8nne-bue": 38,
-    "l%C3%B8nne-mage": 10,
-    "l%C3%B8nne-sirup": 60,
-    "lucky-doomhowl": 60,
-    "lucky-hollowlight": 22,
-    "ludine-skaar": 60,
-    "melkebart-purseweaver": 27,
-    "memento-morbis": 28,
-    "metoprolol-sandoz": 56,
-    "miza-morgoth": 60,
-    "moonkyd-luffy": 54,
-    "morgana-skullflame": 60,
-    "orcer-ikkee": 54,
-    "paladin-haugen": 35,
-    "penth-eh": 8,
-    "progg-ironhorn": 60,
-    "quarion-blessyou": 60,
-    "quezter-forever": 21,
-    "ransol-einherjar": 60,
-    "ranzol-einherjar": 23,
-    "ravi-%C3%A5li": 60,
-    "re-sources": 1,
-    "ru-en": 60,
-    "rykkinn-berger": 21,
-    "saez-blink": 60,
-    "senpraks-hammer": 43,
-    "sham-shoepile": 23,
-    "shrouded-vanish": 60,
-    "smorc-bork": 60,
-    "testo-drylar": 44,
-    "the-magerage": 60,
-    "thelonesome-traveler": 60,
-    "thelonesome-walker": 32,
-    "the%C3%9Figcheese-eternal": 60,
-    "thomas-andre": 60,
-    "tine-meieri": 60,
-    "tore-pang": 60,
-    "tsar-il": 60,
-    "tsar-ill": 10,
-    "wayover-time": 60,
-    "went-raw": 58,
-    "your-future": 60
-   }
-  },
   {
    "at": "2026-12-21T23:18:39.551Z",
    "levels": {
