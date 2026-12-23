@@ -917,7 +917,7 @@ button { -webkit-user-select: none; user-select: none; }
 .doll-figure:not(.is-loading) .dots { opacity: 0; pointer-events: none; }
 /* The BiS list button at the foot of the picture (the figure's grid cell, over it), where the
    item level's pill was: a pill button as Detaljer, its field laid on the row's own surface
-   so it's solid and a render's feet don't show through. On phones (no picture) after the gear */
+   so it's solid and a render's feet don't show through. Not on phones (no picture) */
 .doll-list {
   grid-area: 1 / 2; align-self: end; justify-self: center; position: relative;
   background: linear-gradient(var(--field), var(--field)), var(--row-surface, var(--surface));
@@ -942,7 +942,7 @@ button { -webkit-user-select: none; user-select: none; }
    plain ink, so the average's parse colour stands out */
 .parses { display: grid; grid-template-columns: 200px minmax(0, 1fr); margin: 0 0 24px; border: 1px solid var(--line); border-radius: 16px; }
 /* Talents, under the gear and above the parses: a card per talent group side by side, as the
-   armory's dual spec, stacked on phones. The parse panel's line and corners; each card opens
+   armory's dual spec. The parse panel's line and corners; each card opens
    its trees, so it lights up a step on hover (as a roster row does), its chevron with it. The
    spec's icon 32, a little under the text's two lines (36), "Aktiv" in the good green, the points
    and the chevron in secondary ink on the right. The empty one (no dual spec yet) the same
@@ -1920,14 +1920,20 @@ button { -webkit-user-select: none; user-select: none; }
   /* No gear strip on phones: tap the character to see the gear */
   .row .strip-wrap { display: none; }
   .doll { grid-template-columns: 1fr; }
-  /* Stacked */
-  .talents { grid-template-columns: 1fr; gap: 8px; }
+  /* Side by side here too, 8 apart, without the chevron (user, 2026-12-23). 8 all round, so the
+     icon's corners are concentric, and the name at 14: the longest (Marksmanship) fits from 390 */
+  .talents { gap: 8px; }
+  .talent-card { grid-template-columns: 32px minmax(0, 1fr); min-height: 52px; padding: 8px; }
+  .talent-card--empty { grid-template-columns: 1fr; }
+  .talent-card__icon { margin-right: 0; }
+  .talent-card__name { font-size: 14px; line-height: 18px; }
+  .talent-card__chevron { display: none; }
   /* Single column on phones: nothing to run behind, so let long names wrap */
   .slot-text { flex: 1 1 auto; min-width: 0; max-width: none; }
-  .doll-figure { display: none; }
+  /* No picture, and no BiS list button at its foot (user, 2026-12-23) */
+  .doll-figure, .doll-list { display: none; }
   /* 16 above it, as between the gear groups (8 gap + 8) */
-  .doll-col.left, .doll-col.right, .doll-list { grid-area: auto; }
-  .doll-list { justify-self: start; margin-top: 8px; }
+  .doll-col.left, .doll-col.right { grid-area: auto; }
   /* 8px between icons: rows are exactly icon height, text tightened to fit two lines in 32px */
   .doll .icon { width: 32px; height: 32px; }
   .slot { min-height: 32px; }
@@ -1956,6 +1962,8 @@ button { -webkit-user-select: none; user-select: none; }
      room above and below instead of the side sheet's lift */
   .sheet-list:has(> .sheet-empty) { padding-block: 32px; }
 }
+/* The narrowest phones (375): 13, where the longest spec names still fit */
+@media (max-width: 389px) { .talent-card__name { font-size: 13px; } }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
