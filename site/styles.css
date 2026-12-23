@@ -310,6 +310,8 @@ button { -webkit-user-select: none; user-select: none; }
 .stale[hidden] { display: none; }
 /* When the roster last changed, under the roster card (its margin is the gap) */
 .meta { color: color-mix(in srgb, var(--bone) 50%, transparent); font-size: 14px; line-height: 18px; margin: 0; text-align: center; }
+.meta--models { margin-top: 4px; }
+.meta--models:empty { display: none; }
 
 /* What's new: a pill under the title with the newest event, opening the Nytt sheet. As wide
    as its text, up to the page's; the skeleton holds its height from the first paint when
@@ -1895,6 +1897,7 @@ button { -webkit-user-select: none; user-select: none; }
   .top h1 { font-size: 38px; }
   .controls input { font-size: 16px; }
   .meta, .stale { font-size: 12px; line-height: 16px; }
+  .meta--models { display: none; }
   /* The sort menu shrinks to a 40px icon button next to the search */
   .menu__trigger:has(.menu__compact) { width: 40px; min-width: 0 !important; padding: 0; justify-content: center; }
   .menu__trigger:has(.menu__compact) > :not(.menu__compact) { display: none; }

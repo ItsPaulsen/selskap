@@ -1006,6 +1006,8 @@ function useRoster(next) {
   const day = at.toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
   const time = at.toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' });
   $('#guild-meta').textContent = `Kun raidere og over · Oppdatert ${day} kl. ${time}`;
+  // Blizzard's API only gives the first saved outfit, not the one worn (user, 2026-12-23)
+  $('#model-meta').textContent = config.modelviewer ? '3D-modellene viser transmog fra slot 1' : '';
   // The fetch runs every hour and marks each day it ran (checkedAt), even when nothing
   // changed. Two days without that means it has stopped, so the data may be out of date:
   // said under the title, not down with the date
