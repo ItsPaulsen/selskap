@@ -776,8 +776,8 @@ const byNeed = (a, b) => raidShare(a.row) - raidShare(b.row) || a.row.raidBis.ha
   || a.row.member.name.localeCompare(b.row.member.name, 'nb');
 
 // Everyone who needs the item, the most in need first (byNeed). An item no one needs as BiS
-// (no lists yet, or it's no one's): everyone who could use it (takers, the one who got the
-// least this lockout first). None for the raider's own items (isOwn): theirs to get, not ours
+// (no lists yet, or it's no one's): everyone who could use it (takers, the biggest upgrade
+// first). None for the raider's own items (isOwn): theirs to get, not ours
 // to hand out
 function wantedSection(itemId) {
   if (isOwn(item(itemId), table.raid, raidToken(loot.source.repo, itemId))) return '';
@@ -936,6 +936,15 @@ const fact = (label, value) => (value ? `<div class="fact"><dt>${label}</dt><dd>
 // name in their class colour
 const RANK_LABELS = { 0: 'GM', 1: 'Offiser', 2: 'Raider' };
 const whoFact = (m) => fact(RANK_LABELS[m.rank] || 'Raider', `<span${nameStyle(m)}>${esc(m.name)}</span>`);
+// When a changed BiS shows in the front page's BiS list (user, 2026-12-23): with the next hourly
+// fetch, at 17 past (cron/hourly-fetch.js), and a minute or so for the site to update
+const FETCH_MINUTE = 17;
+function frontPageFact() {
+  const next = new Date();
+  if (next.getMinutes() >= FETCH_MINUTE) next.setHours(next.getHours() + 1);
+  next.setMinutes(FETCH_MINUTE);
+  return fact('Forsiden', `Oppdateres ca. kl. ${next.toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' })}`);
+}
 
 // Fjern asks first (#confirm-remove, a popover at the button): it takes back an item handed out,
 // maybe days ago, not a misclick just made. Every Fjern is the popover's invoker
@@ -1041,6 +1050,7 @@ function renderSheet() {
       ${whoFact(row.member)}
       ${fact('Slot', SLOT_NAMES[c.slot])}
       ${fact('WoWSims', hidden ? `<span class="t-${quality(hidden)}">${esc(hidden.name)}</span> · ${why}` : 'Ingen BiS')}
+      ${canEdit(row) ? frontPageFact() : ''}
     </dl>`;
     body.innerHTML = facts + editorHtml(row, c);
     return;
@@ -1080,6 +1090,7 @@ function renderEditStep(row, c, title, body) {
       ${whoFact(row.member)}
       ${fact('Slot', SLOT_NAMES[c.slot])}
       ${fact('Grunnlag', esc(from))}
+      ${frontPageFact()}
     </dl>${editorHtml(row, c, false)}`;
 }
 

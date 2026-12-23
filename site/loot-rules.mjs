@@ -127,13 +127,28 @@ export function score(item, weights, slot) {
   return sum;
 }
 
+// What the set bonuses of the gear worn (slot: item ID) are worth to a spec: those that are plain
+// stats (loot.sets, scripts/wowsims.mjs setBonuses), at the spec's weights
+function bonusScore(loot, weights, worn) {
+  const pieces = new Map();
+  for (const id of Object.values(worn)) {
+    const set = loot.items[id]?.set?.id;
+    if (loot.sets?.[set]) pieces.set(set, (pieces.get(set) || 0) + 1);
+  }
+  let sum = 0;
+  for (const [set, n] of pieces) {
+    for (const [need, stats] of Object.entries(loot.sets[set])) if (n >= need) sum += score({ stats }, weights);
+  }
+  return sum;
+}
+
 // How much the target adds to the whole character, as a share (0.014 = 1.4 %): its score
 // minus what it replaces, over the score of everything they wear. Against the whole character
 // rather than the slot, so it reads like a sim's gain (a slot alone made +20 % of a ring look
 // huge) and compares across slots: a weapon counts for more than a ring. Rings and trinkets
 // replace the weaker of the two worn; weapons compare as a set, a two-hander against main and
-// off hand together. Set pieces by their own stats, the set bonus left out (as WoWSims' gear
-// picker ranks them; user, 2026-12-18). Null for trinkets (weights can't value their use or proc), and whenever the slot's items or the weights are unknown. A worn item WoWSims
+// off hand together. With the set bonuses it breaks or completes, where they're plain stats (user,
+// 2026-12-23: Dal'Rend's 50 attack power, lost to a new main hand). Null for trinkets (weights can't value their use or proc), and whenever the slot's items or the weights are unknown. A worn item WoWSims
 // doesn't know (a quest reward it skipped) is left out of the total. A one-hander for someone
 // wearing a two-hander comes with pairOff, their BiS off hand: a one-hander alone against a
 // two-hander reads as a big loss (Tore: Deathbringer −12 % against The Unstoppable Force, 2026-12-18)
@@ -146,24 +161,31 @@ export function upgrade(loot, weights, worn, slot, targetId, pairOff = 0) {
   const value = (s, it = item(s)) => (it ? score(it, weights, s) : 0);
   let before;
   let after;
+  const next = { ...worn, [slot]: targetId };
   if (slot === MAIN_HAND || slot === OFF_HAND) {
     if (!known(MAIN_HAND) || !known(OFF_HAND)) return null;
     const wornTwoHand = item(MAIN_HAND)?.hand === HAND_TWO;
     before = value(MAIN_HAND) + value(OFF_HAND);
     const off = loot.items[pairOff];
     const paired = off && off.hand !== HAND_TWO ? value(OFF_HAND, off) : 0;
-    if (slot === MAIN_HAND) after = value(MAIN_HAND, target) + (target.hand === HAND_TWO ? 0 : wornTwoHand ? paired : value(OFF_HAND));
-    else if (wornTwoHand) return null;
+    if (slot === MAIN_HAND) {
+      const alone = target.hand === HAND_TWO;
+      after = value(MAIN_HAND, target) + (alone ? 0 : wornTwoHand ? paired : value(OFF_HAND));
+      if (alone || wornTwoHand) next[OFF_HAND] = !alone && paired ? pairOff : null;
+    } else if (wornTwoHand) return null;
     else after = value(MAIN_HAND) + value(OFF_HAND, target);
   } else {
     const pair = RING_SLOTS.includes(slot) ? RING_SLOTS : TRINKET_SLOTS.includes(slot) ? TRINKET_SLOTS : [slot];
     if (!pair.every(known)) return null;
-    before = Math.min(...pair.map((s) => value(s)));
+    const weakest = pair.reduce((a, b) => (value(b) < value(a) ? b : a));
+    before = value(weakest);
     after = value(slot, target);
+    if (weakest !== slot) Object.assign(next, { [slot]: worn[slot], [weakest]: targetId });
   }
-  const total = Object.keys(worn).reduce((sum, s) => sum + value(Number(s)), 0);
+  const bonus = bonusScore(loot, weights, worn);
+  const total = Object.keys(worn).reduce((sum, s) => sum + value(Number(s)), 0) + bonus;
   if (!(total > 0)) return null;
-  return (after - before) / total;
+  return (after - before + bonusScore(loot, weights, next) - bonus) / total;
 }
 
 // The phase to act in: Pre-raid while the guild gears up from dungeons (no raids in config.json's
@@ -530,11 +552,19 @@ export function suits(row, it) {
 // How much of their raid BiS a raider has, 0 to 1 (0 without any raid BiS on their list)
 export const raidShare = (row) => (row.raidBis.of ? row.raidBis.have / row.raidBis.of : 0);
 
+// A melee who raids with a two-hander (their list's main hand), as Retribution: a one-hander or an
+// off hand isn't for them, whatever its numbers say (user, 2026-12-23). Only the classes whose
+// weapon is their damage: a feral druid's or a caster's one-hander with an off hand is fine
+const WEAPON_CLASSES = new Set([1, 2, 7]);
+const twoHander = (loot, row) => WEAPON_CLASSES.has(row.member.classId) && (row.weights?.mainHandDps || 0) > 0
+  && loot.items[row.set?.items[MAIN_HAND]]?.hand === HAND_TWO;
+
 // Who could take a raid drop that no one still needs as BiS (no lists yet, or it's no one's):
-// raiders whose class can use it, in their own armour type, whose role it's for (suits), who
-// don't have it. Not healers (no healing weights to say it's an upgrade), nor anyone it's a known loss
-// for. The one with the least of their raid BiS first (raidShare), then the least BiS this
-// lockout, then the biggest upgrade. Each entry is { row, cell } as wantedBy's, the cell standing in
+// raiders whose class can use it, in their own armour type, whose role it's for (suits), with the
+// weapons they raid with (twoHander), who don't have it. Not healers (no healing weights to say
+// it's an upgrade), nor anyone it's a known loss for. The biggest upgrade first, as the % shown
+// (user, 2026-12-23), then the one with the least of their raid BiS (raidShare), then the least BiS
+// this lockout. Each entry is { row, cell } as wantedBy's, the cell standing in
 // for the slot it would go in: { slot, upgrade, has, marked }
 export function takers(table, loot, itemId) {
   const it = loot.items[itemId];
@@ -550,13 +580,14 @@ export function takers(table, loot, itemId) {
     const has = row.owned.has(g);
     const marked = row.marked[itemId] || null;
     if (has || row.healer || !suits(row, it)) continue;
+    if ((slot === OFF_HAND || (slot === MAIN_HAND && it.hand !== HAND_TWO)) && twoHander(loot, row)) continue;
     const gain = upgrade(loot, row.weights, row.weaponWorn, slot, itemId, row.set?.items[OFF_HAND]);
     if (gain != null && gain < 0) continue;
     out.push({ row, cell: { slot, has, marked, upgrade: gain } });
   }
-  return out.sort((a, b) => raidShare(a.row) - raidShare(b.row)
+  return out.sort((a, b) => (b.cell.upgrade ?? -Infinity) - (a.cell.upgrade ?? -Infinity)
+    || raidShare(a.row) - raidShare(b.row)
     || a.row.lockout.length - b.row.lockout.length
-    || (b.cell.upgrade ?? -Infinity) - (a.cell.upgrade ?? -Infinity)
     || a.row.member.name.localeCompare(b.row.member.name, 'nb'));
 }
 

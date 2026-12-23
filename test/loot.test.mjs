@@ -8,6 +8,7 @@ import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, is
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
+import { setBonuses } from '../scripts/wowsims.mjs';
 import { decrypt } from '../scripts/officer.mjs';
 import { pathToFileURL } from 'node:url';
 import { authToken } from '../site/officer-auth.mjs';
@@ -777,4 +778,35 @@ test('a new target over a BiS they have: the council and the front page both cha
   const page = lootTable({ loot, members, ...fromCouncil(members, 1), phase: 1, config, now: NOW }).rows[0];
   assert.equal(page.cells[own.slot].item, next);
   assert.deepEqual([page.bis.have, page.bis.of], [row.bis.have, row.bis.of]);
+});
+
+test("set bonuses: a piece that breaks one counts it as lost, one that completes it as won", () => {
+  const sword = (stats, set) => item({ type: 13, hand: 2, dps: 40, stats, ...(set && { set: { id: 41, name: 'Pair' } }) });
+  const items = { 1: sword({}, true), 2: sword({}, true), 3: sword({ 14: 10 }) };
+  const weights = { stats: { 14: 1 }, mainHandDps: 10, offHandDps: 5 };
+  const base = { items, sets: { 41: { 2: { 14: 50 } } } };
+  const worn = { 14: 1, 15: 2 };
+  // 600 of weapons and 50 of bonus: +10 of its own, -50 of the pair's
+  assert.equal(upgrade(base, weights, worn, 14, 3).toFixed(4), (-40 / 650).toFixed(4));
+  assert.equal(upgrade(base, weights, { 14: 1, 15: 3 }, 15, 2).toFixed(4), ((50 - 10) / 610).toFixed(4));
+  // Without what it's worth: as before
+  assert.equal(upgrade({ items }, weights, worn, 14, 3).toFixed(4), (10 / 600).toFixed(4));
+});
+
+test('set bonuses from a tooltip: plain stats as the items have them, the rest left out', () => {
+  const names = ['Strength', 'AttackPower', 'RangedAttackPower', 'CritRating', 'SpellDamage', 'HealingPower'];
+  const tip = '<span>(2) Set&nbsp;: <a href="#">+50 Attack Power.</a></span><br><span>(3) Set : Improves your chance to get a critical strike by 1%.</span><span>(4) Set : Increases Attack Power against Undead by 40.</span><span>(5) Set : Increases damage and healing done by magical spells and effects by up to 23.</span><div>Sell Price: 5</div>';
+  assert.deepEqual(setBonuses(tip, names), { 2: { 1: 50, 2: 50 }, 3: { 3: 14 }, 5: { 4: 23, 5: 23 } });
+  assert.deepEqual(setBonuses('No set', names), {});
+});
+
+test('who a drop is good for: the biggest upgrade first; no one-hander for a two-hand paladin', () => {
+  const blade = (hand, dps) => item({ type: 13, hand, dps, stats: { 0: 5 } });
+  const items = { 1: blade(4, 60), 2: blade(2, 41), 3: blade(2, 30), 4: blade(2, 55), 5: blade(4, 70) };
+  const plain = { ...loot, items, sets: {} };
+  const weights = { stats: { 0: 2 }, mainHandDps: 10, offHandDps: 5 };
+  const row = (name, classId, main, listMain) => ({ member: { name, classId }, owned: new Set(), marked: {}, lockout: [], weights, spec: { folder: 'x' }, set: { items: Array.from({ length: 17 }, (_, s) => (s === 14 ? listMain : 0)) }, raidBis: { have: 0, of: 4 }, weaponWorn: { 14: main } });
+  const table = { rows: [row('Good', 1, 2, 4), row('Best', 1, 3, 4), row('Ret', 2, 2, 5)] };
+  assert.deepEqual(takers(table, plain, 4).map((t) => t.row.member.name), ['Best', 'Good']);
+  assert.deepEqual(takers(table, plain, 5).map((t) => t.row.member.name).includes('Ret'), true);
 });

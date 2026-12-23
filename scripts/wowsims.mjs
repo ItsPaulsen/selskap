@@ -636,6 +636,64 @@ export async function fillProcDamage(loot, previous, game, get = fetch) {
   return asked;
 }
 
+// A set's bonuses that are plain stats, from a piece's Wowhead tooltip ("(2) Set : +50 Attack
+// Power."), by pieces worn: { 2: { 14: 50, 15: 50 } }. Percentages as the items have them (WoWSims'
+// ratings: 1% crit is 14; hit, haste and expertise 10). What weights can't value (a
+// cooldown, a proc, against Undead only) is left out. stats: loot.stats' names
+const RATING = { HitRating: 10, CritRating: 14, HasteRating: 10, ExpertiseRating: 10 };
+const BONUSES = [
+  [/^\+(\d+) (Strength|Agility|Stamina|Intellect|Spirit)$/, (m) => ({ [m[2]]: m[1] })],
+  [/^Increases (Strength|Agility|Stamina|Intellect|Spirit) by (\d+)$/, (m) => ({ [m[1]]: m[2] })],
+  [/^\+(\d+) Armor$/, (m) => ({ BonusArmor: m[1] })],
+  [/^\+(\d+) Attack Power$/, (m) => ({ AttackPower: m[1], RangedAttackPower: m[1] })],
+  [/^Increase(?:d|s) Defense (?:\+ ?|by )(\d+)$/, (m) => ({ DefenseRating: m[1] })],
+  [/^Restores (\d+) mana per 5 sec$/i, (m) => ({ MP5: m[1] })],
+  [/^Increases damage and healing done by magical spells and effects by up to (\d+)$/, (m) => ({ SpellDamage: m[1], HealingPower: m[1] })],
+  [/^Increases healing done by (?:spells and effects by )?up to (\d+)(?: and damage done by (?:spells and effects by )?up to (\d+)(?: for all magical spells and effects)?)?$/, (m) => ({ HealingPower: m[1], SpellDamage: m[2] || 0 })],
+  [/^Improves your chance to hit by ([\d.]+)%$/, (m) => ({ HitRating: m[1] })],
+  [/^Improves your chance to get a critical strike(?: with (?:melee attacks|spells))? by ([\d.]+)%$/, (m) => ({ CritRating: m[1] })],
+  [/^Increases your attack speed and casting speed by ([\d.]+)%$/, (m) => ({ HasteRating: m[1] })],
+  [/^Reduces the chance for your (?:melee )?attacks to be dodged or parried by ([\d.]+)%$/i, (m) => ({ ExpertiseRating: m[1] })],
+];
+export function setBonuses(tooltip, stats) {
+  const text = String(tooltip || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+  const out = {};
+  for (const [, pieces, words] of text.matchAll(/\((\d)\) Set ?: (.*?)(?=\(\d\) Set ?:|Sell Price|Dropped by|Drop Chance|$)/g)) {
+    const line = words.trim().replace(/\s*\.$/, '');
+    for (const [re, gives] of BONUSES) {
+      const m = re.exec(line);
+      if (!m) continue;
+      const got = (out[pieces] ||= {});
+      for (const [name, value] of Object.entries(gives(m))) {
+        const stat = stats.indexOf(name);
+        if (stat >= 0 && Number(value)) got[stat] = (got[stat] || 0) + Math.round(Number(value) * (RATING[name] || 1));
+      }
+      break;
+    }
+  }
+  return out;
+}
+
+// Fills loot.sets ({ set ID: setBonuses }), one piece's tooltip per set, once each (kept from the
+// last run)
+const SETS_PER_RUN = 80;
+export async function fillSetBonuses(loot, previous, game, get = fetch) {
+  const kept = previous?.source?.repo === loot.source.repo ? previous.sets || {} : {};
+  const pieces = new Map();
+  for (const [id, it] of Object.entries(loot.items)) if (it.set && !pieces.has(it.set.id)) pieces.set(it.set.id, id);
+  loot.sets = Object.fromEntries([...pieces.keys()].filter((set) => kept[set]).map((set) => [set, kept[set]]));
+  let asked = 0;
+  for (const [set, id] of [...pieces].filter(([s]) => !kept[s]).slice(0, SETS_PER_RUN)) {
+    const res = await get(`https://nether.wowhead.com/${game || 'classic'}/tooltip/item/${id}?locale=0`).catch(() => null);
+    const tip = res?.ok ? await res.json().catch(() => null) : null;
+    if (!tip) break;
+    loot.sets[set] = setBonuses(tip.tooltip, loot.stats);
+    asked++;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  return asked;
+}
+
 export async function fillFromWowhead(loot, previous, game, get = fetch) {
   const kept = previous?.source?.repo === loot.source.repo ? previous : null;
   const looked = new Set(kept?.looked || []);
@@ -748,7 +806,7 @@ export async function updateLoot(cfg, dataDir, { force = false, worn = [] } = {}
     if (!force && same && !newlyWorn.length) {
       console.log(`WoWSims (${repo}) unchanged since ${sha.slice(0, 7)}.`);
       // Icons the last runs didn't get to
-      const settled = await fillFromWowhead(previous, previous, cfg.wowhead) + await fillSourcesFromWowhead(previous, previous, cfg.wowhead) + await fillProcDamage(previous, previous, cfg.wowhead);
+      const settled = await fillFromWowhead(previous, previous, cfg.wowhead) + await fillSourcesFromWowhead(previous, previous, cfg.wowhead) + await fillProcDamage(previous, previous, cfg.wowhead) + await fillSetBonuses(previous, previous, cfg.wowhead);
       if (settled) {
         await fs.writeFile(file, JSON.stringify(previous));
         console.log(`Looked up ${settled} items on Wowhead.`);
@@ -759,7 +817,7 @@ export async function updateLoot(cfg, dataDir, { force = false, worn = [] } = {}
     const files = await readRepo(repo);
     const keptWorn = previous?.source?.repo === repo ? [...(previous.worn || []), ...worn] : worn;
     const loot = buildLoot({ repo, ...files, maxLevel: cfg.maxLevel, worn: keptWorn });
-    const settled = await fillFromWowhead(loot, previous, cfg.wowhead) + await fillSourcesFromWowhead(loot, previous, cfg.wowhead) + await fillProcDamage(loot, previous, cfg.wowhead);
+    const settled = await fillFromWowhead(loot, previous, cfg.wowhead) + await fillSourcesFromWowhead(loot, previous, cfg.wowhead) + await fillProcDamage(loot, previous, cfg.wowhead) + await fillSetBonuses(loot, previous, cfg.wowhead);
     if (settled) console.log(`Looked up ${settled} items on Wowhead.`);
     const noWeights = Object.entries(loot.specs).filter(([, s]) => !s.weights).map(([f]) => f);
     if (noWeights.length) console.warn(`::warning::No stat weights for ${noWeights.join(', ')}: no upgrade % for them.`);
