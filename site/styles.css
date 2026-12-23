@@ -919,7 +919,7 @@ button { -webkit-user-select: none; user-select: none; }
 .doll-figure:not(.is-loading) .dots { opacity: 0; pointer-events: none; }
 /* The BiS list button at the foot of the picture (the figure's grid cell, over it), where the
    item level's pill was: a pill button as Detaljer, its field laid on the row's own surface
-   so it's solid and a render's feet don't show through. Not on phones (no picture) */
+   so it's solid and a render's feet don't show through. On phones (no picture) after the gear */
 .doll-list {
   grid-area: 1 / 2; align-self: end; justify-self: center; position: relative;
   background: linear-gradient(var(--field), var(--field)), var(--row-surface, var(--surface));
@@ -1933,8 +1933,7 @@ button { -webkit-user-select: none; user-select: none; }
   .talent-card__chevron { display: none; }
   /* Single column on phones: nothing to run behind, so let long names wrap */
   .slot-text { flex: 1 1 auto; min-width: 0; max-width: none; }
-  /* No picture, and no BiS list button at its foot (user, 2026-12-23) */
-  .doll-figure, .doll-list { display: none; }
+  .doll-figure { display: none; }
   /* 16 above it, as between the gear groups (8 gap + 8) */
   .doll-col.left, .doll-col.right { grid-area: auto; }
   /* 8px between icons: rows are exactly icon height, text tightened to fit two lines in 32px */
@@ -1950,6 +1949,10 @@ button { -webkit-user-select: none; user-select: none; }
   /* Unwrap the columns so all three weapons can move to the end of the list */
   .doll-col { display: contents; }
   .doll .weapons { order: 1; }
+  /* The BiS list button after the last of them, over the specs (user, 2026-12-23): as wide as the
+     cards under it, 40 to tap, and 16 above and below, as between the gear groups */
+  .doll-list { grid-area: auto; order: 2; justify-self: stretch; height: 40px; margin-top: 8px; }
+  .doll:has(> .doll-list) { padding-bottom: 16px; }
   /* Parses: just the summary on one line (tier over average, Detaljer beside), no bars,
      and first, above the gear: on a phone the gear is a long column, and the summary is
      the headline (on desktop both fit, the gear first). Straight under the row, and

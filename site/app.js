@@ -250,7 +250,7 @@ const pictureHtml = (m) => (m.render
 
 // How many of their BiS items they have, "BiS 5/16" (user, 2026-12-23: a number, not the %, and in
 // the button, not over the picture); opens the list itself (openBisSheet). At the picture's foot,
-// so not on phones (styles.css). m.sim: only those the fetch found a spec with lists for
+// on phones after the gear (styles.css). m.sim: only those the fetch found a spec with lists for
 const renderBisButton = (m) => (m.sim
   ? `<button class="pill-button doll-list" type="button" aria-haspopup="dialog" data-bis="${esc(m.slug)}"${m.bis ? ` aria-label="BiS-liste, har ${m.bis.have} av ${m.bis.of}"` : ''}>${m.bis ? `BiS <span class="doll-list__count">${m.bis.have}/${m.bis.of}</span>` : 'BiS-liste'}${tabler('chevronRight', 'pill-button__icon')}</button>`
   : '');
