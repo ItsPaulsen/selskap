@@ -728,3 +728,18 @@ test('tierToken: a piece with its token boss as source is still a token piece; a
   assert.equal(tierToken('wowsims/forever', { ...piece, sources: [{ kind: 'drop', zone: 16597, boss: 250077 }] })?.key, 'token:3:1-7-9');
   assert.equal(tierToken('wowsims/forever', { ...piece, sources: [{ kind: 'quest', name: 'x' }] }), null);
 });
+
+test("a spec's own picks: over WoWSims' list, for that phase only (Enhancement's wrist)", () => {
+  const items = Object.fromEntries([500, 501, 278948].map((id) => [id, item({ type: 6 })]));
+  const shaman = { ...mage(7, 'Eli'), classId: 7, spec: { name: 'Enhancement' } };
+  const at = (phase, extra = {}) => lootTable({
+    loot: { ...loot, source: { repo: 'wowsims/forever' }, items, specs: { 'specs/shaman/enhancement': { weights: null, sets: { bis: { phase, variant: 'bis', items: set({ 0: 501, 5: 500 }) } } } } },
+    members: [shaman], seen: null, phase, config: { ...config, ...extra }, now: NOW,
+  }).rows[0].set.items;
+  assert.equal(at(1)[5], 278948);
+  // A raider's own (config.json's bis) over both, by slot name
+  assert.equal(at(1, { bis: { Eli: { 1: { WRIST: 501 } } } })[5], 501);
+  assert.equal(at(1, { bis: { Ana: { 1: { WRIST: 501 } } } })[5], 278948);
+  assert.equal(at(1)[0], 501);
+  assert.equal(at(2)[5], 500);
+});

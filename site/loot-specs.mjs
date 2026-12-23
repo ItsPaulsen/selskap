@@ -126,7 +126,9 @@ const FOREVER = {
   7: {
     Elemental: { folder: 'specs/shaman/elemental' },
     'Elemental Combat': { folder: 'specs/shaman/elemental' },
-    Enhancement: { folder: 'specs/shaman/enhancement' },
+    // picks: our own over the list's, by its phase and slot index, so a later phase's list isn't
+    // touched. Wrist: Destructive Bindings, not WoWSims' Kindred Bands (user, 2026-12-23)
+    Enhancement: { folder: 'specs/shaman/enhancement', picks: { 1: { 5: 278948 } } },
     Restoration: { folder: 'specs/shaman/restoration', guide: true },
   },
   8: {

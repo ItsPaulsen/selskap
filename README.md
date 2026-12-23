@@ -109,6 +109,9 @@ Still to do, once each exists:
   doesn't have yet (by the name the open view shows); the "Mangler enchant" line leaves them
   out. Take a name off when it's in the game. Which slots count for "Mangler enchant" follows
   WoWSims too: the slots its lists enchant in the game's phase (no shoulders until phase 2).
+- **A raider's own BiS:** `bis` sets items over their list's, by raider, phase and slot
+  (`{ "Henth Eh": { "1": { "NECK": 279498 } } }`), on both pages and in the BiS %. The officers'
+  changes on `/loot` stay on `/loot`.
 - **Items had but not worn:** the site only sees what's on at logout. `has` lists item IDs by
   raider for the rest (a tier piece bought with its token), so they count as BiS had on `/loot`
   and in the BiS list. The BiS % follows once it's worn; take the entry off then.
