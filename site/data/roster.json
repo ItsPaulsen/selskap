@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-23T18:18:33.328Z",
- "checkedAt": "2026-12-23T18:18:33.328Z",
+ "updatedAt": "2026-12-23T19:04:10.409Z",
+ "checkedAt": "2026-12-23T19:04:10.409Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -235,18 +235,18 @@
     },
     {
      "slot": "WRIST",
-     "id": 6060,
-     "name": "Flax Bracers",
-     "quality": "COMMON",
+     "id": 15452,
+     "name": "Featherbead Bracers",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 5,
+     "ilvl": null,
      "modelSlot": 9,
-     "icon": "132609",
-     "display": 7550
+     "icon": "132607",
+     "display": 7812
     },
     {
      "slot": "FINGER_1",
@@ -872,7 +872,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T18:18:32.572Z",
+    "at": "2026-12-23T19:04:09.822Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -8586,7 +8586,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T18:18:32.572Z",
+    "at": "2026-12-23T19:04:09.822Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -11874,7 +11874,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T18:18:32.573Z",
+    "at": "2026-12-23T19:04:09.822Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15349,7 +15349,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T18:18:32.573Z",
+    "at": "2026-12-23T19:04:09.822Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18448,7 +18448,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T18:18:32.573Z",
+    "at": "2026-12-23T19:04:09.822Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19555,7 +19555,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T18:18:32.573Z",
+    "at": "2026-12-23T19:04:09.822Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22432,7 +22432,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T18:18:32.573Z",
+    "at": "2026-12-23T19:04:09.822Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22728,6 +22728,11 @@
     "main": 12940,
     "off": 17705
    },
+   "council": {
+    "picks": {
+     "14": 278220
+    }
+   },
    "bisEnchants": {
     "HEAD": {
      "name": "Lesser Arcane Amalgamation"
@@ -22780,10 +22785,10 @@
     "OFF_HAND"
    ],
    "bis": {
-    "have": 3,
+    "have": 2,
     "of": 17
    },
-   "score": 0.8307,
+   "score": 0.8233,
    "sim": "warrior/protection"
   },
   {
@@ -25737,7 +25742,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T18:18:32.573Z",
+    "at": "2026-12-23T19:04:09.822Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27126,7 +27131,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T18:18:32.573Z",
+    "at": "2026-12-23T19:04:09.822Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29015,7 +29020,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T18:18:32.573Z",
+    "at": "2026-12-23T19:04:09.822Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -31971,7 +31976,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T18:18:32.573Z",
+    "at": "2026-12-23T19:04:09.822Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -33740,6 +33745,19 @@
     },
     {
      "slot": "TRINKET_1",
+     "id": 10455,
+     "name": "Chained Essence of Eranikus",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 60,
+     "icon": "135229"
+    },
+    {
+     "slot": "TRINKET_2",
      "id": 22321,
      "name": "Heart of Wyrmthalak",
      "quality": "RARE",
@@ -33750,19 +33768,6 @@
      "set": null,
      "ilvl": 61,
      "icon": "134084"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 11815,
-     "name": "Hand of Justice",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 58,
-     "icon": "133434"
     },
     {
      "slot": "BACK",
@@ -33824,6 +33829,12 @@
      "display": 700415
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 13209,
+     "since": "2026-12-23T19:03:34.571Z"
+    }
+   },
    "ilvl": 61,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6942/59/3705659-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/59/3705659-avatar.jpg",
@@ -34721,7 +34732,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-23T18:18:32.573Z",
+    "at": "2026-12-23T19:04:09.822Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -41121,7 +41132,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T18:18:32.573Z",
+    "at": "2026-12-23T19:04:09.822Z",
     "gear": [
      {
       "slot": "HEAD",
