@@ -109,6 +109,10 @@ Still to do, once each exists:
   doesn't have yet (by the name the open view shows); the "Mangler enchant" line leaves them
   out. Take a name off when it's in the game. Which slots count for "Mangler enchant" follows
   WoWSims too: the slots its lists enchant in the game's phase (no shoulders until phase 2).
+- **BiS lists are held:** WoWSims and the guides are read as before, but a changed item, a new
+  list or a new phase waits until it's approved (`scripts/data/bis-lists.json` has the approved
+  lists, `site/data/bis-pending.json` what waits). `node scripts/bis-lock.mjs` lists the changes,
+  `accept` (or `accept shaman`) approves them; then push and fetch.
 - **A raider's own BiS:** `bis` sets items over their list's, by raider, phase and slot
   (`{ "Henth Eh": { "1": { "NECK": 279498 } } }`), on both pages and in the BiS %. The officers'
   changes on `/loot` stay on `/loot`.

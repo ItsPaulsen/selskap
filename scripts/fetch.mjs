@@ -14,6 +14,7 @@ import { updateFame } from './fame.mjs';
 import { updateLevelLog } from './levels.mjs';
 import { updateLoot } from './wowsims.mjs';
 import { addGuides } from './guides.mjs';
+import { lockLists } from './bis-lock.mjs';
 import { addRaidSources } from './raid-sources.mjs';
 import { isRaider, roleOf, inRole } from '../site/officer-rules.mjs';
 import { lootTable, actingPhase, enchantPicks, enchantSlots, rowEnchantSlots, scored, pageConfig } from '../site/loot-rules.mjs';
@@ -339,6 +340,7 @@ members.sort((a, b) => a.name.localeCompare(b.name));
 // WoWSims' BiS lists and items for the loot council (scripts/wowsims.mjs). Only reads WoWSims
 // when it has a new commit or someone wears an item it hasn't looked up, and keeps the last
 // data/loot.json if that fails. Before the officer stats, which score the gear against it
+const lastLoot = await fs.readFile(new URL('data/loot.json', root), 'utf8').then(JSON.parse).catch(() => null);
 const loot = await updateLoot(cfg, new URL('data/', root), { worn: allItems.map((g) => g.id) });
 // Wowhead's BiS guides for the specs WoWSims has no raid list for yet (scripts/guides.mjs), into
 // loot.json as one more set each
@@ -351,6 +353,8 @@ try {
 } catch (err) {
   console.log(`::warning::Wowhead's BiS guides failed: ${err.message}`);
 }
+// The lists' items stay as approved (scripts/bis-lock.mjs); what the sites changed waits
+await lockLists(loot, lastLoot);
 
 // Gear in the raid role (config.json's roles): a healer levelling or farming as feral, or a
 // fury warrior tanking a dungeon, is shown, scored and simmed in the gear last seen in their
