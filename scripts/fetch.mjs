@@ -16,7 +16,7 @@ import { updateLoot } from './wowsims.mjs';
 import { addGuides } from './guides.mjs';
 import { addRaidSources } from './raid-sources.mjs';
 import { isRaider, roleOf, inRole } from '../site/officer-rules.mjs';
-import { lootTable, actingPhase, enchantPicks, enchantSlots, rowEnchantSlots, scored } from '../site/loot-rules.mjs';
+import { lootTable, actingPhase, enchantPicks, enchantSlots, rowEnchantSlots, scored, pageConfig } from '../site/loot-rules.mjs';
 import { simRole, addTokenItems } from '../site/loot-specs.mjs';
 import { modelSlot, hiddenByTransmog, looksLikeGuildTabard, slimLook, displayId } from './model.mjs';
 
@@ -412,17 +412,10 @@ for (const m of members) {
 // list enchants. For the page's "Mangler enchant" and the officer stats; null without WoWSims,
 // where both fall back to officer-rules.mjs's ENCHANTABLE
 const enchantable = loot ? enchantSlots(loot, cfg) : null;
-// The front page's BiS % and enchant hints don't follow the Loot Council's own choices (user,
-// 2026-12-19): everyone on the raider ranks (not only raidTeam), and every raid's loot (not
-// only the council's: Barrow Deeps', its tier tokens), so a list with Barrow Deeps items counts
-// as a raid list here too
-const pageConfig = {
-  ...cfg,
-  raidTeam: undefined,
-  raidZones: (cfg.raidZones || []).map((z) => (typeof z === 'object' ? { ...z, loot: true } : z)),
-};
+// The front page's own reading of config.json for BiS lists (loot-rules.mjs pageConfig)
+const bisConfig = pageConfig(cfg);
 if (loot) {
-  const config = { ...pageConfig, faction: roster.guild.faction?.name };
+  const config = { ...bisConfig, faction: roster.guild.faction?.name };
   const phase = actingPhase(loot, config);
   const { rows } = lootTable({ loot, members, seen: null, phase, config });
   const bySlug = new Map(members.map((m) => [m.slug, m]));
@@ -448,7 +441,7 @@ if (loot) {
       if (row.set.phase < phase) member.scorePreRaid = true;
     }
     // Their sim's page in WoWSims ("warrior/dps": the spec folder under ui/specs, which is the
-    // sim's path), for the open view's WoWSims link; none where WoWSims has no sim for the spec
+    // sim's path), for their role and the open view's BiS list button; none without a spec folder
     if (row.spec?.folder) member.sim = row.spec.folder.replace(/^specs\//, '');
   }
 }
@@ -456,7 +449,7 @@ if (loot) {
 // Encrypted officer stats (last login, gear over time, the Gear-score tile's scores); runs every
 // time, since logins change even when the public roster doesn't. With the guild's faction, as
 // the Pre-BiS page has it (its BiS lists swap to the guild's side's items)
-await updateOfficerData(members, logins, new URL('data/', root), { ...pageConfig, faction: roster.guild.faction?.name, enchantSlots: enchantable }, loot);
+await updateOfficerData(members, logins, new URL('data/', root), { ...bisConfig, faction: roster.guild.faction?.name, enchantSlots: enchantable }, loot);
 
 // A copy of the Loot Council's edits, which live only in Upstash (scripts/loot-backup.mjs)
 await backupLootEdits(new URL('data/', root));

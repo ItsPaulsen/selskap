@@ -269,6 +269,27 @@
     </div>
   </dialog>
 
+  <!-- The BiS list a character's % is against, from the button under their picture (app.js,
+       openBisSheet) -->
+  <dialog class="sheet sheet--full" id="bis-sheet" aria-labelledby="bis-sheet-title">
+    <div class="sheet__inner">
+      <header class="sheet__header">
+        <h2 class="sheet__title" id="bis-sheet-title"></h2>
+        <div class="sheet__actions">
+          <button class="sheet__close" type="button" aria-label="Om BiS-listen" popovertarget="bis-info" data-sheet-info></button>
+          <button class="sheet__close" type="button" aria-label="Lukk" data-sheet-close></button>
+        </div>
+      </header>
+      <!-- Where the list is from (design system Popover); inside the sheet so the modal doesn't
+           make it inert -->
+      <div class="popover popover--panel" id="bis-info" popover></div>
+      <div class="sheet__body scroll-area" data-scroll-area>
+        <div class="scroll-area__viewport sheet__scroll"><div class="bis-sheet"></div></div>
+        <div class="scroll-area__bar" aria-hidden="true"><div class="scroll-area__thumb"></div></div>
+      </div>
+    </div>
+  </dialog>
+
   <!-- The hall of fame: each raid's best three and the race's first three (scripts/fame.mjs) -->
   <dialog class="sheet" id="fame-sheet" aria-labelledby="fame-sheet-title">
     <div class="sheet__inner">

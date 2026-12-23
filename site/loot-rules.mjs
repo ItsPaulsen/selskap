@@ -651,3 +651,53 @@ export function parseEdits(edits = {}) {
   }
   return out;
 }
+
+// config.json as the front page reads BiS lists (its %, enchant hints and BiS sheet), not by the
+// Loot Council's own choices (user, 2026-12-19): everyone on the raider ranks (not only raidTeam),
+// and every raid's loot (not only the council's: Barrow Deeps', its tier tokens), so a list with
+// Barrow Deeps items counts as a raid list here too. Shared by the fetch and the page, so the
+// list shown is the one the % is against
+export const pageConfig = (config) => ({
+  ...config,
+  raidTeam: undefined,
+  raidZones: (config.raidZones || []).map((z) => (typeof z === 'object' ? { ...z, loot: true } : z)),
+});
+
+// A tier piece's (or token's) "Token (Paladin, Rogue, Priest)", '' for other items
+export const tokenText = (loot, it) => {
+  const classes = it?.tokenClasses || tierToken(loot.source.repo, it)?.classes;
+  return classes ? `Token (${classes})` : '';
+};
+// Where an item comes from, for both pages: "Kathris the Haunted · Hyjal Summit".
+// A source for the other side (an Alliance vendor or reputation) gives way to ours where the
+// item has both. Reputation leads (the vendor is only where it's bought): "Reputation · Frostwolf
+// Clan". A vendor in one of the guild's raids sells for tokens ("Token · Molten Core"), any other
+// is named ("Grunnda Wolfheart · Alterac Valley"), a quest too ("Quest · Blackmaw
+// Reclamation"). No source but binds when equipped: a world drop, "BoE" (scripts/wowsims.mjs
+// asks Wowhead for both)
+const SIDES = { alliance: 1, horde: 2 };
+// faction: the guild's; raid: raidZones' (lootTable returns it); withToken: a tier piece's
+// "Token (…)" at the end
+export function sourceText(loot, it, { faction, raid, withToken = true } = {}) {
+  const side = SIDES[String(faction || '').toLowerCase()];
+  const all = it?.sources || [];
+  const ours = all.filter((s) => !s.side || !side || s.side === side);
+  const sources = ours.length ? ours : all;
+  if (!sources.length) {
+    // A tier piece: where its token drops, then the token and the classes sharing it
+    // ("Kathris the Haunted · Hyjal Summit · Token (Paladin, Rogue, Priest)")
+    const token = tierToken(loot.source.repo, it);
+    if (token) return [token.boss, loot.zones[token.zone], withToken && tokenText(loot, it)].filter(Boolean).join(' · ');
+    return it?.boe ? 'BoE' : null;
+  }
+  const s = sources.find((x) => x.kind === 'rep') || sources[0];
+  // A token's own sheet: where it drops only, the list under it shows who shares it (user, 2026-12-19)
+  if (s.kind === 'drop') return [loot.bosses[s.boss] || s.name, loot.zones[s.zone]].filter(Boolean).join(' · ') || 'Drop';
+  if (s.kind === 'quest') return ['Quest', s.name].filter(Boolean).join(' · ');
+  if (s.kind === 'rep') return ['Reputation', loot.factions?.[s.faction]].filter(Boolean).join(' · ');
+  if (s.kind === 'vendor') {
+    if (s.zone && raid?.ids.has(s.zone)) return ['Token', loot.zones[s.zone]].filter(Boolean).join(' · ');
+    return [s.npc, loot.zones[s.zone]].filter(Boolean).join(' · ') || 'Vendor';
+  }
+  return { crafted: 'Crafted', pvp: 'PvP' }[s.kind];
+}

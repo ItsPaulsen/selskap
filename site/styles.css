@@ -812,7 +812,7 @@ button { -webkit-user-select: none; user-select: none; }
   font-size: 14px;
 }
 .doll-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-/* Each in its own cell, so the WoWSims link can share the picture's (.doll-sim): explicitly
+/* Each in its own cell, so the BiS list button can share the picture's (.doll-list): explicitly
    placed items go in before auto-placed ones, which would push the picture aside */
 .doll-col.left { grid-area: 1 / 1; }
 .doll-figure { grid-area: 1 / 2; }
@@ -908,8 +908,8 @@ button { -webkit-user-select: none; user-select: none; }
 .doll-figure:has(.model3d) .dots { margin-bottom: 40px; }
 .doll-figure:not(.is-loading) .dots { opacity: 0; pointer-events: none; }
 /* Their BiS % over the picture, as the BiS sort's line has it (muted words, the number in
-   bone), as plain text (user, 2026-12-03: the pill's place at the foot went to the WoWSims
-   link; 2026-12-17: BiS % in place of the item level) */
+   bone), as plain text (user, 2026-12-03: the pill's place at the foot went to a
+   button; 2026-12-17: BiS % in place of the item level) */
 .doll-bis {
   position: absolute; top: 0; left: 50%; transform: translateX(-50%);
   display: inline-flex; align-items: baseline; gap: 4px;
@@ -918,22 +918,22 @@ button { -webkit-user-select: none; user-select: none; }
      number still turns the character (user, 2026-12-03) */
   pointer-events: none; user-select: none;
 }
-/* The WoWSims link at the foot of the picture (the figure's grid cell, over it), where the
+/* The BiS list button at the foot of the picture (the figure's grid cell, over it), where the
    item level's pill was: a pill button as Detaljer, its field laid on the row's own surface
    so it's solid and a render's feet don't show through. On phones (no picture) after the gear */
-.doll-sim {
+.doll-list {
   grid-area: 1 / 2; align-self: end; justify-self: center; position: relative;
   background: linear-gradient(var(--field), var(--field)), var(--row-surface, var(--surface));
 }
 @media (hover: hover) and (pointer: fine) {
-  .doll-sim:hover { background: linear-gradient(var(--field-hover), var(--field-hover)), var(--row-surface, var(--surface)); }
+  .doll-list:hover { background: linear-gradient(var(--field-hover), var(--field-hover)), var(--row-surface, var(--surface)); }
 }
 .doll-bis b { color: var(--bone); font-weight: 500; font-variant-numeric: tabular-nums; }
 /* The stand-in info button after it: takes the pointer the line lets through, 14px in a 24px
    box held to the 20px line (2px over each side), 7px from the text as in the rows */
 .doll-bis .info-btn { align-self: center; margin: -2px -6px -2px -2px; pointer-events: auto; }
 /* Out of role, which gear is shown (app.js renderRaidGear): under the item level, smaller (12/16, as a row's sub line; user, 2026-12-03) and
-   muted, over the picture's top (the figure's cell, like the WoWSims link at its
+   muted, over the picture's top (the figure's cell, like the BiS list button at its
    foot) and as clear of the character for dragging. is-top: no item level above it */
 .doll-note {
   grid-area: 1 / 2; align-self: start; justify-self: center; position: relative;
@@ -1103,7 +1103,7 @@ button { -webkit-user-select: none; user-select: none; }
 /* The chevron is slim and drawn in the middle of its box (more air than the external-link
    icon), so tighter on both sides: about 9px from the text to the visible stroke and 13px
    from it to the edge. As specific as the trailing-icon padding, so it wins */
-.pill-button.parses__more { padding-right: 8px; }
+.pill-button:is(.parses__more, .doll-list) { padding-right: 8px; gap: 4px; }
 .parses__bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; margin: 0; padding: 16px; list-style: none; }
 /* Narrow screens with the bars (640 to 767): a slimmer summary and less padding beside the
    bars, so a 13-boss tier keeps a gap between three-digit numbers (100 100), 5px at 640 */
@@ -1696,13 +1696,13 @@ button { -webkit-user-select: none; user-select: none; }
    names carry the rows */
 #officer-sheet .who .name, #fame-sheet .who .name { font-size: 14px; line-height: 18px; }
 #officer-sheet .sheet-row__value { color: var(--muted); font-size: 13px; line-height: 16px; font-weight: 400; }
-/* The officer lists and the parse sheet's bosses: rows parted by lines, as the Loot Council's
+/* The officer lists, the parse sheet's bosses and the BiS list: rows parted by lines, as the Loot Council's
    sheets, instead of a hover surface. The lines run as wide as the content (8 in); the names
    and the items under them start at 16 like the title. A row that opens says so by its
    chevron, lit on hover */
-:is(#officer-sheet, #parse-sheet) .sheet-list > li { margin: 0 8px; }
-:is(#officer-sheet, #parse-sheet) .sheet-list > li + li { border-top: 1px solid var(--line); }
-:is(#officer-sheet, #parse-sheet) .sheet-row { padding-inline: 0; }
+:is(#officer-sheet, #parse-sheet, #bis-sheet) .sheet-list > li { margin: 0 8px; }
+:is(#officer-sheet, #parse-sheet, #bis-sheet) .sheet-list > li + li { border-top: 1px solid var(--line); }
+:is(#officer-sheet, #parse-sheet, #bis-sheet) .sheet-row { padding-inline: 0; }
 #officer-sheet .sheet-row--button { border-radius: 0; }
 .sheet-row__chevron { transition: color 150ms var(--ease); }
 @media (hover: hover) and (pointer: fine) {
@@ -1894,6 +1894,14 @@ button { -webkit-user-select: none; user-select: none; }
 .sheet-row__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; }
 .sheet-row.is-none { color: var(--muted); }
 .sheet-row.is-none .sheet-row__value { color: var(--muted); font-weight: 400; }
+/* The BiS list: each slot's item, where it's from under its name (as the Loot Council's item
+   rows: 28 icon, 12, 14/18 over 12/16), and a check on what they have */
+.bis-row { grid-template-columns: 28px minmax(0, 1fr) auto; min-height: 48px; padding-block: 7px; }
+.bis-row .icon { width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
+.bis-row__text { display: flex; flex-direction: column; min-width: 0; }
+.bis-row__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }
+.bis-row__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; line-height: 16px; }
+.bis-row__check { width: 18px; height: 18px; color: var(--bar); }
 /* A word in the numbers' column ("Teller ikke"): 13/16, as the officer lists' text values */
 .sheet-row__value--note { font-size: 13px; line-height: 16px; }
 
@@ -1933,8 +1941,8 @@ button { -webkit-user-select: none; user-select: none; }
   .slot-text { flex: 1 1 auto; min-width: 0; max-width: none; }
   .doll-figure { display: none; }
   /* 16 above it, as between the gear groups (8 gap + 8) */
-  .doll-col.left, .doll-col.right, .doll-sim, .doll-note { grid-area: auto; }
-  .doll-sim { justify-self: start; margin-top: 8px; }
+  .doll-col.left, .doll-col.right, .doll-list, .doll-note { grid-area: auto; }
+  .doll-list { justify-self: start; margin-top: 8px; }
   /* Above the gear, its first line */
   .doll-note { order: -1; justify-self: start; margin: 0; text-align: left; }
   /* 8px between icons: rows are exactly icon height, text tightened to fit two lines in 32px */

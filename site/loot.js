@@ -10,7 +10,7 @@ import { $, esc, ICON_BG, tabler, menu, sheetInit, showSheet, infoPopover, dragS
 import { itemTooltip, tooltipBody, itemTips, itemUrl } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 import { GEAR_SLOTS } from './officer-rules.mjs';
-import { lootTable, wantedBy, targetItems, takers, raidShare, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates } from './loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, raidShare, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates, sourceText as itemSource, tokenText as itemTokenText } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
 import { raidToken, tierToken, phaseLabel, PRE_RAID } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
@@ -91,10 +91,7 @@ const upClass = (v) => {
 // A tier piece's token last, its classes in brackets (user, 2026-12-19): "Onyxia · Onyxia's Lair
 // · ilvl 70 · Token (Hunter, Mage, Druid)"
 const itemMeta = (it) => [sourceText(it, false), it?.ilvl && `ilvl ${it.ilvl}`, tokenText(it)].filter(Boolean).join(' · ');
-const tokenText = (it) => {
-  const classes = it?.tokenClasses || tierToken(loot.source.repo, it)?.classes;
-  return classes ? `Token (${classes})` : '';
-};
+const tokenText = (it) => itemTokenText(loot, it);
 // A cell's names for the search: its item's, and a tier piece's token's ("Corrupted Chestguard of
 // the Sentinel"), so searching for the token lights every piece it buys
 const tokenName = (id) => {
@@ -102,38 +99,9 @@ const tokenName = (id) => {
   return token?.id ? item(token.id)?.name : null;
 };
 const cellNames = (c) => [item(c.item)?.name, tokenName(c.item)].filter(Boolean);
-// A source for the other side (an Alliance vendor or reputation) gives way to ours where the
-// item has both. Reputation leads (the vendor is only where it's bought): "Reputation · Frostwolf
-// Clan". A vendor in one of the guild's raids sells for tokens ("Token · Molten Core"), any other
-// is named ("Grunnda Wolfheart · Alterac Valley"), a quest too ("Quest · Blackmaw
-// Reclamation"). No source but binds when equipped: a world drop, "BoE" (scripts/wowsims.mjs
-// asks Wowhead for both)
-const SIDES = { alliance: 1, horde: 2 };
-// withToken: a tier piece's "Token (…)" at the end (the sheets' Fra line); itemMeta puts it
-// after the item level instead
-function sourceText(it, withToken = true) {
-  const side = SIDES[String(roster?.guild?.faction || '').toLowerCase()];
-  const all = it?.sources || [];
-  const ours = all.filter((s) => !s.side || !side || s.side === side);
-  const sources = ours.length ? ours : all;
-  if (!sources.length) {
-    // A tier piece: where its token drops, then the token and the classes sharing it
-    // ("Kathris the Haunted · Hyjal Summit · Token (Paladin, Rogue, Priest)")
-    const token = tierToken(loot.source.repo, it);
-    if (token) return [token.boss, loot.zones[token.zone], withToken && tokenText(it)].filter(Boolean).join(' · ');
-    return it?.boe ? 'BoE' : null;
-  }
-  const s = sources.find((x) => x.kind === 'rep') || sources[0];
-  // A token's own sheet: where it drops only, the list under it shows who shares it (user, 2026-12-19)
-  if (s.kind === 'drop') return [loot.bosses[s.boss] || s.name, loot.zones[s.zone]].filter(Boolean).join(' · ') || 'Drop';
-  if (s.kind === 'quest') return ['Quest', s.name].filter(Boolean).join(' · ');
-  if (s.kind === 'rep') return ['Reputation', loot.factions?.[s.faction]].filter(Boolean).join(' · ');
-  if (s.kind === 'vendor') {
-    if (s.zone && table?.raid?.ids.has(s.zone)) return ['Token', loot.zones[s.zone]].filter(Boolean).join(' · ');
-    return [s.npc, loot.zones[s.zone]].filter(Boolean).join(' · ') || 'Vendor';
-  }
-  return { crafted: 'Crafted', pvp: 'PvP' }[s.kind];
-}
+// Where an item comes from (loot-rules.mjs). withToken: a tier piece's "Token (…)" at the end (the
+// sheets' Fra line); itemMeta puts it after the item level instead
+const sourceText = (it, withToken = true) => itemSource(loot, it, { faction: roster?.guild?.faction, raid: table?.raid, withToken });
 
 // ── Data ───────────────────────────────────────────────────────────────────
 // The guild's raids, the menu's choices: the council's (raidZones, then lootZones), then those

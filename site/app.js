@@ -11,7 +11,7 @@ import {
 } from './ui.mjs';
 import { touchOnly, itemTooltip, tooltipBody, itemTips, openSheetFor, itemUrl } from './item-tips.mjs';
 import { modelOf, loadViewer, showModel, hideModel } from './model3d.mjs';
-import { simLink, wowsimsBase } from './wowsims-link.mjs';
+import { lootTable, actingPhase, pageConfig, sourceText } from './loot-rules.mjs';
 import { simRole, standInNote } from './loot-specs.mjs';
 import { decryptFile, TILES_FLAG, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 
@@ -248,15 +248,12 @@ const pictureHtml = (m) => (m.render
   ? `<div class="render" style="background-image:url('${esc(m.render)}')"></div>`
   : m.avatar ? `<img class="avatar" src="${esc(m.avatar)}" alt="">` : '');
 
-// A link that opens the gear shown here in their WoWSims sim (wowsims-link.mjs), in a new
-// tab: under the picture, on phones after the gear; none without a sim for their spec
-// The gear the view shows: out of role, the raid spec's (inRaidGear), which is the sim's (m.sim)
-function renderSimLink(m) {
-  const href = simLink(wowsimsBase(config.wowsims), m);
-  return href
-    ? `<a class="pill-button doll-sim" href="${esc(href)}" target="_blank" rel="noopener" title="Åpne gearet i WoWSims">WoWSims${tabler('arrowUpRight', 'pill-button__icon')}</a>`
-    : '';
-}
+// Opens the BiS list their % is against (openBisSheet), under the picture, on phones after the
+// gear (user, 2026-12-23: it replaced a link to their sim on WoWSims). m.sim: only those the
+// fetch found a spec with lists for
+const renderBisButton = (m) => (m.sim
+  ? `<button class="pill-button doll-list" type="button" aria-haspopup="dialog" data-bis="${esc(m.slug)}">BiS-liste${tabler('chevronRight', 'pill-button__icon')}</button>`
+  : '');
 
 // Out of role, which gear the view shows and when it was seen: "Fury-gear, sist sett 29. nov."
 // Only once it's a raid week old (RAID_GEAR_OLD_DAYS): fresher, it's as good as what they
@@ -285,7 +282,7 @@ function renderDetail(m, st, figureReady = true) {
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
     <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}${m.score != null ? `<span class="doll-bis">${bisLine(m, { tank: false })}</span>` : ''}</div>
     <div class="doll-col right">${col(PAPERDOLL.right)}<div class="jewellery">${col(PAPERDOLL.jewellery)}</div></div>
-    ${renderRaidGear(m)}${renderSimLink(m)}
+    ${renderRaidGear(m)}${renderBisButton(m)}
   </div>${renderTalents(m)}${renderParses(m)}</div>`;
 }
 
@@ -891,6 +888,8 @@ function bind() {
     if (standIn) { standInFor = standIn; return; }
     const parses = e.target.closest('[data-parses]');
     if (parses) return openParseSheet(parses.dataset.parses);
+    const bis = e.target.closest('[data-bis]');
+    if (bis) return openBisSheet(bis.dataset.bis);
     const talents = e.target.closest('[data-talents]');
     if (talents) return openTalents(talents.dataset.talents, Number(talents.dataset.group));
     // Touch screens have no hover for the tooltip: a tap on an item (icon or name) shows it
@@ -929,6 +928,7 @@ async function init() {
   newsInit();
   fameInit();
   talentsInit();
+  bisInit();
   enchantTipInit();
   standInInit();
   sheetInit($('#item-sheet'));
@@ -973,7 +973,7 @@ async function loadRoster() {
 
 // A raider out of their role (an elemental shaman healing a dungeon, a fury warrior tanking
 // one) is shown in the gear last seen in their raid spec, as their BiS %, Pre-BiS and the
-// WoWSims link have it (outOfRoleGear): its items, its item level (Blizzard's, saved with it;
+// BiS list have it (outOfRoleGear): its items, its item level (Blizzard's, saved with it;
 // none where it wasn't) and, where it was saved with its looks, the 3D character in it.
 // m.raidGear says so in the open view; m.worn keeps what they have on (user, 2026-12-03)
 function inRaidGear(m) {
@@ -993,6 +993,8 @@ let rosterText = '';
 function useRoster(next) {
   rosterText = next.text;
   data = next.data;
+  // The BiS lists come with the roster's update: read again the next time one is opened
+  lootLoad = null;
   config = next.config;
   data.members.forEach((m) => { inRaidGear(m); m._stats = stats(m); });
 
@@ -1679,6 +1681,89 @@ function talentsInit() {
     drawTalentGroup(talentMember, talentMember.talents[chip.dataset.group]);
   });
   sheetInit(sheet);
+}
+
+// ── BiS list ───────────────────────────────────────────────────────────────
+// The list a raider's BiS % is against, slot by slot, from the button under their picture: the
+// same rules and config as the fetch scores with (loot-rules.mjs lootTable, pageConfig), so a
+// check is what the % counts as BiS. Read from data/loot.json, loaded the first time as only some open it
+let lootLoad = null;
+const loadLoot = () => (lootLoad ||= fetch('data/loot.json', { cache: 'no-cache' })
+  .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+  .catch(() => (lootLoad = null)));
+// WoWSims' item qualities by number, as the roster's names (the q-/t- colour classes)
+const QUALITIES = ['POOR', 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'];
+let bisShown = { member: null, from: '' };
+
+async function openBisSheet(slug) {
+  const loot = await loadLoot();
+  const m = data.members.find((x) => x.slug === slug);
+  // Not loaded, or another dialog opened while it was
+  if (!loot || !m || document.querySelector('dialog[open]')) return;
+  const cfg = pageConfig({ ...rulesConfig(), faction: data.guild?.faction });
+  const { rows: [row], raid } = lootTable({ loot, members: [m], seen: null, phase: actingPhase(loot, cfg), config: cfg });
+  const sheet = $('#bis-sheet');
+  sheet.querySelector('.sheet__title').innerHTML = `<span style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span>`;
+  const set = row?.set;
+  bisShown = { member: m, from: set?.source === 'wowhead' ? set.site || 'Wowhead' : 'WoWSims' };
+  sheet.querySelector('[data-sheet-info]').hidden = !set;
+  // The list in the game's slot order. An item that can't be got yet (hidden) is on it too, and
+  // says why; a slot the list leaves empty (the off hand by a two-hander) isn't
+  const items = (row?.cells || []).map((c) => ({ ...c, id: c.item || c.hidden?.item })).filter((c) => loot.items[c.id]);
+  const rows = items.map((c) => {
+    const it = loot.items[c.id];
+    const quality = QUALITIES[Math.min(it.quality ?? 1, 5)];
+    // "Ring 1" is just a ring: which of the two it's in says nothing
+    const slot = REAL_SLOTS[c.slot][1].replace(/ \d$/, '');
+    const from = c.item ? sourceText(loot, it, { faction: cfg.faction, raid, withToken: false })
+      : c.hidden.why === 'faction' ? `Bare for ${it.faction === 1 ? 'Alliance' : 'Horde'}` : 'Ikke ute ennå';
+    return `<li class="sheet-row bis-row">
+      <span class="icon q-${quality}" tabindex="0" role="img" aria-label="${esc(it.name)}" data-item="${c.id}"${it.icon ? ` style="background-image:${ICON_BG(it.icon)}"` : ''}></span>
+      <span class="bis-row__text"><span class="bis-row__name t-${quality}" aria-hidden="true">${esc(it.name)}</span><span class="bis-row__meta">${esc([slot, from].filter(Boolean).join(' · '))}</span></span>
+      ${c.has ? `<span class="sr-only">Har den</span>${tabler('check', 'bis-row__check')}` : ''}
+    </li>`;
+  }).join('');
+  const spec = raidSpec(m, config).replace(' Combat', '');
+  sheet.querySelector('.bis-sheet').innerHTML = items.length
+    ? `<div class="parse-sheet__sum">
+      <span class="parses__tier">${esc(spec)}</span>
+      <span class="parses__avg"><span class="sr-only">Har </span>${row.bis.have}/${items.length}</span>
+    </div>
+    <ul class="sheet-list">${rows}</ul>`
+    : `<ul class="sheet-list"><li class="sheet-empty">Ingen BiS-liste for ${esc(spec)} ennå.</li></ul>`;
+  showSheet(sheet);
+}
+
+function bisInit() {
+  const sheet = $('#bis-sheet');
+  const info = sheet.querySelector('[data-sheet-info]');
+  info.innerHTML = tabler('info', 'sheet__close-icon');
+  // Which site's list, and whose gear the checks go by
+  infoPopover(info, $('#bis-info'), (pop) => { pop.textContent = `BiS-listen er fra ${bisShown.from}. Haken viser det ${bisShown.member?.name || 'spilleren'} har på seg${bisShown.member?.raidGear ? ' i raidgearet' : ''}.`; }, { align: 'end' });
+  // Each item's tooltip, as the gear's: to the left of its icon, over the page. The set's pieces
+  // are marked by what they wear
+  const tooltip = (icon) => {
+    const quality = iconQuality(icon);
+    const worn = new Set((bisShown.member?.gear || []).map((g) => String(g.id)));
+    return itemTooltip(icon.dataset.item, '', config.wowhead).then(
+      (t) => ({ quality, ...tooltipBody(t.tooltip, worn) }),
+      () => ({ quality, html: '<p class="item-tip__error">Fikk ikke hentet detaljene.</p>' }),
+    );
+  };
+  itemTips({
+    root: sheet,
+    pop: $('#item-pop'),
+    target: (e) => e.target.closest?.('.bis-row > .icon'),
+    content: (icon) => tooltip(icon).then((res) => ({ ...res, name: iconName(icon) })),
+    side: () => 'left',
+    // The panel is outside the modal sheet, where screen readers can't reach it
+    describes: () => false,
+  });
+  sheetInit(sheet, (e) => {
+    // Touch screens: a tap on an item shows its tooltip in a sheet, as in the open view
+    const icon = touchOnly.matches && e.target.closest('.bis-row')?.querySelector('.icon');
+    if (icon) openSheetFor($('#item-sheet'), icon, { quality: iconQuality(icon), name: iconName(icon), url: itemUrl(icon.dataset.item, config.wowhead), pending: tooltip(icon) });
+  });
 }
 
 // ── Hall of fame ───────────────────────────────────────────────────────────
