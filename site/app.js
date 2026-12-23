@@ -255,16 +255,6 @@ const renderBisButton = (m) => (m.sim
   ? `<button class="pill-button doll-list" type="button" aria-haspopup="dialog" data-bis="${esc(m.slug)}"${m.bis ? ` aria-label="BiS-liste, har ${m.bis.have} av ${m.bis.of}"` : ''}>${m.bis ? `BiS <span class="doll-list__count">${m.bis.have}/${m.bis.of}</span>` : 'BiS-liste'}${tabler('chevronRight', 'pill-button__icon')}</button>`
   : '');
 
-// Out of role, which gear the view shows and when it was seen: "Fury-gear, sist sett 29. nov.",
-// in the BiS list's info (user, 2026-12-23: nothing over the picture). Only once it's a raid week
-// old: fresher, it's as good as what they have on, and today or yesterday says nothing (user, 2026-12-03)
-const RAID_GEAR_OLD_DAYS = 7;
-function raidGearNote(m) {
-  if (!m?.raidGear || Date.now() - Date.parse(m.raidGear.at) < RAID_GEAR_OLD_DAYS * 864e5) return '';
-  const day = new Date(m.raidGear.at).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
-  return ` ${m.raidGear.spec}-gear, sist sett ${day}`;
-}
-
 // figureReady: false while the character picture is still loading, which puts hopping dots
 // in its place until it's there. The 3D character (model3d.mjs) takes the picture's place
 // where it can be drawn, with the dots until it's drawn (mountModel). Nothing over
@@ -975,13 +965,11 @@ async function loadRoster() {
 // one) is shown in the gear last seen in their raid spec, as their BiS %, Pre-BiS and the
 // BiS list have it (outOfRoleGear): its items, its item level (Blizzard's, saved with it;
 // none where it wasn't) and, where it was saved with its looks, the 3D character in it.
-// m.raidGear says so in the open view; m.worn keeps what they have on (user, 2026-12-03)
+// m.worn keeps what they have on (user, 2026-12-03)
 function inRaidGear(m) {
   const saved = outOfRoleGear(m, config);
   if (!saved) return;
   m.worn = { gear: m.gear, ilvl: m.ilvl };
-  // In a PvP set: "PvE-gear, sist sett …"
-  m.raidGear = { spec: m.pvpGear ? 'PvE' : raidSpec(m, config).replace(' Combat', ''), at: saved.at };
   if (!saved.gear.some((g) => g.display)) m.modelGear = m.gear;
   m.gear = saved.gear;
   m.ilvl = saved.ilvl ?? null;
@@ -1695,7 +1683,7 @@ const loadLoot = () => (lootLoad ||= fetch('data/loot.json', { cache: 'no-cache'
   .catch(() => (lootLoad = null)));
 // WoWSims' item qualities by number, as the roster's names (the q-/t- colour classes)
 const QUALITIES = ['POOR', 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'];
-let bisShown = { member: null, from: '', manual: [] };
+let bisMember = null; // whose list the sheet shows
 
 async function openBisSheet(slug) {
   const loot = await loadLoot();
@@ -1707,12 +1695,7 @@ async function openBisSheet(slug) {
   const { rows: [row], raid } = lootTable({ loot, members: [m], ...fromCouncil([m], phase), phase, config: cfg });
   const sheet = $('#bis-sheet');
   sheet.querySelector('.sheet__title').innerHTML = `<span style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span>`;
-  const set = row?.set;
-  // The slots that aren't the list's own: ours (set.manual) and the officers' on the Loot Council
-  const manual = [...new Set([...(set?.manual || []), ...Object.keys(m.council?.picks || {}).map(Number)])].sort((a, b) => a - b)
-    .map((slot) => REAL_SLOTS[slot][1].replace(/ \d$/, ''));
-  bisShown = { member: m, manual: [...new Set(manual)], from: set?.source === 'wowhead' ? set.site || 'Wowhead' : 'WoWSims' };
-  sheet.querySelector('[data-sheet-info]').hidden = !set;
+  bisMember = m;
   // The list in the game's slot order. An item that can't be got yet (hidden) is on it too, and
   // says why; a slot the list leaves empty (the off hand by a two-hander) isn't
   const items = (row?.cells || []).map((c) => ({ ...c, id: c.item || c.hidden?.item })).filter((c) => loot.items[c.id]);
@@ -1741,21 +1724,13 @@ async function openBisSheet(slug) {
   showSheet(sheet);
 }
 
-// " Wrist er byttet manuelt til noe vi mener er bedre." (user, 2026-12-23)
-const manualNote = (slots) => (slots.length
-  ? ` ${new Intl.ListFormat('nb', { type: 'conjunction' }).format(slots)} er byttet manuelt til noe vi mener er bedre.` : '');
-
 function bisInit() {
   const sheet = $('#bis-sheet');
-  const info = sheet.querySelector('[data-sheet-info]');
-  info.innerHTML = tabler('info', 'sheet__close-icon');
-  // Which site's list, what the checks are, and saved gear that's getting old
-  infoPopover(info, $('#bis-info'), (pop) => { pop.textContent = `BiS-listen er fra ${bisShown.from}.${manualNote(bisShown.manual)}${bisShown.member?.scorePreRaid ? ' Det er pre-raid-listen, siden det ikke finnes en raidliste for specen ennå.' : ''} Haken viser det ${bisShown.member?.name || 'spilleren'} har.${raidGearNote(bisShown.member)}`; }, { align: 'end' });
   // Each item's tooltip, as the gear's: to the left of its icon, over the page. The set's pieces
   // are marked by what they wear
   const tooltip = (icon) => {
     const quality = iconQuality(icon);
-    const worn = new Set((bisShown.member?.gear || []).map((g) => String(g.id)));
+    const worn = new Set((bisMember?.gear || []).map((g) => String(g.id)));
     return itemTooltip(icon.dataset.item, '', config.wowhead).then(
       (t) => ({ quality, ...tooltipBody(t.tooltip, worn) }),
       () => ({ quality, html: '<p class="item-tip__error">Fikk ikke hentet detaljene.</p>' }),
