@@ -758,3 +758,23 @@ test("the council's BiS on the front page: the same targets and checks, from the
   assert.deepEqual(seen(page), seen(full));
   assert.equal(page[0].bis.share, full[0].bis.share);
 });
+
+test('a new target over a BiS they have: the council and the front page both chase it', () => {
+  const plainOf = (gear) => lootTable({ loot, members: [mage(1, 'Ana', gear)], seen: null, phase: 1, config, now: NOW }).rows[0];
+  const own = plainOf([]).cells.find((c) => c.item);
+  const gear = [{ slot: GEAR_SLOTS[own.slot], id: own.item }];
+  const plain = plainOf(gear);
+  assert.equal(plain.cells[own.slot].has, true);
+  const next = Number(Object.keys(loot.items).find((id) => Number(id) !== own.item && !plain.cells.some((c) => c.item === Number(id))));
+  const member = mage(1, 'Ana', gear);
+  const row = lootTable({ loot, members: [member], seen: null, phase: 1, config, now: NOW, overrides: parseEdits({ [editField.target(1, 1, own.slot)]: { item: next } }) }).rows[0];
+  assert.equal(row.cells[own.slot].item, next);
+  assert.equal(row.cells[own.slot].has, false);
+  assert.equal(row.bis.have, plain.bis.have - 1);
+  const council = councilBis(row, plain);
+  assert.deepEqual(council.picks, { [own.slot]: next });
+  const members = [{ ...member, council }];
+  const page = lootTable({ loot, members, ...fromCouncil(members, 1), phase: 1, config, now: NOW }).rows[0];
+  assert.equal(page.cells[own.slot].item, next);
+  assert.deepEqual([page.bis.have, page.bis.of], [row.bis.have, row.bis.of]);
+});
