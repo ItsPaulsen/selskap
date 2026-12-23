@@ -115,7 +115,8 @@ Still to do, once each exists:
   `accept` (or `accept shaman`) approves them; then push and fetch.
 - **A raider's own BiS:** `bis` sets items over their list's, by raider, phase and slot
   (`{ "Henth Eh": { "1": { "NECK": 279498 } } }`), on both pages and in the BiS %. The officers'
-  changes on `/loot` stay on `/loot`.
+  changes on `/loot` win over it and reach the front page with the next fetch (`council` on each
+  raider in `roster.json`: public, unlike the rest of the officer data).
 - **Items had but not worn:** the site only sees what's on at logout. `has` lists item IDs by
   raider for the rest (a tier piece bought with its token), so they count as BiS had on `/loot`
   and in the BiS list. The BiS % follows once it's worn; take the entry off then.

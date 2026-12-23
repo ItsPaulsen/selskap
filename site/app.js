@@ -11,7 +11,7 @@ import {
 } from './ui.mjs';
 import { touchOnly, itemTooltip, tooltipBody, itemTips, openSheetFor, itemUrl } from './item-tips.mjs';
 import { modelOf, loadViewer, showModel, hideModel } from './model3d.mjs';
-import { lootTable, actingPhase, pageConfig, sourceText } from './loot-rules.mjs';
+import { lootTable, actingPhase, pageConfig, fromCouncil, bisCount, sourceText } from './loot-rules.mjs';
 import { simRole, standInNote } from './loot-specs.mjs';
 import { decryptFile, TILES_FLAG, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 
@@ -248,29 +248,28 @@ const pictureHtml = (m) => (m.render
   ? `<div class="render" style="background-image:url('${esc(m.render)}')"></div>`
   : m.avatar ? `<img class="avatar" src="${esc(m.avatar)}" alt="">` : '');
 
-// Opens the BiS list their % is against (openBisSheet), under the picture, on phones after the
+// How many of their BiS items they have, "BiS 5/16" (user, 2026-12-23: a number, not the %, and in
+// the button, not over the picture); opens the list itself (openBisSheet). Under the picture, on phones after the
 // gear (user, 2026-12-23: it replaced a link to their sim on WoWSims). m.sim: only those the
 // fetch found a spec with lists for
 const renderBisButton = (m) => (m.sim
-  ? `<button class="pill-button doll-list" type="button" aria-haspopup="dialog" data-bis="${esc(m.slug)}">BiS-liste${tabler('chevronRight', 'pill-button__icon')}</button>`
+  ? `<button class="pill-button doll-list" type="button" aria-haspopup="dialog" data-bis="${esc(m.slug)}"${m.bis ? ` aria-label="BiS-liste, har ${m.bis.have} av ${m.bis.of}"` : ''}>${m.bis ? `BiS <span class="doll-list__count">${m.bis.have}/${m.bis.of}</span>` : 'BiS-liste'}${tabler('chevronRight', 'pill-button__icon')}</button>`
   : '');
 
-// Out of role, which gear the view shows and when it was seen: "Fury-gear, sist sett 29. nov."
-// Only once it's a raid week old (RAID_GEAR_OLD_DAYS): fresher, it's as good as what they
-// have on, and a date of today or yesterday says nothing (user, 2026-12-03). Under the item
-// level, over the picture; on phones (no picture) above the gear
+// Out of role, which gear the view shows and when it was seen: "Fury-gear, sist sett 29. nov.",
+// in the BiS list's info (user, 2026-12-23: nothing over the picture). Only once it's a raid week
+// old: fresher, it's as good as what they have on, and today or yesterday says nothing (user, 2026-12-03)
 const RAID_GEAR_OLD_DAYS = 7;
-function renderRaidGear(m) {
-  if (!m.raidGear || Date.now() - Date.parse(m.raidGear.at) < RAID_GEAR_OLD_DAYS * 864e5) return '';
+function raidGearNote(m) {
+  if (!m?.raidGear || Date.now() - Date.parse(m.raidGear.at) < RAID_GEAR_OLD_DAYS * 864e5) return '';
   const day = new Date(m.raidGear.at).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
-  return `<p class="doll-note${m.score != null ? '' : ' is-top'}">${esc(m.raidGear.spec)}-gear, sist sett ${day}</p>`;
+  return ` ${m.raidGear.spec}-gear, sist sett ${day}`;
 }
 
 // figureReady: false while the character picture is still loading, which puts hopping dots
 // in its place until it's there. The 3D character (model3d.mjs) takes the picture's place
-// where it can be drawn, with the dots until it's drawn (mountModel). Over the picture, their
-// BiS % (user, 2026-12-17: it replaced the item level, which says little in Forever); the
-// rows only say it in the officers' BiS sort. Phones have no picture, so not there either
+// where it can be drawn, with the dots until it's drawn (mountModel). Nothing over
+// the picture: the BiS count is in the button at its foot (user, 2026-12-23)
 function renderDetail(m, st, figureReady = true) {
   // Searching for an item: the gear view lights it up and dims the rest, like the strip
   const hits = itemHits(m);
@@ -280,9 +279,9 @@ function renderDetail(m, st, figureReady = true) {
   const figure = (figureReady ? '' : DOTS) + (model ? '<div class="model3d"></div>' : pictureHtml(m));
   return `<div class="detail"><div class="doll${hits ? ' is-searching' : ''}">
     <div class="doll-col left">${col(PAPERDOLL.left)}<div class="weapons">${col(PAPERDOLL.weapons.filter((k) => st.bySlot[k]))}</div></div>
-    <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}${m.score != null ? `<span class="doll-bis">${bisLine(m, { tank: false })}</span>` : ''}</div>
+    <div class="doll-figure${figureReady ? '' : ' is-loading'}">${figure}</div>
     <div class="doll-col right">${col(PAPERDOLL.right)}<div class="jewellery">${col(PAPERDOLL.jewellery)}</div></div>
-    ${renderRaidGear(m)}${renderBisButton(m)}
+    ${renderBisButton(m)}
   </div>${renderTalents(m)}${renderParses(m)}</div>`;
 }
 
@@ -353,16 +352,15 @@ function subLine(m) {
 }
 
 // "BiS: 87 %": their gear's worth against their BiS list's, rounded down as on Pre-BiS (can
-// pass 100), in the BiS sort's line and over the open view's picture; '' without a score.
+// pass 100), in the BiS sort's line; '' without a score.
 // A tank's % is against a tank list, so it says so ("BiS: 91 % · Tank"); dps is the norm and
 // untagged (user, 2026-12-03). m.sim is the spec they raid as
 // An info button after it where the % isn't against the real thing: our stand-in weights, or
 // a pre-raid list (WoWSims has no raid BiS for the spec yet; m.scorePreRaid)
-// The open view leaves the tag out (tank: false; user, 2026-12-22): the character is right there
-const bisLine = (m, { tank = true } = {}) => (m.score == null ? ''
-  : `BiS: <b>${Math.floor(m.score * 100)} %</b>${tank && simRole(m.sim) === 'tank' ? ' · Tank' : ''}${m.scorePreRaid ? preRaidButton(m) : m.scoreStandIn ? standInButton(m.classId) : ''}`);
+const bisLine = (m) => (m.score == null ? ''
+  : `BiS: <b>${Math.floor(m.score * 100)} %</b>${simRole(m.sim) === 'tank' ? ' · Tank' : ''}${m.scorePreRaid ? preRaidButton(m) : m.scoreStandIn ? standInButton(m.classId) : ''}`);
 const preRaidButton = (m) =>
-  `<button class="info-btn info-btn--small sub__info" type="button" aria-label="Om scoren" popovertarget="standin-info" data-standin data-note="${esc(`Pre-BiS: WoWSims har ingen raid-BiS for ${specName(m)} ennå, så prosenten er mot pre-raid-listen. Den bytter av seg selv når listen kommer.`)}">${tabler('info', 'info-btn__icon')}</button>`;
+  `<button class="info-btn info-btn--small sub__info" type="button" aria-label="Om scoren" popovertarget="standin-info" data-standin data-note="${esc(`Pre-BiS: WoWSims har ingen raid-BiS for ${specName(m)} ennå, så BiS er mot pre-raid-listen. Den bytter av seg selv når listen kommer.`)}">${tabler('info', 'info-btn__icon')}</button>`;
 
 // After a score from our stand-in weights (WoWSims has none for the spec yet): an info button
 // saying so, its panel shared (#standin-info, standInInit). In the row's line, so the click
@@ -577,14 +575,17 @@ function renderRow(m, { places, words }) {
   // number the list is sorted by: the reason the character is where it is
   const line = subLine(m);
   const sub = line ? `<span class="sub">${line}</span>` : '';
-  const specTitle = m.spec ? `${specName(m)}: ${m.spec.trees}` : cls.name;
+  // The spec they raid as (config.json's roles first), as the gear shown: its icon leads the name
+  // (user, 2026-12-23), and the hover has the points when it's the one active now
+  const spec = raidSpec(m, config)?.replace(' Combat', '') || '';
+  const specTitle = !spec ? cls.name : spec === specName(m) && m.spec?.trees ? `${spec}: ${m.spec.trees}` : spec;
   const place = places.get(m.slug);
 
   // The ring goes round the whole character, so it follows the open view's height too
   return `<li${place ? ` class="podium podium--${place}"` : ''}>
     ${place ? PODIUM_RING : ''}
     <div class="row" data-slug="${esc(m.slug)}" role="button" tabindex="0" aria-expanded="${open}">
-      <span class="who"><span class="name" title="${esc(specTitle)}" style="color:${cls.color}">${levelPart(m)}${esc(m.name)}</span>${place ? `<span class="sr-only">, ${words(place, m)}</span>` : ''}${sub}</span>
+      <span class="who who--spec"><span class="who__spec" title="${esc(specTitle)}" aria-hidden="true" style="background-image:${ICON_BG(specIcon(m.classId, spec))}"></span><span class="name" title="${esc(specTitle)}" style="color:${cls.color}">${levelPart(m)}${esc(m.name)}</span>${place ? `<span class="sr-only">, ${words(place, m)}</span>` : ''}${sub}</span>
       <div class="strip-wrap" aria-hidden="true"><div class="strip${hits ? ' is-searching' : ''}">${renderStrip(st, hits)}</div></div>
       ${tabler('chevron', 'row__chevron')}
     </div>
@@ -1685,8 +1686,8 @@ function talentsInit() {
 
 // ── BiS list ───────────────────────────────────────────────────────────────
 // The list a raider's BiS % is against, slot by slot, from the button under their picture: the
-// same rules and config as the fetch scores with (loot-rules.mjs lootTable, pageConfig), so a
-// check is what they wear or have (config.json's has). Read from data/loot.json, loaded the first time as only some open it
+// same rules and config as the fetch scores with (loot-rules.mjs lootTable, pageConfig), with
+// the Loot Council's own changes (m.council), so the two pages have the same BiS. Read from data/loot.json, loaded the first time as only some open it
 let lootLoad = null;
 const loadLoot = () => (lootLoad ||= fetch('data/loot.json', { cache: 'no-cache' })
   .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
@@ -1701,7 +1702,8 @@ async function openBisSheet(slug) {
   // Not loaded, or another dialog opened while it was
   if (!loot || !m || document.querySelector('dialog[open]')) return;
   const cfg = pageConfig({ ...rulesConfig(), faction: data.guild?.faction });
-  const { rows: [row], raid } = lootTable({ loot, members: [m], seen: null, phase: actingPhase(loot, cfg), config: cfg });
+  const phase = actingPhase(loot, cfg);
+  const { rows: [row], raid } = lootTable({ loot, members: [m], ...fromCouncil([m], phase), phase, config: cfg });
   const sheet = $('#bis-sheet');
   sheet.querySelector('.sheet__title').innerHTML = `<span style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span>`;
   const set = row?.set;
@@ -1724,10 +1726,11 @@ async function openBisSheet(slug) {
     </li>`;
   }).join('');
   const spec = raidSpec(m, config).replace(' Combat', '');
+  const count = row && bisCount(row);
   sheet.querySelector('.bis-sheet').innerHTML = items.length
     ? `<div class="parse-sheet__sum">
       <span class="parses__tier">${esc(spec)}</span>
-      <span class="parses__avg"><span class="sr-only">Har </span>${row.bis.have}/${items.length}</span>
+      <span class="parses__avg"><span class="sr-only">Har </span>${count.have}/${count.of}</span>
     </div>
     <ul class="sheet-list">${rows}</ul>`
     : `<ul class="sheet-list"><li class="sheet-empty">Ingen BiS-liste for ${esc(spec)} ennå.</li></ul>`;
@@ -1738,8 +1741,8 @@ function bisInit() {
   const sheet = $('#bis-sheet');
   const info = sheet.querySelector('[data-sheet-info]');
   info.innerHTML = tabler('info', 'sheet__close-icon');
-  // Which site's list, and what the checks are
-  infoPopover(info, $('#bis-info'), (pop) => { pop.textContent = `BiS-listen er fra ${bisShown.from}. Haken viser det ${bisShown.member?.name || 'spilleren'} har.`; }, { align: 'end' });
+  // Which site's list, what the checks are, and saved gear that's getting old
+  infoPopover(info, $('#bis-info'), (pop) => { pop.textContent = `BiS-listen er fra ${bisShown.from}${bisShown.member?.council?.picks ? ', med offiserenes endringer' : ''}.${bisShown.member?.scorePreRaid ? ' Det er pre-raid-listen, siden det ikke finnes en raidliste for specen ennå.' : ''} Haken viser det ${bisShown.member?.name || 'spilleren'} har.${raidGearNote(bisShown.member)}`; }, { align: 'end' });
   // Each item's tooltip, as the gear's: to the left of its icon, over the page. The set's pieces
   // are marked by what they wear
   const tooltip = (icon) => {

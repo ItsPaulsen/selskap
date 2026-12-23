@@ -8,6 +8,7 @@
 // page in Vercel: Storage → selskap-loot → .env.local, "Show secret").
 
 import { readBox, writeBox } from './officer.mjs';
+import { parseEdits } from '../site/loot-rules.mjs';
 
 const HASH = 'loot';
 
@@ -20,6 +21,21 @@ export async function upstashEdits(url, token) {
   const edits = {};
   for (let i = 0; i < flat.length; i += 2) edits[flat[i]] = flat[i + 1];
   return edits;
+}
+
+// The officers' edits and the items ever worn (scripts/officer.mjs), as lootTable takes them, from
+// the files in dataDir (the backup just written, else the last one). Null when they can't be read
+export async function councilData(dataDir, { env = process.env } = {}) {
+  const passwords = [env.OFFICER_PASSWORD, env.OFFICER_PASSWORD_PREVIOUS].filter(Boolean);
+  if (!passwords.length) return null;
+  try {
+    const [edits, seen] = await Promise.all(['loot-edits.enc.json', 'seen.enc.json'].map((f) => readBox(new URL(f, dataDir), passwords)));
+    const parsed = Object.fromEntries(Object.entries(edits?.value.edits || {}).map(([field, value]) => [field, JSON.parse(value)]));
+    return { overrides: parseEdits(parsed), seen: seen?.value || null };
+  } catch (err) {
+    console.log(`::warning::The Loot Council's BiS couldn't be read, keeping the last run's: ${err.message}`);
+    return null;
+  }
 }
 
 // Writes the backup when the edits changed. A problem here never fails the run (the roster

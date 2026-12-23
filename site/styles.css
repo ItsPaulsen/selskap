@@ -711,6 +711,12 @@ button { -webkit-user-select: none; user-select: none; }
 /* 2px under the name: the name's 20px line alone leaves the two lines touching */
 .who .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 16px; }
 .who .sub b { color: var(--bone); font-weight: 500; }
+/* The roster's rows: the spec's icon before the name, round and 20 as the class chips', on the
+   name's line; the line under the name starts at the name */
+.who--spec { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 8px; align-items: center; }
+.who--spec > :not(.who__spec) { grid-column: 2; }
+.who__spec { width: 20px; height: 20px; border-radius: 50%; background: var(--q-empty) center / 108% no-repeat; }
+.who__spec.skeleton { background: var(--field); }
 /* The stand-in score's info button after the %: 2px from it, as the Pre-BiS Score heading's,
    its 24px box overhanging the 16px line (info-btn--small); middle sits it on the x-height,
    1px under the digits' centre, so it's lifted 1px (user, 2026-12-08) */
@@ -907,17 +913,6 @@ button { -webkit-user-select: none; user-select: none; }
 .doll-figure .dots { position: absolute; }
 .doll-figure:has(.model3d) .dots { margin-bottom: 40px; }
 .doll-figure:not(.is-loading) .dots { opacity: 0; pointer-events: none; }
-/* Their BiS % over the picture, as the BiS sort's line has it (muted words, the number in
-   bone), as plain text (user, 2026-12-03: the pill's place at the foot went to a
-   button; 2026-12-17: BiS % in place of the item level) */
-.doll-bis {
-  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-  display: inline-flex; align-items: baseline; gap: 4px;
-  color: var(--muted); font-size: 14px; line-height: 20px; white-space: nowrap;
-  /* Lets the pointer through to the 3D character under it, so a drag that starts on the
-     number still turns the character (user, 2026-12-03) */
-  pointer-events: none; user-select: none;
-}
 /* The BiS list button at the foot of the picture (the figure's grid cell, over it), where the
    item level's pill was: a pill button as Detaljer, its field laid on the row's own surface
    so it's solid and a render's feet don't show through. On phones (no picture) after the gear */
@@ -928,20 +923,8 @@ button { -webkit-user-select: none; user-select: none; }
 @media (hover: hover) and (pointer: fine) {
   .doll-list:hover { background: linear-gradient(var(--field-hover), var(--field-hover)), var(--row-surface, var(--surface)); }
 }
-.doll-bis b { color: var(--bone); font-weight: 500; font-variant-numeric: tabular-nums; }
-/* The stand-in info button after it: takes the pointer the line lets through, 14px in a 24px
-   box held to the 20px line (2px over each side), 7px from the text as in the rows */
-.doll-bis .info-btn { align-self: center; margin: -2px -6px -2px -2px; pointer-events: auto; }
-/* Out of role, which gear is shown (app.js renderRaidGear): under the item level, smaller (12/16, as a row's sub line; user, 2026-12-03) and
-   muted, over the picture's top (the figure's cell, like the BiS list button at its
-   foot) and as clear of the character for dragging. is-top: no item level above it */
-.doll-note {
-  grid-area: 1 / 2; align-self: start; justify-self: center; position: relative;
-  margin: 20px 0 0; color: var(--muted); font-size: 12px; line-height: 16px; text-align: center;
-  pointer-events: none; user-select: none;
-}
-.doll-note.is-top { margin-top: 0; }
-
+/* The count beside the word, in even-width digits */
+.doll-list__count { font-variant-numeric: tabular-nums; }
 /* Parse colours (Warcraft Logs' brackets, see app.js): the class sets --parse, .parse uses it */
 .parse { color: var(--parse); }
 .parse--grey { --parse: var(--q-poor); }
@@ -1941,10 +1924,8 @@ button { -webkit-user-select: none; user-select: none; }
   .slot-text { flex: 1 1 auto; min-width: 0; max-width: none; }
   .doll-figure { display: none; }
   /* 16 above it, as between the gear groups (8 gap + 8) */
-  .doll-col.left, .doll-col.right, .doll-list, .doll-note { grid-area: auto; }
+  .doll-col.left, .doll-col.right, .doll-list { grid-area: auto; }
   .doll-list { justify-self: start; margin-top: 8px; }
-  /* Above the gear, its first line */
-  .doll-note { order: -1; justify-self: start; margin: 0; text-align: left; }
   /* 8px between icons: rows are exactly icon height, text tightened to fit two lines in 32px */
   .doll .icon { width: 32px; height: 32px; }
   .slot { min-height: 32px; }

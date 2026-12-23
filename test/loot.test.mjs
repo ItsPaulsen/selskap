@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, rowEnchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates } from '../site/loot-rules.mjs';
+import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, rowEnchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates, councilBis, fromCouncil } from '../site/loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
@@ -742,4 +742,19 @@ test("a spec's own picks: over WoWSims' list, for that phase only (Enhancement's
   assert.equal(at(1, { bis: { Ana: { 1: { WRIST: 501 } } } })[5], 278948);
   assert.equal(at(1)[0], 501);
   assert.equal(at(2)[5], 500);
+});
+
+test("the council's BiS on the front page: the same targets and checks, from the roster alone", () => {
+  const ana = mage(1, 'Ana', [{ slot: 'HEAD', id: 200 }]);
+  const args = { loot, members: [ana, mage(2, 'Ben')], phase: 1, config, now: NOW };
+  const council = { overrides: { targets: { 1: { 1: { 0: { item: 200 }, 10: { item: 210 } } } } }, seen: { chars: { 1: { 210: '2026-10-07T20:00:00.000Z', 211: 0 } } } };
+  const full = lootTable({ ...args, ...council }).rows;
+  const plain = lootTable({ ...args, seen: null }).rows;
+  assert.deepEqual(councilBis(full[0], plain[0]), { picks: { 0: 200, 10: 210 }, had: [210] });
+  assert.deepEqual(councilBis(full[1], plain[1]), {});
+  const members = [{ ...ana, council: councilBis(full[0], plain[0]) }, mage(2, 'Ben')];
+  const page = lootTable({ ...args, members, ...fromCouncil(members, 1) }).rows;
+  const seen = (rows) => rows.map((r) => r.cells.map((c) => [c.item, c.has]));
+  assert.deepEqual(seen(page), seen(full));
+  assert.equal(page[0].bis.share, full[0].bis.share);
 });

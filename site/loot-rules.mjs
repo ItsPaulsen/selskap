@@ -670,6 +670,24 @@ export const pageConfig = (config) => ({
   raidZones: (config.raidZones || []).map((z) => (typeof z === 'object' ? { ...z, loot: true } : z)),
 });
 
+// A list's items had and in all, those not out yet among them (hidden): the BiS list's "5/16"
+export const bisCount = (row) => ({ have: row.bis.have, of: row.bis.of + row.cells.filter((c) => !c.item && c.hidden?.item).length });
+
+// The Loot Council's BiS for the front page, whose list must be the same (user, 2026-12-23). The
+// officers' edits and the items ever worn are encrypted, so the fetch, which can read them, puts
+// what differs on the roster: picks, each slot whose target isn't the list's own ({ slot: item ID }),
+// and had, the targets they have but don't wear. row: with the council's data; plain: without
+export function councilBis(row, plain) {
+  const picks = Object.fromEntries(row.cells.filter((c) => c.item && c.item !== plain.cells[c.slot].item).map((c) => [c.slot, c.item]));
+  const had = [...new Set(row.cells.filter((c) => c.has && !c.wornNow).map((c) => c.item))];
+  return { ...(Object.keys(picks).length && { picks }), ...(had.length && { had }) };
+}
+// And back into lootTable's terms on the page (members' m.council)
+export const fromCouncil = (members, phase) => ({
+  overrides: { targets: { [phase]: Object.fromEntries(members.filter((m) => m.council?.picks).map((m) => [m.id, Object.fromEntries(Object.entries(m.council.picks).map(([slot, item]) => [slot, { item }]))])) } },
+  seen: { chars: Object.fromEntries(members.filter((m) => m.council?.had).map((m) => [m.id, Object.fromEntries(m.council.had.map((id) => [id, 0]))])) },
+});
+
 // A tier piece's (or token's) "Token (Paladin, Rogue, Priest)", '' for other items
 export const tokenText = (loot, it) => {
   const classes = it?.tokenClasses || tierToken(loot.source.repo, it)?.classes;

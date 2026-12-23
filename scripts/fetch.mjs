@@ -6,7 +6,7 @@ import fs from 'node:fs/promises';
 import { connect, staticNamespace, guildPath, characterPath, fullName } from './blizzard.mjs';
 import { updateOfficerData, dataSource, gearMap, gearItems, exactIlvl } from './officer.mjs';
 import { keepRealGear } from './gear.mjs';
-import { backupLootEdits } from './loot-backup.mjs';
+import { backupLootEdits, councilData } from './loot-backup.mjs';
 import { fetchParses, serverOf } from './parses.mjs';
 import { newEvents, masterTime } from './events.mjs';
 import { CLASSES } from '../site/classes.mjs';
@@ -17,7 +17,7 @@ import { addGuides } from './guides.mjs';
 import { lockLists } from './bis-lock.mjs';
 import { addRaidSources } from './raid-sources.mjs';
 import { isRaider, roleOf, inRole } from '../site/officer-rules.mjs';
-import { lootTable, actingPhase, enchantPicks, enchantSlots, rowEnchantSlots, scored, pageConfig } from '../site/loot-rules.mjs';
+import { lootTable, actingPhase, enchantPicks, enchantSlots, rowEnchantSlots, scored, pageConfig, councilBis, fromCouncil, bisCount } from '../site/loot-rules.mjs';
 import { simRole, addTokenItems } from '../site/loot-specs.mjs';
 import { modelSlot, hiddenByTransmog, looksLikeGuildTabard, slimLook, displayId } from './model.mjs';
 
@@ -418,10 +418,24 @@ for (const m of members) {
 const enchantable = loot ? enchantSlots(loot, cfg) : null;
 // The front page's own reading of config.json for BiS lists (loot-rules.mjs pageConfig)
 const bisConfig = pageConfig(cfg);
+// A copy of the Loot Council's edits, which live only in Upstash (scripts/loot-backup.mjs); and
+// its BiS for everyone, so a character's list and % are the council's (user, 2026-12-23)
+await backupLootEdits(new URL('data/', root));
+const council = await councilData(new URL('data/', root));
 if (loot) {
   const config = { ...bisConfig, faction: roster.guild.faction?.name };
   const phase = actingPhase(loot, config);
-  const { rows } = lootTable({ loot, members, seen: null, phase, config });
+  if (council) {
+    const plain = lootTable({ loot, members, seen: null, phase, config }).rows;
+    lootTable({ loot, members, ...council, phase, config }).rows.forEach((row, i) => {
+      const bis = councilBis(row, plain[i]);
+      // By slug: the row's member is a copy when it's in the saved raid gear (tracked)
+      if (Object.keys(bis).length) members.find((m) => m.slug === row.member.slug).council = bis;
+    });
+  } else {
+    for (const m of members) if (before.get(m.slug)?.council) m.council = before.get(m.slug).council;
+  }
+  const { rows } = lootTable({ loot, members, ...fromCouncil(members, phase), phase, config });
   const bySlug = new Map(members.map((m) => [m.slug, m]));
   // Against the gear the open view shows the hints on: a raider out of their role is shown and
   // scored in the gear last seen in it (tracked, outOfRoleGear), not what they have on
@@ -431,6 +445,10 @@ if (loot) {
     if (Object.keys(picks).length) member.bisEnchants = picks;
     const slots = rowEnchantSlots(loot, row, config);
     if (slots) member.enchantSlots = slots;
+    // The items of their list they have, and how many it has (bisCount), for the open view: as the
+    // BiS list's own count, healers too (user, 2026-12-23: a number, not the %)
+    const count = bisCount(row);
+    if (count.of) member.bis = count;
     // Their gear against their BiS, 0 to 1 (as Pre-BiS's Score and the officer stats'
     // teamScores), for the front page's BiS sort; none where WoWSims has no weights for the
     // spec, and none for healers: most healing sims have none, so the page says Healer for all
@@ -454,9 +472,6 @@ if (loot) {
 // time, since logins change even when the public roster doesn't. With the guild's faction, as
 // the Pre-BiS page has it (its BiS lists swap to the guild's side's items)
 await updateOfficerData(members, logins, new URL('data/', root), { ...bisConfig, faction: roster.guild.faction?.name, enchantSlots: enchantable }, loot);
-
-// A copy of the Loot Council's edits, which live only in Upstash (scripts/loot-backup.mjs)
-await backupLootEdits(new URL('data/', root));
 
 // What's new since the last run (scripts/events.mjs): the log keeps every event, for the
 // race to max level and so nothing is said twice
