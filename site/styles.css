@@ -571,7 +571,8 @@ button { -webkit-user-select: none; user-select: none; }
 .row {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(150px, 220px) 1fr;
+  /* The icon's 36 + 8, then 150 to 220 for the name */
+  grid-template-columns: minmax(194px, 264px) 1fr;
   gap: 8px;
   align-items: center;
   padding: 8px 0;
@@ -711,11 +712,12 @@ button { -webkit-user-select: none; user-select: none; }
 /* 2px under the name: the name's 20px line alone leaves the two lines touching */
 .who .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 16px; }
 .who .sub b { color: var(--bone); font-weight: 500; }
-/* The roster's rows: the spec's icon before the name, round and 20 as the class chips', on the
-   name's line; the line under the name starts at the name */
-.who--spec { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 8px; align-items: center; }
+/* The roster's rows: the spec's icon before the name and the line under it, 36 with 6px corners
+   as it was until October (user, 2026-12-23). Without a line under, one row: the name is centred */
+.who--spec { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 8px; align-items: center; }
 .who--spec > :not(.who__spec) { grid-column: 2; }
-.who__spec { width: 20px; height: 20px; border-radius: 50%; background: var(--q-empty) center / 108% no-repeat; }
+.who--spec:has(> .sub, > .sk-sub) > .who__spec { grid-row: 1 / span 2; }
+.who__spec { width: 36px; height: 36px; border-radius: 6px; background: var(--q-empty) center / 108% no-repeat; }
 .who__spec.skeleton { background: var(--field); }
 /* The stand-in score's info button after the %: 2px from it, as the Pre-BiS Score heading's,
    its 24px box overhanging the 16px line (info-btn--small); middle sits it on the x-height,
