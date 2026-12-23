@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-23T01:18:48.315Z",
- "checkedAt": "2026-12-23T01:18:48.315Z",
+ "updatedAt": "2026-12-23T02:18:48.064Z",
+ "checkedAt": "2026-12-23T02:18:48.064Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -2579,14 +2579,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6942/22/169062166-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 35"
+    "trees": "Feral Combat 36"
    },
    "talents": [
     {
      "active": true,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 35
+      "Feral Combat": 36
      },
      "taken": {
       "134399": 5,
@@ -2601,7 +2601,7 @@
       "134412": 1,
       "134413": 3,
       "134414": 5,
-      "134415": 2,
+      "134415": 3,
       "134416": 1,
       "134417": 1,
       "145859": 1
@@ -6251,7 +6251,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T01:18:47.858Z",
+    "at": "2026-12-23T02:18:47.407Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -8350,7 +8350,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T01:18:47.858Z",
+    "at": "2026-12-23T02:18:47.407Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21056,7 +21056,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T01:18:47.858Z",
+    "at": "2026-12-23T02:18:47.407Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24354,7 +24354,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T01:18:47.858Z",
+    "at": "2026-12-23T02:18:47.407Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25734,7 +25734,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T01:18:47.858Z",
+    "at": "2026-12-23T02:18:47.407Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26997,38 +26997,23 @@
     },
     {
      "slot": "CHEST",
-     "id": 1425,
-     "name": "Worn Leather Vest",
-     "quality": "POOR",
+     "id": 5341,
+     "name": "Spore-covered Tunic",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 9,
+     "ilvl": 15,
      "modelSlot": 5,
-     "icon": "135009",
-     "display": 5558
+     "icon": "135011",
+     "display": 7551
     },
     {
      "slot": "WAIST",
-     "id": 3363,
-     "name": "Frayed Belt",
-     "quality": "POOR",
-     "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 3,
-     "modelSlot": 6,
-     "icon": "132493",
-     "display": 10061
-    },
-    {
-     "slot": "LEGS",
-     "id": 1423,
-     "name": "Worn Leather Pants",
+     "id": 1418,
+     "name": "Worn Leather Belt",
      "quality": "POOR",
      "itemClass": 4,
      "subclass": "Leather",
@@ -27036,54 +27021,69 @@
      "enchantId": null,
      "set": null,
      "ilvl": 7,
-     "modelSlot": 7,
-     "icon": "134586",
-     "display": 4469
+     "modelSlot": 6,
+     "icon": "132513",
+     "display": 4473
     },
     {
-     "slot": "FEET",
-     "id": 1367,
-     "name": "Ragged Leather Boots",
-     "quality": "POOR",
+     "slot": "LEGS",
+     "id": 5327,
+     "name": "Greasy Tinker's Pants",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 3,
-     "modelSlot": 8,
-     "icon": "132540",
-     "display": 4463
+     "ilvl": 18,
+     "modelSlot": 7,
+     "icon": "134582",
+     "display": 752110
     },
     {
-     "slot": "WRIST",
-     "id": 3365,
-     "name": "Frayed Bracers",
-     "quality": "POOR",
+     "slot": "FEET",
+     "id": 11853,
+     "name": "Rambling Boots",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 5,
-     "modelSlot": 9,
-     "icon": "132609",
-     "display": 10939
+     "ilvl": 18,
+     "modelSlot": 8,
+     "icon": "132537",
+     "display": 10115
     },
     {
-     "slot": "HANDS",
-     "id": 4940,
-     "name": "Veiled Grips",
-     "quality": "COMMON",
+     "slot": "WRIST",
+     "id": 281271,
+     "name": "Puk's Friendship Bracelet",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 10,
+     "modelSlot": 9,
+     "icon": "132603",
+     "display": 3382
+    },
+    {
+     "slot": "HANDS",
+     "id": 15310,
+     "name": "Feral Gloves of Nature Protection",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Leather",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
      "modelSlot": 10,
      "icon": "132939",
-     "display": 11066
+     "display": 28046
     },
     {
      "slot": "FINGER_1",
@@ -27100,33 +27100,48 @@
     },
     {
      "slot": "BACK",
-     "id": 4933,
-     "name": "Seasoned Fighter's Cloak",
-     "quality": "COMMON",
+     "id": 15309,
+     "name": "Feral Cloak of the Falcon",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 9,
+     "ilvl": 15,
      "modelSlot": 16,
-     "icon": "133760",
-     "display": 15211
+     "icon": "133770",
+     "display": 23071
     },
     {
      "slot": "MAIN_HAND",
-     "id": 4925,
-     "name": "Primitive Hand Blade",
-     "quality": "COMMON",
+     "id": 5321,
+     "name": "Elegant Shortsword",
+     "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Dagger",
+     "subclass": "Sword",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 5,
+     "ilvl": 20,
      "modelSlot": 21,
-     "icon": "135641",
-     "display": 2699
+     "icon": "135276",
+     "display": 20014
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 286755,
+     "name": "Helm Splitter",
+     "quality": "UNCOMMON",
+     "itemClass": 2,
+     "subclass": "Sword",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": null,
+     "modelSlot": 22,
+     "icon": "135274",
+     "display": 1546
     },
     {
      "slot": "RANGED",
@@ -27147,20 +27162,24 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/179/196655539-avatar.jpg",
    "spec": {
     "name": "Combat",
-    "trees": "Combat 4, Assassination 2"
+    "trees": "Combat 12, Assassination 2"
    },
    "talents": [
     {
      "active": true,
      "name": "Combat",
      "points": {
-      "Combat": 4,
+      "Combat": 12,
       "Assassination": 2
      },
      "taken": {
-      "135238": 2,
+      "135238": 3,
       "135253": 2,
-      "135271": 2
+      "135265": 1,
+      "135267": 2,
+      "135268": 3,
+      "135271": 2,
+      "135289": 1
      }
     }
    ],
@@ -30304,7 +30323,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T01:18:47.858Z",
+    "at": "2026-12-23T02:18:47.408Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -35045,18 +35064,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 15698,
-     "name": "Wrangling Spaulders",
+     "id": 9531,
+     "name": "Gemshale Pauldrons",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
+     "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 38,
+     "ilvl": 48,
      "modelSlot": 3,
-     "icon": "135045",
-     "display": 26419
+     "icon": "135054",
+     "display": 18497
     },
     {
      "slot": "SHIRT",
@@ -35178,16 +35197,16 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 6414,
-     "name": "Seal of Sylvanas",
+     "id": 11118,
+     "name": "Archaedic Stone of the Physician",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 29,
-     "icon": "133357"
+     "ilvl": 47,
+     "icon": "135241"
     },
     {
      "slot": "TRINKET_1",
@@ -35276,19 +35295,26 @@
      "display": 700415
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 11122,
+     "since": "2026-12-23T02:18:12.413Z"
+    }
+   },
    "ilvl": null,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/242/15967986-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/242/15967986-avatar.jpg",
    "spec": {
     "name": "Protection",
-    "trees": "Protection 36"
+    "trees": "Protection 36, Retribution 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Protection",
      "points": {
-      "Protection": 36
+      "Protection": 36,
+      "Retribution": 1
      },
      "taken": {
       "135150": 1,
@@ -35300,6 +35326,7 @@
       "135159": 3,
       "135161": 5,
       "135163": 3,
+      "135236": 1,
       "142626": 2,
       "142627": 1,
       "142630": 1,
@@ -39157,7 +39184,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T01:18:47.858Z",
+    "at": "2026-12-23T02:18:47.408Z",
     "gear": [
      {
       "slot": "HEAD",
