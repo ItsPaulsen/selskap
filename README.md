@@ -109,6 +109,9 @@ Still to do, once each exists:
   doesn't have yet (by the name the open view shows); the "Mangler enchant" line leaves them
   out. Take a name off when it's in the game. Which slots count for "Mangler enchant" follows
   WoWSims too: the slots its lists enchant in the game's phase (no shoulders until phase 2).
+- **Items had but not worn:** the site only sees what's on at logout. `has` lists item IDs by
+  raider for the rest (a tier piece bought with its token), so they count as BiS had on `/loot`
+  and in the BiS list. The BiS % follows once it's worn; take the entry off then.
 - **Roles:** `roles` names each raider's raid role (`"healer"`, `"tank"`, `"dps"`) or the spec
   they play (`"Fury"`), for when their active talents say otherwise. Most don't need one: a
   healer's or tank's other talent group gives the spec, warriors and paladins go by their

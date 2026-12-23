@@ -1686,7 +1686,7 @@ function talentsInit() {
 // ── BiS list ───────────────────────────────────────────────────────────────
 // The list a raider's BiS % is against, slot by slot, from the button under their picture: the
 // same rules and config as the fetch scores with (loot-rules.mjs lootTable, pageConfig), so a
-// check is what the % counts as BiS. Read from data/loot.json, loaded the first time as only some open it
+// check is what they wear or have (config.json's has). Read from data/loot.json, loaded the first time as only some open it
 let lootLoad = null;
 const loadLoot = () => (lootLoad ||= fetch('data/loot.json', { cache: 'no-cache' })
   .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
@@ -1738,8 +1738,8 @@ function bisInit() {
   const sheet = $('#bis-sheet');
   const info = sheet.querySelector('[data-sheet-info]');
   info.innerHTML = tabler('info', 'sheet__close-icon');
-  // Which site's list, and whose gear the checks go by
-  infoPopover(info, $('#bis-info'), (pop) => { pop.textContent = `BiS-listen er fra ${bisShown.from}. Haken viser det ${bisShown.member?.name || 'spilleren'} har på seg${bisShown.member?.raidGear ? ' i raidgearet' : ''}.`; }, { align: 'end' });
+  // Which site's list, and what the checks are
+  infoPopover(info, $('#bis-info'), (pop) => { pop.textContent = `BiS-listen er fra ${bisShown.from}. Haken viser det ${bisShown.member?.name || 'spilleren'} har.`; }, { align: 'end' });
   // Each item's tooltip, as the gear's: to the left of its icon, over the page. The set's pieces
   // are marked by what they wear
   const tooltip = (icon) => {

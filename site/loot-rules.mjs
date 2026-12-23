@@ -335,8 +335,10 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     const worn = wornBySlot(m);
     const firstSeen = seen?.chars?.[id] || {};
     const marked = overrides.obtained?.[id] || {};
-    // Everything they have, as item groups: worn now, ever worn, or marked by an officer
-    const owned = new Set([...Object.values(worn), ...Object.keys(firstSeen), ...Object.keys(marked)].map((i) => group(Number(i))));
+    // Everything they have, as item groups: worn now, ever worn, marked by an officer, or named in
+    // config.json's has (a tier piece bought with its token but not worn yet: the fetch only
+    // sees what's on at logout; user, 2026-12-23)
+    const owned = new Set([...Object.values(worn), ...Object.keys(firstSeen), ...Object.keys(marked), ...(config.has?.[m.name] || [])].map((i) => group(Number(i))));
     // WoWSims' pick for a slot of a set: the guild's faction's version of it (forFaction),
     // unless it isn't out yet (released): then the slot has no target, for an officer to pick
     // one, and hidden says which and why ('faction': the other side's only; 'later': not out

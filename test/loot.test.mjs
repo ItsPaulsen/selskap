@@ -106,6 +106,17 @@ test('the table: targets, what they have, competition and BiS counts', () => {
   assert.deepEqual([ra.raidBis, rb.raidBis], [{ have: 1, of: 4 }, { have: 2, of: 4 }]);
 });
 
+test("config.json's has: an item had but not worn counts, for them only, and not in the worth", () => {
+  const members = [mage(1, 'Ana'), mage(2, 'Ben')];
+  const [ana, ben] = lootTable({ loot, members, seen: null, phase: 1, config: { ...config, has: { Ana: [100] } }, now: NOW }).rows;
+  assert.equal(ana.cells[0].status, 'obtained');
+  assert.equal(ana.bis.have, 1);
+  assert.equal(ana.bis.share, 0);
+  assert.deepEqual(ana.lockout, []);
+  // Ben is alone in needing it now
+  assert.equal(ben.cells[0].status, 'open');
+});
+
 test('officer overrides: a target per phase, obtained marks and the gear set', () => {
   const a = mage(1, 'Ana');
   const overrides = {
