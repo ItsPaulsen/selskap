@@ -1783,6 +1783,8 @@ function bisInit() {
 // they stay as they were when someone leaves
 const FAME_FLAG = 'fame'; // a trophy last time: index.html shows it from the first paint
 
+// Only raids that are over (lockedAt): the current ones are still being raced for, not history (user,
+// 2026-12-23)
 function fameSections() {
   const fame = data?.fame;
   if (!fame) return [];
@@ -1792,7 +1794,7 @@ function fameSections() {
     return `<span class="sheet-row__value fame__date" title="${esc(at.toLocaleString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }))}">${at.toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' })}</span>`;
   };
   return [
-    ...fame.raids.filter((r) => r.top.length).map((r) => ({ title: r.name, places: r.top, value: avg })),
+    ...fame.raids.filter((r) => r.lockedAt && r.top.length).map((r) => ({ title: r.name, places: r.top, value: avg })),
     ...(fame.race.length ? [{ title: `Først til ${maxLevel()}`, places: fame.race, value: dinged }] : []),
   ];
 }
