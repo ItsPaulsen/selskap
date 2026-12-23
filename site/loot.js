@@ -1076,7 +1076,7 @@ function renderSheet() {
 function renderEditStep(row, c, title, body) {
   title.innerHTML = `<button class="sheet-back" type="button" aria-label="Tilbake" data-sheet-back>${tabler('chevronLeft', 'sheet-back__icon')}</button><span>Endre BiS</span>`;
   // A guide's list: its site (wowtbc.gg's for feral DPS), else Wowhead's guide
-  const from = c.override ? 'Offiser' : row.set.source === 'wowhead' ? (row.set.site ? `${row.set.site} · BiS-liste` : 'Wowhead · BiS-guide') : `WoWSims · ${row.set.file.replace(/[_/.-]+/g, ' ')}`;
+  const from = c.override ? 'Offiser' : row.set.manual?.includes(c.slot) ? 'Byttet manuelt' : row.set.source === 'wowhead' ? (row.set.site ? `${row.set.site} · BiS-liste` : 'Wowhead · BiS-guide') : `WoWSims · ${row.set.file.replace(/[_/.-]+/g, ' ')}`;
   body.innerHTML = `
     <dl class="facts">
       ${whoFact(row.member)}

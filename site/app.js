@@ -1694,7 +1694,7 @@ const loadLoot = () => (lootLoad ||= fetch('data/loot.json', { cache: 'no-cache'
   .catch(() => (lootLoad = null)));
 // WoWSims' item qualities by number, as the roster's names (the q-/t- colour classes)
 const QUALITIES = ['POOR', 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'];
-let bisShown = { member: null, from: '' };
+let bisShown = { member: null, from: '', manual: [] };
 
 async function openBisSheet(slug) {
   const loot = await loadLoot();
@@ -1707,7 +1707,10 @@ async function openBisSheet(slug) {
   const sheet = $('#bis-sheet');
   sheet.querySelector('.sheet__title').innerHTML = `<span style="color:${CLASSES[m.classId]?.color}">${esc(m.name)}</span>`;
   const set = row?.set;
-  bisShown = { member: m, from: set?.source === 'wowhead' ? set.site || 'Wowhead' : 'WoWSims' };
+  // The slots that aren't the list's own: ours (set.manual) and the officers' on the Loot Council
+  const manual = [...new Set([...(set?.manual || []), ...Object.keys(m.council?.picks || {}).map(Number)])].sort((a, b) => a - b)
+    .map((slot) => REAL_SLOTS[slot][1].replace(/ \d$/, ''));
+  bisShown = { member: m, manual: [...new Set(manual)], from: set?.source === 'wowhead' ? set.site || 'Wowhead' : 'WoWSims' };
   sheet.querySelector('[data-sheet-info]').hidden = !set;
   // The list in the game's slot order. An item that can't be got yet (hidden) is on it too, and
   // says why; a slot the list leaves empty (the off hand by a two-hander) isn't
@@ -1737,12 +1740,16 @@ async function openBisSheet(slug) {
   showSheet(sheet);
 }
 
+// " Wrist er byttet manuelt til noe vi mener er bedre." (user, 2026-12-23)
+const manualNote = (slots) => (slots.length
+  ? ` ${new Intl.ListFormat('nb', { type: 'conjunction' }).format(slots)} er byttet manuelt til noe vi mener er bedre.` : '');
+
 function bisInit() {
   const sheet = $('#bis-sheet');
   const info = sheet.querySelector('[data-sheet-info]');
   info.innerHTML = tabler('info', 'sheet__close-icon');
   // Which site's list, what the checks are, and saved gear that's getting old
-  infoPopover(info, $('#bis-info'), (pop) => { pop.textContent = `BiS-listen er fra ${bisShown.from}${bisShown.member?.council?.picks ? ', med offiserenes endringer' : ''}.${bisShown.member?.scorePreRaid ? ' Det er pre-raid-listen, siden det ikke finnes en raidliste for specen ennå.' : ''} Haken viser det ${bisShown.member?.name || 'spilleren'} har.${raidGearNote(bisShown.member)}`; }, { align: 'end' });
+  infoPopover(info, $('#bis-info'), (pop) => { pop.textContent = `BiS-listen er fra ${bisShown.from}.${manualNote(bisShown.manual)}${bisShown.member?.scorePreRaid ? ' Det er pre-raid-listen, siden det ikke finnes en raidliste for specen ennå.' : ''} Haken viser det ${bisShown.member?.name || 'spilleren'} har.${raidGearNote(bisShown.member)}`; }, { align: 'end' });
   // Each item's tooltip, as the gear's: to the left of its icon, over the page. The set's pieces
   // are marked by what they wear
   const tooltip = (icon) => {

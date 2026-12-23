@@ -359,7 +359,9 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       // raider's (config.json's bis, by slot name)
       const picks = listed && spec.picks?.[listed.phase];
       const own = listed && config.bis?.[m.name]?.[listed.phase];
-      const set = picks || own ? { ...listed, items: listed.items.map((i, slot) => own?.[GEAR_SLOTS[slot]] ?? picks?.[slot] ?? i) } : listed;
+      // manual: the slots they change, which the pages say aren't the list's own
+      const items = listed?.items.map((i, slot) => own?.[GEAR_SLOTS[slot]] ?? picks?.[slot] ?? i);
+      const set = picks || own ? { ...listed, items, manual: items.flatMap((i, slot) => (i === listed.items[slot] ? [] : [slot])) } : listed;
       return { spec, set, weights: specWeights(specData, spec, specName(who, config)) };
     };
     // A feral druid without a role in config.json: the bear or cat list, whichever their gear
