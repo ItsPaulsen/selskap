@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-23T10:18:19.773Z",
- "checkedAt": "2026-12-23T10:18:19.773Z",
+ "updatedAt": "2026-12-23T11:18:30.696Z",
+ "checkedAt": "2026-12-23T11:18:30.696Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -6251,7 +6251,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T10:18:19.280Z",
+    "at": "2026-12-23T11:18:30.096Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -6665,7 +6665,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (2/8)",
+     "set": "Battlegear of Valor (3/8)",
      "ilvl": 58,
      "modelSlot": 6,
      "icon": "132523",
@@ -6688,18 +6688,18 @@
     },
     {
      "slot": "FEET",
-     "id": 14537,
-     "name": "Corpselight Greaves",
+     "id": 16734,
+     "name": "Boots of Valor",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 62,
+     "set": "Battlegear of Valor (3/8)",
+     "ilvl": 59,
      "modelSlot": 8,
-     "icon": "132590",
-     "display": 25160
+     "icon": "132584",
+     "display": 29960
     },
     {
      "slot": "WRIST",
@@ -6710,7 +6710,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Battlegear of Valor (2/8)",
+     "set": "Battlegear of Valor (3/8)",
      "ilvl": 57,
      "modelSlot": 9,
      "icon": "132617",
@@ -6759,16 +6759,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 19120,
-     "name": "Rune of the Guard Captain",
-     "quality": "UNCOMMON",
+     "id": 13382,
+     "name": "Cannonball Runner",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134420"
+     "ilvl": 61,
+     "icon": "133712"
     },
     {
      "slot": "TRINKET_2",
@@ -7000,18 +7000,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 13358,
-     "name": "Wyrmtongue Shoulders",
+     "id": 14503,
+     "name": "Death's Clutch",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
+     "ilvl": 62,
      "modelSlot": 3,
-     "icon": "135055",
-     "display": 8022
+     "icon": "135056",
+     "display": 25104
     },
     {
      "slot": "CHEST",
@@ -8364,7 +8364,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T10:18:19.280Z",
+    "at": "2026-12-23T11:18:30.096Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21070,7 +21070,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T10:18:19.281Z",
+    "at": "2026-12-23T11:18:30.096Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24368,7 +24368,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T10:18:19.281Z",
+    "at": "2026-12-23T11:18:30.096Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27123,6 +27123,21 @@
     },
     {
      "slot": "MAIN_HAND",
+     "id": 15445,
+     "name": "Hammer of Orgrimmar",
+     "quality": "RARE",
+     "itemClass": 2,
+     "subclass": "Mace",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 18,
+     "modelSlot": 21,
+     "icon": "133060",
+     "display": 23253
+    },
+    {
+     "slot": "OFF_HAND",
      "id": 5321,
      "name": "Elegant Shortsword",
      "quality": "UNCOMMON",
@@ -27132,24 +27147,9 @@
      "enchantId": null,
      "set": null,
      "ilvl": 20,
-     "modelSlot": 21,
+     "modelSlot": 22,
      "icon": "135276",
      "display": 20014
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 286755,
-     "name": "Helm Splitter",
-     "quality": "UNCOMMON",
-     "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": null,
-     "modelSlot": 22,
-     "icon": "135274",
-     "display": 1546
     },
     {
      "slot": "RANGED",
@@ -27908,7 +27908,7 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/70/14113094-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 32, Fury 14"
+    "trees": "Arms 32, Fury 15"
    },
    "talents": [
     {
@@ -27916,10 +27916,10 @@
      "name": "Arms",
      "points": {
       "Arms": 32,
-      "Fury": 14
+      "Fury": 15
      },
      "taken": {
-      "135462": 3,
+      "135462": 4,
       "135466": 1,
       "135470": 5,
       "135472": 1,
@@ -30331,7 +30331,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T10:18:19.281Z",
+    "at": "2026-12-23T11:18:30.096Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -39177,7 +39177,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-23T10:18:19.281Z",
+    "at": "2026-12-23T11:18:30.096Z",
     "gear": [
      {
       "slot": "HEAD",
