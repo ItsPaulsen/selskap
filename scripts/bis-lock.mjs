@@ -43,8 +43,8 @@ export function holdLists(loot, approved, before = null) {
   if (before?.sha === loot.source.sha) {
     for (const [folder, sets] of Object.entries(before.specs)) {
       for (const [name, set] of Object.entries(sets)) {
-        // The guides' set is read fresh every run
-        if (name === 'wowhead' || waiting[folder]?.[name] !== undefined) continue;
+        // The guides' sets are read fresh every run
+        if (/^wowhead(_|$)/.test(name) || waiting[folder]?.[name] !== undefined) continue;
         const ours = approved[folder]?.[name];
         if (set ? !same(set, ours) : ours) wait(folder, name, set);
       }

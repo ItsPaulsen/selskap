@@ -84,3 +84,24 @@ test("a guide's keep picks win over the list's for their slots", async () => {
   assert.equal(bear[3], 1003);
   assert.equal(loot.specs['specs/druid/feralcat'].sets.wowhead.items[2], 1002);
 });
+
+test('a second guide for a folder is a set of its own, and an item is the class\'s own version', async () => {
+  const { wowtbcSet } = await import('../scripts/guides.mjs');
+  const card = (slot, name) => `<div class="bis__card" id="${slot}"><div class="item__name epic" role="button">${name}</div></div>`;
+  const slots = ['head', 'neck', 'shoulder', 'back', 'chest', 'wrist', 'hands', 'waist'];
+  const items = Object.fromEntries(slots.map((s, i) => [100 + i, { name: `${s} item` }]));
+  Object.assign(items, { 18465: { name: 'Royal Seal', classes: [4] }, 18467: { name: 'Royal Seal', classes: [9] } });
+  const html = slots.map((s) => card(s, `${s} item`)).join('') + card('trinket_1', 'Royal Seal');
+  assert.equal(wowtbcSet(html, { items }, { classId: 9 })[12], 18467);
+
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'guides-'));
+  const sets = Object.fromEntries(Object.keys(GUIDES).map((f, n) => [f, Array.from({ length: 17 }, () => 1000 + n)]));
+  await fs.writeFile(path.join(dir, 'guides.json'), JSON.stringify({ at: new Date().toISOString(), format: 5, sets }));
+  const all = Object.fromEntries(Object.values(sets).map(([id]) => [id, { name: `x${id}` }]));
+  const loot = { items: all, specs: { 'specs/warlock/dps': { weights: null, sets: { wowhead_old: { items: [] } } } }, phases: [1], gamePhase: 1 };
+  await addGuides(loot, { wowhead: 'forever' }, pathToFileURL(`${dir}/`), { get: () => Promise.reject(new Error('offline')) });
+  const warlock = loot.specs['specs/warlock/dps'].sets;
+  assert.deepEqual(Object.keys(warlock).sort(), ['wowhead', 'wowhead_destro']);
+  assert.deepEqual([warlock.wowhead.variant, warlock.wowhead_destro.variant], ['aff', 'destro']);
+  assert.notEqual(warlock.wowhead.items[0], warlock.wowhead_destro.items[0]);
+});

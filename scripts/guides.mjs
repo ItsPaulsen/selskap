@@ -11,7 +11,8 @@
 
 import fs from 'node:fs/promises';
 
-// The guides, by WoWSims spec folder (loot-specs.mjs). Elemental's stays as a fallback: WoWSims'
+// The guides, by WoWSims spec folder (loot-specs.mjs); a folder's second guide by "folder#variant".
+// Elemental's stays as a fallback: WoWSims'
 // Phase 1 BiS wins over it (pickSet)
 export const GUIDES = {
   'specs/shaman/elemental': 'shaman/elemental',
@@ -28,6 +29,10 @@ export const GUIDES = {
   // feral's: wowtbc.gg's first, loot-specs.mjs guide). Affliction's shares the warlock folder:
   // its set says so (variant), for the other warlock specs to leave it
   'specs/warlock/dps': { site: 'wowtbc', path: 'affliction-warlock', variant: 'aff' },
+  // Protection paladin: WoWSims' lists have no raid items yet (user, 2026-12-26)
+  'specs/paladin/protection': { site: 'wowtbc', path: 'protection-paladin' },
+  // Destruction from wowtbc.gg's too, ahead of WoWSims' raid list (user, 2026-12-26)
+  'specs/warlock/dps#destro': { site: 'wowtbc', path: 'destruction-warlock', variant: 'destro' },
   // Feral DPS from wowtbc.gg's list, the one our feral plays by (user, 2026-12-21), not Wowhead's
   'specs/druid/feralcat': { site: 'wowtbc', path: 'feral-dps-druid' },
   // Feral tank from wowtbc.gg too (user, 2026-12-21). Its 2026-12-22 change of shoulders
@@ -35,6 +40,8 @@ export const GUIDES = {
   // Greatbear Legguards stay (user)
   'specs/druid/feralbear': { site: 'wowtbc', path: 'feral-tank-druid', keep: { 2: 280987, 8: 278958 } },
 };
+// A guide's spec folder and its set's name there: "wowhead", or "wowhead_destro"
+const placeOf = (key) => { const [folder, extra] = key.split('#'); return { folder, name: extra ? `wowhead_${extra}` : 'wowhead' }; };
 const guideOf = (folder) => (typeof GUIDES[folder] === 'string' ? { path: GUIDES[folder] } : GUIDES[folder]);
 // "druid/balance" is the page druid/balance/bis-gear; a full page name (feral's two) as it is.
 // wowtbc.gg's lists: its WoW Forever section, by the list's name
@@ -44,6 +51,8 @@ const guideUrl = (game, { site, path }) => (site === 'wowtbc'
   : `https://www.wowhead.com/${game}/guide/classes/${/bis-gear/.test(path) ? path : `${path}/bis-gear`}`);
 // The name the page shows for a list's source
 export const SITE_NAMES = { wowtbc: 'wowtbc.gg' };
+// Blizzard's class IDs, by the class in a spec folder ("specs/warlock/dps")
+const CLASS_IDS = { warrior: 1, paladin: 2, hunter: 3, rogue: 4, priest: 5, shaman: 7, mage: 8, warlock: 9, druid: 11 };
 const DAY = 864e5;
 // How the guides are read: a new one rereads them at once (2: the gear table first; 3: more guides)
 const FORMAT = 5;
@@ -146,10 +155,12 @@ const WOWTBC_SLOTS = {
 };
 const unescape = (s) => s.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 // legendary: the list's legendary card (a two-hand staff) as the weapon, no off hand; else that
-// card is passed over for the weapons after it
-export function wowtbcSet(html, loot, { legendary = false } = {}) {
+// card is passed over for the weapons after it. classId: another class's version of an item isn't
+// theirs (Royal Seal of Eldre'Thalas: one per class, all by that name)
+export function wowtbcSet(html, loot, { legendary = false, classId = null } = {}) {
   const byName = new Map();
   for (const [id, it] of Object.entries(loot.items)) {
+    if (classId && it.classes?.length && !it.classes.includes(classId)) continue;
     const had = byName.get(it.name);
     if (!had || (it.ilvl || 0) > (loot.items[had].ilvl || 0)) byName.set(it.name, Number(id));
   }
@@ -197,7 +208,7 @@ export async function addGuides(loot, cfg, dataDir, { now = Date.now(), get = fe
       const guide = guideOf(folder);
       const res = await get(guideUrl(cfg.wowhead, guide), { headers: { 'User-Agent': 'Mozilla/5.0 (selskap roster)' } }).catch(() => null);
       const html = res?.ok ? await res.text() : null;
-      const items = html && (guide.site === 'wowtbc' ? wowtbcSet(html, loot, guide) : guideSet(html));
+      const items = html && (guide.site === 'wowtbc' ? wowtbcSet(html, loot, { ...guide, classId: CLASS_IDS[folder.split('/')[1]] }) : guideSet(html));
       if (items) kept.sets[folder] = items;
       else console.log(`::warning::The BiS list for ${guide.path} (${SITE_NAMES[guide.site] || 'Wowhead'}) couldn't be read; keeping the last list.`);
     }
@@ -214,23 +225,26 @@ export async function addGuides(loot, cfg, dataDir, { now = Date.now(), get = fe
     dropped.forEach((folder) => delete kept.sets[folder]);
     await fs.writeFile(file, JSON.stringify(kept, null, 1));
   }
+  const places = Object.keys(GUIDES).map(placeOf);
   for (const [folder, spec] of Object.entries(loot.specs)) {
-    if (!spec.sets.wowhead || GUIDES[folder]) continue;
-    delete spec.sets.wowhead;
+    const gone = Object.keys(spec.sets).filter((name) => /^wowhead(_|$)/.test(name) && !places.some((p) => p.folder === folder && p.name === name));
+    if (!gone.length) continue;
+    for (const name of gone) delete spec.sets[name];
     // A spec only the guide gave (Restoration shaman and druid) leaves with it
     if (!Object.keys(spec.sets).length) delete loot.specs[folder];
     changed = true;
   }
-  for (let [folder, items] of Object.entries(kept.sets)) {
+  for (let [key, items] of Object.entries(kept.sets)) {
+    const { folder, name } = placeOf(key);
     const spec = (loot.specs[folder] ||= { weights: null, sets: {} });
     // source 'wowhead': a guide's list (pickSet's guide rules), whichever site; site names
     // another site than Wowhead's for the page's labels
-    const site = SITE_NAMES[guideOf(folder)?.site];
+    const site = SITE_NAMES[guideOf(key)?.site];
     // keep: our own picks over the list's, by slot index (WoWSims' order)
-    const keep = guideOf(folder)?.keep;
+    const keep = guideOf(key)?.keep;
     if (keep) items = items.map((id, slot) => keep[slot] ?? id);
-    const set = { phase, variant: guideOf(folder)?.variant || '', source: 'wowhead', ...(site && { site }), items };
-    if (JSON.stringify(spec.sets.wowhead) !== JSON.stringify(set)) { spec.sets.wowhead = set; changed = true; }
+    const set = { phase, variant: guideOf(key)?.variant || '', source: 'wowhead', ...(site && { site }), items };
+    if (JSON.stringify(spec.sets[name]) !== JSON.stringify(set)) { spec.sets[name] = set; changed = true; }
     for (const id of items) {
       if (id && !loot.items[id] && await addItem(loot, id, cfg.wowhead, get)) changed = true;
     }

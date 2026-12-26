@@ -10,7 +10,7 @@ import { $, esc, ICON_BG, tabler, menu, sheetInit, showSheet, infoPopover, dragS
 import { itemTooltip, tooltipBody, itemTips, itemUrl } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 import { GEAR_SLOTS } from './officer-rules.mjs';
-import { lootTable, wantedBy, targetItems, takers, raidShare, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates, sourceText as itemSource, tokenText as itemTokenText } from './loot-rules.mjs';
+import { lootTable, specTable, wantedBy, targetItems, takers, raidShare, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates, sourceText as itemSource, tokenText as itemTokenText } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
 import { raidToken, tierToken, phaseLabel, PRE_RAID } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
@@ -175,12 +175,12 @@ async function save(field, value) {
 }
 
 let toastTimer;
-function toast(text, ms = 4000) {
+function toast(text) {
   const el = $('#toast');
   el.textContent = text;
   if (!el.matches(':popover-open')) el.showPopover();
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.hidePopover(), ms);
+  toastTimer = setTimeout(() => el.hidePopover(), 4000);
 }
 
 const unmark = (key, itemId) => save(editField.obtained(rowById(key).id, itemId), null);
@@ -1179,7 +1179,7 @@ function keepUp() {
 // ── Master Lewt ────────────────────────────────────────────────────────────
 // Our addon, by version: a new one is its zip in site/downloads/ (and the old one removed) and
 // this line. The version is in the file's name, so an old one is never served from a cache
-const LEWT_VERSION = '0.1.13';
+const LEWT_VERSION = '0.1.14';
 
 async function copyBis() {
   // Without the officers' edits it would be another list than the council's
@@ -1187,21 +1187,16 @@ async function copyBis() {
     toast('Fikk ikke hentet offiserenes endringer. Last siden på nytt.');
     return;
   }
-  const { csv, raiders, rows, missing } = bisCsv(buildTable(null), loot); // every raid's, whichever is picked
-  if (!rows) {
-    toast('Ingen BiS å kopiere.');
-    return;
-  }
+  // Every raid's, whichever is picked
+  const { csv, missing } = bisCsv(buildTable(null), specTable({ loot, phase: state.phase, config: rulesConfig(null) }), loot);
+  if (missing.length) console.warn('BiS uten item-ID, ikke med:', missing.join(', '));
   try {
     await navigator.clipboard.writeText(csv);
   } catch {
     toast('Fikk ikke kopiert. Prøv igjen.');
     return;
   }
-  const done = `Kopiert: ${raiders} ${raiders === 1 ? 'raider' : 'raidere'}, ${rows} ${rows === 1 ? 'rad' : 'rader'}.`;
-  // Longer with the items left out to read
-  if (missing.length) toast(`${done} Uten item-ID, så ikke med: ${missing.join(', ')}.`, 12000);
-  else toast(done);
+  toast('Kopiert');
 }
 
 function lewtInit() {

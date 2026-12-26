@@ -12,7 +12,7 @@
 // Slots are WoWSims' order, the same as GEAR_SLOTS (HEAD … RANGED).
 
 import { GEAR_SLOTS, isRaider, atMaxLevel, roleOf, raidRole, specName, outOfRoleGear } from './officer-rules.mjs';
-import { pickSet, setWords, wowsimsSpec, itemGroup, raidToken, tierToken, simRole, PRE_RAID } from './loot-specs.mjs';
+import { WOWSIMS_SPECS, pickSet, setWords, wowsimsSpec, itemGroup, raidToken, tierToken, simRole, PRE_RAID } from './loot-specs.mjs';
 
 const DAY = 864e5;
 export const RING_SLOTS = [10, 11];
@@ -702,6 +702,20 @@ export const pageConfig = (config) => ({
   raidTeam: undefined,
   raidZones: (config.raidZones || []).map((z) => (typeof z === 'object' ? { ...z, loot: true } : z)),
 });
+
+// Every spec's own list, for a raider who isn't ours (the addon's list, lewt-export.mjs): a table
+// as lootTable's with a row per class and spec that has nothing yet. Each row's member: { classId,
+// spec: { name } }
+export function specTable({ loot, phase, config }) {
+  const members = Object.entries(WOWSIMS_SPECS[loot.source.repo] || {}).flatMap(([classId, specs]) =>
+    Object.entries(specs).filter(([, spec]) => !spec.alias).map(([name]) => ({
+      id: `${classId} ${name}`, name: `${classId} ${name}`, slug: `${classId} ${name}`, classId: Number(classId), spec: { name },
+      level: config.maxLevel || 60, rank: 0, gear: [],
+    })));
+  // Named in roles, so nothing is guessed from the gear (a feral's cat or bear list)
+  const roles = Object.fromEntries(members.map((m) => [m.name, m.spec.name]));
+  return lootTable({ loot, members, seen: null, phase, config: { ...config, raidTeam: undefined, roles, anyone: true } });
+}
 
 // A list's items had and in all, those not out yet among them (hidden): the BiS list's "5/16"
 export const bisCount = (row) => ({ have: row.bis.have, of: row.bis.of + row.cells.filter((c) => !c.item && c.hidden?.item).length });

@@ -81,11 +81,14 @@ const casterWeights = (stats) => ({ stats: { 3: 0.25, 5: 1, 12: 1.5, 17: 1.2, 18
 // Arcane scales with Intellect (Arcane Power, mana); Fire's crit feeds Ignite; Frost crits least
 const ARCANE = casterWeights({ 3: 0.35, 6: 1, 13: 0.03 });
 const FIRE = casterWeights({ 7: 1, 18: 0.95, 19: 0.9 });
-// eslint-disable-next-line no-unused-vars -- kept for when Frost raids again (see Frost below)
 const FROST = casterWeights({ 8: 1, 18: 0.7, 19: 0.9 });
 // Warlocks cast mostly Shadow Bolt whatever the tree (Forever's fire-brand demo too, its
 // Immolate and Soul Fire a share of fire)
 const WARLOCK = casterWeights({ 3: 0.22, 7: 0.2, 11: 1, 12: 1.8, 18: 0.85 });
+// `anyone`: what differs in the list for someone who isn't ours (loot-rules.mjs specTable, the
+// addon's list per spec): no gear to go by, so the spec's own list, and of several the one that
+// does most damage in WoWSims' tests (user, 2026-12-26). `alias`: another name for a spec that's
+// listed already
 const FOREVER = {
   1: {
     // WoWSims' BiS presets, not its older p1_arms list of the same phase (tank rings and
@@ -115,17 +118,18 @@ const FOREVER = {
   4: {
     Assassination: { folder: 'specs/rogue/dps', prefer: ['muti'] },
     Combat: { folder: 'specs/rogue/dps', prefer: ['sinister'] },
-    Subtlety: { folder: 'specs/rogue/dps', prefer: ['backstab', 'hemo'] },
+    // anyone: WoWSims' own Subtlety build is Hemorrhage (its Backstab one is Combat)
+    Subtlety: { folder: 'specs/rogue/dps', prefer: ['backstab', 'hemo'], anyone: { prefer: ['hemo'] } },
   },
   5: {
     Discipline: { folder: 'specs/priest/healer', guide: true },
     Holy: { folder: 'specs/priest/healer', guide: true },
     Shadow: { folder: 'specs/priest/dps' },
-    'Shadow Magic': { folder: 'specs/priest/dps' },
+    'Shadow Magic': { folder: 'specs/priest/dps', alias: true },
   },
   7: {
     Elemental: { folder: 'specs/shaman/elemental' },
-    'Elemental Combat': { folder: 'specs/shaman/elemental' },
+    'Elemental Combat': { folder: 'specs/shaman/elemental', alias: true },
     // picks: our own over the list's, by its phase and slot index, so a later phase's list isn't
     // touched. Wrist: Destructive Bindings, not WoWSims' Kindred Bands (user, 2026-12-23)
     Enhancement: { folder: 'specs/shaman/enhancement', picks: { 1: { 5: 278948 } } },
@@ -136,13 +140,15 @@ const FOREVER = {
     Fire: { folder: 'specs/mage/dps', prefer: ['fire'], standIn: FIRE },
     // No one raids as Frost at this stage (user, 2026-12-19): a Frost mage is measured as Arcane,
     // their other spec, its list and weights. Back to ['frost'] and FROST when that changes
-    Frost: { folder: 'specs/mage/dps', prefer: ['arcane'], standIn: ARCANE },
+    Frost: { folder: 'specs/mage/dps', prefer: ['arcane'], standIn: ARCANE, anyone: { prefer: ['frost'], standIn: FROST } },
   },
   9: {
     // wowtbc.gg's list first, as feral's (user, 2026-12-21)
     Affliction: { folder: 'specs/warlock/dps', prefer: ['aff'], standIn: WARLOCK, guide: true },
-    Demonology: { folder: 'specs/warlock/dps', prefer: ['demo'], standIn: WARLOCK },
-    Destruction: { folder: 'specs/warlock/dps', prefer: ['destro'], standIn: WARLOCK },
+    // anyone: Shadow Brand, 1198 dps to Fire Brand's 1149
+    Demonology: { folder: 'specs/warlock/dps', prefer: ['demo'], standIn: WARLOCK, anyone: { prefer: ['shadow'] } },
+    // wowtbc.gg's list first, as Affliction's (user, 2026-12-26)
+    Destruction: { folder: 'specs/warlock/dps', prefer: ['destro'], standIn: WARLOCK, guide: true },
   },
   11: {
     Balance: { folder: 'specs/druid/balance' },
@@ -255,9 +261,11 @@ export function itemGroup(repo, id) {
 }
 
 // The WoWSims spec for a character ({ folder, prefer }), or null when there's none: by the spec
-// they play (specName: config.json's roles before Blizzard's spec)
+// they play (specName: config.json's roles before Blizzard's spec). config.anyone: for someone
+// who isn't ours (the spec's `anyone`)
 export function wowsimsSpec(repo, member, config = {}) {
-  return WOWSIMS_SPECS[repo]?.[member.classId]?.[specName(member, config)] || null;
+  const spec = WOWSIMS_SPECS[repo]?.[member.classId]?.[specName(member, config)] || null;
+  return config.anyone && spec?.anyone ? { ...spec, ...spec.anyone } : spec;
 }
 
 // A gear set's name, split into the phase it's for and what kind it is: "p5_fire" is phase 5,
