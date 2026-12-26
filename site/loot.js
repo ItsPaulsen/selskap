@@ -15,6 +15,7 @@ import { authToken } from './officer-auth.mjs';
 import { raidToken, tierToken, phaseLabel, PRE_RAID } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
 import { CLASSES } from './classes.mjs';
+import { bisCsv } from './lewt-export.mjs';
 import { themeInit } from './themes.mjs';
 
 // WoWSims' item qualities by number, as the roster's names (the q-/t- colour classes)
@@ -113,8 +114,7 @@ const allRaidNames = () => {
 // The menu's pick (user, 2026-12-21): Alle by default (every raid's loot, Barrow Deeps' too),
 // or one raid on its own, for the grid, tokens, BiS count, search and note alike. The front
 // page and the fetch keep config.json's
-const raidConfig = () => {
-  const raid = state.raid;
+const raidConfig = (raid = state.raid) => {
   if (!raid) return { ...config, raidZones: (config.raidZones || []).map((z) => (typeof z === 'object' ? { ...z, loot: true } : z)) };
   return {
     ...config,
@@ -122,7 +122,7 @@ const raidConfig = () => {
     lootZones: (config.lootZones || []).filter((z) => z === raid),
   };
 };
-const rulesConfig = () => ({ ...raidConfig(), gearMinLevel: roster.gearMinLevel, faction: roster.guild?.faction });
+const rulesConfig = (raid = state.raid) => ({ ...raidConfig(raid), gearMinLevel: roster.gearMinLevel, faction: roster.guild?.faction });
 
 // The item history, or null before the fetch has written one. A wrong key throws (the
 // password changed), a missing file doesn't
@@ -135,8 +135,9 @@ async function loadSeen(key) {
   }
 }
 
+const buildTable = (raid = state.raid) => lootTable({ loot, members: roster.members, seen, overrides: parseEdits(edits), phase: state.phase, config: rulesConfig(raid) });
 function rebuild() {
-  table = lootTable({ loot, members: roster.members, seen, overrides: parseEdits(edits), phase: state.phase, config: rulesConfig() });
+  table = buildTable();
 }
 
 // ── Officer edits ──────────────────────────────────────────────────────────
@@ -174,12 +175,12 @@ async function save(field, value) {
 }
 
 let toastTimer;
-function toast(text) {
+function toast(text, ms = 4000) {
   const el = $('#toast');
   el.textContent = text;
   if (!el.matches(':popover-open')) el.showPopover();
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.hidePopover(), 4000);
+  toastTimer = setTimeout(() => el.hidePopover(), ms);
 }
 
 const unmark = (key, itemId) => save(editField.obtained(rowById(key).id, itemId), null);
@@ -1175,6 +1176,40 @@ function keepUp() {
   $('#cell-sheet').addEventListener('close', later);
 }
 
+// ── Master Lewt ────────────────────────────────────────────────────────────
+// Our addon, by version: a new one is its zip in site/downloads/ (and the old one removed) and
+// this line. The version is in the file's name, so an old one is never served from a cache
+const LEWT_VERSION = '0.1.13';
+
+async function copyBis() {
+  // Without the officers' edits it would be another list than the council's
+  if (!editable) {
+    toast('Fikk ikke hentet offiserenes endringer. Last siden på nytt.');
+    return;
+  }
+  const { csv, raiders, rows, missing } = bisCsv(buildTable(null), loot); // every raid's, whichever is picked
+  if (!rows) {
+    toast('Ingen BiS å kopiere.');
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(csv);
+  } catch {
+    toast('Fikk ikke kopiert. Prøv igjen.');
+    return;
+  }
+  const done = `Kopiert: ${raiders} ${raiders === 1 ? 'raider' : 'raidere'}, ${rows} ${rows === 1 ? 'rad' : 'rader'}.`;
+  // Longer with the items left out to read
+  if (missing.length) toast(`${done} Uten item-ID, så ikke med: ${missing.join(', ')}.`, 12000);
+  else toast(done);
+}
+
+function lewtInit() {
+  $('#lewt-version').textContent = LEWT_VERSION;
+  $('#lewt-download').href = `/downloads/MasterLewt-${LEWT_VERSION}.zip`;
+  $('#lewt-copy').addEventListener('click', copyBis);
+}
+
 // ── Officer login ──────────────────────────────────────────────────────────
 // on: logged in; history: the item history (null before the fetch has written one); key:
 // the password's key, for the edits' token
@@ -1192,6 +1227,7 @@ async function setUnlocked(on, history = null, key = null) {
   $('#officer-btn').setAttribute('aria-label', unlocked ? 'Logg ut av offisersvisning' : 'Offisersvisning');
   $('#loot-locked').hidden = unlocked;
   $('#loot').hidden = !unlocked;
+  $('#lewt').hidden = !unlocked;
   if (!unlocked) return;
   rebuild();
   render();
@@ -1259,6 +1295,7 @@ async function init() {
   phaseMenu();
   raidMenu();
   gridSearchInit();
+  lewtInit();
   // An old link to the item dropped view (?drop): the page has one view now
   if (location.search === '?drop') history.replaceState(null, '', location.pathname);
   infoPopover(() => document.querySelector('[popovertarget="bis-info"]'), $('#bis-info'), bisInfo);

@@ -245,6 +245,15 @@ button.cell { cursor: pointer; }
 .cell-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 8px 12px; }
 /* A target's Fjern (an award or mark from before), in red */
 .pill-button.is-remove { color: var(--warn); }
+/* The addon's buttons, centred under the lines about the grid. Outside the cards, so their field
+   lies on a card's surface to stay solid over the backdrop */
+.lewt { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.lewt[hidden] { display: none; }
+.lewt .pill-button { background: linear-gradient(var(--field), var(--field)), var(--surface); }
+@media (hover: hover) and (pointer: fine) {
+  .lewt .pill-button:hover { background: linear-gradient(var(--field-hover), var(--field-hover)), var(--surface); }
+}
+.lewt__version { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 400; }
 /* Bottom centre, above everything */
 .toast { inset: auto 0 24px; margin: 0 auto; padding: 10px 16px; font-size: 14px; line-height: 18px; }
 

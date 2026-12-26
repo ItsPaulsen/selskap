@@ -103,6 +103,9 @@ Still to do, once each exists:
   Healers take Wowhead's guides first (Holy Priest and Paladin, Restoration Druid and Shaman), with no
   upgrade % (no healing weights). `"lootCouncil": false` would turn it back
   into *Pre-BiS* while keeping the parses.
+- **Master Lewt** (our addon): `/loot` copies the BiS list it reads (`site/lewt-export.mjs`) and
+  offers the addon itself. A new version: put its zip in `site/downloads/`, remove the old one,
+  and set `LEWT_VERSION` in `site/loot.js`.
 - **PvP ranks:** when they open in Forever, set `"pvpGear": true` so `/loot` offers rank gear
   (until then it only shows what someone in the guild already wears).
 - **Enchants not out yet:** `enchantsNotOut` lists enchants WoWSims calls out but the game

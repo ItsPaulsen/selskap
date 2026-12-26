@@ -24,6 +24,7 @@
   <link rel="modulepreload" href="item-tips.mjs">
   <link rel="modulepreload" href="officer-login.mjs">
   <link rel="modulepreload" href="loot-rules.mjs">
+  <link rel="modulepreload" href="lewt-export.mjs">
   <link rel="modulepreload" href="officer-auth.mjs">
   <link rel="modulepreload" href="loot-specs.mjs">
   <link rel="modulepreload" href="search.mjs">
@@ -123,6 +124,12 @@
       <!-- Who the grid leaves out (specs WoWSims has no weights for yet): reference, so under it,
            as the front page's line under its list (loot.js renderGridNote) -->
       <p class="meta" id="loot-meta" hidden></p>
+      <!-- Our addon, Master Lewt: the BiS list to paste into it, and the addon itself. Hidden until
+           the data is in and the page is unlocked (loot.js lewtInit) -->
+      <div class="lewt" id="lewt" role="group" aria-label="Master Lewt" hidden>
+        <button class="pill-button" type="button" id="lewt-copy">Kopier BiS til Master Lewt</button>
+        <a class="pill-button" id="lewt-download" download>Last ned Master Lewt <span class="lewt__version" id="lewt-version"></span></a>
+      </div>
     </div>
   </main>
 
