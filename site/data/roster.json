@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-26T01:18:41.458Z",
- "checkedAt": "2026-12-26T01:18:41.458Z",
+ "updatedAt": "2026-12-26T02:19:12.517Z",
+ "checkedAt": "2026-12-26T02:19:12.517Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -888,7 +888,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-26T01:18:40.652Z",
+    "at": "2026-12-26T02:19:11.920Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -4013,16 +4013,16 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 280898,
-     "name": "Wildstalker's Helm",
+     "id": 252605,
+     "name": "Black Dragonscale Helm",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Wildstalker Armor (2/6)",
-     "ilvl": 70,
-     "icon": "7699438"
+     "set": null,
+     "ilvl": 61,
+     "icon": "133077"
     },
     {
      "slot": "NECK",
@@ -4098,19 +4098,18 @@
     },
     {
      "slot": "LEGS",
-     "id": 15062,
-     "name": "Devilsaur Leggings",
-     "quality": "RARE",
+     "id": 280895,
+     "name": "Wildstalker's Legguards",
+     "quality": "EPIC",
      "itemClass": 4,
-     "subclass": "Leather",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Devilsaur Armor (2/2)",
-     "ilvl": 60,
+     "set": "Wildstalker Armor (2/6)",
+     "ilvl": 72,
      "modelSlot": 7,
-     "modelItem": 6587,
-     "icon": "134706",
-     "display": 2018
+     "icon": "7699439",
+     "display": 741881
     },
     {
      "slot": "FEET",
@@ -4150,7 +4149,7 @@
      "subclass": "Leather",
      "enchant": "Agility +10",
      "enchantId": 8206,
-     "set": "Devilsaur Armor (2/2)",
+     "set": "Devilsaur Armor (1/2)",
      "ilvl": 58,
      "modelSlot": 10,
      "modelItem": 270008,
@@ -4211,16 +4210,16 @@
     },
     {
      "slot": "BACK",
-     "id": 13340,
-     "name": "Cape of the Black Baron",
-     "quality": "RARE",
+     "id": 278962,
+     "name": "Omenfur Pelt",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "+5 Agility",
-     "enchantId": 7667,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133772"
+     "ilvl": 65,
+     "icon": "7699435"
     },
     {
      "slot": "MAIN_HAND",
@@ -4439,11 +4438,6 @@
      ]
     }
    },
-   "council": {
-    "had": [
-     252605
-    ]
-   },
    "bisEnchants": {
     "HEAD": {
      "name": "Lesser Arcane Amalgamation"
@@ -4489,10 +4483,10 @@
     "RANGED"
    ],
    "bis": {
-    "have": 5,
+    "have": 6,
     "of": 16
    },
-   "score": 0.7203,
+   "score": 0.7891,
    "sim": "hunter/dps"
   },
   {
@@ -4513,7 +4507,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Defias Enforcer's Garb (3/5)",
+     "set": "Defias Enforcer's Garb (2/5)",
      "ilvl": 53,
      "modelSlot": 1,
      "icon": "133694",
@@ -4534,18 +4528,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 276741,
-     "name": "Defias Enforcer's Shoulderpads",
+     "id": 13358,
+     "name": "Wyrmtongue Shoulders",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Defias Enforcer's Garb (3/5)",
-     "ilvl": 53,
+     "set": null,
+     "ilvl": 63,
      "modelSlot": 3,
-     "icon": "135039",
-     "display": 744838
+     "icon": "135055",
+     "display": 8022
     },
     {
      "slot": "SHIRT",
@@ -4616,7 +4610,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Defias Enforcer's Garb (3/5)",
+     "set": "Defias Enforcer's Garb (2/5)",
      "ilvl": 53,
      "modelSlot": 8,
      "icon": "132539",
@@ -4721,33 +4715,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 17705,
-     "name": "Thrash Blade",
-     "quality": "RARE",
+     "id": 811,
+     "name": "Axe of the Deep Woods",
+     "quality": "EPIC",
      "itemClass": 2,
-     "subclass": "Sword",
+     "subclass": "Axe",
      "enchant": "Crusader",
      "enchantId": 1900,
      "set": null,
-     "ilvl": 53,
+     "ilvl": 57,
      "modelSlot": 21,
-     "icon": "135346",
-     "display": 29769
+     "icon": "132398",
+     "display": 19137
     },
     {
      "slot": "OFF_HAND",
-     "id": 12939,
-     "name": "Dal'Rend's Tribal Guardian",
-     "quality": "RARE",
+     "id": 2490,
+     "name": "Tomahawk",
+     "quality": "COMMON",
      "itemClass": 2,
-     "subclass": "Sword",
-     "enchant": "Crusader",
-     "enchantId": 1900,
-     "set": "Dal'Rend's Arms (1/2)",
-     "ilvl": 63,
+     "subclass": "Axe",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 9,
      "modelSlot": 22,
-     "icon": "135350",
-     "display": 25647
+     "icon": "135421",
+     "display": 453
     },
     {
      "slot": "RANGED",
@@ -4769,47 +4763,16 @@
      "since": "2026-12-25T04:18:11.208Z"
     }
    },
-   "ilvl": 56,
+   "ilvl": 55,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/61/21791037-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/61/21791037-avatar.jpg",
    "spec": {
-    "name": "Combat",
-    "trees": "Combat 35, Assassination 16"
+    "name": "Subtlety",
+    "trees": "Subtlety 31, Assassination 13, Combat 7"
    },
    "talents": [
     {
      "active": true,
-     "name": "Combat",
-     "points": {
-      "Combat": 35,
-      "Assassination": 16
-     },
-     "taken": {
-      "135238": 3,
-      "135244": 1,
-      "135246": 2,
-      "135251": 3,
-      "135252": 5,
-      "135253": 2,
-      "135254": 1,
-      "135256": 2,
-      "135257": 5,
-      "135258": 1,
-      "135260": 3,
-      "135265": 1,
-      "135266": 1,
-      "135267": 3,
-      "135268": 3,
-      "135269": 3,
-      "135270": 5,
-      "135271": 2,
-      "135289": 2,
-      "138268": 1,
-      "145965": 2
-     }
-    },
-    {
-     "active": false,
      "name": "Subtlety",
      "points": {
       "Subtlety": 31,
@@ -4838,6 +4801,37 @@
       "135286": 3,
       "135290": 5,
       "142618": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Combat",
+     "points": {
+      "Combat": 35,
+      "Assassination": 16
+     },
+     "taken": {
+      "135238": 3,
+      "135244": 1,
+      "135246": 2,
+      "135251": 3,
+      "135252": 5,
+      "135253": 2,
+      "135254": 1,
+      "135256": 2,
+      "135257": 5,
+      "135258": 1,
+      "135260": 3,
+      "135265": 1,
+      "135266": 1,
+      "135267": 3,
+      "135268": 3,
+      "135269": 3,
+      "135270": 5,
+      "135271": 2,
+      "135289": 2,
+      "138268": 1,
+      "145965": 2
      }
     }
    ],
@@ -6146,7 +6140,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-26T01:18:40.652Z",
+    "at": "2026-12-26T02:19:11.920Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -8260,7 +8254,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-26T01:18:40.652Z",
+    "at": "2026-12-26T02:19:11.920Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -11548,7 +11542,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-26T01:18:40.652Z",
+    "at": "2026-12-26T02:19:11.920Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15207,7 +15201,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-26T01:18:40.652Z",
+    "at": "2026-12-26T02:19:11.920Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18320,7 +18314,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-26T01:18:40.652Z",
+    "at": "2026-12-26T02:19:11.920Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19428,7 +19422,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-26T01:18:40.652Z",
+    "at": "2026-12-26T02:19:11.920Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22305,7 +22299,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-26T01:18:40.652Z",
+    "at": "2026-12-26T02:19:11.920Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25644,7 +25638,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-26T01:18:40.652Z",
+    "at": "2026-12-26T02:19:11.920Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27033,7 +27027,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-26T01:18:40.652Z",
+    "at": "2026-12-26T02:19:11.920Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -28953,7 +28947,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-26T01:18:40.652Z",
+    "at": "2026-12-26T02:19:11.920Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -31938,7 +31932,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-26T01:18:40.652Z",
+    "at": "2026-12-26T02:19:11.921Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -34696,7 +34690,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-26T01:18:40.652Z",
+    "at": "2026-12-26T02:19:11.921Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37383,18 +37377,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 16685,
-     "name": "Magister's Belt",
+     "id": 16702,
+     "name": "Dreadmist Belt",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
-     "set": "Magister's Regalia (1/8)",
+     "set": "Dreadmist Raiment (1/8)",
      "ilvl": 58,
      "modelSlot": 6,
      "modelItem": 279174,
-     "icon": "132497",
+     "icon": "132501",
      "display": 744639
     },
     {
@@ -37457,16 +37451,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 11824,
-     "name": "Cyclopean Band",
+     "id": 22433,
+     "name": "Don Mauricio's Band of Domination",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 54,
-     "icon": "133350"
+     "ilvl": 63,
+     "icon": "133358"
     },
     {
      "slot": "FINGER_2",
@@ -37483,16 +37477,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13213,
-     "name": "Smolderweb's Eye",
+     "id": 274641,
+     "name": "Theka's Last Breath",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "134120"
+     "ilvl": 47,
+     "icon": "134457"
     },
     {
      "slot": "TRINKET_2",
@@ -41080,7 +41074,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-26T01:18:40.653Z",
+    "at": "2026-12-26T02:19:11.921Z",
     "gear": [
      {
       "slot": "HEAD",
