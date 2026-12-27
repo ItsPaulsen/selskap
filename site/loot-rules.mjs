@@ -380,10 +380,13 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       // Our own picks over the list's, for its phase: the spec's (loot-specs.mjs picks), then the
       // raider's (config.json's bis, by slot name)
       const picks = listed && spec.picks?.[listed.phase];
-      const own = listed && config.bis?.[m.name]?.[listed.phase];
+      // kept: their old BiS, had before the list changed (user, 2026-12-27: no BiS wasted on
+      // getting it again), as { slot: { item, now } }, now the list's new one
+      const kept = listed && config.kept?.[m.name]?.[listed.phase];
+      const own = listed && { ...config.bis?.[m.name]?.[listed.phase], ...Object.fromEntries(Object.entries(kept || {}).map(([slot, k]) => [slot, k.item])) };
       // manual: the slots they change, which the pages say aren't the list's own
       const items = listed?.items.map((i, slot) => own?.[GEAR_SLOTS[slot]] ?? picks?.[slot] ?? i);
-      const set = picks || own ? { ...listed, items, manual: items.flatMap((i, slot) => (i === listed.items[slot] ? [] : [slot])) } : listed;
+      const set = listed ? { ...listed, items, kept: kept || {}, manual: items.flatMap((i, slot) => (i === listed.items[slot] ? [] : [slot])) } : listed;
       return { spec, set, weights: specWeights(specData, spec, specName(who, config)) };
     };
     // A feral druid without a role in config.json: the bear or cat list, whichever their gear
@@ -414,6 +417,8 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
         wowsims,
         hidden,
         has: Boolean(item) && owned.has(group(item)),
+        // The list's new item, where this is their old BiS kept (config.json's kept)
+        kept: set?.kept[GEAR_SLOTS[slot]]?.item === item ? set.kept[GEAR_SLOTS[slot]].now : null,
         wornNow: Boolean(item) && Object.values(worn).some((w) => group(w) === group(item)),
         own: Boolean(item) && isOwn(loot.items[item], raid, raidToken(repo, item)),
         // An officer's award or mark for it ({ at, award }), if any
@@ -734,6 +739,9 @@ export const fromCouncil = (members, phase) => ({
   overrides: { targets: { [phase]: Object.fromEntries(members.filter((m) => m.council?.picks).map((m) => [m.id, Object.fromEntries(Object.entries(m.council.picks).map(([slot, item]) => [slot, { item }]))])) } },
   seen: { chars: Object.fromEntries(members.filter((m) => m.council?.had).map((m) => [m.id, Object.fromEntries(m.council.had.map((id) => [id, 0]))])) },
 });
+
+// Whose list a set is: WoWSims', or a guide's site
+export const listSite = (set) => (set?.source === 'wowhead' ? set.site || 'Wowhead' : 'WoWSims');
 
 // A tier piece's (or token's) "Token (Paladin, Rogue, Priest)", '' for other items
 export const tokenText = (loot, it) => {

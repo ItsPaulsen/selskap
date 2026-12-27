@@ -10,7 +10,7 @@ import { $, esc, ICON_BG, tabler, menu, sheetInit, showSheet, infoPopover, dragS
 import { itemTooltip, tooltipBody, itemTips, itemUrl } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 import { GEAR_SLOTS } from './officer-rules.mjs';
-import { lootTable, specTable, wantedBy, targetItems, takers, raidShare, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates, sourceText as itemSource, tokenText as itemTokenText } from './loot-rules.mjs';
+import { lootTable, specTable, wantedBy, targetItems, takers, raidShare, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates, listSite, sourceText as itemSource, tokenText as itemTokenText } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
 import { raidToken, tierToken, phaseLabel, PRE_RAID } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
@@ -1085,7 +1085,7 @@ function renderSheet() {
 function renderEditStep(row, c, title, body) {
   title.innerHTML = `<button class="sheet-back" type="button" aria-label="Tilbake" data-sheet-back>${tabler('chevronLeft', 'sheet-back__icon')}</button><span>Endre BiS</span>`;
   // A guide's list: its site (wowtbc.gg's for feral DPS), else Wowhead's guide
-  const from = c.override ? 'Offiser' : row.set.manual?.includes(c.slot) ? 'Byttet manuelt' : row.set.source === 'wowhead' ? (row.set.site ? `${row.set.site} · BiS-liste` : 'Wowhead · BiS-guide') : `WoWSims · ${row.set.file.replace(/[_/.-]+/g, ' ')}`;
+  const from = c.override ? 'Offiser' : c.kept ? `Beholdt · ${listSite(row.set)} har nå ${item(c.kept)?.name}` : row.set.manual?.includes(c.slot) ? 'Byttet manuelt' : row.set.source === 'wowhead' ? (row.set.site ? `${row.set.site} · BiS-liste` : 'Wowhead · BiS-guide') : `WoWSims · ${row.set.file.replace(/[_/.-]+/g, ' ')}`;
   body.innerHTML = `
     <dl class="facts">
       ${whoFact(row.member)}

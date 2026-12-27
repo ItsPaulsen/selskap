@@ -120,6 +120,9 @@ Still to do, once each exists:
   (`{ "Henth Eh": { "1": { "NECK": 279498 } } }`), on both pages and in the BiS %. The officers'
   changes on `/loot` win over it and reach the front page with the next fetch (`council` on each
   raider in `roster.json`: public, unlike the rest of the officer data).
+- **An old BiS kept:** when a list changes and someone already has the old item, `kept` keeps it
+  as theirs, by raider, phase and slot, with the list's new item for the info icon in the BiS
+  list (`{ "Amaokse Kuå": { "1": { "SHOULDER": { "item": 280903, "now": 278915 } } } }`).
 - **Items had but not worn:** the site only sees what's on at logout. `has` lists item IDs by
   raider for the rest (a tier piece bought with its token), so they count as BiS had on `/loot`
   and in the BiS list. The BiS % follows once it's worn; take the entry off then.

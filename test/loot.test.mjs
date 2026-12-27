@@ -745,6 +745,18 @@ test("a spec's own picks: over WoWSims' list, for that phase only (Enhancement's
   assert.equal(at(2)[5], 500);
 });
 
+test("config.json's kept: an old BiS stays theirs, with the list's new item for the reason", () => {
+  const members = [mage(1, 'Ana', [{ slot: 'HEAD', id: 200 }]), mage(2, 'Ben')];
+  const kept = { Ana: { 1: { HEAD: { item: 200, now: 100 } } } };
+  const [ana, ben] = lootTable({ loot, members, seen: null, phase: 1, config: { ...config, kept }, now: NOW }).rows;
+  assert.deepEqual([ana.cells[0].item, ana.cells[0].kept, ana.cells[0].status], [200, 100, 'obtained']);
+  assert.deepEqual([ben.cells[0].item, ben.cells[0].kept], [100, null]);
+  // An officer's change wins over it, and isn't a kept item
+  const overrides = { targets: { 1: { 1: { 0: { item: 110 } } } } };
+  const cell = lootTable({ loot, members, seen: null, overrides, phase: 1, config: { ...config, kept }, now: NOW }).rows[0].cells[0];
+  assert.deepEqual([cell.item, cell.kept], [110, null]);
+});
+
 test("the council's BiS on the front page: the same targets and checks, from the roster alone", () => {
   const ana = mage(1, 'Ana', [{ slot: 'HEAD', id: 200 }]);
   const args = { loot, members: [ana, mage(2, 'Ben')], phase: 1, config, now: NOW };
