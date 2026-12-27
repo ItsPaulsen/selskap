@@ -1890,6 +1890,7 @@ button { -webkit-user-select: none; user-select: none; }
    yellow, hovered too, so it's seen; the check is the good green (user, 2026-12-27) */
 .bis-row__head { display: flex; align-items: center; gap: 2px; min-width: 0; }
 .bis-row__head .info-btn { flex: none; color: var(--bar); }
+#bis-info b { font-weight: 500; }
 .bis-row__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }
 .bis-row__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; line-height: 16px; }
 .bis-row__check { width: 18px; height: 18px; color: var(--good); }

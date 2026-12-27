@@ -1688,7 +1688,7 @@ let bisMember = null; // whose list the sheet shows
 // Their old BiS, kept when the list changed (config.json's kept): an info button after its name
 // saying what the list changed it to (user, 2026-12-27: that's enough), as the roster's; its panel shared (#bis-info)
 const keptButton = (c, it, now, site) => (!c.kept || !now ? ''
-  : `<button class="info-btn info-btn--small" type="button" aria-label="Hvorfor ${esc(it.name)} er beholdt" popovertarget="bis-info" data-kept="${esc(`${site} har byttet ${it.name} → ${now.name}.`)}">${tabler('info', 'info-btn__icon')}</button>`);
+  : `<button class="info-btn info-btn--small" type="button" aria-label="Hvorfor ${esc(it.name)} er beholdt" popovertarget="bis-info" data-kept="${esc(`${esc(site)} har byttet <b>${esc(it.name)}</b> → <b>${esc(now.name)}</b>.`)}">${tabler('info', 'info-btn__icon')}</button>`);
 let keptFor = null; // the info button whose panel is open (or opening)
 
 async function openBisSheet(slug) {
@@ -1751,7 +1751,7 @@ function bisInit() {
     // The panel is outside the modal sheet, where screen readers can't reach it
     describes: () => false,
   });
-  infoPopover(() => keptFor, $('#bis-info'), (pop) => { pop.textContent = keptFor?.dataset.kept || ''; });
+  infoPopover(() => keptFor, $('#bis-info'), (pop) => { pop.innerHTML = keptFor?.dataset.kept || ''; });
   sheetInit(sheet, (e) => {
     const kept = e.target.closest('[data-kept]');
     if (kept) { keptFor = kept; return; }
