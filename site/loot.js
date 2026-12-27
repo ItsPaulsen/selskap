@@ -1179,7 +1179,7 @@ function keepUp() {
 // ── Master Lewt ────────────────────────────────────────────────────────────
 // Our addon, by version: a new one is its zip in site/downloads/ (and the old one removed) and
 // this line. The version is in the file's name, so an old one is never served from a cache
-const LEWT_VERSION = '0.1.14';
+const LEWT_VERSION = '0.1.15';
 
 async function copyBis() {
   // Without the officers' edits it would be another list than the council's
