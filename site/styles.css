@@ -1886,12 +1886,13 @@ button { -webkit-user-select: none; user-select: none; }
 .bis-row { grid-template-columns: 28px minmax(0, 1fr) auto; min-height: 48px; padding-block: 7px; }
 .bis-row .icon { width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
 .bis-row__text { display: flex; flex-direction: column; min-width: 0; }
-/* The name, and by a kept old BiS its info button, 2 after it (as the roster's) */
+/* The name, and by a kept old BiS its info button, 2 after it (as the roster's). In the brand
+   yellow, hovered too, so it's seen; the check is the good green (user, 2026-12-27) */
 .bis-row__head { display: flex; align-items: center; gap: 2px; min-width: 0; }
-.bis-row__head .info-btn { flex: none; }
+.bis-row__head .info-btn { flex: none; color: var(--bar); }
 .bis-row__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }
 .bis-row__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; line-height: 16px; }
-.bis-row__check { width: 18px; height: 18px; color: var(--bar); }
+.bis-row__check { width: 18px; height: 18px; color: var(--good); }
 /* A word in the numbers' column ("Teller ikke"): 13/16, as the officer lists' text values */
 .sheet-row__value--note { font-size: 13px; line-height: 16px; }
 

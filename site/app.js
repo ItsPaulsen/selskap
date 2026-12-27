@@ -1686,9 +1686,9 @@ const QUALITIES = ['POOR', 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'];
 let bisMember = null; // whose list the sheet shows
 
 // Their old BiS, kept when the list changed (config.json's kept): an info button after its name
-// saying why (user, 2026-12-27), as the roster's; its panel shared (#bis-info)
-const keptButton = (c, it, now, site, m) => (!c.kept || !now ? ''
-  : `<button class="info-btn info-btn--small" type="button" aria-label="Hvorfor ${esc(it.name)} er beholdt" popovertarget="bis-info" data-kept="${esc(`${site} har byttet til ${now.name}, men ${m.name} hadde allerede fått denne. Vi beholder den, så ingen BiS går til spille.`)}">${tabler('info', 'info-btn__icon')}</button>`);
+// saying what the list changed it to (user, 2026-12-27: that's enough), as the roster's; its panel shared (#bis-info)
+const keptButton = (c, it, now, site) => (!c.kept || !now ? ''
+  : `<button class="info-btn info-btn--small" type="button" aria-label="Hvorfor ${esc(it.name)} er beholdt" popovertarget="bis-info" data-kept="${esc(`${site} har byttet ${it.name} → ${now.name}.`)}">${tabler('info', 'info-btn__icon')}</button>`);
 let keptFor = null; // the info button whose panel is open (or opening)
 
 async function openBisSheet(slug) {
@@ -1714,7 +1714,7 @@ async function openBisSheet(slug) {
       : c.hidden.why === 'faction' ? `Bare for ${it.faction === 1 ? 'Alliance' : 'Horde'}` : 'Ikke ute ennå';
     return `<li class="sheet-row bis-row">
       <span class="icon q-${quality}" tabindex="0" role="img" aria-label="${esc(it.name)}" data-item="${c.id}"${it.icon ? ` style="background-image:${ICON_BG(it.icon)}"` : ''}></span>
-      <span class="bis-row__text"><span class="bis-row__head"><span class="bis-row__name t-${quality}" aria-hidden="true">${esc(it.name)}</span>${keptButton(c, it, loot.items[c.kept], listSite(row.set), m)}</span><span class="bis-row__meta">${esc([slot, from].filter(Boolean).join(' · '))}</span></span>
+      <span class="bis-row__text"><span class="bis-row__head"><span class="bis-row__name t-${quality}" aria-hidden="true">${esc(it.name)}</span>${keptButton(c, it, loot.items[c.kept], listSite(row.set))}</span><span class="bis-row__meta">${esc([slot, from].filter(Boolean).join(' · '))}</span></span>
       ${c.has ? `<span class="sr-only">Har den</span>${tabler('check', 'bis-row__check')}` : ''}
     </li>`;
   }).join('');
