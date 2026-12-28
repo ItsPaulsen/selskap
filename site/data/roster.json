@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-28T22:18:16.694Z",
- "checkedAt": "2026-12-28T22:18:16.694Z",
+ "updatedAt": "2026-12-28T23:17:55.845Z",
+ "checkedAt": "2026-12-28T23:17:55.845Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -938,7 +938,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T22:18:16.029Z",
+    "at": "2026-12-28T23:17:55.044Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -3890,33 +3890,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 278665,
-     "name": "Riftbite",
+     "id": 280206,
+     "name": "Abysswalker Greathammer",
      "quality": "EPIC",
      "itemClass": 2,
-     "subclass": "Axe",
+     "subclass": "Mace",
      "enchant": "Crusader",
      "enchantId": 1900,
      "set": null,
      "ilvl": 70,
-     "modelSlot": 21,
-     "icon": "7816730",
-     "display": 744049
-    },
-    {
-     "slot": "OFF_HAND",
-     "id": 12602,
-     "name": "Draconian Deflector",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Shield",
-     "enchant": "Stamina +9",
-     "enchantId": 1886,
-     "set": null,
-     "ilvl": 63,
-     "modelSlot": 14,
-     "icon": "134966",
-     "display": 23419
+     "twoHand": true,
+     "modelSlot": 17,
+     "icon": "7816733",
+     "display": 744031
     },
     {
      "slot": "RANGED",
@@ -3949,41 +3935,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/52/9200180-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/52/9200180-avatar.jpg",
    "spec": {
-    "name": "Protection",
-    "trees": "Protection 31, Fury 16, Arms 4"
+    "name": "Arms",
+    "trees": "Arms 32, Fury 18, Protection 1"
    },
    "talents": [
     {
      "active": true,
-     "name": "Protection",
-     "points": {
-      "Protection": 31,
-      "Fury": 16,
-      "Arms": 4
-     },
-     "taken": {
-      "135462": 2,
-      "135465": 3,
-      "135468": 5,
-      "135470": 5,
-      "135488": 4,
-      "135490": 1,
-      "135493": 5,
-      "135494": 2,
-      "135495": 2,
-      "135496": 1,
-      "135497": 1,
-      "135500": 3,
-      "135501": 1,
-      "135502": 2,
-      "135506": 5,
-      "135507": 5,
-      "142602": 3,
-      "145966": 1
-     }
-    },
-    {
-     "active": false,
      "name": "Arms",
      "points": {
       "Arms": 32,
@@ -4010,6 +3967,35 @@
       "135505": 1,
       "141974": 2,
       "142604": 2,
+      "145966": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Protection",
+     "points": {
+      "Protection": 31,
+      "Fury": 16,
+      "Arms": 4
+     },
+     "taken": {
+      "135462": 2,
+      "135465": 3,
+      "135468": 5,
+      "135470": 5,
+      "135488": 4,
+      "135490": 1,
+      "135493": 5,
+      "135494": 2,
+      "135495": 2,
+      "135496": 1,
+      "135497": 1,
+      "135500": 3,
+      "135501": 1,
+      "135502": 2,
+      "135506": 5,
+      "135507": 5,
+      "142602": 3,
       "145966": 1
      }
     }
@@ -5773,16 +5759,16 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 22267,
-     "name": "Spellweaver's Turban",
-     "quality": "RARE",
+     "id": 278615,
+     "name": "Crown of the Hollow Queen",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Healing and Spell Damage +8",
-     "enchantId": 2544,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133164"
+     "ilvl": 65,
+     "icon": "133129"
     },
     {
      "slot": "NECK",
@@ -6175,46 +6161,46 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 70.6,
+     "avg": 73.7,
      "best": [
       72,
-      69,
+      72,
       55,
       95,
       75,
       76,
-      50,
+      68,
       null,
       null
      ],
      "kills": [
+      3,
+      3,
+      3,
       2,
       2,
       2,
       2,
-      1,
-      1,
-      1,
       0,
       0
      ]
     }
    },
    "roleGear": {
-    "at": "2026-12-28T22:18:16.029Z",
+    "at": "2026-12-28T23:17:55.044Z",
     "gear": [
      {
       "slot": "HEAD",
-      "id": 22267,
-      "name": "Spellweaver's Turban",
-      "quality": "RARE",
+      "id": 278615,
+      "name": "Crown of the Hollow Queen",
+      "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Cloth",
-      "enchant": "Healing and Spell Damage +8",
-      "enchantId": 2544,
+      "enchant": null,
+      "enchantId": null,
       "set": null,
-      "ilvl": 63,
-      "icon": "133164"
+      "ilvl": 65,
+      "icon": "133129"
      },
      {
       "slot": "NECK",
@@ -6479,8 +6465,7 @@
    },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Rapidity",
-     "differs": true
+     "name": "Arcanum of Rapidity"
     },
     "NECK": {
      "name": "Spell Power"
@@ -6525,7 +6510,7 @@
     "have": 3,
     "of": 17
    },
-   "score": 0.7512,
+   "score": 0.7581,
    "sim": "shaman/elemental"
   },
   {
@@ -8031,16 +8016,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 19120,
-     "name": "Rune of the Guard Captain",
-     "quality": "UNCOMMON",
+     "id": 280065,
+     "name": "Behemoth Bones",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134420"
+     "ilvl": 61,
+     "icon": "133718"
     },
     {
      "slot": "TRINKET_2",
@@ -8099,7 +8084,7 @@
      "icon": "134912"
     }
    ],
-   "ilvl": 64,
+   "ilvl": 65,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6940/184/2867384-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/184/2867384-avatar.jpg",
    "spec": {
@@ -8257,33 +8242,33 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 91.9,
+     "avg": 95,
      "best": [
-      93,
+      92,
       97,
-      97,
-      97,
-      85,
       95,
-      77,
+      97,
+      96,
+      95,
+      89,
       null,
       null
      ],
      "kills": [
+      3,
+      3,
+      3,
       2,
       2,
       2,
       2,
-      1,
-      1,
-      1,
       0,
       0
      ]
     }
    },
    "roleGear": {
-    "at": "2026-12-28T22:18:16.029Z",
+    "at": "2026-12-28T23:17:55.044Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -8461,16 +8446,16 @@
      },
      {
       "slot": "TRINKET_1",
-      "id": 19120,
-      "name": "Rune of the Guard Captain",
-      "quality": "UNCOMMON",
+      "id": 280065,
+      "name": "Behemoth Bones",
+      "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 51,
-      "icon": "134420"
+      "ilvl": 61,
+      "icon": "133718"
      },
      {
       "slot": "TRINKET_2",
@@ -8528,11 +8513,6 @@
       "ilvl": 65,
       "icon": "134912"
      }
-    ]
-   },
-   "council": {
-    "had": [
-     280065
     ]
    },
    "enchantSlots": [
@@ -11611,7 +11591,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T22:18:16.029Z",
+    "at": "2026-12-28T23:17:55.044Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -14259,18 +14239,18 @@
     },
     {
      "slot": "WAIST",
-     "id": 10329,
-     "name": "Scarlet Belt",
-     "quality": "RARE",
+     "id": 281262,
+     "name": "Crystal-flecked Waistguard",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Chain of the Scarlet Crusade (1/6)",
-     "ilvl": 37,
+     "set": null,
+     "ilvl": 55,
      "modelSlot": 6,
-     "icon": "132495",
-     "display": 8827
+     "icon": "132512",
+     "display": 3253
     },
     {
      "slot": "LEGS",
@@ -14430,12 +14410,12 @@
      "display": 700415
     }
    ],
-   "ilvl": 45,
+   "ilvl": 47,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/185/119754681-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/185/119754681-avatar.jpg",
    "spec": {
     "name": "Retribution",
-    "trees": "Retribution 31, Holy 12"
+    "trees": "Retribution 31, Holy 12, Protection 1"
    },
    "talents": [
     {
@@ -14443,10 +14423,12 @@
      "name": "Retribution",
      "points": {
       "Retribution": 31,
-      "Holy": 12
+      "Holy": 12,
+      "Protection": 1
      },
      "taken": {
       "134826": 1,
+      "134827": 1,
       "134829": 3,
       "135222": 1,
       "135223": 3,
@@ -15272,7 +15254,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T22:18:16.029Z",
+    "at": "2026-12-28T23:17:55.044Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18389,7 +18371,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T22:18:16.029Z",
+    "at": "2026-12-28T23:17:55.044Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19494,7 +19476,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T22:18:16.029Z",
+    "at": "2026-12-28T23:17:55.044Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22365,7 +22347,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T22:18:16.029Z",
+    "at": "2026-12-28T23:17:55.044Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23743,7 +23725,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T22:18:16.029Z",
+    "at": "2026-12-28T23:17:55.044Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24155,18 +24137,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 9832,
-     "name": "Scaled Leather Gloves of the Bandit",
-     "quality": "UNCOMMON",
+     "id": 10760,
+     "name": "Swine Fists",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +3 and Armor +24",
-     "enchantId": 8484,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": null,
+     "ilvl": 42,
      "modelSlot": 10,
-     "icon": "132958",
-     "display": 8063
+     "icon": "132957",
+     "display": 12017
     },
     {
      "slot": "FINGER_1",
@@ -24211,18 +24193,18 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 15242,
-     "name": "Honed Stiletto of the Monkey",
+     "id": 15233,
+     "name": "Savage Axe of the Bandit",
      "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Dagger",
+     "subclass": "Axe",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": null,
      "modelSlot": 21,
-     "icon": "135637",
-     "display": 28568
+     "icon": "132399",
+     "display": 19550
     },
     {
      "slot": "OFF_HAND",
@@ -24271,18 +24253,20 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/226/189937634-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 22, Marksmanship 4"
+    "trees": "Beast Mastery 25, Marksmanship 4"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 22,
+      "Beast Mastery": 25,
       "Marksmanship": 4
      },
      "taken": {
       "134422": 5,
+      "134425": 2,
+      "134426": 1,
       "134427": 1,
       "134429": 5,
       "134431": 5,
@@ -24332,7 +24316,7 @@
     ]
    },
    "dualWield": {
-    "main": 15242,
+    "main": 15233,
     "off": 6448
    }
   },
@@ -25722,7 +25706,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T22:18:16.029Z",
+    "at": "2026-12-28T23:17:55.044Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27068,26 +27052,26 @@
    },
    "pastParses": {
     "3003": {
-     "avg": 57.5,
+     "avg": 71.6,
      "best": [
       86,
-      70,
+      85,
       97,
       31,
-      27,
-      26,
+      53,
+      84,
       60,
       null,
       null
      ],
      "kills": [
+      3,
+      3,
+      3,
       2,
       2,
       2,
       2,
-      1,
-      1,
-      1,
       0,
       0
      ],
@@ -27095,7 +27079,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T22:18:16.029Z",
+    "at": "2026-12-28T23:17:55.044Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29026,7 +29010,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T22:18:16.029Z",
+    "at": "2026-12-28T23:17:55.044Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -32240,7 +32224,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T22:18:16.029Z",
+    "at": "2026-12-28T23:17:55.044Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -33358,16 +33342,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 22331,
-     "name": "Band of the Steadfast Hero",
+     "id": 17045,
+     "name": "Blood of the Martyr",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 62,
-     "icon": "133375"
+     "ilvl": 61,
+     "icon": "133367"
     },
     {
      "slot": "FINGER_2",
@@ -33467,12 +33451,6 @@
      "icon": "133736"
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 19812,
-     "since": "2026-12-28T03:17:42.759Z"
-    }
-   },
    "ilvl": 63,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/241/6880753-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/241/6880753-avatar.jpg",
@@ -34976,7 +34954,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-28T22:18:16.029Z",
+    "at": "2026-12-28T23:17:55.044Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37074,7 +37052,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-28T22:18:16.029Z",
+    "at": "2026-12-28T23:17:55.044Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -44252,6 +44230,16 @@
    "slug": "moonkyd-luffy",
    "name": "Moonkyd Luffy",
    "reached": "2026-12-28T11:36:00.000Z"
+  },
+  {
+   "at": "2026-12-28T23:17:55.845Z",
+   "type": "avg",
+   "slug": "etirel-eti",
+   "name": "Etirel Eti",
+   "raid": 3003,
+   "raidName": "Barrow Deeps",
+   "value": 95,
+   "step": 95
   }
  ],
  "fame": {
@@ -44325,10 +44313,10 @@
       "place": 2
      },
      {
-      "slug": "henth-eh",
-      "name": "Henth Eh",
-      "classId": 3,
-      "avg": 94.6,
+      "slug": "etirel-eti",
+      "name": "Etirel Eti",
+      "classId": 11,
+      "avg": 95,
       "place": 3
      }
     ]
