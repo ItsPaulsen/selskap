@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-28T00:18:20.473Z",
- "checkedAt": "2026-12-28T00:18:20.473Z",
+ "updatedAt": "2026-12-28T01:16:12.847Z",
+ "checkedAt": "2026-12-28T01:16:12.847Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -937,7 +937,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -6163,7 +6163,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -8277,7 +8277,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -11018,16 +11018,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/154/76683674-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 31"
+    "trees": "Arms 31, Fury 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 31
+      "Arms": 31,
+      "Fury": 1
      },
      "taken": {
+      "135470": 1,
       "135472": 1,
       "135475": 5,
       "135476": 1,
@@ -11130,7 +11132,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Darkmantle Armor (4/8)",
+     "set": "Darkmantle Armor (3/8)",
      "ilvl": 65,
      "modelSlot": 3,
      "icon": "135038",
@@ -11205,7 +11207,7 @@
      "subclass": "Leather",
      "enchant": "Speed Increase",
      "enchantId": 8737,
-     "set": "Darkmantle Armor (4/8)",
+     "set": "Darkmantle Armor (3/8)",
      "ilvl": 60,
      "modelSlot": 8,
      "icon": "132542",
@@ -11220,7 +11222,7 @@
      "subclass": "Leather",
      "enchant": "+9 Agility",
      "enchantId": 7656,
-     "set": "Darkmantle Armor (4/8)",
+     "set": "Darkmantle Armor (3/8)",
      "ilvl": 65,
      "modelSlot": 9,
      "icon": "132606",
@@ -11378,6 +11380,12 @@
      "icon": "132384"
     }
    ],
+   "held": {
+    "HEAD": {
+     "id": 21524,
+     "since": "2026-12-28T01:15:49.448Z"
+    }
+   },
    "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/142/2716046-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/142/2716046-avatar.jpg",
@@ -11570,7 +11578,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -11609,7 +11617,7 @@
       "subclass": "Leather",
       "enchant": null,
       "enchantId": null,
-      "set": "Darkmantle Armor (4/8)",
+      "set": "Darkmantle Armor (3/8)",
       "ilvl": 65,
       "modelSlot": 3,
       "icon": "135038",
@@ -11684,7 +11692,7 @@
       "subclass": "Leather",
       "enchant": "Speed Increase",
       "enchantId": 8737,
-      "set": "Darkmantle Armor (4/8)",
+      "set": "Darkmantle Armor (3/8)",
       "ilvl": 60,
       "modelSlot": 8,
       "icon": "132542",
@@ -11699,7 +11707,7 @@
       "subclass": "Leather",
       "enchant": "+9 Agility",
       "enchantId": 7656,
-      "set": "Darkmantle Armor (4/8)",
+      "set": "Darkmantle Armor (3/8)",
       "ilvl": 65,
       "modelSlot": 9,
       "icon": "132606",
@@ -15230,7 +15238,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16654,7 +16662,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17907,18 +17915,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 226935,
-     "name": "Sorcerer's Crown",
+     "id": 280455,
+     "name": "Manaflare Crown",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Healing and Spell Damage +8",
-     "enchantId": 2544,
-     "set": "Sorcerer's Regalia (6/8)",
-     "ilvl": 60,
+     "enchant": null,
+     "enchantId": null,
+     "set": "Manaflare Regalia (3/6)",
+     "ilvl": 70,
      "modelSlot": 1,
      "modelItem": 22074,
-     "icon": "132768",
+     "icon": "7672597",
      "display": 34624
     },
     {
@@ -17936,18 +17944,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 226936,
-     "name": "Sorcerer's Mantle",
-     "quality": "RARE",
+     "id": 273906,
+     "name": "Manaflare Mantle",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "+5 Nature Resistance",
-     "enchantId": 2486,
-     "set": "Sorcerer's Regalia (6/8)",
-     "ilvl": 65,
+     "enchant": null,
+     "enchantId": null,
+     "set": "Manaflare Regalia (3/6)",
+     "ilvl": 60,
      "modelSlot": 3,
      "modelItem": 22073,
-     "icon": "135054",
+     "icon": "7672599",
      "display": 34623
     },
     {
@@ -18003,7 +18011,7 @@
      "subclass": "Cloth",
      "enchant": "Healing and Spell Damage +8",
      "enchantId": 2544,
-     "set": "Sorcerer's Regalia (6/8)",
+     "set": "Sorcerer's Regalia (2/8)",
      "ilvl": 66,
      "modelSlot": 7,
      "modelItem": 22072,
@@ -18012,34 +18020,34 @@
     },
     {
      "slot": "FEET",
-     "id": 226931,
-     "name": "Sorcerer's Sandals",
+     "id": 280452,
+     "name": "Manaflare Boots",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": "Spell Power +6 and Armor +40",
      "enchantId": 8492,
-     "set": "Sorcerer's Regalia (6/8)",
-     "ilvl": 60,
+     "set": "Manaflare Regalia (3/6)",
+     "ilvl": 70,
      "modelSlot": 8,
      "modelItem": 22076,
-     "icon": "132536",
+     "icon": "7672592",
      "display": 34626
     },
     {
      "slot": "WRIST",
-     "id": 226929,
-     "name": "Sorcerer's Bindings",
-     "quality": "RARE",
+     "id": 280208,
+     "name": "Bracers of the Unmade King",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": "+16 Spell Power",
      "enchantId": 7665,
-     "set": "Sorcerer's Regalia (6/8)",
-     "ilvl": 65,
+     "set": null,
+     "ilvl": 72,
      "modelSlot": 9,
      "modelItem": 22071,
-     "icon": "133365",
+     "icon": "7672593",
      "display": 34621
     },
     {
@@ -18051,7 +18059,7 @@
      "subclass": "Cloth",
      "enchant": "Spell Power +6 and Armor +40",
      "enchantId": 8492,
-     "set": "Sorcerer's Regalia (6/8)",
+     "set": "Sorcerer's Regalia (2/8)",
      "ilvl": 55,
      "modelSlot": 10,
      "modelItem": 22077,
@@ -18185,7 +18193,13 @@
      "display": 700415
     }
    ],
-   "ilvl": 62,
+   "held": {
+    "TRINKET_2": {
+     "id": 19812,
+     "since": "2026-12-28T01:15:52.305Z"
+    }
+   },
+   "ilvl": 63,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/73/6570057-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/73/6570057-avatar.jpg",
    "spec": {
@@ -18348,22 +18362,22 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
-      "id": 226935,
-      "name": "Sorcerer's Crown",
+      "id": 280455,
+      "name": "Manaflare Crown",
       "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Cloth",
-      "enchant": "Healing and Spell Damage +8",
-      "enchantId": 2544,
-      "set": "Sorcerer's Regalia (6/8)",
-      "ilvl": 60,
+      "enchant": null,
+      "enchantId": null,
+      "set": "Manaflare Regalia (3/6)",
+      "ilvl": 70,
       "modelSlot": 1,
       "modelItem": 22074,
-      "icon": "132768",
+      "icon": "7672597",
       "display": 34624
      },
      {
@@ -18381,18 +18395,18 @@
      },
      {
       "slot": "SHOULDER",
-      "id": 226936,
-      "name": "Sorcerer's Mantle",
-      "quality": "RARE",
+      "id": 273906,
+      "name": "Manaflare Mantle",
+      "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Cloth",
-      "enchant": "+5 Nature Resistance",
-      "enchantId": 2486,
-      "set": "Sorcerer's Regalia (6/8)",
-      "ilvl": 65,
+      "enchant": null,
+      "enchantId": null,
+      "set": "Manaflare Regalia (3/6)",
+      "ilvl": 60,
       "modelSlot": 3,
       "modelItem": 22073,
-      "icon": "135054",
+      "icon": "7672599",
       "display": 34623
      },
      {
@@ -18448,7 +18462,7 @@
       "subclass": "Cloth",
       "enchant": "Healing and Spell Damage +8",
       "enchantId": 2544,
-      "set": "Sorcerer's Regalia (6/8)",
+      "set": "Sorcerer's Regalia (2/8)",
       "ilvl": 66,
       "modelSlot": 7,
       "modelItem": 22072,
@@ -18457,34 +18471,34 @@
      },
      {
       "slot": "FEET",
-      "id": 226931,
-      "name": "Sorcerer's Sandals",
+      "id": 280452,
+      "name": "Manaflare Boots",
       "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Cloth",
       "enchant": "Spell Power +6 and Armor +40",
       "enchantId": 8492,
-      "set": "Sorcerer's Regalia (6/8)",
-      "ilvl": 60,
+      "set": "Manaflare Regalia (3/6)",
+      "ilvl": 70,
       "modelSlot": 8,
       "modelItem": 22076,
-      "icon": "132536",
+      "icon": "7672592",
       "display": 34626
      },
      {
       "slot": "WRIST",
-      "id": 226929,
-      "name": "Sorcerer's Bindings",
-      "quality": "RARE",
+      "id": 280208,
+      "name": "Bracers of the Unmade King",
+      "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Cloth",
       "enchant": "+16 Spell Power",
       "enchantId": 7665,
-      "set": "Sorcerer's Regalia (6/8)",
-      "ilvl": 65,
+      "set": null,
+      "ilvl": 72,
       "modelSlot": 9,
       "modelItem": 22071,
-      "icon": "133365",
+      "icon": "7672593",
       "display": 34621
      },
      {
@@ -18496,7 +18510,7 @@
       "subclass": "Cloth",
       "enchant": "Spell Power +6 and Armor +40",
       "enchantId": 8492,
-      "set": "Sorcerer's Regalia (6/8)",
+      "set": "Sorcerer's Regalia (2/8)",
       "ilvl": 55,
       "modelSlot": 10,
       "modelItem": 22077,
@@ -18631,15 +18645,9 @@
      }
     ]
    },
-   "council": {
-    "had": [
-     280455
-    ]
-   },
    "bisEnchants": {
     "HEAD": {
-     "name": "Arcanum of Rapidity",
-     "differs": true
+     "name": "Arcanum of Rapidity"
     },
     "NECK": {
      "name": "Spell Power"
@@ -18679,10 +18687,10 @@
     "OFF_HAND"
    ],
    "bis": {
-    "have": 3,
+    "have": 5,
     "of": 16
    },
-   "score": 0.8195,
+   "score": 0.8637,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -19475,7 +19483,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22352,7 +22360,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23730,7 +23738,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25709,7 +25717,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27087,7 +27095,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29002,7 +29010,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -31800,7 +31808,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Feralheart Raiment (6/8)",
+     "set": "Feralheart Raiment (2/8)",
      "ilvl": 60,
      "modelSlot": 1,
      "icon": "133129",
@@ -31813,26 +31821,26 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Agility +5",
+     "enchantId": 904,
      "set": null,
      "ilvl": 72,
      "icon": "133293"
     },
     {
      "slot": "SHOULDER",
-     "id": 226798,
-     "name": "Feralheart Pauldrons",
-     "quality": "RARE",
+     "id": 280987,
+     "name": "Grovekeeper Spaulders",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Feralheart Raiment (6/8)",
-     "ilvl": 65,
+     "set": "Grovekeeper Rage (2/6)",
+     "ilvl": 70,
      "modelSlot": 3,
-     "icon": "135032",
-     "display": 684493
+     "icon": "7699585",
+     "display": 741849
     },
     {
      "slot": "SHIRT",
@@ -31851,18 +31859,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 226804,
-     "name": "Feralheart Armor",
+     "id": 280988,
+     "name": "Grovekeeper Armor",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "+10 Stamina",
-     "enchantId": 1892,
-     "set": "Feralheart Raiment (6/8)",
-     "ilvl": 60,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
+     "set": "Grovekeeper Rage (2/6)",
+     "ilvl": 72,
      "modelSlot": 5,
-     "icon": "132741",
-     "display": 684474
+     "icon": "7699563",
+     "display": 741844
     },
     {
      "slot": "WAIST",
@@ -31886,8 +31894,8 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Stamina +5 and Armor +40",
+     "enchantId": 8490,
      "set": null,
      "ilvl": 65,
      "modelSlot": 7,
@@ -31903,7 +31911,7 @@
      "subclass": "Leather",
      "enchant": "Stamina +7",
      "enchantId": 929,
-     "set": "Feralheart Raiment (6/8)",
+     "set": "Feralheart Raiment (2/8)",
      "ilvl": 60,
      "modelSlot": 8,
      "icon": "132542",
@@ -31911,33 +31919,33 @@
     },
     {
      "slot": "WRIST",
-     "id": 226796,
-     "name": "Feralheart Wristguards",
-     "quality": "RARE",
+     "id": 278300,
+     "name": "Astral Bindings",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +9",
-     "enchantId": 1886,
-     "set": "Feralheart Raiment (6/8)",
+     "enchant": "+9 Agility",
+     "enchantId": 7656,
+     "set": null,
      "ilvl": 65,
      "modelSlot": 9,
-     "icon": "132608",
-     "display": 684481
+     "icon": "132607",
+     "display": 741867
     },
     {
      "slot": "HANDS",
-     "id": 226802,
-     "name": "Feralheart Grips",
-     "quality": "EPIC",
+     "id": 13258,
+     "name": "Slaghide Gauntlets of the Bear",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": "Agility +10",
      "enchantId": 8206,
-     "set": "Feralheart Raiment (6/8)",
-     "ilvl": 55,
+     "set": null,
+     "ilvl": 61,
      "modelSlot": 10,
-     "icon": "132951",
-     "display": 684476
+     "icon": "132956",
+     "display": 7731
     },
     {
      "slot": "FINGER_1",
@@ -32013,8 +32021,8 @@
      "quality": "EPIC",
      "itemClass": 2,
      "subclass": "Polearm",
-     "enchant": "Crusader",
-     "enchantId": 1900,
+     "enchant": "Recovery",
+     "enchantId": 8721,
      "set": null,
      "ilvl": 70,
      "twoHand": true,
@@ -32036,26 +32044,26 @@
      "icon": "134912"
     }
    ],
-   "ilvl": 62,
+   "ilvl": 64,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/45/2725933-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/45/2725933-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 32, Restoration 10, Balance 9"
+    "trees": "Feral Combat 33, Restoration 10, Balance 8"
    },
    "talents": [
     {
      "active": true,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 32,
+      "Feral Combat": 33,
       "Restoration": 10,
-      "Balance": 9
+      "Balance": 8
      },
      "taken": {
       "134383": 5,
       "134385": 5,
-      "134388": 2,
+      "134388": 1,
       "134390": 2,
       "134399": 5,
       "134401": 3,
@@ -32066,12 +32074,13 @@
       "134409": 2,
       "134410": 1,
       "134411": 2,
+      "134412": 1,
       "134413": 3,
-      "134414": 1,
-      "134415": 5,
+      "134414": 5,
       "134416": 1,
       "134417": 1,
-      "134419": 5
+      "134419": 5,
+      "145859": 1
      }
     },
     {
@@ -32206,7 +32215,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -32217,7 +32226,7 @@
       "subclass": "Leather",
       "enchant": null,
       "enchantId": null,
-      "set": "Feralheart Raiment (6/8)",
+      "set": "Feralheart Raiment (2/8)",
       "ilvl": 60,
       "modelSlot": 1,
       "icon": "133129",
@@ -32230,26 +32239,26 @@
       "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "Agility +5",
+      "enchantId": 904,
       "set": null,
       "ilvl": 72,
       "icon": "133293"
      },
      {
       "slot": "SHOULDER",
-      "id": 226798,
-      "name": "Feralheart Pauldrons",
-      "quality": "RARE",
+      "id": 280987,
+      "name": "Grovekeeper Spaulders",
+      "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Leather",
       "enchant": null,
       "enchantId": null,
-      "set": "Feralheart Raiment (6/8)",
-      "ilvl": 65,
+      "set": "Grovekeeper Rage (2/6)",
+      "ilvl": 70,
       "modelSlot": 3,
-      "icon": "135032",
-      "display": 684493
+      "icon": "7699585",
+      "display": 741849
      },
      {
       "slot": "SHIRT",
@@ -32268,18 +32277,18 @@
      },
      {
       "slot": "CHEST",
-      "id": 226804,
-      "name": "Feralheart Armor",
+      "id": 280988,
+      "name": "Grovekeeper Armor",
       "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Leather",
-      "enchant": "+10 Stamina",
-      "enchantId": 1892,
-      "set": "Feralheart Raiment (6/8)",
-      "ilvl": 60,
+      "enchant": "Stamina +5 and Armor +40",
+      "enchantId": 8490,
+      "set": "Grovekeeper Rage (2/6)",
+      "ilvl": 72,
       "modelSlot": 5,
-      "icon": "132741",
-      "display": 684474
+      "icon": "7699563",
+      "display": 741844
      },
      {
       "slot": "WAIST",
@@ -32303,8 +32312,8 @@
       "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Leather",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "Stamina +5 and Armor +40",
+      "enchantId": 8490,
       "set": null,
       "ilvl": 65,
       "modelSlot": 7,
@@ -32320,7 +32329,7 @@
       "subclass": "Leather",
       "enchant": "Stamina +7",
       "enchantId": 929,
-      "set": "Feralheart Raiment (6/8)",
+      "set": "Feralheart Raiment (2/8)",
       "ilvl": 60,
       "modelSlot": 8,
       "icon": "132542",
@@ -32328,33 +32337,33 @@
      },
      {
       "slot": "WRIST",
-      "id": 226796,
-      "name": "Feralheart Wristguards",
-      "quality": "RARE",
+      "id": 278300,
+      "name": "Astral Bindings",
+      "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Leather",
-      "enchant": "Stamina +9",
-      "enchantId": 1886,
-      "set": "Feralheart Raiment (6/8)",
+      "enchant": "+9 Agility",
+      "enchantId": 7656,
+      "set": null,
       "ilvl": 65,
       "modelSlot": 9,
-      "icon": "132608",
-      "display": 684481
+      "icon": "132607",
+      "display": 741867
      },
      {
       "slot": "HANDS",
-      "id": 226802,
-      "name": "Feralheart Grips",
-      "quality": "EPIC",
+      "id": 13258,
+      "name": "Slaghide Gauntlets of the Bear",
+      "quality": "RARE",
       "itemClass": 4,
       "subclass": "Leather",
       "enchant": "Agility +10",
       "enchantId": 8206,
-      "set": "Feralheart Raiment (6/8)",
-      "ilvl": 55,
+      "set": null,
+      "ilvl": 61,
       "modelSlot": 10,
-      "icon": "132951",
-      "display": 684476
+      "icon": "132956",
+      "display": 7731
      },
      {
       "slot": "FINGER_1",
@@ -32430,8 +32439,8 @@
       "quality": "EPIC",
       "itemClass": 2,
       "subclass": "Polearm",
-      "enchant": "Crusader",
-      "enchantId": 1900,
+      "enchant": "Recovery",
+      "enchantId": 8721,
       "set": null,
       "ilvl": 70,
       "twoHand": true,
@@ -32456,7 +32465,6 @@
    },
    "council": {
     "had": [
-     280987,
      280990,
      22321
     ]
@@ -32474,10 +32482,10 @@
     "OFF_HAND"
    ],
    "bis": {
-    "have": 7,
+    "have": 9,
     "of": 16
    },
-   "score": 0.8224,
+   "score": 0.8344,
    "sim": "druid/feralbear"
   },
   {
@@ -34936,7 +34944,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -38665,7 +38673,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -40947,7 +40955,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-28T00:18:19.913Z",
+    "at": "2026-12-28T01:16:12.230Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -42184,16 +42192,16 @@
     },
     {
      "slot": "NECK",
-     "id": 282019,
-     "name": "Braided Seer Stones",
-     "quality": "UNCOMMON",
+     "id": 12103,
+     "name": "Star of Mystaria",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 56,
-     "icon": "133306"
+     "ilvl": 63,
+     "icon": "133441"
     },
     {
      "slot": "SHOULDER",
@@ -42399,36 +42407,40 @@
     },
     {
      "slot": "RANGED",
-     "id": 15282,
-     "name": "Dragon Finger of Shadow Wrath",
-     "quality": "UNCOMMON",
+     "id": 13396,
+     "name": "Skul's Ghastly Touch",
+     "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
      "ilvl": 60,
-     "icon": "135468"
+     "icon": "133729"
     }
    ],
-   "ilvl": 56,
+   "ilvl": 57,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6946/187/10922171-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/187/10922171-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 45, Demonology 6"
+    "trees": "Affliction 35, Demonology 11, Destruction 5"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 45,
-      "Demonology": 6
+      "Affliction": 35,
+      "Demonology": 11,
+      "Destruction": 5
      },
      "taken": {
-      "135430": 1,
-      "135437": 5,
+      "135420": 5,
+      "135431": 1,
+      "135433": 2,
+      "135434": 3,
+      "135438": 5,
       "135440": 1,
       "135441": 5,
       "135442": 3,
@@ -42436,12 +42448,8 @@
       "135445": 2,
       "135447": 1,
       "135448": 3,
-      "135449": 3,
       "135450": 2,
-      "135451": 3,
       "135452": 2,
-      "135453": 2,
-      "135454": 2,
       "135455": 5,
       "135456": 5,
       "142628": 5
