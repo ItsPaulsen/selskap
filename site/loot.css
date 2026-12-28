@@ -254,6 +254,12 @@ button.cell { cursor: pointer; }
   .lewt .pill-button:hover { background: linear-gradient(var(--field-hover), var(--field-hover)), var(--surface); }
 }
 .lewt__version { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 400; }
+/* Tildel and Angre in an item's row: one size, so swapping them moves nothing (the wider word,
+   Angre, with 12 a side), on the pill buttons' quiet field (a column of solid ones would shout);
+   Angre in Fjern's red. 24 tall, the whole 40px row to touch */
+.award-btn { position: relative; min-width: 64px; height: 24px; padding: 0 12px; font-size: 13px; }
+.award-btn::after { content: ''; position: absolute; inset: -8px; }
+.award-btn.is-undo { color: var(--warn); }
 /* Bottom centre, above everything */
 .toast { inset: auto 0 24px; margin: 0 auto; padding: 10px 16px; font-size: 14px; line-height: 18px; }
 
@@ -362,6 +368,7 @@ button.cell { cursor: pointer; }
 /* 4 at the bottom: the last row's 40px already has 8 under its 24px button, so it's 20 down to
    the next line, as everywhere */
 .want-table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, max-content); padding: 0 8px 4px; }
+.want-table.has-actions { grid-template-columns: minmax(0, 1fr) auto auto; }
 .want-row { display: contents; }
 .want-row > * { display: flex; align-items: center; justify-content: flex-end; min-height: 40px; padding: 0 0 0 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .want-row > :first-child { justify-content: flex-start; padding-left: 0; }

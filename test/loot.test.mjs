@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, rowEnchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates, councilBis, fromCouncil } from '../site/loot-rules.mjs';
+import { lootTable, wantedBy, givenNow, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, rowEnchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates, councilBis, fromCouncil } from '../site/loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
@@ -528,9 +528,13 @@ test('raid drops no one has as BiS: in Denne IDen, and offered to whoever can us
   const table = lootTable({ loot: lootPlus, members: [a, b, c, warrior], seen: null, overrides, phase: 1, config, now: NOW });
   const row = (name) => table.rows.find((r) => r.member.name === name);
   assert.deepEqual(row('Ana').lockout, [200]);
-  // Cloth head 200: everyone but Ana, who has it; fewest items this lockout first (Cia, Dag),
+  // Cloth head 200: Ana was given it this reset and stays, to take it back; fewest items this lockout first (Cia, Dag),
   // then fewest BiS
-  assert.deepEqual(takers(table, lootPlus, 200).map((t) => [t.row.member.name, t.cell.has]), [['Cia', false], ['Dag', false], ['Ben', false]]);
+  assert.deepEqual(takers(table, lootPlus, 200).map((t) => [t.row.member.name, t.cell.has]), [['Cia', false], ['Dag', false], ['Ben', false], ['Ana', true]]);
+  // Given last reset: no candidate any more, and nothing to undo there
+  const old = lootTable({ loot: lootPlus, members: [a, b, c, warrior], seen: null, overrides: parseEdits({ [editField.obtained(1, 200)]: { at: iso(8), award: true } }), phase: 1, config, now: NOW });
+  assert.equal(takers(old, lootPlus, 200).some((t) => t.row.member.name === 'Ana'), false);
+  assert.deepEqual([givenNow(table, row('Ana').marked[200]), givenNow(old, old.rows[0].marked[200]), givenNow(table, null), givenNow(table, { at: iso(0.2) })], [true, false, false, false]);
   // Plate: only the warrior; not the mages, though anyone could put cloth on
   assert.deepEqual(takers(table, lootPlus, 300).map((t) => t.row.member.name), ['Dag']);
   // A raid drop that's not their BiS, picked up without an award, doesn't count; nor a craft

@@ -447,7 +447,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       if (!(dates.get(item) <= t)) dates.set(item, t);
     }
     // Raid loot that became theirs since the reset: their raid-loot BiS targets, and whatever an
-    // officer awarded them back when the page could (BiS or not, so it can be taken back). Other raid drops
+    // officer awarded them (Tildel; BiS or not, so it can be taken back). Other raid drops
     // (upgrades no one's BiS, picked up without an award) aren't what the council tracks (user,
     // 2026-12-18); their own targets (isOwn: crafts, dungeon drops) aren't the officers' to hand out
     const dated = [...dates];
@@ -510,6 +510,9 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
 // The drop an item is shared as: a tier piece's token (everyone whose class shares it, for the
 // slot), else its item group
 export const rivalKey = (loot, id) => loot.items[id]?.token ?? tierToken(loot.source.repo, loot.items[id])?.key ?? itemGroup(loot.source.repo, id);
+
+// An officer's award (Tildel) from this reset, which can still be undone where it was given
+export const givenNow = (table, marked) => Boolean(marked?.award) && Date.parse(marked.at) >= table.reset;
 
 export function wantedBy(table, loot, itemId) {
   const g = rivalKey(loot, itemId);
@@ -594,13 +597,19 @@ export function takers(table, loot, itemId) {
     if (slot < 0) continue;
     const has = row.owned.has(g);
     const marked = row.marked[itemId] || null;
+    // Given it this reset: they stay, so it can be taken back (Angre)
+    if (has && givenNow(table, marked)) {
+      out.push({ row, cell: { slot, has, marked, upgrade: null } });
+      continue;
+    }
     if (has || row.healer || !suits(row, it)) continue;
     if ((slot === OFF_HAND || (slot === MAIN_HAND && it.hand !== HAND_TWO)) && twoHander(loot, row)) continue;
     const gain = upgrade(loot, row.weights, row.weaponWorn, slot, itemId, row.set?.items[OFF_HAND]);
     if (gain != null && gain < 0) continue;
     out.push({ row, cell: { slot, has, marked, upgrade: gain } });
   }
-  return out.sort((a, b) => (b.cell.upgrade ?? -Infinity) - (a.cell.upgrade ?? -Infinity)
+  return out.sort((a, b) => a.cell.has - b.cell.has
+    || (b.cell.upgrade ?? -Infinity) - (a.cell.upgrade ?? -Infinity)
     || raidShare(a.row) - raidShare(b.row)
     || a.row.lockout.length - b.row.lockout.length
     || a.row.member.name.localeCompare(b.row.member.name, 'nb'));

@@ -92,7 +92,9 @@ Still to do, once each exists:
   `site/data/wcl.json`). Actions → *WCL query* runs one GraphQL query with the repo's keys.
 - **Loot Council:** back on `/loot` since 17 Dec 2026 (it was *Pre-BiS* while the guild geared up
   from dungeons): targets from WoWSims' raid BiS lists, what they have dimmed, the Konkurranse
-  chip, and Endre BiS (the pencil in a cell's sheet). No awarding on the page: the fetch sees who got what. Specs
+  chip, and Endre BiS (the pencil in a cell's sheet). In an item's
+  sheet, Tildel gives it to a raider at once (a tier token counts as their piece before its quest is
+  done; Angre or Fjern takes it back); what they wear, the fetch sees by itself. Specs
   without a raid list join by themselves as WoWSims adds them. Items whose WoWSims and Wowhead
   sources name no raid get theirs from the Lewt addon's data (scripts/data/raid-sources.json;
   rebuild with `node scripts/raid-sources.mjs ../lewt` after updating the addon). `lootZones` adds raids whose drops are

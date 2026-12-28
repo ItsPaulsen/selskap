@@ -10,7 +10,7 @@ import { $, esc, ICON_BG, tabler, menu, sheetInit, showSheet, infoPopover, dragS
 import { itemTooltip, tooltipBody, itemTips, itemUrl } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 import { GEAR_SLOTS } from './officer-rules.mjs';
-import { lootTable, specTable, wantedBy, targetItems, takers, raidShare, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates, listSite, sourceText as itemSource, tokenText as itemTokenText } from './loot-rules.mjs';
+import { lootTable, specTable, wantedBy, givenNow, targetItems, takers, raidShare, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates, listSite, sourceText as itemSource, tokenText as itemTokenText } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
 import { raidToken, tierToken, phaseLabel, PRE_RAID } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
@@ -183,6 +183,7 @@ function toast(text) {
   toastTimer = setTimeout(() => el.hidePopover(), 4000);
 }
 
+const award = (key, itemId) => save(editField.obtained(rowById(key).id, itemId), { at: new Date().toISOString(), award: true });
 const unmark = (key, itemId) => save(editField.obtained(rowById(key).id, itemId), null);
 
 // ── Header bar ─────────────────────────────────────────────────────────────
@@ -776,29 +777,57 @@ const byNeed = (a, b) => raidShare(a.row) - raidShare(b.row) || a.row.raidBis.ha
   || (b.cell.upgrade ?? -Infinity) - (a.cell.upgrade ?? -Infinity)
   || a.row.member.name.localeCompare(b.row.member.name, 'nb');
 
+// The list's order while the sheet shows an item, so handing it out (which changes the BiS counts)
+// doesn't move anyone; opening it again sorts again
+let wantOrder = null; // { item, bis (which list), keys }
+
+// Tildel (back on the page, user 2026-12-28: a token shows as had at once, not when its quest is
+// done), or Angre once given: one size, so a misclick is taken back where it was made. A tier
+// token is saved as the raider's own piece (cell.item), which is what their BiS list has
+function awardButton(row, cell, itemId) {
+  if (!canEdit(row)) return '';
+  const id = `${row.key}:${cell.item || itemId}`;
+  return cell.has
+    ? `<button class="pill-button award-btn is-undo" type="button" data-unmark="${id}" aria-label="Angre: ta den fra ${esc(row.member.name)}">Angre</button>`
+    : `<button class="pill-button award-btn" type="button" data-award="${id}" aria-label="Tildel til ${esc(row.member.name)}">Tildel</button>`;
+}
+
 // Everyone who needs the item, the most in need first (byNeed). An item no one needs as BiS
 // (no lists yet, or it's no one's): everyone who could use it (takers, the biggest upgrade
 // first). None for the raider's own items (isOwn): theirs to get, not ours
 // to hand out
 function wantedSection(itemId) {
   if (isOwn(item(itemId), table.raid, raidToken(loot.source.repo, itemId))) return '';
-  // Those who still need it as BiS; with none, those it's an upgrade for (takers). No awarding on
-  // the page (user, 2026-12-18): the fetch sees who got it
-  const needs = wantedBy(table, loot, itemId).filter(({ cell }) => !cell.has).sort(byNeed);
-  const list = needs.length ? needs : takers(table, loot, itemId);
+  // Those who still need it as BiS; with none, those it's an upgrade for (takers). Whoever was
+  // given it this reset stays, last, with Angre
+  const wanted = wantedBy(table, loot, itemId).filter(({ cell }) => !cell.has || givenNow(table, cell.marked));
+  // Which of the two is kept while the sheet is open: giving it to the last one who needs it
+  // doesn't switch the list under the officer's hand
+  const kept = wantOrder?.item === itemId ? wantOrder : null;
+  const bis = kept ? kept.bis : wanted.length > 0;
+  const list = bis ? wanted : takers(table, loot, itemId);
+  if (kept) {
+    const at = (x) => { const i = kept.keys.indexOf(x.row.key); return i < 0 ? kept.keys.length : i; };
+    list.sort((a, b) => at(a) - at(b));
+  } else {
+    if (bis) list.sort((a, b) => a.cell.has - b.cell.has || byNeed(a, b));
+    wantOrder = { item: itemId, bis, keys: list.map((x) => x.row.key) };
+  }
+  const actions = list.some(({ row }) => canEdit(row));
   // Headed by what the number is (user, 2026-12-19): "BiS for" (the game's word, as the grid's) and
   // "God for" (Norwegian; the user's pick over "Upgrade for" and "Bedre for", 2026-12-20)
-  const head = `<h3 class="sheet-sub">${needs.length ? 'BiS for' : 'God for'}</h3>`;
+  const head = `<h3 class="sheet-sub">${bis ? 'BiS for' : 'God for'}</h3>`;
   if (!list.length) return `${head}<p class="sheet-note">Ingen trenger den.</p>`;
   // One number a row, the one the list goes by (user, 2026-12-19): BiS pieces (0/12) where it's
   // someone's BiS, the upgrade % where it's no one's
   return `${head}
-    <div class="want-table" role="table" aria-label="Hvem som vil ha det">
+    <div class="want-table${actions ? ' has-actions' : ''}" role="table" aria-label="Hvem som vil ha det">
       ${list.map(({ row, cell }) => `
       <div class="want-row" role="row">
         <span class="want-row__who" role="cell"${nameStyle(row.member)}>${esc(row.member.name)}</span>
-        ${needs.length ? `<span role="cell">${bisCell(row)}</span>`
+        ${bis ? `<span role="cell">${bisCell(row)}</span>`
     : `<span class="${upClass(cell.upgrade).trim()}" role="cell">${cell.upgrade == null ? '' : percent(cell.upgrade)}</span>`}
+        ${actions ? `<span role="cell">${awardButton(row, cell, itemId)}</span>` : ''}
       </div>`).join('')}
     </div>`;
 }
@@ -970,8 +999,8 @@ function placeConfirm(pop) {
   pop.style.top = `${Math.round(Math.max(8, top))}px`;
 }
 
-// A raider's sheet (from a BiS denne reseten pill): the BiS they got this lockout. An award or mark
-// from before the page stopped awarding can be taken back (Fjern); what the fetch saw them wear
+// A raider's sheet (from a BiS denne reseten pill): the BiS they got this lockout. What an
+// officer gave them can be taken back (Fjern); what the fetch saw them wear, or config.json has,
 // can't, there's nothing of ours to undo
 function renderRaiderSheet(row, title, body) {
   // The last one taken back: their pill is gone from BiS denne reseten, so the sheet goes with it
@@ -1072,8 +1101,8 @@ function renderSheet() {
   const shownId = tokenId && item(tokenId) ? tokenId : c.item;
   const it = item(shownId);
   title.innerHTML = itemTitle(shownId);
-  // An award or mark of ours can be taken back
-  const remove = c.has && c.marked && canEdit(row)
+  // An award or mark of ours can be taken back; one from this reset has its Angre in the list
+  const remove = c.has && c.marked && !givenNow(table, c.marked) && canEdit(row)
     ? `<div class="cell-actions"><button class="pill-button is-remove" type="button" data-remove="${row.key}:${c.item}" popovertarget="confirm-remove">Fjern</button></div>` : '';
   body.innerHTML = `
     <dl class="facts">${whoFact(row.member)}${fact('Slot', SLOT_NAMES[c.slot])}${fact('Fra', esc(sourceText(it) || ''))}</dl>
@@ -1097,6 +1126,7 @@ function renderEditStep(row, c, title, body) {
 
 function openSheet(at) {
   sheetAt = at;
+  wantOrder = null;
   renderSheet();
   const sheet = $('#cell-sheet');
   if (!sheet.open) showSheet(sheet);
@@ -1340,6 +1370,10 @@ async function init() {
         $('#cell-sheet [data-pick-list]').innerHTML = pickList();
       }
     }
+    const give = e.target.closest('[data-award]');
+    if (give) award(...give.dataset.award.split(':'));
+    const undo = e.target.closest('[data-unmark]');
+    if (undo) unmark(...undo.dataset.unmark.split(':'));
     const remove = e.target.closest('[data-remove]');
     if (remove) confirmRemove(e, ...remove.dataset.remove.split(':'));
   });
