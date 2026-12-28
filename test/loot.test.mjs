@@ -745,6 +745,13 @@ test("a spec's own picks: over WoWSims' list, for that phase only (Enhancement's
   assert.equal(at(2)[5], 500);
 });
 
+test("config.json's raidTeam: a name on it counts whatever their rank, others don't", () => {
+  const members = [{ ...mage(1, 'Ana'), rank: 4 }, mage(2, 'Ben'), { ...mage(3, 'Cai'), rank: 4, gear: null }];
+  const names = (raidTeam) => lootTable({ loot, members, seen: null, phase: 1, config: { ...config, raidTeam }, now: NOW }).rows.map((r) => r.member.name);
+  assert.deepEqual(names(['Ana', 'Cai']), ['Ana']);
+  assert.deepEqual(names(undefined), ['Ben']);
+});
+
 test("config.json's kept: an old BiS stays theirs, with the list's new item for the reason", () => {
   const members = [mage(1, 'Ana', [{ slot: 'HEAD', id: 200 }]), mage(2, 'Ben')];
   const kept = { Ana: { 1: { HEAD: { item: 200, now: 100 } } } };
