@@ -360,8 +360,10 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     const marked = overrides.obtained?.[id] || {};
     // Everything they have, as item groups: worn now, ever worn, marked by an officer, or named in
     // config.json's has (a tier piece bought with its token but not worn yet: the fetch only
-    // sees what's on at logout; user, 2026-12-23)
-    const owned = new Set([...Object.values(worn), ...Object.keys(firstSeen), ...Object.keys(marked), ...(config.has?.[m.name] || [])].map((i) => group(Number(i))));
+    // sees what's on at logout; user, 2026-12-23): an item ID, or { item, at } with the day they
+    // got it, for BiS denne reseten (user, 2026-12-28)
+    const had = (config.has?.[m.name] || []).map((h) => (typeof h === 'object' ? h : { item: h }));
+    const owned = new Set([...Object.values(worn), ...Object.keys(firstSeen), ...Object.keys(marked), ...had.map((h) => h.item)].map((i) => group(Number(i))));
     // WoWSims' pick for a slot of a set: the guild's faction's version of it (forFaction),
     // unless it isn't out yet (released): then the slot has no target, for an officer to pick
     // one, and hidden says which and why ('faction': the other side's only; 'later': not out
@@ -427,7 +429,8 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       };
     });
 
-    // When each item became theirs: first worn, or awarded or marked by an officer, whichever
+    // When each item became theirs: first worn, awarded or marked by an officer, or had by
+    // config.json's has, whichever
     // came first (an award, worn after the next fetch, stays the award's date). Had before
     // we watched (0) is never new loot
     const dates = new Map();
@@ -436,6 +439,12 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       if (!mark?.at || firstSeen[i] === 0) continue;
       const t = Date.parse(mark.at);
       if (!(dates.get(Number(i)) <= t)) dates.set(Number(i), t);
+    }
+    for (const { item, at } of had) {
+      if (!at || firstSeen[item] === 0) continue;
+      // The evening of that day, after the reset on a reset day
+      const t = Date.parse(`${at}T20:00:00Z`);
+      if (!(dates.get(item) <= t)) dates.set(item, t);
     }
     // Raid loot that became theirs since the reset: their raid-loot BiS targets, and whatever an
     // officer awarded them back when the page could (BiS or not, so it can be taken back). Other raid drops

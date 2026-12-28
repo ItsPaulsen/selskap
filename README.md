@@ -125,7 +125,8 @@ Still to do, once each exists:
   list (`{ "Amaokse Kuå": { "1": { "SHOULDER": { "item": 280903, "now": 278915 } } } }`).
 - **Items had but not worn:** the site only sees what's on at logout. `has` lists item IDs by
   raider for the rest (a tier piece bought with its token), so they count as BiS had on `/loot`
-  and in the BiS list. The BiS % follows once it's worn; take the entry off then.
+  and in the BiS list. As `{ "item": 280879, "at": "2026-12-27" }`, with the day they got it, it
+  shows in BiS denne reseten too. The BiS % follows once it's worn; take the entry off then.
 - **Roles:** `roles` names each raider's raid role (`"healer"`, `"tank"`, `"dps"`) or the spec
   they play (`"Fury"`), for when their active talents say otherwise. Most don't need one: a
   healer's or tank's other talent group gives the spec, warriors and paladins go by their

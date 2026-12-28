@@ -745,6 +745,18 @@ test("a spec's own picks: over WoWSims' list, for that phase only (Enhancement's
   assert.equal(at(2)[5], 500);
 });
 
+test("config.json's has with a day: BiS this reset, until the next one", () => {
+  const at = new Date(NOW).toISOString().slice(0, 10);
+  const run = (has, now = NOW, seen = null) => lootTable({ loot, members: [mage(1, 'Ana')], seen, phase: 1, config: { ...config, has: { Ana: [has] } }, now }).rows[0];
+  assert.deepEqual([run({ item: 100, at }).cells[0].has, run({ item: 100, at }).lockout], [true, [100]]);
+  assert.deepEqual(run(100).lockout, []);
+  assert.deepEqual(run({ item: 100, at }, NOW + 8 * 864e5).lockout, []);
+  // Worn a week later: still the day they got it, not new again. Had before we watched: never new
+  const later = NOW + 8 * 864e5;
+  assert.deepEqual(run({ item: 100, at }, later, { chars: { 1: { 100: new Date(later).toISOString() } } }).lockout, []);
+  assert.deepEqual(run({ item: 100, at }, NOW, { chars: { 1: { 100: 0 } } }).lockout, []);
+});
+
 test("config.json's raidTeam: a name on it counts whatever their rank, others don't", () => {
   const members = [{ ...mage(1, 'Ana'), rank: 4 }, mage(2, 'Ben'), { ...mage(3, 'Cai'), rank: 4, gear: null }];
   const names = (raidTeam) => lootTable({ loot, members, seen: null, phase: 1, config: { ...config, raidTeam }, now: NOW }).rows.map((r) => r.member.name);
