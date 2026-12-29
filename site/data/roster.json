@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-29T00:18:21.257Z",
- "checkedAt": "2026-12-29T00:18:21.257Z",
+ "updatedAt": "2026-12-29T01:18:03.573Z",
+ "checkedAt": "2026-12-29T01:18:03.573Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -938,7 +938,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T00:18:20.354Z",
+    "at": "2026-12-29T01:18:03.057Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -5035,16 +5035,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 285330,
-     "name": "Signet of the Zhevra",
-     "quality": "RARE",
+     "id": 5313,
+     "name": "Totemic Clan Ring",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
-     "set": "Blessing of Kalimdor (1/3)",
-     "ilvl": 23,
-     "icon": "133345"
+     "set": null,
+     "ilvl": 25,
+     "icon": "134413"
     },
     {
      "slot": "FINGER_2",
@@ -5061,18 +5061,18 @@
     },
     {
      "slot": "BACK",
-     "id": 4944,
-     "name": "Handsewn Cloak",
-     "quality": "COMMON",
+     "id": 277289,
+     "name": "Traveler's Shawl",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 12,
+     "ilvl": 23,
      "modelSlot": 16,
-     "icon": "133763",
-     "display": 23104
+     "icon": "133767",
+     "display": 15061
     },
     {
      "slot": "MAIN_HAND",
@@ -5109,16 +5109,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6946/129/196312449-avatar.jpg",
    "spec": {
     "name": "Affliction",
-    "trees": "Affliction 21"
+    "trees": "Affliction 21, Demonology 1"
    },
    "talents": [
     {
      "active": true,
      "name": "Affliction",
      "points": {
-      "Affliction": 21
+      "Affliction": 21,
+      "Demonology": 1
      },
      "taken": {
+      "135438": 1,
       "135443": 1,
       "135444": 1,
       "135445": 2,
@@ -5817,18 +5819,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 280057,
-     "name": "Robes of Dark Summons",
-     "quality": "RARE",
+     "id": 278964,
+     "name": "Darlissa's Embrace",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": "Spell Power +6 and Armor +40",
      "enchantId": 8492,
      "set": null,
-     "ilvl": 59,
+     "ilvl": 70,
      "modelSlot": 20,
      "modelItem": 271749,
-     "icon": "132666",
+     "icon": "132658",
      "display": 735659
     },
     {
@@ -5883,8 +5885,8 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+16 Spell Power",
+     "enchantId": 7665,
      "set": null,
      "ilvl": 68,
      "modelSlot": 9,
@@ -5893,18 +5895,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 20133,
-     "name": "Skyfury Gauntlets",
+     "id": 278510,
+     "name": "Thunderwake Handguards",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": "Spell Power +6 and Armor +40",
      "enchantId": 8492,
      "set": null,
-     "ilvl": 62,
+     "ilvl": 65,
      "modelSlot": 10,
-     "icon": "132964",
-     "display": 32700
+     "icon": "132943",
+     "display": 741906
     },
     {
      "slot": "FINGER_1",
@@ -6030,7 +6032,7 @@
      "icon": "135026"
     }
    ],
-   "ilvl": 63,
+   "ilvl": 64,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/35/3700003-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/35/3700003-avatar.jpg",
    "spec": {
@@ -6187,7 +6189,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T00:18:20.354Z",
+    "at": "2026-12-29T01:18:03.057Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -6249,18 +6251,18 @@
      },
      {
       "slot": "CHEST",
-      "id": 280057,
-      "name": "Robes of Dark Summons",
-      "quality": "RARE",
+      "id": 278964,
+      "name": "Darlissa's Embrace",
+      "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Cloth",
       "enchant": "Spell Power +6 and Armor +40",
       "enchantId": 8492,
       "set": null,
-      "ilvl": 59,
+      "ilvl": 70,
       "modelSlot": 20,
       "modelItem": 271749,
-      "icon": "132666",
+      "icon": "132658",
       "display": 735659
      },
      {
@@ -6315,8 +6317,8 @@
       "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Leather",
-      "enchant": null,
-      "enchantId": null,
+      "enchant": "+16 Spell Power",
+      "enchantId": 7665,
       "set": null,
       "ilvl": 68,
       "modelSlot": 9,
@@ -6325,18 +6327,18 @@
      },
      {
       "slot": "HANDS",
-      "id": 20133,
-      "name": "Skyfury Gauntlets",
+      "id": 278510,
+      "name": "Thunderwake Handguards",
       "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Mail",
       "enchant": "Spell Power +6 and Armor +40",
       "enchantId": 8492,
       "set": null,
-      "ilvl": 62,
+      "ilvl": 65,
       "modelSlot": 10,
-      "icon": "132964",
-      "display": 32700
+      "icon": "132943",
+      "display": 741906
      },
      {
       "slot": "FINGER_1",
@@ -6510,7 +6512,7 @@
     "have": 3,
     "of": 17
    },
-   "score": 0.7581,
+   "score": 0.7621,
    "sim": "shaman/elemental"
   },
   {
@@ -8268,7 +8270,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T00:18:20.354Z",
+    "at": "2026-12-29T01:18:03.057Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -11591,7 +11593,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T00:18:20.354Z",
+    "at": "2026-12-29T01:18:03.057Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15254,7 +15256,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T00:18:20.354Z",
+    "at": "2026-12-29T01:18:03.057Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18371,7 +18373,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T00:18:20.354Z",
+    "at": "2026-12-29T01:18:03.057Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19476,7 +19478,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T00:18:20.354Z",
+    "at": "2026-12-29T01:18:03.057Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22347,7 +22349,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T00:18:20.354Z",
+    "at": "2026-12-29T01:18:03.057Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23725,7 +23727,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T00:18:20.354Z",
+    "at": "2026-12-29T01:18:03.057Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25706,7 +25708,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T00:18:20.354Z",
+    "at": "2026-12-29T01:18:03.057Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27079,7 +27081,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T00:18:20.354Z",
+    "at": "2026-12-29T01:18:03.057Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29023,7 +29025,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T00:18:20.354Z",
+    "at": "2026-12-29T01:18:03.057Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -32237,7 +32239,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T00:18:20.354Z",
+    "at": "2026-12-29T01:18:03.057Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -34967,7 +34969,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-29T00:18:20.354Z",
+    "at": "2026-12-29T01:18:03.057Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37065,7 +37067,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-29T00:18:20.354Z",
+    "at": "2026-12-29T01:18:03.057Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -37999,12 +38001,6 @@
      "display": 700415
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 11122,
-     "since": "2026-12-29T00:17:43.529Z"
-    }
-   },
    "ilvl": 48,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6950/242/15967986-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6950/242/15967986-avatar.jpg",
