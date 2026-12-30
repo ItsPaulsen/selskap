@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-29T23:18:24.325Z",
- "checkedAt": "2026-12-29T23:18:24.325Z",
+ "updatedAt": "2026-12-30T00:18:04.466Z",
+ "checkedAt": "2026-12-30T00:18:04.466Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -928,7 +928,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T23:18:23.565Z",
+    "at": "2026-12-30T00:18:03.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -6211,7 +6211,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T23:18:23.565Z",
+    "at": "2026-12-30T00:18:03.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -8310,7 +8310,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T23:18:23.565Z",
+    "at": "2026-12-30T00:18:03.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -11843,7 +11843,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T23:18:23.566Z",
+    "at": "2026-12-30T00:18:03.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15506,7 +15506,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T23:18:23.566Z",
+    "at": "2026-12-30T00:18:03.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -17200,7 +17200,10 @@
    "council": {
     "picks": {
      "11": 278945
-    }
+    },
+    "had": [
+     278666
+    ]
    },
    "bisEnchants": {
     "HEAD": {
@@ -17253,7 +17256,7 @@
     "RANGED"
    ],
    "bis": {
-    "have": 3,
+    "have": 4,
     "of": 17
    },
    "score": 0.8024,
@@ -18318,16 +18321,16 @@
     },
     {
      "slot": "FINGER_1",
-     "id": 22339,
-     "name": "Rune Band of Wizardry",
+     "id": 12545,
+     "name": "Eye of Orgrimmar",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133377"
+     "ilvl": 60,
+     "icon": "133347"
     },
     {
      "slot": "FINGER_2",
@@ -18344,19 +18347,6 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 272438,
-     "name": "Weakness Analyzer",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 65,
-     "icon": "321487"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 22268,
      "name": "Draconic Infused Emblem",
      "quality": "RARE",
@@ -18367,6 +18357,19 @@
      "set": null,
      "ilvl": 63,
      "icon": "133442"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 272438,
+     "name": "Weakness Analyzer",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 65,
+     "icon": "321487"
     },
     {
      "slot": "BACK",
@@ -18443,6 +18446,12 @@
      "display": 700415
     }
    ],
+   "held": {
+    "TRINKET_2": {
+     "id": 274444,
+     "since": "2026-12-30T00:17:37.473Z"
+    }
+   },
    "ilvl": 63,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/73/6570057-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/73/6570057-avatar.jpg",
@@ -18617,7 +18626,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T23:18:23.566Z",
+    "at": "2026-12-30T00:18:03.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18774,16 +18783,16 @@
      },
      {
       "slot": "FINGER_1",
-      "id": 22339,
-      "name": "Rune Band of Wizardry",
+      "id": 12545,
+      "name": "Eye of Orgrimmar",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 63,
-      "icon": "133377"
+      "ilvl": 60,
+      "icon": "133347"
      },
      {
       "slot": "FINGER_2",
@@ -18800,19 +18809,6 @@
      },
      {
       "slot": "TRINKET_1",
-      "id": 272438,
-      "name": "Weakness Analyzer",
-      "quality": "RARE",
-      "itemClass": 4,
-      "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
-      "set": null,
-      "ilvl": 65,
-      "icon": "321487"
-     },
-     {
-      "slot": "TRINKET_2",
       "id": 22268,
       "name": "Draconic Infused Emblem",
       "quality": "RARE",
@@ -18823,6 +18819,19 @@
       "set": null,
       "ilvl": 63,
       "icon": "133442"
+     },
+     {
+      "slot": "TRINKET_2",
+      "id": 272438,
+      "name": "Weakness Analyzer",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 65,
+      "icon": "321487"
      },
      {
       "slot": "BACK",
@@ -18945,7 +18954,7 @@
     "have": 5,
     "of": 16
    },
-   "score": 0.8661,
+   "score": 0.8637,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -18960,18 +18969,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 279391,
-     "name": "Taurajo Headband",
-     "quality": "COMMON",
+     "id": 8747,
+     "name": "Hardened Leather Helm",
+     "quality": "POOR",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 23,
+     "ilvl": 35,
      "modelSlot": 1,
-     "icon": "133693",
-     "display": 744819
+     "icon": "133117",
+     "display": 21298
     },
     {
      "slot": "SHOULDER",
@@ -19182,18 +19191,18 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/32/24141856-avatar.jpg",
    "spec": {
     "name": "Beast Mastery",
-    "trees": "Beast Mastery 27"
+    "trees": "Beast Mastery 29"
    },
    "talents": [
     {
      "active": true,
      "name": "Beast Mastery",
      "points": {
-      "Beast Mastery": 27
+      "Beast Mastery": 29
      },
      "taken": {
       "134422": 5,
-      "134424": 2,
+      "134424": 4,
       "134425": 2,
       "134426": 1,
       "134428": 1,
@@ -19722,7 +19731,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T23:18:23.566Z",
+    "at": "2026-12-30T00:18:03.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22587,7 +22596,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T23:18:23.566Z",
+    "at": "2026-12-30T00:18:03.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23976,7 +23985,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T23:18:23.566Z",
+    "at": "2026-12-30T00:18:03.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27316,7 +27325,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T23:18:23.566Z",
+    "at": "2026-12-30T00:18:03.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29250,7 +29259,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T23:18:23.566Z",
+    "at": "2026-12-30T00:18:03.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -30974,18 +30983,18 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 274644,
-     "name": "Undying Headdress",
+     "id": 11729,
+     "name": "Savage Gladiator Helm",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": null,
-     "ilvl": 48,
+     "set": "The Gladiator (2/6)",
+     "ilvl": 57,
      "modelSlot": 1,
-     "icon": "133119",
-     "display": 739067
+     "icon": "133069",
+     "display": 28826
     },
     {
      "slot": "NECK",
@@ -31084,7 +31093,7 @@
      "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "The Gladiator (1/6)",
+     "set": "The Gladiator (2/6)",
      "ilvl": 57,
      "modelSlot": 8,
      "icon": "132535",
@@ -32478,7 +32487,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T23:18:23.566Z",
+    "at": "2026-12-30T00:18:03.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -34864,18 +34873,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 280057,
-     "name": "Robes of Dark Summons",
-     "quality": "RARE",
+     "id": 14152,
+     "name": "Robe of the Archmage",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": "Spell Power +6 and Armor +40",
      "enchantId": 8492,
      "set": null,
-     "ilvl": 59,
+     "ilvl": 62,
      "modelSlot": 20,
-     "icon": "132666",
-     "display": 4498
+     "icon": "132679",
+     "display": 11634
     },
     {
      "slot": "WAIST",
@@ -34909,18 +34918,18 @@
     },
     {
      "slot": "FEET",
-     "id": 22231,
-     "name": "Kayser's Boots of Precision",
+     "id": 18102,
+     "name": "Dragonrider Boots",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Spell Power +6 and Armor +40",
-     "enchantId": 8492,
+     "enchant": "Speed Increase",
+     "enchantId": 8737,
      "set": null,
-     "ilvl": 61,
+     "ilvl": 63,
      "modelSlot": 8,
-     "icon": "132559",
-     "display": 25308
+     "icon": "132539",
+     "display": 7776
     },
     {
      "slot": "WRIST",
@@ -34980,16 +34989,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 13213,
-     "name": "Smolderweb's Eye",
+     "id": 22268,
+     "name": "Draconic Infused Emblem",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "134120"
+     "ilvl": 63,
+     "icon": "133442"
     },
     {
      "slot": "TRINKET_2",
@@ -35051,28 +35060,57 @@
     },
     {
      "slot": "RANGED",
-     "id": 287036,
-     "name": "Satyr's Touch",
+     "id": 13938,
+     "name": "Bonecreeper Stylus",
      "quality": "RARE",
      "itemClass": 2,
      "subclass": "Wand",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 59,
-     "icon": "135469"
+     "ilvl": 62,
+     "icon": "133732"
     }
    ],
    "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/74/7929418-avatar.jpg",
    "spec": {
-    "name": "Arcane",
-    "trees": "Arcane 32, Fire 16, Frost 3"
+    "name": "Frost",
+    "trees": "Frost 33, Arcane 18"
    },
    "talents": [
     {
      "active": true,
+     "name": "Frost",
+     "points": {
+      "Frost": 33,
+      "Arcane": 18
+     },
+     "taken": {
+      "135292": 1,
+      "135293": 5,
+      "135294": 2,
+      "135295": 3,
+      "135296": 1,
+      "135297": 1,
+      "135298": 3,
+      "135299": 1,
+      "135302": 3,
+      "135307": 5,
+      "135308": 3,
+      "135309": 5,
+      "135332": 3,
+      "135333": 3,
+      "135339": 2,
+      "135340": 5,
+      "135341": 2,
+      "135342": 1,
+      "135345": 2
+     }
+    },
+    {
+     "active": false,
      "name": "Arcane",
      "points": {
       "Arcane": 32,
@@ -35099,35 +35137,6 @@
       "135342": 2,
       "135343": 5,
       "145958": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Frost",
-     "points": {
-      "Frost": 33,
-      "Arcane": 18
-     },
-     "taken": {
-      "135292": 1,
-      "135293": 5,
-      "135294": 2,
-      "135295": 3,
-      "135296": 1,
-      "135297": 1,
-      "135298": 3,
-      "135299": 1,
-      "135302": 3,
-      "135307": 5,
-      "135308": 3,
-      "135309": 5,
-      "135332": 3,
-      "135333": 3,
-      "135339": 2,
-      "135340": 5,
-      "135341": 2,
-      "135342": 1,
-      "135345": 2
      }
     }
    ],
@@ -35208,7 +35217,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-29T23:18:23.566Z",
+    "at": "2026-12-30T00:18:03.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -35255,18 +35264,18 @@
      },
      {
       "slot": "CHEST",
-      "id": 280057,
-      "name": "Robes of Dark Summons",
-      "quality": "RARE",
+      "id": 14152,
+      "name": "Robe of the Archmage",
+      "quality": "EPIC",
       "itemClass": 4,
       "subclass": "Cloth",
       "enchant": "Spell Power +6 and Armor +40",
       "enchantId": 8492,
       "set": null,
-      "ilvl": 59,
+      "ilvl": 62,
       "modelSlot": 20,
-      "icon": "132666",
-      "display": 4498
+      "icon": "132679",
+      "display": 11634
      },
      {
       "slot": "WAIST",
@@ -35300,18 +35309,18 @@
      },
      {
       "slot": "FEET",
-      "id": 22231,
-      "name": "Kayser's Boots of Precision",
+      "id": 18102,
+      "name": "Dragonrider Boots",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Cloth",
-      "enchant": "Spell Power +6 and Armor +40",
-      "enchantId": 8492,
+      "enchant": "Speed Increase",
+      "enchantId": 8737,
       "set": null,
-      "ilvl": 61,
+      "ilvl": 63,
       "modelSlot": 8,
-      "icon": "132559",
-      "display": 25308
+      "icon": "132539",
+      "display": 7776
      },
      {
       "slot": "WRIST",
@@ -35371,16 +35380,16 @@
      },
      {
       "slot": "TRINKET_1",
-      "id": 13213,
-      "name": "Smolderweb's Eye",
+      "id": 22268,
+      "name": "Draconic Infused Emblem",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 60,
-      "icon": "134120"
+      "ilvl": 63,
+      "icon": "133442"
      },
      {
       "slot": "TRINKET_2",
@@ -35442,16 +35451,16 @@
      },
      {
       "slot": "RANGED",
-      "id": 287036,
-      "name": "Satyr's Touch",
+      "id": 13938,
+      "name": "Bonecreeper Stylus",
       "quality": "RARE",
       "itemClass": 2,
       "subclass": "Wand",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 59,
-      "icon": "135469"
+      "ilvl": 62,
+      "icon": "133732"
      }
     ]
    },
@@ -35479,7 +35488,8 @@
      "differs": true
     },
     "FEET": {
-     "name": "Mystic Rugged Armor Kit"
+     "name": "Mystic Rugged Armor Kit",
+     "differs": true
     },
     "MAIN_HAND": {
      "name": "Spellblasting",
@@ -35501,7 +35511,7 @@
     "have": 2,
     "of": 16
    },
-   "score": 0.7643,
+   "score": 0.794,
    "scoreStandIn": true,
    "sim": "mage/dps"
   },
@@ -37305,7 +37315,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-29T23:18:23.566Z",
+    "at": "2026-12-30T00:18:03.855Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -40460,19 +40470,19 @@
     },
     {
      "slot": "LEGS",
-     "id": 11841,
-     "name": "Senior Designer's Pantaloons",
-     "quality": "RARE",
+     "id": 278408,
+     "name": "Chaps of Faded Reverie",
+     "quality": "EPIC",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": "Spell Power +6 and Armor +40",
      "enchantId": 8492,
      "set": null,
-     "ilvl": 55,
+     "ilvl": 72,
      "modelSlot": 7,
-     "modelItem": 270011,
-     "icon": "134589",
-     "display": 4310
+     "modelItem": 61,
+     "icon": "134600",
+     "display": 5654
     },
     {
      "slot": "FEET",
@@ -40640,7 +40650,7 @@
      "icon": "135026"
     }
    ],
-   "ilvl": 61,
+   "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6940/81/15391569-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6940/81/15391569-avatar.jpg",
    "spec": {
@@ -42224,7 +42234,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-29T23:18:23.566Z",
+    "at": "2026-12-30T00:18:03.855Z",
     "gear": [
      {
       "slot": "HEAD",
