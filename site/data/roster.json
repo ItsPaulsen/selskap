@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-31T01:19:21.799Z",
- "checkedAt": "2026-12-31T01:19:21.799Z",
+ "updatedAt": "2026-12-31T02:18:59.138Z",
+ "checkedAt": "2026-12-31T02:18:59.138Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1354,18 +1354,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 6465,
-     "name": "Robe of the Moccasin",
-     "quality": "RARE",
+     "id": 6603,
+     "name": "Dervish Tunic of the Bandit",
+     "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Cloth",
+     "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 22,
-     "modelSlot": 20,
+     "ilvl": null,
+     "modelSlot": 5,
      "modelItem": 271749,
-     "icon": "132677",
+     "icon": "132716",
      "display": 735659
     },
     {
@@ -1509,14 +1509,14 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/25/196278809-avatar.jpg",
    "spec": {
     "name": "Guardian",
-    "trees": "Feral Combat 28"
+    "trees": "Feral Combat 29"
    },
    "talents": [
     {
      "active": true,
      "name": "Guardian",
      "points": {
-      "Feral Combat": 28
+      "Feral Combat": 29
      },
      "taken": {
       "134399": 5,
@@ -1530,7 +1530,7 @@
       "134411": 2,
       "134412": 1,
       "134413": 3,
-      "134414": 3,
+      "134414": 4,
       "134416": 1
      }
     }
@@ -4543,7 +4543,7 @@
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (3/8)",
+     "set": "Shadowcraft Armor (1/8)",
      "ilvl": 62,
      "modelSlot": 1,
      "icon": "133143",
@@ -4564,18 +4564,18 @@
     },
     {
      "slot": "SHOULDER",
-     "id": 16708,
-     "name": "Shadowcraft Spaulders",
+     "id": 226826,
+     "name": "Darkmantle Spaulders",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Shadowcraft Armor (3/8)",
-     "ilvl": 60,
+     "set": "Darkmantle Armor (5/8)",
+     "ilvl": 65,
      "modelSlot": 3,
      "icon": "135038",
-     "display": 24727
+     "display": 34688
     },
     {
      "slot": "SHIRT",
@@ -4599,8 +4599,8 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "All Stats +3",
+     "enchantId": 928,
      "set": null,
      "ilvl": 61,
      "modelSlot": 5,
@@ -4624,33 +4624,33 @@
     },
     {
      "slot": "LEGS",
-     "id": 15062,
-     "name": "Devilsaur Leggings",
+     "id": 226827,
+     "name": "Darkmantle Pants",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
      "enchant": null,
      "enchantId": null,
-     "set": "Devilsaur Armor (2/2)",
-     "ilvl": 60,
+     "set": "Darkmantle Armor (5/8)",
+     "ilvl": 66,
      "modelSlot": 7,
-     "icon": "134706",
-     "display": 8160
+     "icon": "134582",
+     "display": 34687
     },
     {
      "slot": "FEET",
-     "id": 16711,
-     "name": "Shadowcraft Boots",
-     "quality": "RARE",
+     "id": 226831,
+     "name": "Darkmantle Footpads",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Shadowcraft Armor (3/8)",
-     "ilvl": 59,
+     "enchant": "Speed Increase",
+     "enchantId": 8737,
+     "set": "Darkmantle Armor (5/8)",
+     "ilvl": 60,
      "modelSlot": 8,
      "icon": "132542",
-     "display": 28162
+     "display": 34684
     },
     {
      "slot": "WRIST",
@@ -4659,9 +4659,9 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Darkmantle Armor (1/8)",
+     "enchant": "+9 Agility",
+     "enchantId": 7656,
+     "set": "Darkmantle Armor (5/8)",
      "ilvl": 65,
      "modelSlot": 9,
      "icon": "132606",
@@ -4669,31 +4669,31 @@
     },
     {
      "slot": "HANDS",
-     "id": 15063,
-     "name": "Devilsaur Gauntlets",
-     "quality": "RARE",
+     "id": 226828,
+     "name": "Darkmantle Grips",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": null,
-     "enchantId": null,
-     "set": "Devilsaur Armor (2/2)",
-     "ilvl": 58,
+     "enchant": "Agility +10",
+     "enchantId": 8206,
+     "set": "Darkmantle Armor (5/8)",
+     "ilvl": 55,
      "modelSlot": 10,
-     "icon": "132960",
-     "display": 9543
+     "icon": "132958",
+     "display": 34686
     },
     {
      "slot": "FINGER_1",
-     "id": 9533,
-     "name": "Masons Fraternity Ring",
+     "id": 272408,
+     "name": "Cutthroat's Signet",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 49,
-     "icon": "133345"
+     "ilvl": 65,
+     "icon": "133343"
     },
     {
      "slot": "FINGER_2",
@@ -4741,8 +4741,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+5 Agility",
+     "enchantId": 7667,
      "set": null,
      "ilvl": 63,
      "modelSlot": 16,
@@ -4793,47 +4793,16 @@
      "icon": "135496"
     }
    ],
-   "ilvl": 60,
+   "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6948/61/21791037-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6948/61/21791037-avatar.jpg",
    "spec": {
-    "name": "Combat",
-    "trees": "Combat 35, Assassination 16"
+    "name": "Subtlety",
+    "trees": "Subtlety 31, Assassination 13, Combat 7"
    },
    "talents": [
     {
      "active": true,
-     "name": "Combat",
-     "points": {
-      "Combat": 35,
-      "Assassination": 16
-     },
-     "taken": {
-      "135238": 3,
-      "135244": 1,
-      "135246": 2,
-      "135251": 3,
-      "135252": 5,
-      "135253": 2,
-      "135254": 1,
-      "135256": 2,
-      "135257": 5,
-      "135258": 1,
-      "135260": 3,
-      "135265": 1,
-      "135266": 1,
-      "135267": 3,
-      "135268": 3,
-      "135269": 3,
-      "135270": 5,
-      "135271": 2,
-      "135289": 2,
-      "138268": 1,
-      "145965": 2
-     }
-    },
-    {
-     "active": false,
      "name": "Subtlety",
      "points": {
       "Subtlety": 31,
@@ -4862,6 +4831,37 @@
       "135286": 3,
       "135290": 5,
       "142618": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Combat",
+     "points": {
+      "Combat": 35,
+      "Assassination": 16
+     },
+     "taken": {
+      "135238": 3,
+      "135244": 1,
+      "135246": 2,
+      "135251": 3,
+      "135252": 5,
+      "135253": 2,
+      "135254": 1,
+      "135256": 2,
+      "135257": 5,
+      "135258": 1,
+      "135260": 3,
+      "135265": 1,
+      "135266": 1,
+      "135267": 3,
+      "135268": 3,
+      "135269": 3,
+      "135270": 5,
+      "135271": 2,
+      "135289": 2,
+      "138268": 1,
+      "145965": 2
      }
     }
    ],
@@ -6210,7 +6210,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T01:19:21.100Z",
+    "at": "2026-12-31T02:18:58.562Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -12209,7 +12209,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T01:19:21.100Z",
+    "at": "2026-12-31T02:18:58.562Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -15874,7 +15874,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T01:19:21.100Z",
+    "at": "2026-12-31T02:18:58.562Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -18995,7 +18995,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T01:19:21.100Z",
+    "at": "2026-12-31T02:18:58.562Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20100,7 +20100,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T01:19:21.100Z",
+    "at": "2026-12-31T02:18:58.562Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -22966,7 +22966,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T01:19:21.100Z",
+    "at": "2026-12-31T02:18:58.562Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23526,6 +23526,21 @@
    "rank": 4,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 279391,
+     "name": "Taurajo Headband",
+     "quality": "COMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 23,
+     "modelSlot": 1,
+     "icon": "133693",
+     "display": 744819
+    },
+    {
      "slot": "SHOULDER",
      "id": 10657,
      "name": "Talbar Mantle",
@@ -23557,18 +23572,18 @@
     },
     {
      "slot": "CHEST",
-     "id": 6502,
-     "name": "Violet Scale Armor",
+     "id": 5317,
+     "name": "Dry Moss Tunic",
      "quality": "UNCOMMON",
      "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "subclass": "Leather",
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
-     "ilvl": 22,
+     "ilvl": 25,
      "modelSlot": 5,
-     "icon": "132626",
-     "display": 12282
+     "icon": "135010",
+     "display": 7552
     },
     {
      "slot": "WAIST",
@@ -23592,8 +23607,8 @@
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
      "ilvl": 19,
      "modelSlot": 7,
@@ -23632,18 +23647,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 285351,
-     "name": "Foreman's Enforcers",
-     "quality": "UNCOMMON",
+     "id": 4253,
+     "name": "Toughened Leather Gloves",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Leather",
-     "enchant": "Stamina +1 and Armor +8",
-     "enchantId": 15,
+     "enchant": "Stamina +3 and Armor +24",
+     "enchantId": 8484,
      "set": null,
-     "ilvl": null,
+     "ilvl": 27,
      "modelSlot": 10,
-     "icon": "132939",
-     "display": 27190
+     "icon": "132958",
+     "display": 2361
     },
     {
      "slot": "FINGER_1",
@@ -23721,17 +23736,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/5/197136901-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 18"
+    "trees": "Arms 19"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 18
+      "Arms": 19
      },
      "taken": {
-      "135479": 2,
+      "135479": 3,
       "135480": 1,
       "135481": 3,
       "135482": 1,
@@ -24628,7 +24643,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T01:19:21.100Z",
+    "at": "2026-12-31T02:18:58.562Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -26599,7 +26614,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T01:19:21.100Z",
+    "at": "2026-12-31T02:18:58.562Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27982,7 +27997,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T01:19:21.100Z",
+    "at": "2026-12-31T02:18:58.562Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -29926,7 +29941,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T01:19:21.100Z",
+    "at": "2026-12-31T02:18:58.562Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -33468,7 +33483,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T01:19:21.100Z",
+    "at": "2026-12-31T02:18:58.562Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36199,7 +36214,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-31T01:19:21.100Z",
+    "at": "2026-12-31T02:18:58.562Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -38343,7 +38358,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-31T01:19:21.100Z",
+    "at": "2026-12-31T02:18:58.562Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -43289,7 +43304,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T01:19:21.100Z",
+    "at": "2026-12-31T02:18:58.562Z",
     "gear": [
      {
       "slot": "HEAD",
