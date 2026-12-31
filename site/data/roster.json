@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-31T11:19:02.344Z",
- "checkedAt": "2026-12-31T11:19:02.344Z",
+ "updatedAt": "2026-12-31T12:18:43.268Z",
+ "checkedAt": "2026-12-31T12:18:43.268Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -636,21 +636,8 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 272437,
-     "name": "Adaptive Combat Assistant",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 65,
-     "icon": "3610508"
-    },
-    {
-     "slot": "TRINKET_2",
-     "id": 13382,
-     "name": "Cannonball Runner",
+     "id": 22321,
+     "name": "Heart of Wyrmthalak",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -658,7 +645,20 @@
      "enchantId": null,
      "set": null,
      "ilvl": 61,
-     "icon": "133712"
+     "icon": "134084"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 11815,
+     "name": "Hand of Justice",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 58,
+     "icon": "133434"
     },
     {
      "slot": "BACK",
@@ -675,34 +675,33 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 13952,
-     "name": "Iceblade Hacker",
-     "quality": "RARE",
+     "id": 278227,
+     "name": "Dreadmire Hatchet",
+     "quality": "EPIC",
      "itemClass": 2,
      "subclass": "Axe",
      "enchant": "Crusader",
      "enchantId": 1900,
      "set": null,
-     "ilvl": 62,
+     "ilvl": 70,
      "modelSlot": 21,
-     "icon": "132394",
-     "display": 28782
+     "icon": "7957674",
+     "display": 743987
     },
     {
      "slot": "OFF_HAND",
-     "id": 13375,
-     "name": "Crest of Retribution",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Shield",
-     "enchant": "Thorium Spike (20-30)",
-     "enchantId": 1704,
+     "id": 278218,
+     "name": "Rumination",
+     "quality": "EPIC",
+     "itemClass": 2,
+     "subclass": "Sword",
+     "enchant": "Crusader",
+     "enchantId": 1900,
      "set": null,
-     "ilvl": 60,
-     "modelSlot": 14,
-     "modelItem": 12602,
-     "icon": "134965",
-     "display": 23419
+     "ilvl": 70,
+     "modelSlot": 22,
+     "icon": "7957676",
+     "display": 744937
     },
     {
      "slot": "RANGED",
@@ -748,39 +747,12 @@
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6856/172/2398380-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6856/172/2398380-avatar.jpg",
    "spec": {
-    "name": "Protection",
-    "trees": "Protection 32, Fury 15, Arms 4"
+    "name": "Fury",
+    "trees": "Fury 34, Arms 17"
    },
    "talents": [
     {
      "active": true,
-     "name": "Protection",
-     "points": {
-      "Protection": 32,
-      "Fury": 15,
-      "Arms": 4
-     },
-     "taken": {
-      "135462": 5,
-      "135468": 5,
-      "135470": 5,
-      "135488": 4,
-      "135490": 1,
-      "135492": 3,
-      "135493": 5,
-      "135495": 2,
-      "135496": 1,
-      "135497": 1,
-      "135500": 3,
-      "135501": 1,
-      "135502": 2,
-      "135506": 5,
-      "135507": 5,
-      "142602": 3
-     }
-    },
-    {
-     "active": false,
      "name": "Fury",
      "points": {
       "Fury": 34,
@@ -806,6 +778,33 @@
       "135508": 2,
       "135509": 2,
       "145966": 1
+     }
+    },
+    {
+     "active": false,
+     "name": "Protection",
+     "points": {
+      "Protection": 32,
+      "Fury": 15,
+      "Arms": 4
+     },
+     "taken": {
+      "135462": 5,
+      "135468": 5,
+      "135470": 5,
+      "135488": 4,
+      "135490": 1,
+      "135492": 3,
+      "135493": 5,
+      "135495": 2,
+      "135496": 1,
+      "135497": 1,
+      "135500": 3,
+      "135501": 1,
+      "135502": 2,
+      "135506": 5,
+      "135507": 5,
+      "142602": 3
      }
     }
    ],
@@ -931,7 +930,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-30T19:18:19.159Z",
+    "at": "2026-12-31T12:18:42.484Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -1026,18 +1025,19 @@
      },
      {
       "slot": "LEGS",
-      "id": 15062,
-      "name": "Devilsaur Leggings",
-      "quality": "RARE",
+      "id": 278920,
+      "name": "Talusguard Legplates",
+      "quality": "EPIC",
       "itemClass": 4,
-      "subclass": "Leather",
+      "subclass": "Plate",
       "enchant": null,
       "enchantId": null,
-      "set": "Devilsaur Armor (2/2)",
-      "ilvl": 60,
+      "set": null,
+      "ilvl": 65,
       "modelSlot": 7,
-      "icon": "134706",
-      "display": 8160
+      "modelItem": 226868,
+      "icon": "134584",
+      "display": 684213
      },
      {
       "slot": "FEET",
@@ -1048,7 +1048,7 @@
       "subclass": "Plate",
       "enchant": "Speed Increase",
       "enchantId": 8737,
-      "set": "Battlegear of Heroism (1/8)",
+      "set": "Battlegear of Heroism (2/8)",
       "ilvl": 60,
       "modelSlot": 8,
       "icon": "132584",
@@ -1071,18 +1071,19 @@
      },
      {
       "slot": "HANDS",
-      "id": 15063,
-      "name": "Devilsaur Gauntlets",
-      "quality": "RARE",
+      "id": 226870,
+      "name": "Handguards of Heroism",
+      "quality": "EPIC",
       "itemClass": 4,
-      "subclass": "Leather",
-      "enchant": "Strength +10",
-      "enchantId": 8207,
-      "set": "Devilsaur Armor (2/2)",
-      "ilvl": 58,
+      "subclass": "Plate",
+      "enchant": null,
+      "enchantId": null,
+      "set": "Battlegear of Heroism (2/8)",
+      "ilvl": 55,
       "modelSlot": 10,
+      "modelItem": 280028,
       "icon": "132960",
-      "display": 9543
+      "display": 29877
      },
      {
       "slot": "FINGER_1",
@@ -1125,16 +1126,16 @@
      },
      {
       "slot": "TRINKET_2",
-      "id": 13965,
-      "name": "Blackhand's Breadth",
+      "id": 11815,
+      "name": "Hand of Justice",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 63,
-      "icon": "133604"
+      "ilvl": 58,
+      "icon": "133434"
      },
      {
       "slot": "BACK",
@@ -1224,11 +1225,6 @@
     "main": 278227,
     "off": 278218
    },
-   "council": {
-    "had": [
-     11815
-    ]
-   },
    "bisEnchants": {
     "HEAD": {
      "name": "Arcanum of Rapidity"
@@ -1247,8 +1243,7 @@
      "name": "Superior Strength"
     },
     "HANDS": {
-     "name": "Lesser Strength",
-     "differs": true
+     "name": "Lesser Strength"
     },
     "LEGS": {
      "name": "Arcanum of Rapidity"
@@ -1280,7 +1275,7 @@
     "have": 3,
     "of": 17
    },
-   "score": 0.798,
+   "score": 0.7743,
    "sim": "warrior/dps"
   },
   {
@@ -6586,7 +6581,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T11:19:01.770Z",
+    "at": "2026-12-31T12:18:42.484Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -12580,7 +12575,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T11:19:01.771Z",
+    "at": "2026-12-31T12:18:42.484Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16256,7 +16251,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T11:19:01.771Z",
+    "at": "2026-12-31T12:18:42.484Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19378,7 +19373,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T11:19:01.771Z",
+    "at": "2026-12-31T12:18:42.484Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20483,7 +20478,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T11:19:01.771Z",
+    "at": "2026-12-31T12:18:42.484Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23349,7 +23344,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T11:19:01.771Z",
+    "at": "2026-12-31T12:18:42.484Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25040,7 +25035,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T11:19:01.771Z",
+    "at": "2026-12-31T12:18:42.484Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -28386,7 +28381,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T11:19:01.771Z",
+    "at": "2026-12-31T12:18:42.484Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -30330,7 +30325,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T11:19:01.771Z",
+    "at": "2026-12-31T12:18:42.484Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -33872,7 +33867,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T11:19:01.771Z",
+    "at": "2026-12-31T12:18:42.484Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36603,7 +36598,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-31T11:19:01.771Z",
+    "at": "2026-12-31T12:18:42.484Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -38747,7 +38742,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-31T11:19:01.771Z",
+    "at": "2026-12-31T12:18:42.484Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -43693,7 +43688,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T11:19:01.771Z",
+    "at": "2026-12-31T12:18:42.484Z",
     "gear": [
      {
       "slot": "HEAD",
