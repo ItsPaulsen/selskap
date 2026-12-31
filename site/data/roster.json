@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-31T21:18:31.254Z",
- "checkedAt": "2026-12-31T21:18:31.254Z",
+ "updatedAt": "2026-12-31T22:19:10.288Z",
+ "checkedAt": "2026-12-31T22:19:10.288Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -930,7 +930,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T21:18:30.666Z",
+    "at": "2026-12-31T22:19:09.800Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -6587,7 +6587,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T21:18:30.666Z",
+    "at": "2026-12-31T22:19:09.800Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -12611,7 +12611,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T21:18:30.667Z",
+    "at": "2026-12-31T22:19:09.800Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16290,7 +16290,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T21:18:30.667Z",
+    "at": "2026-12-31T22:19:09.800Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19243,11 +19243,41 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/73/6570057-avatar.jpg",
    "spec": {
     "name": "Arcane",
-    "trees": "Arcane 32, Fire 16, Frost 3"
+    "trees": "Arcane 32, Fire 19"
    },
    "talents": [
     {
      "active": true,
+     "name": "Arcane",
+     "points": {
+      "Arcane": 32,
+      "Fire": 19
+     },
+     "taken": {
+      "135316": 1,
+      "135320": 1,
+      "135322": 3,
+      "135323": 2,
+      "135324": 5,
+      "135326": 5,
+      "135327": 2,
+      "135328": 1,
+      "135329": 3,
+      "135330": 5,
+      "135331": 1,
+      "135334": 2,
+      "135336": 1,
+      "135337": 2,
+      "135338": 2,
+      "135339": 2,
+      "135340": 5,
+      "135342": 2,
+      "135343": 5,
+      "145958": 1
+     }
+    },
+    {
+     "active": false,
      "name": "Arcane",
      "points": {
       "Arcane": 32,
@@ -19274,35 +19304,6 @@
       "135342": 2,
       "135343": 5,
       "145958": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Fire",
-     "points": {
-      "Fire": 32,
-      "Arcane": 16,
-      "Frost": 3
-     },
-     "taken": {
-      "135308": 3,
-      "135311": 1,
-      "135312": 3,
-      "135314": 3,
-      "135315": 3,
-      "135316": 1,
-      "135318": 3,
-      "135320": 1,
-      "135324": 5,
-      "135325": 5,
-      "135326": 5,
-      "135327": 2,
-      "135333": 1,
-      "135337": 1,
-      "135339": 2,
-      "135340": 5,
-      "135342": 2,
-      "135343": 5
      }
     }
    ],
@@ -19412,7 +19413,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T21:18:30.667Z",
+    "at": "2026-12-31T22:19:09.801Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20517,7 +20518,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T21:18:30.667Z",
+    "at": "2026-12-31T22:19:09.801Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23391,7 +23392,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T21:18:30.667Z",
+    "at": "2026-12-31T22:19:09.801Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25083,7 +25084,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T21:18:30.667Z",
+    "at": "2026-12-31T22:19:09.801Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -30162,32 +30163,19 @@
     },
     {
      "slot": "FINGER_2",
-     "id": 22339,
-     "name": "Rune Band of Wizardry",
+     "id": 12545,
+     "name": "Eye of Orgrimmar",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133377"
+     "ilvl": 60,
+     "icon": "133347"
     },
     {
      "slot": "TRINKET_1",
-     "id": 272438,
-     "name": "Weakness Analyzer",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 65,
-     "icon": "321487"
-    },
-    {
-     "slot": "TRINKET_2",
      "id": 18467,
      "name": "Royal Seal of Eldre'Thalas",
      "quality": "RARE",
@@ -30198,6 +30186,19 @@
      "set": null,
      "ilvl": 62,
      "icon": "133443"
+    },
+    {
+     "slot": "TRINKET_2",
+     "id": 272438,
+     "name": "Weakness Analyzer",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Miscellaneous",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 65,
+     "icon": "321487"
     },
     {
      "slot": "BACK",
@@ -30245,10 +30246,6 @@
     }
    ],
    "held": {
-    "TRINKET_1": {
-     "id": 11122,
-     "since": "2026-12-30T16:13:42.138Z"
-    },
     "TRINKET_2": {
      "id": 274444,
      "since": "2026-12-30T16:13:42.138Z"
@@ -30386,7 +30383,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T21:18:30.667Z",
+    "at": "2026-12-31T22:19:09.801Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -30536,32 +30533,19 @@
      },
      {
       "slot": "FINGER_2",
-      "id": 22339,
-      "name": "Rune Band of Wizardry",
+      "id": 12545,
+      "name": "Eye of Orgrimmar",
       "quality": "RARE",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 63,
-      "icon": "133377"
+      "ilvl": 60,
+      "icon": "133347"
      },
      {
       "slot": "TRINKET_1",
-      "id": 272438,
-      "name": "Weakness Analyzer",
-      "quality": "RARE",
-      "itemClass": 4,
-      "subclass": "Miscellaneous",
-      "enchant": null,
-      "enchantId": null,
-      "set": null,
-      "ilvl": 65,
-      "icon": "321487"
-     },
-     {
-      "slot": "TRINKET_2",
       "id": 18467,
       "name": "Royal Seal of Eldre'Thalas",
       "quality": "RARE",
@@ -30572,6 +30556,19 @@
       "set": null,
       "ilvl": 62,
       "icon": "133443"
+     },
+     {
+      "slot": "TRINKET_2",
+      "id": 272438,
+      "name": "Weakness Analyzer",
+      "quality": "RARE",
+      "itemClass": 4,
+      "subclass": "Miscellaneous",
+      "enchant": null,
+      "enchantId": null,
+      "set": null,
+      "ilvl": 65,
+      "icon": "321487"
      },
      {
       "slot": "BACK",
@@ -30634,7 +30631,7 @@
     "have": 5,
     "of": 16
    },
-   "score": 0.6946,
+   "score": 0.6918,
    "scoreStandIn": true,
    "sim": "warlock/dps"
   },
@@ -33928,7 +33925,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T21:18:30.667Z",
+    "at": "2026-12-31T22:19:09.801Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36659,7 +36656,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-31T21:18:30.667Z",
+    "at": "2026-12-31T22:19:09.801Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -38803,7 +38800,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-31T21:18:30.667Z",
+    "at": "2026-12-31T22:19:09.801Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -43755,7 +43752,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T21:18:30.667Z",
+    "at": "2026-12-31T22:19:09.801Z",
     "gear": [
      {
       "slot": "HEAD",
