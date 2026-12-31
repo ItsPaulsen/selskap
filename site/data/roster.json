@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-31T16:18:39.569Z",
- "checkedAt": "2026-12-31T16:18:39.569Z",
+ "updatedAt": "2026-12-31T17:19:05.036Z",
+ "checkedAt": "2026-12-31T17:19:05.036Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -930,7 +930,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T16:18:38.928Z",
+    "at": "2026-12-31T17:19:04.275Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -6587,7 +6587,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T16:18:38.928Z",
+    "at": "2026-12-31T17:19:04.275Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -12611,7 +12611,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T16:18:38.928Z",
+    "at": "2026-12-31T17:19:04.275Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16288,7 +16288,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T16:18:38.928Z",
+    "at": "2026-12-31T17:19:04.275Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -19410,7 +19410,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T16:18:38.928Z",
+    "at": "2026-12-31T17:19:04.275Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20273,16 +20273,16 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 13968,
-     "name": "Eye of the Beast",
-     "quality": "RARE",
+     "id": 2820,
+     "name": "Nifty Stopwatch",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133441"
+     "ilvl": 50,
+     "icon": "134376"
     },
     {
      "slot": "BACK",
@@ -20329,16 +20329,45 @@
      "icon": "135469"
     }
    ],
-   "ilvl": 65,
+   "ilvl": 64,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6842/125/10510205-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6842/125/10510205-avatar.jpg",
    "spec": {
-    "name": "Arcane",
-    "trees": "Arcane 32, Fire 16, Frost 3"
+    "name": "Frost",
+    "trees": "Frost 33, Arcane 18"
    },
    "talents": [
     {
      "active": true,
+     "name": "Frost",
+     "points": {
+      "Frost": 33,
+      "Arcane": 18
+     },
+     "taken": {
+      "135292": 1,
+      "135294": 2,
+      "135295": 3,
+      "135296": 1,
+      "135297": 1,
+      "135298": 3,
+      "135299": 1,
+      "135300": 2,
+      "135301": 3,
+      "135302": 3,
+      "135306": 3,
+      "135307": 5,
+      "135309": 5,
+      "135332": 3,
+      "135333": 3,
+      "135337": 3,
+      "135340": 5,
+      "135342": 2,
+      "135345": 2
+     }
+    },
+    {
+     "active": false,
      "name": "Arcane",
      "points": {
       "Arcane": 32,
@@ -20365,35 +20394,6 @@
       "135342": 2,
       "135343": 5,
       "145958": 1
-     }
-    },
-    {
-     "active": false,
-     "name": "Frost",
-     "points": {
-      "Frost": 33,
-      "Arcane": 18
-     },
-     "taken": {
-      "135292": 1,
-      "135294": 2,
-      "135295": 3,
-      "135296": 1,
-      "135297": 1,
-      "135298": 3,
-      "135299": 1,
-      "135300": 2,
-      "135301": 3,
-      "135302": 3,
-      "135306": 3,
-      "135307": 5,
-      "135309": 5,
-      "135332": 3,
-      "135333": 3,
-      "135337": 3,
-      "135340": 5,
-      "135342": 2,
-      "135345": 2
      }
     }
    ],
@@ -20515,7 +20515,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T16:18:38.928Z",
+    "at": "2026-12-31T17:19:04.275Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20704,16 +20704,16 @@
      },
      {
       "slot": "TRINKET_2",
-      "id": 13968,
-      "name": "Eye of the Beast",
-      "quality": "RARE",
+      "id": 2820,
+      "name": "Nifty Stopwatch",
+      "quality": "UNCOMMON",
       "itemClass": 4,
       "subclass": "Miscellaneous",
       "enchant": null,
       "enchantId": null,
       "set": null,
-      "ilvl": 63,
-      "icon": "133441"
+      "ilvl": 50,
+      "icon": "134376"
      },
      {
       "slot": "BACK",
@@ -21542,46 +21542,46 @@
    "gear": [
     {
      "slot": "HEAD",
-     "id": 278432,
-     "name": "Helm of the Empty Vessel",
-     "quality": "EPIC",
+     "id": 276434,
+     "name": "Black Guard Skullcap",
+     "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
-     "enchant": "Haste +1%",
-     "enchantId": 2543,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 68,
+     "ilvl": 60,
      "modelSlot": 1,
-     "icon": "133111",
-     "display": 741965
+     "icon": "133120",
+     "display": 27042
     },
     {
      "slot": "NECK",
-     "id": 15411,
-     "name": "Mark of Fordring",
+     "id": 17707,
+     "name": "Gemshard Heart",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 63,
-     "icon": "133440"
+     "ilvl": 54,
+     "icon": "135227"
     },
     {
      "slot": "SHOULDER",
-     "id": 16729,
-     "name": "Lightforge Spaulders",
+     "id": 14548,
+     "name": "Royal Cap Spaulders",
      "quality": "RARE",
      "itemClass": 4,
-     "subclass": "Plate",
+     "subclass": "Mail",
      "enchant": null,
      "enchantId": null,
-     "set": "Lightforge Armor (1/8)",
-     "ilvl": 60,
+     "set": null,
+     "ilvl": 62,
      "modelSlot": 3,
-     "icon": "135041",
-     "display": 29971
+     "icon": "135042",
+     "display": 11170
     },
     {
      "slot": "SHIRT",
@@ -21600,33 +21600,33 @@
     },
     {
      "slot": "CHEST",
-     "id": 276739,
-     "name": "Cutthroat Chestguard",
-     "quality": "RARE",
-     "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Spell Power +5 and Armor +32",
-     "enchantId": 8489,
-     "set": null,
-     "ilvl": 54,
-     "modelSlot": 5,
-     "icon": "132747",
-     "display": 2968
-    },
-    {
-     "slot": "WAIST",
-     "id": 226971,
-     "name": "Soulforge Belt",
+     "id": 276399,
+     "name": "Plate of the Scarlet Bastion",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Soulforge Armor (2/8)",
+     "set": null,
+     "ilvl": 60,
+     "modelSlot": 5,
+     "icon": "132744",
+     "display": 741558
+    },
+    {
+     "slot": "WAIST",
+     "id": 226978,
+     "name": "Soulforge Cord",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Plate",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Soulforge Armor (3/8)",
      "ilvl": 65,
      "modelSlot": 6,
      "icon": "132500",
-     "display": 684404
+     "display": 34520
     },
     {
      "slot": "LEGS",
@@ -21645,61 +21645,61 @@
     },
     {
      "slot": "FEET",
-     "id": 22240,
-     "name": "Greaves of Withering Despair",
-     "quality": "RARE",
+     "id": 278253,
+     "name": "Fallen Grove Sabatons",
+     "quality": "EPIC",
      "itemClass": 4,
-     "subclass": "Mail",
-     "enchant": "Spell Power +5 and Armor +32",
-     "enchantId": 8489,
+     "subclass": "Plate",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 53,
+     "ilvl": 65,
      "modelSlot": 8,
-     "icon": "132547",
-     "display": 30557
+     "icon": "132586",
+     "display": 741958
     },
     {
      "slot": "WRIST",
-     "id": 280211,
-     "name": "Bracers of Borrowed Power",
-     "quality": "EPIC",
+     "id": 226977,
+     "name": "Soulforge Bindings",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "+16 Spell Power",
-     "enchantId": 7665,
-     "set": null,
-     "ilvl": 72,
+     "enchant": null,
+     "enchantId": null,
+     "set": "Soulforge Armor (3/8)",
+     "ilvl": 65,
      "modelSlot": 9,
-     "icon": "7699052",
-     "display": 741951
+     "icon": "132613",
+     "display": 34522
     },
     {
      "slot": "HANDS",
-     "id": 226975,
-     "name": "Soulforge Gauntlets",
+     "id": 226982,
+     "name": "Soulforge Fists",
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": "Strength +10",
-     "enchantId": 8207,
-     "set": "Soulforge Armor (2/8)",
+     "enchant": null,
+     "enchantId": null,
+     "set": "Soulforge Armor (3/8)",
      "ilvl": 55,
      "modelSlot": 10,
      "icon": "132953",
-     "display": 684400
+     "display": 34523
     },
     {
      "slot": "FINGER_1",
-     "id": 19325,
-     "name": "Don Julio's Band",
-     "quality": "EPIC",
+     "id": 11979,
+     "name": "Peridot Circle of the Elder",
+     "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "icon": "133377"
+     "ilvl": 61,
+     "icon": "133356"
     },
     {
      "slot": "FINGER_2",
@@ -21716,65 +21716,79 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 2820,
-     "name": "Nifty Stopwatch",
+     "id": 270225,
+     "name": "Jewel of the Guard Captain",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 50,
-     "icon": "134376"
+     "ilvl": 51,
+     "icon": "134891"
     },
     {
      "slot": "TRINKET_2",
-     "id": 11815,
-     "name": "Hand of Justice",
+     "id": 280074,
+     "name": "Scalding Flamehoof",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 58,
-     "icon": "133434"
+     "ilvl": 62,
+     "icon": "134060"
     },
     {
      "slot": "BACK",
-     "id": 278514,
-     "name": "Shroud of Bygone Thrones",
-     "quality": "EPIC",
+     "id": 19121,
+     "name": "Deep Woodlands Cloak",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 65,
+     "ilvl": 51,
      "modelSlot": 16,
-     "icon": "7672669",
-     "display": 744079
+     "icon": "133769",
+     "display": 31632
     },
     {
      "slot": "MAIN_HAND",
-     "id": 19323,
-     "name": "The Unstoppable Force",
-     "quality": "EPIC",
+     "id": 15239,
+     "name": "Felstone Reaver of the Hierophant",
+     "quality": "UNCOMMON",
      "itemClass": 2,
-     "subclass": "Mace",
-     "enchant": "Crusader",
-     "enchantId": 1900,
+     "subclass": "Axe",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 60,
-     "twoHand": true,
-     "modelSlot": 17,
-     "icon": "133050",
-     "display": 31817
+     "ilvl": 61,
+     "modelSlot": 21,
+     "icon": "132401",
+     "display": 28523
+    },
+    {
+     "slot": "OFF_HAND",
+     "id": 14528,
+     "name": "Rattlecage Buckler",
+     "quality": "RARE",
+     "itemClass": 4,
+     "subclass": "Shield",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 62,
+     "modelSlot": 14,
+     "icon": "134948",
+     "display": 25138
     },
     {
      "slot": "TABARD",
-     "id": 272449,
-     "name": "Scout's Tabard",
+     "id": 19031,
+     "name": "Frostwolf Battle Tabard",
      "quality": "COMMON",
      "itemClass": 4,
      "subclass": "Miscellaneous",
@@ -21783,55 +21797,20 @@
      "set": null,
      "ilvl": 20,
      "modelSlot": 19,
-     "icon": "134473",
-     "display": 748879
+     "icon": "135026",
+     "display": 31527
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 274444,
-     "since": "2026-12-29T23:17:38.169Z"
-    }
-   },
    "ilvl": 60,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/145/7862929-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/145/7862929-avatar.jpg",
    "spec": {
-    "name": "Retribution",
-    "trees": "Retribution 31, Holy 12, Protection 8"
+    "name": "Holy",
+    "trees": "Holy 31, Retribution 13, Protection 7"
    },
    "talents": [
     {
      "active": true,
-     "name": "Retribution",
-     "points": {
-      "Retribution": 31,
-      "Holy": 12,
-      "Protection": 8
-     },
-     "taken": {
-      "134826": 1,
-      "134827": 5,
-      "134829": 5,
-      "135163": 3,
-      "135222": 1,
-      "135223": 3,
-      "135224": 1,
-      "135226": 1,
-      "135227": 3,
-      "135229": 2,
-      "135230": 1,
-      "135231": 3,
-      "135233": 3,
-      "135234": 2,
-      "135235": 2,
-      "135236": 5,
-      "142634": 5,
-      "145961": 5
-     }
-    },
-    {
-     "active": false,
      "name": "Holy",
      "points": {
       "Holy": 31,
@@ -21858,6 +21837,35 @@
       "142623": 2,
       "142625": 2,
       "145962": 2
+     }
+    },
+    {
+     "active": false,
+     "name": "Retribution",
+     "points": {
+      "Retribution": 31,
+      "Holy": 12,
+      "Protection": 8
+     },
+     "taken": {
+      "134826": 1,
+      "134827": 5,
+      "134829": 5,
+      "135163": 3,
+      "135222": 1,
+      "135223": 3,
+      "135224": 1,
+      "135226": 1,
+      "135227": 3,
+      "135229": 2,
+      "135230": 1,
+      "135231": 3,
+      "135233": 3,
+      "135234": 2,
+      "135235": 2,
+      "135236": 5,
+      "142634": 5,
+      "145961": 5
      }
     }
    ],
@@ -23381,7 +23389,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T16:18:38.928Z",
+    "at": "2026-12-31T17:19:04.275Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25073,7 +25081,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T16:18:38.928Z",
+    "at": "2026-12-31T17:19:04.275Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -30357,7 +30365,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T16:18:38.928Z",
+    "at": "2026-12-31T17:19:04.275Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -33899,7 +33907,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T16:18:38.928Z",
+    "at": "2026-12-31T17:19:04.276Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36630,7 +36638,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-31T16:18:38.928Z",
+    "at": "2026-12-31T17:19:04.276Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -38774,7 +38782,7 @@
     ]
    },
    "roleGear": {
-    "at": "2026-12-31T16:18:38.928Z",
+    "at": "2026-12-31T17:19:04.276Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -43726,7 +43734,7 @@
     }
    },
    "roleGear": {
-    "at": "2026-12-31T16:18:38.928Z",
+    "at": "2026-12-31T17:19:04.276Z",
     "gear": [
      {
       "slot": "HEAD",
