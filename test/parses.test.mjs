@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tierParses } from '../scripts/parses.mjs';
+import { query, tierParses } from '../scripts/parses.mjs';
 
 const raid = { id: 1, name: 'Hyjal Summit', bosses: [{ id: 10, name: 'Rage Winterchill' }, { id: 11, name: 'Archimonde' }] };
 const members = [{ name: 'Ekta', slug: 'ekta' }];
@@ -66,4 +66,40 @@ test('a tank or healer keeps their role, and last run in another role isn\'t kep
   assert.deepEqual(tank.best, [60, null]);
   // Same role, fewer kills: last run's stays
   assert.deepEqual(tierParses(raid, members, { ekta: ranked([60, null]) }, { ekta: tank, x: 1 }, {}, { ekta: 'tank' }).ekta, tank);
+});
+
+// Warcraft Logs out of database points, resetting in resetIn seconds (null: it doesn't say)
+function outOfPoints(t, resetIn, { after = { ok: true } } = {}) {
+  const waits = [];
+  let asked = 0;
+  t.mock.method(console, 'log', () => {});
+  t.mock.method(globalThis, 'setTimeout', (fn, ms) => { waits.push(ms); queueMicrotask(fn); });
+  t.mock.method(globalThis, 'fetch', async (url, { body }) => {
+    const spent = { data: { x: null }, errors: [{ message: 'no database points remaining' }] };
+    if (JSON.parse(body).query.includes('pointsResetIn')) return Response.json(resetIn == null ? spent : { data: { rateLimitData: { pointsResetIn: resetIn } } });
+    asked += 1;
+    return Response.json(asked > 1 && after ? { data: after } : spent);
+  });
+  return { waits, asked: () => asked };
+}
+
+test('out of points just before the reset: waits for it and asks again', async (t) => {
+  const wcl = outOfPoints(t, 13);
+  assert.deepEqual(await query('https://wcl.test', 'token', '{ x }'), { ok: true });
+  assert.deepEqual(wcl.waits, [18000]);
+});
+
+test('out of points with the reset far off, or unknown: no wait', async (t) => {
+  for (const resetIn of [56 * 60, null]) {
+    const wcl = outOfPoints(t, resetIn);
+    await assert.rejects(query('https://wcl.test', 'token', '{ x }'), /points remaining/);
+    assert.deepEqual([wcl.waits, wcl.asked()], [[], 1]);
+    t.mock.restoreAll();
+  }
+});
+
+test('still out of points after the wait: asks once more only', async (t) => {
+  const wcl = outOfPoints(t, 0, { after: null });
+  await assert.rejects(query('https://wcl.test', 'token', '{ x }'), /points remaining/);
+  assert.deepEqual([wcl.waits, wcl.asked()], [[5000], 2]);
 });

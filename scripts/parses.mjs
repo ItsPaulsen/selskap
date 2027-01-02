@@ -41,16 +41,39 @@ export async function getToken(id, secret) {
   return (await res.json()).access_token;
 }
 
-// The hour's points are used up (every query costs points, 3600 an hour on a free
-// client): waiting a few seconds won't help, so the run stops asking
+// The hour's points are used up: the API's own (rateLimitData), or the "database points", a
+// budget of its own that it doesn't tell, which runs out first (at some 200 of the 1000 API
+// points). Unless the reset is close (query), the run stops asking
 class RateLimited extends Error {}
 
+// How long a run waits for the points to reset. The hourly fetch often starts seconds before
+// the hour since the last one is up, and would otherwise get nothing until the next
+const MAX_RESET_WAIT = 180; // seconds
+const RESET_MARGIN = 5;
+
+// One GraphQL request (request, below). Out of points with the reset close: waits for it and
+// asks once more
+export async function query(url, token, body) {
+  try {
+    return await request(url, token, body);
+  } catch (err) {
+    if (!(err instanceof RateLimited)) throw err;
+    // Costs no database points, so it answers when they're out; if it doesn't, no wait
+    const limits = await request(url, token, '{ rateLimitData { pointsResetIn } }').catch(() => null);
+    const left = limits?.rateLimitData?.pointsResetIn;
+    if (left == null || left > MAX_RESET_WAIT) throw err;
+    console.log(`${err.message}; waiting ${left + RESET_MARGIN} s for the reset.`);
+    await new Promise((r) => setTimeout(r, (left + RESET_MARGIN) * 1000));
+    return request(url, token, body);
+  }
+}
+
 // One GraphQL request. Server errors and dropped connections get a few more tries (1s,
-// 2s, ... apart), as with the Battle.net API; a rate limit ends the run's lookups.
-export async function query(url, token, body, attempt = 1) {
+// 2s, ... apart), as with the Battle.net API; a rate limit is query's to handle.
+async function request(url, token, body, attempt = 1) {
   const retry = async () => {
     await new Promise((r) => setTimeout(r, 1000 * attempt));
-    return query(url, token, body, attempt + 1);
+    return request(url, token, body, attempt + 1);
   };
   let res;
   try {
@@ -68,7 +91,7 @@ export async function query(url, token, body, attempt = 1) {
   if (!res.ok) throw new Error(`Warcraft Logs query failed with status ${res.status}`);
   const json = await res.json();
   // Out of points shows as an error per field, with the fields null in data (which would
-  // read as no parses): also the end of this run's lookups
+  // read as no parses)
   const spent = json.errors?.find((e) => /points remaining/i.test(e.message));
   if (spent) throw new RateLimited(`Warcraft Logs: ${spent.message}`);
   if (json.errors?.length && !json.data) throw new Error(`Warcraft Logs: ${json.errors[0].message}`);
