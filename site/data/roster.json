@@ -1,6 +1,6 @@
 {
- "updatedAt": "2027-01-02T14:17:49.647Z",
- "checkedAt": "2027-01-02T14:17:49.647Z",
+ "updatedAt": "2027-01-02T14:36:52.223Z",
+ "checkedAt": "2027-01-02T14:36:52.223Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -930,7 +930,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T14:17:49.134Z",
+    "at": "2027-01-02T14:36:51.421Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -3031,7 +3031,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Lightforge Armor (2/8)",
+     "set": "Lightforge Armor (1/8)",
      "ilvl": 63,
      "modelSlot": 5,
      "modelItem": 250540,
@@ -3040,15 +3040,15 @@
     },
     {
      "slot": "WAIST",
-     "id": 16723,
-     "name": "Lightforge Belt",
+     "id": 226971,
+     "name": "Soulforge Belt",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Lightforge Armor (2/8)",
-     "ilvl": 58,
+     "set": "Soulforge Armor (3/8)",
+     "ilvl": 65,
      "modelSlot": 6,
      "modelItem": 14950,
      "icon": "132500",
@@ -3095,7 +3095,7 @@
      "subclass": "Plate",
      "enchant": null,
      "enchantId": null,
-     "set": "Soulforge Armor (1/8)",
+     "set": "Soulforge Armor (3/8)",
      "ilvl": 65,
      "modelSlot": 9,
      "icon": "132613",
@@ -3103,18 +3103,18 @@
     },
     {
      "slot": "HANDS",
-     "id": 280028,
-     "name": "Heartflame Gauntlets",
-     "quality": "RARE",
+     "id": 226975,
+     "name": "Soulforge Gauntlets",
+     "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
-     "set": null,
-     "ilvl": 63,
+     "enchant": "Strength +7",
+     "enchantId": 927,
+     "set": "Soulforge Armor (3/8)",
+     "ilvl": 55,
      "modelSlot": 10,
      "modelItem": 226975,
-     "icon": "132964",
+     "icon": "132953",
      "display": 684400
     },
     {
@@ -3184,19 +3184,19 @@
     },
     {
      "slot": "MAIN_HAND",
-     "id": 11809,
-     "name": "Flame Wrath",
+     "id": 13285,
+     "name": "The Blackrock Slicer",
      "quality": "RARE",
      "itemClass": 2,
-     "subclass": "Polearm",
+     "subclass": "Axe",
      "enchant": "Crusader",
      "enchantId": 1900,
      "set": null,
-     "ilvl": 56,
+     "ilvl": 58,
      "twoHand": true,
      "modelSlot": 17,
      "modelItem": 286408,
-     "icon": "135124",
+     "icon": "135581",
      "display": 752521
     },
     {
@@ -6601,7 +6601,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T14:17:49.134Z",
+    "at": "2027-01-02T14:36:51.421Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -12695,7 +12695,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T14:17:49.134Z",
+    "at": "2027-01-02T14:36:51.421Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16388,7 +16388,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T14:17:49.134Z",
+    "at": "2027-01-02T14:36:51.421Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20612,7 +20612,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T14:17:49.134Z",
+    "at": "2027-01-02T14:36:51.421Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23472,7 +23472,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T14:17:49.134Z",
+    "at": "2027-01-02T14:36:51.422Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25179,7 +25179,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T14:17:49.134Z",
+    "at": "2027-01-02T14:36:51.422Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -27169,7 +27169,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T14:17:49.134Z",
+    "at": "2027-01-02T14:36:51.422Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -28568,7 +28568,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T14:17:49.134Z",
+    "at": "2027-01-02T14:36:51.422Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -31856,6 +31856,7 @@
    },
    "council": {
     "had": [
+     18405,
      272438
     ]
    },
@@ -31871,7 +31872,7 @@
     "OFF_HAND"
    ],
    "bis": {
-    "have": 3,
+    "have": 4,
     "of": 16
    },
    "score": 0.7195,
@@ -34048,7 +34049,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T14:17:49.134Z",
+    "at": "2027-01-02T14:36:51.422Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36784,7 +36785,7 @@
     ]
    },
    "roleGear": {
-    "at": "2027-01-02T14:17:49.134Z",
+    "at": "2027-01-02T14:36:51.422Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -39278,7 +39279,7 @@
     ]
    },
    "roleGear": {
-    "at": "2027-01-02T14:17:49.134Z",
+    "at": "2027-01-02T14:36:51.422Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -44242,7 +44243,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T14:17:49.134Z",
+    "at": "2027-01-02T14:36:51.422Z",
     "gear": [
      {
       "slot": "HEAD",
