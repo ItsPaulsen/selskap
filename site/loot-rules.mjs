@@ -40,7 +40,7 @@ export function lastReset(region, now) {
 // (user, 2026-12-19: Brus Pulver isn't in raid team 1), and one on it counts whatever their rank
 // in the game (user, 2026-12-28: Shrouded Vanish)
 export const tracked = (members, config) => members.filter((m) => atMaxLevel(m, config)
-  && (config.raidTeam ? config.raidTeam.includes(m.name) && Boolean(m.gear) : isRaider(m, config.gearMinLevel)))
+  && (config.raidTeam ? config.raidTeam.includes(m.name) && Boolean(m.gear) : isRaider(m, config)))
   .map((m) => { const saved = outOfRoleGear(m, config); return saved ? { ...m, gear: saved.gear } : m; });
 
 // Whether an item is out in the game yet. WoWSims has every phase's items, the old raids' loot
@@ -723,13 +723,14 @@ export function parseEdits(edits = {}) {
 }
 
 // config.json as the front page reads BiS lists (its %, enchant hints and BiS sheet), not by the
-// Loot Council's own choices (user, 2026-12-19): everyone on the raider ranks (not only raidTeam),
+// Loot Council's own choices (user, 2026-12-19): everyone on the raider ranks, and raidTeam's too (pageTeam),
 // and every raid's loot (not only the council's: Barrow Deeps', its tier tokens), so a list with
 // Barrow Deeps items counts as a raid list here too. Shared by the fetch and the page, so the
 // list shown is the one the % is against
 export const pageConfig = (config) => ({
   ...config,
   raidTeam: undefined,
+  pageTeam: config.raidTeam,
   raidZones: (config.raidZones || []).map((z) => (typeof z === 'object' ? { ...z, loot: true } : z)),
 });
 

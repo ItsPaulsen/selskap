@@ -41,7 +41,7 @@ export function updateFame(previous, members, raid, pastRaids, events, cfg, at) 
   };
 
   const dinged = events.filter((e) => e.type === 'max' && (!previous?.fame || e.at === at)
-    && bySlug.has(e.slug) && isRaider(bySlug.get(e.slug), cfg.gearMinLevel)
+    && bySlug.has(e.slug) && isRaider(bySlug.get(e.slug), cfg)
     && !before.race.some((r) => r.slug === e.slug));
   const race = placed(
     [...before.race.map((r) => ({ ...r, ...who(r.slug, r) })), ...dinged.map((e) => ({ ...who(e.slug, e), at: reachedAt(e) }))],

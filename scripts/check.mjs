@@ -144,7 +144,7 @@ if (!WCL_CLIENT_ID || !WCL_CLIENT_SECRET || !cfg.warcraftlogs) {
 if (members.length) {
   console.log('');
   // The fetch only has gear from gearMinLevel up; the site lists raiders with gear
-  const listed = members.filter((m) => isRaider({ ...m, gear: true }, cfg.gearMinLevel));
+  const listed = members.filter((m) => isRaider({ ...m, gear: true }, cfg));
   info(`With gearMinLevel ${cfg.gearMinLevel}: ${listed.length} raider(s) listed${listed.length ? '' : ' (set gearMinLevel to 1 while everyone is levelling)'}`);
   if (listed.length) {
     info(levelling(listed.map((m) => ({ ...m, gear: true })), cfg)

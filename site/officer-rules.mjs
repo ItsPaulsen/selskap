@@ -112,11 +112,14 @@ export function needsEnchant(item, slots = ENCHANTABLE, classId = null) {
   return !item.enchant;
 }
 
-// The raid team: from gearMinLevel up, with gear (Blizzard has none for long-gone characters)
-export const isRaider = (m, gearMinLevel) => m.level >= (gearMinLevel || 60) && Boolean(m.gear) && m.rank <= RAIDER_MAX_RANK;
+// The raiders: from gearMinLevel up, with gear (Blizzard has none for long-gone characters), on the
+// raider ranks or named in config.json's raidTeam whatever their rank (user, 2027-01-02: Shrouded
+// Vanish). pageTeam: the same names, where raidTeam is left out (loot-rules.mjs pageConfig)
+export const isRaider = (m, config) => m.level >= (config.gearMinLevel || 60) && Boolean(m.gear)
+  && (m.rank <= RAIDER_MAX_RANK || Boolean((config.raidTeam || config.pageTeam)?.includes(m.name)));
 // Who the front page lists: the raiders but those config.json's notShown names (user, 2027-01-02:
 // Brus Pulver, a raider rank who isn't on the raid team)
-export const isShown = (m, config) => isRaider(m, config.gearMinLevel) && !config.notShown?.includes(m.name);
+export const isShown = (m, config) => isRaider(m, config) && !config.notShown?.includes(m.name);
 // Gear only counts at max level: nobody enchants levelling gear, so the enchant tile skips
 // them (config.maxLevel)
 export const atMaxLevel = (m, config) => m.level >= (config.maxLevel || 60);
@@ -125,7 +128,7 @@ export const isStale = (o, now) => Boolean(o.lastLogin) && o.lastLogin < now - S
 // While levelling: fewer than a raid (config.raidSize) of the raid team at max level, as in a
 // new game where everyone starts at level 1. The page's sort menu and the officer tiles go by it
 export const levelling = (members, config) =>
-  members.filter((m) => isRaider(m, config.gearMinLevel) && atMaxLevel(m, config)).length < (config.raidSize || 20);
+  members.filter((m) => isRaider(m, config) && atMaxLevel(m, config)).length < (config.raidSize || 20);
 
 // Who each tile counts. ctx: { config, now }
 export const OFFICER_RULES = {

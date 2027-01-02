@@ -273,7 +273,7 @@ export async function updateOfficerData(members, logins, dataDir, config, loot =
     // those the tile counts (max-level raiders), to keep the file small. What they wear now,
     // as the fetch keeps it (scripts/gear.mjs keepRealGear: a fishing pole, a PvP trinket or
     // a short swap to much lower gear shows the real gear instead)
-    if (isRaider(m, config.gearMinLevel) && atMaxLevel(m, config)) row.unenchanted = m.gear
+    if (isRaider(m, config) && atMaxLevel(m, config)) row.unenchanted = m.gear
       .filter((g) => GEAR_SLOTS.includes(g.slot) && needsEnchant(g, slotsOf(m), m.classId))
       .sort((a, b) => GEAR_SLOTS.indexOf(a.slot) - GEAR_SLOTS.indexOf(b.slot))
       .map(({ slot, id, name, quality, icon }) => ({ slot, id, name, quality, icon }));

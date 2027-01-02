@@ -178,3 +178,15 @@ test("max level's minute never goes before someone already logged (that race is 
   const [e] = newEvents(logged, [member({ name: 'Bjarn', slug: 'bjarn' })], raid, cfg, at, [], { bjarn: '2026-11-10T16:59:00.000Z' });
   assert.equal(e.reached, '2026-11-10T17:17:00.000Z');
 });
+
+test("on the raid team by name, not by rank: their old parses aren't news the first time, new ones are", () => {
+  const team = { ...cfg, raidTeam: ['Ekta'] };
+  const low = (parses) => member({ rank: 4, ...(parses && { parses }) });
+  const first = { avg: 97, best: [100, 94], kills: [3, 3] };
+  assert.deepEqual(newEvents(roster([low()]), [low(first)], raid, team, at), []);
+  const next = { avg: 98.2, best: [100, 100], kills: [4, 4] };
+  assert.deepEqual(newEvents(roster([low(first)]), [low(next)], raid, team, at).map((e) => [e.type, e.value]), [['avg', 98.2], ['boss', 100]]);
+  // On a raider rank the first parses are news, as before; on neither, nothing is
+  assert.equal(newEvents(roster([member()]), [member({ parses: first })], raid, cfg, at).length, 2);
+  assert.deepEqual(newEvents(roster([low(first)]), [low(next)], raid, cfg, at), []);
+});

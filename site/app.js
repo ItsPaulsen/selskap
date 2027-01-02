@@ -61,7 +61,7 @@ const lacksEnchant = (st, item) => st.enchants && needsEnchant(item, st.slots, s
 // default
 const enchantable = (m) => m.enchantSlots || data?.enchantSlots || ENCHANTABLE;
 
-// Only the raid team for now (the Raiders / Max level tabs were removed); see officer-rules.mjs
+// Only the raiders (the Raiders / Max level tabs were removed); see officer-rules.mjs
 const inView = (m) => isShown(m, rulesConfig());
 
 // Everything except the class filter: the view, the search and the enchant sort.
@@ -988,7 +988,7 @@ function useRoster(next) {
 
   document.title = data.guild.name;
   $('#guild-name').textContent = data.guild.name;
-  // Who the list holds (ranks 0 to RAIDER_MAX_RANK, so the rest know why they're missing),
+  // Who the list holds (ranks 0 to RAIDER_MAX_RANK and the raid team, so the rest know why they're missing),
   // then, in Norwegian, "Oppdatert 29. sep. kl. 12:31"
   const at = new Date(data.updatedAt);
   const day = at.toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });

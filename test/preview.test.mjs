@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { characterPreview } from '../api/_preview.mjs';
 import { isShown } from '../site/officer-rules.mjs';
+import { pageConfig } from '../site/loot-rules.mjs';
 
 const html = await fs.readFile(new URL('../site/index.html', import.meta.url), 'utf8');
 const config = { maxLevel: 60 };
@@ -60,4 +61,14 @@ test("config.json's notShown: a raider the page doesn't list has no preview eith
   assert.equal(isShown(member(), { ...hide, gearMinLevel: 60 }), true);
   assert.equal(characterPreview(html, roster(brus), hide, 'brus-pulver', 'u'), null);
   assert.ok(characterPreview(html, roster(brus), config, 'brus-pulver', 'u'));
+});
+
+test('on the raid team: listed whatever their rank; others need a raider rank', () => {
+  const low = member({ name: 'Shrouded Vanish', slug: 'shrouded-vanish', rank: 4 });
+  const team = { ...config, gearMinLevel: 60, raidTeam: ['Shrouded Vanish'] };
+  assert.equal(isShown(low, team), true);
+  assert.equal(isShown(low, pageConfig(team)), true);
+  assert.equal(isShown(low, { ...team, raidTeam: [] }), false);
+  assert.equal(isShown(member(), team), true);
+  assert.ok(characterPreview(html, roster(low), team, 'shrouded-vanish', 'u'));
 });

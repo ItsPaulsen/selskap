@@ -316,7 +316,7 @@ let wclStore = { kills: {}, fights: {} };
 if (previous?.source === source) {
   try { wclStore = JSON.parse(await fs.readFile(wclFile, 'utf8')); } catch { /* none yet */ }
 }
-const wcl = await fetchParses(members.filter((m) => isRaider(m, cfg.gearMinLevel)), cfg, lastParses, {
+const wcl = await fetchParses(members.filter((m) => isRaider(m, cfg)), cfg, lastParses, {
   refreshPast: previous?.checkedAt?.slice(0, 10) !== today,
   store: wclStore,
 });

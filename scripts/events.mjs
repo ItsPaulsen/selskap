@@ -26,7 +26,7 @@
 // track. Parses are only looked up for the raid team, so a character joining it with a 100
 // from before isn't news either.
 
-import { isRaider } from '../site/officer-rules.mjs';
+import { isRaider, RAIDER_MAX_RANK } from '../site/officer-rules.mjs';
 
 export const AVG_EVENT = 95;
 export const MILESTONES = [10, 20, 30, 40, 50];
@@ -85,7 +85,7 @@ export function newEvents(previous, members, raid, cfg, at, pastRaids = [], reac
   // The milestones still up for grabs: nobody on last run's raid team had reached them (so
   // switching games with everyone at 40 hands out none of 10 to 40), and none is logged yet.
   // Max level likewise, for the first to get there
-  const lastTop = Math.max(0, ...previous.members.filter((m) => isRaider(m, cfg.gearMinLevel)).map((m) => m.level));
+  const lastTop = Math.max(0, ...previous.members.filter((m) => isRaider(m, cfg)).map((m) => m.level));
   const taken = new Set((previous.events || []).filter((e) => e.type === 'first').map((e) => e.level));
   const open = MILESTONES.filter((level) => level > lastTop && !taken.has(level));
   const maxOpen = lastTop < max && !(previous.events || []).some((e) => e.type === 'max' && e.first);
@@ -97,7 +97,7 @@ export function newEvents(previous, members, raid, cfg, at, pastRaids = [], reac
     return t ? (t < lastMax ? lastMax : t) : null;
   };
   // With times, only the earliest of this run's raiders at max is first (equals both)
-  const crossing = members.filter((m) => before.get(m.slug)?.level < max && m.level >= max && isRaider(m, cfg.gearMinLevel));
+  const crossing = members.filter((m) => before.get(m.slug)?.level < max && m.level >= max && isRaider(m, cfg));
   const earliest = crossing.map((m) => when(m.slug) ?? at).sort()[0];
   for (const m of members) {
     const was = before.get(m.slug);
@@ -105,12 +105,15 @@ export function newEvents(previous, members, raid, cfg, at, pastRaids = [], reac
     const who = { slug: m.slug, name: m.name };
     if (was.level < max && m.level >= max) {
       const t = when(m.slug);
-      const first = maxOpen && isRaider(m, cfg.gearMinLevel) && (t ?? at) === earliest;
+      const first = maxOpen && isRaider(m, cfg) && (t ?? at) === earliest;
       add({ type: 'max', ...who, ...(t && { reached: t }), ...(first && { first: true }) });
     }
     // Crossed in this run, so someone joining the raid team at 35 doesn't take 10 to 30
-    if (isRaider(m, cfg.gearMinLevel)) for (const level of open) if (was.level < level && m.level >= level) add({ type: 'first', ...who, level });
-    if (!isRaider(was, cfg.gearMinLevel)) continue;
+    if (isRaider(m, cfg)) for (const level of open) if (was.level < level && m.level >= level) add({ type: 'first', ...who, level });
+    if (!isRaider(was, cfg)) continue;
+    // On the raid team by name only, and no parses last run: the fetch hadn't asked for theirs yet,
+    // so what it finds first is old, not news (user, 2027-01-02: Shrouded Vanish)
+    if (was.rank > RAIDER_MAX_RANK && !was.parses && !Object.keys(was.pastParses || {}).length) continue;
     for (const t of season) {
       const now = t.of(m);
       if (!now) continue;

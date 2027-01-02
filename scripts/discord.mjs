@@ -69,7 +69,7 @@ async function post(webhook, body) {
 
 // A made-up run from the real roster, one event of each kind, to see how it looks
 function sample(roster) {
-  const raiders = roster.members.filter((m) => isRaider(m, roster.gearMinLevel));
+  const raiders = roster.members.filter((m) => isRaider(m, roster));
   const [a, b, c, d] = [0, 1, 2, 3].map((i) => raiders[i % raiders.length]);
   const who = (m) => ({ slug: m.slug, name: m.name });
   return [
