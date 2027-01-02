@@ -4,11 +4,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, givenNow, targetItems, takers, lastReset, upgrade, bisUpgrade, aimWeights, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, rowEnchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates, councilBis, fromCouncil, lootLog, lastBis, sourceText, addAttendance, byNeed, standing, missedMany } from '../site/loot-rules.mjs';
+import { lootTable, wantedBy, givenNow, targetItems, takers, lastReset, upgrade, bisUpgrade, aimWeights, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, rowEnchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates, councilBis, fromCouncil, lootLog, lastBis, sourceText, addAttendance, byNeed, standing, missedMany, simKey, simRuns } from '../site/loot-rules.mjs';
 import { DPS_SHARE, WOWSIMS_SPECS } from '../site/loot-specs.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
+import { runSims, simRequest } from '../scripts/sims.mjs';
 import { setBonuses } from '../scripts/wowsims.mjs';
 import { decrypt } from '../scripts/officer.mjs';
 import { pathToFileURL } from 'node:url';
@@ -1069,4 +1070,42 @@ test("a tank on an offensive list is measured by threat, not by what keeps them 
 test("every upgrade % is in dps: a folder on the team has its share of gear score", () => {
   const folders = new Set(Object.values(WOWSIMS_SPECS).flatMap((c) => Object.values(c)).map((x) => x.folder).filter((f) => f && !/heal|holy|restoration/.test(f)));
   assert.deepEqual([...folders].filter((f) => !(DPS_SHARE[f] > 0 && DPS_SHARE[f] < 1)), []);
+});
+
+test('upgrade % from the sims: what a BiS item gives is the two sets\' dps, and the weights only until they are simmed', async () => {
+  const rogue = { ...mage(1, 'Ana', [{ slot: 'HEAD', id: 401 }, { slot: 'NECK', id: 402 }]), classId: 4, spec: { name: 'Subtlety' } };
+  const head = (n) => item({ stats: { 1: n } });
+  const data = { ...loot, items: { ...loot.items, 400: head(20), 401: head(10), 402: head(5) },
+    specs: { ...loot.specs, 'specs/rogue/dps': { weights: { stats: { 1: 1 }, mainHandDps: 1, offHandDps: 0, rangedDps: 0 }, sets: { hemo: { phase: 1, variant: 'hemo', items: set({ 0: 400, 1: 402 }) } } } },
+    source: { ...loot.source, repo: 'wowsims/forever' } };
+  const table = (sims) => lootTable({ loot: { ...data, sims }, members: [rogue], seen: null, phase: 1, config, now: NOW });
+  const cell = (t) => t.rows[0].cells[0];
+  const plain = table(null);
+  const runs = simRuns(plain, data);
+  const key = (gear) => simKey('hemo', gear);
+  const [full, now] = [{ 0: 400, 1: 402 }, { 0: 401, 1: 402 }];
+  assert.ok(runs.some((r) => r.key === key(full)) && runs.some((r) => r.key === key(now)));
+  assert.equal(new Set(runs.map((r) => r.key)).size, runs.length);
+  assert.equal(cell(table({ dps: { [key(full)]: 1030, [key(now)]: 1000 } })).upgrade.toFixed(6), '0.030000');
+  // One of the two missing: as before
+  assert.equal(cell(table({ dps: { [key(full)]: 1030 } })).upgrade, cell(plain).upgrade);
+  // The request: the gear with its enchants, a caster's weapon enchant by the weapon
+  const setup = { enchants: [1, ...Array(16).fill(0)], request: { raid: { parties: [{ players: [{ name: 'x' }] }] } } };
+  const worn = (req) => req.raid.parties[0].players[0].equipment.items;
+  const items = { 400: {}, 500: { hand: 4 }, 501: { hand: 2 }, 502: { type: 14 } };
+  assert.deepEqual(worn(simRequest(setup, { setup: 'hemo', gear: full }, items)).slice(0, 3), [{ id: 400, enchant: 1 }, { id: 402 }, {}]);
+  assert.deepEqual(worn(simRequest(setup, { setup: 'arcane', gear: { 14: 500 } }, items)).slice(14, 16), [{ id: 500, enchant: 7662 }, {}]);
+  assert.deepEqual(worn(simRequest(setup, { setup: 'arcane', gear: { 14: 501, 15: 502 } }, items)).slice(14, 16), [{ id: 501, enchant: 8217 }, { id: 502, enchant: 7661 }]);
+});
+
+test('the sims: only new sets are run, unused ones go, and a failure keeps what was there', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'simtest-'));
+  const file = path.join(dir, 'sims.json');
+  try {
+    await fs.writeFile(file, JSON.stringify({ version: 'old', dps: { gone: 5 } }));
+    assert.equal(await runSims({ rows: [] }, loot, file, { cli: 'no-such-program' }), 0);
+    assert.deepEqual(JSON.parse(await fs.readFile(file, 'utf8')).dps, {});
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
 });

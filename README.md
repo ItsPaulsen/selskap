@@ -103,7 +103,10 @@ Still to do, once each exists:
   has no raid list for (Balance; Elemental as a fallback) take Wowhead's BiS guides
   (`scripts/guides.mjs`, read daily into `data/guides.json`); a WoWSims raid list wins once it's there.
   Healers take Wowhead's guides first (Holy Priest and Paladin, Restoration Druid and Shaman), with no
-  upgrade % (no healing weights). `"lootCouncil": false` would turn it back
+  upgrade % (no healing weights). The upgrade % is WoWSims' own: the fetch runs its command line on each
+  raider's BiS set with and without what they wear in the slot (`scripts/sims.mjs`, kept in
+  `data/sims.json`; only sets that are new, and the release is pinned there). Stat weights stand in for
+  what isn't simmed. `"lootCouncil": false` would turn it back
   into *Pre-BiS* while keeping the parses.
 - **Master Lewt** (our addon): `/loot` copies the BiS list it reads (`site/lewt-export.mjs`) and
   offers the addon itself. A new version: put its zip in `site/downloads/`, remove the old one,

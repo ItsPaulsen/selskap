@@ -1303,10 +1303,15 @@ async function pollEdits() {
   redraw();
 }
 
+// data/loot.json with the sims' dps (data/sims.json) on it; without them the % go by the weights
+const getLoot = async () => {
+  const [data, sims] = await Promise.all([getJson('data/loot.json'), getJson('data/sims.json').catch(() => null)]);
+  return { ...data, sims };
+};
 const getJson = (path) => fetch(path, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${path}: ${r.status}`))));
 
 async function reloadData() {
-  const files = await Promise.all([getJson('data/roster.json'), getJson('data/loot.json')]).catch(() => null);
+  const files = await Promise.all([getJson('data/roster.json'), getLoot()]).catch(() => null);
   const history = unlocked && loginKey ? await loadSeen(loginKey).catch(() => seen) : seen;
   if (!files || !unlocked) return;
   const [nextRoster, nextLoot] = files;
@@ -1428,7 +1433,7 @@ async function init() {
   document.addEventListener('visibilitychange', syncFog);
   syncFog();
   try {
-    [roster, config, loot] = await Promise.all([getJson('data/roster.json'), getJson('config.json'), getJson('data/loot.json')]);
+    [roster, config, loot] = await Promise.all([getJson('data/roster.json'), getJson('config.json'), getLoot()]);
   } catch {
     // No data/loot.json: no WoWSims repo set up (config.json's wowsims) for this game yet
     $('#loot-note').hidden = false;

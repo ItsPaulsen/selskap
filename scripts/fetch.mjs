@@ -7,6 +7,7 @@ import { connect, staticNamespace, guildPath, characterPath, fullName } from './
 import { updateOfficerData, dataSource, gearMap, gearItems, exactIlvl } from './officer.mjs';
 import { keepRealGear, withPvpWeapons } from './gear.mjs';
 import { backupLootEdits, councilData } from './loot-backup.mjs';
+import { runSims } from './sims.mjs';
 import { fetchParses, raidNights, serverOf } from './parses.mjs';
 import { newEvents, masterTime } from './events.mjs';
 import { CLASSES } from '../site/classes.mjs';
@@ -450,6 +451,8 @@ if (loot) {
     for (const m of members) if (before.get(m.slug)?.council) m.council = before.get(m.slug).council;
   }
   const { rows } = lootTable({ loot, members, ...fromCouncil(members, phase), phase, config });
+  // The Loot Council's upgrade %, simmed where someone's gear or BiS is new (scripts/sims.mjs)
+  await runSims({ rows }, loot, new URL('data/sims.json', root));
   const bySlug = new Map(members.map((m) => [m.slug, m]));
   // Against the gear the open view shows the hints on: a raider out of their role is shown and
   // scored in the gear last seen in it (tracked, outOfRoleGear), not what they have on

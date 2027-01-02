@@ -372,3 +372,13 @@ export const PROC_WORTH = {
   'specs/paladin/retribution': 1.25, 'specs/warrior/protection': 3.8,
 };
 export const PROC_DOT = 0.65;
+
+// Whose upgrade % is WoWSims' own answer rather than the weights' (scripts/sims.mjs): the setup in
+// scripts/data/sims it's simmed with, by folder and the words in the list's variant
+const SIMS = [
+  ['specs/warrior/dps', /fury/, 'fury'], ['specs/warrior/protection', /offensive/, 'prot'], ['specs/rogue/dps', /hemo/, 'hemo'],
+  ['specs/hunter/dps', /melee/, 'svmelee'], ['specs/shaman/enhancement', /./, 'enh'], ['specs/shaman/elemental', /./, 'ele'],
+  ['specs/mage/dps', /arcane/, 'arcane'], ['specs/paladin/retribution', /wrath/, 'ret'], ['specs/druid/feralcat', /^/, 'cat'],
+  ['specs/warlock/dps', /aff/, 'aff'],
+];
+export const simSetup = (folder, variant) => SIMS.find(([f, words]) => f === folder && words.test(variant || ''))?.[2] ?? null;

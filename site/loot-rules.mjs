@@ -12,7 +12,7 @@
 // Slots are WoWSims' order, the same as GEAR_SLOTS (HEAD … RANGED).
 
 import { GEAR_SLOTS, isRaider, atMaxLevel, roleOf, raidRole, specName, outOfRoleGear } from './officer-rules.mjs';
-import { DPS_SHARE, PROC_WORTH, PROC_DOT, WOWSIMS_SPECS, pickSet, setWords, wowsimsSpec, itemGroup, raidToken, RAID_TOKEN_QUESTS, tierToken, simRole, PRE_RAID } from './loot-specs.mjs';
+import { simSetup, DPS_SHARE, PROC_WORTH, PROC_DOT, WOWSIMS_SPECS, pickSet, setWords, wowsimsSpec, itemGroup, raidToken, RAID_TOKEN_QUESTS, tierToken, simRole, PRE_RAID } from './loot-specs.mjs';
 
 const DAY = 864e5;
 export const RING_SLOTS = [10, 11];
@@ -159,14 +159,8 @@ const unvalued = (loot, it) => Boolean(tierToken(loot.source.repo, it)
 const castExtra = (loot, weights, id) => (weights.cast && loot.items[id]
   ? ((loot.items[id].hand === HAND_TWO ? weights.cast.two : weights.cast.one) + (weights.cast.procs?.[id] || 0)) * (weights.stats[SPELL_DAMAGE] || 0) : 0);
 
-// How much a BiS item adds, as a share like upgrade's: full BiS gear (bis, slot: item ID) against the
-// same gear with what they wear in that slot now (user, 2027-01-02: everyone's after full BiS, and no
-// one should be behind for an item over the gear they happen to wear until then). So the rest of
-// what they wear doesn't matter, a set piece swapped out costs its bonus, and hit counts only up to
-// what their BiS has in all, which is what it's built to need: a sim gives Sageblade's hit nothing in
-// BiS gear. itemId: another item than the slot's BiS, measured as if it were (heavierOption). Null as
-// upgrade is, and for an off hand while they wear a two-hander
-export function bisUpgrade(loot, weights, worn, bis, slot, itemId = bis[slot]) {
+// The two sets of gear a BiS item is measured by: { full, now }, slot: item ID (bisUpgrade)
+function bisSwap(loot, weights, worn, bis, slot, itemId = bis[slot]) {
   const target = loot.items[itemId];
   if (!target || !weights || target.type === TYPE_TRINKET) return null;
   const hand = slot === MAIN_HAND || slot === OFF_HAND;
@@ -185,6 +179,20 @@ export function bisUpgrade(loot, weights, worn, bis, slot, itemId = bis[slot]) {
     const spare = pair.filter((s) => !pair.some((b) => b !== slot && worn[s] && bis[b] === worn[s]));
     now[slot] = worn[(spare.length ? spare : pair).reduce((a, b) => (value(b) < value(a) ? b : a))];
   }
+  return { full, now };
+}
+
+// How much a BiS item adds, as a share like upgrade's: full BiS gear (bis, slot: item ID) against the
+// same gear with what they wear in that slot now (user, 2027-01-02: everyone's after full BiS, and no
+// one should be behind for an item over the gear they happen to wear until then). So the rest of
+// what they wear doesn't matter, a set piece swapped out costs its bonus, and hit counts only up to
+// what their BiS has in all, which is what it's built to need: a sim gives Sageblade's hit nothing in
+// BiS gear. itemId: another item than the slot's BiS, measured as if it were (heavierOption). Null as
+// upgrade is, and for an off hand while they wear a two-hander
+export function bisUpgrade(loot, weights, worn, bis, slot, itemId = bis[slot]) {
+  const swap = bisSwap(loot, weights, worn, bis, slot, itemId);
+  if (!swap) return null;
+  const { full, now } = swap;
   const sum = (gear, w) => Object.entries(gear).reduce((n, [s, id]) => n + (score(loot.items[id], w, Number(s)) ?? 0), 0) + bonusScore(loot, w, gear);
   const hit = (gear) => sum(gear, { stats: { [HIT]: 1 }, mainHandDps: 0, offHandDps: 0, rangedDps: 0 });
   const cap = hit({ ...bis });
@@ -554,7 +562,9 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       // No % for healers (user, 2026-12-19): no healing weights to measure by
       // Nor for a set piece whose bonuses we can't value (unvalued). In line (byNeed) those go by
       // raid BiS, then gear
-      c.upgrade = c.item && !c.has && !row.healer && !unvalued(loot, loot.items[c.item]) ? inDps(row, bisUpgrade(loot, aimWeights(row), row.weaponWorn, bis, c.slot)) : null;
+      // WoWSims' own answer where it's been simmed (user, 2027-01-02: the % has to be right), else by weights
+      c.weighed = c.item && !c.has && !row.healer && !unvalued(loot, loot.items[c.item]) ? inDps(row, bisUpgrade(loot, aimWeights(row), row.weaponWorn, bis, c.slot)) : null;
+      c.upgrade = c.weighed == null ? null : simUpgrade(loot, row, bis, c.slot) ?? c.weighed;
       c.heavier = c.status === 'competition' && c.ownArmor === false && c.upgrade != null ? heavierOption(loot, row, c, config) : null;
     }
     // BiS x/n: every target, their own included, as how far along their gear is (raid loot
@@ -674,6 +684,40 @@ const ownArmor = (it, classId) => (ARMOR_SLOTS.has(it?.type) && it.armor ? it.ar
 const SURVIVAL = [2, 22, 23, 25, 26, 27, 28, 29, 38, 39];
 export const aimWeights = (row) => (row.weights && /\boffensive\b/.test(row.set?.variant || '')
   ? { ...row.weights, stats: { ...row.weights.stats, ...Object.fromEntries(SURVIVAL.map((s) => [s, 0])) } } : row.weights);
+// A sim's name for a set of gear (scripts/sims.mjs writes its dps under it in data/sims.json): a
+// hash of the setup and the 17 items, so the public file doesn't list the council's targets
+export function simKey(setup, gear) {
+  const text = `${setup}|${Array.from({ length: 17 }, (_, s) => gear[s] || 0).join()}`;
+  let [a, b] = [0xdeadbeef, 0x41c6ce57];
+  for (let i = 0; i < text.length; i++) {
+    a = Math.imul(a ^ text.charCodeAt(i), 2654435761);
+    b = Math.imul(b ^ text.charCodeAt(i), 1597334677);
+  }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+}
+const rowSetup = (row) => (row.set ? simSetup(row.spec?.folder, row.set.variant) : null);
+// What the sims say a BiS item gives (loot.sims: data/sims.json), null until both sets are simmed
+function simUpgrade(loot, row, bis, slot) {
+  const setup = loot.sims && rowSetup(row);
+  const swap = setup && bisSwap(loot, aimWeights(row), row.weaponWorn, bis, slot);
+  const [full, now] = swap ? [swap.full, swap.now].map((g) => loot.sims.dps[simKey(setup, g)]) : [];
+  return full && now ? full / now - 1 : null;
+}
+// Every set of gear the table's upgrade % need simmed: [{ key, setup, gear }], once each
+export function simRuns(table, loot) {
+  const runs = new Map();
+  for (const row of table.rows) {
+    const setup = rowSetup(row);
+    if (!setup) continue;
+    for (const c of row.cells) {
+      const swap = c.upgrade != null && bisSwap(loot, aimWeights(row), row.weaponWorn, bisOf(row), c.slot);
+      for (const gear of swap ? [swap.full, swap.now] : []) runs.set(simKey(setup, gear), { key: simKey(setup, gear), setup, gear });
+    }
+  }
+  return [...runs.values()];
+}
 // An upgrade in the row's own dps (loot-specs.mjs DPS_SHARE), so people on an item compare
 const inDps = (row, gain) => (gain == null ? null : gain * (DPS_SHARE[row.spec?.folder] ?? 1));
 // What someone after lighter armour than their own could wear instead (user, 2027-01-02: plate has one
@@ -695,7 +739,7 @@ function heavierOption(loot, row, cell, config) {
     const gain = inDps(row, bisUpgrade(loot, aimWeights(row), row.weaponWorn, bis, cell.slot, id));
     if (gain > 0 && !(best?.gain >= gain)) best = { item: id, gain };
   }
-  return best && { item: best.item, gap: cell.upgrade - best.gain };
+  return best && { item: best.item, gap: cell.weighed - best.gain };
 }
 // Nearly as good: the user's example was 1.5 percentage points, when the % was a share of gear score,
 // about twice what it is in dps (DPS_SHARE)
