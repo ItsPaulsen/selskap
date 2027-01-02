@@ -107,6 +107,8 @@ body.loot-page { max-width: 1280px; }
 .lockout__items .icon + .icon { margin-left: -6px; }
 
 /* Nothing yet this reset */
+.behind { padding-right: 12px; }
+.behind__why { color: var(--muted); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
 .lockout-none { margin: 0; color: var(--muted); font-size: 14px; line-height: 18px; }
 .lockout-none[hidden] { display: none; }
 .loot-lockout .loot-card__head { align-items: center; }
@@ -382,14 +384,29 @@ button.cell { cursor: pointer; }
 /* Who should get it: one slim line per raider */
 /* 4 at the bottom: the last row's 40px already has 8 under its 24px button, so it's 20 down to
    the next line, as everywhere */
-.want-table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, max-content); padding: 0 8px 4px; }
-.want-table.has-actions { grid-template-columns: minmax(0, 1fr) auto auto; }
+.want-table { display: grid; grid-template-columns: minmax(0, 1fr) repeat(var(--numbers), auto); padding: 0 8px 4px; }
 .want-row { display: contents; }
 .want-row > * { display: flex; align-items: center; justify-content: flex-end; min-height: 40px; padding: 0 0 0 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .want-row > :first-child { justify-content: flex-start; padding-left: 0; }
-/* No column headings (the numbers say what they are): no line above the first */
-.want-row:first-child > * { border-top: 0; }
-.want-row__who { overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+/* No line above the first, nor under the headings (there where a row has more than one number) */
+.want-row:first-child > *, .want-row--head + .want-row > * { border-top: 0; }
+.want-row--head > * { min-height: 24px; color: var(--muted); font-size: 12px; line-height: 16px; }
+.want-row > .want-row__who { flex-direction: column; align-items: flex-start; justify-content: center; min-width: 0; padding-block: 6px; }
+.want-row__name, .want-row__under { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.want-row__name { font-weight: 500; }
+.want-row__under { color: var(--muted); font-size: 12px; line-height: 16px; }
+.is-behind { color: #e3b341; }
+/* The first in line and why, over the list (and why someone hangs behind, in their sheet) */
+.suggestion { margin: 0 8px 4px; padding: 12px; border-radius: 12px; background: var(--field); font-size: 14px; line-height: 20px; }
+.suggestion p { margin: 0; }
+.suggestion__who { font-weight: 500; }
+.suggestion__why { color: var(--muted); }
+/* A raider's needs: log rows to press */
+.need-row { width: 100%; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.log-list > li:first-child > .need-row { border-top: 0; }
+.need-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.need-row__up { flex: none; font-size: 14px; line-height: 18px; font-variant-numeric: tabular-nums; }
+@media (max-width: 639px) { .want-row > * { padding-left: 10px; } .want-row .award-btn { min-width: 60px; padding: 0 8px; } }
 
 /* What they got: the item, and Fjern for an award or mark */
 .got-table { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 0 8px 4px; }

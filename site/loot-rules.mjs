@@ -491,8 +491,10 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       // Whatever they have is green ("Ferdig"), raid loot or their own: a row all green is a raider
       // who needs nothing more (user, 2026-12-17); the colours are for what's still to get
       c.status = !c.item ? 'none' : c.has ? 'obtained' : c.own ? 'own' : (needs.get(rivalKey(loot, c.item))?.size ?? 0) > 1 ? 'competition' : 'open';
+      c.ownArmor = ownArmor(loot.items[c.item], row.member.classId);
       // No % for healers (user, 2026-12-19): no healing weights to measure by
       c.upgrade = c.item && !c.has && !row.healer ? upgrade(loot, row.weights, row.weaponWorn, c.slot, c.item, row.set?.items[OFF_HAND]) : null;
+      c.heavier = c.status === 'competition' && c.ownArmor === false && c.upgrade != null ? heavierOption(loot, row, c, config) : null;
     }
     // BiS x/n: every target, their own included, as how far along their gear is (raid loot
     // alone would be 0/0 for everyone before raiding, when dungeons give the gear); share: what
@@ -575,6 +577,106 @@ export function suits(row, it) {
 
 // How much of their raid BiS a raider has, 0 to 1 (0 without any raid BiS on their list)
 export const raidShare = (row) => (row.raidBis.of ? row.raidBis.have / row.raidBis.of : 0);
+
+// How close a raider's gear is to BiS, 0 to 1, for weighing who gets what; none for healers, as
+// with the upgrade % (user, 2027-01-02)
+export const gearWorth = (row) => (row.healer ? null : row.bis.share);
+// The upgrade % as the page shows it, in tenths, so two that read the same are a tie
+const shownUp = (cell) => (cell.upgrade == null ? null : Math.round(cell.upgrade * 1000));
+export const isLoss = (cell) => shownUp(cell) < 0;
+
+// Who was in the raids (nights: roster.json's raidNights, oldest first), put on the table's rows as
+// row.raids: { there, of, missedLast: when the last one was, if they weren't in it }; null without
+// nights. And row.lineBis, the raid BiS they count as having in line (byNeed):
+// what they have, but one more, up to what's usual on the team, for whoever missed the last raid
+// (user, 2027-01-02: Tore's 0 put them above those the item was better for, when there was nothing
+// for them to get that night). Only the head start goes: no one is put behind for not being there
+export function addAttendance(table, nights = []) {
+  const last = nights.at(-1);
+  const usual = median(table.rows.filter((r) => r.raidBis.of).map((r) => r.raidBis.have)) ?? 0;
+  for (const r of table.rows) {
+    const was = (n) => n.who.includes(r.member.name);
+    r.raids = last ? { there: nights.filter(was).length, of: nights.length, missedLast: was(last) ? null : Date.parse(last.at) } : null;
+    const { have } = r.raidBis;
+    r.lineBis = r.raids?.missedLast ? Math.max(have, Math.min(have + 1, usual)) : have;
+  }
+  return table;
+}
+
+// Whether an armour piece is the heaviest its wearer's class can use (leather for a rogue): a warrior
+// after the same leather has mail and plate to choose from too. Null for what isn't armour by type
+// (cloaks, rings, weapons)
+const ownArmor = (it, classId) => (ARMOR_SLOTS.has(it?.type) && it.armor ? it.armor === MAX_ARMOR[classId] : null);
+// What someone after lighter armour than their own could wear instead (user, 2027-01-02: plate has one
+// only 1.5 % worse than the leather everyone wants): the best piece for the slot that's heavier than
+// it, so those who can only wear the light one can't use it. Out in the game, for their role, and
+// better than what they wear. { item, gap: how much less it gives, as the upgrade %'s share }, null
+// where there's none
+const armorPieces = new WeakMap();
+function heavierOption(loot, row, cell, config) {
+  if (!armorPieces.has(loot)) armorPieces.set(loot, Object.entries(loot.items).filter(([, it]) => ARMOR_SLOTS.has(it.type) && it.armor > 1).map(([id]) => Number(id)));
+  const light = loot.items[cell.item].armor;
+  let best = null;
+  for (const id of armorPieces.get(loot)) {
+    const it = loot.items[id];
+    if (it.armor <= light || !fitsSlot(it, cell.slot, row.member.classId) || !released(loot, id, config) || !suits(row, it)) continue;
+    const gain = upgrade(loot, row.weights, row.weaponWorn, cell.slot, id);
+    if (gain > 0 && !(best?.gain >= gain)) best = { item: id, gain };
+  }
+  return best && { item: best.item, gap: cell.upgrade - best.gain };
+}
+// Nearly as good: within 1.5 percentage points (the user's example)
+const NEARLY = 0.015;
+export const nearOption = (cell) => (cell.heavier && cell.heavier.gap <= NEARLY ? cell.heavier : null);
+// What having one takes off their upgrade in line, in tenths of a %: one percentage point, a little
+// factor that settles a close call and no more (user, 2027-01-02)
+const OPTION_COST = 10;
+const weighedUp = (cell) => (shownUp(cell) ?? -1e6) - (nearOption(cell) ? OPTION_COST : 0);
+
+// Who a contested drop goes to first, a suggestion for the officers (user, 2027-01-02: who has had
+// less, and who it helps now): the fewest raid BiS (lineBis), then the biggest upgrade (a little
+// less for whoever has a heavier piece nearly as good, nearOption), then the gear
+// furthest from BiS, then their own armour type, then the smaller share of their raid BiS. Anyone it's a loss for in what they
+// wear now is last, however little they've had. No number (healers, trinkets, a spec without
+// weights): after those with one on the same count. Entries are wantedBy's { row, cell }
+export const byNeed = (a, b) => isLoss(a.cell) - isLoss(b.cell)
+  || (a.row.lineBis ?? a.row.raidBis.have) - (b.row.lineBis ?? b.row.raidBis.have)
+  || weighedUp(b.cell) - weighedUp(a.cell)
+  || (gearWorth(a.row) ?? 1) - (gearWorth(b.row) ?? 1)
+  || Boolean(b.cell.ownArmor) - Boolean(a.cell.ownArmor)
+  || raidShare(a.row) - raidShare(b.row)
+  || a.row.member.name.localeCompare(b.row.member.name, 'nb');
+
+// Who's being left behind (user, 2027-01-02: "getting left behind or not noticed"): fewer raid BiS
+// than is usual on the team (the median), or no more than that and gear in the team's lowest
+// quarter. Against the team rather than fixed numbers, so it holds as everyone gears up. Not those
+// who have all their raid BiS, nor those who've missed too many raids (oftenThere). { have, gear: the usual ones, behind: Set of rows, worst first }
+// Whether they've been in enough raids for having got little to say anything (user, 2027-01-02: not
+// behind when they weren't there): in the last one, and no more than one in five missed
+const oftenThere = (r) => !r.raids || (!r.raids.missedLast && r.raids.of - r.raids.there <= r.raids.of / 5);
+const sorted = (list) => [...list].sort((a, b) => a - b);
+const median = (list) => sorted(list)[Math.floor((list.length - 1) / 2)] ?? null;
+export function standing(table) {
+  const team = table.rows.filter((r) => r.raidBis.of);
+  const gears = team.map(gearWorth).filter((g) => g != null);
+  const have = median(team.map((r) => r.raidBis.have));
+  const gear = median(gears);
+  const low = sorted(gears)[Math.ceil(gears.length / 4) - 1];
+  const behind = team.filter((r) => r.raidBis.have < r.raidBis.of && oftenThere(r) && (r.raidBis.have < have
+    || (r.raidBis.have === have && gearWorth(r) != null && gearWorth(r) <= low && gearWorth(r) < gear)))
+    .sort((a, b) => a.raidBis.have - b.raidBis.have || (gearWorth(a) ?? 1) - (gearWorth(b) ?? 1)
+      || a.member.name.localeCompare(b.member.name, 'nb'));
+  return { have, gear, behind: new Set(behind) };
+}
+
+// A raider's raid BiS still to get, the biggest upgrade first, each with their place in its queue
+// (byNeed): [{ cell, place, of }]
+export const stillNeeds = (table, loot, row) => row.cells.filter((c) => c.item && !c.own && !c.has)
+  .map((cell) => {
+    const queue = wantedBy(table, loot, cell.item).filter((w) => !w.cell.has).sort(byNeed);
+    return { cell, place: queue.findIndex((w) => w.row === row) + 1, of: queue.length };
+  })
+  .sort((a, b) => (shownUp(b.cell) ?? -1e6) - (shownUp(a.cell) ?? -1e6) || a.place - b.place);
 
 // A melee who raids with a two-hander (their list's main hand), as Retribution: a one-hander or an
 // off hand isn't for them, whatever its numbers say (user, 2026-12-23). Only the classes whose

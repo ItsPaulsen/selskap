@@ -7,7 +7,7 @@ import { connect, staticNamespace, guildPath, characterPath, fullName } from './
 import { updateOfficerData, dataSource, gearMap, gearItems, exactIlvl } from './officer.mjs';
 import { keepRealGear, withPvpWeapons } from './gear.mjs';
 import { backupLootEdits, councilData } from './loot-backup.mjs';
-import { fetchParses, serverOf } from './parses.mjs';
+import { fetchParses, raidNights, serverOf } from './parses.mjs';
 import { newEvents, masterTime } from './events.mjs';
 import { CLASSES } from '../site/classes.mjs';
 import { updateFame } from './fame.mjs';
@@ -537,6 +537,8 @@ const out = {
   raid,
   // Older tiers, newest first, for the parse sheet (each member's pastParses, by zone ID)
   pastRaids,
+  // Who was in each of the tier's raid nights, oldest first, for the Loot Council (parses.mjs)
+  raidNights: raid && cfg.raidTeam ? raidNights(wclStore.logs?.[raid.id], cfg.raidTeam) : [],
   members,
   // What's new, oldest first (see events.mjs)
   events,

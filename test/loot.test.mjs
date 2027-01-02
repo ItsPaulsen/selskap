@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, givenNow, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, rowEnchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates, councilBis, fromCouncil, lootLog, sourceText } from '../site/loot-rules.mjs';
+import { lootTable, wantedBy, givenNow, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, rowEnchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates, councilBis, fromCouncil, lootLog, sourceText, addAttendance, byNeed, standing, stillNeeds } from '../site/loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
@@ -896,4 +896,85 @@ test('Head of Onyxia: its three rewards are Onyxia loot, and one drop to compete
   assert.equal(given.rows[1].cells[1].status, 'open');
   // Another raid alone: not its loot
   assert.equal(at([{ name: 'Hyjal Summit' }], []).rows[0].cells[11].own, true);
+});
+
+// Rows as lootTable's, as far as who's next goes: raid BiS had and in all, the gear's worth, and a
+// cell with the upgrade
+const standingRow = (name, have, of, share, extra = {}) => ({ member: { name }, raidBis: { have, of }, bis: { share }, ...extra });
+
+test('who a contested drop goes to: fewest raid BiS, then the biggest upgrade; a loss is last', () => {
+  const up = (row, upgrade) => ({ row, cell: { upgrade } });
+  const list = [
+    up(standingRow('Much', 3, 9, 0.7), 0.05),
+    up(standingRow('Loss', 0, 9, 0.7), -0.027),
+    up(standingRow('Small', 1, 10, 0.7), 0.005),
+    up(standingRow('Healer', 1, 6, 0.5, { healer: true }), null),
+    up(standingRow('Big', 1, 10, 0.9), 0.05),
+    up(standingRow('None', 0, 9, 0.9), 0.001),
+    // Reads the same as Big's (+5,0 %), so the gear furthest from BiS decides
+    up(standingRow('Worse', 1, 10, 0.8), 0.0498),
+  ];
+  assert.deepEqual(list.sort(byNeed).map((x) => x.row.member.name), ['None', 'Worse', 'Big', 'Small', 'Healer', 'Much', 'Loss']);
+});
+
+test('left behind: fewer raid BiS than usual, or the usual number and gear in the lowest quarter', () => {
+  const rows = [
+    standingRow('Zero', 0, 9, 0.95), standingRow('Poor', 1, 9, 0.6), standingRow('A', 1, 9, 0.8), standingRow('B', 1, 9, 0.81),
+    standingRow('C', 1, 9, 0.82), standingRow('D', 2, 9, 0.83), standingRow('Lots', 3, 9, 0.55), standingRow('E', 2, 9, 0.84),
+    // Healers by their count only; no raid BiS on the list: not in it
+    standingRow('Healer', 1, 6, 0.3, { healer: true }), standingRow('NoList', 0, 0, null),
+  ];
+  const team = standing({ rows });
+  assert.deepEqual([...team.behind].map((r) => r.member.name), ['Zero', 'Poor']);
+  assert.equal(team.have, 1);
+  // Missed the last raid, or more than one in five: not on it. One in five, and back since: on it
+  const zeroAfter = (there, of, missedLast = null) => { rows[0].raids = { there, of, missedLast }; return [...standing({ rows }).behind].includes(rows[0]); };
+  assert.deepEqual([zeroAfter(4, 4), zeroAfter(3, 4), zeroAfter(4, 5), zeroAfter(4, 5, NOW), zeroAfter(3, 5), zeroAfter(8, 10)], [true, false, true, false, false, true]);
+  // Everyone alike, or no one to compare with: no one is behind
+  assert.equal(standing({ rows: [standingRow('A', 0, 9, 0.8), standingRow('B', 0, 9, 0.8)] }).behind.size, 0);
+  assert.equal(standing({ rows: [] }).behind.size, 0);
+});
+
+test("what a raider still needs: the biggest upgrade first, with their place in each one's queue", () => {
+  const seen = { chars: { 2: { 110: 0 } } };
+  const table = lootTable({ loot, members: [mage(1, 'Ana', [{ slot: 'HEAD', id: 200 }]), mage(2, 'Ben', [{ slot: 'HEAD', id: 200 }])], seen, phase: 1, config, now: NOW });
+  const needs = stillNeeds(table, loot, table.rows[1]);
+  assert.deepEqual(needs.map((n) => n.cell.item), [111, 100, 112]);
+  assert.deepEqual(needs.map((n) => [n.place, n.of]), [[2, 2], [2, 2], [2, 2]]);
+});
+
+test('attendance: having missed the last raid takes the head start of a low count, and no more', () => {
+  const nights = [1, 2, 3].map((d) => ({ at: `2026-10-0${d}T18:00:00.000Z`, who: ['There', 'Big', 'Small', 'Lots', ...(d < 3 ? ['Away', 'AwayLots'] : [])] }));
+  const rows = [standingRow('Away', 0, 9, 0.7), standingRow('There', 0, 9, 0.8), standingRow('Big', 1, 9, 0.8), standingRow('Small', 1, 9, 0.8), standingRow('AwayLots', 3, 9, 0.8), standingRow('Lots', 3, 9, 0.8)];
+  const gives = { Away: 0.01, There: 0.001, Big: 0.05, Small: 0.005, AwayLots: 0.03, Lots: 0.02 };
+  const order = () => rows.map((row) => ({ row, cell: { upgrade: gives[row.member.name] } })).sort(byNeed).map((x) => x.row.member.name);
+  addAttendance({ rows }, nights);
+  assert.deepEqual(rows.slice(0, 2).map((r) => r.raids), [{ there: 2, of: 3, missedLast: Date.parse(nights[2].at) }, { there: 3, of: 3, missedLast: null }]);
+  // Away's 0 counts as the usual 1, so the upgrade decides; AwayLots, over the usual, stays put
+  assert.deepEqual(order(), ['There', 'Big', 'Away', 'Small', 'AwayLots', 'Lots']);
+  // No logs: what they have
+  addAttendance({ rows });
+  assert.equal(rows[0].raids, null);
+  assert.deepEqual(order(), ['Away', 'There', 'Big', 'Small', 'AwayLots', 'Lots']);
+});
+
+test('armour type: a heavier piece nearly as good puts its wearer a little further back, no more', () => {
+  const up = (name, upgrade, gap = null, have = 1) => ({ row: standingRow(name, have, 9, 0.8), cell: { upgrade, heavier: gap == null ? null : { item: 1, gap } } });
+  const list = [up('PlateNear', 0.013, 0.008), up('Leather', 0.005), up('PlateFar', 0.012, 0.03), up('PlateBig', 0.05, 0.01), up('LeatherMore', 0.05, null, 2)];
+  assert.deepEqual(list.sort(byNeed).map((x) => x.row.member.name), ['PlateBig', 'PlateFar', 'Leather', 'PlateNear', 'LeatherMore']);
+});
+
+test('the heavier piece: the best one for the slot they can wear that is out, against the lighter BiS', () => {
+  // Two paladins after the same leather head: plate 300 is a little worse, 301 isn't out, 302 is
+  // lighter still, 303 for another class
+  const head = (str, armor, extra = {}) => item({ stats: { 0: str }, armor, ...extra });
+  const data = { ...loot, gamePhase: 1, items: { ...loot.items, 290: head(20, 2), 300: head(19, 4), 301: head(30, 4, { phase: 2 }), 302: head(30, 1), 303: head(30, 4, { classes: [1] }), 310: head(1, 4), 311: item({ type: 5, stats: { 0: 100 }, armor: 4 }) },
+    specs: { ...loot.specs, 'retribution_paladin': { weights: { stats: { 0: 1 }, mainHandDps: 1, offHandDps: 0, rangedDps: 0 }, sets: { p1: { phase: 1, variant: 'p1', items: set({ 0: 290 }) } } } } };
+  const paladin = (id, name) => ({ ...mage(id, name, [{ slot: 'HEAD', id: 310 }, { slot: 'CHEST', id: 311 }]), classId: 2, spec: { name: 'Retribution' } });
+  const { rows } = lootTable({ loot: data, members: [paladin(1, 'Ana'), paladin(2, 'Ben')], seen: null, phase: 1, config, now: NOW });
+  if (!rows[0].set) assert.fail('no list for the test paladins');
+  const { heavier, ownArmor } = rows[0].cells[0];
+  assert.equal(ownArmor, false);
+  assert.equal(heavier.item, 300);
+  assert.ok(Math.abs(heavier.gap - 1 / 101) < 1e-9);
 });

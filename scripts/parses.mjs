@@ -402,6 +402,72 @@ async function killRuns(url, token, raid, members, cfg, rankings, store, offline
   return { runs, rateLimited, points };
 }
 
+// ── Who was there ──────────────────────────────────────────────────────────
+// For the Loot Council (user, 2027-01-02: shown with who's being left behind). The
+// boss kills in a tier's logs with everyone in them, from the logs the kills above are in:
+// store.logs: { zoneId: { code: { fightId: { at (ms), boss, who: [names] } } } }. From the fights
+// themselves, so one raider's kill is enough for the whole raid's, and a failed parse lookup makes
+// no one look absent. A log is read once, and again when a kill in it isn't there yet (read
+// while they were still raiding)
+export const logQuery = (codes) => `{ reportData {
+  ${codes.map((c, i) => `r${i}: report(code: ${str(c)}) { code startTime fights(killType: Kills) { id encounterID startTime friendlyPlayers } masterData { actors(type: "Player") { id name } } }`).join('\n')}
+} }`;
+export function logKills(report, raid) {
+  const names = new Map((report.masterData?.actors || []).map((a) => [a.id, a.name]));
+  const bosses = new Set(raid.bosses.map((b) => b.id));
+  return Object.fromEntries((report.fights || []).filter((f) => bosses.has(f.encounterID)).map((f) => [f.id, {
+    at: report.startTime + f.startTime,
+    boss: f.encounterID,
+    who: (f.friendlyPlayers || []).map((id) => names.get(id)).filter(Boolean).sort(),
+  }]));
+}
+const LOGS = 3; // logs per request
+async function readLogs(url, token, raid, store) {
+  const logs = ((store.logs ||= {})[raid.id] ||= {});
+  const unread = new Set();
+  for (const bosses of Object.values(store.kills[raid.id] || {})) {
+    for (const { ranks } of Object.values(bosses)) for (const k of ranks) if (!logs[k.code]?.[k.fight]) unread.add(k.code);
+  }
+  const codes = [...unread];
+  for (let i = 0; i < codes.length; i += LOGS) {
+    const batch = codes.slice(i, i + LOGS);
+    try {
+      const data = await query(url, token, logQuery(batch));
+      batch.forEach((code, j) => {
+        const report = data.reportData?.[`r${j}`];
+        if (report) logs[code] = logKills(report, raid);
+      });
+    } catch (err) {
+      // Kept as they were: the next run asks again
+      console.warn(`Attendance: ${batch.length} log(s) couldn't be read: ${err.message}`);
+      if (err instanceof RateLimited) return true;
+    }
+  }
+  return false;
+}
+
+// The guild's raid nights in a tier, oldest first: [{ at, bosses, who: [names] }]. Kills less than
+// NIGHT apart are one night (several people log the same one). Only nights with at least half the
+// team (names) in them: not someone's pug. who: those of the team in at least half the night's bosses
+const NIGHT = 6 * 36e5;
+export function raidNights(logs, team) {
+  const kills = Object.values(logs || {}).flatMap((fights) => Object.values(fights)).sort((a, b) => a.at - b.at);
+  // Someone's pug the same evening isn't part of it
+  const ours = kills.filter((k) => k.who.filter((n) => team.includes(n)).length >= team.length / 2);
+  const nights = [];
+  for (const k of ours) {
+    const last = nights.at(-1);
+    if (last && k.at - last.at(-1).at < NIGHT) last.push(k);
+    else nights.push([k]);
+  }
+  return nights.map((night) => {
+    const bosses = new Map();
+    for (const k of night) bosses.set(k.boss, new Set([...(bosses.get(k.boss) || []), ...k.who]));
+    const there = (name) => [...bosses.values()].filter((who) => who.has(name)).length >= bosses.size / 2;
+    return { at: new Date(night[0].at).toISOString(), bosses: bosses.size, who: team.filter(there) };
+  });
+}
+
 // The same tier: zone and size (Naxxramas at 20 isn't Naxxramas at 40)
 const sameTier = (a, b) => a?.id === b?.id && a?.size === b?.size;
 
@@ -473,6 +539,7 @@ export async function fetchParses(members, cfg, previous, { refreshPast = true, 
     const k = await killRuns(url, token, raid, members, cfg, current.rankings, store, current.rateLimited);
     points = k.points || points;
     current.rateLimited ||= k.rateLimited;
+    if (!current.rateLimited) current.rateLimited = await readLogs(url, token, raid, store);
     result = { raid, parses: tierParses(raid, members, current.rankings, kept, k.runs, roles) };
     console.log(`Parses: ${raid.name}, ${Object.keys(result.parses).length} of ${members.length} characters.`);
   } else if (current.failures) {

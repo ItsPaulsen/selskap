@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { query, tierParses } from '../scripts/parses.mjs';
+import { query, tierParses, logKills, raidNights } from '../scripts/parses.mjs';
 
 const raid = { id: 1, name: 'Hyjal Summit', bosses: [{ id: 10, name: 'Rage Winterchill' }, { id: 11, name: 'Archimonde' }] };
 const members = [{ name: 'Ekta', slug: 'ekta' }];
@@ -102,4 +102,25 @@ test('still out of points after the wait: asks once more only', async (t) => {
   const wcl = outOfPoints(t, 0, { after: null });
   await assert.rejects(query('https://wcl.test', 'token', '{ x }'), /points remaining/);
   assert.deepEqual([wcl.waits, wcl.asked()], [[5000], 2]);
+});
+
+test('raid nights: one a night whoever logged it, no pugs, only those in at least half the bosses', () => {
+  const raid = { bosses: [{ id: 1 }, { id: 2 }, { id: 3 }] };
+  const names = ['Ana', 'Ben', 'Cia', 'Dan', 'Pug'];
+  const report = (start, fights) => ({ startTime: start, masterData: { actors: names.map((name, id) => ({ id, name })) },
+    fights: fights.map(([encounterID, friendlyPlayers], id) => ({ id, encounterID, startTime: id * 6e5, friendlyPlayers })) });
+  const [one, two] = [Date.parse('2026-10-01T18:00:00Z'), Date.parse('2026-10-08T18:00:00Z')];
+  const logs = {
+    // Two logs of the same night, the second from a boss later; 99 is a dungeon boss
+    a: logKills(report(one, [[99, [0, 1]], [1, [0, 1, 2, 4]], [2, [0, 1, 2]], [3, [0, 1]]]), raid),
+    b: logKills(report(one + 9e5, [[2, [0, 1, 2]], [3, [0, 1]]]), raid),
+    // Ana's pug, then the next week without Ben, Dan there for one boss of three
+    pug: logKills(report(one + 3 * 864e5, [[1, [0, 4]]]), raid),
+    c: logKills(report(two, [[1, [0, 2, 3]], [2, [0, 2]], [3, [0, 2]]]), raid),
+  };
+  assert.deepEqual(raidNights(logs, ['Ana', 'Ben', 'Cia', 'Dan']), [
+    { at: new Date(one + 6e5).toISOString(), bosses: 3, who: ['Ana', 'Ben', 'Cia'] },
+    { at: new Date(two).toISOString(), bosses: 3, who: ['Ana', 'Cia'] },
+  ]);
+  assert.deepEqual(raidNights(undefined, ['Ana']), []);
 });

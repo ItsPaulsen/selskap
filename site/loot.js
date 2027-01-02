@@ -10,7 +10,7 @@ import { $, esc, ICON_BG, tabler, menu, sheetInit, showSheet, infoPopover, dragS
 import { itemTooltip, tooltipBody, itemTips, itemUrl } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 import { GEAR_SLOTS } from './officer-rules.mjs';
-import { lootTable, specTable, wantedBy, lootLog, givenNow, targetItems, takers, raidShare, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates, listSite, sourceText as itemSource, tokenText as itemTokenText } from './loot-rules.mjs';
+import { lootTable, specTable, wantedBy, lootLog, givenNow, targetItems, takers, raidShare, addAttendance, byNeed, isLoss, nearOption, gearWorth, standing, stillNeeds, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates, listSite, sourceText as itemSource, tokenText as itemTokenText } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
 import { raidToken, tierToken, phaseLabel, PRE_RAID } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
@@ -143,8 +143,12 @@ async function loadSeen(key) {
 }
 
 const buildTable = (raid = state.raid) => lootTable({ loot, members: roster.members, seen, overrides: parseEdits(edits), phase: state.phase, config: rulesConfig(raid) });
+// The council's own raids picked, not one whose loot is the raider's own (Barrow Deeps)
+const councilsOwn = () => state.raid === raidChoices()[0]?.value;
 function rebuild() {
   table = buildTable();
+  // Who was in the raids, for the council's own: the nights are of its main raid (Hyjal Summit)
+  addAttendance(table, councilsOwn() ? roster.raidNights : []);
   // BiS denne reseten is every raid's, whichever the grid shows: with no Alle in the menu, Barrow
   // Deeps' would be missing from it (user, 2027-01-02)
   if (!state.raid) return;
@@ -302,6 +306,19 @@ function renderLockout() {
       </button>
     </li>`).join('');
   clampLockout(rows.length);
+}
+
+// Who's being left behind (standing in loot-rules.mjs; user, 2027-01-02), worst first: a pill each with
+// how close their gear is to BiS (raid BiS for a healer), which opens why and what they need; only for the
+// council's own raids. Gone when there's no one
+function renderBehind() {
+  const rows = raiding() && councilsOwn() ? [...standing(table).behind] : [];
+  $('#loot-behind').hidden = !rows.length;
+  $('#behind-list').innerHTML = rows.map((r) => `
+    <li><button class="lockout behind" type="button" data-behind="${r.key}">
+      <span class="lockout__name"${nameStyle(r.member)}>${esc(r.member.name)}</span>
+      <span class="behind__why">${gearWorth(r) == null ? `${r.raidBis.have}/${r.raidBis.of}` : share(gearWorth(r))}</span>
+    </button></li>`).join('');
 }
 
 // On phones the pills keep to two rows, with "Vis alle" for the rest: thirty raiders took a
@@ -785,13 +802,41 @@ function renderGrid() {
 // ── The sheet: a target, or an item and who should get it ──────────────────
 // Clicking a cell opens it for that raider's target (its facts, changing it); picking an item in
 // the search opens it for the item: everyone who needs it
-let sheetAt = null; // { key, slot } for a cell, { item } for an item, { raider } for a lockout pill,
+let sheetAt = null; // { key, slot } for a cell, { item } for an item, { raider } for a lockout pill, { behind } for a Henger etter pill,
 // { log, raid } for the loot log (raid: its chip, '' for all)
 
-// Who goes first: fewest BiS pieces, then the biggest upgrade, then by name
-const byNeed = (a, b) => raidShare(a.row) - raidShare(b.row) || a.row.raidBis.have - b.row.raidBis.have
-  || (b.cell.upgrade ?? -Infinity) - (a.cell.upgrade ?? -Infinity)
-  || a.row.member.name.localeCompare(b.row.member.name, 'nb');
+// The newest raid BiS each raider got, by row key: { item, at }. From the same raids as the BiS count
+// beside it; only those with a known day
+const lastGot = () => {
+  const out = new Map();
+  for (const { row, item: id, at } of lootLog(table, loot)) if (at && !out.has(row.key)) out.set(row.key, { item: id, at });
+  return out;
+};
+const shortDay = (ms) => new Date(ms).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' });
+// "72 %", rounded down as the Score's
+const share = (v) => `${Math.floor(v * 100)}\u202f%`;
+const upgradeHtml = (v) => (v == null ? '' : `<span class="${upClass(v).trim()}">${percent(v)}</span>`);
+
+const ARMOR_NAMES = { 1: 'Cloth', 2: 'Leather', 3: 'Mail', 4: 'Plate' };
+// Not in the last raid: also why their few raid BiS don't put them first (lineBis)
+const missed = (row) => (row.raids?.missedLast ? 'Ikke med sist' : '');
+
+// Why a raider should be next, as sentences: what they've had and how their gear stands against what's
+// usual on the team, and what the item gives them (cell; none for the raider alone)
+function reasons(row, team, cell = null, armor = '') {
+  const { have, of } = row.raidBis;
+  const gear = gearWorth(row);
+  const away = row.raids?.missedLast;
+  return [
+    // Not in the last raid: why they may have got nothing, not a mark against them (user, 2027-01-02)
+    `${have ? `Har ${have}` : 'Har ingen'} av ${of} BiS fra raid${away ? `, men var ikke med ${shortDay(away)}` : '.'}`,
+    have === team.have ? 'Det er vanlig på laget.' : `Vanlig på laget er ${team.have}.`,
+    row.raids && !away && `Med på ${row.raids.there === row.raids.of ? 'alle ' : `${row.raids.there} av `}${row.raids.of} raid.`,
+    gear != null && `Gearet er ${share(gear)} av BiS, vanlig er ${share(team.gear)}.`,
+    cell?.upgrade > 0 && `Denne gir ${percent(cell.upgrade)} nå.`,
+    armor && `${armor} er det tyngste klassen kan bruke.`,
+  ].filter(Boolean).join(' ');
+}
 
 // The list's order while the sheet shows an item, so handing it out (which changes the BiS counts)
 // doesn't move anyone; opening it again sorts again
@@ -834,15 +879,46 @@ function wantedSection(itemId) {
   // "God for" (Norwegian; the user's pick over "Upgrade for" and "Bedre for", 2026-12-20)
   const head = `<h3 class="sheet-sub">${bis ? 'BiS for' : 'God for'}</h3>`;
   if (!list.length) return `${head}<p class="sheet-note">Ingen trenger den.</p>`;
-  // One number a row, the one the list goes by (user, 2026-12-19): BiS pieces (0/12) where it's
-  // someone's BiS, the upgrade % where it's no one's
-  return `${head}
-    <div class="want-table${actions ? ' has-actions' : ''}" role="table" aria-label="Hvem som vil ha det">
+  // No one's BiS: one number a row, the upgrade % the list goes by (user, 2026-12-19). Someone's BiS:
+  // what the council weighs (user, 2027-01-02): the raid BiS they have, how close their gear is to
+  // BiS and what it gives them now; under the name whether they're being left behind, and the last
+  // raid BiS they got. Healers have neither %, so a list of only them keeps the one number; a
+  // trinket has no upgrade column
+  const gear = bis && list.some(({ row }) => gearWorth(row) != null);
+  const ups = !bis || list.some(({ cell }) => cell.upgrade != null);
+  const last = bis ? lastGot() : new Map();
+  const team = standing(table);
+  const columns = [bis && 'BiS', gear && 'Gear', ups && 'Upgrade'].filter(Boolean);
+  // Their own armour type, said in the suggestion where others after it can wear heavier
+  const mixed = bis && list.some(({ cell }) => cell.ownArmor) && list.some(({ cell }) => cell.ownArmor === false);
+  const armor = (cell) => (mixed && cell.ownArmor ? ARMOR_NAMES[item(cell.item)?.armor] : '');
+  const under = (row, cell) => {
+    const got = last.get(row.key);
+    const parts = [
+      bis && councilsOwn() && team.behind.has(row) && '<span class="is-behind">Henger etter</span>',
+      bis && missed(row),
+      got && esc(`Sist ${shortDay(got.at)} ${item(got.item)?.name || ''}`.trim()),
+    ].filter(Boolean);
+    // A heavier piece nearly as good (nearOption), on a line of its own
+    const option = bis && nearOption(cell);
+    const optionText = option && `${ARMOR_NAMES[item(option.item).armor]} ${Math.round(option.gap * 1000) ? `${percent(option.gap).slice(1)} ${option.gap > 0 ? 'svakere' : 'bedre'}` : 'like bra'}: ${item(option.item).name}`;
+    return [parts.length && `<span class="want-row__under">${parts.join(' · ')}</span>`,
+      optionText && `<span class="want-row__under" title="${esc(`${optionText} (${sourceText(item(option.item), false) || ''})`)}">${esc(optionText)}</span>`].filter(Boolean).join('');
+  };
+  // The first in line and why, where there's more than one to choose between and numbers to say it
+  // with (not healers')
+  const first = gear && list.length > 1 && list.find(({ cell }) => !cell.has);
+  const suggestion = first && gearWorth(first.row) != null && !isLoss(first.cell)
+    ? `<div class="suggestion"><p class="suggestion__who">Forslag: <span${nameStyle(first.row.member)}>${esc(first.row.member.name)}</span></p><p class="suggestion__why">${esc(reasons(first.row, team, first.cell, armor(first.cell)))}</p></div>` : '';
+  return `${suggestion}${head}
+    <div class="want-table" style="--numbers:${columns.length + Number(actions)}" role="table" aria-label="Hvem som vil ha det">
+      ${gear ? `<div class="want-row want-row--head" role="row"><span role="columnheader"><span class="sr-only">Raider</span></span>${columns.map((c) => `<span role="columnheader">${c}</span>`).join('')}${actions ? '<span role="columnheader"><span class="sr-only">Tildel</span></span>' : ''}</div>` : ''}
       ${list.map(({ row, cell }) => `
       <div class="want-row" role="row">
-        <span class="want-row__who" role="cell"${nameStyle(row.member)}>${esc(row.member.name)}</span>
-        ${bis ? `<span role="cell">${bisCell(row)}</span>`
-    : `<span class="${upClass(cell.upgrade).trim()}" role="cell">${cell.upgrade == null ? '' : percent(cell.upgrade)}</span>`}
+        <span class="want-row__who" role="cell"><span class="want-row__name"${nameStyle(row.member)}>${esc(row.member.name)}</span>${under(row, cell)}</span>
+        ${bis ? `<span role="cell">${bisCell(row)}</span>` : ''}
+        ${gear ? `<span role="cell">${gearWorth(row) == null ? '' : share(gearWorth(row))}</span>` : ''}
+        ${ups ? `<span role="cell">${upgradeHtml(cell.upgrade)}</span>` : ''}
         ${actions ? `<span role="cell">${awardButton(row, cell, itemId)}</span>` : ''}
       </div>`).join('')}
     </div>`;
@@ -1044,6 +1120,32 @@ function renderRaiderSheet(row, title, body) {
     ${list ? `<div class="got-table" role="table" aria-label="BiS denne reseten">${list}</div>` : '<p class="sheet-note">Ingen BiS denne reseten.</p>'}`;
 }
 
+// The item as it drops: a tier piece's token, else itself
+const dropOf = (id) => {
+  const token = tierToken(loot.source.repo, item(id))?.id;
+  return token && item(token) ? token : id;
+};
+
+// A raider's sheet from a Henger etter pill: why they're on it, then the raid BiS they still need, what
+// helps most first, with their place in each one's queue. A row opens the item
+function renderBehindSheet(row, title, body) {
+  const team = standing(table);
+  title.innerHTML = `<span${nameStyle(row.member)}>${esc(row.member.name)}</span>`;
+  const needs = stillNeeds(table, loot, row);
+  body.innerHTML = `
+    <div class="suggestion"><p class="suggestion__who">${team.behind.has(row) ? 'Henger etter' : 'Henger ikke etter lenger'}</p><p class="suggestion__why">${esc(reasons(row, team))}</p></div>
+    <h3 class="sheet-sub">Trenger fra raid</h3>
+    <ul class="log-list">${needs.map(({ cell, place, of }) => {
+    const it = item(cell.item);
+    return `
+      <li><button class="log-row need-row" type="button" data-open-item="${dropOf(cell.item)}">
+        <span class="icon q-${quality(it)}" data-item="${cell.item}"${iconStyle(it?.icon)}></span>
+        <span class="pick__text"><span class="got-row__name t-${quality(it)}">${esc(it?.name || `Item ${cell.item}`)}</span><span class="pick__meta">${of > 1 ? `Nr. ${place} av ${of}` : 'Ingen konkurranse'} · ${esc(sourceText(it, false) || '')}</span></span>
+        <span class="need-row__up">${upgradeHtml(cell.upgrade)}</span>
+      </button></li>`;
+  }).join('')}</ul>`;
+}
+
 // The loot log (user, 2027-01-02): the raids' BiS given out, newest first under each day, with who
 // got it. Only what's on their list, not every drop. Chips for the raid: the raid menu's
 // own choice (state.raid), so the log opens on the table's raid and a chip changes both (user,
@@ -1093,6 +1195,10 @@ function renderSheet() {
   editBtn.hidden = true;
   if (sheetAt.log) {
     renderLootLog(title, body);
+    return;
+  }
+  if (sheetAt.behind) {
+    renderBehindSheet(rowById(sheetAt.behind), title, body);
     return;
   }
   if (sheetAt.raider) {
@@ -1156,8 +1262,7 @@ function renderSheet() {
   editBtn.hidden = !canChange;
   // A tier piece: its token, as the grid's icon (user, 2026-12-19): the token's name, where it
   // drops and everyone sharing it. The edit step stays the raider's own piece
-  const tokenId = tierToken(loot.source.repo, item(c.item))?.id;
-  const shownId = tokenId && item(tokenId) ? tokenId : c.item;
+  const shownId = dropOf(c.item);
   const it = item(shownId);
   title.innerHTML = itemTitle(shownId);
   // An award or mark of ours can be taken back; one from this reset has its Angre in the list
@@ -1197,6 +1302,7 @@ const refreshSheet = () => $('#cell-sheet').open && sheetAt && renderSheet();
 
 function render() {
   renderLockout();
+  renderBehind();
   renderStatusChips();
   renderNote();
   renderGrid();
@@ -1393,6 +1499,10 @@ async function init() {
     const pill = e.target.closest('[data-raider]');
     if (pill) openSheet({ raider: pill.dataset.raider });
   });
+  $('#behind-list').addEventListener('click', (e) => {
+    const pill = e.target.closest('[data-behind]');
+    if (pill) openSheet({ behind: pill.dataset.behind });
+  });
   $('#log-open').addEventListener('click', () => openSheet({ log: true }));
   $('#cell-sheet').addEventListener('input', (e) => {
     if (!editing || !e.target.matches('[data-edit-search]')) return;
@@ -1442,6 +1552,8 @@ async function init() {
         $('#cell-sheet [data-pick-list]').innerHTML = pickList();
       }
     }
+    const open = e.target.closest('[data-open-item]');
+    if (open) openItem(Number(open.dataset.openItem));
     const give = e.target.closest('[data-award]');
     if (give) award(...give.dataset.award.split(':'));
     const undo = e.target.closest('[data-unmark]');
