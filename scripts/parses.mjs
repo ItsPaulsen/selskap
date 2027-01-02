@@ -526,6 +526,9 @@ export async function fetchParses(members, cfg, previous, { refreshPast = true, 
   }
   cfg = { ...cfg, servers: store.servers };
   const roles = Object.fromEntries(members.map((m) => [m.slug, raidRole(m, cfg)]));
+  // Who was in the logs found so far, before the parses: they often use up the points, and it costs
+  // next to nothing (nothing once read). Those found below are read after them, if there are any left
+  if (raid) await readLogs(url, token, raid, store);
   const current = await fetchRankings(url, token, members, cfg, raid?.id, raid?.size);
   let { points } = current;
   if (!raid) {

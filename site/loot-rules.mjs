@@ -650,7 +650,8 @@ export const byNeed = (a, b) => isLoss(a.cell) - isLoss(b.cell)
 // Who's being left behind (user, 2027-01-02: "getting left behind or not noticed"): fewer raid BiS
 // than is usual on the team (the median), or no more than that and gear in the team's lowest
 // quarter. Against the team rather than fixed numbers, so it holds as everyone gears up. Not those
-// who have all their raid BiS, nor those who've missed too many raids (oftenThere). { have, gear: the usual ones, behind: Set of rows, worst first }
+// who have all their raid BiS, nor those who've missed too many raids (oftenThere). { have, gear: the usual ones, low: the
+// lowest quarter's gear, behind: Set of rows, worst first }
 // Whether they've been in enough raids for having got little to say anything (user, 2027-01-02: not
 // behind when they weren't there): in the last one, and no more than one in five missed
 const oftenThere = (r) => !r.raids || (!r.raids.missedLast && r.raids.of - r.raids.there <= r.raids.of / 5);
@@ -666,7 +667,7 @@ export function standing(table) {
     || (r.raidBis.have === have && gearWorth(r) != null && gearWorth(r) <= low && gearWorth(r) < gear)))
     .sort((a, b) => a.raidBis.have - b.raidBis.have || (gearWorth(a) ?? 1) - (gearWorth(b) ?? 1)
       || a.member.name.localeCompare(b.member.name, 'nb'));
-  return { have, gear, behind: new Set(behind) };
+  return { have, gear, low, behind: new Set(behind) };
 }
 
 // A raider's raid BiS still to get, the biggest upgrade first, each with their place in its queue

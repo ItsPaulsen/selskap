@@ -821,20 +821,22 @@ const ARMOR_NAMES = { 1: 'Cloth', 2: 'Leather', 3: 'Mail', 4: 'Plate' };
 // Not in the last raid: also why their few raid BiS don't put them first (lineBis)
 const missed = (row) => (row.raids?.missedLast ? 'Ikke med sist' : '');
 
-// Why a raider should be next, as sentences: what they've had and how their gear stands against what's
-// usual on the team, and what the item gives them (cell; none for the raider alone)
+// Why a raider should be next, in a few words with the reason itself first (user, 2027-01-02: "skrevet den
+// litt mindre, og hva er grunnen"): what the item gives them (cell), few raid BiS, low gear; then the
+// rest. armor: their own type, where others after it can wear heavier
 function reasons(row, team, cell = null, armor = '') {
   const { have, of } = row.raidBis;
   const gear = gearWorth(row);
+  const few = have < team.have;
   const away = row.raids?.missedLast;
+  const there = !row.raids ? '' : away ? `ikke med ${shortDay(away)}` : `med på ${row.raids.there === row.raids.of ? 'alle' : `${row.raids.there} av`} ${row.raids.of} raid`;
+  const rest = [!few && `${have}/${of} BiS`, there].filter(Boolean).join(', ');
   return [
-    // Not in the last raid: why they may have got nothing, not a mark against them (user, 2027-01-02)
-    `${have ? `Har ${have}` : 'Har ingen'} av ${of} BiS fra raid${away ? `, men var ikke med ${shortDay(away)}` : '.'}`,
-    have === team.have ? 'Det er vanlig på laget.' : `Vanlig på laget er ${team.have}.`,
-    row.raids && !away && `Med på ${row.raids.there === row.raids.of ? 'alle ' : `${row.raids.there} av `}${row.raids.of} raid.`,
-    gear != null && `Gearet er ${share(gear)} av BiS, vanlig er ${share(team.gear)}.`,
-    cell?.upgrade > 0 && `Denne gir ${percent(cell.upgrade)} nå.`,
-    armor && `${armor} er det tyngste klassen kan bruke.`,
+    cell?.upgrade > 0 && `Gir ${percent(cell.upgrade)}.`,
+    few && `${have ? 'Få BiS' : 'Ingen BiS ennå'}: ${have}/${of}, vanlig er ${team.have}.`,
+    gear != null && gear <= team.low && gear < team.gear && `Lavt gear: ${share(gear)}, vanlig er ${share(team.gear)}.`,
+    armor && `Kan ikke bruke tyngre enn ${armor.toLowerCase()}.`,
+    rest && `${rest[0].toUpperCase()}${rest.slice(1)}${rest.endsWith('.') ? '' : '.'}`,
   ].filter(Boolean).join(' ');
 }
 
