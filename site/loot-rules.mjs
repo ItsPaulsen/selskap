@@ -143,6 +143,12 @@ function bonusScore(loot, weights, worn) {
   return sum;
 }
 
+// A set piece whose % would be too low, often a loss, for want of its bonuses' worth (user,
+// 2027-01-02): a tier piece (only its set's plain stats can be valued, not its effects), and one of
+// any set with no bonus we can value (Eskhandar's Collar)
+const unvalued = (loot, it) => Boolean(tierToken(loot.source.repo, it)
+  || (it?.set && loot.sets?.[it.set.id] && !Object.keys(loot.sets[it.set.id]).length));
+
 // How much the target adds to the whole character, as a share (0.014 = 1.4 %): its score
 // minus what it replaces, over the score of everything they wear. Against the whole character
 // rather than the slot, so it reads like a sim's gain (a slot alone made +20 % of a ring look
@@ -493,7 +499,9 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       c.status = !c.item ? 'none' : c.has ? 'obtained' : c.own ? 'own' : (needs.get(rivalKey(loot, c.item))?.size ?? 0) > 1 ? 'competition' : 'open';
       c.ownArmor = ownArmor(loot.items[c.item], row.member.classId);
       // No % for healers (user, 2026-12-19): no healing weights to measure by
-      c.upgrade = c.item && !c.has && !row.healer ? upgrade(loot, row.weights, row.weaponWorn, c.slot, c.item, row.set?.items[OFF_HAND]) : null;
+      // Nor for a set piece whose bonuses we can't value (unvalued). In line (byNeed) those go by
+      // raid BiS, then gear
+      c.upgrade = c.item && !c.has && !row.healer && !unvalued(loot, loot.items[c.item]) ? upgrade(loot, row.weights, row.weaponWorn, c.slot, c.item, row.set?.items[OFF_HAND]) : null;
       c.heavier = c.status === 'competition' && c.ownArmor === false && c.upgrade != null ? heavierOption(loot, row, c, config) : null;
     }
     // BiS x/n: every target, their own included, as how far along their gear is (raid loot
@@ -637,7 +645,7 @@ const weighedUp = (cell) => (shownUp(cell) ?? -1e6) - (nearOption(cell) ? OPTION
 // less, and who it helps now): the fewest raid BiS (lineBis), then the biggest upgrade (a little
 // less for whoever has a heavier piece nearly as good, nearOption), then the gear
 // furthest from BiS, then their own armour type, then the smaller share of their raid BiS. Anyone it's a loss for in what they
-// wear now is last, however little they've had. No number (healers, trinkets, a spec without
+// wear now is last, however little they've had. No number (healers, trinkets, tier pieces, a spec without
 // weights): after those with one on the same count. Entries are wantedBy's { row, cell }
 export const byNeed = (a, b) => isLoss(a.cell) - isLoss(b.cell)
   || (a.row.lineBis ?? a.row.raidBis.have) - (b.row.lineBis ?? b.row.raidBis.have)
@@ -713,7 +721,7 @@ export function takers(table, loot, itemId) {
     }
     if (has || row.healer || !suits(row, it)) continue;
     if ((slot === OFF_HAND || (slot === MAIN_HAND && it.hand !== HAND_TWO)) && twoHander(loot, row)) continue;
-    const gain = upgrade(loot, row.weights, row.weaponWorn, slot, itemId, row.set?.items[OFF_HAND]);
+    const gain = unvalued(loot, it) ? null : upgrade(loot, row.weights, row.weaponWorn, slot, itemId, row.set?.items[OFF_HAND]);
     if (gain != null && gain < 0) continue;
     out.push({ row, cell: { slot, has, marked, upgrade: gain } });
   }

@@ -978,3 +978,24 @@ test('the heavier piece: the best one for the slot they can wear that is out, ag
   assert.equal(heavier.item, 300);
   assert.ok(Math.abs(heavier.gap - 1 / 101) < 1e-9);
 });
+
+test("a tier piece, or one of a set with no bonus we can value, has no upgrade %", () => {
+  const data = {
+    ...loot, source: { repo: 'wowsims/forever' }, zones: { 16597: 'Hyjal Summit' }, bosses: {}, sets: { 2: {}, 3: { 2: { 0: 5 } } },
+    items: {
+      7: item({ type: 2, stats: { 0: 5 }, set: { id: 2 }, sources: [{ kind: 'drop', zone: 16597, boss: 1 }] }), 8: item({ type: 8, stats: { 0: 5 }, set: { id: 3 }, sources: [{ kind: 'drop', zone: 16597, boss: 1 }] }),
+      1: item({ type: 5, stats: { 0: 50 }, sources: [{ kind: 'crafted' }] }), 2: item({ type: 1, stats: { 0: 10 }, sources: [{ kind: 'crafted' }] }),
+      5: item({ type: 5, ilvl: 72, stats: { 0: 40 }, classes: [7], set: { id: 1 }, sources: [] }),
+      6: item({ type: 1, stats: { 0: 20 }, sources: [{ kind: 'drop', zone: 16597, boss: 1 }] }),
+    },
+    specs: { 'specs/shaman/enhancement': { weights: { stats: { 0: 1 }, mainHandDps: 1, offHandDps: 0, rangedDps: 0 }, sets: { bis: { phase: 1, variant: 'bis', items: set({ 0: 6, 1: 7, 4: 5, 7: 8 }) } } } },
+  };
+  const ana = { ...mage(1, 'Ana', [{ slot: 'CHEST', id: 1 }, { slot: 'HEAD', id: 2 }]), classId: 7, spec: { name: 'Enhancement' } };
+  const { cells } = lootTable({ loot: data, members: [ana], seen: null, phase: 1, config: { ...config, raidZones: [{ name: 'Hyjal Summit' }] }, now: NOW }).rows[0];
+  assert.equal(cells[4].item, 5);
+  assert.equal(cells[4].upgrade, null);
+  assert.equal(cells[1].upgrade, null);
+  // No set, or one whose bonus we can value: as before
+  assert.ok(cells[0].upgrade > 0);
+  assert.ok(cells[7].upgrade > 0);
+});
