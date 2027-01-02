@@ -856,3 +856,15 @@ test('loot log: raid BiS given out, newest first, with who got it', () => {
   // Before raiding: nothing to hand out, no one listed
   assert.deepEqual(lootLog(lootTable({ loot, members: [mage(1, 'Ana')], seen, phase: 1, config: { ...config, raidZones: [] }, now: NOW }), loot), []);
 });
+
+test("a raider's list stays the same whichever raid is looked at", () => {
+  // Ana's list (the first by name) has raid items only from Molten Core, the other only from Onyxia
+  const items = { 1: item({}), 2: item({ sources: [{ kind: 'drop', zone: 2, boss: 9 }] }) };
+  const sets = { a_own: { phase: 1, variant: 'a own', items: set({ 0: 1 }) }, b_other: { phase: 1, variant: 'b other', items: set({ 0: 2 }) } };
+  const [folder] = Object.keys(loot.specs);
+  const two = { ...loot, items, zones: { ...loot.zones, 1: 'Molten Core', 2: "Onyxia's Lair" }, specs: { [folder]: { ...loot.specs[folder], sets } } };
+  const at = (core) => lootTable({ loot: two, members: [mage(1, 'Ana')], seen: null, phase: 1, now: NOW,
+    config: { ...config, raidZones: [{ name: 'Molten Core', size: 40, loot: core }], lootZones: core ? [] : ["Onyxia's Lair"], listZones: ["Onyxia's Lair"] } }).rows[0];
+  assert.equal(at(true).set.file, 'a_own');
+  assert.equal(at(false).set.file, 'a_own');
+});

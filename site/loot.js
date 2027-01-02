@@ -105,21 +105,26 @@ const cellNames = (c) => [item(c.item)?.name, tokenName(c.item)].filter(Boolean)
 const sourceText = (it, withToken = true) => itemSource(loot, it, { faction: roster?.guild?.faction, raid: table?.raid, withToken });
 
 // ── Data ───────────────────────────────────────────────────────────────────
-// The guild's raids, the menu's choices: the council's (raidZones, then lootZones), then those
-// left out of its loot ("loot": false, Barrow Deeps)
-const allRaidNames = () => {
+// The guild's raids, the menu's choices: the council's together (raidZones and lootZones: Hyjal
+// Summit and Onyxia, one raid night's loot; user, 2027-01-02), then each of those left out of its
+// loot ("loot": false, Barrow Deeps). [{ value, names, label }]
+const raidChoices = () => {
   const zones = (config.raidZones || []).map((z) => (typeof z === 'object' ? z : { name: z }));
-  return [...zones.filter((z) => z.loot !== false).map((z) => z.name), ...(config.lootZones || []), ...zones.filter((z) => z.loot === false).map((z) => z.name)];
+  const council = [...zones.filter((z) => z.loot !== false).map((z) => z.name), ...(config.lootZones || [])];
+  return [council, ...zones.filter((z) => z.loot === false).map((z) => [z.name])].filter((names) => names.length)
+    .map((names) => ({ value: names.join('+'), names, label: names.map(shortRaid).join(' + ') }));
 };
 // The menu's pick (user, 2026-12-21): Alle by default (every raid's loot, Barrow Deeps' too),
-// or one raid on its own, for the grid, tokens, BiS count, search and note alike. The front
+// or one of raidChoices, for the grid, tokens, BiS count, search and note alike. The front
 // page and the fetch keep config.json's
 const raidConfig = (raid = state.raid) => {
   if (!raid) return { ...config, raidZones: (config.raidZones || []).map((z) => (typeof z === 'object' ? { ...z, loot: true } : z)) };
+  const names = raidChoices().find((c) => c.value === raid)?.names || [];
   return {
     ...config,
-    raidZones: (config.raidZones || []).map((z) => (typeof z === 'object' ? { ...z, loot: z.name === raid } : { name: z, loot: z === raid })),
-    lootZones: (config.lootZones || []).filter((z) => z === raid),
+    raidZones: (config.raidZones || []).map((z) => (typeof z === 'object' ? { ...z, loot: names.includes(z.name) } : { name: z, loot: names.includes(z) })),
+    lootZones: (config.lootZones || []).filter((z) => names.includes(z)),
+    listZones: config.lootZones,
   };
 };
 const rulesConfig = (raid = state.raid) => ({ ...raidConfig(raid), gearMinLevel: roster.gearMinLevel, faction: roster.guild?.faction });
@@ -253,18 +258,18 @@ function phaseMenu() {
 }
 
 // The raid menu, beside the search while raiding (user, 2026-12-21): Alle (the default each
-// visit, not kept), then each raid on its own. Only with two raids or more. Onyxia's Lair as
+// visit, not kept), then the council's raids together and each other raid. Only with two choices or more. Onyxia's Lair as
 // said aloud
 const shortRaid = (name) => name.replace(/^The /, '').replace(/'s Lair$/, '');
 function raidMenu() {
-  const names = allRaidNames();
-  $('#raid-menu').hidden = !raiding() || names.length < 2;
+  const choices = raidChoices();
+  $('#raid-menu').hidden = !raiding() || choices.length < 2;
   if ($('#raid-menu').hidden) return;
   menu($('#raid-menu'), {
     label: 'Raid',
     value: state.raid,
     compactIcon: 'flag',
-    options: [{ value: '', label: 'Alle raids' }, ...names.map((n) => ({ value: n, label: shortRaid(n) }))],
+    options: [{ value: '', label: 'Alle raids' }, ...choices.map(({ value, label }) => ({ value, label }))],
     onChange: (v) => {
       state.raid = v;
       rebuild();
@@ -1034,12 +1039,11 @@ function renderRaiderSheet(row, title, body) {
 // choices but the sheet's own (sheetAt.raid, '' all of them): each opening starts at Alle
 function renderLootLog(title, body) {
   title.textContent = 'Loot-logg';
-  const names = allRaidNames();
-  const chips = names.length < 2 ? '' : `<div class="hand-chips log-chips" role="group" aria-label="Raid">${[['', 'Alle'], ...names.map((n) => [n, shortRaid(n)])]
-    .map(([value, label]) => `<button class="chip" type="button" data-log-raid="${esc(value)}" aria-pressed="${sheetAt.raid === value}">${esc(label)}</button>`).join('')}</div>`;
+  const choices = raidChoices();
+  const chips = choices.length < 2 ? '' : `<div class="hand-chips log-chips" role="group" aria-label="Raid">${[{ value: '', label: 'Alle' }, ...choices]
+    .map(({ value, label }) => `<button class="chip" type="button" data-log-raid="${esc(value)}" aria-pressed="${sheetAt.raid === value}">${esc(label)}</button>`).join('')}</div>`;
   const days = new Map();
-  // Every raid's log, then the chip's: a table for one raid can measure a raider by another list
-  // (pickSet), and show items that aren't their BiS
+  // Every raid's log, then the chip's
   const raid = sheetAt.raid && raidZones(loot, rulesConfig(sheetAt.raid));
   const entries = lootLog(buildTable(''), loot).filter((e) => !raid || isRaidLoot(item(e.item), raid, raidToken(loot.source.repo, e.item)));
   for (const entry of entries) {

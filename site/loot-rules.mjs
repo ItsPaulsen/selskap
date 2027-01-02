@@ -351,6 +351,11 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
   const group = (id) => itemGroup(repo, id);
   const reset = lastReset(config.region, now);
   const raid = raidZones(loot, config);
+  // Every raid, whichever of them the loot is from: what picks a raider's list, so looking at one
+  // raid never swaps it for another (Onyxia alone gave the warlocks the fire Demonology list, as
+  // their own has nothing from there; user, 2027-01-02). listZones: every lootZones, where the page
+  // has left some out of config for its raid menu (loot.js raidConfig)
+  const anyRaid = raidZones(loot, { ...config, lootZones: config.listZones || config.lootZones, raidZones: (config.raidZones || []).map((z) => (typeof z === 'object' ? { ...z, loot: true } : z)) });
 
   const rows = tracked(members, config).sort((a, b) => a.name.localeCompare(b.name, 'nb')).map((m) => {
     const id = String(m.id);
@@ -378,7 +383,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     const listFor = (who) => {
       const spec = bladeFor(wowsimsSpec(repo, who, config), who, loot, config);
       const specData = spec && loot.specs[spec.folder];
-      const usable = raid.raiding ? (s) => s.items.some((i) => i && isRaidLoot(loot.items[i], raid, raidToken(repo, i))) : null;
+      const usable = raid.raiding ? (s) => s.items.some((i) => i && isRaidLoot(loot.items[i], anyRaid, raidToken(repo, i))) : null;
       const listed = specData ? pickSet(specData.sets, phase, { prefer: spec.prefer, only: spec.only, guide: spec.guide, usable, variant: overrides.sets?.[id] ?? spec.variant }) : null;
       // Our own picks over the list's, for its phase: the spec's (loot-specs.mjs picks), then the
       // raider's (config.json's bis, by slot name)
