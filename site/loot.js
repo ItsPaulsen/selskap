@@ -37,7 +37,8 @@ const PHASE_KEY = 'loot-phase';
 // byBis: the grid furthest along first (the Score heading turned on), else by armour and class
 // (the default, user 2026-12-17: plate, mail, leather, cloth, as officers read loot)
 // status: the chip picked under the search ('' for all, 'competition'; while raiding)
-// raid: the raid menu's pick, a raid's name ('' all of them, the default)
+// raid: the raid menu's pick, one of raidChoices' values (the first by default, set in init; ''
+// every raid, before there are any)
 const state = { phase: null, search: '', status: '', byBis: false, lockoutOpen: false, raid: '' };
 // Classes by armour, so those who compete for the same pieces sit together: warrior, paladin,
 // hunter, shaman, rogue, druid, mage, warlock, priest; by name within a class
@@ -114,9 +115,10 @@ const raidChoices = () => {
   return [council, ...zones.filter((z) => z.loot === false).map((z) => [z.name])].filter((names) => names.length)
     .map((names) => ({ value: names.join('+'), names, label: names.map(shortRaid).join(' + ') }));
 };
-// The menu's pick (user, 2026-12-21): Alle by default (every raid's loot, Barrow Deeps' too),
-// or one of raidChoices, for the grid, tokens, BiS count, search and note alike. The front
-// page and the fetch keep config.json's
+// The menu's pick, one of raidChoices, for the grid, tokens, BiS count, search and note alike:
+// the council's raids by default (user, 2027-01-02; every raid's loot was the default and a
+// choice until then). '' or null: every raid's, Barrow Deeps' too, for the loot log, BiS denne
+// reseten and the Master Lewt copy. The front page and the fetch keep config.json's
 const raidConfig = (raid = state.raid) => {
   if (!raid) return { ...config, raidZones: (config.raidZones || []).map((z) => (typeof z === 'object' ? { ...z, loot: true } : z)) };
   const names = raidChoices().find((c) => c.value === raid)?.names || [];
@@ -143,6 +145,11 @@ async function loadSeen(key) {
 const buildTable = (raid = state.raid) => lootTable({ loot, members: roster.members, seen, overrides: parseEdits(edits), phase: state.phase, config: rulesConfig(raid) });
 function rebuild() {
   table = buildTable();
+  // BiS denne reseten is every raid's, whichever the grid shows: with no Alle in the menu, Barrow
+  // Deeps' would be missing from it (user, 2027-01-02)
+  if (!state.raid) return;
+  const all = new Map(buildTable('').rows.map((r) => [r.key, r.lockout]));
+  for (const r of table.rows) r.lockout = all.get(r.key) || r.lockout;
 }
 
 // ── Officer edits ──────────────────────────────────────────────────────────
@@ -257,9 +264,9 @@ function phaseMenu() {
   });
 }
 
-// The raid menu, beside the search while raiding (user, 2026-12-21): Alle (the default each
-// visit, not kept), then the council's raids together and each other raid. Only with two choices or more. Onyxia's Lair as
-// said aloud
+// The raid menu, beside the search while raiding (user, 2026-12-21): the council's raids together
+// (the default each visit, not kept), then each other raid; no Alle (user, 2027-01-02). Only with
+// two choices or more. Onyxia's Lair as said aloud
 const shortRaid = (name) => name.replace(/^The /, '').replace(/'s Lair$/, '');
 function raidMenu() {
   const choices = raidChoices();
@@ -269,7 +276,7 @@ function raidMenu() {
     label: 'Raid',
     value: state.raid,
     compactIcon: 'flag',
-    options: [{ value: '', label: 'Alle raids' }, ...choices.map(({ value, label }) => ({ value, label }))],
+    options: choices.map(({ value, label }) => ({ value, label })),
     onChange: (v) => {
       state.raid = v;
       rebuild();
@@ -1038,19 +1045,22 @@ function renderRaiderSheet(row, title, body) {
 }
 
 // The loot log (user, 2027-01-02): the raids' BiS given out, newest first under each day, with who
-// got it. Only what's on their list, not every drop. Chips for the raid, as the raid menu's
-// choices but the sheet's own (sheetAt.raid, '' all of them): each opening starts at Alle
+// got it. Only what's on their list, not every drop. Chips for the raid: the raid menu's
+// own choice (state.raid), so the log opens on the table's raid and a chip changes both (user,
+// 2027-01-02; the log had an Alle of its own until then)
 function renderLootLog(title, body) {
   title.textContent = 'Loot-logg';
   const choices = raidChoices();
-  const chips = choices.length < 2 ? '' : `<div class="hand-chips log-chips" role="group" aria-label="Raid">${[{ value: '', label: 'Alle' }, ...choices]
-    .map(({ value, label }) => `<button class="chip" type="button" data-log-raid="${esc(value)}" aria-pressed="${sheetAt.raid === value}">${esc(label)}</button>`).join('')}</div>`;
+  const chips = choices.length < 2 ? '' : `<div class="hand-chips log-chips" role="group" aria-label="Raid">${choices
+    .map(({ value, label }) => `<button class="chip" type="button" data-log-raid="${esc(value)}" aria-pressed="${state.raid === value}">${esc(label)}</button>`).join('')}</div>`;
   const days = new Map();
-  // Under Alle, each item's raid below its name (user, 2027-01-02); a chip's own says it already
-  const raids = sheetAt.raid ? [] : choices.flatMap((c) => c.names).map((name) => ({ name, zones: raidZones(loot, { raidZones: [name] }) }));
+  // Each item's raid below its name where the choice has more than one (user, 2027-01-02: Hyjal
+  // Summit and Onyxia); a raid alone says it in its chip
+  const names = choices.find((c) => c.value === state.raid)?.names || [];
+  const raids = (names.length > 1 ? names : []).map((name) => ({ name, zones: raidZones(loot, { raidZones: [name] }) }));
   const raidOf = (id) => raids.find((r) => isRaidLoot(item(id), r.zones, raidToken(loot.source.repo, id)));
   // Every raid's log, then the chip's
-  const raid = sheetAt.raid && raidZones(loot, rulesConfig(sheetAt.raid));
+  const raid = state.raid && raidZones(loot, rulesConfig());
   const entries = lootLog(buildTable(''), loot).filter((e) => !raid || isRaidLoot(item(e.item), raid, raidToken(loot.source.repo, e.item)));
   for (const entry of entries) {
     const day = entry.at ? new Date(entry.at).toLocaleDateString('nb-NO', { weekday: 'long', day: 'numeric', month: 'long' }) : 'ukjent dato';
@@ -1360,6 +1370,7 @@ async function init() {
     return;
   }
   document.title = `${$('h1').textContent} · ${roster.guild.name}`;
+  state.raid = (config.raidZones?.length && raidChoices()[0]?.value) || '';
   let saved = null;
   // Nothing saved stays null (Number(null) is 0, the pre-raid phase)
   try { saved = localStorage.getItem(PHASE_KEY); } catch { /* storage blocked */ }
@@ -1382,7 +1393,7 @@ async function init() {
     const pill = e.target.closest('[data-raider]');
     if (pill) openSheet({ raider: pill.dataset.raider });
   });
-  $('#log-open').addEventListener('click', () => openSheet({ log: true, raid: '' }));
+  $('#log-open').addEventListener('click', () => openSheet({ log: true }));
   $('#cell-sheet').addEventListener('input', (e) => {
     if (!editing || !e.target.matches('[data-edit-search]')) return;
     editing.query = e.target.value;
@@ -1409,11 +1420,14 @@ async function init() {
       sheetAt.edit = false;
       renderSheet();
     }
-    // The loot log's raid: from the top again, the chip still focused (it's drawn anew)
+    // The loot log's raid, and the table's with it: from the top again, the chip still focused
+    // (it's drawn anew)
     const logRaid = e.target.closest('[data-log-raid]');
     if (logRaid && sheetAt?.log) {
-      sheetAt.raid = logRaid.dataset.logRaid;
-      renderSheet();
+      state.raid = logRaid.dataset.logRaid;
+      raidMenu();
+      rebuild();
+      render();
       $('#cell-sheet .sheet__scroll').scrollTop = 0;
       $('#cell-sheet .log-chips [aria-pressed="true"]')?.focus({ preventScroll: true });
     }
