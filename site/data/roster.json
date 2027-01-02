@@ -1,6 +1,6 @@
 {
- "updatedAt": "2027-01-02T17:18:19.261Z",
- "checkedAt": "2027-01-02T17:18:19.261Z",
+ "updatedAt": "2027-01-02T17:45:23.171Z",
+ "checkedAt": "2027-01-02T17:45:23.171Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -148,6 +148,7 @@
    "current": true
   }
  ],
+ "raidNights": [],
  "members": [
   {
    "id": 196637005,
@@ -930,7 +931,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:18:18.690Z",
+    "at": "2027-01-02T17:45:22.521Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -6243,19 +6244,16 @@
     },
     {
      "slot": "CHEST",
-     "id": 278964,
-     "name": "Darlissa's Embrace",
+     "id": 278931,
+     "name": "Breastplate of the Drowned Moon",
      "quality": "EPIC",
      "itemClass": 4,
-     "subclass": "Cloth",
-     "enchant": "Spell Power +6 and Armor +40",
-     "enchantId": 8492,
+     "subclass": "Mail",
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 70,
-     "modelSlot": 20,
-     "modelItem": 271749,
-     "icon": "132658",
-     "display": 735659
+     "ilvl": 68,
+     "icon": "132633"
     },
     {
      "slot": "WAIST",
@@ -6456,12 +6454,6 @@
      "icon": "135026"
     }
    ],
-   "held": {
-    "TRINKET_2": {
-     "id": 19812,
-     "since": "2026-12-31T16:18:10.968Z"
-    }
-   },
    "ilvl": 64,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/35/3700003-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/35/3700003-avatar.jpg",
@@ -6619,7 +6611,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:18:18.690Z",
+    "at": "2027-01-02T17:45:22.521Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -6681,19 +6673,16 @@
      },
      {
       "slot": "CHEST",
-      "id": 278964,
-      "name": "Darlissa's Embrace",
+      "id": 278931,
+      "name": "Breastplate of the Drowned Moon",
       "quality": "EPIC",
       "itemClass": 4,
-      "subclass": "Cloth",
-      "enchant": "Spell Power +6 and Armor +40",
-      "enchantId": 8492,
+      "subclass": "Mail",
+      "enchant": null,
+      "enchantId": null,
       "set": null,
-      "ilvl": 70,
-      "modelSlot": 20,
-      "modelItem": 271749,
-      "icon": "132658",
-      "display": 735659
+      "ilvl": 68,
+      "icon": "132633"
      },
      {
       "slot": "WAIST",
@@ -6942,7 +6931,7 @@
     "have": 3,
     "of": 17
    },
-   "score": 0.7603,
+   "score": 0.7653,
    "sim": "shaman/elemental"
   },
   {
@@ -12713,7 +12702,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:18:18.690Z",
+    "at": "2027-01-02T17:45:22.521Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16406,7 +16395,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:18:18.690Z",
+    "at": "2027-01-02T17:45:22.521Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -20630,7 +20619,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:18:18.690Z",
+    "at": "2027-01-02T17:45:22.521Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -23490,7 +23479,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:18:18.690Z",
+    "at": "2027-01-02T17:45:22.521Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -25197,7 +25186,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:18:18.690Z",
+    "at": "2027-01-02T17:45:22.521Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -28553,7 +28542,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:18:18.690Z",
+    "at": "2027-01-02T17:45:22.521Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -31339,16 +31328,16 @@
     },
     {
      "slot": "TRINKET_1",
-     "id": 272438,
-     "name": "Weakness Analyzer",
+     "id": 18467,
+     "name": "Royal Seal of Eldre'Thalas",
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 65,
-     "icon": "321487"
+     "ilvl": 62,
+     "icon": "133443"
     },
     {
      "slot": "TRINKET_2",
@@ -33030,6 +33019,19 @@
    "rank": 4,
    "gear": [
     {
+     "slot": "HEAD",
+     "id": 7050,
+     "name": "Silk Headband",
+     "quality": "UNCOMMON",
+     "itemClass": 4,
+     "subclass": "Cloth",
+     "enchant": null,
+     "enchantId": null,
+     "set": null,
+     "ilvl": 32,
+     "icon": "133693"
+    },
+    {
      "slot": "NECK",
      "id": 273457,
      "name": "Sorcerer Collar",
@@ -33118,16 +33120,16 @@
     },
     {
      "slot": "WRIST",
-     "id": 3645,
-     "name": "Seer's Cuffs",
+     "id": 14206,
+     "name": "Vital Bracelets of the Whale",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Stamina +3",
-     "enchantId": 66,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
      "ilvl": null,
-     "icon": "132606"
+     "icon": "132605"
     },
     {
      "slot": "HANDS",
@@ -33186,16 +33188,16 @@
     },
     {
      "slot": "BACK",
-     "id": 15519,
-     "name": "Spiked Chain Cloak of Intellect",
+     "id": 4716,
+     "name": "Combat Cloak",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": "Armor +10",
-     "enchantId": 783,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
      "ilvl": null,
-     "icon": "133772"
+     "icon": "133766"
     },
     {
      "slot": "MAIN_HAND",
@@ -34039,7 +34041,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:18:18.690Z",
+    "at": "2027-01-02T17:45:22.521Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36775,7 +36777,7 @@
     ]
    },
    "roleGear": {
-    "at": "2027-01-02T17:18:18.690Z",
+    "at": "2027-01-02T17:45:22.521Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -39368,7 +39370,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:18:18.690Z",
+    "at": "2027-01-02T17:45:22.521Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -44391,7 +44393,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:18:18.690Z",
+    "at": "2027-01-02T17:45:22.522Z",
     "gear": [
      {
       "slot": "HEAD",
