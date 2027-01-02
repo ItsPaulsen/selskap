@@ -605,15 +605,30 @@ export function parseWeaponProcs(go) {
 }
 
 // A proc's damage from its Wowhead tooltip ("Chance on hit: Sends a shadowy bolt at the enemy,
-// causing 105 to 175 Shadow damage."): { min, max }, or null for a proc that does something
-// else (a stat buff, a heal), which weights can't value
+// causing 105 to 175 Shadow damage."): { min, max } for what it hits for at once (the same twice for
+// "84 Frost damage"), dot for what it does over time ("70 Shadow damage over 5 sec", "an additional
+// 13 damage every 1 sec for 10 sec"), front for how many times that from in front of the target
+// (a tank's). Null for a proc that does something else (a stat buff, a heal), which weights can't
+// value. What it does more to some kinds of enemies, or in some places, is left out
 export function procDamage(tooltip) {
-  const text = String(tooltip || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  const m = /Chance on hit:[^.]*?(\d+) to (\d+) [A-Za-z]* ?damage/i.exec(text);
-  return m ? { min: Number(m[1]), max: Number(m[2]) } : null;
+  const text = String(tooltip || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+  const hit = /Chance on hit:(.*)/i.exec(text)?.[1];
+  if (!hit) return null;
+  const first = /^[^.]*?(?<!by )\b(\d+)(?: to (\d+))? (?:[A-Z][a-z]+ )?damage\b(?: over (\d+) sec| every ([\d.]+) sec for (\d+) sec)?/.exec(hit);
+  if (!first) return null;
+  const out = first[3] ? { min: 0, max: 0, dot: Number(first[1]) }
+    : first[4] ? { min: 0, max: 0, dot: Number(first[1]) * (Number(first[5]) / Number(first[4])) }
+    : { min: Number(first[1]), max: Number(first[2] || first[1]) };
+  const ticks = /^[^.]*? additional (\d+) (?:[A-Z][a-z]+ )?damage every ([\d.]+) sec for (\d+) sec/.exec(hit);
+  if (ticks) out.dot = Number(ticks[1]) * (Number(ticks[3]) / Number(ticks[2]));
+  const front = /Deals (\d+) times as much damage if (?:applied while in front of the target|the target is facing you)/.exec(hit);
+  if (front) out.front = Number(front[1]);
+  return out;
 }
 
-// Fills the damage of the weapons with a proc rate, once each (kept from the last run)
+// Fills the damage of the weapons with a proc rate, once each (kept from the last run). read: which
+// procDamage read it, so a better one looks again
+const PROC_READ = 2;
 const PROCS_PER_RUN = 80;
 export async function fillProcDamage(loot, previous, game, get = fetch) {
   const kept = previous?.source?.repo === loot.source.repo ? previous : null;
@@ -621,15 +636,19 @@ export async function fillProcDamage(loot, previous, game, get = fetch) {
   for (const [id, it] of Object.entries(loot.items)) {
     if (!it.proc) continue;
     const old = kept?.items?.[id]?.proc;
-    if (old && 'min' in old) Object.assign(it.proc, { min: old.min, max: old.max });
-    else if (!old?.looked) wanted.push(id);
+    if (old && old.read === PROC_READ) Object.assign(it.proc, { ...old, ppm: it.proc.ppm });
+    else {
+      // What was known stands until it's been looked up again
+      if (old && 'min' in old) Object.assign(it.proc, { min: old.min, max: old.max });
+      wanted.push(id);
+    }
   }
   let asked = 0;
   for (const id of wanted.slice(0, PROCS_PER_RUN)) {
     const res = await get(`https://nether.wowhead.com/${game || 'classic'}/tooltip/item/${id}?locale=0`).catch(() => null);
     if (!res?.ok) break;
     const dmg = procDamage((await res.json().catch(() => null))?.tooltip);
-    Object.assign(loot.items[id].proc, dmg || { looked: true });
+    loot.items[id].proc = { ppm: loot.items[id].proc.ppm, ...dmg, read: PROC_READ };
     asked++;
     await new Promise((r) => setTimeout(r, 250));
   }

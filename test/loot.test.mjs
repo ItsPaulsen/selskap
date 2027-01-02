@@ -654,6 +654,16 @@ test('a weapon damage proc adds its DPS at the main hand weight', async () => {
   const { procDamage, parseWeaponProcs } = await import('../scripts/wowsims.mjs');
   assert.deepEqual(procDamage('<span>Chance on hit: Sends a shadowy bolt at the enemy, causing 105 to 175 Shadow damage.</span>'), { min: 105, max: 175 });
   assert.equal(procDamage('Chance on hit: Increases your attack speed by 20% for 10 sec.'), null);
+  assert.equal(procDamage('Chance on hit: Increases Attack Power by 60 for 10 sec. This effect is doubled against Demons.'), null);
+  assert.equal(procDamage('Chance on hit: Increases damage and healing done by magical spells and effects by up to 50 for 10 sec.'), null);
+  assert.deepEqual(procDamage('Chance on hit: Blasts a target for 84 Frost damage. In Snowy areas, also deals an additional 1 to 167 Fire damage.'), { min: 84, max: 84 });
+  assert.deepEqual(procDamage('Chance on hit: Wounds the target for 50 to 150 damage and deals an additional 13 damage every 1 sec for 10 sec.'), { min: 50, max: 150, dot: 130 });
+  assert.deepEqual(procDamage('Chance on hit: Poisons target for 7 Nature damage every 2 sec for 30 sec.'), { min: 0, max: 0, dot: 105 });
+  const split = procDamage('Chance on hit: Split the target in two, inflicting 70 Shadow damage over 5 sec. Deals 3 times as much damage if applied while in front of the target.');
+  assert.deepEqual(split, { min: 0, max: 0, dot: 70, front: 3 });
+  // From in front only for who stands there
+  const inFront = (front) => score({ proc: { ppm: 2, ...split } }, { stats: {}, mainHandDps: 3, front }, 14);
+  assert.ok(inFront(true) > 0 && Math.abs(inFront(true) - 3 * inFront(false)) < 1e-9);
   assert.deepEqual(parseWeaponProcs('{\n\t\tItemID:  17068,\n\t\tSpellID: 1305398,\n\t\tPPM:     1.95,'), { 17068: 1.95 });
   const w = { stats: {}, mainHandDps: 3, offHandDps: 1 };
   const axe = { dps: 10, proc: { ppm: 2, min: 50, max: 70 } };

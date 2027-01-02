@@ -359,3 +359,16 @@ export const DPS_SHARE = {
   'specs/druid/feralcat': 0.45, 'specs/mage/dps': 0.5, 'specs/warlock/dps': 0.4,
   'specs/druid/feralbear': 0.5, 'specs/druid/balance': 0.5, 'specs/priest/dps': 0.5, 'specs/paladin/protection': 0.5,
 };
+
+// A weapon's damage proc, by WoWSims folder: how many times its plain rate (damage × procs per minute,
+// as weapon DPS) it's worth. It rolls on every hit that lands, specials and seals too, and crits; and a
+// point of weapon DPS is worth less to a hunter or a tank than the same in proc damage (user,
+// 2027-01-02: weapon procs as WoWSims has them). Measured in WoWSims v1.0.188 by what the proc did:
+// Deathbringer for Fury, Hemo and melee hunter, Wyr'raendor for Enhancement and Retribution,
+// Amalgamation Splitter for the tank. PROC_DOT: what its damage over time is worth next to that, as
+// a new proc cuts the last one short (Splitter, The Blackrock Slicer)
+export const PROC_WORTH = {
+  'specs/warrior/dps': 1.05, 'specs/rogue/dps': 1.25, 'specs/hunter/dps': 2.5, 'specs/shaman/enhancement': 1.05,
+  'specs/paladin/retribution': 1.25, 'specs/warrior/protection': 3.8,
+};
+export const PROC_DOT = 0.65;

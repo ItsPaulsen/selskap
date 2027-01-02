@@ -12,7 +12,7 @@
 // Slots are WoWSims' order, the same as GEAR_SLOTS (HEAD … RANGED).
 
 import { GEAR_SLOTS, isRaider, atMaxLevel, roleOf, raidRole, specName, outOfRoleGear } from './officer-rules.mjs';
-import { DPS_SHARE, WOWSIMS_SPECS, pickSet, setWords, wowsimsSpec, itemGroup, raidToken, RAID_TOKEN_QUESTS, tierToken, simRole, PRE_RAID } from './loot-specs.mjs';
+import { DPS_SHARE, PROC_WORTH, PROC_DOT, WOWSIMS_SPECS, pickSet, setWords, wowsimsSpec, itemGroup, raidToken, RAID_TOKEN_QUESTS, tierToken, simRole, PRE_RAID } from './loot-specs.mjs';
 
 const DAY = 864e5;
 export const RING_SLOTS = [10, 11];
@@ -126,7 +126,10 @@ export function score(item, weights, slot) {
   let sum = 0;
   for (const [stat, value] of Object.entries(item.stats || {})) sum += value * (weights.stats[stat] || 0);
   if (item.dps) sum += item.dps * (slot === OFF_HAND ? weights.offHandDps : slot === RANGED ? weights.rangedDps : weights.mainHandDps);
-  if (item.proc?.max && slot !== RANGED) sum += ((item.proc.min + item.proc.max) / 2) * (item.proc.ppm / 60) * (weights.mainHandDps || 0);
+  if (item.proc && slot !== RANGED) {
+    const { min = 0, max = 0, dot = 0, front = 1, ppm } = item.proc;
+    sum += ((min + max) / 2 + dot * PROC_DOT) * (weights.front ? front : 1) * (ppm / 60) * (weights.mainHandDps || 0) * (weights.proc ?? 1);
+  }
   return sum;
 }
 
@@ -334,9 +337,14 @@ export function teamScores(loot, members, config) {
 // `prefer` words or its spec's name ("Turret" for a ranged hunter, "Pre-BiS - Arms", "Combat
 // Sinister", "Subtlety"), the shortest label when several do; else the spec's default; else,
 // while WoWSims has none for the spec, our stand-in (loot-specs.mjs standIn), marked standIn
-// so the score can say whose they are. With the spec's `cast` (loot-specs.mjs), for upgrade
+// so the score can say whose they are. With the spec's `cast`, what a weapon's proc is
+// worth to it (PROC_WORTH) and whether it stands in front of the target (a tank), loot-specs.mjs
 export function specWeights(specData, spec, name) {
-  const own = (w) => (w && spec?.cast ? { ...w, cast: spec.cast } : w);
+  const own = (w) => {
+    if (!w) return w;
+    const extra = { ...(spec?.cast && { cast: spec.cast }), ...(PROC_WORTH[spec?.folder] && { proc: PROC_WORTH[spec.folder] }), ...(/\/protection$/.test(spec?.folder || '') && { front: true }) };
+    return Object.keys(extra).length ? { ...w, ...extra } : w;
+  };
   const words = [...(spec?.prefer || []), String(name || '').toLowerCase()].filter(Boolean);
   const labels = Object.keys(specData?.presets || {}).sort((a, b) => a.length - b.length);
   for (const w of words) {
