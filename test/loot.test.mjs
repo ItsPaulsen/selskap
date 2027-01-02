@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, givenNow, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, rowEnchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates, councilBis, fromCouncil } from '../site/loot-rules.mjs';
+import { lootTable, wantedBy, givenNow, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, rowEnchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates, councilBis, fromCouncil, lootLog } from '../site/loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
@@ -844,4 +844,15 @@ test('who a drop is good for: the biggest upgrade first; no one-hander for a two
   const table = { rows: [row('Good', 1, 2, 4), row('Best', 1, 3, 4), row('Ret', 2, 2, 5)] };
   assert.deepEqual(takers(table, plain, 4).map((t) => t.row.member.name), ['Best', 'Good']);
   assert.deepEqual(takers(table, plain, 5).map((t) => t.row.member.name).includes('Ret'), true);
+});
+
+test('loot log: raid BiS given out, newest first, with who got it', () => {
+  const [older, newer] = [9, 2].map((d) => new Date(NOW - d * DAY).toISOString());
+  // Ana and Ben have their BiS head (100); Ana's raid drop that's no one's BiS (200) isn't in it;
+  // Cia had hers before we watched: last, without a day
+  const seen = { chars: { 1: { 100: older, 200: newer }, 2: { 100: newer }, 3: { 100: 0 } } };
+  const table = lootTable({ loot, members: [mage(1, 'Ana'), mage(2, 'Ben'), mage(3, 'Cia')], seen, phase: 1, config, now: NOW });
+  assert.deepEqual(lootLog(table, loot).map(({ row, item: id, at }) => [row.member.name, id, at]), [['Ben', 100, Date.parse(newer)], ['Ana', 100, Date.parse(older)], ['Cia', 100, null]]);
+  // Before raiding: nothing to hand out, no one listed
+  assert.deepEqual(lootLog(lootTable({ loot, members: [mage(1, 'Ana')], seen, phase: 1, config: { ...config, raidZones: [] }, now: NOW }), loot), []);
 });

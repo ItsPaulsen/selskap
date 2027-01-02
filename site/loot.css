@@ -106,6 +106,19 @@ body.loot-page { max-width: 1280px; }
 .lockout__items .icon { width: 20px; height: 20px; border: 1px solid var(--q-empty); border-radius: 999px; background: var(--q-empty) center / 108% no-repeat; box-shadow: 0 0 0 2px var(--pill); transition: box-shadow 150ms var(--ease); }
 .lockout__items .icon + .icon { margin-left: -6px; }
 
+/* Nothing yet this reset */
+.lockout-none { margin: 0; color: var(--muted); font-size: 14px; line-height: 18px; }
+.lockout-none[hidden] { display: none; }
+.loot-lockout .loot-card__head { align-items: center; }
+/* The loot log, in the sheet: a day's items, each with who got it at the end */
+.hand-chips.log-chips { flex-wrap: wrap; padding-bottom: 16px; }
+.log-list { margin: 0; padding: 0 8px 4px; list-style: none; }
+.log-row { display: flex; align-items: center; gap: 12px; min-height: 44px; border-top: 1px solid var(--line); }
+.log-row:first-child { border-top: 0; }
+.log-row .icon { flex: none; width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
+.log-row .got-row__name { flex: 1; min-width: 0; }
+.log-row__who { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }
+
 /* The grid: names down the side (pinned while it scrolls sideways), a column per slot */
 /* Out to the card's edges, so it scrolls edge to edge; the card's 24px is in the first and
    last columns instead of padding here, so the pinned names cover the left edge too (a

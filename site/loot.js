@@ -10,7 +10,7 @@ import { $, esc, ICON_BG, tabler, menu, sheetInit, showSheet, infoPopover, dragS
 import { itemTooltip, tooltipBody, itemTips, itemUrl } from './item-tips.mjs';
 import { decryptFile, loadLogin, saveLogin, forgetLogin, passwordDialog, logoutDialog } from './officer-login.mjs';
 import { GEAR_SLOTS } from './officer-rules.mjs';
-import { lootTable, specTable, wantedBy, givenNow, targetItems, takers, raidShare, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates, listSite, sourceText as itemSource, tokenText as itemTokenText } from './loot-rules.mjs';
+import { lootTable, specTable, wantedBy, lootLog, givenNow, targetItems, takers, raidShare, isOwn, isRaidLoot, released, raidZones, isTwoHand, scored, actingPhase as actingPhaseOf, parseEdits, editField, slotCandidates, listSite, sourceText as itemSource, tokenText as itemTokenText } from './loot-rules.mjs';
 import { authToken } from './officer-auth.mjs';
 import { raidToken, tierToken, phaseLabel, PRE_RAID } from './loot-specs.mjs';
 import { searchTerms, itemSearch, rowMatches, itemHits, hasWord } from './search.mjs';
@@ -276,9 +276,9 @@ function raidMenu() {
 // ── Lockout ────────────────────────────────────────────────────────────────
 function renderLockout() {
   const rows = table.rows.filter((r) => r.lockout.length).sort(byClass);
-  // Only once someone has got something this lockout (and the item history is there)
-  $('#loot-lockout').hidden = !rows.length;
-  if (!rows.length) return;
+  // While raiding always there, for the loot log's button; before, never
+  $('#loot-lockout').hidden = !raiding();
+  $('#lockout-none').hidden = rows.length > 0;
   // A pill opens the raider's sheet: what they got this lockout, with the names and tooltips.
   // The pill's icons are only a glance, so no tooltip on them (a row of pills under the mouse
   // would keep popping them up, as the grid's cells would)
@@ -770,7 +770,8 @@ function renderGrid() {
 // ── The sheet: a target, or an item and who should get it ──────────────────
 // Clicking a cell opens it for that raider's target (its facts, changing it); picking an item in
 // the search opens it for the item: everyone who needs it
-let sheetAt = null; // { key, slot } for a cell, { item } for an item, { raider } for a lockout pill
+let sheetAt = null; // { key, slot } for a cell, { item } for an item, { raider } for a lockout pill,
+// { log, raid } for the loot log (raid: its chip, '' for all)
 
 // Who goes first: fewest BiS pieces, then the biggest upgrade, then by name
 const byNeed = (a, b) => raidShare(a.row) - raidShare(b.row) || a.row.raidBis.have - b.row.raidBis.have
@@ -1028,6 +1029,39 @@ function renderRaiderSheet(row, title, body) {
     ${list ? `<div class="got-table" role="table" aria-label="BiS denne reseten">${list}</div>` : '<p class="sheet-note">Ingen BiS denne reseten.</p>'}`;
 }
 
+// The loot log (user, 2027-01-02): the raids' BiS given out, newest first under each day, with who
+// got it. Only what's on their list, not every drop. Chips for the raid, as the raid menu's
+// choices but the sheet's own (sheetAt.raid, '' all of them): each opening starts at Alle
+function renderLootLog(title, body) {
+  title.textContent = 'Loot-logg';
+  const names = allRaidNames();
+  const chips = names.length < 2 ? '' : `<div class="hand-chips log-chips" role="group" aria-label="Raid">${[['', 'Alle'], ...names.map((n) => [n, shortRaid(n)])]
+    .map(([value, label]) => `<button class="chip" type="button" data-log-raid="${esc(value)}" aria-pressed="${sheetAt.raid === value}">${esc(label)}</button>`).join('')}</div>`;
+  const days = new Map();
+  // Every raid's log, then the chip's: a table for one raid can measure a raider by another list
+  // (pickSet), and show items that aren't their BiS
+  const raid = sheetAt.raid && raidZones(loot, rulesConfig(sheetAt.raid));
+  const entries = lootLog(buildTable(''), loot).filter((e) => !raid || isRaidLoot(item(e.item), raid, raidToken(loot.source.repo, e.item)));
+  for (const entry of entries) {
+    const day = entry.at ? new Date(entry.at).toLocaleDateString('nb-NO', { weekday: 'long', day: 'numeric', month: 'long' }) : 'ukjent dato';
+    if (!days.has(day)) days.set(day, []);
+    days.get(day).push(entry);
+  }
+  body.innerHTML = chips + (days.size ? [...days].map(([day, list], i) => `
+    <section class="log-day">
+      <h3 class="sheet-sub${i ? '' : ' sheet-sub--top'}">${esc(day[0].toUpperCase() + day.slice(1))}</h3>
+      <ul class="log-list">${list.map(({ row, item: id }) => {
+    const it = item(id);
+    return `
+        <li class="log-row" data-char="${row.key}">
+          <span class="icon q-${quality(it)}" data-item="${id}"${iconStyle(it?.icon)}></span>
+          <span class="got-row__name t-${quality(it)}">${esc(it?.name || `Item ${id}`)}</span>
+          <span class="log-row__who"${nameStyle(row.member)}>${esc(row.member.name)}</span>
+        </li>`;
+  }).join('')}</ul>
+    </section>`).join('') : '<p class="sheet-note">Ingen BiS delt ut ennå.</p>');
+}
+
 // The sheet's content for what sheetAt points at
 function renderSheet() {
   const sheet = $('#cell-sheet');
@@ -1036,6 +1070,10 @@ function renderSheet() {
   editing = null;
   const editBtn = sheet.querySelector('[data-sheet-edit]');
   editBtn.hidden = true;
+  if (sheetAt.log) {
+    renderLootLog(title, body);
+    return;
+  }
   if (sheetAt.raider) {
     renderRaiderSheet(rowById(sheetAt.raider), title, body);
     return;
@@ -1333,6 +1371,7 @@ async function init() {
     const pill = e.target.closest('[data-raider]');
     if (pill) openSheet({ raider: pill.dataset.raider });
   });
+  $('#log-open').addEventListener('click', () => openSheet({ log: true, raid: '' }));
   $('#cell-sheet').addEventListener('input', (e) => {
     if (!editing || !e.target.matches('[data-edit-search]')) return;
     editing.query = e.target.value;
@@ -1358,6 +1397,14 @@ async function init() {
     if (e.target.closest('[data-sheet-back]') && sheetAt) {
       sheetAt.edit = false;
       renderSheet();
+    }
+    // The loot log's raid: from the top again, the chip still focused (it's drawn anew)
+    const logRaid = e.target.closest('[data-log-raid]');
+    if (logRaid && sheetAt?.log) {
+      sheetAt.raid = logRaid.dataset.logRaid;
+      renderSheet();
+      $('#cell-sheet .sheet__scroll').scrollTop = 0;
+      $('#cell-sheet .log-chips [aria-pressed="true"]')?.focus({ preventScroll: true });
     }
     // 1H / 2H: one kind on or off; the last one on stays
     const hand = e.target.closest('[data-hand]');

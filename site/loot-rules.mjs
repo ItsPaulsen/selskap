@@ -759,6 +759,14 @@ export const fromCouncil = (members, phase) => ({
   seen: { chars: Object.fromEntries(members.filter((m) => m.council?.had).map((m) => [m.id, Object.fromEntries(m.council.had.map((id) => [id, 0]))])) },
 });
 
+// The log of raid BiS given out (each raider's raidBis, item by item): [{ row, item, at }], newest
+// first, at when it became theirs (ms); those whose day isn't known (null) last
+export const lootLog = (table, loot) => table.rows.flatMap((row) => {
+  const group = (id) => itemGroup(loot.source.repo, id);
+  const at = (id) => row.got[id] ?? Object.entries(row.got).find(([i]) => group(Number(i)) === group(id))?.[1] ?? null;
+  return row.cells.filter((c) => c.item && !c.own && c.has).map((c) => ({ row, item: c.item, at: at(c.item) }));
+}).sort((a, b) => (b.at ?? 0) - (a.at ?? 0) || a.row.member.name.localeCompare(b.row.member.name, 'nb'));
+
 // Whose list a set is: WoWSims', or a guide's site
 export const listSite = (set) => (set?.source === 'wowhead' ? set.site || 'Wowhead' : 'WoWSims');
 
