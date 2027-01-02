@@ -645,13 +645,16 @@ function gridSearchInit() {
 // same item in the same column down the grid. Each item has a home column (pairHomes): the most
 // wanted first, each one in the column its partners in the rows sharing it leave free, the
 // most shared partner counting most. A row's pair is swapped where that puts more of its items
-// at home. Only raid items count (the empty squares have no home); the cells keep their slots
+// at home. Only raid items count (crafts and the like have no home), from any of the guild's raids
+// and not only the menu's pick, so nothing changes column with the raid looked at (user,
+// 2027-01-02); the cells keep their slots
 const PAIRS = [[10, 11], [12, 13]];
-const homeItem = (c) => (c.item && !c.own ? c.item : null);
 let homesCache = null;
 function pairHomes() {
   if (homesCache?.table === table) return homesCache.homes;
   const homes = new Map();
+  const raids = allRaids();
+  const homeItem = (c) => (c.item && !isOwn(item(c.item), raids, raidToken(loot.source.repo, c.item)) ? c.item : null);
   for (const [a, b] of PAIRS) {
     const count = new Map();
     const together = new Map();
@@ -682,7 +685,7 @@ function lined(r) {
   const homes = pairHomes();
   const cells = [...r.cells];
   for (const [a, b] of PAIRS) {
-    const atHome = (c, col) => Number(homes.get(homeItem(c)) === col);
+    const atHome = (c, col) => Number(homes.get(c.item) === col);
     const now = atHome(cells[a], a) + atHome(cells[b], b);
     const swapped = atHome(cells[b], a) + atHome(cells[a], b);
     if (swapped > now) [cells[a], cells[b]] = [cells[b], cells[a]];
