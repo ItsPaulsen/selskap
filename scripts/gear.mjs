@@ -85,3 +85,20 @@ export function keepRealGear(gear, previous, held = {}, now = Date.now()) {
   for (const s of WEAPONS) if (out[s] && !order.includes(s)) order.splice(order.indexOf('MAIN_HAND') + 1 || order.length, 0, s);
   return { gear: order.filter((s) => out[s]).map((s) => out[s]), held: nextHeld };
 }
+
+// The saved raid gear with the PvP weapons worn now: PvP gear is mostly hidden, but its weapons
+// are usually a PvE upgrade (user, 2027-01-02). Main and off hand go as a set, so a two-hander
+// never gets an off hand from another day; the ranged slot by itself.
+// saved: the raid gear; worn: what they have on; isPvp: whether an item is from PvP.
+// Returns saved itself when there is no PvP weapon to show
+export function withPvpWeapons(saved, worn, isPvp) {
+  const weapon = (slot) => worn?.some((g) => g.slot === slot && g.itemClass === 2 && isPvp(g));
+  const slots = [...(WEAPONS.some(weapon) ? WEAPONS : []), ...(weapon('RANGED') ? ['RANGED'] : [])];
+  if (!saved || !slots.length) return saved;
+  const out = saved.filter((g) => !slots.includes(g.slot));
+  // Where Blizzard has them: after the armour, before the tabard and ammo
+  const end = out.findIndex((g) => ['TABARD', 'AMMO', ...(slots.includes('RANGED') ? [] : ['RANGED'])].includes(g.slot));
+  const melee = out.findLastIndex((g) => WEAPONS.includes(g.slot)) + 1;
+  out.splice(melee || (end < 0 ? out.length : end), 0, ...slots.map((s) => worn.find((g) => g.slot === s)).filter(Boolean));
+  return out;
+}

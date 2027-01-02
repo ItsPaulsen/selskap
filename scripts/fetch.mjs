@@ -5,7 +5,7 @@
 import fs from 'node:fs/promises';
 import { connect, staticNamespace, guildPath, characterPath, fullName } from './blizzard.mjs';
 import { updateOfficerData, dataSource, gearMap, gearItems, exactIlvl } from './officer.mjs';
-import { keepRealGear } from './gear.mjs';
+import { keepRealGear, withPvpWeapons } from './gear.mjs';
 import { backupLootEdits, councilData } from './loot-backup.mjs';
 import { fetchParses, serverOf } from './parses.mjs';
 import { newEvents, masterTime } from './events.mjs';
@@ -16,7 +16,7 @@ import { updateLoot } from './wowsims.mjs';
 import { addGuides } from './guides.mjs';
 import { lockLists } from './bis-lock.mjs';
 import { addRaidSources } from './raid-sources.mjs';
-import { isRaider, roleOf, inRole } from '../site/officer-rules.mjs';
+import { isRaider, roleOf, inRole, treeRole } from '../site/officer-rules.mjs';
 import { lootTable, actingPhase, enchantPicks, enchantSlots, rowEnchantSlots, scored, pageConfig, councilBis, fromCouncil, bisCount } from '../site/loot-rules.mjs';
 import { simRole, addTokenItems } from '../site/loot-specs.mjs';
 import { modelSlot, hiddenByTransmog, looksLikeGuildTabard, slimLook, displayId } from './model.mjs';
@@ -363,7 +363,9 @@ await lockLists(loot, lastLoot);
 // 2026-12-22: two Premier pieces on is almost certainly PvP, user): the gear they had on
 // before it. Taken whenever they're in role (or have none set) and not in PvP gear, else the
 // last run's kept: { at, gear, ilvl }, the gear with its 3D fields (the open view dresses the
-// character in it) and Blizzard's item level for it, which the items alone don't give exactly
+// character in it) and Blizzard's item level for it, which the items alone don't give exactly.
+// PvP weapons are usually a PvE upgrade (user, 2027-01-02): they don't count towards a PvP set,
+// and show in the saved gear too (withPvpWeapons, below)
 const PVP_SET = 2;
 const pvpItem = (g) => (loot?.items[g.id]?.sources || []).some((s) => s.kind === 'pvp');
 // Raiders without a role keep no copy while in PvE gear (it's what they have on): going into
@@ -372,7 +374,7 @@ for (const m of members) {
   const role = roleOf(m, cfg);
   if (!role && !cfg.raidTeam?.includes(m.name)) continue;
   const was = before.get(m.slug);
-  if (m.gear && m.gear.filter(pvpItem).length >= PVP_SET) m.pvpGear = true;
+  if (m.gear && m.gear.filter((g) => g.itemClass !== 2 && pvpItem(g)).length >= PVP_SET) m.pvpGear = true;
   if (!role) {
     if (!m.pvpGear) continue;
     if (was?.pvpGear || !was?.gear) { if (was?.roleGear) m.roleGear = was.roleGear; } else {
@@ -387,6 +389,18 @@ for (const m of members) {
 for (const g of allItems) g.ilvl ??= loot?.items[g.id]?.ilvl ?? null;
 const withIlvl = allItems.filter((g) => g.ilvl != null).length;
 console.log(`Item levels known for ${withIlvl} of ${allItems.length} equipped items.`);
+
+// A PvP weapon on someone shown in their saved gear goes into it, unless they're playing another
+// role (a healer's mace isn't a dps's). Its item level is then counted from the items
+for (const m of members) {
+  const role = roleOf(m, cfg);
+  if (!m.roleGear || (role && treeRole(m.spec?.name) !== role)) continue;
+  const gear = withPvpWeapons(m.roleGear.gear, m.gear, pvpItem);
+  if (gear === m.roleGear.gear || gear === m.gear) continue;
+  const { ilvl, ...saved } = m.roleGear;
+  const exact = ilvl != null ? exactIlvl(gearItems(gearMap(gear))) : null;
+  m.roleGear = { ...saved, gear, ...(exact != null && { ilvl: Math.floor(exact) }) };
+}
 
 // The last dual-wield pair each raider wore ({ main, off }: a weapon in the off hand), kept while
 // they wear a two-hander: a dual-wield list's one-hander is measured against it, not the

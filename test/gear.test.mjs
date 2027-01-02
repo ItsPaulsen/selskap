@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isFishingPole, keepRealGear } from '../scripts/gear.mjs';
+import { isFishingPole, keepRealGear, withPvpWeapons } from '../scripts/gear.mjs';
 
 const NOW = Date.parse('2026-11-25T12:00:00Z');
 const DAY = 864e5;
@@ -72,4 +72,24 @@ test('a much lower item worn for 3 days is taken as real; a small step down at o
   // Nothing from last time: as it is
   assert.deepEqual(keepRealGear([low], null, {}, NOW).gear, [low]);
   assert.equal(keepRealGear(null, [head], {}, NOW).gear, null);
+});
+
+test('PvP weapons show in the saved raid gear, the rest of the PvP gear does not', () => {
+  const pvp = (g) => g.id >= 900;
+  const wpn = (slot, id) => it(slot, id, 68, { itemClass: 2 });
+  const [axe, dagger, gun] = [wpn('MAIN_HAND', 10), wpn('OFF_HAND', 11), wpn('RANGED', 12)];
+  const tabard = it('TABARD', 13, 1);
+  const saved = [head, axe, dagger, gun, tabard];
+  const pvpHead = it('HEAD', 900, 68, { itemClass: 4 });
+  const ids = (gear) => gear.map((g) => g.id);
+
+  // A PvP sword with the same off hand: in the axe's place, the bow and the head as saved
+  assert.deepEqual(ids(withPvpWeapons(saved, [pvpHead, wpn('MAIN_HAND', 901), dagger, wpn('RANGED', 14)], pvp)), [3, 901, 11, 12, 13]);
+  // A PvP two-hander: the saved off hand goes
+  assert.deepEqual(ids(withPvpWeapons(saved, [wpn('MAIN_HAND', 902)], pvp)), [3, 902, 12, 13]);
+  // A PvP bow: only the ranged slot
+  assert.deepEqual(ids(withPvpWeapons(saved, [wpn('MAIN_HAND', 15), wpn('RANGED', 903)], pvp)), [3, 10, 11, 903, 13]);
+  // No PvP weapon (armour, a PvP shield), or nothing worn: as saved
+  assert.equal(withPvpWeapons(saved, [pvpHead, axe, it('OFF_HAND', 904, 68, { itemClass: 4 })], pvp), saved);
+  assert.equal(withPvpWeapons(saved, null, pvp), saved);
 });

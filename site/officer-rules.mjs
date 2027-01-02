@@ -27,7 +27,7 @@ const DAY = 864e5;
 // talents' biggest tree, which can be the levelling, farming or dungeon spec, not the raid one
 const ROLES = ['healer', 'tank', 'dps'];
 const ROLE_TREES = { healer: ['Holy', 'Discipline', 'Restoration'], tank: ['Protection', 'Guardian'] };
-const treeRole = (tree) => Object.keys(ROLE_TREES).find((r) => ROLE_TREES[r].includes(tree)) || 'dps';
+export const treeRole = (tree) => Object.keys(ROLE_TREES).find((r) => ROLE_TREES[r].includes(tree)) || 'dps';
 // The raider's role (a spec in roles is its tree's role: Fury is dps), else null
 export function roleOf(m, config = {}) {
   const set = config.roles?.[m.name];
