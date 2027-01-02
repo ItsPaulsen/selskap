@@ -116,7 +116,9 @@ body.loot-page { max-width: 1280px; }
 .log-row { display: flex; align-items: center; gap: 12px; min-height: 44px; border-top: 1px solid var(--line); }
 .log-row:first-child { border-top: 0; }
 .log-row .icon { flex: none; width: 28px; height: 28px; border: 1px solid var(--q-empty); border-radius: 4px; background: var(--q-empty) center / 108% no-repeat; }
-.log-row .got-row__name { flex: 1; min-width: 0; }
+.log-row .pick__text { flex: 1; }
+/* With the raid under the name (Alle): the height of the other two-line rows */
+.log-row:has(.pick__meta) { min-height: 48px; }
 .log-row__who { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 18px; font-weight: 500; }
 
 /* The grid: names down the side (pinned while it scrolls sideways), a column per slot */

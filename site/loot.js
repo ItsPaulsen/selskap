@@ -1043,6 +1043,9 @@ function renderLootLog(title, body) {
   const chips = choices.length < 2 ? '' : `<div class="hand-chips log-chips" role="group" aria-label="Raid">${[{ value: '', label: 'Alle' }, ...choices]
     .map(({ value, label }) => `<button class="chip" type="button" data-log-raid="${esc(value)}" aria-pressed="${sheetAt.raid === value}">${esc(label)}</button>`).join('')}</div>`;
   const days = new Map();
+  // Under Alle, each item's raid below its name (user, 2027-01-02); a chip's own says it already
+  const raids = sheetAt.raid ? [] : choices.flatMap((c) => c.names).map((name) => ({ name, zones: raidZones(loot, { raidZones: [name] }) }));
+  const raidOf = (id) => raids.find((r) => isRaidLoot(item(id), r.zones, raidToken(loot.source.repo, id)));
   // Every raid's log, then the chip's
   const raid = sheetAt.raid && raidZones(loot, rulesConfig(sheetAt.raid));
   const entries = lootLog(buildTable(''), loot).filter((e) => !raid || isRaidLoot(item(e.item), raid, raidToken(loot.source.repo, e.item)));
@@ -1056,10 +1059,11 @@ function renderLootLog(title, body) {
       <h3 class="sheet-sub${i ? '' : ' sheet-sub--top'}">${esc(day[0].toUpperCase() + day.slice(1))}</h3>
       <ul class="log-list">${list.map(({ row, item: id }) => {
     const it = item(id);
+    const from = raidOf(id);
     return `
         <li class="log-row" data-char="${row.key}">
           <span class="icon q-${quality(it)}" data-item="${id}"${iconStyle(it?.icon)}></span>
-          <span class="got-row__name t-${quality(it)}">${esc(it?.name || `Item ${id}`)}</span>
+          <span class="pick__text"><span class="got-row__name t-${quality(it)}">${esc(it?.name || `Item ${id}`)}</span>${from ? `<span class="pick__meta">${esc(shortRaid(from.name))}</span>` : ''}</span>
           <span class="log-row__who"${nameStyle(row.member)}>${esc(row.member.name)}</span>
         </li>`;
   }).join('')}</ul>
