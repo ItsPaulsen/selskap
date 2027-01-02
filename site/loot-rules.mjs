@@ -12,7 +12,7 @@
 // Slots are WoWSims' order, the same as GEAR_SLOTS (HEAD … RANGED).
 
 import { GEAR_SLOTS, isRaider, atMaxLevel, roleOf, raidRole, specName, outOfRoleGear } from './officer-rules.mjs';
-import { WOWSIMS_SPECS, pickSet, setWords, wowsimsSpec, itemGroup, raidToken, RAID_TOKEN_QUESTS, tierToken, simRole, PRE_RAID } from './loot-specs.mjs';
+import { DPS_SHARE, WOWSIMS_SPECS, pickSet, setWords, wowsimsSpec, itemGroup, raidToken, RAID_TOKEN_QUESTS, tierToken, simRole, PRE_RAID } from './loot-specs.mjs';
 
 const DAY = 864e5;
 export const RING_SLOTS = [10, 11];
@@ -21,6 +21,8 @@ const MAIN_HAND = 14;
 const OFF_HAND = 15;
 const RANGED = 16;
 const TYPE_TRINKET = 12;
+const SPELL_DAMAGE = 5;
+const HIT = 17;
 const HAND_TWO = 4;
 
 // The weekly reset by region, in UTC (day 0 = Sunday)
@@ -149,6 +151,45 @@ function bonusScore(loot, weights, worn) {
 const unvalued = (loot, it) => Boolean(tierToken(loot.source.repo, it)
   || (it?.set && loot.sets?.[it.set.id] && !Object.keys(loot.sets[it.set.id]).length));
 
+// A caster's weapon's enchant and proc (loot-specs.mjs cast), each as if enchanted: what the weapon
+// can do for them, not what they've put on it
+const castExtra = (loot, weights, id) => (weights.cast && loot.items[id]
+  ? ((loot.items[id].hand === HAND_TWO ? weights.cast.two : weights.cast.one) + (weights.cast.procs?.[id] || 0)) * (weights.stats[SPELL_DAMAGE] || 0) : 0);
+
+// How much a BiS item adds, as a share like upgrade's: full BiS gear (bis, slot: item ID) against the
+// same gear with what they wear in that slot now (user, 2027-01-02: everyone's after full BiS, and no
+// one should be behind for an item over the gear they happen to wear until then). So the rest of
+// what they wear doesn't matter, a set piece swapped out costs its bonus, and hit counts only up to
+// what their BiS has in all, which is what it's built to need: a sim gives Sageblade's hit nothing in
+// BiS gear. itemId: another item than the slot's BiS, measured as if it were (heavierOption). Null as
+// upgrade is, and for an off hand while they wear a two-hander
+export function bisUpgrade(loot, weights, worn, bis, slot, itemId = bis[slot]) {
+  const target = loot.items[itemId];
+  if (!target || !weights || target.type === TYPE_TRINKET) return null;
+  const hand = slot === MAIN_HAND || slot === OFF_HAND;
+  const two = (id) => loot.items[id]?.hand === HAND_TWO;
+  if (slot === OFF_HAND && two(worn[MAIN_HAND])) return null;
+  const pair = RING_SLOTS.includes(slot) ? RING_SLOTS : [slot];
+  if ([...pair, ...(hand ? [MAIN_HAND, OFF_HAND] : [])].some((s) => worn[s] && !loot.items[worn[s]])) return null;
+  const full = { ...bis, [slot]: itemId };
+  const now = { ...full };
+  if (hand) {
+    if (slot === MAIN_HAND && (two(itemId) || two(worn[MAIN_HAND]))) Object.assign(now, { [MAIN_HAND]: worn[MAIN_HAND], [OFF_HAND]: worn[OFF_HAND] });
+    else now[slot] = worn[slot];
+  } else {
+    // Of two rings, the weaker goes, but never one that's BiS itself
+    const value = (s) => score(loot.items[worn[s]], weights, s) ?? 0;
+    const spare = pair.filter((s) => !pair.some((b) => b !== slot && worn[s] && bis[b] === worn[s]));
+    now[slot] = worn[(spare.length ? spare : pair).reduce((a, b) => (value(b) < value(a) ? b : a))];
+  }
+  const sum = (gear, w) => Object.entries(gear).reduce((n, [s, id]) => n + (score(loot.items[id], w, Number(s)) ?? 0), 0) + bonusScore(loot, w, gear);
+  const hit = (gear) => sum(gear, { stats: { [HIT]: 1 }, mainHandDps: 0, offHandDps: 0, rangedDps: 0 });
+  const cap = hit({ ...bis });
+  const total = (gear) => sum(gear, weights) + castExtra(loot, weights, gear[MAIN_HAND]) - Math.max(0, hit(gear) - cap) * (weights.stats[HIT] || 0);
+  const before = total(now);
+  return before > 0 ? (total(full) - before) / before : null;
+}
+
 // How much the target adds to the whole character, as a share (0.014 = 1.4 %): its score
 // minus what it replaces, over the score of everything they wear. Against the whole character
 // rather than the slot, so it reads like a sim's gain (a slot alone made +20 % of a ring look
@@ -159,7 +200,8 @@ const unvalued = (loot, it) => Boolean(tierToken(loot.source.repo, it)
 // doesn't know (a quest reward it skipped) is left out of the total. A one-hander for someone
 // wearing a two-hander comes with pairOff, their BiS off hand: a one-hander alone against a
 // two-hander reads as a big loss (Tore: Deathbringer −12 % against The Unstoppable Force, 2026-12-18)
-// when the list means it with an off hand
+// when the list means it with an off hand. For an item that's no one's BiS (takers); a BiS item goes
+// by bisUpgrade
 export function upgrade(loot, weights, worn, slot, targetId, pairOff = 0) {
   const target = loot.items[targetId];
   if (!target || !weights || target.type === TYPE_TRINKET) return null;
@@ -178,6 +220,7 @@ export function upgrade(loot, weights, worn, slot, targetId, pairOff = 0) {
     if (slot === MAIN_HAND) {
       const alone = target.hand === HAND_TWO;
       after = value(MAIN_HAND, target) + (alone ? 0 : wornTwoHand ? paired : value(OFF_HAND));
+      if (worn[MAIN_HAND]) { before += castExtra(loot, weights, worn[MAIN_HAND]); after += castExtra(loot, weights, targetId); }
       if (alone || wornTwoHand) next[OFF_HAND] = !alone && paired ? pairOff : null;
     } else if (wornTwoHand) return null;
     else after = value(MAIN_HAND) + value(OFF_HAND, target);
@@ -291,16 +334,17 @@ export function teamScores(loot, members, config) {
 // `prefer` words or its spec's name ("Turret" for a ranged hunter, "Pre-BiS - Arms", "Combat
 // Sinister", "Subtlety"), the shortest label when several do; else the spec's default; else,
 // while WoWSims has none for the spec, our stand-in (loot-specs.mjs standIn), marked standIn
-// so the score can say whose they are
+// so the score can say whose they are. With the spec's `cast` (loot-specs.mjs), for upgrade
 export function specWeights(specData, spec, name) {
+  const own = (w) => (w && spec?.cast ? { ...w, cast: spec.cast } : w);
   const words = [...(spec?.prefer || []), String(name || '').toLowerCase()].filter(Boolean);
   const labels = Object.keys(specData?.presets || {}).sort((a, b) => a.length - b.length);
   for (const w of words) {
     const label = labels.find((l) => l.split(/[^a-z0-9]+/).includes(w));
-    if (label) return specData.presets[label];
+    if (label) return own(specData.presets[label]);
   }
-  if (specData?.weights) return specData.weights;
-  return specData && spec?.standIn ? { ...spec.standIn, standIn: true } : null;
+  if (specData?.weights) return own(specData.weights);
+  return specData && spec?.standIn ? own({ ...spec.standIn, standIn: true }) : null;
 }
 
 // How close what they wear is to their BiS, as a share of its worth (0.97 = 97 %): both scored
@@ -493,6 +537,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     }
   }
   for (const row of rows) {
+    const bis = bisOf(row);
     for (const c of row.cells) {
       // Whatever they have is green ("Ferdig"), raid loot or their own: a row all green is a raider
       // who needs nothing more (user, 2026-12-17); the colours are for what's still to get
@@ -501,7 +546,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
       // No % for healers (user, 2026-12-19): no healing weights to measure by
       // Nor for a set piece whose bonuses we can't value (unvalued). In line (byNeed) those go by
       // raid BiS, then gear
-      c.upgrade = c.item && !c.has && !row.healer && !unvalued(loot, loot.items[c.item]) ? upgrade(loot, row.weights, row.weaponWorn, c.slot, c.item, row.set?.items[OFF_HAND]) : null;
+      c.upgrade = c.item && !c.has && !row.healer && !unvalued(loot, loot.items[c.item]) ? inDps(row, bisUpgrade(loot, aimWeights(row), row.weaponWorn, bis, c.slot)) : null;
       c.heavier = c.status === 'competition' && c.ownArmor === false && c.upgrade != null ? heavierOption(loot, row, c, config) : null;
     }
     // BiS x/n: every target, their own included, as how far along their gear is (raid loot
@@ -615,30 +660,42 @@ export function addAttendance(table, nights = []) {
 // after the same leather has mail and plate to choose from too. Null for what isn't armour by type
 // (cloaks, rings, weapons)
 const ownArmor = (it, classId) => (ARMOR_SLOTS.has(it?.type) && it.armor ? it.armor === MAX_ARMOR[classId] : null);
+// The weights a row's BiS items are measured by: its own, but a tank on an offensive list by what that
+// list is after, not what keeps them alive (user, 2027-01-02: Klementin's leather head read as a loss
+// to plate, by stamina and armour). Stamina, defense, block, dodge and parry rating, armour, health
+const SURVIVAL = [2, 22, 23, 25, 26, 27, 28, 29, 38, 39];
+export const aimWeights = (row) => (row.weights && /\boffensive\b/.test(row.set?.variant || '')
+  ? { ...row.weights, stats: { ...row.weights.stats, ...Object.fromEntries(SURVIVAL.map((s) => [s, 0])) } } : row.weights);
+// An upgrade in the row's own dps (loot-specs.mjs DPS_SHARE), so people on an item compare
+const inDps = (row, gain) => (gain == null ? null : gain * (DPS_SHARE[row.spec?.folder] ?? 1));
 // What someone after lighter armour than their own could wear instead (user, 2027-01-02: plate has one
 // only 1.5 % worse than the leather everyone wants): the best piece for the slot that's heavier than
 // it, so those who can only wear the light one can't use it. Out in the game, for their role, and
 // better than what they wear. { item, gap: how much less it gives, as the upgrade %'s share }, null
 // where there's none
 const armorPieces = new WeakMap();
+// A row's BiS gear, slot: item ID
+const bisOf = (row) => Object.fromEntries(row.cells.filter((c) => c.item).map((c) => [c.slot, c.item]));
 function heavierOption(loot, row, cell, config) {
+  const bis = bisOf(row);
   if (!armorPieces.has(loot)) armorPieces.set(loot, Object.entries(loot.items).filter(([, it]) => ARMOR_SLOTS.has(it.type) && it.armor > 1).map(([id]) => Number(id)));
   const light = loot.items[cell.item].armor;
   let best = null;
   for (const id of armorPieces.get(loot)) {
     const it = loot.items[id];
     if (it.armor <= light || !fitsSlot(it, cell.slot, row.member.classId) || !released(loot, id, config) || !suits(row, it)) continue;
-    const gain = upgrade(loot, row.weights, row.weaponWorn, cell.slot, id);
+    const gain = inDps(row, bisUpgrade(loot, aimWeights(row), row.weaponWorn, bis, cell.slot, id));
     if (gain > 0 && !(best?.gain >= gain)) best = { item: id, gain };
   }
   return best && { item: best.item, gap: cell.upgrade - best.gain };
 }
-// Nearly as good: within 1.5 percentage points (the user's example)
-const NEARLY = 0.015;
+// Nearly as good: the user's example was 1.5 percentage points, when the % was a share of gear score,
+// about twice what it is in dps (DPS_SHARE)
+const NEARLY = 0.008;
 export const nearOption = (cell) => (cell.heavier && cell.heavier.gap <= NEARLY ? cell.heavier : null);
-// What having one takes off their upgrade in line, in tenths of a %: one percentage point, a little
+// What having one takes off their upgrade in line, in tenths of a %: half a percentage point, a little
 // factor that settles a close call and no more (user, 2027-01-02)
-const OPTION_COST = 10;
+const OPTION_COST = 5;
 const weighedUp = (cell) => (shownUp(cell) ?? -1e6) - (nearOption(cell) ? OPTION_COST : 0);
 
 // Who a contested drop goes to first, a suggestion for the officers (user, 2027-01-02: who has had
@@ -655,6 +712,9 @@ export const byNeed = (a, b) => isLoss(a.cell) - isLoss(b.cell)
   || raidShare(a.row) - raidShare(b.row)
   || a.row.member.name.localeCompare(b.row.member.name, 'nb');
 
+// More than one in five of the raids missed: enough to mention (user, 2027-01-02: only past a limit)
+export const missedMany = (r) => Boolean(r.raids) && r.raids.of - r.raids.there > r.raids.of / 5;
+
 // Who's being left behind (user, 2027-01-02: "getting left behind or not noticed"): fewer raid BiS
 // than is usual on the team (the median), or no more than that and gear in the team's lowest
 // quarter. Against the team rather than fixed numbers, so it holds as everyone gears up. Not those
@@ -662,7 +722,7 @@ export const byNeed = (a, b) => isLoss(a.cell) - isLoss(b.cell)
 // lowest quarter's gear, behind: Set of rows, worst first }
 // Whether they've been in enough raids for having got little to say anything (user, 2027-01-02: not
 // behind when they weren't there): in the last one, and no more than one in five missed
-const oftenThere = (r) => !r.raids || (!r.raids.missedLast && r.raids.of - r.raids.there <= r.raids.of / 5);
+const oftenThere = (r) => !r.raids || (!r.raids.missedLast && !missedMany(r));
 const sorted = (list) => [...list].sort((a, b) => a - b);
 const median = (list) => sorted(list)[Math.floor((list.length - 1) / 2)] ?? null;
 export function standing(table) {
@@ -677,15 +737,6 @@ export function standing(table) {
       || a.member.name.localeCompare(b.member.name, 'nb'));
   return { have, gear, low, behind: new Set(behind) };
 }
-
-// A raider's raid BiS still to get, the biggest upgrade first, each with their place in its queue
-// (byNeed): [{ cell, place, of }]
-export const stillNeeds = (table, loot, row) => row.cells.filter((c) => c.item && !c.own && !c.has)
-  .map((cell) => {
-    const queue = wantedBy(table, loot, cell.item).filter((w) => !w.cell.has).sort(byNeed);
-    return { cell, place: queue.findIndex((w) => w.row === row) + 1, of: queue.length };
-  })
-  .sort((a, b) => (shownUp(b.cell) ?? -1e6) - (shownUp(a.cell) ?? -1e6) || a.place - b.place);
 
 // A melee who raids with a two-hander (their list's main hand), as Retribution: a one-hander or an
 // off hand isn't for them, whatever its numbers say (user, 2026-12-23). Only the classes whose
@@ -721,7 +772,7 @@ export function takers(table, loot, itemId) {
     }
     if (has || row.healer || !suits(row, it)) continue;
     if ((slot === OFF_HAND || (slot === MAIN_HAND && it.hand !== HAND_TWO)) && twoHander(loot, row)) continue;
-    const gain = unvalued(loot, it) ? null : upgrade(loot, row.weights, row.weaponWorn, slot, itemId, row.set?.items[OFF_HAND]);
+    const gain = unvalued(loot, it) ? null : inDps(row, upgrade(loot, row.weights, row.weaponWorn, slot, itemId, row.set?.items[OFF_HAND]));
     if (gain != null && gain < 0) continue;
     out.push({ row, cell: { slot, has, marked, upgrade: gain } });
   }
@@ -884,6 +935,20 @@ export const lootLog = (table, loot) => table.rows.flatMap((row) => {
   const at = (id) => row.got[id] ?? Object.entries(row.got).find(([i]) => group(Number(i)) === group(id))?.[1] ?? null;
   return row.cells.filter((c) => c.item && !c.own && c.has).map((c) => ({ row, item: c.item, at: at(c.item) }));
 }).sort((a, b) => (b.at ?? 0) - (a.at ?? 0) || a.row.member.name.localeCompare(b.row.member.name, 'nb'));
+
+// How many raid BiS each raider got the last reset they got any, and how long ago that is, by row
+// key: { count, ago: 0 for this reset, 1 for the one before }. Only those with a known day
+export function lastBis(table, loot) {
+  const out = new Map();
+  for (const { row, at } of lootLog(table, loot)) {
+    if (!at) continue;
+    const ago = at >= table.reset ? 0 : Math.ceil((table.reset - at) / (7 * DAY));
+    const last = out.get(row.key);
+    if (!last) out.set(row.key, { count: 1, ago });
+    else if (last.ago === ago) last.count += 1;
+  }
+  return out;
+}
 
 // Whose list a set is: WoWSims', or a guide's site
 export const listSite = (set) => (set?.source === 'wowhead' ? set.site || 'Wowhead' : 'WoWSims');

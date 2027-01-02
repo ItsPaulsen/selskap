@@ -85,6 +85,14 @@ const FROST = casterWeights({ 8: 1, 18: 0.7, 19: 0.9 });
 // Warlocks cast mostly Shadow Bolt whatever the tree (Forever's fire-brand demo too, its
 // Immolate and Soul Fire a share of fire)
 const WARLOCK = casterWeights({ 3: 0.22, 7: 0.2, 11: 1, 12: 1.8, 18: 0.85 });
+// `cast`: what a main hand gives a caster besides its stats, in spell damage (user, 2027-01-02: a
+// staff read as a loss against main and off hand). two, one: the best enchant a two-hander and a
+// one-hander take, the off hand's with the latter. A staff's Spellblasting is 65 and a one-hander's
+// Spell Power 30, but Revelation is a proc, and so is Soulrip Staff's own (278229): both simmed in
+// WoWSims v1.0.188 with Iwearcape's and Ru En's gear as Arcane, and Miza's as Affliction. Revelation was 60 for
+// the mages, next to nothing for the warlock (so Spell Power); the staff's proc 12
+const MAGE_CAST = { two: 65, one: 62, procs: { 278229: 12 } };
+const WARLOCK_CAST = { two: 65, one: 32, procs: { 278229: 12 } };
 // `anyone`: what differs in the list for someone who isn't ours (loot-rules.mjs specTable, the
 // addon's list per spec): no gear to go by, so the spec's own list, and of several the one that
 // does most damage in WoWSims' tests (user, 2026-12-26). `alias`: another name for a spec that's
@@ -136,19 +144,19 @@ const FOREVER = {
     Restoration: { folder: 'specs/shaman/restoration', guide: true },
   },
   8: {
-    Arcane: { folder: 'specs/mage/dps', prefer: ['arcane'], standIn: ARCANE },
-    Fire: { folder: 'specs/mage/dps', prefer: ['fire'], standIn: FIRE },
+    Arcane: { folder: 'specs/mage/dps', prefer: ['arcane'], standIn: ARCANE, cast: MAGE_CAST },
+    Fire: { folder: 'specs/mage/dps', prefer: ['fire'], standIn: FIRE, cast: MAGE_CAST },
     // No one raids as Frost at this stage (user, 2026-12-19): a Frost mage is measured as Arcane,
     // their other spec, its list and weights. Back to ['frost'] and FROST when that changes
-    Frost: { folder: 'specs/mage/dps', prefer: ['arcane'], standIn: ARCANE, anyone: { prefer: ['frost'], standIn: FROST } },
+    Frost: { folder: 'specs/mage/dps', prefer: ['arcane'], standIn: ARCANE, cast: MAGE_CAST, anyone: { prefer: ['frost'], standIn: FROST } },
   },
   9: {
     // wowtbc.gg's list first, as feral's (user, 2026-12-21)
-    Affliction: { folder: 'specs/warlock/dps', prefer: ['aff'], standIn: WARLOCK, guide: true },
+    Affliction: { folder: 'specs/warlock/dps', prefer: ['aff'], standIn: WARLOCK, cast: WARLOCK_CAST, guide: true },
     // anyone: Shadow Brand, 1198 dps to Fire Brand's 1149
-    Demonology: { folder: 'specs/warlock/dps', prefer: ['demo'], standIn: WARLOCK, anyone: { prefer: ['shadow'] } },
+    Demonology: { folder: 'specs/warlock/dps', prefer: ['demo'], standIn: WARLOCK, cast: WARLOCK_CAST, anyone: { prefer: ['shadow'] } },
     // wowtbc.gg's list first, as Affliction's (user, 2026-12-26)
-    Destruction: { folder: 'specs/warlock/dps', prefer: ['destro'], standIn: WARLOCK, guide: true },
+    Destruction: { folder: 'specs/warlock/dps', prefer: ['destro'], standIn: WARLOCK, cast: WARLOCK_CAST, guide: true },
   },
   11: {
     Balance: { folder: 'specs/druid/balance' },
@@ -338,3 +346,16 @@ export function pickSet(sets, phase, { prefer = [], variant, only, guide, usable
     candidates[0]
   );
 }
+
+// What a share of gear score is worth in dps, by WoWSims folder: dps comes from more than gear, and how
+// much more differs by class, so the same upgrade % read three times too high for a rogue and under
+// twice for a warrior, and put the wrong one first on an item they share (user, 2027-01-02: "the
+// correct values"). Measured in WoWSims v1.0.188: each raider's BiS set against the same set with
+// what they wear in one slot, 4 to 13 swaps a folder (threat for the tank). The four last aren't
+// measured (no one to measure, or no numbers): the middle of the rest
+export const DPS_SHARE = {
+  'specs/warrior/dps': 0.55, 'specs/warrior/protection': 0.4, 'specs/rogue/dps': 0.32, 'specs/hunter/dps': 0.45,
+  'specs/shaman/enhancement': 0.6, 'specs/shaman/elemental': 0.55, 'specs/paladin/retribution': 0.6,
+  'specs/druid/feralcat': 0.45, 'specs/mage/dps': 0.5, 'specs/warlock/dps': 0.4,
+  'specs/druid/feralbear': 0.5, 'specs/druid/balance': 0.5, 'specs/priest/dps': 0.5, 'specs/paladin/protection': 0.5,
+};

@@ -4,7 +4,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, givenNow, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, rowEnchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates, councilBis, fromCouncil, lootLog, sourceText, addAttendance, byNeed, standing, stillNeeds } from '../site/loot-rules.mjs';
+import { lootTable, wantedBy, givenNow, targetItems, takers, lastReset, upgrade, bisUpgrade, aimWeights, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, rowEnchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates, councilBis, fromCouncil, lootLog, lastBis, sourceText, addAttendance, byNeed, standing, missedMany } from '../site/loot-rules.mjs';
+import { DPS_SHARE, WOWSIMS_SPECS } from '../site/loot-specs.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
@@ -935,14 +936,6 @@ test('left behind: fewer raid BiS than usual, or the usual number and gear in th
   assert.equal(standing({ rows: [] }).behind.size, 0);
 });
 
-test("what a raider still needs: the biggest upgrade first, with their place in each one's queue", () => {
-  const seen = { chars: { 2: { 110: 0 } } };
-  const table = lootTable({ loot, members: [mage(1, 'Ana', [{ slot: 'HEAD', id: 200 }]), mage(2, 'Ben', [{ slot: 'HEAD', id: 200 }])], seen, phase: 1, config, now: NOW });
-  const needs = stillNeeds(table, loot, table.rows[1]);
-  assert.deepEqual(needs.map((n) => n.cell.item), [111, 100, 112]);
-  assert.deepEqual(needs.map((n) => [n.place, n.of]), [[2, 2], [2, 2], [2, 2]]);
-});
-
 test('attendance: having missed the last raid takes the head start of a low count, and no more', () => {
   const nights = [1, 2, 3].map((d) => ({ at: `2026-10-0${d}T18:00:00.000Z`, who: ['There', 'Big', 'Small', 'Lots', ...(d < 3 ? ['Away', 'AwayLots'] : [])] }));
   const rows = [standingRow('Away', 0, 9, 0.7), standingRow('There', 0, 9, 0.8), standingRow('Big', 1, 9, 0.8), standingRow('Small', 1, 9, 0.8), standingRow('AwayLots', 3, 9, 0.8), standingRow('Lots', 3, 9, 0.8)];
@@ -960,7 +953,7 @@ test('attendance: having missed the last raid takes the head start of a low coun
 
 test('armour type: a heavier piece nearly as good puts its wearer a little further back, no more', () => {
   const up = (name, upgrade, gap = null, have = 1) => ({ row: standingRow(name, have, 9, 0.8), cell: { upgrade, heavier: gap == null ? null : { item: 1, gap } } });
-  const list = [up('PlateNear', 0.013, 0.008), up('Leather', 0.005), up('PlateFar', 0.012, 0.03), up('PlateBig', 0.05, 0.01), up('LeatherMore', 0.05, null, 2)];
+  const list = [up('PlateNear', 0.007, 0.004), up('Leather', 0.003), up('PlateFar', 0.006, 0.015), up('PlateBig', 0.05, 0.01), up('LeatherMore', 0.05, null, 2)];
   assert.deepEqual(list.sort(byNeed).map((x) => x.row.member.name), ['PlateBig', 'PlateFar', 'Leather', 'PlateNear', 'LeatherMore']);
 });
 
@@ -969,7 +962,7 @@ test('the heavier piece: the best one for the slot they can wear that is out, ag
   // lighter still, 303 for another class
   const head = (str, armor, extra = {}) => item({ stats: { 0: str }, armor, ...extra });
   const data = { ...loot, gamePhase: 1, items: { ...loot.items, 290: head(20, 2), 300: head(19, 4), 301: head(30, 4, { phase: 2 }), 302: head(30, 1), 303: head(30, 4, { classes: [1] }), 310: head(1, 4), 311: item({ type: 5, stats: { 0: 100 }, armor: 4 }) },
-    specs: { ...loot.specs, 'retribution_paladin': { weights: { stats: { 0: 1 }, mainHandDps: 1, offHandDps: 0, rangedDps: 0 }, sets: { p1: { phase: 1, variant: 'p1', items: set({ 0: 290 }) } } } } };
+    specs: { ...loot.specs, 'retribution_paladin': { weights: { stats: { 0: 1 }, mainHandDps: 1, offHandDps: 0, rangedDps: 0 }, sets: { p1: { phase: 1, variant: 'p1', items: set({ 0: 290, 4: 311 }) } } } } };
   const paladin = (id, name) => ({ ...mage(id, name, [{ slot: 'HEAD', id: 310 }, { slot: 'CHEST', id: 311 }]), classId: 2, spec: { name: 'Retribution' } });
   const { rows } = lootTable({ loot: data, members: [paladin(1, 'Ana'), paladin(2, 'Ben')], seen: null, phase: 1, config, now: NOW });
   if (!rows[0].set) assert.fail('no list for the test paladins');
@@ -998,4 +991,72 @@ test("a tier piece, or one of a set with no bonus we can value, has no upgrade %
   // No set, or one whose bonus we can value: as before
   assert.ok(cells[0].upgrade > 0);
   assert.ok(cells[7].upgrade > 0);
+});
+
+test("a caster's staff counts its bigger enchant and its proc against main and off hand", () => {
+  const weapon = (o) => item({ type: 13, sources: [], ...o });
+  const data = { ...loot, sets: {}, items: { 1: weapon({ hand: 1, stats: { 5: 94 } }), 2: weapon({ hand: 3, stats: { 5: 29 } }), 3: weapon({ hand: 4, stats: { 5: 120 } }), 4: weapon({ hand: 4, stats: { 5: 110 } }) } };
+  const weights = { stats: { 5: 1 } };
+  const cast = { two: 65, one: 62, procs: { 3: 12 } };
+  assert.ok(upgrade(data, weights, { 14: 1, 15: 2 }, 14, 3) < 0);
+  assert.equal(upgrade(data, { ...weights, cast }, { 14: 1, 15: 2 }, 14, 3), 12 / 123);
+  // Staff for staff: the same enchant on both, so only the proc
+  assert.equal(upgrade(data, { ...weights, cast }, { 14: 4 }, 14, 3), 22 / 110);
+  assert.equal(specWeights({ weights: { stats: {} } }, { cast }, 'Arcane').cast, cast);
+});
+
+test('attendance is mentioned only past one raid in five missed', () => {
+  assert.equal(missedMany({ raids: null }), false);
+  assert.equal(missedMany({ raids: { there: 4, of: 5 } }), false);
+  assert.equal(missedMany({ raids: { there: 3, of: 4 } }), true);
+  assert.equal(missedMany({ raids: { there: 3, of: 5 } }), true);
+});
+
+test('when a raider last got raid BiS: how many that reset, and how many resets ago', () => {
+  const reset = Date.UTC(2026, 11, 30, 4);
+  const data = { source: { repo: 'x' }, items: {} };
+  const row = (key, got) => ({ key, member: { name: key }, got, cells: Object.keys(got).map((id) => ({ item: Number(id), has: true })) });
+  const at = (day, hour = 20) => Date.UTC(2026, 11, day, hour);
+  const last = lastBis({ reset, rows: [row('now', { 1: at(30), 2: at(27) }), row('two', { 1: at(27), 2: at(28), 3: at(20) }), row('old', { 1: at(17) }), row('edge', { 1: at(23, 4) }), row('none', {}), row('unknown', { 1: null })] }, data);
+  assert.deepEqual(Object.fromEntries(last), { now: { count: 1, ago: 0 }, two: { count: 2, ago: 1 }, old: { count: 1, ago: 2 }, edge: { count: 1, ago: 1 } });
+});
+
+test('a BiS item is measured in full BiS gear, against what they wear in its slot', () => {
+  const it = (type, o) => item({ type, sources: [], ...o });
+  const data = { ...loot, sets: { 9: { 2: { 0: 20 } } }, items: {
+    1: it(1, { stats: { 0: 100 } }), 2: it(8, { stats: { 0: 20, 17: 10 } }), 3: it(8, { stats: { 0: 22 } }), 4: it(8, { stats: { 0: 15, 17: 30 } }),
+    5: it(11, { stats: { 0: 10 } }), 6: it(11, { stats: { 0: 30 } }), 7: it(11, { stats: { 0: 5 } }),
+    8: it(3, { stats: { 0: 10 }, set: { id: 9 } }), 9: it(5, { stats: { 0: 10 }, set: { id: 9 } }),
+    20: it(13, { hand: 4, dps: 40, stats: { 0: 50 } }), 21: it(13, { hand: 1, stats: { 0: 20 } }), 22: it(13, { hand: 1, stats: { 0: 10 } }),
+  } };
+  const w = { stats: { 0: 1, 17: 1 }, mainHandDps: 0, offHandDps: 0, rangedDps: 0 };
+  const bis = { 0: 1, 7: 2 };
+  // The BiS belt's hit counts: 130 against 122. What they wear elsewhere doesn't matter
+  assert.equal(bisUpgrade(data, w, { 7: 3 }, bis, 7), 8 / 122);
+  assert.equal(bisUpgrade(data, w, { 0: 3, 7: 3 }, bis, 7), 8 / 122);
+  // Hit past what BiS has gives nothing: 15 and 10 of its 30
+  assert.equal(bisUpgrade(data, w, { 7: 4 }, bis, 7), 5 / 125);
+  // Two rings: never the one that's BiS already, though it's the weaker
+  assert.equal(bisUpgrade(data, w, { 10: 7, 11: 5 }, { 0: 1, 10: 6, 11: 7 }, 10), 20 / 115);
+  // A set piece swapped out costs the bonus
+  assert.equal(bisUpgrade(data, w, {}, { 0: 1, 2: 8, 4: 9 }, 2), 30 / 110);
+  // A two-hander against main and off hand together, and the other way round
+  assert.equal(bisUpgrade(data, w, { 14: 21, 15: 22 }, { 0: 1, 14: 20 }, 14), 20 / 130);
+  assert.equal(bisUpgrade(data, w, { 14: 20 }, { 0: 1, 14: 21, 15: 22 }, 14), -20 / 150);
+  assert.equal(bisUpgrade(data, w, { 14: 20 }, { 0: 1, 14: 21, 15: 22 }, 15), null);
+  assert.equal(bisUpgrade(data, w, { 7: 999 }, bis, 7), null);
+  assert.equal(bisUpgrade(data, null, { 7: 3 }, bis, 7), null);
+});
+
+test("a tank on an offensive list is measured by threat, not by what keeps them alive", () => {
+  const weights = { stats: { 0: 1, 2: 1.15, 24: 0.9, 27: 0.08 }, mainHandDps: 1 };
+  assert.deepEqual(aimWeights({ weights, set: { variant: 'bis balanced' } }), weights);
+  const aim = aimWeights({ weights, set: { variant: 'bis offensive' } });
+  assert.deepEqual([0, 2, 24, 27].map((s) => aim.stats[s]), [1, 0, 0.9, 0]);
+  assert.equal(aimWeights({ weights: null, set: null }), null);
+});
+
+test("every upgrade % is in dps: a folder on the team has its share of gear score", () => {
+  const folders = new Set(Object.values(WOWSIMS_SPECS).flatMap((c) => Object.values(c)).map((x) => x.folder).filter((f) => f && !/heal|holy|restoration/.test(f)));
+  assert.deepEqual([...folders].filter((f) => !(DPS_SHARE[f] > 0 && DPS_SHARE[f] < 1)), []);
 });
