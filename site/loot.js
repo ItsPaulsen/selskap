@@ -93,10 +93,10 @@ const upClass = (v) => {
 // · ilvl 70 · Token (Hunter, Mage, Druid)"
 const itemMeta = (it) => [sourceText(it, false), it?.ilvl && `ilvl ${it.ilvl}`, tokenText(it)].filter(Boolean).join(' · ');
 const tokenText = (it) => itemTokenText(loot, it);
-// A cell's names for the search: its item's, and a tier piece's token's ("Corrupted Chestguard of
+// A cell's names for the search: its item's, and a tier piece's or raid quest's token's ("Corrupted Chestguard of
 // the Sentinel"), so searching for the token lights every piece it buys
 const tokenName = (id) => {
-  const token = tierToken(loot.source.repo, item(id));
+  const token = tierToken(loot.source.repo, item(id)) || raidToken(loot.source.repo, id);
   return token?.id ? item(token.id)?.name : null;
 };
 const cellNames = (c) => [item(c.item)?.name, tokenName(c.item)].filter(Boolean);

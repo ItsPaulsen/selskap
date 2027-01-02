@@ -5,7 +5,7 @@
 //   ,,Done Raider,Hunter,BiS,                                ours, with nothing left to get
 //   12345 12346 12347,,,Hunter,BiS,Survival                  a spec's list, in one row
 // Addon 0.1.13 and older skip the last two kinds.
-// The addon goes by what drops, so a tier piece is its token, and an item with several IDs
+// The addon goes by what drops, so a tier piece or a raid quest's reward is its token, and an item with several IDs
 // (loot-specs.mjs ITEM_GROUPS) a row for each.
 
 import { itemGroup, raidToken, tierToken, ITEM_GROUPS } from './loot-specs.mjs';
@@ -19,7 +19,8 @@ function dropIds(loot, id) {
   const { repo } = loot.source;
   const token = tierToken(repo, loot.items[id]);
   if (token) return token.id ? [token.id] : [];
-  if (raidToken(repo, id)) return [];
+  const quest = raidToken(repo, id);
+  if (quest) return quest.id ? [quest.id] : [];
   const group = itemGroup(repo, id);
   return ITEM_GROUPS[repo]?.find((g) => g.name === group && g.items.includes(id))?.items || [id];
 }

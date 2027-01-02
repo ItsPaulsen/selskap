@@ -12,7 +12,7 @@
 // Slots are WoWSims' order, the same as GEAR_SLOTS (HEAD … RANGED).
 
 import { GEAR_SLOTS, isRaider, atMaxLevel, roleOf, raidRole, specName, outOfRoleGear } from './officer-rules.mjs';
-import { WOWSIMS_SPECS, pickSet, setWords, wowsimsSpec, itemGroup, raidToken, tierToken, simRole, PRE_RAID } from './loot-specs.mjs';
+import { WOWSIMS_SPECS, pickSet, setWords, wowsimsSpec, itemGroup, raidToken, RAID_TOKEN_QUESTS, tierToken, simRole, PRE_RAID } from './loot-specs.mjs';
 
 const DAY = 864e5;
 export const RING_SLOTS = [10, 11];
@@ -101,10 +101,10 @@ const fromRaid = (item, raid) => (item?.sources || []).some((s) => (s.kind === '
 // never hidden from the competition, unless it's green or white: raids don't drop those, so it's
 // a world drop or bought (Master's Belt of Shadow Wrath, the Affliction guide's; user,
 // 2026-12-19). token: a quest reward bought with a main raid's token (raidToken in
-// loot-specs.mjs), which is raid loot
+// loot-specs.mjs), which is raid loot where the token drops in one of the raids
 const RARE = 3;
 export function isOwn(item, raid, token = false) {
-  if (token) return false;
+  if (token) return Boolean(token.zone) && !raid.ids.has(token.zone);
   // A tier piece: by where its token drops (Barrow Deeps' legs and gloves are the raider's own)
   if (tokenZone(item, raid)) return !fromRaid(item, raid);
   if (!item?.sources?.length) return !raid.raiding || (item?.quality ?? RARE) < RARE;
@@ -112,7 +112,7 @@ export function isOwn(item, raid, token = false) {
 }
 // Raid loot that's no one's BiS, for the search's list and Denne IDen: epic or better, from
 // the guild's raids or bought with a main raid's token
-export const isRaidLoot = (item, raid, token = false) => Boolean(item) && item.quality >= 4 && (token || fromRaid(item, raid));
+export const isRaidLoot = (item, raid, token = false) => Boolean(item) && item.quality >= 4 && (token ? !token.zone || raid.ids.has(token.zone) : fromRaid(item, raid));
 
 // What one item is worth to a spec: its stats times the spec's weights, plus its weapon DPS
 // times the weight for the slot it's in, plus a weapon's damage proc (Deathbringer's Shadow Bolt,
@@ -354,7 +354,8 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
   // Every raid, whichever of them the loot is from: what picks a raider's list, so looking at one
   // raid never swaps it for another (Onyxia alone gave the warlocks the fire Demonology list, as
   // their own has nothing from there; user, 2027-01-02). listZones: every lootZones, where the page
-  // has left some out of config for its raid menu (loot.js raidConfig)
+  // has left some out of config for its raid menu (loot.js raidConfig). Quest tokens' rewards don't
+  // make a list a raid one: WoWSims' pre-raid-level ones have Onyxia's too
   const anyRaid = raidZones(loot, { ...config, lootZones: config.listZones || config.lootZones, raidZones: (config.raidZones || []).map((z) => (typeof z === 'object' ? { ...z, loot: true } : z)) });
 
   const rows = tracked(members, config).sort((a, b) => a.name.localeCompare(b.name, 'nb')).map((m) => {
@@ -383,7 +384,7 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
     const listFor = (who) => {
       const spec = bladeFor(wowsimsSpec(repo, who, config), who, loot, config);
       const specData = spec && loot.specs[spec.folder];
-      const usable = raid.raiding ? (s) => s.items.some((i) => i && isRaidLoot(loot.items[i], anyRaid, raidToken(repo, i))) : null;
+      const usable = raid.raiding ? (s) => s.items.some((i) => i && isRaidLoot(loot.items[i], anyRaid)) : null;
       const listed = specData ? pickSet(specData.sets, phase, { prefer: spec.prefer, only: spec.only, guide: spec.guide, usable, variant: overrides.sets?.[id] ?? spec.variant }) : null;
       // Our own picks over the list's, for its phase: the spec's (loot-specs.mjs picks), then the
       // raider's (config.json's bis, by slot name)
@@ -513,8 +514,8 @@ export function lootTable({ loot, members, seen, overrides = {}, phase, config, 
 // view: still needs first, then fewest BiS; those who have it last. Each entry is { row,
 // cell }: a raider with the item in two slots (two of a ring) is listed once.
 // The drop an item is shared as: a tier piece's token (everyone whose class shares it, for the
-// slot), else its item group
-export const rivalKey = (loot, id) => loot.items[id]?.token ?? tierToken(loot.source.repo, loot.items[id])?.key ?? itemGroup(loot.source.repo, id);
+// slot), a raid quest's token (everyone who wants one of its rewards), else its item group
+export const rivalKey = (loot, id) => loot.items[id]?.token ?? tierToken(loot.source.repo, loot.items[id])?.key ?? raidToken(loot.source.repo, id)?.key ?? itemGroup(loot.source.repo, id);
 
 // An officer's award (Tildel) from this reset, which can still be undone where it was given
 export const givenNow = (table, marked) => Boolean(marked?.award) && Date.parse(marked.at) >= table.reset;
@@ -792,6 +793,9 @@ const SIDES = { alliance: 1, horde: 2 };
 // "Token (…)" at the end
 export function sourceText(loot, it, { faction, raid, withToken = true } = {}) {
   const side = SIDES[String(faction || '').toLowerCase()];
+  // A raid quest's reward: its token and where that drops ("Head of Onyxia · Onyxia's Lair")
+  const quest = (RAID_TOKEN_QUESTS[loot.source.repo] || []).find((t) => t.items.some((id) => it && loot.items[id] === it));
+  if (quest) return [quest.name, loot.zones[quest.zone]].filter(Boolean).join(' · ');
   const all = it?.sources || [];
   const ours = all.filter((s) => !s.side || !side || s.side === side);
   const sources = ours.length ? ours : all;

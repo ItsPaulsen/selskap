@@ -175,11 +175,21 @@ export const ITEM_GROUPS = { 'wowsims/sod': [], 'wowsims/forever': [] };
 
 // Quest rewards bought with a token from one of the main raids (a boss's head, an eye): raid
 // loot the officers hand out, though WoWSims only calls them "quest" (and doesn't say which raid
-// a quest belongs to). Item IDs, per repo. Every other quest reward is the raider's own, as a
-// craft is. SoD's main raids (Scarlet Enclave, Naxxramas) have none among the BiS lists; Forever's
-// go here once its tokens are known
-export const RAID_TOKEN_QUESTS = { 'wowsims/sod': [], 'wowsims/forever': [] };
-export const raidToken = (repo, id) => (RAID_TOKEN_QUESTS[repo] || []).includes(Number(id));
+// a quest belongs to). Per repo, each token: its item (id, name, icon, ilvl), where it drops (zone by
+// WoWSims' ID, boss), and the items it can be turned in for, one of them each time: whoever wants
+// any of them competes for the same drop (key, as a tier token's). Every other quest reward is the
+// raider's own, as a craft is. SoD's main raids (Scarlet Enclave, Naxxramas) have none among the
+// BiS lists
+export const RAID_TOKEN_QUESTS = {
+  'wowsims/sod': [],
+  'wowsims/forever': [
+    // Dragonslayer's Signet, Onyxia Tooth Pendant and Onyxia Blood Talisman (user, 2027-01-02). The
+    // Horde's head; the Alliance's is 18423
+    { key: 'token:head-of-onyxia', id: 18422, name: 'Head of Onyxia', icon: 'inv_misc_head_dragon_01', ilvl: 60, zone: 2159, boss: 'Onyxia', items: [18403, 18404, 18406] },
+  ],
+};
+// The token a quest reward is bought with, or null
+export const raidToken = (repo, id) => (RAID_TOKEN_QUESTS[repo] || []).find((t) => t.items.includes(Number(id))) || null;
 // Tier tokens, per repo: a raid's set pieces come from a token per slot that three classes share,
 // so a Paladin, a Rogue and a Priest wanting the chest compete for one drop, whichever of their
 // sets they're after (user, 2026-12-19). WoWSims doesn't say: a piece is a set item of the tier's
@@ -247,6 +257,11 @@ export function addTokenItems(loot) {
       };
       if (JSON.stringify(loot.items[id]) !== JSON.stringify(item)) { loot.items[id] = item; changed = true; }
     });
+  }
+  // The raids' quest tokens (Head of Onyxia) the same way: everyone who wants one of its rewards
+  for (const q of RAID_TOKEN_QUESTS[loot.source.repo] || []) {
+    const item = { name: q.name, icon: q.icon, quality: 4, ilvl: q.ilvl, token: q.key, sources: [{ kind: 'drop', zone: q.zone, name: q.boss }] };
+    if (JSON.stringify(loot.items[q.id]) !== JSON.stringify(item)) { loot.items[q.id] = item; changed = true; }
   }
   return changed;
 }

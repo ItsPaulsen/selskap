@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { updateSeen } from '../scripts/officer.mjs';
-import { lootTable, wantedBy, givenNow, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, rowEnchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates, councilBis, fromCouncil, lootLog } from '../site/loot-rules.mjs';
+import { lootTable, wantedBy, givenNow, targetItems, takers, lastReset, upgrade, isOwn, isRaidLoot, raidZones, gearShare, released, specWeights, teamScores, enchantPicks, enchantSlots, rowEnchantSlots, actingPhase, score, parseEdits, validEdit, editField, fitsSlot, slotCandidates, councilBis, fromCouncil, lootLog, sourceText } from '../site/loot-rules.mjs';
 import { handle } from '../api/loot.mjs';
 import { handle as keepalive } from '../api/keepalive.mjs';
 import { backupLootEdits } from '../scripts/loot-backup.mjs';
@@ -867,4 +867,33 @@ test("a raider's list stays the same whichever raid is looked at", () => {
     config: { ...config, raidZones: [{ name: 'Molten Core', size: 40, loot: core }], lootZones: core ? [] : ["Onyxia's Lair"], listZones: ["Onyxia's Lair"] } }).rows[0];
   assert.equal(at(true).set.file, 'a_own');
   assert.equal(at(false).set.file, 'a_own');
+});
+
+test('Head of Onyxia: its three rewards are Onyxia loot, and one drop to compete for', async () => {
+  const { addTokenItems } = await import('../site/loot-specs.mjs');
+  const quest = (type) => item({ type, sources: [{ kind: 'quest', name: 'For All To See' }] });
+  const data = {
+    ...loot, source: { repo: 'wowsims/forever' }, zones: { 2159: "Onyxia's Lair", 16597: 'Hyjal Summit' }, bosses: {},
+    items: { 5: item({ type: 5, sources: [{ kind: 'drop', zone: 16597, boss: 1 }] }), 18403: quest(11), 18404: quest(2) },
+    specs: {
+      'specs/paladin/holy': { weights: null, sets: { bis: { phase: 1, variant: 'bis', items: set({ 4: 5, 11: 18403 }) } } },
+      'specs/shaman/enhancement': { weights: null, sets: { bis: { phase: 1, variant: 'bis', items: set({ 1: 18404, 4: 5 }) } } },
+    },
+  };
+  addTokenItems(data);
+  const members = [{ ...mage(1, 'Ana'), classId: 2, spec: { name: 'Holy' } }, { ...mage(2, 'Ben'), classId: 7, spec: { name: 'Enhancement' } }];
+  const at = (raidZones, lootZones, overrides) => lootTable({ loot: data, members, seen: null, phase: 1, now: NOW, overrides, config: { ...config, raidZones, lootZones } });
+  const table = at([{ name: 'Hyjal Summit' }], ["Onyxia's Lair"]);
+  const [ana, ben] = table.rows;
+  // Not their own: both want the head, for different rewards
+  assert.deepEqual([ana.cells[11].own, ana.cells[11].status, ben.cells[1].status], [false, 'competition', 'competition']);
+  // Looked up by the head: each with the reward they'd take, which Tildel saves
+  assert.deepEqual(wantedBy(table, data, 18422).map(({ row, cell }) => [row.member.name, cell.item]), [['Ana', 18403], ['Ben', 18404]]);
+  assert.equal(sourceText(data, data.items[18403]), "Head of Onyxia · Onyxia's Lair");
+  // Given: in the log, and Ben alone still wants a head
+  const given = at([{ name: 'Hyjal Summit' }], ["Onyxia's Lair"], { obtained: { 1: { 18403: { at: new Date(NOW).toISOString(), award: true } } } });
+  assert.deepEqual(lootLog(given, data).map((e) => [e.row.member.name, e.item]), [['Ana', 18403]]);
+  assert.equal(given.rows[1].cells[1].status, 'open');
+  // Another raid alone: not its loot
+  assert.equal(at([{ name: 'Hyjal Summit' }], []).rows[0].cells[11].own, true);
 });

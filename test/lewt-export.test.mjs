@@ -45,7 +45,7 @@ test('Master Lewt: no duplicates, every version of an item, and quest tokens nam
   // A game of its own: the groups are indexed once per game
   const game = 'test/game';
   ITEM_GROUPS[game] = [{ name: 'Cloak', items: [12, 13] }];
-  RAID_TOKEN_QUESTS[game] = [14];
+  RAID_TOKEN_QUESTS[game] = [{ items: [14] }];
   const out = bisCsv({ rows: [row('Ana', 8, [11], [11], [12], [14])] }, none, { ...loot, source: { repo: game } });
   assert.deepEqual(out.csv.split('\n').slice(1).map((l) => l.split(',')[0]), ['11', '12', '13']);
   assert.deepEqual(out.missing, ['Head Reward']);
