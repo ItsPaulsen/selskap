@@ -114,6 +114,9 @@ export function needsEnchant(item, slots = ENCHANTABLE, classId = null) {
 
 // The raid team: from gearMinLevel up, with gear (Blizzard has none for long-gone characters)
 export const isRaider = (m, gearMinLevel) => m.level >= (gearMinLevel || 60) && Boolean(m.gear) && m.rank <= RAIDER_MAX_RANK;
+// Who the front page lists: the raiders but those config.json's notShown names (user, 2027-01-02:
+// Brus Pulver, a raider rank who isn't on the raid team)
+export const isShown = (m, config) => isRaider(m, config.gearMinLevel) && !config.notShown?.includes(m.name);
 // Gear only counts at max level: nobody enchants levelling gear, so the enchant tile skips
 // them (config.maxLevel)
 export const atMaxLevel = (m, config) => m.level >= (config.maxLevel || 60);
@@ -136,7 +139,7 @@ export const OFFICER_RULES = {
 
 // The raiders in each tile, unsorted: { enchants: [...], score: [...] }
 export function officerLists(members, statOf, config, now = Date.now()) {
-  const raiders = members.filter((m) => isRaider(m, config.gearMinLevel));
+  const raiders = members.filter((m) => isShown(m, config));
   const ctx = { config, now };
   return Object.fromEntries(Object.entries(OFFICER_RULES).map(([key, rule]) => [key, raiders.filter((m) => rule(m, statOf(m), ctx))]));
 }

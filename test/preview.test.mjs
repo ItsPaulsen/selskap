@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { characterPreview } from '../api/_preview.mjs';
+import { isShown } from '../site/officer-rules.mjs';
 
 const html = await fs.readFile(new URL('../site/index.html', import.meta.url), 'utf8');
 const config = { maxLevel: 60 };
@@ -50,4 +51,13 @@ test('anyone the page does not list gets null (the front page as it is)', () => 
 test('names are escaped in the tags', () => {
   const page = characterPreview(html, roster(member({ name: 'A"<b>' })), config, 'kuåå', 'u');
   assert.equal(meta(page, 'og:title'), 'A&quot;&lt;b&gt;');
+});
+
+test("config.json's notShown: a raider the page doesn't list has no preview either, by name only", () => {
+  const hide = { ...config, notShown: ['Brus Pulver'] };
+  const brus = member({ name: 'Brus Pulver', slug: 'brus-pulver' });
+  assert.equal(isShown(brus, { ...hide, gearMinLevel: 60 }), false);
+  assert.equal(isShown(member(), { ...hide, gearMinLevel: 60 }), true);
+  assert.equal(characterPreview(html, roster(brus), hide, 'brus-pulver', 'u'), null);
+  assert.ok(characterPreview(html, roster(brus), config, 'brus-pulver', 'u'));
 });

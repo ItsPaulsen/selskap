@@ -7,7 +7,7 @@
 // The leading underscore keeps Vercel from making a function of this file itself.
 
 import { CLASSES } from '../site/classes.mjs';
-import { isRaider, atMaxLevel } from '../site/officer-rules.mjs';
+import { isShown, atMaxLevel } from '../site/officer-rules.mjs';
 import { linkedMember } from '../site/links.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -36,7 +36,7 @@ function summary(m, config) {
 // anyone by that link, so the caller serves the front page as it is
 export function characterPreview(html, roster, config, slug, origin) {
   const m = linkedMember(roster.members, slug);
-  if (!m || !isRaider(m, roster.gearMinLevel)) return null;
+  if (!m || !isShown(m, { ...config, gearMinLevel: roster.gearMinLevel })) return null;
   const guild = roster.guild?.name || 'Selskap';
   const text = summary(m, config);
   let out = html;

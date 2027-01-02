@@ -1,5 +1,5 @@
 import {
-  STALE_DAYS, needsEnchant, ENCHANTABLE, isRaider, atMaxLevel, levelling,
+  STALE_DAYS, needsEnchant, ENCHANTABLE, isShown, atMaxLevel, levelling,
   officerLists, outOfRoleGear, specName as raidSpec,
 } from './officer-rules.mjs';
 import { CLASSES, classIcon, TALENT_TREES, specIcon } from './classes.mjs';
@@ -62,7 +62,7 @@ const lacksEnchant = (st, item) => st.enchants && needsEnchant(item, st.slots, s
 const enchantable = (m) => m.enchantSlots || data?.enchantSlots || ENCHANTABLE;
 
 // Only the raid team for now (the Raiders / Max level tabs were removed); see officer-rules.mjs
-const inView = (m) => isRaider(m, data.gearMinLevel);
+const inView = (m) => isShown(m, rulesConfig());
 
 // Everything except the class filter: the view, the search and the enchant sort.
 // The class chips count with this, so their numbers follow the search.
