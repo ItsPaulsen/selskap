@@ -1,6 +1,6 @@
 {
- "updatedAt": "2027-01-02T17:45:23.171Z",
- "checkedAt": "2027-01-02T17:45:23.171Z",
+ "updatedAt": "2027-01-02T18:07:21.136Z",
+ "checkedAt": "2027-01-02T18:07:21.136Z",
  "source": "eu/profile-forever-eu//selskap",
  "guild": {
   "name": "Selskap",
@@ -1030,7 +1030,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:45:22.521Z",
+    "at": "2027-01-02T18:07:20.496Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -6710,7 +6710,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:45:22.521Z",
+    "at": "2027-01-02T18:07:20.496Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -12801,7 +12801,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:45:22.521Z",
+    "at": "2027-01-02T18:07:20.496Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16494,7 +16494,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:45:22.521Z",
+    "at": "2027-01-02T18:07:20.496Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -16800,7 +16800,7 @@
     "have": 2,
     "of": 16
    },
-   "score": 0.7277,
+   "score": 0.7445,
    "sim": "shaman/enhancement"
   },
   {
@@ -20718,7 +20718,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:45:22.521Z",
+    "at": "2027-01-02T18:07:20.496Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -21765,8 +21765,8 @@
      "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+6 Spell Power",
+     "enchantId": 8218,
      "set": null,
      "ilvl": 63,
      "icon": "133440"
@@ -21853,8 +21853,8 @@
      "quality": "EPIC",
      "itemClass": 4,
      "subclass": "Plate",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "Spell Power +5 and Armor +32",
+     "enchantId": 8489,
      "set": "Soulforge Armor (4/8)",
      "ilvl": 60,
      "modelSlot": 8,
@@ -21932,31 +21932,31 @@
     },
     {
      "slot": "TRINKET_2",
-     "id": 19120,
-     "name": "Rune of the Guard Captain",
-     "quality": "UNCOMMON",
+     "id": 280065,
+     "name": "Behemoth Bones",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Miscellaneous",
      "enchant": null,
      "enchantId": null,
      "set": null,
-     "ilvl": 51,
-     "icon": "134420"
+     "ilvl": 61,
+     "icon": "133718"
     },
     {
      "slot": "BACK",
-     "id": 278514,
-     "name": "Shroud of Bygone Thrones",
-     "quality": "EPIC",
+     "id": 272411,
+     "name": "Arcanoweave Cloak",
+     "quality": "RARE",
      "itemClass": 4,
      "subclass": "Cloth",
-     "enchant": null,
-     "enchantId": null,
+     "enchant": "+5 Agility",
+     "enchantId": 7667,
      "set": null,
      "ilvl": 65,
      "modelSlot": 16,
-     "icon": "7672669",
-     "display": 744079
+     "icon": "133757",
+     "display": 23000
     },
     {
      "slot": "MAIN_HAND",
@@ -21990,7 +21990,7 @@
      "display": 31527
     }
    ],
-   "ilvl": 61,
+   "ilvl": 62,
    "render": "https://render.worldofwarcraft.com/forever-eu/character/6938/145/7862929-main-raw.png",
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/145/7862929-avatar.jpg",
    "spec": {
@@ -23578,7 +23578,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:45:22.521Z",
+    "at": "2027-01-02T18:07:20.496Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -24229,18 +24229,18 @@
     },
     {
      "slot": "FEET",
-     "id": 276997,
-     "name": "Cloudy Skyforged Greaves",
+     "id": 15525,
+     "name": "Sentry's Slippers of the Bear",
      "quality": "UNCOMMON",
      "itemClass": 4,
      "subclass": "Mail",
-     "enchant": "Speed Increase",
-     "enchantId": 8737,
+     "enchant": null,
+     "enchantId": null,
      "set": null,
-     "ilvl": 11,
+     "ilvl": null,
      "modelSlot": 8,
-     "icon": "7737712",
-     "display": 743100
+     "icon": "132589",
+     "display": 27540
     },
     {
      "slot": "WRIST",
@@ -24374,17 +24374,17 @@
    "avatar": "https://render.worldofwarcraft.com/forever-eu/character/6938/5/197136901-avatar.jpg",
    "spec": {
     "name": "Arms",
-    "trees": "Arms 25"
+    "trees": "Arms 26"
    },
    "talents": [
     {
      "active": true,
      "name": "Arms",
      "points": {
-      "Arms": 25
+      "Arms": 26
      },
      "taken": {
-      "135475": 1,
+      "135475": 2,
       "135476": 1,
       "135478": 2,
       "135479": 3,
@@ -25285,7 +25285,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:45:22.521Z",
+    "at": "2027-01-02T18:07:20.496Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -28641,7 +28641,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:45:22.521Z",
+    "at": "2027-01-02T18:07:20.496Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -34140,7 +34140,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:45:22.521Z",
+    "at": "2027-01-02T18:07:20.496Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -36876,7 +36876,7 @@
     ]
    },
    "roleGear": {
-    "at": "2027-01-02T17:45:22.521Z",
+    "at": "2027-01-02T18:07:20.496Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -39469,7 +39469,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:45:22.521Z",
+    "at": "2027-01-02T18:07:20.496Z",
     "gear": [
      {
       "slot": "HEAD",
@@ -42266,7 +42266,7 @@
     "have": 3,
     "of": 16
    },
-   "score": 0.7483,
+   "score": 0.7656,
    "sim": "shaman/enhancement"
   },
   {
@@ -44492,7 +44492,7 @@
     }
    },
    "roleGear": {
-    "at": "2027-01-02T17:45:22.522Z",
+    "at": "2027-01-02T18:07:20.496Z",
     "gear": [
      {
       "slot": "HEAD",
